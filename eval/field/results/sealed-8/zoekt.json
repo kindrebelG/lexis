@@ -1,0 +1,1356 @@
+{
+  "areas": [
+    {
+      "across": [
+        [
+          "cmd/zoekt-sourcegraph-indexserver",
+          12
+        ],
+        [
+          "index",
+          9
+        ],
+        [
+          "web",
+          4
+        ],
+        [
+          "cmd/zoekt-local-sync",
+          3
+        ],
+        [
+          "cmd/zoekt-mirror-gitiles",
+          3
+        ],
+        [
+          "cmd/zoekt-webserver",
+          3
+        ],
+        [
+          "query",
+          3
+        ],
+        [
+          "search",
+          3
+        ],
+        [
+          "cmd/zoekt-archive-index",
+          2
+        ],
+        [
+          "cmd/zoekt-indexserver",
+          2
+        ],
+        [
+          "cmd/zoekt-sourcegraph-indexserver/grpc/protos",
+          2
+        ],
+        [
+          "cmd/zoekt-webserver/grpc/server",
+          2
+        ],
+        [
+          "internal/debugserver",
+          2
+        ],
+        [
+          "cmd",
+          1
+        ],
+        [
+          "cmd/zoekt",
+          1
+        ],
+        [
+          "cmd/zoekt-dynamic-indexserver",
+          1
+        ],
+        [
+          "cmd/zoekt-git-clone",
+          1
+        ],
+        [
+          "cmd/zoekt-git-index",
+          1
+        ],
+        [
+          "cmd/zoekt-index",
+          1
+        ],
+        [
+          "cmd/zoekt-merge-index",
+          1
+        ],
+        [
+          "cmd/zoekt-mirror-bitbucket-server",
+          1
+        ],
+        [
+          "cmd/zoekt-mirror-gerrit",
+          1
+        ],
+        [
+          "cmd/zoekt-mirror-gitea",
+          1
+        ],
+        [
+          "cmd/zoekt-mirror-github",
+          1
+        ],
+        [
+          "cmd/zoekt-mirror-gitlab",
+          1
+        ],
+        [
+          "cmd/zoekt-repo-index",
+          1
+        ],
+        [
+          "cmd/zoekt-sourcegraph-indexserver/json_schemas",
+          1
+        ],
+        [
+          "cmd/zoekt-test",
+          1
+        ],
+        [
+          "internal/json",
+          1
+        ],
+        [
+          "internal/logging",
+          1
+        ],
+        [
+          "internal/profiler",
+          1
+        ],
+        [
+          "internal/shardtest",
+          1
+        ]
+      ],
+      "files": [
+        "cmd/flags.go",
+        "cmd/zoekt-archive-index/flowrate.go",
+        "cmd/zoekt-archive-index/main.go",
+        "cmd/zoekt-dynamic-indexserver/main.go",
+        "cmd/zoekt-git-clone/main.go",
+        "cmd/zoekt-git-index/main.go",
+        "cmd/zoekt-index/main.go",
+        "cmd/zoekt-indexserver/config.go",
+        "cmd/zoekt-indexserver/main.go",
+        "cmd/zoekt-local-sync/discover.go",
+        "cmd/zoekt-local-sync/index.go",
+        "cmd/zoekt-local-sync/main.go",
+        "cmd/zoekt-merge-index/main.go",
+        "cmd/zoekt-mirror-bitbucket-server/main.go",
+        "cmd/zoekt-mirror-gerrit/main.go",
+        "cmd/zoekt-mirror-gitea/main.go",
+        "cmd/zoekt-mirror-github/main.go",
+        "cmd/zoekt-mirror-gitiles/cgit.go",
+        "cmd/zoekt-mirror-gitiles/gitiles.go",
+        "cmd/zoekt-mirror-gitiles/main.go",
+        "cmd/zoekt-mirror-gitlab/main.go",
+        "cmd/zoekt-repo-index/main.go",
+        "cmd/zoekt-sourcegraph-indexserver/backoff.go",
+        "cmd/zoekt-sourcegraph-indexserver/cleanup.go",
+        "cmd/zoekt-sourcegraph-indexserver/debug.go",
+        "cmd/zoekt-sourcegraph-indexserver/grpc/protos/buf.gen.yaml",
+        "cmd/zoekt-sourcegraph-indexserver/grpc/protos/buf.yaml",
+        "cmd/zoekt-sourcegraph-indexserver/index.go",
+        "cmd/zoekt-sourcegraph-indexserver/index_mutex.go",
+        "cmd/zoekt-sourcegraph-indexserver/json_schemas/update.sh",
+        "cmd/zoekt-sourcegraph-indexserver/main.go",
+        "cmd/zoekt-sourcegraph-indexserver/merge.go",
+        "cmd/zoekt-sourcegraph-indexserver/meta.go",
+        "cmd/zoekt-sourcegraph-indexserver/owner.go",
+        "cmd/zoekt-sourcegraph-indexserver/purge.go",
+        "cmd/zoekt-sourcegraph-indexserver/queue.go",
+        "cmd/zoekt-sourcegraph-indexserver/sg.go",
+        "cmd/zoekt-test/main.go",
+        "cmd/zoekt-webserver/grpc/server/sampling.go",
+        "cmd/zoekt-webserver/grpc/server/server.go",
+        "cmd/zoekt-webserver/main.go",
+        "cmd/zoekt-webserver/metrics_linux.go",
+        "cmd/zoekt-webserver/metrics_nonlinux.go",
+        "cmd/zoekt/main.go",
+        "index/builder.go",
+        "index/docmatchtreecache.go",
+        "index/document.go",
+        "index/file_category.go",
+        "index/indexfile_unix.go",
+        "index/indexfile_windows.go",
+        "index/ngramindex.go",
+        "index/read.go",
+        "index/tombstones.go",
+        "internal/debugserver/debug.go",
+        "internal/debugserver/expvar.go",
+        "internal/json/json.go",
+        "internal/logging/logging.go",
+        "internal/profiler/profiler.go",
+        "internal/shardtest/shardtest.go",
+        "query/bits.go",
+        "query/marshal.go",
+        "query/query.go",
+        "search/aggregate.go",
+        "search/sched.go",
+        "search/shards.go",
+        "web/api.go",
+        "web/server.go",
+        "web/snippets.go",
+        "web/templates.go"
+      ],
+      "name": "cmd"
+    },
+    {
+      "across": [
+        [
+          "index",
+          8
+        ],
+        [
+          "internal/ctags",
+          3
+        ],
+        [
+          "",
+          2
+        ],
+        [
+          "internal/hybridre2",
+          1
+        ],
+        [
+          "internal/syntaxutil",
+          1
+        ]
+      ],
+      "files": [
+        "ctag-overlay.nix",
+        "index/bits.go",
+        "index/contentprovider.go",
+        "index/ctags.go",
+        "index/limit.go",
+        "index/matchiter.go",
+        "index/matchtree.go",
+        "index/regexpcache.go",
+        "index/score.go",
+        "install-ctags-alpine.sh",
+        "internal/ctags/parser.go",
+        "internal/ctags/parser_bins.go",
+        "internal/ctags/symbol_kind.go",
+        "internal/hybridre2/hybridre2.go",
+        "internal/syntaxutil/regexp.go"
+      ],
+      "name": "ctag"
+    },
+    {
+      "across": [
+        [
+          "gitindex",
+          12
+        ],
+        [
+          "ignore",
+          1
+        ]
+      ],
+      "files": [
+        "gitindex/alternates.go",
+        "gitindex/catfile.go",
+        "gitindex/clone.go",
+        "gitindex/clone_config.go",
+        "gitindex/delete.go",
+        "gitindex/filter.go",
+        "gitindex/index.go",
+        "gitindex/repocache.go",
+        "gitindex/revparse.go",
+        "gitindex/slab.go",
+        "gitindex/submodule.go",
+        "gitindex/tree.go",
+        "ignore/ignore.go"
+      ],
+      "name": "gitindex"
+    },
+    {
+      "across": [
+        [
+          "grpc/internalerrs",
+          3
+        ],
+        [
+          "grpc/messagesize",
+          2
+        ],
+        [
+          "grpc/protos",
+          2
+        ],
+        [
+          "grpc/chunk",
+          1
+        ],
+        [
+          "grpc/defaults",
+          1
+        ],
+        [
+          "grpc/grpcutil",
+          1
+        ],
+        [
+          "grpc/propagator",
+          1
+        ],
+        [
+          "grpc/testprotos/news/v1",
+          1
+        ]
+      ],
+      "files": [
+        "grpc/chunk/chunker.go",
+        "grpc/defaults/server.go",
+        "grpc/grpcutil/util.go",
+        "grpc/internalerrs/common.go",
+        "grpc/internalerrs/logging.go",
+        "grpc/internalerrs/prometheus.go",
+        "grpc/messagesize/messagesize.go",
+        "grpc/messagesize/prometheus.go",
+        "grpc/propagator/propagator.go",
+        "grpc/protos/buf.gen.yaml",
+        "grpc/protos/buf.yaml",
+        "grpc/testprotos/news/v1/buf.gen.yaml"
+      ],
+      "name": "grpc"
+    },
+    {
+      "across": [
+        [
+          "internal/tenant",
+          4
+        ],
+        [
+          "search",
+          2
+        ],
+        [
+          "index",
+          1
+        ],
+        [
+          "internal/tenant/internal/enforcement",
+          1
+        ],
+        [
+          "internal/tenant/internal/tenanttype",
+          1
+        ],
+        [
+          "internal/tenant/systemtenant",
+          1
+        ],
+        [
+          "internal/tenant/tenanttest",
+          1
+        ],
+        [
+          "internal/trace",
+          1
+        ]
+      ],
+      "files": [
+        "index/eval.go",
+        "internal/tenant/context.go",
+        "internal/tenant/enforcement.go",
+        "internal/tenant/grpc.go",
+        "internal/tenant/internal/enforcement/enforcement.go",
+        "internal/tenant/internal/tenanttype/type.go",
+        "internal/tenant/query.go",
+        "internal/tenant/systemtenant/systemtenant.go",
+        "internal/tenant/tenanttest/tenanttest.go",
+        "internal/trace/trace.go",
+        "search/eval.go",
+        "search/managed.go"
+      ],
+      "name": "tenant"
+    },
+    {
+      "across": [
+        [
+          "index",
+          7
+        ],
+        [
+          "search",
+          1
+        ]
+      ],
+      "files": [
+        "index/hititer.go",
+        "index/indexdata.go",
+        "index/live_documents.go",
+        "index/merge.go",
+        "index/section.go",
+        "index/toc.go",
+        "index/write.go",
+        "search/watcher.go"
+      ],
+      "name": "merge"
+    },
+    {
+      "across": [
+        [
+          "",
+          4
+        ],
+        [
+          "query",
+          3
+        ]
+      ],
+      "files": [
+        "api.go",
+        "api_proto.go",
+        "gen-proto.sh",
+        "marshal.go",
+        "query/parse.go",
+        "query/query_proto.go",
+        "query/regexp.go"
+      ],
+      "name": "proto"
+    },
+    {
+      "across": [
+        [
+          "internal/tracer",
+          3
+        ],
+        [
+          "internal/otlpenv",
+          1
+        ]
+      ],
+      "files": [
+        "internal/otlpenv/otlpenv.go",
+        "internal/tracer/jaeger.go",
+        "internal/tracer/opentelemetry.go",
+        "internal/tracer/tracer.go"
+      ],
+      "name": "tracer"
+    },
+    {
+      "across": [
+        [
+          "languages",
+          3
+        ]
+      ],
+      "files": [
+        "languages/enry_vendored.go",
+        "languages/extensions.go",
+        "languages/languages.go"
+      ],
+      "name": "language"
+    }
+  ],
+  "claims": [
+    {
+      "action": "Split it by what its parts are about; the lines above are a start.",
+      "exhibits": [
+        {
+          "line": 189,
+          "path": "index/bits.go",
+          "text": "gram: `runesToNGram`, `bytesToNGram`, `stringToNGram`, `splitNGrams`"
+        },
+        {
+          "line": 27,
+          "path": "index/bits.go",
+          "text": "ngram: `generateCaseNgrams`, `ngramToBytes`, `ngramToRunes`, `runeNgramOff`"
+        },
+        {
+          "line": 193,
+          "path": "index/bits.go",
+          "text": "byte: `bytesToNGram`, `ngramToBytes`, `byteClass`"
+        }
+      ],
+      "hunch": false,
+      "kind": "grab-bag",
+      "says": "541 lines, used by at least 9 files: 24 functions and classes in 13 groups that do not use each other",
+      "subject": "index/bits.go",
+      "weight": 13.0
+    },
+    {
+      "action": "Move what deals with storage out of gitindex/, and hand this file the result.",
+      "exhibits": [
+        {
+          "line": 55,
+          "path": "gitindex/index.go",
+          "text": "business: `FindGitRepos`, `repo`, `User`, `Quote`, `repoGitDir` and 39 more"
+        },
+        {
+          "line": 118,
+          "path": "gitindex/index.go",
+          "text": "storage: `CommitURLTemplate`, `Commit`, `getCommit`, `resolveCommit`, `CommitObject` and 15 more"
+        }
+      ],
+      "hunch": true,
+      "kind": "leak",
+      "says": "deals with storage itself; names that say so were found in 1 of the 10 other business files in gitindex/",
+      "subject": "gitindex/index.go",
+      "weight": 20.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "filepath",
+        "repo",
+        "fatal",
+        "path",
+        "log"
+      ],
+      "across": [],
+      "files": [
+        "cmd/flags.go",
+        "cmd/zoekt-archive-index/flowrate.go",
+        "cmd/zoekt-archive-index/main.go",
+        "cmd/zoekt-dynamic-indexserver/main.go",
+        "cmd/zoekt-git-clone/main.go",
+        "cmd/zoekt-git-index/main.go",
+        "cmd/zoekt-index/main.go",
+        "cmd/zoekt-indexserver/config.go",
+        "cmd/zoekt-indexserver/main.go",
+        "cmd/zoekt-local-sync/discover.go",
+        "cmd/zoekt-local-sync/index.go",
+        "cmd/zoekt-local-sync/main.go",
+        "cmd/zoekt-merge-index/main.go",
+        "cmd/zoekt-mirror-bitbucket-server/main.go",
+        "cmd/zoekt-mirror-gerrit/main.go",
+        "cmd/zoekt-mirror-gitea/main.go",
+        "cmd/zoekt-mirror-github/main.go",
+        "cmd/zoekt-mirror-gitiles/cgit.go",
+        "cmd/zoekt-mirror-gitiles/gitiles.go",
+        "cmd/zoekt-mirror-gitiles/main.go",
+        "cmd/zoekt-mirror-gitlab/main.go",
+        "cmd/zoekt-repo-index/main.go",
+        "cmd/zoekt-sourcegraph-indexserver/backoff.go",
+        "cmd/zoekt-sourcegraph-indexserver/cleanup.go",
+        "cmd/zoekt-sourcegraph-indexserver/debug.go",
+        "cmd/zoekt-sourcegraph-indexserver/grpc/protos/buf.gen.yaml",
+        "cmd/zoekt-sourcegraph-indexserver/grpc/protos/buf.yaml",
+        "cmd/zoekt-sourcegraph-indexserver/index.go",
+        "cmd/zoekt-sourcegraph-indexserver/index_mutex.go",
+        "cmd/zoekt-sourcegraph-indexserver/json_schemas/update.sh",
+        "cmd/zoekt-sourcegraph-indexserver/main.go",
+        "cmd/zoekt-sourcegraph-indexserver/merge.go",
+        "cmd/zoekt-sourcegraph-indexserver/meta.go",
+        "cmd/zoekt-sourcegraph-indexserver/owner.go",
+        "cmd/zoekt-sourcegraph-indexserver/purge.go",
+        "cmd/zoekt-sourcegraph-indexserver/queue.go",
+        "cmd/zoekt-sourcegraph-indexserver/sg.go",
+        "cmd/zoekt-test/main.go",
+        "cmd/zoekt-webserver/grpc/server/sampling.go",
+        "cmd/zoekt-webserver/grpc/server/server.go",
+        "cmd/zoekt-webserver/main.go",
+        "cmd/zoekt-webserver/metrics_linux.go",
+        "cmd/zoekt-webserver/metrics_nonlinux.go",
+        "cmd/zoekt/main.go"
+      ],
+      "flat": false,
+      "inside": 0.2800000011920929,
+      "path": "cmd",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "index"
+          },
+          "links": 25
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "gitindex"
+          },
+          "links": 24
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "grpc"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "internal/tenant"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "query"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "search"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "web"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "internal/ctags"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "languages"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "file",
+        "index",
+        "document",
+        "category",
+        "language"
+      ],
+      "across": [],
+      "files": [
+        "index/bits.go",
+        "index/builder.go",
+        "index/builder_unix.go",
+        "index/contentprovider.go",
+        "index/ctags.go",
+        "index/docmatchtreecache.go",
+        "index/document.go",
+        "index/eval.go",
+        "index/file_category.go",
+        "index/hititer.go",
+        "index/indexdata.go",
+        "index/indexfile_unix.go",
+        "index/indexfile_windows.go",
+        "index/limit.go",
+        "index/live_documents.go",
+        "index/matchiter.go",
+        "index/matchtree.go",
+        "index/merge.go",
+        "index/ngramindex.go",
+        "index/read.go",
+        "index/regexpcache.go",
+        "index/score.go",
+        "index/section.go",
+        "index/shard_builder.go",
+        "index/toc.go",
+        "index/tombstones.go",
+        "index/write.go"
+      ],
+      "flat": false,
+      "inside": 0.6200000047683716,
+      "path": "index",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "internal/ctags"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "query"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "languages"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "internal/tenant"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "internal/hybridre2"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "git",
+        "buffer",
+        "errorf",
+        "repo",
+        "url"
+      ],
+      "across": [],
+      "files": [
+        "gitindex/alternates.go",
+        "gitindex/catfile.go",
+        "gitindex/clone.go",
+        "gitindex/clone_config.go",
+        "gitindex/delete.go",
+        "gitindex/filter.go",
+        "gitindex/index.go",
+        "gitindex/repocache.go",
+        "gitindex/revparse.go",
+        "gitindex/slab.go",
+        "gitindex/submodule.go",
+        "gitindex/tree.go"
+      ],
+      "flat": false,
+      "inside": 0.3199999928474426,
+      "path": "gitindex",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "index"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "grpc",
+        "server",
+        "message",
+        "stream",
+        "client"
+      ],
+      "across": [],
+      "files": [
+        "grpc/chunk/chunker.go",
+        "grpc/defaults/server.go",
+        "grpc/grpcutil/util.go",
+        "grpc/internalerrs/common.go",
+        "grpc/internalerrs/logging.go",
+        "grpc/internalerrs/prometheus.go",
+        "grpc/messagesize/messagesize.go",
+        "grpc/messagesize/prometheus.go",
+        "grpc/propagator/propagator.go",
+        "grpc/protos/buf.gen.yaml",
+        "grpc/protos/buf.yaml",
+        "grpc/testprotos/news/v1/buf.gen.yaml"
+      ],
+      "flat": false,
+      "inside": 0.41999998688697815,
+      "path": "grpc",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "internal/tenant"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "ctag",
+        "path",
+        "url",
+        "eux",
+        "lfm"
+      ],
+      "across": [],
+      "files": [
+        "all.bash",
+        "api.go",
+        "api_proto.go",
+        "ctag-overlay.nix",
+        "flake.nix",
+        "gen-proto.sh",
+        "install-ctags-alpine.sh",
+        "marshal.go",
+        "shell.nix"
+      ],
+      "flat": true,
+      "inside": 1.0,
+      "path": "",
+      "uses": []
+    },
+    {
+      "about": [
+        "tenant",
+        "enforcement",
+        "tenanttype",
+        "tnt",
+        "atomic"
+      ],
+      "across": [],
+      "files": [
+        "internal/tenant/context.go",
+        "internal/tenant/enforcement.go",
+        "internal/tenant/grpc.go",
+        "internal/tenant/internal/enforcement/enforcement.go",
+        "internal/tenant/internal/tenanttype/type.go",
+        "internal/tenant/query.go",
+        "internal/tenant/systemtenant/systemtenant.go",
+        "internal/tenant/tenanttest/tenanttest.go"
+      ],
+      "flat": false,
+      "inside": 0.47999998927116394,
+      "path": "internal/tenant",
+      "uses": []
+    },
+    {
+      "about": [
+        "boost",
+        "fork",
+        "roaring",
+        "branch",
+        "errorf"
+      ],
+      "across": [],
+      "files": [
+        "query/bits.go",
+        "query/doc.go",
+        "query/marshal.go",
+        "query/parse.go",
+        "query/query.go",
+        "query/query_proto.go",
+        "query/regexp.go"
+      ],
+      "flat": false,
+      "inside": 0.4300000071525574,
+      "path": "query",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "languages"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "file",
+        "sender",
+        "promauto",
+        "prometheus",
+        "index"
+      ],
+      "across": [],
+      "files": [
+        "search/aggregate.go",
+        "search/eval.go",
+        "search/managed.go",
+        "search/sched.go",
+        "search/shards.go",
+        "search/watcher.go"
+      ],
+      "flat": false,
+      "inside": 0.3499999940395355,
+      "path": "search",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "index"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "internal/tenant"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "query"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "post",
+        "score",
+        "url",
+        "branch",
+        "focus"
+      ],
+      "across": [],
+      "files": [
+        "web/api.go",
+        "web/doc.go",
+        "web/server.go",
+        "web/snippets.go",
+        "web/templates.go"
+      ],
+      "flat": false,
+      "inside": 0.30000001192092896,
+      "path": "web",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "index"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "internal/tenant"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "query"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "search"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "iota",
+        "lstd",
+        "chapter",
+        "scip",
+        "subsection"
+      ],
+      "across": [],
+      "files": [
+        "internal/ctags/parser.go",
+        "internal/ctags/parser_bins.go",
+        "internal/ctags/symbol_kind.go"
+      ],
+      "flat": false,
+      "inside": 0.12999999523162842,
+      "path": "internal/ctags",
+      "uses": []
+    },
+    {
+      "about": [
+        "compile",
+        "grafana",
+        "strconv",
+        "index",
+        "slog"
+      ],
+      "across": [],
+      "files": [
+        "internal/hybridre2/hybridre2.go",
+        "internal/hybridre2/re2_cgo.go",
+        "internal/hybridre2/re2_nocgo.go"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "internal/hybridre2",
+      "uses": []
+    },
+    {
+      "about": [
+        "jaeger",
+        "opentracing",
+        "tracer",
+        "logging",
+        "slog"
+      ],
+      "across": [],
+      "files": [
+        "internal/tracer/jaeger.go",
+        "internal/tracer/opentelemetry.go",
+        "internal/tracer/tracer.go"
+      ],
+      "flat": false,
+      "inside": 0.33000001311302185,
+      "path": "internal/tracer",
+      "uses": []
+    },
+    {
+      "about": [
+        "enry",
+        "filepath",
+        "language",
+        "path",
+        "file"
+      ],
+      "across": [],
+      "files": [
+        "languages/enry_vendored.go",
+        "languages/extensions.go",
+        "languages/languages.go"
+      ],
+      "flat": false,
+      "inside": 0.3799999952316284,
+      "path": "languages",
+      "uses": []
+    }
+  ],
+  "files": 156,
+  "layers": [
+    {
+      "apart": [],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "sourcegraph",
+              "project",
+              "fatal"
+            ],
+            "altitude": 17,
+            "files": 44,
+            "inside": 0.2800000011920929,
+            "path": "cmd"
+          }
+        ],
+        [
+          {
+            "about": [
+              "git",
+              "url",
+              "errorf"
+            ],
+            "altitude": 13,
+            "files": 12,
+            "inside": 0.3199999928474426,
+            "path": "gitindex"
+          },
+          {
+            "about": [
+              "message",
+              "stream",
+              "grpc"
+            ],
+            "altitude": 13,
+            "files": 12,
+            "inside": 0.41999998688697815,
+            "path": "grpc"
+          },
+          {
+            "about": [
+              "http",
+              "buffer",
+              "fragment"
+            ],
+            "altitude": 19,
+            "files": 5,
+            "inside": 0.30000001192092896,
+            "path": "web"
+          }
+        ],
+        [
+          {
+            "about": [
+              "file"
+            ],
+            "altitude": 13,
+            "files": 1,
+            "inside": 0.0,
+            "path": "ignore"
+          },
+          {
+            "about": [
+              "shard",
+              "metric",
+              "sender"
+            ],
+            "altitude": 24,
+            "files": 6,
+            "inside": 0.3499999940395355,
+            "path": "search"
+          }
+        ],
+        [
+          {
+            "about": [
+              "document",
+              "ngram",
+              "posting"
+            ],
+            "altitude": 24,
+            "files": 27,
+            "inside": 0.6200000047683716,
+            "path": "index"
+          }
+        ],
+        [
+          {
+            "about": [
+              "tenant",
+              "tracer",
+              "json"
+            ],
+            "altitude": 13,
+            "files": 30,
+            "inside": 0.3400000035762787,
+            "path": "internal"
+          }
+        ],
+        [
+          {
+            "about": [
+              "webserverv",
+              "boost",
+              "qs"
+            ],
+            "altitude": 20,
+            "files": 7,
+            "inside": 0.4300000071525574,
+            "path": "query"
+          }
+        ],
+        [
+          {
+            "about": [
+              "language",
+              "enry",
+              "niche"
+            ],
+            "altitude": 23,
+            "files": 3,
+            "inside": 0.3799999952316284,
+            "path": "languages"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "cmd/zoekt-archive-index",
+        "cmd/zoekt-indexserver",
+        "cmd/zoekt-local-sync",
+        "cmd/zoekt-mirror-gitiles",
+        "cmd/zoekt-webserver"
+      ],
+      "path": "cmd",
+      "rows": [
+        [
+          {
+            "about": [
+              "url",
+              "project",
+              "fatalf"
+            ],
+            "altitude": 17,
+            "files": 1,
+            "inside": 0.0,
+            "path": "cmd/zoekt-mirror-gerrit"
+          }
+        ],
+        [
+          {
+            "about": [
+              "branch",
+              "slog",
+              "sourcegraph"
+            ],
+            "altitude": 19,
+            "files": 15,
+            "inside": 0.3799999952316284,
+            "path": "cmd/zoekt-sourcegraph-indexserver"
+          }
+        ],
+        [
+          {
+            "about": [
+              "path",
+              "file",
+              "os"
+            ],
+            "altitude": 15,
+            "files": 1,
+            "inside": 0.0,
+            "path": "cmd/zoekt-merge-index"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "internal/archive",
+        "internal/ctags",
+        "internal/debugserver",
+        "internal/hybridre2"
+      ],
+      "path": "internal",
+      "rows": [
+        [
+          {
+            "about": [
+              "tenant",
+              "pprof",
+              "enforcement"
+            ],
+            "altitude": 14,
+            "files": 8,
+            "inside": 0.47999998927116394,
+            "path": "internal/tenant"
+          },
+          {
+            "about": [
+              "tracer",
+              "jaeger",
+              "oteltracesdk"
+            ],
+            "altitude": 10,
+            "files": 3,
+            "inside": 0.33000001311302185,
+            "path": "internal/tracer"
+          }
+        ],
+        [
+          {
+            "about": [
+              "slog",
+              "sampler",
+              "goa"
+            ],
+            "altitude": 16,
+            "files": 1,
+            "inside": 0.0,
+            "path": "internal/logging"
+          },
+          {
+            "about": [
+              "endpoint",
+              "otlpenv",
+              "grpc"
+            ],
+            "altitude": 4,
+            "files": 1,
+            "inside": 0.0,
+            "path": "internal/otlpenv"
+          },
+          {
+            "about": [
+              "log",
+              "strconv",
+              "stringer"
+            ],
+            "altitude": 9,
+            "files": 1,
+            "inside": 0.0,
+            "path": "internal/trace"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "grpc/protos"
+      ],
+      "path": "grpc",
+      "rows": [
+        [
+          {
+            "about": [
+              "metric",
+              "tenant",
+              "grpcprom"
+            ],
+            "altitude": 14,
+            "files": 1,
+            "inside": 0.0,
+            "path": "grpc/defaults"
+          }
+        ],
+        [
+          {
+            "about": [
+              "request",
+              "log",
+              "logging"
+            ],
+            "altitude": 13,
+            "files": 3,
+            "inside": 0.25,
+            "path": "grpc/internalerrs"
+          },
+          {
+            "about": [
+              "message",
+              "client",
+              "observing"
+            ],
+            "altitude": 15,
+            "files": 2,
+            "inside": 0.0,
+            "path": "grpc/messagesize"
+          },
+          {
+            "about": [
+              "propagator",
+              "stream",
+              "css"
+            ],
+            "altitude": 7,
+            "files": 1,
+            "inside": 0.0,
+            "path": "grpc/propagator"
+          }
+        ],
+        [
+          {
+            "about": [
+              "http",
+              "multiplex",
+              "grpcutil"
+            ],
+            "altitude": 5,
+            "files": 1,
+            "inside": 0.0,
+            "path": "grpc/grpcutil"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 314,
+  "name": "zoekt",
+  "schema": "lexis.audit/1"
+}

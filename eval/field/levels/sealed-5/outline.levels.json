@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": false,
+  "why": "Builds a generic field/operator filter schema (line 232), with only the status and date-filter helpers at lines 13-41 about documents."
+ },
+ {
+  "id": 1,
+  "level": 2,
+  "mixes": false,
+  "why": "DocumentIcon (line 21) draws SVG, choosing the outlined page for empty documents, so it is half drawing and half the document concept."
+ },
+ {
+  "id": 2,
+  "level": 3,
+  "mixes": true,
+  "why": "perform (lines 23-75) applies group-mention, subscription and access rules while batching database queries in the same method."
+ },
+ {
+  "id": 3,
+  "level": 3,
+  "mixes": false,
+  "why": "Overview edits a collection's description and creates linked documents (lines 41 and 71), with some React debounce and styling detail."
+ },
+ {
+  "id": 4,
+  "level": 3,
+  "mixes": false,
+  "why": "Builds the table-of-contents menu from document headings, levels and numbering preference (line 34), with some menu UI plumbing."
+ },
+ {
+  "id": 5,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic JSON type, equality and clone helpers (line 39)."
+ },
+ {
+  "id": 6,
+  "level": 1,
+  "mixes": false,
+  "why": "PullRequestIcon maps pull request state to an SVG (line 31), mostly drawing with a little about an integration concept."
+ },
+ {
+  "id": 7,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic hook tracking window scroll position (line 19)."
+ },
+ {
+  "id": 8,
+  "level": 3,
+  "mixes": false,
+  "why": "Renders an API key's expiry, last use, scope and creator (lines 34-77), product access concepts with some clipboard and UI detail."
+ },
+ {
+  "id": 9,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic collapsible UI component on Radix (line 29)."
+ },
+ {
+  "id": 10,
+  "level": 2,
+  "mixes": false,
+  "why": "HardBreak editor node defines schema, key rules for tables and code blocks and markdown output (lines 37-61), half editor machinery and half document content."
+ },
+ {
+  "id": 11,
+  "level": 3,
+  "mixes": true,
+  "why": "TemplatesStore filters published templates and templatizes documents, with HTTP posts and store updates in the same methods (line 55)."
+ },
+ {
+  "id": 12,
+  "level": 1,
+  "mixes": false,
+  "why": "SidebarLink is mostly generic navigation, layout and styling, with draft, unread and depth notions (lines 81 and 299-345)."
+ },
+ {
+  "id": 13,
+  "level": 1,
+  "mixes": false,
+  "why": "DateRangeDialog is a generic date-range picker for a search filter (line 28)."
+ },
+ {
+  "id": 14,
+  "level": 2,
+  "mixes": true,
+  "why": "resolveDuplicates (lines 79-107) reassigns collection fractional indexes while locking and saving in a transaction."
+ },
+ {
+  "id": 15,
+  "level": 1,
+  "mixes": false,
+  "why": "CollaborationProvider tracks network sync and persistence state of edits (line 148), mostly connection machinery."
+ },
+ {
+  "id": 16,
+  "level": 1,
+  "mixes": false,
+  "why": "InputSearchPage is a search input with keyboard shortcuts that navigates to document search (line 70)."
+ },
+ {
+  "id": 17,
+  "level": 3,
+  "mixes": false,
+  "why": "Builds navigation trees from collections and their documents (lines 30-81), with a little tree-walking."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "mixes": false,
+  "why": "IconPicker is mostly popover, drawer and tab UI for choosing an icon or emoji (line 154)."
+ },
+ {
+  "id": 19,
+  "level": 3,
+  "mixes": true,
+  "why": "perform (lines 19-60) detaches drafts from a deleted or archived collection, querying and running a transaction in the same method."
+ }
+]

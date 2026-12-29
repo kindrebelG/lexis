@@ -1,0 +1,294 @@
+[
+ {
+  "title": "Layered",
+  "says": "A few folders on top, fewer below.",
+  "repos": [
+   {
+    "id": "ripgrep",
+    "name": "ripgrep",
+    "dir": "crates",
+    "what": "Searches files. Libraries under a thin program.",
+    "more": "Separate libraries walk, match, search and print.",
+    "repo": "https://github.com/BurntSushi/ripgrep",
+    "commit": "669cb4c755db20b26c3af3d923c042ae224c7496",
+    "license": "Unlicense OR MIT",
+    "language": "Rust",
+    "praise": [
+     {
+      "who": "Michele Bertasi, 'Ripgrep code review'",
+      "says": "The code is very clean, and splitting it into crates with single responsibilities keeps each part scoped; he calls it a piece of software he learned a lot from.",
+      "url": "https://blog.mbrt.dev/posts/ripgrep/"
+     }
+    ]
+   },
+   {
+    "id": "rustls",
+    "name": "rustls",
+    "dir": "rustls/src",
+    "what": "TLS, with handshake states written as types.",
+    "repo": "https://github.com/rustls/rustls",
+    "commit": "b2228364e2f5165f81be82d9d1e8f871a22cf190",
+    "license": "Apache-2.0 OR ISC OR MIT",
+    "language": "Rust",
+    "praise": [
+     {
+      "who": "Cure53, security audit of rustls",
+      "says": "Judges design and implementation to be of a high standard, and names encoding TLS state transitions in the type system as a good design decision.",
+      "url": "https://cure53.de/pentest-report_rustls.pdf"
+     }
+    ]
+   },
+   {
+    "id": "go-database-sql",
+    "name": "Go database/sql",
+    "dir": "src/database/sql",
+    "what": "One interface for programs, another for drivers.",
+    "repo": "https://github.com/golang/go",
+    "commit": "f5502b774a978526436e7e00b1ddcdd37467d183",
+    "license": "BSD-3-Clause",
+    "language": "Go",
+    "praise": [
+     {
+      "who": "Eli Bendersky, 'Design patterns in Go's database/sql package'",
+      "says": "The split between the user-facing DB type and driver interfaces handles the backend problem elegantly, and driver registration is a good example of compile-time plugins.",
+      "url": "https://eli.thegreenplace.net/2019/design-patterns-in-gos-databasesql-package/"
+     }
+    ]
+   },
+   {
+    "id": "go-text-template",
+    "name": "Go text/template",
+    "dir": "src/text/template",
+    "what": "Lexer, parser, evaluator, in sequence.",
+    "repo": "https://github.com/golang/go",
+    "commit": "f5502b774a978526436e7e00b1ddcdd37467d183",
+    "license": "BSD-3-Clause",
+    "language": "Go",
+    "praise": [
+     {
+      "who": "Eli Bendersky, 'Performance of coroutine-style lexers in Go'",
+      "says": "Finds the state-function lexer approach elegant because it avoids an explicit state machine and suits templates that alternate between two modes.",
+      "url": "https://eli.thegreenplace.net/2022/performance-of-coroutine-style-lexers-in-go/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Shared centres",
+  "says": "Many small pieces meet at a few.",
+  "repos": [
+   {
+    "id": "bevy-ecs",
+    "name": "Bevy ECS",
+    "dir": "crates/bevy_ecs/src",
+    "what": "Entities, components and systems.",
+    "more": "A system's signature says which data it touches.",
+    "repo": "https://github.com/bevyengine/bevy",
+    "commit": "a0577b5c6a7b208719dd761c5c6a7a539e472a97",
+    "license": "MIT OR Apache-2.0",
+    "language": "Rust",
+    "praise": [
+     {
+      "who": "Pascal Hertleif, LogRocket blog",
+      "says": "Calls the API elegant because users write regular functions, from whose signatures Bevy works out which systems can run in parallel.",
+      "url": "https://blog.logrocket.com/rust-bevy-entity-component-system/"
+     }
+    ]
+   },
+   {
+    "id": "salsa",
+    "name": "Salsa",
+    "dir": "src",
+    "what": "Recomputes only what a change affects.",
+    "more": "One core tracks what depends on what.",
+    "repo": "https://github.com/salsa-rs/salsa",
+    "commit": "004d04cc8b1639c89ce3ee3d1c5566b5d72c52d6",
+    "license": "Apache-2.0 OR MIT",
+    "language": "Rust",
+    "praise": [
+     {
+      "who": "Alex Kladov",
+      "says": "Says the main benefits of the query approach built on Salsa are generality and correctness, and the drawbacks are complexity and slower performance.",
+      "url": "https://rust-analyzer.github.io/blog/2020/07/20/three-architectures-for-responsive-ide.html"
+     },
+     {
+      "who": "Robert Lord, How to Recalculate a Spreadsheet",
+      "says": "Compares Salsa's algorithm with Adapton and Incremental, and says its trade-off suits rust-analyzer, where simplicity matters.",
+      "url": "https://lord.io/spreadsheets/"
+     }
+    ]
+   },
+   {
+    "id": "differential-dataflow",
+    "name": "Differential Dataflow",
+    "dir": "differential-dataflow/src",
+    "what": "Operators over collections of changes.",
+    "repo": "https://github.com/TimelyDataflow/differential-dataflow",
+    "commit": "f9ccd506f45f0802bebee17c806bcbba19c221d5",
+    "license": "MIT",
+    "language": "Rust",
+    "praise": [
+     {
+      "who": "Adrian Colyer, The Morning Paper",
+      "says": "Explains that keeping individual differences and ordering versions partially lets updates be combined by cause and reduces computation.",
+      "url": "https://blog.acolyer.org/2015/06/17/differential-dataflow/"
+     },
+     {
+      "who": "Jamie Brandon, Why isn't differential dataflow more popular?",
+      "says": "Says it handles more complex computations than Spark or Kafka Streams with better throughput and latency, but that its types and state are hard to follow.",
+      "url": "https://www.scattered-thoughts.net/writing/why-isnt-differential-dataflow-more-popular/"
+     }
+    ]
+   },
+   {
+    "id": "pluggy",
+    "name": "pluggy",
+    "dir": "src/pluggy",
+    "what": "pytest's hooks: hosts and plugins, small core.",
+    "repo": "https://github.com/pytest-dev/pluggy",
+    "commit": "4c7f6365f2dde09c11e72db67d0f615231d64c19",
+    "license": "MIT",
+    "language": "Python",
+    "praise": [
+     {
+      "who": "Eli Bendersky, plugins case study",
+      "says": "Calls the implementation of hooks rather elegant, and notes the support for ordering and signature validation.",
+      "url": "https://eli.thegreenplace.net/2026/plugins-case-study-pluggy/"
+     }
+    ]
+   },
+   {
+    "id": "trio",
+    "name": "Trio",
+    "dir": "src/trio",
+    "what": "Concurrency with one run loop.",
+    "more": "Tasks, scopes and limits meet there.",
+    "repo": "https://github.com/python-trio/trio",
+    "commit": "3b280b0b8eb86188edddd4d2e62fc947f0328f1e",
+    "license": "MIT OR Apache-2.0",
+    "language": "Python",
+    "praise": [
+     {
+      "who": "Armin Ronacher, I'm not feeling the async pressure",
+      "says": "Says Trio solves back pressure better than asyncio by exposing semaphore counters and offering a capacity limiter.",
+      "url": "https://lucumr.pocoo.org/2020/1/1/async-pressure/"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Processors",
+  "says": "Read from Verilog.",
+  "more": "A line means one module uses another. It is not a wire. (\"module\" is Verilog's word.)",
+  "repos": [
+   {
+    "id": "serv",
+    "name": "SERV",
+    "dir": "rtl",
+    "what": "A RISC-V processor working one bit at a time.",
+    "repo": "https://github.com/olofk/serv",
+    "commit": "f200eb2ed7b69ac1c6b8eddd47654522aeee5ce8",
+    "license": "ISC",
+    "language": "Verilog",
+    "praise": [
+     {
+      "who": "RISC-V SoftCPU Contest 2018 results",
+      "says": "SERV received the Creativity Prize in a contest that gave extra points for novel implementation approaches. The article does not describe the code structure.",
+      "url": "https://technologies.org/risc-v-softcpu-contest-winners-demonstrate-cutting-edge-risc-v-implementations-for-fpgas/"
+     },
+     {
+      "who": "Author of an SoC project built on SERV",
+      "says": "Calls SERV a brilliant bit-serial soft CPU and says reading the code (SERV and PicoSoC together) was educational.",
+      "url": "https://www.rotwang.co.uk/projects/serv.html"
+     }
+    ]
+   },
+   {
+    "id": "ibex",
+    "name": "Ibex",
+    "dir": "rtl",
+    "what": "A two-stage RISC-V processor.",
+    "more": "One module per stage and unit.",
+    "repo": "https://github.com/lowRISC/ibex",
+    "commit": "35c95d7a1324bcb6cd0a89c4276949301e8b4823",
+    "license": "Apache-2.0",
+    "language": "SystemVerilog",
+    "praise": [
+     {
+      "who": "Master's thesis, Istanbul Technical University, 2024",
+      "says": "Says Ibex was chosen over other RISC-V cores for its modular and understandable structure.",
+      "url": "https://web.itu.edu.tr/~orssi/thesis/2024/AliUstun_tez.pdf"
+     },
+     {
+      "who": "Thesis, Istanbul Technical University, 2021",
+      "says": "Chose Ibex because its source for each stage is easy to work with, modify and understand. Same university as the other source, and both are student work.",
+      "url": "https://web.itu.edu.tr/~orssi/thesis/2021/ErfanGholizadehazari_tez.pdf"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "title": "Our own",
+  "says": "Built fast with coding agents. Here to be improved.",
+  "more": "synema-v3 is the case study: how it looks now, before a rewrite. The source is private; the maps hold names and links, no code.",
+  "repos": [
+   {
+    "id": "synema-v3",
+    "name": "synema-v3",
+    "dir": ".",
+    "local": "synema-v3",
+    "what": "The case study. Before its rewrite.",
+    "more": "16 of its 28 parts use each other in one circle.",
+    "repo": "",
+    "commit": "",
+    "license": "private",
+    "language": "TypeScript",
+    "praise": []
+   },
+   {
+    "id": "starboard",
+    "name": "starboard",
+    "dir": ".",
+    "local": "starboard",
+    "what": "A control plane for projects and releases.",
+    "repo": "",
+    "commit": "",
+    "license": "private",
+    "language": "TypeScript",
+    "praise": []
+   },
+   {
+    "id": "vara",
+    "name": "vara",
+    "dir": ".",
+    "local": "vara",
+    "what": "A server and several versions of one app.",
+    "repo": "",
+    "commit": "",
+    "license": "private",
+    "language": "TypeScript",
+    "praise": []
+   }
+  ]
+ },
+ {
+  "title": "This tool",
+  "says": "",
+  "repos": [
+   {
+    "id": "lexis",
+    "name": "lexis",
+    "dir": "",
+    "what": "The tool that drew these.",
+    "repo": "",
+    "commit": "",
+    "license": "MIT",
+    "language": "Rust",
+    "praise": []
+   }
+  ]
+ }
+]

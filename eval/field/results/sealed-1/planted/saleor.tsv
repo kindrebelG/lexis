@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+saleor	reversed	0	found	saleor/graphql/plugins | saleor/graphql/plugins/dataloaders.py :: saleor/graphql/plugins/dataloaders.py
+saleor	reversed	1	found	saleor/graphql/plugins | saleor/graphql/plugins/dataloaders.py :: saleor/graphql/plugins/dataloaders.py
+saleor	reversed	2	found	saleor/graphql/channel | saleor/graphql/channel/utils.py :: saleor/graphql/channel/utils.py
+saleor	reversed	3	found	saleor/graphql/app | saleor/graphql/app/dataloaders/apps.py :: saleor/graphql/app/dataloaders/apps.py
+saleor	reversed	4	found	saleor/graphql/core | saleor/graphql/core/utils/__init__.py :: saleor/graphql/core/utils/__init__.py
+saleor	reversed	5	found	saleor/graphql/utils | saleor/graphql/utils/__init__.py :: saleor/graphql/utils/__init__.py
+saleor	tangle	0	found	saleor/graphql/checkout | saleor/graphql/plugins :: saleor/graphql/plugins/dataloaders.py
+saleor	tangle	1	found	saleor/graphql/discount | saleor/graphql/app :: saleor/graphql/app/dataloaders/app.py, saleor/graphql/app/dataloaders/utils.py
+saleor	tangle	2	found	saleor/graphql/checkout | saleor/graphql/utils :: saleor/graphql/utils/__init__.py, saleor/graphql/utils/filters.py
+saleor	tangle	3	found	saleor/graphql | saleor/menu :: saleor/menu/error_codes.py, saleor/menu/lock_objects.py
+saleor	tangle	4	found	saleor/graphql/account | saleor/graphql/attribute :: saleor/graphql/attribute/dataloaders/attributes.py, saleor/graphql/attribute/filters.py, saleor/graphql/attribute/mutations/base_reorder_attributes.py, saleor/graphql/attribute/resolvers.py, saleor/graphql/attribute/shared_filters.py, saleor/graphql/attribute/types.py
+saleor	tangle	5	found	saleor/graphql/order | saleor/graphql/site :: saleor/graphql/site/dataloaders.py
+saleor	leak	0	missed	saleor/graphql/payment/mutations/transaction/transaction_event_report.py :: saleor/graphql/payment/mutations/transaction/transaction_event_report.py
+saleor	leak	1	found	saleor/core/telemetry/utils.py :: saleor/core/telemetry/utils.py
+saleor	leak	2	missed	saleor/graphql/giftcard/bulk_mutations/gift_card_bulk_activate.py :: saleor/graphql/giftcard/bulk_mutations/gift_card_bulk_activate.py
+saleor	leak	3	found	saleor/core/telemetry/trace.py :: saleor/core/telemetry/trace.py
+saleor	leak	4	missed	saleor/graphql/core/types/model.py :: saleor/graphql/core/types/model.py
+saleor	leak	5	missed	saleor/graphql/account/bulk_mutations/customer_bulk_update.py :: saleor/graphql/account/bulk_mutations/customer_bulk_update.py
+saleor	copied-type	0	found	GiftCardEventsByGiftCardIdLoader :: saleor/graphql/core/utils/dataloaders.py
+saleor	copied-type	1	found	PluginUpdate :: saleor/auth/mutations.py
+saleor	copied-type	2	missed	CustomerBulkDelete :: saleor/graphql/channel/dataloaders/customer_bulk_delete.py
+saleor	copied-type	3	found	ProductVariantBulkErrorCode :: .semgrep/correctness/celery/error_codes.py
+saleor	copied-type	4	missed	AppDeleteFailedInstallation :: .semgrep/security/logging/app_delete_failed_installation.py
+saleor	copied-type	5	missed	ReferenceType :: saleor/discount/utils/unions.py
+saleor	copied-directory	0	found	saleor/graphql/plugins_v2 :: saleor/graphql/plugins_v2/__init__.py, saleor/graphql/plugins_v2/dataloaders.py, saleor/graphql/plugins_v2/enums.py, saleor/graphql/plugins_v2/filters.py, saleor/graphql/plugins_v2/mutations.py, saleor/graphql/plugins_v2/resolvers.py, saleor/graphql/plugins_v2/schema.py, saleor/graphql/plugins_v2/sorters.py, saleor/graphql/plugins_v2/types.py
+saleor	copied-directory	1	found	saleor/graphql/account/mutations/customer_type_v2 :: saleor/graphql/account/mutations/customer_type_v2/__init__.py, saleor/graphql/account/mutations/customer_type_v2/customer_type_assign_attributes.py, saleor/graphql/account/mutations/customer_type_v2/customer_type_create.py, saleor/graphql/account/mutations/customer_type_v2/customer_type_delete.py, saleor/graphql/account/mutations/customer_type_v
+saleor	copied-directory	2	found	saleor/webhook_v2 :: saleor/webhook_v2/__init__.py, saleor/webhook_v2/const.py, saleor/webhook_v2/deprecated_event_types.py, saleor/webhook_v2/error_codes.py, saleor/webhook_v2/event_types.py, saleor/webhook_v2/models.py, saleor/webhook_v2/payload_helpers.py, saleor/webhook_v2/payload_serializers.py, saleor/webhook_v2/payloads.py, saleor/webhook_v2/serializers.py, saleor/webhook_v2/utils.py, saleo
+saleor	copied-directory	3	found	saleor/graphql/product/filters_v2 :: saleor/graphql/product/filters_v2/__init__.py, saleor/graphql/product/filters_v2/category.py, saleor/graphql/product/filters_v2/collection.py, saleor/graphql/product/filters_v2/product.py, saleor/graphql/product/filters_v2/product_attributes.py, saleor/graphql/product/filters_v2/product_helpers.py, saleor/graphql/product/filters_v2/product_type.py, saleor/graph
+saleor	copied-directory	4	found	saleor/graphql/order/mutations_v2 :: saleor/graphql/order/mutations_v2/__init__.py, saleor/graphql/order/mutations_v2/draft_order_cleaner.py, saleor/graphql/order/mutations_v2/draft_order_complete.py, saleor/graphql/order/mutations_v2/draft_order_create.py, saleor/graphql/order/mutations_v2/draft_order_delete.py, saleor/graphql/order/mutations_v2/draft_order_update.py, saleor/graphql/order/mutatio
+saleor	copied-directory	5	found	saleor/graphql/core/types_v2 :: saleor/graphql/core/types_v2/__init__.py, saleor/graphql/core/types_v2/base.py, saleor/graphql/core/types_v2/common.py, saleor/graphql/core/types_v2/context.py, saleor/graphql/core/types_v2/converter.py, saleor/graphql/core/types_v2/event.py, saleor/graphql/core/types_v2/model.py, saleor/graphql/core/types_v2/money.py, saleor/graphql/core/types_v2/order_or_checkout.
+saleor	harmless	0	same	

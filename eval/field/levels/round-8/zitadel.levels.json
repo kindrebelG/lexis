@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 22 computes which user profile fields changed, with some JSON language-tag encoding below."
+ },
+ {
+  "id": 1,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 20 is only Angular module import wiring."
+ },
+ {
+  "id": 2,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 15 defines a generated-ID system event made almost entirely of eventstore plumbing."
+ },
+ {
+  "id": 3,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 13 adapts gRPC requests to the machine-secret commands, half transport and half domain."
+ },
+ {
+  "id": 4,
+  "level": 2,
+  "mixes": true,
+  "why": "Line 47 calls the browser WebAuthn API, encodes the result and then branches into MFA or passwordless verification (line 71)."
+ },
+ {
+  "id": 5,
+  "level": 2,
+  "mixes": true,
+  "why": "Line 38 retries HTTP reads around login-name projection lag, mixing user concepts with load-test HTTP work throughout."
+ },
+ {
+  "id": 6,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 22 defines the OIDC authorization request events, with repetitive event serialization around them."
+ },
+ {
+  "id": 7,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 29 is an Angular toggle component for the login v2 feature and its base URI."
+ },
+ {
+  "id": 8,
+  "level": 1,
+  "mixes": true,
+  "why": "Line 51 decides which requests count as authenticated using HTTP and gRPC status codes, otherwise header normalising and redaction."
+ },
+ {
+  "id": 9,
+  "level": 2,
+  "mixes": true,
+  "why": "Line 24 hand-writes SQL to insert, update and delete users' identity provider links."
+ },
+ {
+  "id": 10,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 22 is only Angular module wiring for the password age policy."
+ },
+ {
+  "id": 11,
+  "level": 4,
+  "mixes": false,
+  "why": "Line 19 and following express organization validity, domains and states only."
+ },
+ {
+  "id": 12,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 35 is a standard event-sourcing write model for a debug aggregate holding a blob."
+ },
+ {
+  "id": 13,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 3 defines the eventstore's unique constraint mechanism, with a few owner kinds such as org and user (line 30)."
+ },
+ {
+  "id": 14,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 26 sets and removes organization settings and username scoping rules via eventstore helpers."
+ },
+ {
+  "id": 15,
+  "level": 2,
+  "mixes": true,
+  "why": "Line 85 applies branding policy events to a struct that also carries its database column mappings (line 23)."
+ },
+ {
+  "id": 16,
+  "level": 2,
+  "mixes": true,
+  "why": "Line 52 turns OAuth identity provider events into transactional relational writes."
+ },
+ {
+  "id": 17,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 14 is a generic SQL statement builder with placeholder handling."
+ },
+ {
+  "id": 18,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 40 builds Postgres jsonb update expressions."
+ },
+ {
+  "id": 19,
+  "level": 2,
+  "mixes": true,
+  "why": "Line 102 encodes which user, instance and org events create or delete refresh tokens as table column statements."
+ }
+]

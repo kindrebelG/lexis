@@ -1,0 +1,280 @@
+[
+ {
+  "id": 4,
+  "kind": "entangled",
+  "subject": "packages/coss-ui/ and packages/ui/",
+  "says": "use each other: 18 links from packages/ui/ to packages/coss-ui/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "packages/coss-ui/src/components/avatar.tsx",
+    "text": "uses `Avatar` of packages/ui/components/avatar/Avatar.tsx"
+   },
+   {
+    "line": 3,
+    "path": "packages/coss-ui/src/components/checkbox.tsx",
+    "text": "uses `Checkbox` of packages/ui/components/form/checkbox/Checkbox.tsx"
+   },
+   {
+    "line": 4,
+    "path": "packages/coss-ui/src/components/select.tsx",
+    "text": "uses `Select` of packages/ui/components/form/select/Select.tsx"
+   }
+  ],
+  "action": "Give packages/coss-ui/src/icons.tsx a place below both: it uses nothing of either, and without it one direction is gone."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "packages/platform/atoms/lib/",
+  "says": "is used by packages/platform/atoms/hooks/ (35 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "packages/platform/atoms/lib/useLocale.ts",
+    "text": "uses `useAtomsContext` of packages/platform/atoms/hooks/useAtomsContext.ts"
+   }
+  ],
+  "action": "Move only `useAtomsContext` below both: the rest of packages/platform/atoms/hooks/useAtomsContext.ts is used where it is."
+ },
+ {
+  "id": 22,
+  "kind": "leak",
+  "subject": "packages/trpc/server/routers/viewer/bookings/get.handler.ts",
+  "says": "deals with storage itself; 2 of the 29 other business files in packages/trpc/server/routers/viewer/bookings/ do",
+  "exhibits": [
+   {
+    "line": 25,
+    "path": "packages/trpc/server/routers/viewer/bookings/get.handler.ts",
+    "text": "business: `getTeamIdsWithPermission`, `user`, `defaultStatus`, `bookings`, `recurringInfo` and 63 more"
+   },
+   {
+    "line": 22,
+    "path": "packages/trpc/server/routers/viewer/bookings/get.handler.ts",
+    "text": "storage: `_prisma`, `prisma`, `sql`"
+   }
+  ],
+  "action": "Move what deals with storage out of packages/trpc/server/routers/viewer/bookings/, and hand this file the result."
+ },
+ {
+  "id": 25,
+  "kind": "written-twice",
+  "subject": "apps/, packages/",
+  "says": "declare 9 of the same concepts, each for itself; 2 have begun to differ",
+  "exhibits": [
+   {
+    "line": 19,
+    "path": "apps/web/lib/video/[uid]/getServerSideProps.ts",
+    "text": "`CalVideoSettings`: lacks `redirectUrlOnExit`"
+   },
+   {
+    "line": 1,
+    "path": "packages/lib/http-error.ts",
+    "text": "`HttpError`: has also `data`, `parsedError`"
+   },
+   {
+    "line": 51,
+    "path": "packages/features/booking-audit/lib/actions/IAuditActionService.ts",
+    "text": "`DisplayFieldValue`: the same names"
+   },
+   {
+    "line": 31,
+    "path": "packages/trpc/server/routers/viewer/eventTypes/getHostsWithLocationOptions.handler.ts",
+    "text": "`HostWithLocationOptions`: the same names"
+   },
+   {
+    "line": 19,
+    "path": "packages/trpc/components/QueryCell.tsx",
+    "text": "`QueryCellOptionsBase`: the same names"
+   },
+   {
+    "line": 28,
+    "path": "packages/trpc/components/QueryCell.tsx",
+    "text": "`QueryCellOptionsNoEmpty`: the same names"
+   },
+   {
+    "line": 33,
+    "path": "packages/trpc/components/QueryCell.tsx",
+    "text": "`QueryCellOptionsWithEmpty`: the same names"
+   },
+   {
+    "line": 22,
+    "path": "packages/types/schedule.d.ts",
+    "text": "`TravelSchedule`: the same names"
+   },
+   {
+    "line": 9,
+    "path": "packages/features/schedules/hooks/useTimesForSchedule.ts",
+    "text": "`UseScheduleWithCacheArgs`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 29,
+  "kind": "written-twice",
+  "subject": "Schedule",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 23,
+    "path": "packages/features/schedules/components/ScheduleListItem.tsx",
+    "text": "`availability`, `date`, `days`, `endTime`, `eventTypeId`, `id` and 6 more"
+   },
+   {
+    "line": 1,
+    "path": "packages/lib/schedules/transformers/getScheduleListItemData.ts",
+    "text": "the same names"
+   },
+   {
+    "line": 54,
+    "path": "packages/platform/atoms/availability/AvailabilitySettings.tsx",
+    "text": "lacks `availability`, `isDefault`, `name`, `timeZone`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 33,
+  "kind": "written-twice",
+  "subject": "GetOptions",
+  "says": "is written down in 4 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "packages/trpc/server/routers/viewer/availability/schedule/get.handler.ts",
+    "text": "`NonNullable`, `TGetInputSchema`, `TrpcSessionUser`, `ctx`, `input`, `user`"
+   },
+   {
+    "line": 28,
+    "path": "packages/trpc/server/routers/viewer/bookings/get.handler.ts",
+    "text": "has also `PrismaClient`, `prisma`"
+   },
+   {
+    "line": 7,
+    "path": "packages/trpc/server/routers/viewer/eventTypes/get.handler.ts",
+    "text": "has also `PrismaClient`, `prisma`"
+   },
+   {
+    "line": 5,
+    "path": "packages/trpc/server/routers/viewer/webhook/get.handler.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 34,
+  "kind": "written-twice",
+  "subject": "OOOEntryPayloadType",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 502,
+    "path": "packages/features/webhooks/lib/dto/types.ts",
+    "text": "`createdAt`, `email`, `emoji`, `end`, `id`, `name` and 11 more"
+   },
+   {
+    "line": 50,
+    "path": "packages/features/webhooks/lib/sendPayload.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 35,
+  "kind": "written-twice",
+  "subject": "User",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 17,
+    "path": "apps/web/modules/users/components/UserForm.tsx",
+    "text": "`allowDynamicBooking`, `avatarUrl`, `bio`, `createdDate`, `defaultScheduleId`, `email` and 10 more"
+   },
+   {
+    "line": 10,
+    "path": "apps/web/modules/users/views/users-edit-view.tsx",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 43,
+  "kind": "written-twice",
+  "subject": "OnboardingCardProps",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "apps/web/modules/onboarding/components/OnboardingCard.tsx",
+    "text": "`ReactNode`, `children`, `floatingFooter`, `footer`, `isLoading`, `subtitle` and 1 more"
+   },
+   {
+    "line": 5,
+    "path": "apps/web/modules/onboarding/personal/_components/OnboardingCard.tsx",
+    "text": "lacks `floatingFooter`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 44,
+  "kind": "written-twice",
+  "subject": "BookingNoShowUpdatedPayload",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 488,
+    "path": "packages/features/webhooks/lib/dto/types.ts",
+    "text": "`attendees`, `bookingId`, `bookingUid`, `email`, `message`, `noShow`"
+   },
+   {
+    "line": 36,
+    "path": "packages/features/webhooks/lib/sendPayload.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 46,
+  "kind": "written-twice",
+  "subject": "CreateOAuthClientInput",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 26,
+    "path": "apps/web/playwright/oauth/oauth-client-helpers.ts",
+    "text": "`logoFileName`, `name`, `purpose`, `redirectUri`, `websiteUrl`"
+   },
+   {
+    "line": 21,
+    "path": "apps/web/playwright/oauth/oauth-client-owner-crud.e2e.ts",
+    "text": "has also `enablePkce`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 48,
+  "kind": "same-name-only",
+  "subject": "TCreateInputSchema",
+  "says": "means something else in each of 2 places",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "packages/trpc/server/routers/viewer/apiKeys/create.schema.ts",
+    "text": "has `appId`, `expiresAt`, `neverExpires`, `note`, `teamId`"
+   },
+   {
+    "line": 3,
+    "path": "packages/trpc/server/routers/viewer/availability/schedule/create.schema.ts",
+    "text": "has `end`, `eventTypeId`, `name`, `schedule`, `start`"
+   }
+  ],
+  "action": "Fine while they stay apart. Where they meet, say which one is meant."
+ }
+]

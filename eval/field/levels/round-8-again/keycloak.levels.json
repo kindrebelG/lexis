@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": true,
+  "why": "map() at lines 53-57 writes the SSO session, principal and HTTP session ID into a cache and forwards to the delegate, so single sign-on mapping and cache work are about even."
+ },
+ {
+  "id": 1,
+  "level": 2,
+  "mixes": true,
+  "why": "Line 44 declares a delete query and lines 45-77 map required-action concepts (realm, default action, priority) straight onto tables and columns."
+ },
+ {
+  "id": 2,
+  "level": 2,
+  "mixes": false,
+  "why": "serialize() (lines 50-65) picks a writer per SAML object type and turns it into a string, which is half SAML types and half XML marshalling."
+ },
+ {
+  "id": 3,
+  "level": 4,
+  "mixes": false,
+  "why": "The interface only declares authenticateClient for verifying client credentials in an authentication flow (line 43)."
+ },
+ {
+  "id": 4,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 29-36 and 105-110 are a config bean for signing and encryption keys, split between SAML key roles and keystore/PEM file details."
+ },
+ {
+  "id": 5,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 29-46 only register a provider class and factory under a name."
+ },
+ {
+  "id": 6,
+  "level": 0,
+  "mixes": false,
+  "why": "handleExtendedOperation (lines 90-120) builds TLS filters on a network session in an embedded LDAP server."
+ },
+ {
+  "id": 7,
+  "level": 0,
+  "mixes": false,
+  "why": "getProperty (lines 61-67) resolves keys from environment variables or system properties against an allow list."
+ },
+ {
+  "id": 8,
+  "level": 1,
+  "mixes": false,
+  "why": "isElytronEnabled (lines 35-38) looks up an application-server service for the deployment's security domain."
+ },
+ {
+  "id": 9,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 40-45 classify LDAP root DSE attributes into control, extension and feature capabilities identified by OID."
+ },
+ {
+  "id": 10,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 34-51 define the URI scheme and trusted-domain settings of a client policy condition on client_id, with little plumbing."
+ },
+ {
+  "id": 11,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 12-25 carry the Shared Signals stream request fields (events_requested, delivery, description) with JSON annotations."
+ },
+ {
+  "id": 12,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 43-62 convert values to Long and compare min and max, a generic validator."
+ },
+ {
+  "id": 13,
+  "level": 1,
+  "mixes": false,
+  "why": "Apart from returning the client type provider and checking the CLIENT_TYPES feature (line 61), lines 36-57 are factory boilerplate."
+ },
+ {
+  "id": 14,
+  "level": 0,
+  "mixes": false,
+  "why": "onConnectionAcquire (lines 78-95) sets database connection socket and query timeouts."
+ },
+ {
+  "id": 15,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 31-77 register the group storage SPI and declare mostly generic enable, priority and cache settings."
+ },
+ {
+  "id": 16,
+  "level": 3,
+  "mixes": false,
+  "why": "evaluate() (lines 139-179) assembles a resource, scope, role and attribute evaluation request for authorization policies, inside a form screen."
+ },
+ {
+  "id": 17,
+  "level": 3,
+  "mixes": false,
+  "why": "save() (lines 151-181) creates or updates protocol mappers on a client or client scope, with form and navigation detail."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "mixes": false,
+  "why": "A browser page object that locates elements and clicks a link (lines 30-50) on the login info page."
+ },
+ {
+  "id": 19,
+  "level": 2,
+  "mixes": true,
+  "why": "instantiateElement (lines 42-46) and processSubElement (lines 53-65) read SAML subject confirmation fields directly from the XML stream."
+ }
+]

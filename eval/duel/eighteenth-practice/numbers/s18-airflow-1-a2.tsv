@@ -1,0 +1,99 @@
+1	reversed	airflow-core/docs/conf.py
+2	reversed	airflow-core/src/airflow/ui/src/components/Graph/TaskNode.tsx
+3	reversed	providers/google/src/airflow/providers/google/cloud/links/base.py
+4	reversed	airflow-core/src/airflow/ui/src/utils/useFiltersHandler.ts
+5	reversed	task-sdk/docs/conf.py
+6	reversed	airflow-core/src/airflow/api_fastapi/core_api/services/ui/grid.py
+7	reversed	airflow-core/src/airflow/models/taskinstance.py
+8	reversed	airflow-core/src/airflow/serialization/definitions/dag.py
+9	reversed	dev/skill-evals/eval.py
+10	reversed	airflow-core/src/airflow/ui/src/queries/useMappedTaskInstances.ts
+11	reversed	providers/standard/src/airflow/providers/standard/operators/hitl.py
+12	reversed	providers/common/sql/src/airflow/providers/common/sql/datafusion/object_storage_provider.py
+13	reversed	airflow-core/src/airflow/utils/cli.py
+14	reversed	providers/openlineage/src/airflow/providers/openlineage/plugins/listener.py
+15	tangle	task-sdk/	providers/	task-sdk/src/airflow/sdk/definitions/asset/decorators.py	task-sdk/src/airflow/sdk/definitions/decorators/__init__.pyi	task-sdk/src/airflow/sdk/definitions/decorators/setup_teardown.py
+16	tangle	airflow-core/src/airflow/models/	airflow-core/src/airflow/api_fastapi/	airflow-core/src/airflow/models/dagrun.py	airflow-core/src/airflow/models/trigger.py
+17	tangle	shared/	airflow-core/	shared/configuration/src/airflow_shared/configuration/parser.py	shared/logging/src/airflow_shared/logging/factory.py
+18	tangle	providers/google/src/airflow/providers/google/common/	providers/google/src/airflow/providers/google/cloud/	providers/google/src/airflow/providers/google/common/hooks/base_google.py	providers/google/src/airflow/providers/google/common/links/storage.py	providers/google/src/airflow/providers/google/common/utils/get_secret.py
+19	tangle	airflow-core/src/airflow/ui/src/components/	airflow-core/src/airflow/ui/src/pages/	airflow-core/src/airflow/ui/src/components/HITLReview/HITLReviewDetail.tsx	airflow-core/src/airflow/ui/src/components/LogViewer/LogViewer.tsx	airflow-core/src/airflow/ui/src/components/PluginActions/PluginReactAction.tsx
+20	tangle	airflow-core/src/airflow/api_fastapi/common/	airflow-core/src/airflow/api_fastapi/core_api/	airflow-core/src/airflow/api_fastapi/common/db/common.py	airflow-core/src/airflow/api_fastapi/common/parameters/asset.py	airflow-core/src/airflow/api_fastapi/common/parameters/base.py
+21	tangle	shared/	task-sdk/	shared/configuration/src/airflow_shared/configuration/parser.py	shared/logging/src/airflow_shared/logging/factory.py	shared/logging/src/airflow_shared/logging/remote.py
+22	tangle	shared/	providers/	shared/configuration/src/airflow_shared/configuration/parser.py	shared/logging/src/airflow_shared/logging/factory.py
+23	tangle	airflow-core/src/airflow/ui/src/queries/	airflow-core/src/airflow/ui/src/components/	airflow-core/src/airflow/ui/src/queries/useLogs.tsx	airflow-core/src/airflow/ui/src/queries/useParamStore.ts	airflow-core/src/airflow/ui/src/queries/useTrigger.ts
+24	tangle	airflow-core/src/airflow/ui/src/queries/	airflow-core/src/airflow/ui/src/pages/	airflow-core/src/airflow/ui/src/queries/useAddConnection.ts	airflow-core/src/airflow/ui/src/queries/useAddPool.ts	airflow-core/src/airflow/ui/src/queries/useAddVariable.ts
+25	tangle	airflow-core/src/airflow/utils/	airflow-core/src/airflow/api_fastapi/	airflow-core/src/airflow/utils/db_manager.py	airflow-core/src/airflow/utils/log/file_task_handler.py	airflow-core/src/airflow/utils/serve_logs/log_server.py
+26	tangle	airflow-core/src/airflow/utils/	airflow-core/src/airflow/cli/	airflow-core/src/airflow/utils/db.py	airflow-core/src/airflow/utils/db_cleanup.py	airflow-core/src/airflow/utils/db_manager.py
+27	tangle	airflow-core/src/airflow/ui/src/utils/	airflow-core/src/airflow/ui/src/queries/	airflow-core/src/airflow/ui/src/utils/hitl.ts	airflow-core/src/airflow/ui/src/utils/query.ts	airflow-core/src/airflow/ui/src/utils/useDocumentTitleProvider.tsx
+28	tangle	airflow-core/src/airflow/models/	airflow-core/src/airflow/dag_processing/	airflow-core/src/airflow/models/__init__.py	airflow-core/src/airflow/models/dag_version.py	airflow-core/src/airflow/models/errors.py
+29	tangle	airflow-core/src/airflow/ui/src/context/	airflow-core/src/airflow/ui/src/layouts/	airflow-core/src/airflow/ui/src/context/groups/GroupsProvider.tsx
+30	tangle	task-sdk/src/airflow/sdk/execution_time/	task-sdk/src/airflow/sdk/coordinators/	task-sdk/src/airflow/sdk/execution_time/coordinator.py
+31	tangle	airflow-core/src/airflow/ui/src/hooks/	airflow-core/src/airflow/ui/src/components/	airflow-core/src/airflow/ui/src/hooks/useDateRangeFilter.ts
+32	tangle	airflow-core/src/airflow/api_fastapi/auth/	airflow-core/src/airflow/api_fastapi/core_api/	airflow-core/src/airflow/api_fastapi/auth/managers/base_auth_manager.py
+33	tangle	providers/fab/src/airflow/providers/fab/www/	providers/fab/src/airflow/providers/fab/auth_manager/	providers/fab/src/airflow/providers/fab/www/app.py
+34	tangle	ts-sdk/src/sdk/	ts-sdk/src/coordinator/	ts-sdk/src/sdk/bundle.ts
+35	tangle	airflow-core/	providers/	airflow-core/docs/empty_plugin/empty_plugin.py
+36	tangle	airflow-core/src/airflow/ui/src/hooks/	airflow-core/src/airflow/ui/src/layouts/	airflow-core/src/airflow/ui/src/hooks/navigation/types.ts
+37	tangle	providers/common/	providers/amazon/	providers/common/ai/src/airflow/providers/common/ai/example_dags/example_hook_toolset.py
+38	tangle	airflow-core/src/airflow/utils/	airflow-core/src/airflow/jobs/	airflow-core/src/airflow/utils/log/trigger_log_reader.py
+39	tangle	providers/amazon/src/airflow/providers/amazon/aws/utils/	providers/amazon/src/airflow/providers/amazon/aws/hooks/	providers/amazon/src/airflow/providers/amazon/aws/utils/emailer.py
+40	tangle	airflow-core/src/airflow/serialization/	airflow-core/src/airflow/timetables/	airflow-core/src/airflow/serialization/definitions/dag.py
+41	leak	docs/images/documentation_architecture.py
+42	leak	airflow-core/src/airflow/api_fastapi/logging/decorators.py
+43	leak	providers/amazon/docs/img/diagram_auth_manager_architecture.py
+44	leak	providers/google/src/airflow/providers/google/cloud/openlineage/utils.py
+45	leak	airflow-core/src/airflow/assets/evaluation.py
+46	leak	airflow-core/src/airflow/assets/manager.py
+47	leak	airflow-core/src/airflow/callbacks/callback_requests.py
+48	leak	airflow-core/src/airflow/config_templates/config.yml
+49	leak	airflow-core/src/airflow/configuration.py
+50	leak	airflow-core/src/airflow/settings.py
+51	leak	airflow-core/src/airflow/state/metastore.py
+52	leak	airflow-core/src/airflow/task/priority_strategy.py
+53	leak	dev/send_email.py
+54	leak	scripts/ci/prek/update_tested_versions.py
+55	leak	providers/edge3/src/airflow/providers/edge3/executors/edge_executor.py
+56	leak	chart/templates/_helpers.yaml
+57	leak	providers/amazon/src/airflow/providers/amazon/aws/fs/s3.py
+58	leak	providers/google/src/airflow/providers/google/leveldb/hooks/leveldb.py
+59	leak	airflow-core/src/airflow/api_fastapi/app.py
+60	leak	scripts/ci/prek/check_dependency_lower_bounds.py
+61	leak	scripts/ci/prek/check_deprecations.py
+62	leak	shared/secrets_masker/src/airflow_shared/secrets_masker/secrets_masker.py
+63	leak	airflow-core/src/airflow/api_fastapi/core_api/datamodels/dags.py
+64	leak	task-sdk/src/airflow/sdk/crypto.py
+65	leak	task-sdk/src/airflow/sdk/lineage.py
+66	leak	task-sdk/src/airflow/sdk/listener.py
+67	leak	providers/databricks/src/airflow/providers/databricks/triggers/databricks.py
+68	leak	dev/breeze/src/airflow_breeze/params/shell_params.py
+69	leak	providers/celery/src/airflow/providers/celery/executors/celery_executor_utils.py
+70	many-concerns	airflow-core/src/airflow/config_templates/config.yml
+71	many-concerns	airflow-core/src/airflow/ui/openapi-gen/requests/types.gen.ts
+72	many-concerns	providers/snowflake/src/airflow/providers/snowflake/hooks/snowflake.py
+73	many-concerns	providers/amazon/src/airflow/providers/amazon/aws/hooks/s3.py
+74	many-concerns	providers/databricks/src/airflow/providers/databricks/hooks/databricks_base.py
+75	copied-directory	airflow-core/src/airflow/ui/src/pages/Pools	airflow-core/src/airflow/ui/src/pages/SlotPools
+76	copied-directory	providers/cncf/kubernetes/src/airflow/providers/cncf/kubernetes/pod_runtime	providers/cncf/kubernetes/src/airflow/providers/cncf/kubernetes/utils
+77	copied-type	airflow-ctl/src/airflowctl/ctl/console_formatting.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	airflow-core/src/airflow/api_fastapi/core_api/datamodels/assets.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-core/src/airflow/api_fastapi/execution_api/datamodels/asset.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	task-sdk/src/airflow/sdk/bases/secrets_backend.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/ctl/commands/config_command.py	airflow-core/src/airflow/api_fastapi/execution_api/datamodels/connection.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	airflow-core/src/airflow/api_fastapi/core_api/datamodels/assets.py	airflow-core/src/airflow/utils/state.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-core/src/airflow/models/dagwarning.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-core/src/airflow/serialization/definitions/deadline.py	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	airflow-core/src/airflow/api_fastapi/core_api/datamodels/hitl.py	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	providers/keycloak/src/airflow/providers/keycloak/auth_manager/middleware.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	task-sdk/src/airflow/sdk/bases/skipmixin.py	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-core/src/airflow/utils/state.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-core/src/airflow/api_fastapi/execution_api/datamodels/hitl.py	task-sdk/src/airflow/sdk/crypto.py	airflow-ctl/src/airflowctl/ctl/cli_config.py	airflow-ctl/src/airflowctl/ctl/cli_parser.py	task-sdk/src/airflow/sdk/exceptions.py	providers/edge3/src/airflow/providers/edge3/plugins/www/openapi-gen/requests/core/ApiError.ts	providers/edge3/src/airflow/providers/edge3/plugins/www/openapi-gen/requests/core/ApiRequestOptions.ts	task-sdk/src/airflow/sdk/bases/branch.py	task-sdk/src/airflow/sdk/bases/branch.py	providers/edge3/src/airflow/providers/edge3/plugins/www/openapi-gen/requests/core/CancelablePromise.ts	task-sdk/src/airflow/sdk/definitions/retry_policy.py	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	task-sdk/src/airflow/sdk/lineage.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py	task-sdk/src/airflow/sdk/definitions/_internal/logging_mixin.py	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	providers/edge3/src/airflow/providers/edge3/plugins/www/openapi-gen/requests/core/OpenAPI.ts	airflow-ctl/src/airflowctl/ctl/console_formatting.py	task-sdk/src/airflow/sdk/types.py	providers/common/ai/src/airflow/providers/common/ai/plugins/www/src/components/Tooltip.tsx	airflow-ctl/src/airflowctl/api/datamodels/generated.py	task-sdk/src/airflow/sdk/crypto.py
+78	copied-type	airflow-core/src/airflow/serialization/definitions/deadline.py	airflow-core/src/airflow/serialization/definitions/deadline.py	airflow-core/src/airflow/serialization/definitions/deadline.py	airflow-core/src/airflow/serialization/definitions/deadline.py	airflow-core/src/airflow/serialization/definitions/deadline.py
+79	copied-type	providers/common/ai/hatch_build.py	providers/edge3/hatch_build.py	providers/fab/hatch_build.py
+80	copied-type	airflow-core/src/airflow/ui/openapi-gen/requests/core/request.ts	providers/edge3/src/airflow/providers/edge3/plugins/www/openapi-gen/requests/core/request.ts
+81	copied-type	providers/opensearch/src/airflow/providers/opensearch/log/os_response.py	providers/opensearch/src/airflow/providers/opensearch/log/os_response.py	providers/opensearch/src/airflow/providers/opensearch/log/os_response.py
+82	copied-type	airflow-core/src/airflow/providers_manager.py	shared/providers_discovery/src/airflow_shared/providers_discovery/providers_discovery.py
+83	copied-type	dev/breeze/src/airflow_breeze/utils/custom_param_types.py	devel-common/src/docs/build_docs.py
+84	copied-type	airflow-core/src/airflow/utils/yaml.py	airflow-ctl/src/airflowctl/ctl/utils/yaml.py	task-sdk/src/airflow/sdk/yaml.py
+85	copied-type	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	task-sdk/src/airflow/sdk/execution_time/schema/versions/v2027_02_28.py
+86	unrelated	task-sdk/src/airflow/sdk/execution_time/comms.py	task-sdk/src/airflow/sdk/execution_time/comms.py	task-sdk/src/airflow/sdk/execution_time/comms.py	task-sdk/src/airflow/sdk/execution_time/comms.py	task-sdk/src/airflow/sdk/execution_time/comms.py
+87	unrelated	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	task-sdk/src/airflow/sdk/api/datamodels/_generated.py	task-sdk/src/airflow/sdk/api/datamodels/_generated.py
+88	unrelated	scripts/ci/prek/common_prek_utils.py	scripts/ci/prek/common_prek_utils.py	scripts/ci/prek/common_prek_utils.py	scripts/ci/prek/common_prek_utils.py	scripts/ci/prek/common_prek_utils.py
+89	unrelated	airflow-core/src/airflow/utils/sqlalchemy.py	airflow-core/src/airflow/utils/sqlalchemy.py	airflow-core/src/airflow/utils/sqlalchemy.py	airflow-core/src/airflow/utils/sqlalchemy.py	airflow-core/src/airflow/utils/sqlalchemy.py
+90	copied-type	airflow-core/src/airflow/ui/openapi-gen/requests/core/CancelablePromise.ts	providers/edge3/src/airflow/providers/edge3/plugins/www/openapi-gen/requests/core/CancelablePromise.ts
+91	copied-type	airflow-core/src/airflow/cli/cli_parser.py	airflow-ctl/src/airflowctl/ctl/cli_parser.py
+92	copied-type	airflow-core/src/airflow/cli/simple_table.py	airflow-ctl/src/airflowctl/ctl/console_formatting.py
+93	copied-type	airflow-core/src/airflow/api_fastapi/core_api/datamodels/dag_versions.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py
+94	copied-type	airflow-core/src/airflow/ui/openapi-gen/requests/core/OpenAPI.ts	providers/edge3/src/airflow/providers/edge3/plugins/www/openapi-gen/requests/core/OpenAPI.ts
+95	copied-type	airflow-core/src/airflow/api_fastapi/core_api/datamodels/monitor.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py
+96	copied-type	providers/elasticsearch/src/airflow/providers/elasticsearch/log/es_response.py	providers/opensearch/src/airflow/providers/opensearch/log/os_response.py
+97	copied-type	airflow-core/src/airflow/api_fastapi/core_api/datamodels/dag_versions.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py
+98	copied-type	airflow-core/src/airflow/api_fastapi/core_api/datamodels/dag_versions.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py
+99	copied-type	airflow-core/src/airflow/api_fastapi/core_api/datamodels/providers.py	airflow-ctl/src/airflowctl/api/datamodels/generated.py

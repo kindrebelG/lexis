@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "team.resolver.ts:26 imports GqlAdminGuard, ordinary NestJS guard reuse."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "user.service.ts:628-636 counts team roles with TeamAccessRole, team logic inside the user service."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "rest/index.ts:28 and rest-request-response/original-request import each other's versioned schemas."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "pubsub/topicsDefs.ts:5-31 is an intentional typed topic registry and PubSubService is ordinary injected infrastructure."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "common/src/helpers imports services, components and modules while they import helpers."
+ },
+ {
+  "id": 5,
+  "label": "true-useful",
+  "note": "common/src/services imports components, composables and modules while those use the services."
+ },
+ {
+  "id": 6,
+  "label": "true-useful",
+  "note": "kernel/src/relay/v/1.ts:130,315 redeclares AuthType, MediaType and RelayError from the relay plugin's guest-js."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "EmbedOption is redeclared in six share components (CreateModal.vue:116, Modal.vue:81)."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "sh-admin and common are separate apps sharing only small boilerplate utility types (modules/tippy.ts:10, composables/stream.ts:133)."
+ },
+ {
+  "id": 9,
+  "label": "true-useful",
+  "note": "agent and desktop webview/mod.rs differ only in two doc-comment lines."
+ },
+ {
+  "id": 10,
+  "label": "true-useful",
+  "note": "The two GenerateModal.vue files share most template and script, differing mainly in access/infra naming and a scope note."
+ },
+ {
+  "id": 11,
+  "label": "true-idle",
+  "note": "MediaType is a small MIME enum and one of the three copies is the generated dist-js/index.d.ts."
+ },
+ {
+  "id": 12,
+  "label": "true-useful",
+  "note": "GQLResponseEvent is declared in both helpers/graphql/connection.ts:56 and services/gql-tab-connection.service.ts:74, both in use."
+ },
+ {
+  "id": 13,
+  "label": "true-useful",
+  "note": "cli and common digest.ts duplicate DigestAuthParams and the algorithm, already differing in the reqBody default."
+ },
+ {
+  "id": 14,
+  "label": "true-useful",
+  "note": "RunQueryOptions at connection.ts:44 and gql-tab-connection.service.ts:143 has drifted."
+ },
+ {
+  "id": 15,
+  "label": "true-useful",
+  "note": "components/gql and components/graphql TypeLink.vue differ only in comments and whitespace."
+ },
+ {
+  "id": 16,
+  "label": "true-useful",
+  "note": "The two SchemaSearch.vue SearchResult types differ only by parentField/parentTypeName."
+ },
+ {
+  "id": 17,
+  "label": "true-useful",
+  "note": "agent and desktop webview/error.rs are identical."
+ },
+ {
+  "id": 18,
+  "label": "true-useful",
+  "note": "DocumentationItem is redeclared in documentation/Content.vue:83 and pages/view/_id/_version.vue:109."
+ },
+ {
+  "id": 19,
+  "label": "true-useful",
+  "note": "The three kernel/relay.ts files are identical."
+ },
+ {
+  "id": 20,
+  "label": "true-idle",
+  "note": "composables/update-check.ts has a comment above line 74 declaring the mirrored UpdateEvent deliberate."
+ },
+ {
+  "id": 21,
+  "label": "true-idle",
+  "note": "The rollup configs are Tauri plugin scaffolding."
+ },
+ {
+  "id": 22,
+  "label": "true-useful",
+  "note": "common/meta.ts duplicates selfhost-web/meta.ts, which selfhost-web/vite.config.ts:2 is what imports."
+ },
+ {
+  "id": 23,
+  "label": "true-useful",
+  "note": "common/helpers/graphql/eq.ts repeats data/src/utils/eq.ts."
+ }
+]

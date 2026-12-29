@@ -1,0 +1,280 @@
+[
+ {
+  "id": 6,
+  "kind": "written-twice",
+  "subject": "MeetingGroupProposalEntityTypeConfiguration",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "src/Modules/Administration/Infrastructure/Domain/MeetingGroupProposals/MeetingGroupProposalEntityTypeConfiguration.cs",
+    "text": "`City`, `Code`, `Configure`, `CountryCode`, `Date`, `DateTime` and 19 more"
+   },
+   {
+    "line": 9,
+    "path": "src/Modules/Meetings/Infrastructure/Domain/MeetingGroupProposals/MeetingGroupProposalEntityTypeConfiguration.cs",
+    "text": "has also `MemberId`, lacks `Code`, `Date`, `MeetingGroupProposalDecision`, `RejectReason` and 1 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 7,
+  "kind": "written-twice",
+  "subject": "AuthenticationModule",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "src/Modules/Administration/Infrastructure/Configuration/Authentication/AuthenticationModule.cs",
+    "text": "`As`, `Autofac`, `ContainerBuilder`, `IUserContext`, `InstancePerLifetimeScope`, `Load` and 4 more"
+   },
+   {
+    "line": 7,
+    "path": "src/Modules/Meetings/Infrastructure/Configuration/Authentication/AuthenticationModule.cs",
+    "text": "has also `IMemberContext`, `MemberContext`, lacks `IUserContext`, `UserContext`"
+   },
+   {
+    "line": 6,
+    "path": "src/Modules/Payments/Infrastructure/Configuration/Authentication/AuthenticationModule.cs",
+    "text": "has also `IPayerContext`, `PayerContext`, lacks `IUserContext`, `UserContext`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 8,
+  "kind": "written-twice",
+  "subject": "UnitOfWorkCommandHandlerDecorator",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "src/Modules/Payments/Infrastructure/Configuration/Processing/UnitOfWorkCommandHandlerDecorator.cs",
+    "text": "`CancellationToken`, `CommitAsync`, `Guid`, `Handle`, `ICommand`, `ICommandHandler` and 13 more"
+   },
+   {
+    "line": 5,
+    "path": "src/BuildingBlocks/Infrastructure/DomainEventsDispatching/UnitOfWorkCommandHandlerDecorator.cs",
+    "text": "has also `IRequest`, `IRequestHandler`, lacks `Guid`, `ICommand`, `ICommandHandler`, `Id` and 2 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 9,
+  "kind": "written-twice",
+  "subject": "AcceptMeetingGroupProposalCommandHandler",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "src/Modules/Administration/Application/MeetingGroupProposals/AcceptMeetingGroupProposal/AcceptMeetingGroupProposalCommandHandler.cs",
+    "text": "`Accept`, `AcceptMeetingGroupProposalCommand`, `AcceptMeetingGroupProposalCommandHandler`, `CancellationToken`, `GetByIdAsync`, `Handle` and 12 more"
+   },
+   {
+    "line": 6,
+    "path": "src/Modules/Meetings/Application/MeetingGroupProposals/AcceptMeetingGroupProposal/AcceptMeetingGroupProposalCommandHandler.cs",
+    "text": "lacks `IUserContext`, `UserId`, `_userContext`, `userContext`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 10,
+  "kind": "written-twice",
+  "subject": "InboxMessageDto",
+  "says": "is written down in 5 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "src/Modules/Administration/Infrastructure/Configuration/Processing/Inbox/InboxMessageDto.cs",
+    "text": "`Data`, `Guid`, `Id`, `Type`"
+   },
+   {
+    "line": 3,
+    "path": "src/Modules/Meetings/Infrastructure/Configuration/Processing/Inbox/InboxMessageDto.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 3,
+    "path": "src/Modules/Payments/Infrastructure/Configuration/Processing/Inbox/InboxMessageDto.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 3,
+    "path": "src/Modules/Registrations/Infrastructure/Configuration/Processing/Inbox/InboxMessageDto.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 3,
+    "path": "src/Modules/UserAccess/Infrastructure/Configuration/Processing/Inbox/InboxMessageDto.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 11,
+  "kind": "written-twice",
+  "subject": "OutboxMessageDto",
+  "says": "is written down in 5 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "src/Modules/Administration/Infrastructure/Configuration/Processing/Outbox/OutboxMessageDto.cs",
+    "text": "`Data`, `Guid`, `Id`, `Type`"
+   },
+   {
+    "line": 3,
+    "path": "src/Modules/Meetings/Infrastructure/Configuration/Processing/Outbox/OutboxMessageDto.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 3,
+    "path": "src/Modules/Payments/Infrastructure/Configuration/Processing/Outbox/OutboxMessageDto.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 3,
+    "path": "src/Modules/Registrations/Infrastructure/Configuration/Processing/Outbox/OutboxMessageDto.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 3,
+    "path": "src/Modules/UserAccess/Infrastructure/Configuration/Processing/Outbox/OutboxMessageDto.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 12,
+  "kind": "written-twice",
+  "subject": "MemberRepository",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "src/Modules/Administration/Infrastructure/Domain/Members/MemberRepository.cs",
+    "text": "`AddAsync`, `AdministrationContext`, `FirstOrDefaultAsync`, `GetByIdAsync`, `IMemberRepository`, `Id` and 9 more"
+   },
+   {
+    "line": 6,
+    "path": "src/Modules/Meetings/Infrastructure/Domain/Members/MemberRepository.cs",
+    "text": "has also `MeetingsContext`, `_meetingsContext`, lacks `AdministrationContext`, `_administrationContext`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 13,
+  "kind": "written-twice",
+  "subject": "MeetingGroupProposalDto",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "src/Modules/Administration/Application/MeetingGroupProposals/GetMeetingGroupProposal/MeetingGroupProposalDto.cs",
+    "text": "`DateTime`, `DecisionCode`, `DecisionDate`, `DecisionRejectReason`, `DecisionUserId`, `Description` and 8 more"
+   },
+   {
+    "line": 3,
+    "path": "src/Modules/Meetings/Application/MeetingGroupProposals/GetMeetingGroupProposal/MeetingGroupProposalDto.cs",
+    "text": "lacks `DecisionCode`, `DecisionDate`, `DecisionRejectReason`, `DecisionUserId`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 16,
+  "kind": "written-twice",
+  "subject": "SystemClock",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "src/Modules/Meetings/Domain/SharedKernel/SystemClock.cs",
+    "text": "`DateTime`, `HasValue`, `Now`, `Reset`, `Set`, `UtcNow` and 3 more"
+   },
+   {
+    "line": 3,
+    "path": "src/Modules/Payments/Domain/SeedWork/SystemClock.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 21,
+  "kind": "written-twice",
+  "subject": "MeetingGroupProposalAcceptedNotification",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "src/Modules/Administration/Application/MeetingGroupProposals/AcceptMeetingGroupProposal/MeetingGroupProposalAcceptedNotification.cs",
+    "text": "`DomainNotificationBase`, `Guid`, `JsonConstructor`, `MeetingGroupProposalAcceptedDomainEvent`, `MeetingGroupProposalAcceptedNotification`, `domainEvent` and 1 more"
+   },
+   {
+    "line": 6,
+    "path": "src/Modules/Meetings/Application/MeetingGroupProposals/AcceptMeetingGroupProposal/MeetingGroupProposalAcceptedNotification.cs",
+    "text": "lacks `JsonConstructor`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 26,
+  "kind": "written-twice",
+  "subject": "MeetingGroupProposalAcceptedDomainEvent",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "src/Modules/Administration/Domain/MeetingGroupProposals/Events/MeetingGroupProposalAcceptedDomainEvent.cs",
+    "text": "`DomainEventBase`, `MeetingGroupProposalAcceptedDomainEvent`, `MeetingGroupProposalId`, `meetingGroupProposalId`"
+   },
+   {
+    "line": 5,
+    "path": "src/Modules/Meetings/Domain/MeetingGroupProposals/Events/MeetingGroupProposalAcceptedDomainEvent.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 31,
+  "kind": "copied-directory",
+  "subject": "src/Modules/Administration, src/Modules/Meetings and 3 more",
+  "says": "5 directories hold nearly the same files: `Application/MeetingGroupProposals/GetMeetingGroupProposal/Ge`, `Application/Members/CreateMember/CreateMemberCommand.cs`, `Application/Members/CreateMember/CreateMemberCommandHandler.`, `Domain/Members/Member.cs` and 32 more",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "src/Modules/Administration/Application/MeetingGroupProposals/GetMeetingGroupProposal/GetMeetingGroupProposalQueryHandler.cs",
+    "text": "src/Modules/Administration/ has 35 of them"
+   },
+   {
+    "line": 1,
+    "path": "src/Modules/Meetings/Application/MeetingGroupProposals/GetMeetingGroupProposal/GetMeetingGroupProposalQueryHandler.cs",
+    "text": "src/Modules/Meetings/ has 36 of them"
+   },
+   {
+    "line": 1,
+    "path": "src/Modules/Payments/Infrastructure/Configuration/AllConstructorFinder.cs",
+    "text": "src/Modules/Payments/ has 28 of them"
+   },
+   {
+    "line": 1,
+    "path": "src/Modules/Registrations/Infrastructure/Configuration/AllConstructorFinder.cs",
+    "text": "src/Modules/Registrations/ has 30 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "1 more directories"
+   }
+  ],
+  "action": "If they are kept as snapshots, leave them out with an `.ignore` file: every number here counts them too. If all are in use, make them one."
+ }
+]

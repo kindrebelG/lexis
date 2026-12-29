@@ -1,0 +1,101 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "src/Entity/ and src/Repository/",
+  "says": "use each other: 18 links from src/Repository/ to src/Entity/, at least 12 back",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "src/Entity/Annotation.php",
+    "text": "uses `AnnotationRepository` of src/Repository/AnnotationRepository.php"
+   },
+   {
+    "line": 12,
+    "path": "src/Entity/Api/Client.php",
+    "text": "uses `ClientRepository` of src/Repository/Api/ClientRepository.php"
+   },
+   {
+    "line": 10,
+    "path": "src/Entity/Config.php",
+    "text": "uses `ConfigRepository` of src/Repository/ConfigRepository.php"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "src/Entity/ and src/Helper/",
+  "says": "use each other: 15 links from src/Helper/ to src/Entity/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "src/Entity/Annotation.php",
+    "text": "uses `EntityTimestampsTrait` of src/Helper/EntityTimestampsTrait.php, as do 3 other files of src/Entity/"
+   },
+   {
+    "line": 16,
+    "path": "src/Entity/Entry.php",
+    "text": "uses `UrlHasher` of src/Helper/UrlHasher.php"
+   }
+  ],
+  "action": "Consider src/Helper/EntityTimestampsTrait.php for src/Entity/: 1 link from src/Entity/ to src/Helper/ would be left. Tried on the links only."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "src/Import/",
+  "says": "is used by src/Controller/ (19 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "src/Import/ImportCompilerPass.php",
+    "text": "uses `ImportController` of src/Controller/Import/ImportController.php"
+   }
+  ],
+  "action": "Hand these to src/Import/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "src/Entity/",
+  "says": "is used by src/Helper/ (15 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 16,
+    "path": "src/Entity/Entry.php",
+    "text": "uses `UrlHasher` of src/Helper/UrlHasher.php"
+   }
+  ],
+  "action": "Move src/Helper/UrlHasher.php out of src/Helper/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "src/Helper/",
+  "says": "is used by src/Controller/ (7 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "src/Helper/EntriesList.php",
+    "text": "uses `EntryController` of src/Controller/EntryController.php"
+   }
+  ],
+  "action": "Hand these to src/Helper/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "src/Helper/",
+  "says": "is used by src/Import/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "src/Helper/FeedFetcher.php",
+    "text": "uses `FeedsImport` of src/Import/FeedsImport.php"
+   }
+  ],
+  "action": "Hand these to src/Helper/ from outside, or move what it takes below both."
+ }
+]

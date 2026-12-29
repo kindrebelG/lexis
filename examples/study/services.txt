@@ -1,0 +1,102 @@
+# Vocabulary of the synthetic services. One context per line:
+#   name | capability | nouns (the first two are its core) | verbs
+# `dev` services may be looked at while tuning; `held` ones may not.
+
+@ dev market | An online shop: sells goods, takes payment and ships parcels to customers.
+shared customer order account store region
+billing | invoices customers and collects or refunds payment | invoice payment refund charge receipt ledger tax balance installment surcharge | charge settle refund reconcile waive
+catalog | describes the goods on sale and groups them for browsing | product category brand variant attribute gallery description assortment bundle size | publish retire describe categorize feature
+shipping | packs parcels and follows them to the door | parcel shipment courier warehouse pallet route delivery dock weight customs | dispatch pack track deliver reroute
+loyalty | rewards returning customers with points and tiers | reward point tier voucher membership streak perk campaign referral badge | earn redeem upgrade expire grant
+support | answers complaints and questions from customers | ticket complaint agent conversation escalation satisfaction apology transcript queue macro | escalate assign resolve reopen apologize
+returns | takes goods back and decides what happens to them | return inspection defect restock label warranty disposal exchange claim grade | inspect accept reject restock dispose
+pricing | sets prices and discounts for goods | price discount markup promotion margin coupon currency quote threshold competitor | discount reprice quote match approve
+fraud | spots suspicious purchases and blocks them | risk suspicion chargeback velocity blacklist verification anomaly investigation alert device | flag investigate block verify clear
+
+@ dev clinic | A medical practice: books patients, treats them and claims the cost from insurers.
+shared patient doctor visit practice consent
+appointments | books and reschedules patient visits | appointment slot calendar waitlist reminder clinic reschedule availability room shift | book cancel remind reschedule confirm
+prescriptions | prescribes medicine and checks it is safe | prescription drug dosage allergy pharmacy interaction refill tablet substitution formulary | prescribe dispense renew substitute warn
+laboratory | takes samples and reports what was measured | specimen assay sample culture analyzer reagent blood panel abnormality technician | collect analyze culture report repeat
+insurance | claims the cost of care from insurers | claim insurer coverage deductible policy copay authorization denial reimbursement payer | submit appeal authorize adjudicate reimburse
+records | keeps the medical history of patients | diagnosis history symptom chart allergy note vaccination condition surgery referral | diagnose document amend summarize refer
+imaging | takes and reads scans of the body | scan radiology contrast lesion slice radiologist radiation tumor bone ultrasound | scan interpret annotate enhance compare
+wards | gives beds and nursing to admitted patients | bed ward nurse admission discharge transfer handover isolation meal occupancy | admit discharge transfer nurse isolate
+therapy | plans exercise and follows recovery | therapy exercise recovery mobility injury pain stretch posture goal therapist | stretch strengthen progress rehabilitate assess
+
+@ dev freight | A carrier: moves cargo by sea and road, clears it and keeps the fleet running.
+shared cargo carrier port contract voyage
+booking | sells cargo space on voyages | reservation capacity rate shipper quotation allotment tariff overbooking deposit sailing | reserve quote allot confirm overbook
+customs | declares cargo at the border and pays duty | declaration duty border broker seizure exemption origin embargo quarantine officer | declare clear seize exempt inspect
+fleet | keeps vehicles on the road | truck trailer engine mileage tire maintenance fuel mechanic inspection breakdown | repair refuel service tow retire
+crew | rosters sailors and drivers | sailor roster captain certificate rest wage cabin driver qualification leave | roster relieve certify pay board
+yard | stacks and moves containers on land | container crane stack berth gate bay forklift lane chassis reefer | stack lift berth shuffle stow
+hazard | handles dangerous goods | hazard explosive toxin spill placard segregation flammable corrosive emergency permit | segregate contain evacuate label permit
+settlement | charges for freight and pays claims for damage | freight invoice demurrage damage claim adjuster liability salvage surcharge payout | bill settle compensate dispute salvage
+tracking | tells where cargo is and when it arrives | position arrival delay beacon milestone departure weather forecast detour geofence | locate predict notify divert estimate
+
+@ held library | A public library: lends books, buys them and runs events for readers.
+shared reader book branch librarian card
+lending | lends books and takes them back | loan borrower overdue renewal fine checkout reservation shelf copy courtesy | lend renew return fine recall
+acquisition | buys new books within a budget | purchase publisher budget vendor donation selection subscription approval fund bookseller | purchase select approve donate allocate
+cataloguing | describes books so they can be found | author edition subject genre isbn title translation classification series abstract | catalogue classify translate index attribute
+events | runs readings and workshops | event workshop speaker audience registration venue storytelling seat festival poster | host invite register seat publicize
+preservation | repairs and protects old books | manuscript binding humidity mold restoration archive parchment conservator fragility vault | restore bind preserve digitize store
+interlibrary | borrows books from other libraries | partner request consortium lender parcel transit agreement quota reciprocity courier | request ship negotiate reciprocate forward
+literacy | teaches people to read | tutor lesson learner literacy alphabet progress homework fluency grammar pupil | teach practise tutor encourage evaluate
+rooms | hires out study rooms | room booking projector key occupancy cleaning noise deposit furniture capacity | hire unlock clean furnish vacate
+
+@ held airline | An airline: sells seats, flies passengers and looks after their bags.
+shared passenger flight airport crew journey
+ticketing | sells seats and changes tickets | ticket fare seat itinerary cabin upgrade stopover reissue penalty voucher | ticket reissue upgrade refund hold
+baggage | carries bags and finds lost ones | baggage suitcase carousel allowance tag loss stroller overweight trolley claim | tag load trace return weigh
+operations | decides which aircraft flies when | aircraft gate runway departure turnaround delay slot diversion hangar rotation | depart divert delay rotate taxi
+catering | feeds passengers on board | meal menu galley beverage tray diet chef snack portion spoilage | cook serve load plate discard
+safety | trains crew and reports incidents | incident drill evacuation checklist hazard turbulence report oxygen lesson compliance | drill report evacuate audit investigate
+maintenance | keeps aircraft fit to fly | engine wing defect part mechanic overhaul corrosion rivet airworthiness hydraulic | overhaul replace inspect ground lubricate
+lounge | looks after premium passengers | lounge guest shower concierge invitation comfort newspaper spa member privilege | welcome admit pamper invite escort
+revenue | sets fares to fill seats | demand yield forecast bucket season elasticity competitor overbooking market occupancy | forecast price optimize overbook open
+
+@ held estate | A farm estate: grows crops, raises animals and sells what it makes.
+shared farm season field worker harvest
+crops | plants and harvests fields | seed soil crop irrigation fertilizer pest rotation yield tractor furrow | plant irrigate fertilize harvest plough
+livestock | raises and breeds animals | cattle herd calf pasture feed breeding vaccine sheep barn milk | graze breed feed milk shear
+winery | turns grapes into wine | grape barrel vintage fermentation cellar bottle tasting cork acidity vineyard | ferment bottle taste age press
+machinery | hires and repairs farm machines | tractor plow blade rental operator hydraulic attachment breakdown fuel lubricant | rent repair attach operate sharpen
+market | sells produce at stalls and to shops | stall produce buyer basket price freshness auction crate wholesaler haggle | sell auction weigh haggle bundle
+labour | hires seasonal workers and pays them | contract wage picker lodging overtime shift permit foreman payroll bonus | hire pay lodge schedule dismiss
+subsidy | applies for public farm support | subsidy application grant inspector acreage eligibility ministry deadline penalty evidence | apply prove certify appeal comply
+tourism | hosts guests on the farm | guest cottage tour breakfast hike campfire review horse picnic host | host tour ride entertain welcome
+
+@ recheck school | A school: teaches pupils, grades their work and runs the building.
+shared pupil teacher parent class term
+timetable | plans who teaches what and when | timetable period classroom subject slot substitute break clash bell weekday | plan swap substitute shorten announce
+grading | grades exams and reports to parents | exam mark grade essay rubric transcript resit certificate appeal average | grade resit certify moderate weigh
+enrolment | admits pupils and moves them between classes | enrolment applicant sibling district waiting intake transfer interview form quota | enrol admit interview transfer decline
+canteen | cooks and sells lunches | canteen lunch recipe allergen vegetable tray kitchen portion menu cook | cook serve peel order clean
+discipline | follows up absence and trouble | absence detention excuse warning truancy conduct mentor bullying hearing lateness | excuse warn detain mediate suspend
+excursions | takes classes on trips | excursion coach hostel guide museum luggage consent itinerary campsite picnic | travel book guide pack camp
+nursing | looks after pupils who fall ill | nurse fever bandage injury inhaler vaccine medicine scrape headache bruise | bandage treat vaccinate comfort isolate
+caretaking | keeps the building in order | boiler roof plumbing janitor window broom lamp playground gutter lock | mend sweep heat paint lock
+
+@ recheck theatre | A theatre: stages plays, sells seats and keeps the house.
+shared audience stage performance season director
+casting | finds actors for roles | actor audition role understudy agent script headshot callback chorus ensemble | audition cast recall reject praise
+rehearsal | prepares a play | rehearsal scene cue choreography prompter blocking dialogue tempo gesture monologue | rehearse prompt correct repeat stage
+wardrobe | makes and mends costumes | costume wig fabric seam tailor zipper shoe hat laundry corset | sew fit wash dye hem
+lighting | lights the stage | spotlight dimmer lamp filter shadow rig beam fog strobe backdrop | dim illuminate hang aim fade
+boxoffice | sells seats and subscriptions | seat ticket subscriber balcony row discount queue gift refund box | sell seat refund upgrade waitlist
+foyer | runs the bar and the cloakroom | cloakroom coat bar champagne interval programme usher snack umbrella tip | usher pour hang greet tidy
+touring | takes plays to other towns | tour truck town hotel venue crate haulage fee border convoy | tour load haul unpack negotiate
+sponsorship | finds money for the house | sponsor donation gala patron pledge endowment logo dinner foundation tax | pledge donate thank invite solicit
+
+@ recheck recycling | A recycling plant: collects waste, sorts it and sells what can be used again.
+shared material tonne depot shift household
+collection | collects waste from streets | bin truck street crew round litter kerb compost overflow holiday | collect empty skip compact miss
+sorting | separates materials | conveyor magnet sieve plastic paper glass operator contamination bale optic | sort sieve separate bale reject
+furnace | burns what cannot be used | furnace ash smoke chimney steam turbine flame slag boiler heat | burn ignite cool filter shovel
+trading | sells sorted materials | buyer price market bale contract quality auction broker cargo futures | sell bid hedge price deliver
+hazardous | takes in dangerous waste | battery asbestos solvent acid paint drum glove seal poison leak | neutralize seal quarantine label incinerate
+permits | reports to the authorities | permit emission threshold inspector regulation audit fine measurement statute deadline | report measure renew comply appeal
+education | teaches people to sort | school visit leaflet workshop quiz mascot volunteer campaign poster pledge | teach visit persuade print volunteer
+repairs | keeps the plant running | bearing belt grease motor spare mechanic wear weld outage gearbox | weld grease replace align overhaul

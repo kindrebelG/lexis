@@ -1,0 +1,22 @@
+identity and access: Accounts and users: registration, sign in (password, passkey, two factor, magic link, SSO), sessions, API keys, OAuth connections, profile and personal preferences.
+billing: Stripe checkout, subscriptions, lifetime access, the full-access offer and the paywall.
+vaults: The vault as container: its lifecycle, settings, dashboard, attached files, trash and statistics.
+contacts and relationships: People in a vault: names, categories, relationships, family tree, duplicates and merge, smart lists, contact list views and share links.
+groups: Households and teams: memberships, roles, group notes and files.
+templates and custom records: The configurable information model: templates, versioned structures, sections, fields, value lists, entity types, entities and template changes.
+life events: Life event categories and types, and the timeline of what happened to people.
+reminders and keep in touch: Reminders, their occurrences and calendars, contact rhythms and the keep-in-touch board.
+notifications: Channels (email, SMS, Telegram), preferences, quiet hours, delivery and digests.
+possessions: What the account owns: types, tags, conditions, locations, transactions, loans, valuations, insurance, maintenance and provenance.
+knowledge: Folders of notes and lists with their own search.
+marketplace: Published listings and versions, their installation and moderation.
+device sync (DAV and vCard): CardDAV/CalDAV backends and vCard reading and writing.
+account transfer: Account export and import, including from Monica 4.
+search: Cross-record search and the search index.
+support desk: Support requests, replies, drafts, attachments and issue links, for users and administrators.
+changelog: Product changelog entries, votes, comments and their moderation.
+testimonials: Submitting, moderating and publishing testimonials.
+agent feedback: Feedback reports from assistants and their triage by administrators.
+activity history: User action logs, record of emails sent and their delivery, and MCP/API call history.
+instance administration: Administrators, accounts overview, feature flags, instance settings and the preview list.
+public documentation: The documentation portal, API and MCP docs, OpenAPI document and API changelog.

@@ -1,0 +1,22 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "operations.rs is a catch-all of admin bootstrap, dependency lookup, naming rules, tag updates and index conversion (crates/db/src/database/operations.rs:34,148,203,558)."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "The types are the argument and return DTOs of the one DbProvider trait in the same file (crates/db/src/provider.rs:192)."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "The file is mostly the DbProvider facade forwarding to per-domain submodules (crates/db/src/database/mod.rs:205), and the 'network' evidence is only download counters."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "The metrics handler merely calls cache_counts() on the storage objects to report them (crates/kellnr/src/routes/metrics_routes.rs:32)."
+ }
+]

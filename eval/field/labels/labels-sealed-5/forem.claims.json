@@ -1,0 +1,353 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "app/ and config/",
+  "says": "use each other: 113 links from app/ to config/, at least 24 back",
+  "exhibits": [
+   {
+    "line": 19,
+    "path": "config/initializers/ahoy.rb",
+    "text": "uses `General` of app/models/settings/general.rb, as do 2 other files of config/"
+   },
+   {
+    "line": 85,
+    "path": "config/routes.rb",
+    "text": "uses `ApiConstraints` of app/lib/api_constraints.rb, as does 1 other file of config/"
+   },
+   {
+    "line": 25,
+    "path": "config/initializers/honeybadger.rb",
+    "text": "uses `LimitReached`, `RateLimitChecker` of app/services/rate_limit_checker.rb, as does 1 other file of config/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "app/ and lib/",
+  "says": "use each other: 73 links from lib/ to app/, at least 19 back",
+  "exhibits": [
+   {
+    "line": 639,
+    "path": "app/controllers/application_controller.rb",
+    "text": "uses `MemoryFirstCache` of lib/memory_first_cache.rb, as do 14 other files of app/"
+   },
+   {
+    "line": 40,
+    "path": "app/controllers/admin/settings/general_settings_controller.rb",
+    "text": "uses `Country` of lib/ISO3166/country.rb, as do 3 other files of app/"
+   }
+  ],
+  "action": "Consider lib/memory_first_cache.rb for app/: 4 links from app/ to lib/ would be left. Tried on the links only."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "config/ and lib/",
+  "says": "use each other: 12 links from config/ to lib/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 34,
+    "path": "lib/data_update_scripts/20200901085230_remove_draft_articles_with_duplicate_canonical_url.rb",
+    "text": "uses `ForemStatsClient` of config/initializers/datadog.rb, as do 2 other files of lib/"
+   },
+   {
+    "line": 9,
+    "path": "lib/omni_auth/strategies/forem.rb",
+    "text": "uses `ApplicationConfig` of config/initializers/0_application_config.rb, as does 1 other file of lib/"
+   }
+  ],
+  "action": "Consider config/initializers/0_application_config.rb, config/initializers/datadog.rb for lib/: nothing in lib/ would use config/ any more. Tried on the links only."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "app/javascript/utilities/",
+  "says": "is used by app/javascript/packs/ (105 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "app/javascript/utilities/billboardInteractivity.jsx",
+    "text": "uses `executeBBScripts`, `observeBillboards` of app/javascript/packs/billboardAfterRenderActions.js"
+   },
+   {
+    "line": 2,
+    "path": "app/javascript/utilities/dragAndUpload.js",
+    "text": "uses `validateFileInputs` of app/javascript/packs/validateFileInputs.js"
+   }
+  ],
+  "action": "Hand these to app/javascript/utilities/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "app/javascript/crayons/",
+  "says": "is used by app/javascript/article-form/ (24 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "app/javascript/crayons/MarkdownToolbar/MarkdownToolbar.jsx",
+    "text": "uses `ImageUploader` of app/javascript/article-form/components/ImageUploader.jsx"
+   }
+  ],
+  "action": "Hand these to app/javascript/crayons/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "app/javascript/utilities/",
+  "says": "is used by app/javascript/article-form/ (12 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "app/javascript/utilities/dragAndUpload.js",
+    "text": "uses `actions` of app/javascript/article-form/actions.js"
+   }
+  ],
+  "action": "Hand these to app/javascript/utilities/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 6,
+  "kind": "hub",
+  "subject": "app/models/",
+  "says": "goes both ways with 11 directories beside it: 402 links in, 214 out",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "app/models/settings/general.rb",
+    "text": "`General` is taken by 7 of them"
+   },
+   {
+    "line": 2,
+    "path": "app/models/settings/community.rb",
+    "text": "`Community` is taken by 6 of them"
+   },
+   {
+    "line": 4,
+    "path": "app/models/organization_membership.rb",
+    "text": "`OrganizationMembership` is taken by 6 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/mailers/ reaches at least `app_domain` through `general`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/policies/ reaches at least `enable_video_upload`, `waiting_on_first_user` through `general`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/view_objects/ reaches at least `app_domain`, `main_social_image` through `general`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/liquid_tags/ reaches at least `app_domain`, `logo_png`, `original_logo`, `resized_logo` through `general`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/lib/ reaches at least `IMAGE_PLACEHOLDER`, `algolia_api_key`, `algolia_application_id`, `algolia_search_enabled`, `app_domain` and 3 more through `general`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `General`, and have app/models/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 7,
+  "kind": "hub",
+  "subject": "app/services/",
+  "says": "goes both ways with 8 directories beside it: 425 links in, 93 out",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "app/services/feature_flag.rb",
+    "text": "`Actor` is taken by 5 of them"
+   },
+   {
+    "line": 12,
+    "path": "app/services/feed_events/bulk_upsert.rb",
+    "text": "`BulkUpsert` is taken by 3 of them"
+   },
+   {
+    "line": 2,
+    "path": "app/services/ai/embedding.rb",
+    "text": "`Embedding` is taken by 3 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/controllers/ reaches at least `new` through `actor`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/lib/ reaches at least `new` through `actor`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `Actor`, and have app/services/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 8,
+  "kind": "written-twice",
+  "subject": "app/controllers/api/v0/, app/controllers/api/v1/",
+  "says": "declare 11 of the same concepts, each for itself; 4 have begun to differ",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "app/controllers/api/v1/badge_achievements_controller.rb",
+    "text": "`BadgeAchievementsController`: has also `authenticate`, lacks `authenticate_with_api_key_or_current_user`, `skip_csrf_unless_cookie_authenticated`"
+   },
+   {
+    "line": 3,
+    "path": "app/controllers/api/v1/badges_controller.rb",
+    "text": "`BadgesController`: has also `authenticate`, lacks `authenticate_with_api_key_or_current_user`, `skip_csrf_unless_cookie_authenticated`"
+   },
+   {
+    "line": 3,
+    "path": "app/controllers/api/v1/comments_controller.rb",
+    "text": "`CommentsController`: has also `authenticate_with_api_key`, lacks `authenticate`, `skip_before_action`, `verify_authenticity_token`"
+   },
+   {
+    "line": 3,
+    "path": "app/controllers/api/v1/listings_controller.rb",
+    "text": "`ListingsController`: lacks `skip_before_action`, `verify_authenticity_token`"
+   },
+   {
+    "line": 3,
+    "path": "app/controllers/api/v1/analytics_controller.rb",
+    "text": "`AnalyticsController`: the same names"
+   },
+   {
+    "line": 3,
+    "path": "app/controllers/api/v1/followers_controller.rb",
+    "text": "`FollowersController`: the same names"
+   },
+   {
+    "line": 3,
+    "path": "app/controllers/api/v1/follows_controller.rb",
+    "text": "`FollowsController`: the same names"
+   },
+   {
+    "line": 3,
+    "path": "app/controllers/api/v1/podcast_episodes_controller.rb",
+    "text": "`PodcastEpisodesController`: the same names"
+   },
+   {
+    "line": 3,
+    "path": "app/controllers/api/v1/subforems_controller.rb",
+    "text": "`SubforemsController`: the same names"
+   },
+   {
+    "line": 3,
+    "path": "app/controllers/api/v1/trends_controller.rb",
+    "text": "`TrendsController`: the same names"
+   },
+   {
+    "line": 3,
+    "path": "app/controllers/api/v1/videos_controller.rb",
+    "text": "`VideosController`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 9,
+  "kind": "written-twice",
+  "subject": "RequestRedirectsController",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "app/controllers/admin/request_redirects_controller.rb",
+    "text": "`Admin`, `ApplicationController`, `RequestRedirect`, `admin_request_redirects_path`, `before_action`, `create` and 30 more"
+   },
+   {
+    "line": 1,
+    "path": "app/controllers/api/v1/admin/request_redirects_controller.rb",
+    "text": "has also `Api`, `BaseController`, `V1`, `created` and 10 more, lacks `ApplicationController`, `admin_request_redirects_path`, `edit`, `notice` and 1 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 10,
+  "kind": "written-twice",
+  "subject": "AddTrustedRole",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "app/services/subforem_moderators/add_trusted_role.rb",
+    "text": "`Bot`, `General`, `Mailchimp`, `NotifyMailer`, `Settings`, `add_role` and 18 more"
+   },
+   {
+    "line": 2,
+    "path": "app/services/tag_moderators/add_trusted_role.rb",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 11,
+  "kind": "written-twice",
+  "subject": "UpdateWorker",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "app/workers/notification_subscriptions/update_worker.rb",
+    "text": "`Article`, `InvalidNotifiableForUpdate`, `Job`, `NotificationSubscriptions`, `Sidekiq`, `Update` and 16 more"
+   },
+   {
+    "line": 2,
+    "path": "app/workers/notifications/update_worker.rb",
+    "text": "has also `Comment`, `Notifications`, `action`, lacks `NotificationSubscriptions`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 12,
+  "kind": "leak",
+  "subject": "app/services/moderator/merge_user.rb",
+  "says": "deals with storage itself; names that say so were found in none of the 5 other business files in app/services/moderator/",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "app/services/moderator/merge_user.rb",
+    "text": "business: `ManageActivityAndRoles`, `MergeUser`, `admin`, `delete_user_id`, `keep_user` and 134 more"
+   },
+   {
+    "line": 34,
+    "path": "app/services/moderator/merge_user.rb",
+    "text": "storage: `transaction`, `refresh_deduplicated_caches`, `EdgeCache`, `SQL`, `delete_sql` and 9 more"
+   }
+  ],
+  "action": "Move what deals with storage out of app/services/moderator/, and hand this file the result."
+ },
+ {
+  "id": 13,
+  "kind": "leak",
+  "subject": "app/javascript/article-form/articleForm.jsx",
+  "says": "deals with storage itself; names that say so were found in 1 of the 38 other business files in app/javascript/article-form/",
+  "exhibits": [
+   {
+    "line": 52,
+    "path": "app/javascript/article-form/articleForm.jsx",
+    "text": "business: `ArticleForm`, `els`, `removeChild`, `postscribe`, `addEventListener` and 52 more"
+   },
+   {
+    "line": 50,
+    "path": "app/javascript/article-form/articleForm.jsx",
+    "text": "storage: `LOCAL_STORAGE_SAVE_DEBOUNCE_MS`, `draftStorage`, `cached_tag_list`, `persisted`, `cache` and 1 more"
+   }
+  ],
+  "action": "Move what deals with storage out of app/javascript/article-form/, and hand this file the result."
+ }
+]

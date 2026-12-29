@@ -1,0 +1,599 @@
+{
+ "repo": "fineract",
+ "summary": "Apache Fineract is a core-banking platform: clients and groups, loan, savings and share products and accounts, and the general ledger behind them. It is a Gradle multi-module modular monolith in which fineract-core and fineract-command are the shared base, feature modules (loan, progressive-loan, working-capital-loan, savings, accounting, charge, etc.) sit above, and fineract-provider is the application that wires everything and still holds much feature code. Inside features the layering is api -> handler -> service -> domain, with hand-written SQL read services beside JPA write paths. Gradle enforces module direction, but Java packages are split across modules, so package-level boundaries are much looser than the build suggests (the project's own architecture chapter says the same).",
+ "layers": [
+  [
+   "fineract-provider"
+  ],
+  [
+   "fineract-working-capital-loan",
+   "fineract-progressive-loan",
+   "fineract-investor",
+   "fineract-loan-origination"
+  ],
+  [
+   "fineract-loan",
+   "fineract-savings",
+   "fineract-shares",
+   "fineract-account-transfer",
+   "fineract-branch"
+  ],
+  [
+   "fineract-accounting",
+   "fineract-charge",
+   "fineract-tax",
+   "fineract-rates",
+   "fineract-fund",
+   "fineract-document",
+   "fineract-cob"
+  ],
+  [
+   "fineract-core",
+   "fineract-security"
+  ],
+  [
+   "fineract-command",
+   "fineract-validation"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "loan",
+   "paths": [
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/loanaccount/",
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/",
+    "fineract-progressive-loan-embeddable-schedule-generator/src/main/java/org/apache/fineract/portfolio/loanaccount/",
+    "fineract-progressive-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/loanaccount/",
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/",
+    "fineract-progressive-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/loanproduct/",
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/interestpauses/",
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/repaymentwithpostdatedchecks/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/repaymentwithpostdatedchecks/",
+    "fineract-progressive-loan/src/main/java/org/apache/fineract/portfolio/configuration/",
+    "fineract-progressive-loan/src/main/java/org/apache/fineract/portfolio/util/",
+    "fineract-loan/src/main/java/org/apache/fineract/cob/"
+   ],
+   "about": "Loan products and accounts: lifecycle, repayment schedules (cumulative and progressive), transaction allocation, loan close-of-business steps",
+   "basis": "documented"
+  },
+  {
+   "name": "delinquency",
+   "paths": [
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/delinquency/",
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/delinquency/",
+    "fineract-progressive-loan/src/main/java/org/apache/fineract/portfolio/delinquency/"
+   ],
+   "about": "Delinquency ranges, buckets, actions and tagging",
+   "basis": "directory"
+  },
+  {
+   "name": "working-capital-loan",
+   "paths": [
+    "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/",
+    "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloanproduct/",
+    "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloanbreach/",
+    "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloannearbreach/",
+    "fineract-working-capital-loan/src/main/java/org/apache/fineract/cob/",
+    "fineract-working-capital-loan/src/main/java/org/apache/fineract/batch/"
+   ],
+   "about": "Working-capital loan product and account, with its own COB, breach and delinquency handling",
+   "basis": "directory"
+  },
+  {
+   "name": "loan-origination",
+   "paths": [
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/loanorigination/",
+    "fineract-loan-origination/src/main/java/org/apache/fineract/portfolio/loanorigination/"
+   ],
+   "about": "Loan originators and their link to loans and events",
+   "basis": "directory"
+  },
+  {
+   "name": "investor",
+   "paths": [
+    "fineract-investor/src/main/java/org/apache/fineract/investor/"
+   ],
+   "about": "Sale and buy-back of loans to external asset owners",
+   "basis": "directory"
+  },
+  {
+   "name": "savings",
+   "paths": [
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/savings/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/savings/",
+    "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/",
+    "fineract-savings/src/main/java/org/apache/fineract/portfolio/interestratechart/",
+    "fineract-provider/src/main/java/org/apache/fineract/cob/savings/",
+    "fineract-savings/src/main/java/org/apache/fineract/cob/"
+   ],
+   "about": "Savings, fixed and recurring deposit products and accounts, interest charts",
+   "basis": "documented"
+  },
+  {
+   "name": "shares",
+   "paths": [
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/shareaccounts/",
+    "fineract-shares/src/main/java/org/apache/fineract/portfolio/shareaccounts/",
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/shareproducts/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/shareproducts/",
+    "fineract-shares/src/main/java/org/apache/fineract/portfolio/shareproducts/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/accounts/",
+    "fineract-shares/src/main/java/org/apache/fineract/portfolio/accounts/",
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/products/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/products/"
+   ],
+   "about": "Share products, share accounts and dividends",
+   "basis": "directory"
+  },
+  {
+   "name": "accounting",
+   "paths": [
+    "fineract-accounting/src/main/java/org/apache/fineract/accounting/",
+    "fineract-core/src/main/java/org/apache/fineract/accounting/",
+    "fineract-loan/src/main/java/org/apache/fineract/accounting/",
+    "fineract-provider/src/main/java/org/apache/fineract/accounting/"
+   ],
+   "about": "Chart of accounts, journal entries, product-to-GL mapping, closures, accruals, provisioning entries",
+   "basis": "documented"
+  },
+  {
+   "name": "client",
+   "paths": [
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/client/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/client/",
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/address/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/address/"
+   ],
+   "about": "Client records, identifiers, family members, addresses, client charges",
+   "basis": "documented"
+  },
+  {
+   "name": "group",
+   "paths": [
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/group/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/group/",
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/collectionsheet/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/collectionsheet/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/meeting/",
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/calendar/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/calendar/"
+   ],
+   "about": "Groups and centres, meetings, calendars, collection sheets",
+   "basis": "my own reading"
+  },
+  {
+   "name": "charge-tax-rates",
+   "paths": [
+    "fineract-charge/src/main/java/org/apache/fineract/portfolio/charge/",
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/charge/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/charge/",
+    "fineract-savings/src/main/java/org/apache/fineract/portfolio/charge/",
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/tax/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/tax/",
+    "fineract-tax/src/main/java/org/apache/fineract/portfolio/tax/",
+    "fineract-rates/src/main/java/org/apache/fineract/portfolio/floatingrates/",
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/rate/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/rate/"
+   ],
+   "about": "Charge, tax and rate definitions shared by products",
+   "basis": "directory"
+  },
+  {
+   "name": "fund",
+   "paths": [
+    "fineract-fund/src/main/java/org/apache/fineract/portfolio/fund/"
+   ],
+   "about": "Funding sources",
+   "basis": "directory"
+  },
+  {
+   "name": "payments-transfers",
+   "paths": [
+    "fineract-account-transfer/src/main/java/org/apache/fineract/portfolio/account/",
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/account/",
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/account/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/account/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/transfer/",
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/paymentdetail/",
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/paymenttype/"
+   ],
+   "about": "Account-to-account transfers, standing instructions, client transfers, payment types",
+   "basis": "my own reading"
+  },
+  {
+   "name": "collateral",
+   "paths": [
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/collateral/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/collateral/",
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/collateralmanagement/",
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/collateralmanagement/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/collateralmanagement/"
+   ],
+   "about": "Loan collateral (old and new models)",
+   "basis": "directory"
+  },
+  {
+   "name": "note",
+   "paths": [
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/note/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/note/"
+   ],
+   "about": "Notes on entities",
+   "basis": "directory"
+  },
+  {
+   "name": "portfolio-queries",
+   "paths": [
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/search/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/search/",
+    "fineract-core/src/main/java/org/apache/fineract/portfolio/accountdetails/",
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/accountdetails/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/accountdetails/",
+    "fineract-savings/src/main/java/org/apache/fineract/portfolio/accountdetails/",
+    "fineract-shares/src/main/java/org/apache/fineract/portfolio/accountdetails/"
+   ],
+   "about": "Cross-entity search and client/group account summaries",
+   "basis": "my own reading"
+  },
+  {
+   "name": "organisation",
+   "paths": [
+    "fineract-branch/src/main/java/org/apache/fineract/organisation/",
+    "fineract-core/src/main/java/org/apache/fineract/organisation/",
+    "fineract-loan/src/main/java/org/apache/fineract/organisation/",
+    "fineract-provider/src/main/java/org/apache/fineract/organisation/"
+   ],
+   "about": "Offices, staff, tellers, holidays, working days, currencies, provisioning criteria",
+   "basis": "documented"
+  },
+  {
+   "name": "user-administration",
+   "paths": [
+    "fineract-core/src/main/java/org/apache/fineract/useradministration/",
+    "fineract-provider/src/main/java/org/apache/fineract/useradministration/"
+   ],
+   "about": "Users, roles, permissions, password policy",
+   "basis": "directory"
+  },
+  {
+   "name": "interoperation",
+   "paths": [
+    "fineract-core/src/main/java/org/apache/fineract/interoperation/",
+    "fineract-provider/src/main/java/org/apache/fineract/interoperation/",
+    "fineract-savings/src/main/java/org/apache/fineract/interoperation/"
+   ],
+   "about": "Mojaloop-style interoperability API over savings",
+   "basis": "directory"
+  },
+  {
+   "name": "surveys-templates",
+   "paths": [
+    "fineract-provider/src/main/java/org/apache/fineract/spm/",
+    "fineract-provider/src/main/java/org/apache/fineract/template/",
+    "fineract-provider/src/main/java/org/apache/fineract/adhocquery/",
+    "fineract-provider/src/main/java/org/apache/fineract/infrastructure/survey/"
+   ],
+   "about": "Surveys/scorecards, document templates, ad hoc queries",
+   "basis": "my own reading"
+  },
+  {
+   "name": "datatables-reporting",
+   "paths": [
+    "fineract-core/src/main/java/org/apache/fineract/infrastructure/dataqueries/",
+    "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/",
+    "fineract-report/src/main/java/org/apache/fineract/infrastructure/report/",
+    "fineract-provider/src/main/java/org/apache/fineract/infrastructure/reportmailingjob/",
+    "fineract-provider/src/main/java/org/apache/fineract/infrastructure/s3/"
+   ],
+   "about": "User-defined datatables, stored reports and report mailing",
+   "basis": "my own reading"
+  },
+  {
+   "name": "campaigns-messaging",
+   "paths": [
+    "fineract-provider/src/main/java/org/apache/fineract/infrastructure/campaigns/",
+    "fineract-provider/src/main/java/org/apache/fineract/infrastructure/sms/",
+    "fineract-provider/src/main/java/org/apache/fineract/infrastructure/gcm/",
+    "fineract-core/src/main/java/org/apache/fineract/notification/",
+    "fineract-provider/src/main/java/org/apache/fineract/notification/"
+   ],
+   "about": "SMS and email campaigns, push and in-app notifications",
+   "basis": "my own reading"
+  },
+  {
+   "name": "credit-bureau",
+   "paths": [
+    "fineract-provider/src/main/java/org/apache/fineract/infrastructure/creditbureau/"
+   ],
+   "about": "Credit bureau integration",
+   "basis": "directory"
+  },
+  {
+   "name": "documents",
+   "paths": [
+    "fineract-core/src/main/java/org/apache/fineract/infrastructure/documentmanagement/",
+    "fineract-document/src/main/java/org/apache/fineract/infrastructure/documentmanagement/",
+    "fineract-document/src/main/java/org/apache/fineract/infrastructure/contentstore/"
+   ],
+   "about": "Documents, images and their storage",
+   "basis": "documented"
+  },
+  {
+   "name": "bulk-import",
+   "paths": [
+    "fineract-core/src/main/java/org/apache/fineract/infrastructure/bulkimport/",
+    "fineract-provider/src/main/java/org/apache/fineract/infrastructure/bulkimport/",
+    "fineract-shares/src/main/java/org/apache/fineract/infrastructure/bulkimport/"
+   ],
+   "about": "Excel template import and export",
+   "basis": "directory"
+  },
+  {
+   "name": "hooks",
+   "paths": [
+    "fineract-core/src/main/java/org/apache/fineract/infrastructure/hooks/",
+    "fineract-provider/src/main/java/org/apache/fineract/infrastructure/hooks/"
+   ],
+   "about": "Outbound webhooks",
+   "basis": "directory"
+  }
+ ],
+ "shared": [
+  "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/",
+  "fineract-loan/src/main/java/org/apache/fineract/infrastructure/core/",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/core/",
+  "fineract-core/src/main/java/org/apache/fineract/infrastructure/security/",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/security/",
+  "fineract-security/src/main/java/org/apache/fineract/infrastructure/security/",
+  "fineract-accounting/src/main/java/org/apache/fineract/infrastructure/event/",
+  "fineract-core/src/main/java/org/apache/fineract/infrastructure/event/",
+  "fineract-document/src/main/java/org/apache/fineract/infrastructure/event/",
+  "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/event/",
+  "fineract-shares/src/main/java/org/apache/fineract/infrastructure/event/",
+  "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/event/",
+  "fineract-core/src/main/java/org/apache/fineract/infrastructure/jobs/",
+  "fineract-loan/src/main/java/org/apache/fineract/infrastructure/jobs/",
+  "fineract-progressive-loan/src/main/java/org/apache/fineract/infrastructure/jobs/",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/jobs/",
+  "fineract-working-capital-loan/src/main/java/org/apache/fineract/infrastructure/jobs/",
+  "fineract-core/src/main/java/org/apache/fineract/infrastructure/springbatch/",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/springbatch/",
+  "fineract-core/src/main/java/org/apache/fineract/infrastructure/cache/",
+  "fineract-core/src/main/java/org/apache/fineract/infrastructure/configuration/",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/configuration/",
+  "fineract-core/src/main/java/org/apache/fineract/infrastructure/businessdate/",
+  "fineract-core/src/main/java/org/apache/fineract/infrastructure/instancemode/",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/instancemode/",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/openapi/",
+  "fineract-core/src/main/java/org/apache/fineract/infrastructure/codes/",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/codes/",
+  "fineract-core/src/main/java/org/apache/fineract/infrastructure/entityaccess/",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/entityaccess/",
+  "fineract-core/src/main/java/org/apache/fineract/infrastructure/accountnumberformat/",
+  "fineract-provider/src/main/java/org/apache/fineract/infrastructure/accountnumberformat/",
+  "fineract-core/src/main/java/org/apache/fineract/commands/",
+  "fineract-provider/src/main/java/org/apache/fineract/commands/",
+  "fineract-core/src/main/java/org/apache/fineract/batch/",
+  "fineract-provider/src/main/java/org/apache/fineract/batch/",
+  "fineract-core/src/main/java/org/apache/fineract/portfolio/common/",
+  "fineract-provider/src/main/java/org/apache/fineract/portfolio/common/",
+  "fineract-core/src/main/java/org/apache/fineract/util/",
+  "fineract-cob/",
+  "fineract-command/",
+  "fineract-command-jdbc/",
+  "fineract-command-audit/",
+  "fineract-command-async/",
+  "fineract-command-disruptor/",
+  "fineract-command-idempotency/",
+  "fineract-validation/",
+  "fineract-querydsl-gradle-plugin/",
+  "fineract-provider/src/main/java/org/apache/fineract/cob/listener/",
+  "fineract-provider/src/main/java/org/apache/fineract/cob/service/"
+ ],
+ "findings": [
+  {
+   "kind": "hub",
+   "where": [
+    "fineract-core/src/main/java/org/apache/fineract/commands/service/CommandWrapperBuilder.java"
+   ],
+   "says": "One class in fineract-core has 430 builder methods naming every feature's write actions and imports constants from client, savings and user administration, so every new endpoint in any module edits this file. The typed fineract-command pipeline is meant to replace it but the legacy style still dominates.",
+   "evidence": [
+    "fineract-core/src/main/java/org/apache/fineract/commands/service/CommandWrapperBuilder.java:250 class CommandWrapperBuilder (3958-line file)",
+    "fineract-core/src/main/java/org/apache/fineract/commands/service/CommandWrapperBuilder.java:606 createLoanProduct()",
+    "fineract-core/src/main/java/org/apache/fineract/commands/service/CommandWrapperBuilder.java:622 createWorkingCapitalLoanProduct()",
+    "fineract-core/src/main/java/org/apache/fineract/commands/service/CommandWrapperBuilder.java:246 imports ClientApiConstants from portfolio.client",
+    "AGENTS.md:18 write requests are being moved off the legacy pipeline, which is still far more common"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "fineract-progressive-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/AdvancedPaymentScheduleTransactionProcessor.java"
+   ],
+   "says": "The progressive transaction processor (5238 lines, ~170 methods) holds repayment allocation, chargeback, refunds, charge-off, interest pause, re-amortization, re-ageing and capitalized income. Each transaction family is a candidate for its own handler behind the existing dispatch.",
+   "evidence": [
+    "fineract-progressive-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/AdvancedPaymentScheduleTransactionProcessor.java:144 class extends AbstractLoanRepaymentScheduleTransactionProcessor",
+    "fineract-progressive-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/AdvancedPaymentScheduleTransactionProcessor.java:619 switch dispatching every transaction type",
+    "fineract-progressive-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/AdvancedPaymentScheduleTransactionProcessor.java:798 handleReAmortization",
+    "fineract-progressive-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/AdvancedPaymentScheduleTransactionProcessor.java:2301 handleChargeOff",
+    "fineract-progressive-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/impl/AdvancedPaymentScheduleTransactionProcessor.java:3763 handleReAge"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/domain/SavingsAccount.java"
+   ],
+   "says": "The SavingsAccount JPA entity parses API commands, builds API validation errors and runs balance, lifecycle and interest rules in one 3670-line class.",
+   "evidence": [
+    "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/domain/SavingsAccount.java:135 class SavingsAccount extends AbstractAuditable...",
+    "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/domain/SavingsAccount.java:1459 modifyApplication(JsonCommand, ...)",
+    "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/domain/SavingsAccount.java:2107 approveApplication(AppUser, JsonCommand)",
+    "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/domain/SavingsAccount.java:1405 constructs DataValidatorBuilder inside balance check"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableSchemaServiceImpl.java"
+   ],
+   "says": "Datatable administration builds and runs DDL, deletes permission and configuration rows with raw SQL, and applies domain validation in one service.",
+   "evidence": [
+    "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableSchemaServiceImpl.java:101 class DatatableSchemaServiceImpl",
+    "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableSchemaServiceImpl.java:216 assembles CREATE TABLE by string appends",
+    "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableSchemaServiceImpl.java:178 DELETE FROM m_permission",
+    "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableSchemaServiceImpl.java:383 throws domain rule exception amid ALTER TABLE assembly",
+    "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableSchemaServiceImpl.java:401 executes the DDL"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/serialization/DatatableCommandFromApiJsonDeserializer.java",
+    "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/serialization/",
+    "fineract-core/src/main/java/org/apache/fineract/infrastructure/dataqueries/"
+   ],
+   "says": "The datatable feature's request parser and validator sits in the infrastructure/core kernel and depends on dataqueries constants and EntityTables; its users found are all in the dataqueries module code. It should move to infrastructure/dataqueries.",
+   "evidence": [
+    "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/serialization/DatatableCommandFromApiJsonDeserializer.java:30 imports dataqueries DataTableApiConstant",
+    "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/serialization/DatatableCommandFromApiJsonDeserializer.java:79 imports dataqueries EntityTables",
+    "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/serialization/DatatableCommandFromApiJsonDeserializer.java:84 class DatatableCommandFromApiJsonDeserializer",
+    "fineract-provider/src/main/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableSchemaServiceImpl.java:119 injects it; the other users are also in infrastructure/dataqueries"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/",
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/"
+   ],
+   "says": "loanproduct and loanaccount import each other heavily (about 110 and 260 imports): product configuration enums live under loanaccount.domain while product data classes reference Loan and LoanCharge.",
+   "evidence": [
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/domain/LoanProduct.java:63 imports loanaccount.domain.LoanBuyDownFeeCalculationType",
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/domain/LoanProduct.java:69 imports loanaccount.domain.LoanChargeOffBehaviour",
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/data/LoanOverdueDTO.java:23 imports Loan",
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/api/LoanProductsApiResource.java:93 imports LoanApiConstants"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/",
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/",
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/delinquency/"
+   ],
+   "says": "Working-capital loan is a second loan stack: it borrows the term loan's LoanStatus and transaction-type enums but has its own delinquency action parsing, COB steps and balance handling. The shared loan vocabulary and pause/reschedule rules have no home of their own.",
+   "evidence": [
+    "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/service/WorkingCapitalLoanWritePlatformServiceImpl.java:71 imports loanaccount.domain.LoanStatus",
+    "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/service/WorkingCapitalLoanWritePlatformServiceImpl.java:73 imports LoanTransactionType",
+    "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/validator/WorkingCapitalLoanDelinquencyActionParseAndValidator.java:59 parallel of the loan validator (504 lines)",
+    "fineract-loan/src/main/java/org/apache/fineract/portfolio/delinquency/validator/DelinquencyActionParseAndValidator.java:47 term-loan version"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/service/WorkingCapitalLoanWritePlatformServiceImpl.java"
+   ],
+   "says": "One 2100-line write service covers approval, disbursal, discount fees, repayments, adjustments, chargebacks, credit balance refunds, payment-rate changes and balance bookkeeping.",
+   "evidence": [
+    "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/service/WorkingCapitalLoanWritePlatformServiceImpl.java:147 approveApplication",
+    "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/service/WorkingCapitalLoanWritePlatformServiceImpl.java:538 makeDiscountFee",
+    "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/service/WorkingCapitalLoanWritePlatformServiceImpl.java:1436 chargebackTransaction",
+    "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/service/WorkingCapitalLoanWritePlatformServiceImpl.java:1873 updateBalanceOnDisburse"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "fineract-accounting/src/main/java/org/apache/fineract/accounting/",
+    "fineract-provider/src/main/java/org/apache/fineract/accounting/",
+    "fineract-loan/src/main/java/org/apache/fineract/accounting/",
+    "fineract-core/src/main/java/org/apache/fineract/accounting/"
+   ],
+   "says": "Accounting is split over four modules, and product-to-GL mapping is spelled both producttoaccountmapping and productaccountmapping, with interfaces and implementations on different sides. Most posting rules (the loan, savings and share processors) still sit in fineract-provider.",
+   "evidence": [
+    "fineract-accounting/src/main/java/org/apache/fineract/accounting/producttoaccountmapping/service/ProductToGLAccountMappingWritePlatformService.java:24 interface side, imports DepositAccountType",
+    "fineract-provider/src/main/java/org/apache/fineract/accounting/productaccountmapping/service/ProductToGLAccountMappingWritePlatformServiceImpl.java:45 implementation side under a differently named package",
+    "fineract-provider/src/main/java/org/apache/fineract/accounting/journalentry/service/CashBasedAccountingProcessorForLoan.java:52 createJournalEntriesForLoan in provider"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "fineract-provider/src/main/java/org/apache/fineract/organisation/staff/service/StaffReadServiceImpl.java",
+    "fineract-provider/src/main/java/org/apache/fineract/organisation/teller/service/TellerManagementReadPlatformServiceImpl.java"
+   ],
+   "says": "Organisation, which loans and savings build on, reads loan and savings tables directly in hand-written SQL; the project's own boundary chapter counts that as a violation.",
+   "evidence": [
+    "fineract-provider/src/main/java/org/apache/fineract/organisation/staff/service/StaffReadServiceImpl.java:263 left outer join m_loan",
+    "fineract-provider/src/main/java/org/apache/fineract/organisation/staff/service/StaffReadServiceImpl.java:264 left outer join m_savings_account",
+    "fineract-provider/src/main/java/org/apache/fineract/organisation/teller/service/TellerManagementReadPlatformServiceImpl.java:458 left join m_loan",
+    "fineract-doc/src/docs/en/chapters/architecture/cross-feature-boundary-violations.adoc:24 section defining violations"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/calendar/",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/loanaccount/"
+   ],
+   "says": "The calendar (meeting schedule) service calls back into the loan write service to apply meeting-date changes, while loans depend on calendars. A listener or port owned by calendar would break the cycle.",
+   "evidence": [
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/calendar/service/CalendarWritePlatformServiceJpaRepositoryImpl.java:71 imports LoanWritePlatformService",
+    "fineract-provider/src/main/java/org/apache/fineract/portfolio/calendar/service/CalendarWritePlatformServiceJpaRepositoryImpl.java:328 loanWritePlatformService.applyMeetingDateChanges(...)"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "fineract-core/src/main/java/org/apache/fineract/portfolio/",
+   "why": "Core holds entities, constants and contracts for many features under their own package names; the architecture chapter names fineract-core as the shared layer that features may depend on."
+  },
+  {
+   "where": "fineract-loan/src/main/java/org/apache/fineract/infrastructure/event/",
+   "why": "Package-level mutual use between event and loanaccount, but concrete loan events live in the loan module while the event framework is in core, so the module arrow is loan -> core."
+  },
+  {
+   "where": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/core/config/SecurityConfig.java",
+   "why": "infrastructure/core importing the COB filters looks backwards, but this is the application's filter-chain composition root in the provider module (lines 40-45, 157-171)."
+  },
+  {
+   "where": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/",
+   "why": "Many similarly named processors are deliberate allocation strategies over one abstract base, selected by product configuration."
+  },
+  {
+   "where": "fineract-working-capital-loan/src/main/java/org/apache/fineract/cob/workingcapitalloan/",
+   "why": "Parallel to the loan COB classes, but the lock, unlock and partition pieces extend shared fineract-cob templates (ApplyCommonLockTasklet, CommonPartitioner), so the duplication is thin wiring."
+  },
+  {
+   "where": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/handler/",
+   "why": "Dozens of near-identical one-class-per-action command handlers are the pipeline's intended adapter shape, not logic to merge."
+  }
+ ]
+}

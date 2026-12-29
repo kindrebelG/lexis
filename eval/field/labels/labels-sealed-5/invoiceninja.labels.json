@@ -1,0 +1,142 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "Both directions are real imports (app/Utils/AppLink.php:15, CustomMessage.php:15-17), so the two directories are not layered."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "Laravel Castable wiring by design: app/DataMapper/ClientSync.php:42 returns its cast class and the cast imports the DTO."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "Tax rules and settings in DataMapper use Models that use DataMapper back (app/DataMapper/Tax/BaseRule.php:15-21), though the 'takes only' list omits Invoice (BaseRule.php:17,236)."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "Active-record models instantiate the calculators that read those models (app/Models/Credit.php:22,31; app/Helpers/Invoice/InvoiceSum.php:15-20)."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "Standards and the Storecove gateway depend on each other (app/Services/EDocument/Standards/Peppol.php:32-34; Gateway/Storecove/StorecoveAdapter.php:18,126)."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "What DataMapper takes from Utils is leaf helpers and a hashing trait (app/DataMapper/CompanySettings.php:16-17), so the cycle is only at directory level."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "One tiny Fractal serializer used by a broadcast trait (app/Utils/Traits/Invoice/Broadcasting/DefaultResourceBroadcast.php:46)."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "A health check sending the test mailable is ordinary wiring (app/Utils/SystemHealth.php:359)."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "A gateway controller calling its payment driver's page service is the normal direction (app/Http/Controllers/Gateways/GoCardlessController.php:32)."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "Eloquent models firing domain events is standard Laravel (app/Models/Invoice.php:729-747)."
+ },
+ {
+  "id": 10,
+  "label": "true-useful",
+  "note": "Models run mail jobs, PDF rendering and webhooks themselves (app/Models/BaseModel.php:255,316; app/Models/Account.php:575)."
+ },
+ {
+  "id": 11,
+  "label": "true-idle",
+  "note": "Utility traits dispatching upload and tax jobs is ordinary wiring (app/Utils/Traits/Uploadable.php:25,31)."
+ },
+ {
+  "id": 12,
+  "label": "true-useful",
+  "note": "Models compose and send specific mails, including quota and token alerts (app/Models/Account.php:570,608)."
+ },
+ {
+  "id": 13,
+  "label": "true-idle",
+  "note": "The standard Laravel filter scope type-hinting its filter base class (app/Models/Filterable.php:27)."
+ },
+ {
+  "id": 14,
+  "label": "true-useful",
+  "note": "Client and Task models construct a concrete currency converter that itself queries a model (app/Models/Client.php:1020,1029; app/Libraries/Currency/Conversion/CurrencyApi.php:26)."
+ },
+ {
+  "id": 15,
+  "label": "true-idle",
+  "note": "A Laravel service layer that is widely used and uses much is by design, with Email dispatched as a job from callers (app/Jobs/Expense/VendorExpenseNotify.php:101)."
+ },
+ {
+  "id": 16,
+  "label": "true-useful",
+  "note": "Three near-copies have drifted, e.g. Credit's createBlankContact returns nothing though its result is assigned (app/Services/Credit/CreateInvitations.php:71,115)."
+ },
+ {
+  "id": 17,
+  "label": "true-useful",
+  "note": "Harvest and Pancake importers copy open/read/header helpers that have diverged in trimming (app/Import/Pancake/CsvImporter.php:138-215)."
+ },
+ {
+  "id": 18,
+  "label": "true-useful",
+  "note": "Client and vendor portal controllers copy download logic and have drifted (app/Http/Controllers/VendorPortal/DocumentController.php:80 publicDownload, unlike the ClientPortal one)."
+ },
+ {
+  "id": 19,
+  "label": "true-useful",
+  "note": "Quote and Invoice SendEmail are parallel copies, and only Invoice honours the passed contact (app/Services/Invoice/SendEmail.php:26; app/Services/Quote/SendEmail.php:26)."
+ },
+ {
+  "id": 20,
+  "label": "true-useful",
+  "note": "The same class AuthorizeAuthorizeCard is copied and has diverged (resources/js/clients/payments/authorize-credit-card-payment.js:13)."
+ },
+ {
+  "id": 21,
+  "label": "true-idle",
+  "note": "Per-source import enums intentionally list different entities (app/Import/Harvest/Entity.php:17 vs Pancake/Entity.php:17)."
+ },
+ {
+  "id": 22,
+  "label": "true-useful",
+  "note": "Document access authorization is duplicated for client and vendor contacts (app/Http/Requests/Document/DownloadMultipleDocumentsRequest.php:20)."
+ },
+ {
+  "id": 23,
+  "label": "true-useful",
+  "note": "The two notifications are identical apart from namespace and a comment, and no other reference was found (app/Notifications/Ninja/NewAccountCreated.php:23)."
+ },
+ {
+  "id": 24,
+  "label": "true-useful",
+  "note": "GoCardless and Square requests are identical apart from namespace, including token-based tenant lookup (app/Http/Requests/Square/OAuthConnectRequest.php:20)."
+ },
+ {
+  "id": 25,
+  "label": "true-useful",
+  "note": "Portal document authorization is copied and has drifted, only the vendor one guarding a null contact (app/Http/Requests/VendorPortal/Documents/ShowDocumentRequest.php:34)."
+ },
+ {
+  "id": 26,
+  "label": "true-idle",
+  "note": "Per-source field mappings for different CSV formats are meant to differ (app/Import/Transformer/Zoho/ClientTransformer.php:22)."
+ },
+ {
+  "id": 27,
+  "label": "true-idle",
+  "note": "Per-source field mappings are meant to differ (app/Import/Transformer/Csv/VendorTransformer.php:21)."
+ }
+]

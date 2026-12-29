@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+zulip	reversed	0	found	corporate/models | corporate/models/plans.py :: corporate/models/plans.py
+zulip	reversed	1	found	corporate/models | corporate/models/plans.py :: corporate/models/plans.py
+zulip	reversed	2	found	corporate/models | corporate/models/plans.py :: corporate/models/plans.py
+zulip	reversed	3	found	zerver/models | zerver/models/users.py :: zerver/models/users.py
+zulip	reversed	4	found	zerver/models | zerver/models/messages.py :: zerver/models/messages.py
+zulip	reversed	5	missed	zerver/actions | zerver/actions/realm_emoji.py :: zerver/actions/realm_emoji.py
+zulip	tangle	0	found	zerver/actions | zerver/tornado :: zerver/tornado/django_api.py
+zulip	tangle	1	found	zerver/actions | zerver/tornado :: zerver/tornado/django_api.py
+zulip	tangle	2	found	zerver/actions | zerver/tornado :: zerver/tornado/django_api.py
+zulip	tangle	3	found	zerver/actions | zerver/tornado :: zerver/tornado/django_api.py
+zulip	tangle	4	found	zerver/actions | zerver/tornado :: zerver/tornado/django_api.py
+zulip	tangle	5	found	zerver/actions | zerver/tornado :: zerver/tornado/django_api.py
+zulip	leak	0	found	tools/triage_bot/assemble.py :: tools/triage_bot/assemble.py
+zulip	leak	1	missed	tools/setup/generate_integration_bots_avatars.py :: tools/setup/generate_integration_bots_avatars.py
+zulip	leak	2	found	web/src/billing/remote_billing_auth.ts :: web/src/billing/remote_billing_auth.ts
+zulip	leak	3	missed	tools/setup/generate_integration_bots_avatars.py :: tools/setup/generate_integration_bots_avatars.py
+zulip	leak	4	missed	tools/setup/generate_bots_integrations_static_files.py :: tools/setup/generate_bots_integrations_static_files.py
+zulip	leak	5	found	web/src/portico/legacy_landing_page.ts :: web/src/portico/legacy_landing_page.ts
+zulip	copied-type	0	missed	ZulipRedisKeyOfWrongFormatError :: zerver/webhooks/helloworld/redis_utils.py
+zulip	copied-type	1	missed	TimeZoneMissingError :: zerver/webhooks/buildbot/timestamp.py
+zulip	copied-type	2	found	AndNonZero :: tools/documentation_crawler/documentation_crawler/spiders/lookups.py
+zulip	copied-type	3	found	RealmReactivationStatus :: zerver/webhooks/slack_incoming/prereg_users.py
+zulip	copied-type	4	found	DisplayObject :: web/src/bundles/pm_list_data.ts
+zulip	copied-type	5	found	ZulipTemporaryFileUploadHandler :: zerver/worker/upload_handler.py
+zulip	copied-directory	0	found	analytics/management/commands_v2 :: analytics/management/commands_v2/__init__.py, analytics/management/commands_v2/check_analytics_state.py, analytics/management/commands_v2/clear_analytics_tables.py, analytics/management/commands_v2/clear_single_stat.py, analytics/management/commands_v2/populate_analytics_db.py, analytics/management/commands_v2/update_analytics_counts.py
+zulip	copied-directory	1	found	zerver/worker_v2 :: zerver/worker_v2/__init__.py, zerver/worker_v2/base.py, zerver/worker_v2/deferred_email_senders.py, zerver/worker_v2/deferred_work.py, zerver/worker_v2/deferred_work_high_latency.py, zerver/worker_v2/digest_emails.py, zerver/worker_v2/email_mirror.py, zerver/worker_v2/email_senders.py, zerver/worker_v2/email_senders_base.py, zerver/worker_v2/embed_links.py, zerver/worker_v2/emb
+zulip	copied-directory	2	found	zilencer/management/commands_v2 :: zilencer/management/commands_v2/__init__.py, zilencer/management/commands_v2/add_mock_conversation.py, zilencer/management/commands_v2/calculate_first_visible_message_id.py, zilencer/management/commands_v2/compare_messages.py, zilencer/management/commands_v2/downgrade_small_realms_behind_on_payments.py, zilencer/management/commands_v2/invoice_plans.py, zilencer/m
+zulip	copied-directory	3	found	zproject_v2 :: zproject_v2/__init__.py, zproject_v2/backends.py, zproject_v2/computed_settings.py, zproject_v2/config.py, zproject_v2/configured_settings.py, zproject_v2/default_settings.py, zproject_v2/dev_settings.py, zproject_v2/dev_urls.py, zproject_v2/email_backends.py, zproject_v2/prod_settings_template.py, zproject_v2/sentry.py, zproject_v2/settings.py, zproject_v2/settings_types.py, zproje
+zulip	copied-directory	4	found	zilencer/management/commands_v2 :: zilencer/management/commands_v2/__init__.py, zilencer/management/commands_v2/add_mock_conversation.py, zilencer/management/commands_v2/calculate_first_visible_message_id.py, zilencer/management/commands_v2/compare_messages.py, zilencer/management/commands_v2/downgrade_small_realms_behind_on_payments.py, zilencer/management/commands_v2/invoice_plans.py, zilencer/m
+zulip	copied-directory	5	found	zerver/views/development_v2 :: zerver/views/development_v2/__init__.py, zerver/views/development_v2/cache.py, zerver/views/development_v2/camo.py, zerver/views/development_v2/dev_login.py, zerver/views/development_v2/email_log.py, zerver/views/development_v2/help.py, zerver/views/development_v2/integrations.py, zerver/views/development_v2/registration.py, zerver/views/development_v2/showroom.py
+zulip	harmless	0	same	

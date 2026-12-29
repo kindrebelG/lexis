@@ -1,0 +1,3970 @@
+{
+  "claims": [
+    {
+      "action": "No small change settles this. Treat them as one module, or give what both need a place of its own.",
+      "exhibits": [
+        {
+          "line": 21,
+          "path": "rslib/src/media/mod.rs",
+          "text": "uses `HttpSyncClient` of rslib/src/sync/http_client/mod.rs"
+        },
+        {
+          "line": 22,
+          "path": "rslib/src/media/mod.rs",
+          "text": "uses `SyncAuth` of rslib/src/sync/login.rs"
+        },
+        {
+          "line": 23,
+          "path": "rslib/src/media/mod.rs",
+          "text": "uses `ChangeTracker` of rslib/src/sync/media/database/client/changetracker.rs"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 10 links from rslib/src/sync/ to rslib/src/media/, at least 7 back",
+      "subject": "rslib/src/media/ and rslib/src/sync/",
+      "weight": 7.0
+    },
+    {
+      "action": "Consider ts/routes/image-occlusion/tools/api.ts for ts/routes/image-occlusion/shapes/: 1 link from ts/routes/image-occlusion/tools/ to ts/routes/image-occlusion/shapes/ would be left. Tried on the links only.",
+      "exhibits": [
+        {
+          "line": 6,
+          "path": "ts/routes/image-occlusion/shapes/base.ts",
+          "text": "uses `SHAPE_MASK_COLOR` of ts/routes/image-occlusion/tools/lib.ts, as do 5 other files of ts/routes/image-occlusion/shapes/"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 7 links from ts/routes/image-occlusion/tools/ to ts/routes/image-occlusion/shapes/, at least 6 back",
+      "subject": "ts/routes/image-occlusion/shapes/ and ts/routes/image-occlusion/tools/",
+      "weight": 6.0
+    },
+    {
+      "action": "Hand these to rslib/src/scheduler/states/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 31,
+          "path": "rslib/src/scheduler/states/mod.rs",
+          "text": "uses `PreviewDelays` of rslib/src/scheduler/answering/mod.rs"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by rslib/src/scheduler/answering/ (29 links), but reaches back into it in at least 1 place",
+      "subject": "rslib/src/scheduler/states/",
+      "weight": 29.0
+    },
+    {
+      "action": "Hand these to rslib/src/error/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 9,
+          "path": "rslib/src/error/network.rs",
+          "text": "uses `SanityCheckCounts` of rslib/src/sync/collection/sanity.rs"
+        },
+        {
+          "line": 10,
+          "path": "rslib/src/error/network.rs",
+          "text": "uses `HttpError` of rslib/src/sync/error.rs"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by rslib/src/sync/ (14 links), but reaches back into it in at least 2 places",
+      "subject": "rslib/src/error/",
+      "weight": 7.0
+    },
+    {
+      "action": "Hand these to pylib/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 4,
+          "path": "pylib/rsbridge/lib.rs",
+          "text": "uses `Backend`, `init_backend` of rslib/src/backend/mod.rs"
+        },
+        {
+          "line": 6,
+          "path": "pylib/rsbridge/lib.rs",
+          "text": "uses `set_global_logger` of rslib/src/log.rs"
+        },
+        {
+          "line": 7,
+          "path": "pylib/rsbridge/lib.rs",
+          "text": "uses `SimpleServer` of rslib/src/sync/http_server/mod.rs"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by rslib/ (20 links), but reaches back into it in at least 3 places",
+      "subject": "pylib/",
+      "weight": 6.670000076293945
+    },
+    {
+      "action": "Hand these to rslib/src/collection/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 20,
+          "path": "rslib/src/collection/backup.rs",
+          "text": "uses `export_colpkg_from_data` of rslib/src/import_export/package/colpkg/export.rs"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by rslib/src/import_export/ (5 links), but reaches back into it in at least 1 place",
+      "subject": "rslib/src/collection/",
+      "weight": 5.0
+    },
+    {
+      "action": "Let each of them name the few things it needs of `SchedTimingToday`, and have rslib/src/scheduler/ hand them in. Start with the one that needs least.",
+      "exhibits": [
+        {
+          "line": 13,
+          "path": "rslib/src/scheduler/timing.rs",
+          "text": "`SchedTimingToday` is taken by 4 of them"
+        },
+        {
+          "line": 51,
+          "path": "rslib/src/scheduler/fsrs/params.rs",
+          "text": "`ignore_revlogs_before_ms_from_config` is taken by 3 of them"
+        },
+        {
+          "line": 59,
+          "path": "rslib/src/scheduler/fsrs/memory_state.rs",
+          "text": "`UpdateMemoryStateEntry` is taken by 2 of them"
+        }
+      ],
+      "kind": "hub",
+      "says": "goes both ways with 8 directories beside it: 25 links in, 56 out",
+      "subject": "rslib/src/scheduler/",
+      "weight": 8.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "document",
+        "width",
+        "height",
+        "color",
+        "border"
+      ],
+      "across": [],
+      "files": [
+        "ts/bundle_svelte.mjs",
+        "ts/bundle_ts.mjs",
+        "ts/lib/components/Absolute.svelte",
+        "ts/lib/components/Badge.svelte",
+        "ts/lib/components/ButtonGroup.svelte",
+        "ts/lib/components/ButtonGroupItem.svelte",
+        "ts/lib/components/ButtonToolbar.svelte",
+        "ts/lib/components/CheckBox.svelte",
+        "ts/lib/components/Col.svelte",
+        "ts/lib/components/Collapsible.svelte",
+        "ts/lib/components/ConfigInput.svelte",
+        "ts/lib/components/Container.svelte",
+        "ts/lib/components/DropdownDivider.svelte",
+        "ts/lib/components/DropdownItem.svelte",
+        "ts/lib/components/DynamicallySlottable.svelte",
+        "ts/lib/components/EnumSelector.svelte",
+        "ts/lib/components/EnumSelectorRow.svelte",
+        "ts/lib/components/FloatingArrow.svelte",
+        "ts/lib/components/Icon.svelte",
+        "ts/lib/components/IconButton.svelte",
+        "ts/lib/components/IconConstrain.svelte",
+        "ts/lib/components/Item.svelte",
+        "ts/lib/components/Label.svelte",
+        "ts/lib/components/LabelButton.svelte",
+        "ts/lib/components/Modal.svelte",
+        "ts/lib/components/Popover.svelte",
+        "ts/lib/components/Portal.svelte",
+        "ts/lib/components/RenderChildren.svelte",
+        "ts/lib/components/Row.svelte",
+        "ts/lib/components/ScrollArea.svelte",
+        "ts/lib/components/Select.svelte",
+        "ts/lib/components/SelectOption.svelte",
+        "ts/lib/components/SettingTitle.svelte",
+        "ts/lib/components/Shortcut.svelte",
+        "ts/lib/components/Spacer.svelte",
+        "ts/lib/components/StickyContainer.svelte",
+        "ts/lib/components/Switch.svelte",
+        "ts/lib/components/SwitchRow.svelte",
+        "ts/lib/components/TitledContainer.svelte",
+        "ts/lib/components/VirtualTable.svelte",
+        "ts/lib/components/WithContext.svelte",
+        "ts/lib/components/WithFloating.svelte",
+        "ts/lib/components/WithOverlay.svelte",
+        "ts/lib/components/WithState.svelte",
+        "ts/lib/components/WithTooltip.svelte",
+        "ts/lib/components/context-keys.ts",
+        "ts/lib/components/helpers.ts",
+        "ts/lib/components/icons.ts",
+        "ts/lib/components/resizable.ts",
+        "ts/lib/components/types.ts",
+        "ts/lib/context-menu/ContextMenu.svelte",
+        "ts/lib/context-menu/Item.svelte",
+        "ts/lib/context-menu/index.ts",
+        "ts/lib/context-menu/types.ts",
+        "ts/lib/domlib/content-editable.ts",
+        "ts/lib/domlib/find-above.ts",
+        "ts/lib/domlib/index.ts",
+        "ts/lib/domlib/location/document.ts",
+        "ts/lib/domlib/location/index.ts",
+        "ts/lib/domlib/location/location.ts",
+        "ts/lib/domlib/location/node.ts",
+        "ts/lib/domlib/location/range.ts",
+        "ts/lib/domlib/location/selection.ts",
+        "ts/lib/domlib/move-nodes.ts",
+        "ts/lib/domlib/place-caret.ts",
+        "ts/lib/domlib/surround/apply/format.ts",
+        "ts/lib/domlib/surround/apply/index.ts",
+        "ts/lib/domlib/surround/flat-range.ts",
+        "ts/lib/domlib/surround/index.ts",
+        "ts/lib/domlib/surround/match-type.ts",
+        "ts/lib/domlib/surround/split-text.ts",
+        "ts/lib/domlib/surround/surround-format.ts",
+        "ts/lib/domlib/surround/surround.ts",
+        "ts/lib/domlib/surround/test-utils.ts",
+        "ts/lib/domlib/surround/tree/block-node.ts",
+        "ts/lib/domlib/surround/tree/element-node.ts",
+        "ts/lib/domlib/surround/tree/formatting-node.ts",
+        "ts/lib/domlib/surround/tree/index.ts",
+        "ts/lib/domlib/surround/tree/tree-node.ts",
+        "ts/lib/editable/ContentEditable.svelte",
+        "ts/lib/editable/Mathjax.svelte",
+        "ts/lib/editable/change-timer.ts",
+        "ts/lib/editable/content-editable.ts",
+        "ts/lib/editable/cooldown-timer.ts",
+        "ts/lib/editable/decorated.ts",
+        "ts/lib/editable/frame-element.ts",
+        "ts/lib/editable/frame-handle.ts",
+        "ts/lib/editable/index.ts",
+        "ts/lib/editable/mathjax-element.svelte.ts",
+        "ts/lib/editable/mathjax.ts",
+        "ts/lib/html-filter/element.ts",
+        "ts/lib/html-filter/helpers.ts",
+        "ts/lib/html-filter/index.ts",
+        "ts/lib/html-filter/node.ts",
+        "ts/lib/html-filter/styling.ts",
+        "ts/lib/sveltelib/action-list.ts",
+        "ts/lib/sveltelib/closing-click.ts",
+        "ts/lib/sveltelib/closing-keyup.ts",
+        "ts/lib/sveltelib/composition.ts",
+        "ts/lib/sveltelib/context-property.ts",
+        "ts/lib/sveltelib/dom-mirror.ts",
+        "ts/lib/sveltelib/dynamic-slotting.ts",
+        "ts/lib/sveltelib/dynamicComponent.ts",
+        "ts/lib/sveltelib/event-predicate.d.ts",
+        "ts/lib/sveltelib/event-store.ts",
+        "ts/lib/sveltelib/export-runtime.ts",
+        "ts/lib/sveltelib/handler-list.ts",
+        "ts/lib/sveltelib/input-handler.ts",
+        "ts/lib/sveltelib/lifecycle-hooks.ts",
+        "ts/lib/sveltelib/modal-closing.ts",
+        "ts/lib/sveltelib/node-store.ts",
+        "ts/lib/sveltelib/position/auto-update.ts",
+        "ts/lib/sveltelib/position/position-algorithm.d.ts",
+        "ts/lib/sveltelib/position/position-floating.ts",
+        "ts/lib/sveltelib/position/position-overlay.ts",
+        "ts/lib/sveltelib/preferences.ts",
+        "ts/lib/sveltelib/resize-store.ts",
+        "ts/lib/sveltelib/shortcut.ts",
+        "ts/lib/sveltelib/store-subscribe.ts",
+        "ts/lib/sveltelib/subscribe-updates.ts",
+        "ts/lib/sveltelib/theme.ts",
+        "ts/lib/sveltelib/toggleable.ts",
+        "ts/lib/tag-editor/AutocompleteItem.svelte",
+        "ts/lib/tag-editor/Tag.svelte",
+        "ts/lib/tag-editor/TagDeleteBadge.svelte",
+        "ts/lib/tag-editor/TagEditMode.svelte",
+        "ts/lib/tag-editor/TagInput.svelte",
+        "ts/lib/tag-editor/TagSpacer.svelte",
+        "ts/lib/tag-editor/TagWithTooltip.svelte",
+        "ts/lib/tag-editor/TagsRow.svelte",
+        "ts/lib/tag-editor/WithAutocomplete.svelte",
+        "ts/lib/tag-editor/index.ts",
+        "ts/lib/tag-editor/tag-options-button/TagOptionsButton.svelte",
+        "ts/lib/tag-editor/tag-options-button/index.ts",
+        "ts/lib/tag-editor/tags.ts",
+        "ts/lib/tslib/bridgecommand.ts",
+        "ts/lib/tslib/cards.ts",
+        "ts/lib/tslib/children-access.ts",
+        "ts/lib/tslib/context-keys.ts",
+        "ts/lib/tslib/cross-browser.ts",
+        "ts/lib/tslib/dom.ts",
+        "ts/lib/tslib/events.ts",
+        "ts/lib/tslib/functional.ts",
+        "ts/lib/tslib/globals.ts",
+        "ts/lib/tslib/help-page.ts",
+        "ts/lib/tslib/helpers.ts",
+        "ts/lib/tslib/image-import.d.ts",
+        "ts/lib/tslib/nightmode.ts",
+        "ts/lib/tslib/node.ts",
+        "ts/lib/tslib/parsing.ts",
+        "ts/lib/tslib/platform.ts",
+        "ts/lib/tslib/promise.ts",
+        "ts/lib/tslib/runtime-require.ts",
+        "ts/lib/tslib/shadow-dom.d.ts",
+        "ts/lib/tslib/shortcuts.ts",
+        "ts/lib/tslib/styling.ts",
+        "ts/lib/tslib/typing.ts",
+        "ts/lib/tslib/ui.ts",
+        "ts/lib/tslib/uuid.ts",
+        "ts/lib/tslib/wrap.ts",
+        "ts/mathjax/index.ts",
+        "ts/mathjax/mathjax-types.d.ts",
+        "ts/page.html",
+        "ts/reviewer/browser_selector.ts",
+        "ts/reviewer/images.ts",
+        "ts/reviewer/index.ts",
+        "ts/reviewer/index_wrapper.ts",
+        "ts/reviewer/preload.ts",
+        "ts/reviewer/reviewer_extras.ts",
+        "ts/routes/+error.svelte",
+        "ts/routes/+layout.svelte",
+        "ts/routes/+layout.ts",
+        "ts/routes/card-info/[cardId]/+page.svelte",
+        "ts/routes/card-info/[cardId]/[previousId]/+page.svelte",
+        "ts/routes/change-notetype/Mapper.svelte",
+        "ts/routes/change-notetype/MapperRow.svelte",
+        "ts/routes/change-notetype/NotetypeSelector.svelte",
+        "ts/routes/change-notetype/[...notetypeIds]/+page.svelte",
+        "ts/routes/congrats/+page.svelte",
+        "ts/routes/deck-options/Addons.svelte",
+        "ts/routes/deck-options/CardStateCustomizer.svelte",
+        "ts/routes/deck-options/DateInput.svelte",
+        "ts/routes/deck-options/DeckOptionsPage.svelte",
+        "ts/routes/deck-options/HtmlAddon.svelte",
+        "ts/routes/deck-options/ParamsInput.svelte",
+        "ts/routes/deck-options/ParamsInputRow.svelte",
+        "ts/routes/deck-options/ParamsSearchRow.svelte",
+        "ts/routes/deck-options/SimulatorModal.svelte",
+        "ts/routes/deck-options/SpinBoxFloatRow.svelte",
+        "ts/routes/deck-options/SpinBoxRow.svelte",
+        "ts/routes/deck-options/StepsInput.svelte",
+        "ts/routes/deck-options/StepsInputRow.svelte",
+        "ts/routes/deck-options/TabbedValue.svelte",
+        "ts/routes/deck-options/TextInputModal.svelte",
+        "ts/routes/deck-options/Warning.svelte",
+        "ts/routes/deck-options/steps.ts",
+        "ts/routes/editor/+page.svelte",
+        "ts/routes/editor/ActionButton.svelte",
+        "ts/routes/editor/ActionButtons.svelte",
+        "ts/routes/editor/CodeMirror.svelte",
+        "ts/routes/editor/CollapseBadge.svelte",
+        "ts/routes/editor/CollapseLabel.svelte",
+        "ts/routes/editor/EditingArea.svelte",
+        "ts/routes/editor/EditorField.svelte",
+        "ts/routes/editor/FieldDescription.svelte",
+        "ts/routes/editor/FieldState.svelte",
+        "ts/routes/editor/Fields.svelte",
+        "ts/routes/editor/HandleBackground.svelte",
+        "ts/routes/editor/HandleControl.svelte",
+        "ts/routes/editor/HandleLabel.svelte",
+        "ts/routes/editor/LabelName.svelte",
+        "ts/routes/editor/NoteEditor.svelte",
+        "ts/routes/editor/Notification.svelte",
+        "ts/routes/editor/base.ts",
+        "ts/routes/editor/code-mirror.ts",
+        "ts/routes/editor/decorated-elements.ts",
+        "ts/routes/editor/destroyable.ts",
+        "ts/routes/editor/editor-toolbar/AddonButtons.svelte",
+        "ts/routes/editor/editor-toolbar/CommandIconButton.svelte",
+        "ts/routes/editor/editor-toolbar/EditorToolbar.svelte",
+        "ts/routes/editor/editor-toolbar/InlineButtons.svelte",
+        "ts/routes/editor/editor-toolbar/OptionsButtons.svelte",
+        "ts/routes/editor/editor-toolbar/RichTextClozeButtons.svelte",
+        "ts/routes/editor/editor-toolbar/TextAttributeButton.svelte",
+        "ts/routes/editor/editor-toolbar/WithColorHelper.svelte",
+        "ts/routes/editor/editor-toolbar/index.ts",
+        "ts/routes/editor/helpers.ts",
+        "ts/routes/editor/image-overlay/index.ts",
+        "ts/routes/editor/index.ts",
+        "ts/routes/editor/mathjax-overlay/MathjaxOverlay.svelte",
+        "ts/routes/editor/mathjax-overlay/index.ts",
+        "ts/routes/editor/old-editor-adapter.ts",
+        "ts/routes/editor/plain-text-input/PlainTextInput.svelte",
+        "ts/routes/editor/plain-text-input/index.ts",
+        "ts/routes/editor/plain-text-input/remove-prohibited.ts",
+        "ts/routes/editor/plain-text-input/transform.ts",
+        "ts/routes/editor/rich-text-input/CustomStyles.svelte",
+        "ts/routes/editor/rich-text-input/RichTextInput.svelte",
+        "ts/routes/editor/rich-text-input/RichTextStyles.svelte",
+        "ts/routes/editor/rich-text-input/StyleLink.svelte",
+        "ts/routes/editor/rich-text-input/StyleTag.svelte",
+        "ts/routes/editor/rich-text-input/index.ts",
+        "ts/routes/editor/rich-text-input/normalizing-node-store.ts",
+        "ts/routes/editor/rich-text-input/rich-text-resolve.ts",
+        "ts/routes/editor/rich-text-input/transform.ts",
+        "ts/routes/editor/surround.ts",
+        "ts/routes/editor/types.ts",
+        "ts/routes/graphs/+page.svelte",
+        "ts/routes/graphs/AxisTicks.svelte",
+        "ts/routes/graphs/CumulativeOverlay.svelte",
+        "ts/routes/graphs/Graph.svelte",
+        "ts/routes/graphs/GraphsPage.svelte",
+        "ts/routes/graphs/HistogramGraph.svelte",
+        "ts/routes/graphs/HoverColumns.svelte",
+        "ts/routes/graphs/InputBox.svelte",
+        "ts/routes/graphs/TableData.svelte",
+        "ts/routes/graphs/Tooltip.svelte",
+        "ts/routes/graphs/graph-styles.ts",
+        "ts/routes/graphs/histogram-graph.ts",
+        "ts/routes/graphs/index.ts",
+        "ts/routes/graphs/percentageRange.ts",
+        "ts/routes/graphs/tooltip-utils.svelte.ts",
+        "ts/routes/image-occlusion/MaskEditor.svelte",
+        "ts/routes/image-occlusion/Tags.svelte",
+        "ts/routes/image-occlusion/Toast.svelte",
+        "ts/routes/image-occlusion/[...imagePathOrNoteId]/+page.svelte",
+        "ts/routes/image-occlusion/[...imagePathOrNoteId]/+page.ts",
+        "ts/routes/image-occlusion/canvas-scale.ts",
+        "ts/routes/image-occlusion/fabric.d.ts",
+        "ts/routes/image-occlusion/index.ts",
+        "ts/routes/image-occlusion/lib.ts",
+        "ts/routes/image-occlusion/notes-toolbar/MoreTools.svelte",
+        "ts/routes/image-occlusion/notes-toolbar/NotesToolbar.svelte",
+        "ts/routes/image-occlusion/notes-toolbar/index.ts",
+        "ts/routes/image-occlusion/notes-toolbar/lib.ts",
+        "ts/routes/image-occlusion/shapes/base.ts",
+        "ts/routes/image-occlusion/shapes/ellipse.ts",
+        "ts/routes/image-occlusion/shapes/index.ts",
+        "ts/routes/image-occlusion/shapes/lib.ts",
+        "ts/routes/image-occlusion/shapes/polygon.ts",
+        "ts/routes/image-occlusion/shapes/position.ts",
+        "ts/routes/image-occlusion/shapes/rectangle.ts",
+        "ts/routes/image-occlusion/shapes/text.ts",
+        "ts/routes/image-occlusion/shapes/to-cloze.ts",
+        "ts/routes/image-occlusion/store.ts",
+        "ts/routes/image-occlusion/toast-utils.svelte.ts",
+        "ts/routes/image-occlusion/tools/api.ts",
+        "ts/routes/image-occlusion/tools/from-shapes.ts",
+        "ts/routes/image-occlusion/tools/index.ts",
+        "ts/routes/image-occlusion/tools/lib.ts",
+        "ts/routes/image-occlusion/tools/shortcuts.ts",
+        "ts/routes/image-occlusion/tools/tool-aligns.ts",
+        "ts/routes/image-occlusion/tools/tool-cursor.ts",
+        "ts/routes/image-occlusion/tools/tool-ellipse.ts",
+        "ts/routes/image-occlusion/tools/tool-fill.ts",
+        "ts/routes/image-occlusion/tools/tool-polygon.ts",
+        "ts/routes/image-occlusion/tools/tool-rect.ts",
+        "ts/routes/image-occlusion/tools/tool-text.ts",
+        "ts/routes/image-occlusion/tools/tool-zoom.ts",
+        "ts/routes/image-occlusion/types.ts",
+        "ts/routes/import-anki-package/Header.svelte",
+        "ts/routes/import-anki-package/[...path]/+page.svelte",
+        "ts/routes/import-csv/ImportCsvPage.svelte",
+        "ts/routes/import-csv/MapperRow.svelte",
+        "ts/routes/import-csv/[...path]/+error.svelte",
+        "ts/routes/import-csv/[...path]/+page.svelte",
+        "ts/routes/import-page/TableCell.svelte",
+        "ts/routes/import-page/TableCellWithTooltip.svelte",
+        "ts/routes/import-page/[...path]/+page.ts",
+        "ts/routes/preferences/+page.ts",
+        "ts/routes/tmp/_page.ts",
+        "ts/src/app.d.ts",
+        "ts/src/app.html",
+        "ts/src/hooks.client.js",
+        "ts/tools/markpure.ts",
+        "ts/tools/sql_format.ts",
+        "ts/transform_ts.mjs",
+        "ts/vite.config.ts"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "ts",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "qt"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/scheduler"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "dialog",
+        "widget",
+        "button",
+        "qconnect",
+        "window"
+      ],
+      "across": [],
+      "files": [
+        "qt/aqt/__init__.py",
+        "qt/aqt/_macos_helper.py",
+        "qt/aqt/about.py",
+        "qt/aqt/addcards.py",
+        "qt/aqt/addcards_legacy.py",
+        "qt/aqt/addons.py",
+        "qt/aqt/ankihub.py",
+        "qt/aqt/browser/__init__.py",
+        "qt/aqt/browser/browser.py",
+        "qt/aqt/browser/card_info.py",
+        "qt/aqt/browser/find_and_replace.py",
+        "qt/aqt/browser/find_duplicates.py",
+        "qt/aqt/browser/layout.py",
+        "qt/aqt/browser/previewer.py",
+        "qt/aqt/browser/sidebar/__init__.py",
+        "qt/aqt/browser/sidebar/item.py",
+        "qt/aqt/browser/sidebar/model.py",
+        "qt/aqt/browser/sidebar/searchbar.py",
+        "qt/aqt/browser/sidebar/toolbar.py",
+        "qt/aqt/browser/sidebar/tree.py",
+        "qt/aqt/browser/table/__init__.py",
+        "qt/aqt/browser/table/model.py",
+        "qt/aqt/browser/table/state.py",
+        "qt/aqt/browser/table/table.py",
+        "qt/aqt/changenotetype.py",
+        "qt/aqt/clayout.py",
+        "qt/aqt/colors.py",
+        "qt/aqt/customstudy.py",
+        "qt/aqt/data/web/js/deckbrowser.ts",
+        "qt/aqt/data/web/js/pycmd.d.ts",
+        "qt/aqt/data/web/js/reviewer-bottom.ts",
+        "qt/aqt/data/web/js/toolbar.ts",
+        "qt/aqt/data/web/js/webview.ts",
+        "qt/aqt/dbcheck.py",
+        "qt/aqt/debug_console.py",
+        "qt/aqt/deckbrowser.py",
+        "qt/aqt/deckchooser.py",
+        "qt/aqt/deckconf.py",
+        "qt/aqt/deckdescription.py",
+        "qt/aqt/deckoptions.py",
+        "qt/aqt/editcurrent.py",
+        "qt/aqt/editcurrent_legacy.py",
+        "qt/aqt/editor.py",
+        "qt/aqt/editor_legacy.py",
+        "qt/aqt/emptycards.py",
+        "qt/aqt/errors.py",
+        "qt/aqt/fields.py",
+        "qt/aqt/filtered_deck.py",
+        "qt/aqt/flags.py",
+        "qt/aqt/forms/__init__.py",
+        "qt/aqt/forms/about.py",
+        "qt/aqt/forms/addcards.py",
+        "qt/aqt/forms/addfield.py",
+        "qt/aqt/forms/addmodel.py",
+        "qt/aqt/forms/addonconf.py",
+        "qt/aqt/forms/addons.py",
+        "qt/aqt/forms/browser.py",
+        "qt/aqt/forms/browserdisp.py",
+        "qt/aqt/forms/browseropts.py",
+        "qt/aqt/forms/changemodel.py",
+        "qt/aqt/forms/clayout_top.py",
+        "qt/aqt/forms/customstudy.py",
+        "qt/aqt/forms/dconf.py",
+        "qt/aqt/forms/debug.py",
+        "qt/aqt/forms/editcurrent.py",
+        "qt/aqt/forms/edithtml.py",
+        "qt/aqt/forms/emptycards.py",
+        "qt/aqt/forms/exporting.py",
+        "qt/aqt/forms/fields.py",
+        "qt/aqt/forms/filtered_deck.py",
+        "qt/aqt/forms/finddupes.py",
+        "qt/aqt/forms/findreplace.py",
+        "qt/aqt/forms/forget.py",
+        "qt/aqt/forms/getaddons.py",
+        "qt/aqt/forms/main.py",
+        "qt/aqt/forms/modelopts.py",
+        "qt/aqt/forms/models.py",
+        "qt/aqt/forms/preferences.py",
+        "qt/aqt/forms/preview.py",
+        "qt/aqt/forms/profiles.py",
+        "qt/aqt/forms/progress.py",
+        "qt/aqt/forms/reposition.py",
+        "qt/aqt/forms/setgroup.py",
+        "qt/aqt/forms/setlang.py",
+        "qt/aqt/forms/stats.py",
+        "qt/aqt/forms/studydeck.py",
+        "qt/aqt/forms/synclog.py",
+        "qt/aqt/forms/taglimit.py",
+        "qt/aqt/forms/template.py",
+        "qt/aqt/forms/widgets.py",
+        "qt/aqt/gui_hooks.py",
+        "qt/aqt/import_export/exporting.py",
+        "qt/aqt/import_export/import_dialog.py",
+        "qt/aqt/import_export/importing.py",
+        "qt/aqt/legacy.py",
+        "qt/aqt/log.py",
+        "qt/aqt/main.py",
+        "qt/aqt/mediacheck.py",
+        "qt/aqt/mediasrv.py",
+        "qt/aqt/mediasync.py",
+        "qt/aqt/modelchooser.py",
+        "qt/aqt/models.py",
+        "qt/aqt/mpv.py",
+        "qt/aqt/notetypechooser.py",
+        "qt/aqt/operations/__init__.py",
+        "qt/aqt/operations/card.py",
+        "qt/aqt/operations/collection.py",
+        "qt/aqt/operations/deck.py",
+        "qt/aqt/operations/note.py",
+        "qt/aqt/operations/notetype.py",
+        "qt/aqt/operations/scheduling.py",
+        "qt/aqt/operations/tag.py",
+        "qt/aqt/overview.py",
+        "qt/aqt/package.py",
+        "qt/aqt/preferences.py",
+        "qt/aqt/profiles.py",
+        "qt/aqt/progress.py",
+        "qt/aqt/props.py",
+        "qt/aqt/qt/__init__.py",
+        "qt/aqt/qt/qt6.py",
+        "qt/aqt/reviewer.py",
+        "qt/aqt/schema_change_tracker.py",
+        "qt/aqt/sound.py",
+        "qt/aqt/stats.py",
+        "qt/aqt/studydeck.py",
+        "qt/aqt/stylesheets.py",
+        "qt/aqt/switch.py",
+        "qt/aqt/sync.py",
+        "qt/aqt/tagedit.py",
+        "qt/aqt/taglimit.py",
+        "qt/aqt/taskman.py",
+        "qt/aqt/theme.py",
+        "qt/aqt/toolbar.py",
+        "qt/aqt/tts.py",
+        "qt/aqt/undo.py",
+        "qt/aqt/update.py",
+        "qt/aqt/url_schemes.py",
+        "qt/aqt/utils.py",
+        "qt/aqt/webview.py",
+        "qt/aqt/widgetgallery.py",
+        "qt/aqt/winpaths.py",
+        "qt/audio/build.sh",
+        "qt/audio/hatch_build.py",
+        "qt/audio/macos/build-deps.sh",
+        "qt/audio/macos/bundle.sh",
+        "qt/audio/macos/check-binaries.sh",
+        "qt/audio/macos/common.sh",
+        "qt/audio/macos/smoke-test.sh",
+        "qt/audio/macos/test-in-vm.sh",
+        "qt/audio/pyproject.toml",
+        "qt/audio/version.py",
+        "qt/hatch_build.py",
+        "qt/installer/app/pyproject.toml",
+        "qt/installer/app/src/anki/__main__.py",
+        "qt/installer/app/src/anki/app.py",
+        "qt/installer/briefcase_plugins/pyproject.toml",
+        "qt/installer/briefcase_plugins/src/briefcase_plugins/platforms/linux/zip.py",
+        "qt/installer/linux-template/{{ cookiecutter.format }}/bootstrap/main.c",
+        "qt/installer/linux-template/{{ cookiecutter.format }}/briefcase.toml",
+        "qt/installer/linux-template/{{ cookiecutter.format }}/{{ cookiecutter.app_name }}/install.sh",
+        "qt/installer/linux-template/{{ cookiecutter.format }}/{{ cookiecutter.app_name }}/uninstall.sh",
+        "qt/mac/anki_mac_helper/__init__.py",
+        "qt/mac/appnap.swift",
+        "qt/mac/build.sh",
+        "qt/mac/helper_build.py",
+        "qt/mac/pyproject.toml",
+        "qt/mac/record.swift",
+        "qt/mac/theme.swift",
+        "qt/pyproject.toml",
+        "qt/runanki.py",
+        "qt/tools/build_installer.py",
+        "qt/tools/build_qrc.py",
+        "qt/tools/build_ui.py",
+        "qt/tools/color_svg.py",
+        "qt/tools/extract_sass_vars.py",
+        "qt/tools/genhooks_gui.py"
+      ],
+      "flat": false,
+      "inside": 0.6299999952316284,
+      "path": "qt",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pylib"
+          },
+          "links": 244
+        }
+      ]
+    },
+    {
+      "about": [
+        "usn",
+        "card",
+        "odid",
+        "cached",
+        "rowid"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/storage/card/active_new_cards.sql",
+        "rslib/src/storage/card/add_card.sql",
+        "rslib/src/storage/card/add_card_if_unique.sql",
+        "rslib/src/storage/card/add_or_update.sql",
+        "rslib/src/storage/card/at_or_above_position.sql",
+        "rslib/src/storage/card/congrats.sql",
+        "rslib/src/storage/card/data.rs",
+        "rslib/src/storage/card/deck_due_counts.sql",
+        "rslib/src/storage/card/due_cards.sql",
+        "rslib/src/storage/card/filtered.rs",
+        "rslib/src/storage/card/fix_due_new.sql",
+        "rslib/src/storage/card/fix_due_other.sql",
+        "rslib/src/storage/card/fix_ivl.sql",
+        "rslib/src/storage/card/fix_low_ease.sql",
+        "rslib/src/storage/card/fix_mod.sql",
+        "rslib/src/storage/card/fix_odue.sql",
+        "rslib/src/storage/card/fix_ordinal.sql",
+        "rslib/src/storage/card/get_card.sql",
+        "rslib/src/storage/card/get_card_entry.sql",
+        "rslib/src/storage/card/get_ignored_before_count.sql",
+        "rslib/src/storage/card/intraday_due.sql",
+        "rslib/src/storage/card/mod.rs",
+        "rslib/src/storage/card/new_cards.sql",
+        "rslib/src/storage/card/search_cards_of_notes_into_table.sql",
+        "rslib/src/storage/card/search_cids_setup.sql",
+        "rslib/src/storage/card/search_cids_setup_ordered.sql",
+        "rslib/src/storage/card/siblings_for_bury.sql",
+        "rslib/src/storage/card/update_card.sql",
+        "rslib/src/storage/collection_timestamps.rs",
+        "rslib/src/storage/config/add.sql",
+        "rslib/src/storage/config/get.sql",
+        "rslib/src/storage/config/get_entry.sql",
+        "rslib/src/storage/config/mod.rs",
+        "rslib/src/storage/dbcheck/invalid_ids_count.sql",
+        "rslib/src/storage/dbcheck/invalid_ids_create.sql",
+        "rslib/src/storage/dbcheck/invalid_ids_drop.sql",
+        "rslib/src/storage/dbcheck/invalid_ids_update.sql",
+        "rslib/src/storage/dbcheck/mod.rs",
+        "rslib/src/storage/deck/active_deck_ids_sorted.sql",
+        "rslib/src/storage/deck/add_or_update_deck.sql",
+        "rslib/src/storage/deck/all_decks_and_original_of_search_cards.sql",
+        "rslib/src/storage/deck/all_decks_of_search_notes.sql",
+        "rslib/src/storage/deck/alloc_id.sql",
+        "rslib/src/storage/deck/cards_for_deck.sql",
+        "rslib/src/storage/deck/due_counts.sql",
+        "rslib/src/storage/deck/get_deck.sql",
+        "rslib/src/storage/deck/missing-decks.sql",
+        "rslib/src/storage/deck/mod.rs",
+        "rslib/src/storage/deck/update_active.sql",
+        "rslib/src/storage/deck/update_deck.sql",
+        "rslib/src/storage/deckconfig/add.sql",
+        "rslib/src/storage/deckconfig/add_if_unique.sql",
+        "rslib/src/storage/deckconfig/add_or_update.sql",
+        "rslib/src/storage/deckconfig/get.sql",
+        "rslib/src/storage/deckconfig/mod.rs",
+        "rslib/src/storage/deckconfig/update.sql",
+        "rslib/src/storage/graves/add.sql",
+        "rslib/src/storage/graves/mod.rs",
+        "rslib/src/storage/graves/remove.sql",
+        "rslib/src/storage/mod.rs",
+        "rslib/src/storage/note/add.sql",
+        "rslib/src/storage/note/add_if_unique.sql",
+        "rslib/src/storage/note/add_or_update.sql",
+        "rslib/src/storage/note/get.sql",
+        "rslib/src/storage/note/get_tags.sql",
+        "rslib/src/storage/note/get_without_fields.sql",
+        "rslib/src/storage/note/is_orphaned.sql",
+        "rslib/src/storage/note/mod.rs",
+        "rslib/src/storage/note/notes_types_checksums_decks.sql",
+        "rslib/src/storage/note/search_nids_setup.sql",
+        "rslib/src/storage/note/update.sql",
+        "rslib/src/storage/note/update_tags.sql",
+        "rslib/src/storage/notetype/add_notetype.sql",
+        "rslib/src/storage/notetype/add_or_update.sql",
+        "rslib/src/storage/notetype/existing_cards.sql",
+        "rslib/src/storage/notetype/field_names_for_notes.sql",
+        "rslib/src/storage/notetype/get_fields.sql",
+        "rslib/src/storage/notetype/get_notetype.sql",
+        "rslib/src/storage/notetype/get_notetype_names.sql",
+        "rslib/src/storage/notetype/get_templates.sql",
+        "rslib/src/storage/notetype/get_use_counts.sql",
+        "rslib/src/storage/notetype/highest_card_ord.sql",
+        "rslib/src/storage/notetype/mod.rs",
+        "rslib/src/storage/notetype/update_fields.sql",
+        "rslib/src/storage/notetype/update_notetype_config.sql",
+        "rslib/src/storage/notetype/update_templates.sql",
+        "rslib/src/storage/revlog/add.sql",
+        "rslib/src/storage/revlog/fix_props.sql",
+        "rslib/src/storage/revlog/get.sql",
+        "rslib/src/storage/revlog/mod.rs",
+        "rslib/src/storage/revlog/studied_today.sql",
+        "rslib/src/storage/revlog/studied_today_by_deck.sql",
+        "rslib/src/storage/revlog/time_of_last_review.sql",
+        "rslib/src/storage/revlog/v2_upgrade.sql",
+        "rslib/src/storage/schema11.sql",
+        "rslib/src/storage/sqlite.rs",
+        "rslib/src/storage/sync.rs",
+        "rslib/src/storage/sync_check.rs",
+        "rslib/src/storage/tag/add.sql",
+        "rslib/src/storage/tag/alloc_id.sql",
+        "rslib/src/storage/tag/get.sql",
+        "rslib/src/storage/tag/mod.rs",
+        "rslib/src/storage/tag/update.sql",
+        "rslib/src/storage/upgrades/mod.rs",
+        "rslib/src/storage/upgrades/schema11_downgrade.sql",
+        "rslib/src/storage/upgrades/schema14_upgrade.sql",
+        "rslib/src/storage/upgrades/schema15_upgrade.sql",
+        "rslib/src/storage/upgrades/schema17_upgrade.sql",
+        "rslib/src/storage/upgrades/schema18_downgrade.sql",
+        "rslib/src/storage/upgrades/schema18_upgrade.sql"
+      ],
+      "flat": false,
+      "inside": 0.12999999523162842,
+      "path": "rslib/src/storage",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/scheduler"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "rslib/src"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/card"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notetype"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/decks"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/error"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/tags"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/deckconfig"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/sync"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pylib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/config"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/io/src"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/import_export"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/search"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notes"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "sync",
+        "request",
+        "media",
+        "server",
+        "client"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/sync/collection/changes.rs",
+        "rslib/src/sync/collection/chunks.rs",
+        "rslib/src/sync/collection/download.rs",
+        "rslib/src/sync/collection/finish.rs",
+        "rslib/src/sync/collection/graves.rs",
+        "rslib/src/sync/collection/meta.rs",
+        "rslib/src/sync/collection/mod.rs",
+        "rslib/src/sync/collection/normal.rs",
+        "rslib/src/sync/collection/progress.rs",
+        "rslib/src/sync/collection/protocol.rs",
+        "rslib/src/sync/collection/sanity.rs",
+        "rslib/src/sync/collection/start.rs",
+        "rslib/src/sync/collection/status.rs",
+        "rslib/src/sync/collection/tests.rs",
+        "rslib/src/sync/collection/upload.rs",
+        "rslib/src/sync/error.rs",
+        "rslib/src/sync/http_client/full_sync.rs",
+        "rslib/src/sync/http_client/io_monitor.rs",
+        "rslib/src/sync/http_client/mod.rs",
+        "rslib/src/sync/http_client/protocol.rs",
+        "rslib/src/sync/http_server/handlers.rs",
+        "rslib/src/sync/http_server/logging.rs",
+        "rslib/src/sync/http_server/media_manager/download.rs",
+        "rslib/src/sync/http_server/media_manager/mod.rs",
+        "rslib/src/sync/http_server/media_manager/upload.rs",
+        "rslib/src/sync/http_server/mod.rs",
+        "rslib/src/sync/http_server/routes.rs",
+        "rslib/src/sync/http_server/user.rs",
+        "rslib/src/sync/login.rs",
+        "rslib/src/sync/media/begin.rs",
+        "rslib/src/sync/media/changes.rs",
+        "rslib/src/sync/media/database/client/changetracker.rs",
+        "rslib/src/sync/media/database/client/mod.rs",
+        "rslib/src/sync/media/database/client/schema.sql",
+        "rslib/src/sync/media/database/mod.rs",
+        "rslib/src/sync/media/database/server/entry/changes.rs",
+        "rslib/src/sync/media/database/server/entry/changes.sql",
+        "rslib/src/sync/media/database/server/entry/download.rs",
+        "rslib/src/sync/media/database/server/entry/get_entry.sql",
+        "rslib/src/sync/media/database/server/entry/mod.rs",
+        "rslib/src/sync/media/database/server/entry/set_entry.sql",
+        "rslib/src/sync/media/database/server/entry/upload.rs",
+        "rslib/src/sync/media/database/server/meta/get_meta.sql",
+        "rslib/src/sync/media/database/server/meta/mod.rs",
+        "rslib/src/sync/media/database/server/meta/set_meta.sql",
+        "rslib/src/sync/media/database/server/mod.rs",
+        "rslib/src/sync/media/database/server/schema_v3.sql",
+        "rslib/src/sync/media/database/server/schema_v4.sql",
+        "rslib/src/sync/media/download.rs",
+        "rslib/src/sync/media/mod.rs",
+        "rslib/src/sync/media/progress.rs",
+        "rslib/src/sync/media/protocol.rs",
+        "rslib/src/sync/media/sanity.rs",
+        "rslib/src/sync/media/syncer.rs",
+        "rslib/src/sync/media/tests.rs",
+        "rslib/src/sync/media/upload.rs",
+        "rslib/src/sync/media/zip.rs",
+        "rslib/src/sync/mod.rs",
+        "rslib/src/sync/request/header_and_stream.rs",
+        "rslib/src/sync/request/mod.rs",
+        "rslib/src/sync/request/multipart.rs",
+        "rslib/src/sync/response.rs",
+        "rslib/src/sync/version.rs"
+      ],
+      "flat": false,
+      "inside": 0.699999988079071,
+      "path": "rslib/src/sync",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/error"
+          },
+          "links": 15
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "rslib/src"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/media"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/io/src"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/storage"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notetype"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/tags"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/deckconfig"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/card"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notes"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/search"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/decks"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/config"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "review",
+        "learning",
+        "queue",
+        "revlog",
+        "ease"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/scheduler/answering/current.rs",
+        "rslib/src/scheduler/answering/learning.rs",
+        "rslib/src/scheduler/answering/mod.rs",
+        "rslib/src/scheduler/answering/preview.rs",
+        "rslib/src/scheduler/answering/relearning.rs",
+        "rslib/src/scheduler/answering/review.rs",
+        "rslib/src/scheduler/answering/revlog.rs",
+        "rslib/src/scheduler/bury_and_suspend.rs",
+        "rslib/src/scheduler/congrats.rs",
+        "rslib/src/scheduler/filtered/card.rs",
+        "rslib/src/scheduler/filtered/custom_study.rs",
+        "rslib/src/scheduler/filtered/mod.rs",
+        "rslib/src/scheduler/fsrs/error.rs",
+        "rslib/src/scheduler/fsrs/memory_state.rs",
+        "rslib/src/scheduler/fsrs/mod.rs",
+        "rslib/src/scheduler/fsrs/params.rs",
+        "rslib/src/scheduler/fsrs/rescheduler.rs",
+        "rslib/src/scheduler/fsrs/retention.rs",
+        "rslib/src/scheduler/fsrs/simulator.rs",
+        "rslib/src/scheduler/fsrs/try_collect.rs",
+        "rslib/src/scheduler/mod.rs",
+        "rslib/src/scheduler/new.rs",
+        "rslib/src/scheduler/queue/builder/burying.rs",
+        "rslib/src/scheduler/queue/builder/gathering.rs",
+        "rslib/src/scheduler/queue/builder/intersperser.rs",
+        "rslib/src/scheduler/queue/builder/mod.rs",
+        "rslib/src/scheduler/queue/builder/sized_chain.rs",
+        "rslib/src/scheduler/queue/builder/sorting.rs",
+        "rslib/src/scheduler/queue/entry.rs",
+        "rslib/src/scheduler/queue/learning.rs",
+        "rslib/src/scheduler/queue/main.rs",
+        "rslib/src/scheduler/queue/mod.rs",
+        "rslib/src/scheduler/queue/undo.rs",
+        "rslib/src/scheduler/reviews.rs",
+        "rslib/src/scheduler/service/answering.rs",
+        "rslib/src/scheduler/service/mod.rs",
+        "rslib/src/scheduler/service/states/filtered.rs",
+        "rslib/src/scheduler/service/states/learning.rs",
+        "rslib/src/scheduler/service/states/mod.rs",
+        "rslib/src/scheduler/service/states/new.rs",
+        "rslib/src/scheduler/service/states/normal.rs",
+        "rslib/src/scheduler/service/states/preview.rs",
+        "rslib/src/scheduler/service/states/relearning.rs",
+        "rslib/src/scheduler/service/states/rescheduling.rs",
+        "rslib/src/scheduler/service/states/review.rs",
+        "rslib/src/scheduler/states/filtered.rs",
+        "rslib/src/scheduler/states/fuzz.rs",
+        "rslib/src/scheduler/states/interval_kind.rs",
+        "rslib/src/scheduler/states/learning.rs",
+        "rslib/src/scheduler/states/load_balancer.rs",
+        "rslib/src/scheduler/states/mod.rs",
+        "rslib/src/scheduler/states/new.rs",
+        "rslib/src/scheduler/states/normal.rs",
+        "rslib/src/scheduler/states/preview_filter.rs",
+        "rslib/src/scheduler/states/relearning.rs",
+        "rslib/src/scheduler/states/rescheduling_filter.rs",
+        "rslib/src/scheduler/states/review.rs",
+        "rslib/src/scheduler/states/steps.rs",
+        "rslib/src/scheduler/timespan.rs",
+        "rslib/src/scheduler/timing.rs",
+        "rslib/src/scheduler/upgrade.rs"
+      ],
+      "flat": false,
+      "inside": 0.550000011920929,
+      "path": "rslib/src/scheduler",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/card"
+          },
+          "links": 20
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/search"
+          },
+          "links": 18
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/config"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/error"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/decks"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/deckconfig"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/storage"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pylib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "rslib/src"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/backend"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/stats"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/io/src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "rem",
+        "path",
+        "deck",
+        "byte",
+        "cloze"
+      ],
+      "across": [],
+      "files": [
+        "pylib/anki/_backend.py",
+        "pylib/anki/_legacy.py",
+        "pylib/anki/_rsbridge.pyi",
+        "pylib/anki/_vendor/stringcase.py",
+        "pylib/anki/browser.py",
+        "pylib/anki/cards.py",
+        "pylib/anki/collection.py",
+        "pylib/anki/config.py",
+        "pylib/anki/consts.py",
+        "pylib/anki/db.py",
+        "pylib/anki/dbproxy.py",
+        "pylib/anki/decks.py",
+        "pylib/anki/errors.py",
+        "pylib/anki/exporting.py",
+        "pylib/anki/find.py",
+        "pylib/anki/foreign_data/__init__.py",
+        "pylib/anki/foreign_data/mnemosyne.py",
+        "pylib/anki/hooks.py",
+        "pylib/anki/httpclient.py",
+        "pylib/anki/importing.py",
+        "pylib/anki/lang.py",
+        "pylib/anki/latex.py",
+        "pylib/anki/media.py",
+        "pylib/anki/models.py",
+        "pylib/anki/notes.py",
+        "pylib/anki/rsbackend.py",
+        "pylib/anki/scheduler/__init__.py",
+        "pylib/anki/scheduler/base.py",
+        "pylib/anki/scheduler/dummy.py",
+        "pylib/anki/scheduler/legacy.py",
+        "pylib/anki/scheduler/v3.py",
+        "pylib/anki/sound.py",
+        "pylib/anki/stats.py",
+        "pylib/anki/statsbg.py",
+        "pylib/anki/stdmodels.py",
+        "pylib/anki/storage.py",
+        "pylib/anki/sync.py",
+        "pylib/anki/syncserver.py",
+        "pylib/anki/tags.py",
+        "pylib/anki/template.py",
+        "pylib/anki/types.py",
+        "pylib/anki/utils.py",
+        "pylib/hatch_build.py",
+        "pylib/pyproject.toml",
+        "pylib/rsbridge/Cargo.toml",
+        "pylib/rsbridge/build.rs",
+        "pylib/rsbridge/lib.rs",
+        "pylib/tools/genbuildinfo.py",
+        "pylib/tools/genhooks.py",
+        "pylib/tools/hookslib.py"
+      ],
+      "flat": false,
+      "inside": 0.36000001430511475,
+      "path": "pylib",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/sync"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "rslib/src"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/backend"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "cloze",
+        "field",
+        "render",
+        "div",
+        "image"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/adding.rs",
+        "rslib/src/browser_table.rs",
+        "rslib/src/cloze.rs",
+        "rslib/src/dbcheck.rs",
+        "rslib/src/editor.rs",
+        "rslib/src/findreplace.rs",
+        "rslib/src/latex.rs",
+        "rslib/src/lib.rs",
+        "rslib/src/links.rs",
+        "rslib/src/log.rs",
+        "rslib/src/markdown.rs",
+        "rslib/src/ops.rs",
+        "rslib/src/preferences.rs",
+        "rslib/src/prelude.rs",
+        "rslib/src/progress.rs",
+        "rslib/src/serde.rs",
+        "rslib/src/services.rs",
+        "rslib/src/template.rs",
+        "rslib/src/template_filters.rs",
+        "rslib/src/tests.rs",
+        "rslib/src/text.rs",
+        "rslib/src/timestamp.rs",
+        "rslib/src/typeanswer.rs",
+        "rslib/src/types.rs",
+        "rslib/src/updates.rs",
+        "rslib/src/version.rs"
+      ],
+      "flat": true,
+      "inside": 0.1599999964237213,
+      "path": "rslib/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/error"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notetype"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/scheduler"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/config"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pylib"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/sync"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/search"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/media"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/decks"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/card_rendering"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/card"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notes"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/storage"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/import_export"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/io/src"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/deckconfig"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/image_occlusion"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "import",
+        "file",
+        "note",
+        "notetype",
+        "collection"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/import_export/gather.rs",
+        "rslib/src/import_export/insert.rs",
+        "rslib/src/import_export/mod.rs",
+        "rslib/src/import_export/package/apkg/export.rs",
+        "rslib/src/import_export/package/apkg/import/cards.rs",
+        "rslib/src/import_export/package/apkg/import/decks.rs",
+        "rslib/src/import_export/package/apkg/import/media.rs",
+        "rslib/src/import_export/package/apkg/import/mod.rs",
+        "rslib/src/import_export/package/apkg/import/notes.rs",
+        "rslib/src/import_export/package/apkg/mod.rs",
+        "rslib/src/import_export/package/apkg/tests.rs",
+        "rslib/src/import_export/package/colpkg/export.rs",
+        "rslib/src/import_export/package/colpkg/import.rs",
+        "rslib/src/import_export/package/colpkg/mod.rs",
+        "rslib/src/import_export/package/colpkg/tests.rs",
+        "rslib/src/import_export/package/media.rs",
+        "rslib/src/import_export/package/meta.rs",
+        "rslib/src/import_export/package/mod.rs",
+        "rslib/src/import_export/service.rs",
+        "rslib/src/import_export/text/csv/export.rs",
+        "rslib/src/import_export/text/csv/import.rs",
+        "rslib/src/import_export/text/csv/metadata.rs",
+        "rslib/src/import_export/text/csv/mod.rs",
+        "rslib/src/import_export/text/import.rs",
+        "rslib/src/import_export/text/json.rs",
+        "rslib/src/import_export/text/mod.rs"
+      ],
+      "flat": false,
+      "inside": 0.3100000023841858,
+      "path": "rslib/src/import_export",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "rslib/src"
+          },
+          "links": 22
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/io/src"
+          },
+          "links": 15
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notetype"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/media"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/search"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/error"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/config"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/storage"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/card"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notes"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/sync"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/scheduler"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/decks"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "order",
+        "card",
+        "nid",
+        "unqualified",
+        "search"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/search/builder.rs",
+        "rslib/src/search/card_mod_order.sql",
+        "rslib/src/search/deck_order.sql",
+        "rslib/src/search/mod.rs",
+        "rslib/src/search/note_cards_order.sql",
+        "rslib/src/search/note_decks_order.sql",
+        "rslib/src/search/note_due_order.sql",
+        "rslib/src/search/note_ease_order.sql",
+        "rslib/src/search/note_interval_order.sql",
+        "rslib/src/search/note_lapses_order.sql",
+        "rslib/src/search/note_original_position_order.sql",
+        "rslib/src/search/note_reps_order.sql",
+        "rslib/src/search/notetype_order.sql",
+        "rslib/src/search/parser.rs",
+        "rslib/src/search/service/browser_table.rs",
+        "rslib/src/search/service/mod.rs",
+        "rslib/src/search/service/search_node.rs",
+        "rslib/src/search/sqlwriter.rs",
+        "rslib/src/search/template_order.sql",
+        "rslib/src/search/writer.rs"
+      ],
+      "flat": false,
+      "inside": 0.1899999976158142,
+      "path": "rslib/src/search",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "rslib/src"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/storage"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/error"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/card"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notes"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/scheduler"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/config"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/io/src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "request",
+        "runtime",
+        "lock",
+        "media",
+        "client"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/backend/adding.rs",
+        "rslib/src/backend/ankidroid.rs",
+        "rslib/src/backend/ankihub.rs",
+        "rslib/src/backend/ankiweb.rs",
+        "rslib/src/backend/card_rendering.rs",
+        "rslib/src/backend/collection.rs",
+        "rslib/src/backend/config.rs",
+        "rslib/src/backend/dbproxy.rs",
+        "rslib/src/backend/error.rs",
+        "rslib/src/backend/github.rs",
+        "rslib/src/backend/i18n.rs",
+        "rslib/src/backend/import_export.rs",
+        "rslib/src/backend/media.rs",
+        "rslib/src/backend/mod.rs",
+        "rslib/src/backend/ops.rs",
+        "rslib/src/backend/sync.rs"
+      ],
+      "flat": false,
+      "inside": 0.1899999976158142,
+      "path": "rslib/src/backend",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/sync"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "rslib/src"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/ankidroid"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/storage"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/error"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/config"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/io/src"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/scheduler"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/import_export"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/card_rendering"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/ankihub"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "review",
+        "revlog",
+        "relearn",
+        "card",
+        "button"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/stats/card.rs",
+        "rslib/src/stats/graphs/added.rs",
+        "rslib/src/stats/graphs/buttons.rs",
+        "rslib/src/stats/graphs/card_counts.rs",
+        "rslib/src/stats/graphs/eases.rs",
+        "rslib/src/stats/graphs/future_due.rs",
+        "rslib/src/stats/graphs/hours.rs",
+        "rslib/src/stats/graphs/intervals.rs",
+        "rslib/src/stats/graphs/mod.rs",
+        "rslib/src/stats/graphs/retention.rs",
+        "rslib/src/stats/graphs/retrievability.rs",
+        "rslib/src/stats/graphs/reviews.rs",
+        "rslib/src/stats/graphs/today.rs",
+        "rslib/src/stats/mod.rs",
+        "rslib/src/stats/service.rs",
+        "rslib/src/stats/today.rs"
+      ],
+      "flat": false,
+      "inside": 0.33000001311302185,
+      "path": "rslib/src/stats",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/scheduler"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/card"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/search"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/config"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/deckconfig"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "template",
+        "notetype",
+        "field",
+        "cloze",
+        "card"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/notetype/cardgen.rs",
+        "rslib/src/notetype/checks.rs",
+        "rslib/src/notetype/emptycards.rs",
+        "rslib/src/notetype/fields.rs",
+        "rslib/src/notetype/merge.rs",
+        "rslib/src/notetype/mod.rs",
+        "rslib/src/notetype/notetypechange.rs",
+        "rslib/src/notetype/render.rs",
+        "rslib/src/notetype/restore.rs",
+        "rslib/src/notetype/schema11.rs",
+        "rslib/src/notetype/schemachange.rs",
+        "rslib/src/notetype/service.rs",
+        "rslib/src/notetype/stock.rs",
+        "rslib/src/notetype/templates.rs",
+        "rslib/src/notetype/undo.rs"
+      ],
+      "flat": false,
+      "inside": 0.3499999940395355,
+      "path": "rslib/src/notetype",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "rslib/src"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/search"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/storage"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pylib"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/error"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/config"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/image_occlusion"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notes"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "deck",
+        "usn",
+        "storage",
+        "collection",
+        "transact"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/decks/addupdate.rs",
+        "rslib/src/decks/counts.rs",
+        "rslib/src/decks/current.rs",
+        "rslib/src/decks/filtered.rs",
+        "rslib/src/decks/limits.rs",
+        "rslib/src/decks/mod.rs",
+        "rslib/src/decks/name.rs",
+        "rslib/src/decks/remove.rs",
+        "rslib/src/decks/reparent.rs",
+        "rslib/src/decks/schema11.rs",
+        "rslib/src/decks/service.rs",
+        "rslib/src/decks/stats.rs",
+        "rslib/src/decks/tree.rs",
+        "rslib/src/decks/undo.rs"
+      ],
+      "flat": false,
+      "inside": 0.23000000417232513,
+      "path": "rslib/src/decks",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "rslib/src"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/error"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pylib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/deckconfig"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/scheduler"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/search"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notetype"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/config"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "storage",
+        "collection",
+        "undoable",
+        "note",
+        "usn"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/tags/bulkadd.rs",
+        "rslib/src/tags/complete.rs",
+        "rslib/src/tags/findreplace.rs",
+        "rslib/src/tags/matcher.rs",
+        "rslib/src/tags/mod.rs",
+        "rslib/src/tags/notes.rs",
+        "rslib/src/tags/register.rs",
+        "rslib/src/tags/remove.rs",
+        "rslib/src/tags/rename.rs",
+        "rslib/src/tags/reparent.rs",
+        "rslib/src/tags/service.rs",
+        "rslib/src/tags/tree.rs",
+        "rslib/src/tags/undo.rs"
+      ],
+      "flat": false,
+      "inside": 0.44999998807907104,
+      "path": "rslib/src/tags",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pylib"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notes"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "rslib/src"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/search"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "ftl",
+        "message",
+        "json",
+        "garbage",
+        "clap"
+      ],
+      "across": [],
+      "files": [
+        "ftl/Cargo.toml",
+        "ftl/copy-core-string.sh",
+        "ftl/remove-unused.sh",
+        "ftl/src/garbage_collection.rs",
+        "ftl/src/main.rs",
+        "ftl/src/serialize.rs",
+        "ftl/src/string/copy.rs",
+        "ftl/src/string/mod.rs",
+        "ftl/src/string/transform.rs",
+        "ftl/src/sync.rs",
+        "ftl/update-ankidroid-usage.sh",
+        "ftl/update-ankimobile-usage.sh"
+      ],
+      "flat": false,
+      "inside": 0.6899999976158142,
+      "path": "ftl",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/io/src"
+          },
+          "links": 4
+        }
+      ]
+    },
+    {
+      "about": [
+        "fluent",
+        "phf",
+        "ftl",
+        "path",
+        "bundle"
+      ],
+      "across": [
+        "rslib/i18n",
+        "rslib/src/i18n"
+      ],
+      "files": [
+        "rslib/i18n/Cargo.toml",
+        "rslib/i18n/build.rs",
+        "rslib/i18n/check.rs",
+        "rslib/i18n/extract.rs",
+        "rslib/i18n/gather.rs",
+        "rslib/i18n/python.rs",
+        "rslib/i18n/src/generated.rs",
+        "rslib/i18n/src/lib.rs",
+        "rslib/i18n/typescript.rs",
+        "rslib/i18n/write_strings.rs",
+        "rslib/src/i18n/mod.rs",
+        "rslib/src/i18n/service.rs"
+      ],
+      "flat": false,
+      "inside": 0.6899999976158142,
+      "path": "rslib/i18n",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/io/src"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/scheduler"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "message",
+        "snafu",
+        "database",
+        "browsing",
+        "search"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/error/db.rs",
+        "rslib/src/error/filtered.rs",
+        "rslib/src/error/invalid_input.rs",
+        "rslib/src/error/mod.rs",
+        "rslib/src/error/network.rs",
+        "rslib/src/error/not_found.rs",
+        "rslib/src/error/search.rs",
+        "rslib/src/error/windows.rs",
+        "rslib/src/error/zip_error.rs"
+      ],
+      "flat": false,
+      "inside": 0.10999999940395355,
+      "path": "rslib/src/error",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/sync"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/import_export"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/io/src"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "file",
+        "path",
+        "compile",
+        "page",
+        "epilog"
+      ],
+      "across": [],
+      "files": [
+        "tools/__init__.py",
+        "tools/auto_update_untranslated.py",
+        "tools/docs.py",
+        "tools/github-action-version-to-hash.sh",
+        "tools/mintlify_hooks.py",
+        "tools/prepare_release.py",
+        "tools/reload_webviews.py",
+        "tools/run.py",
+        "tools/validate_version.py"
+      ],
+      "flat": true,
+      "inside": 1.0,
+      "path": "tools",
+      "uses": []
+    },
+    {
+      "about": [
+        "strum",
+        "collection",
+        "transact",
+        "undoable",
+        "reviewer"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/config/bool.rs",
+        "rslib/src/config/deck.rs",
+        "rslib/src/config/mod.rs",
+        "rslib/src/config/notetype.rs",
+        "rslib/src/config/number.rs",
+        "rslib/src/config/schema11.rs",
+        "rslib/src/config/string.rs",
+        "rslib/src/config/undo.rs"
+      ],
+      "flat": false,
+      "inside": 0.15000000596046448,
+      "path": "rslib/src/config",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notetype"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "rust",
+        "splitn",
+        "prost",
+        "python",
+        "comment"
+      ],
+      "across": [],
+      "files": [
+        "rslib/proto/Cargo.toml",
+        "rslib/proto/build.rs",
+        "rslib/proto/python.rs",
+        "rslib/proto/rust.rs",
+        "rslib/proto/src/generic_helpers.rs",
+        "rslib/proto/src/lib.rs",
+        "rslib/proto/typescript.rs"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "rslib/proto",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/io/src"
+          },
+          "links": 7
+        }
+      ]
+    },
+    {
+      "about": [
+        "voice",
+        "video",
+        "sound",
+        "tts",
+        "rendering"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/card_rendering/mod.rs",
+        "rslib/src/card_rendering/parser.rs",
+        "rslib/src/card_rendering/service.rs",
+        "rslib/src/card_rendering/tts/mod.rs",
+        "rslib/src/card_rendering/tts/other.rs",
+        "rslib/src/card_rendering/tts/windows.rs",
+        "rslib/src/card_rendering/writer.rs"
+      ],
+      "flat": false,
+      "inside": 0.15000000596046448,
+      "path": "rslib/src/card_rendering",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "rslib/src"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/error"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notetype"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "collection",
+        "storage",
+        "undoable",
+        "backup",
+        "transact"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/collection/backup.rs",
+        "rslib/src/collection/mod.rs",
+        "rslib/src/collection/service.rs",
+        "rslib/src/collection/timestamps.rs",
+        "rslib/src/collection/transact.rs",
+        "rslib/src/collection/undo.rs"
+      ],
+      "flat": false,
+      "inside": 0.019999999552965164,
+      "path": "rslib/src/collection",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "rslib/src"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/storage"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/scheduler"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/io/src"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pylib"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/import_export"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notetype"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/decks"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/config"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "member",
+        "project",
+        "workspace",
+        "dependency",
+        "python"
+      ],
+      "across": [],
+      "files": [
+        "Cargo.toml",
+        "conftest.py",
+        "playwright.config.ts",
+        "pyproject.toml",
+        "rust-toolchain.toml"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "",
+      "uses": []
+    },
+    {
+      "about": [
+        "utf8",
+        "file",
+        "path",
+        "window",
+        "persist"
+      ],
+      "across": [
+        "rslib/io/src",
+        "rslib/process/src",
+        "rslib/proto_gen/src",
+        "tools/minilints/src"
+      ],
+      "files": [
+        "rslib/io/src/error.rs",
+        "rslib/io/src/lib.rs",
+        "rslib/process/src/lib.rs",
+        "rslib/proto_gen/src/lib.rs",
+        "tools/minilints/src/main.rs"
+      ],
+      "flat": false,
+      "inside": 0.05999999865889549,
+      "path": "rslib/io/src",
+      "uses": []
+    },
+    {
+      "about": [
+        "retention",
+        "revlog",
+        "learning",
+        "fsr",
+        "deck"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/deckconfig/mod.rs",
+        "rslib/src/deckconfig/schema11.rs",
+        "rslib/src/deckconfig/service.rs",
+        "rslib/src/deckconfig/undo.rs",
+        "rslib/src/deckconfig/update.rs"
+      ],
+      "flat": false,
+      "inside": 0.1599999964237213,
+      "path": "rslib/src/deckconfig",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/scheduler"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "rslib/src"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/search"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/config"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/storage"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/card"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "occlusion",
+        "image",
+        "header",
+        "cloze",
+        "field"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/image_occlusion/imagedata.rs",
+        "rslib/src/image_occlusion/imageocclusion.rs",
+        "rslib/src/image_occlusion/mod.rs",
+        "rslib/src/image_occlusion/notetype.rs",
+        "rslib/src/image_occlusion/service.rs"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "rslib/src/image_occlusion",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notetype"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "rslib/src"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/io/src"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/media"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "rust",
+        "bench",
+        "prettyplease",
+        "byte",
+        "file"
+      ],
+      "across": [],
+      "files": [
+        "rslib/Cargo.toml",
+        "rslib/bench.sh",
+        "rslib/build.rs",
+        "rslib/rust_interface.rs"
+      ],
+      "flat": true,
+      "inside": 0.0,
+      "path": "rslib",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/io/src"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "json",
+        "page",
+        "collection",
+        "integration",
+        "jni"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/ankidroid/db.rs",
+        "rslib/src/ankidroid/error.rs",
+        "rslib/src/ankidroid/mod.rs",
+        "rslib/src/ankidroid/service.rs"
+      ],
+      "flat": false,
+      "inside": 0.12999999523162842,
+      "path": "rslib/src/ankidroid",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/error"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/backend"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "folder",
+        "media",
+        "file",
+        "trash",
+        "filename"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/media/check.rs",
+        "rslib/src/media/files.rs",
+        "rslib/src/media/mod.rs",
+        "rslib/src/media/service.rs"
+      ],
+      "flat": false,
+      "inside": 0.07999999821186066,
+      "path": "rslib/src/media",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/sync"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "rslib/src"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/io/src"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/error"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pylib"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notes"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "logout",
+        "login",
+        "client",
+        "request",
+        "json"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/ankihub/http_client/mod.rs",
+        "rslib/src/ankihub/login.rs",
+        "rslib/src/ankihub/mod.rs"
+      ],
+      "flat": false,
+      "inside": 0.6700000166893005,
+      "path": "rslib/src/ankihub",
+      "uses": []
+    },
+    {
+      "about": [
+        "cid",
+        "undoable",
+        "usn",
+        "storage",
+        "card"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/card/mod.rs",
+        "rslib/src/card/service.rs",
+        "rslib/src/card/undo.rs"
+      ],
+      "flat": false,
+      "inside": 0.019999999552965164,
+      "path": "rslib/src/card",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/error"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pylib"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "rslib/src"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/scheduler"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/config"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/search"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/deckconfig"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "nid",
+        "undoable",
+        "note",
+        "storage",
+        "collection"
+      ],
+      "across": [],
+      "files": [
+        "rslib/src/notes/mod.rs",
+        "rslib/src/notes/service.rs",
+        "rslib/src/notes/undo.rs"
+      ],
+      "flat": false,
+      "inside": 0.05000000074505806,
+      "path": "rslib/src/notes",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "rslib/src"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/error"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pylib"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/notetype"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/collection"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/search"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/tags"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "rslib/src/config"
+          },
+          "links": 1
+        }
+      ]
+    }
+  ],
+  "files": 1054,
+  "layers": [
+    {
+      "apart": [
+        "docs",
+        "python"
+      ],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "ftl",
+              "message",
+              "comment"
+            ],
+            "altitude": 25,
+            "files": 12,
+            "inside": 0.6899999976158142,
+            "path": "ftl"
+          },
+          {
+            "about": [
+              "page",
+              "path",
+              "tab"
+            ],
+            "altitude": 14,
+            "files": 11,
+            "inside": 0.5,
+            "path": "tools"
+          },
+          {
+            "about": [
+              "canvas",
+              "image",
+              "api"
+            ],
+            "altitude": 26,
+            "files": 318,
+            "inside": 1.0,
+            "path": "ts"
+          }
+        ],
+        [
+          {
+            "about": [
+              "aqt",
+              "qt",
+              "form"
+            ],
+            "altitude": 27,
+            "files": 176,
+            "inside": 0.6299999952316284,
+            "path": "qt"
+          },
+          {
+            "about": [
+              "review",
+              "storage",
+              "usn"
+            ],
+            "altitude": 44,
+            "files": 475,
+            "inside": 0.9700000286102295,
+            "path": "rslib"
+          }
+        ],
+        [
+          {
+            "about": [
+              "notetype",
+              "pylib",
+              "foreign"
+            ],
+            "altitude": 43,
+            "files": 50,
+            "inside": 0.36000001430511475,
+            "path": "pylib"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "rslib/linkchecker",
+        "rslib/process"
+      ],
+      "path": "rslib",
+      "rows": [
+        [
+          {
+            "about": [
+              "fluent",
+              "bundle",
+              "ftl"
+            ],
+            "altitude": 34,
+            "files": 10,
+            "inside": 0.7900000214576721,
+            "path": "rslib/i18n"
+          },
+          {
+            "about": [
+              "import",
+              "protobuf",
+              "python"
+            ],
+            "altitude": 39,
+            "files": 7,
+            "inside": 0.0,
+            "path": "rslib/proto"
+          },
+          {
+            "about": [
+              "workspace",
+              "health",
+              "server"
+            ],
+            "altitude": 26,
+            "files": 2,
+            "inside": 0.0,
+            "path": "rslib/sync"
+          }
+        ],
+        [
+          {
+            "about": [
+              "descriptor",
+              "comment",
+              "message"
+            ],
+            "altitude": 34,
+            "files": 2,
+            "inside": 0.0,
+            "path": "rslib/proto_gen"
+          },
+          {
+            "about": [
+              "card",
+              "deck",
+              "note"
+            ],
+            "altitude": 44,
+            "files": 443,
+            "inside": 0.9399999976158142,
+            "path": "rslib/src"
+          }
+        ],
+        [
+          {
+            "about": [
+              "file",
+              "path",
+              "io"
+            ],
+            "altitude": 6,
+            "files": 3,
+            "inside": 0.019999999552965164,
+            "path": "rslib/io"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "rslib/src",
+      "rows": [
+        [
+          {
+            "about": [
+              "authentication",
+              "runtime",
+              "abortable"
+            ],
+            "altitude": 17,
+            "files": 16,
+            "inside": 0.1899999976158142,
+            "path": "rslib/src/backend"
+          },
+          {
+            "about": [
+              "fluent",
+              "timespan",
+              "json"
+            ],
+            "altitude": 41,
+            "files": 2,
+            "inside": 0.0,
+            "path": "rslib/src/i18n"
+          },
+          {
+            "about": [
+              "image",
+              "occlusion",
+              "io"
+            ],
+            "altitude": 42,
+            "files": 5,
+            "inside": 0.0,
+            "path": "rslib/src/image_occlusion"
+          },
+          {
+            "about": [
+              "bucket",
+              "retrievability",
+              "mature"
+            ],
+            "altitude": 43,
+            "files": 16,
+            "inside": 0.33000001311302185,
+            "path": "rslib/src/stats"
+          }
+        ],
+        [
+          {
+            "about": [
+              "database",
+              "ankidroid",
+              "cache"
+            ],
+            "altitude": 12,
+            "files": 4,
+            "inside": 0.12999999523162842,
+            "path": "rslib/src/ankidroid"
+          },
+          {
+            "about": [
+              "client",
+              "login",
+              "ankihub"
+            ],
+            "altitude": 1,
+            "files": 3,
+            "inside": 0.6700000166893005,
+            "path": "rslib/src/ankihub"
+          },
+          {
+            "about": [
+              "render",
+              "rendering",
+              "uncommitted"
+            ],
+            "altitude": 39,
+            "files": 7,
+            "inside": 0.15000000596046448,
+            "path": "rslib/src/card_rendering"
+          },
+          {
+            "about": [
+              "import",
+              "csv",
+              "foreign"
+            ],
+            "altitude": 47,
+            "files": 26,
+            "inside": 0.3100000023841858,
+            "path": "rslib/src/import_export"
+          },
+          {
+            "about": [
+              "undoable",
+              "undoing",
+              "redoing"
+            ],
+            "altitude": 63,
+            "files": 2,
+            "inside": 0.05999999865889549,
+            "path": "rslib/src/undo"
+          }
+        ],
+        [
+          {
+            "about": [
+              "server",
+              "upload",
+              "host"
+            ],
+            "altitude": 11,
+            "files": 63,
+            "inside": 0.699999988079071,
+            "path": "rslib/src/sync"
+          }
+        ],
+        [
+          {
+            "about": [
+              "media",
+              "file",
+              "trash"
+            ],
+            "altitude": 19,
+            "files": 4,
+            "inside": 0.07999999821186066,
+            "path": "rslib/src/media"
+          }
+        ],
+        [
+          {
+            "about": [
+              "cached",
+              "storage",
+              "subclause"
+            ],
+            "altitude": 37,
+            "files": 110,
+            "inside": 0.12999999523162842,
+            "path": "rslib/src/storage"
+          }
+        ],
+        [
+          {
+            "about": [
+              "reparent",
+              "canonify",
+              "alltag"
+            ],
+            "altitude": 60,
+            "files": 13,
+            "inside": 0.44999998807907104,
+            "path": "rslib/src/tags"
+          }
+        ],
+        [
+          {
+            "about": [
+              "note",
+              "nid",
+              "field"
+            ],
+            "altitude": 72,
+            "files": 3,
+            "inside": 0.05000000074505806,
+            "path": "rslib/src/notes"
+          }
+        ],
+        [
+          {
+            "about": [
+              "notetype",
+              "template",
+              "stock"
+            ],
+            "altitude": 44,
+            "files": 15,
+            "inside": 0.3499999940395355,
+            "path": "rslib/src/notetype"
+          }
+        ],
+        [
+          {
+            "about": [
+              "queue",
+              "learning",
+              "fuzz"
+            ],
+            "altitude": 52,
+            "files": 61,
+            "inside": 0.550000011920929,
+            "path": "rslib/src/scheduler"
+          }
+        ],
+        [
+          {
+            "about": [
+              "deck",
+              "amount",
+              "filt"
+            ],
+            "altitude": 79,
+            "files": 14,
+            "inside": 0.23000000417232513,
+            "path": "rslib/src/decks"
+          }
+        ],
+        [
+          {
+            "about": [
+              "workload",
+              "lapse",
+              "dcid"
+            ],
+            "altitude": 64,
+            "files": 5,
+            "inside": 0.1599999964237213,
+            "path": "rslib/src/deckconfig"
+          }
+        ],
+        [
+          {
+            "about": [
+              "revlog",
+              "log",
+              "rating"
+            ],
+            "altitude": 35,
+            "files": 2,
+            "inside": 0.029999999329447746,
+            "path": "rslib/src/revlog"
+          },
+          {
+            "about": [
+              "search",
+              "joiner",
+              "rated"
+            ],
+            "altitude": 72,
+            "files": 20,
+            "inside": 0.1899999976158142,
+            "path": "rslib/src/search"
+          }
+        ],
+        [
+          {
+            "about": [
+              "card",
+              "memory",
+              "adjuster"
+            ],
+            "altitude": 46,
+            "files": 3,
+            "inside": 0.019999999552965164,
+            "path": "rslib/src/card"
+          }
+        ],
+        [
+          {
+            "about": [
+              "backup",
+              "collection",
+              "path"
+            ],
+            "altitude": 25,
+            "files": 6,
+            "inside": 0.019999999552965164,
+            "path": "rslib/src/collection"
+          },
+          {
+            "about": [
+              "snafu",
+              "network",
+              "message"
+            ],
+            "altitude": 44,
+            "files": 9,
+            "inside": 0.10999999940395355,
+            "path": "rslib/src/error"
+          }
+        ],
+        [
+          {
+            "about": [
+              "strum",
+              "unburied",
+              "rollover"
+            ],
+            "altitude": 51,
+            "files": 8,
+            "inside": 0.15000000596046448,
+            "path": "rslib/src/config"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "ts/mathjax",
+        "ts/src",
+        "ts/tools"
+      ],
+      "path": "ts",
+      "rows": [
+        [
+          {
+            "about": [
+              "canvas",
+              "editor",
+              "field"
+            ],
+            "altitude": 32,
+            "files": 142,
+            "inside": 0.6499999761581421,
+            "path": "ts/routes"
+          }
+        ],
+        [
+          {
+            "about": [
+              "image",
+              "document",
+              "font"
+            ],
+            "altitude": 16,
+            "files": 6,
+            "inside": 0.6700000166893005,
+            "path": "ts/reviewer"
+          }
+        ],
+        [
+          {
+            "about": [
+              "frame",
+              "selected",
+              "location"
+            ],
+            "altitude": 16,
+            "files": 158,
+            "inside": 0.6800000071525574,
+            "path": "ts/lib"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "ts/lib/context-menu",
+        "ts/lib/html-filter"
+      ],
+      "path": "ts/lib",
+      "rows": [
+        [
+          {
+            "about": [
+              "frame",
+              "mathjax",
+              "focus"
+            ],
+            "altitude": 8,
+            "files": 11,
+            "inside": 0.20999999344348907,
+            "path": "ts/lib/editable"
+          },
+          {
+            "about": [
+              "selected",
+              "editor",
+              "select"
+            ],
+            "altitude": 16,
+            "files": 13,
+            "inside": 0.5799999833106995,
+            "path": "ts/lib/tag-editor"
+          }
+        ],
+        [
+          {
+            "about": [
+              "url",
+              "icon",
+              "height"
+            ],
+            "altitude": 12,
+            "files": 48,
+            "inside": 0.46000000834465027,
+            "path": "ts/lib/components"
+          },
+          {
+            "about": [
+              "surround",
+              "location",
+              "domlib"
+            ],
+            "altitude": 31,
+            "files": 25,
+            "inside": 0.6000000238418579,
+            "path": "ts/lib/domlib"
+          }
+        ],
+        [
+          {
+            "about": [
+              "sveltelib",
+              "slotted",
+              "svelte"
+            ],
+            "altitude": 22,
+            "files": 27,
+            "inside": 0.07999999821186066,
+            "path": "ts/lib/sveltelib"
+          }
+        ],
+        [
+          {
+            "about": [
+              "tslib",
+              "window",
+              "rest"
+            ],
+            "altitude": 22,
+            "files": 25,
+            "inside": 0.07000000029802322,
+            "path": "ts/lib/tslib"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "ts/routes/card-info",
+        "ts/routes/change-notetype",
+        "ts/routes/import-anki-package",
+        "ts/routes/import-csv",
+        "ts/routes/import-page"
+      ],
+      "path": "ts/routes",
+      "rows": [
+        [
+          {
+            "about": [
+              "deck",
+              "fsr",
+              "retention"
+            ],
+            "altitude": 35,
+            "files": 17,
+            "inside": 0.5299999713897705,
+            "path": "ts/routes/deck-options"
+          },
+          {
+            "about": [
+              "field",
+              "editor",
+              "api"
+            ],
+            "altitude": 39,
+            "files": 51,
+            "inside": 0.44999998807907104,
+            "path": "ts/routes/editor"
+          }
+        ],
+        [
+          {
+            "about": [
+              "tooltip",
+              "histogram",
+              "search"
+            ],
+            "altitude": 22,
+            "files": 15,
+            "inside": 0.5,
+            "path": "ts/routes/graphs"
+          },
+          {
+            "about": [
+              "canvas",
+              "fabric",
+              "height"
+            ],
+            "altitude": 25,
+            "files": 38,
+            "inside": 0.9100000262260437,
+            "path": "ts/routes/image-occlusion"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "rslib/src/sync",
+      "rows": [
+        [
+          {
+            "about": [
+              "monitor",
+              "request",
+              "io"
+            ],
+            "altitude": 6,
+            "files": 4,
+            "inside": 0.07999999821186066,
+            "path": "rslib/src/sync/http_client"
+          },
+          {
+            "about": [
+              "user",
+              "server",
+              "router"
+            ],
+            "altitude": 14,
+            "files": 8,
+            "inside": 0.10999999940395355,
+            "path": "rslib/src/sync/http_server"
+          }
+        ],
+        [
+          {
+            "about": [
+              "media",
+              "database",
+              "file"
+            ],
+            "altitude": 2,
+            "files": 28,
+            "inside": 0.3799999952316284,
+            "path": "rslib/src/sync/media"
+          }
+        ],
+        [
+          {
+            "about": [
+              "deck",
+              "note",
+              "card"
+            ],
+            "altitude": 21,
+            "files": 15,
+            "inside": 0.27000001072883606,
+            "path": "rslib/src/sync/collection"
+          }
+        ],
+        [
+          {
+            "about": [
+              "header",
+              "ip",
+              "multipart"
+            ],
+            "altitude": 3,
+            "files": 3,
+            "inside": 0.09000000357627869,
+            "path": "rslib/src/sync/request"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "rslib/src/scheduler/filtered"
+      ],
+      "path": "rslib/src/scheduler",
+      "rows": [
+        [
+          {
+            "about": [
+              "cid",
+              "collection",
+              "schedule"
+            ],
+            "altitude": 52,
+            "files": 11,
+            "inside": 0.0,
+            "path": "rslib/src/scheduler/service"
+          }
+        ],
+        [
+          {
+            "about": [
+              "answer",
+              "post",
+              "updater"
+            ],
+            "altitude": 51,
+            "files": 7,
+            "inside": 0.1599999964237213,
+            "path": "rslib/src/scheduler/answering"
+          }
+        ],
+        [
+          {
+            "about": [
+              "revlog",
+              "fsr",
+              "rescheduler"
+            ],
+            "altitude": 41,
+            "files": 8,
+            "inside": 0.05000000074505806,
+            "path": "rslib/src/scheduler/fsrs"
+          },
+          {
+            "about": [
+              "queue",
+              "learning",
+              "deck"
+            ],
+            "altitude": 62,
+            "files": 11,
+            "inside": 0.47999998927116394,
+            "path": "rslib/src/scheduler/queue"
+          }
+        ],
+        [
+          {
+            "about": [
+              "relearn",
+              "fuzz",
+              "testing"
+            ],
+            "altitude": 59,
+            "files": 13,
+            "inside": 0.4099999964237213,
+            "path": "rslib/src/scheduler/states"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "qt/aqt/data",
+        "qt/aqt/forms"
+      ],
+      "path": "qt/aqt",
+      "rows": [
+        [
+          {
+            "about": [
+              "search",
+              "sidebar",
+              "selected"
+            ],
+            "altitude": 34,
+            "files": 17,
+            "inside": 0.12999999523162842,
+            "path": "qt/aqt/browser"
+          }
+        ],
+        [
+          {
+            "about": [
+              "import",
+              "path",
+              "exporter"
+            ],
+            "altitude": 38,
+            "files": 3,
+            "inside": 0.03999999910593033,
+            "path": "qt/aqt/import_export"
+          },
+          {
+            "about": [
+              "qt",
+              "pyqt",
+              "sys"
+            ],
+            "altitude": 3,
+            "files": 2,
+            "inside": 0.0,
+            "path": "qt/aqt/qt"
+          }
+        ],
+        [
+          {
+            "about": [
+              "collection",
+              "note",
+              "widget"
+            ],
+            "altitude": 53,
+            "files": 8,
+            "inside": 0.07999999821186066,
+            "path": "qt/aqt/operations"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "ts/routes/editor/plain-text-input"
+      ],
+      "path": "ts/routes/editor",
+      "rows": [
+        [
+          {
+            "about": [
+              "button",
+              "toolbar",
+              "editor"
+            ],
+            "altitude": 19,
+            "files": 9,
+            "inside": 0.2199999988079071,
+            "path": "ts/routes/editor/editor-toolbar"
+          },
+          {
+            "about": [
+              "mathjax",
+              "image",
+              "overlay"
+            ],
+            "altitude": 19,
+            "files": 2,
+            "inside": 0.07999999821186066,
+            "path": "ts/routes/editor/mathjax-overlay"
+          }
+        ],
+        [
+          {
+            "about": [
+              "style",
+              "fragment",
+              "load"
+            ],
+            "altitude": 19,
+            "files": 9,
+            "inside": 0.23999999463558197,
+            "path": "ts/routes/editor/rich-text-input"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 2609,
+  "name": "anki",
+  "schema": "lexis.audit/1"
+}

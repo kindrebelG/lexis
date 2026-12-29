@@ -1,0 +1,21 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "src/main/java/se/citerus/dddsample/domain/model/cargo/ and src/main/java/se/citerus/dddsample/domain/model/handling/",
+  "says": "use each other: 7 links from src/main/java/se/citerus/dddsample/domain/model/handling/ to src/main/java/se/citerus/dddsample/domain/model/cargo/, 5 back",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "src/main/java/se/citerus/dddsample/domain/model/cargo/Delivery.java",
+    "text": "uses `HandlingEvent`, `Type` of src/main/java/se/citerus/dddsample/domain/model/handling/HandlingEvent.java, as do 2 other files of src/main/java/se/citerus/dddsample/domain/model/cargo/"
+   },
+   {
+    "line": 4,
+    "path": "src/main/java/se/citerus/dddsample/domain/model/cargo/Cargo.java",
+    "text": "uses `HandlingHistory` of src/main/java/se/citerus/dddsample/domain/model/handling/HandlingHistory.java, as does 1 other file of src/main/java/se/citerus/dddsample/domain/model/cargo/"
+   }
+  ],
+  "action": "Consider src/main/java/se/citerus/dddsample/domain/model/handling/HandlingEvent.java, src/main/java/se/citerus/dddsample/domain/model/handling/HandlingHistory.java for src/main/java/se/citerus/dddsample/domain/model/cargo/: nothing in src/main/java/se/citerus/dddsample/domain/model/cargo/ would use src/main/java/se/citerus/dddsample/domain/model/handling/ any more. Tried on the links only."
+ }
+]

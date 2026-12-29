@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 3,
+  "mixes": false,
+  "why": "Check-in list and simulator forms express gates, add-on matching and unpaid check-in rules (line 124) through Django form wiring."
+ },
+ {
+  "id": 1,
+  "level": 1,
+  "mixes": true,
+  "why": "post (lines 162-367) resolves DNS SPF, DKIM and DMARC records and tests SMTP while saving organizer sender settings in the same method."
+ },
+ {
+  "id": 2,
+  "level": 1,
+  "mixes": false,
+  "why": "PlaceholderValidator checks curly-brace placeholders in form text (line 60), a mostly generic validator."
+ },
+ {
+  "id": 3,
+  "level": 2,
+  "mixes": true,
+  "why": "badges_create_pdf (lines 42-51) renders badges for order positions while handling temp files and storage."
+ },
+ {
+  "id": 4,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic HTTP response, client IP and redirect helpers (line 38), with only a campaign parameter filter."
+ },
+ {
+  "id": 5,
+  "level": 3,
+  "mixes": true,
+  "why": "Badge layout views manage default layouts and print order badges while generating PDFs and handling HTTP (lines 95-103, 233-252)."
+ },
+ {
+  "id": 6,
+  "level": 4,
+  "mixes": false,
+  "why": "perform_media_exchange (line 78) applies medium exchange policy rules for tickets in domain terms."
+ },
+ {
+  "id": 7,
+  "level": 0,
+  "mixes": false,
+  "why": "Date-format conversion and translation coverage helpers (line 119)."
+ },
+ {
+  "id": 8,
+  "level": 0,
+  "mixes": false,
+  "why": "Middleware that samples requests with cProfile (line 60)."
+ },
+ {
+  "id": 9,
+  "level": 0,
+  "mixes": false,
+  "why": "Template tag rewriting URL query parameters (line 28)."
+ },
+ {
+  "id": 10,
+  "level": 1,
+  "mixes": true,
+  "why": "OAuth validator stores grants and tokens with organizer selection rules (lines 32-69), mostly protocol plumbing."
+ },
+ {
+  "id": 11,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic namespaced cache wrapper (line 30)."
+ },
+ {
+  "id": 12,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic chunking and group-by helpers (line 25)."
+ },
+ {
+  "id": 13,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic model copy, decimal field and prefetch cache helpers (line 58)."
+ },
+ {
+  "id": 14,
+  "level": 0,
+  "mixes": false,
+  "why": "Cached JavaScript translation catalog view (line 42)."
+ },
+ {
+  "id": 15,
+  "level": 0,
+  "mixes": false,
+  "why": "Generated protobuf serialization code whose only trace of ticketing is the Ticket message (line 40)."
+ },
+ {
+  "id": 16,
+  "level": 1,
+  "mixes": true,
+  "why": "assert_session_valid (lines 86-125) enforces session, geo and 2FA security using requests and cache, generic to any web product."
+ },
+ {
+  "id": 17,
+  "level": 3,
+  "mixes": false,
+  "why": "SalesChannelType defines ticket sales channels and their capabilities (lines 38-140), with a little plugin registry code."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "mixes": false,
+  "why": "MeView returns the current user's profile over the API (line 34)."
+ },
+ {
+  "id": 19,
+  "level": 0,
+  "mixes": false,
+  "why": "Build hooks running npm and Django commands (line 46)."
+ }
+]

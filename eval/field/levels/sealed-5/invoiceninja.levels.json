@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 3,
+  "mixes": true,
+  "why": "Verifactu tax-breakdown rules (rate and quota only for 'S1', line 72) are applied while building and parsing DOM XML."
+ },
+ {
+  "id": 1,
+  "level": 2,
+  "mixes": true,
+  "why": "Peppol document statuses and received expenses (line 186) are handled together with HTTP posts, file uploads and queries (line 88)."
+ },
+ {
+  "id": 2,
+  "level": 4,
+  "mixes": false,
+  "why": "Receiving a purchase order creates missing products and raises stock quantity (line 45), with only simple ORM calls."
+ },
+ {
+  "id": 3,
+  "level": 2,
+  "mixes": false,
+  "why": "Address form markup for Rotessa account holders, with a US/Canada choice (line 64)."
+ },
+ {
+  "id": 4,
+  "level": 4,
+  "mixes": false,
+  "why": "Czech wording of the e-invoicing welcome email (line 4)."
+ },
+ {
+  "id": 5,
+  "level": 3,
+  "mixes": false,
+  "why": "Records a payment-created activity from the payment and its invoice (line 63) inside a queued listener."
+ },
+ {
+  "id": 6,
+  "level": 3,
+  "mixes": false,
+  "why": "Quote invitation model with signature and viewed-date behaviour (line 139) on ORM relations."
+ },
+ {
+  "id": 7,
+  "level": 2,
+  "mixes": false,
+  "why": "Braintree ACH bank-account authorisation form, mandate text and account fields in markup and scripts (line 34)."
+ },
+ {
+  "id": 8,
+  "level": 4,
+  "mixes": false,
+  "why": "Pure French e-reporting period and due-date rules (line 62)."
+ },
+ {
+  "id": 9,
+  "level": 3,
+  "mixes": false,
+  "why": "Command that retries only quarantined France reporting submissions (line 51), with light console and database plumbing."
+ },
+ {
+  "id": 10,
+  "level": 3,
+  "mixes": true,
+  "why": "Invoice sending and Verifactu priming rules (line 82) sit with eager-loaded queries and sleeps to throttle the cache (line 108)."
+ },
+ {
+  "id": 11,
+  "level": 1,
+  "mixes": false,
+  "why": "Mostly request and cache plumbing that looks up the company for a Square OAuth token (line 39)."
+ },
+ {
+  "id": 12,
+  "level": 3,
+  "mixes": false,
+  "why": "Refund limit rules over payments, invoices and credits (line 173), with simple ORM lookups."
+ },
+ {
+  "id": 13,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic framework validation messages (line 16)."
+ },
+ {
+  "id": 14,
+  "level": 2,
+  "mixes": false,
+  "why": "Event object carrying a failed payment email's payment, company and errors (line 48)."
+ },
+ {
+  "id": 15,
+  "level": 3,
+  "mixes": true,
+  "why": "E-invoice sending rules and quota handling (line 195) are carried out with HTTP requests, cache keys and database writes (line 156)."
+ },
+ {
+  "id": 16,
+  "level": 1,
+  "mixes": false,
+  "why": "Serialises an API token record into response fields (line 44)."
+ },
+ {
+  "id": 17,
+  "level": 3,
+  "mixes": false,
+  "why": "Maps products and tax codes between QuickBooks and the invoicing model (line 79)."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "mixes": false,
+  "why": "Webhook creation request: URL and method validation with an admin and feature check (line 31)."
+ },
+ {
+  "id": 19,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic framework validation messages in the bg locale file (line 16)."
+ }
+]

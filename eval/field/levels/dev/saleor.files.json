@@ -1,0 +1,82 @@
+[
+ {
+  "id": 0,
+  "path": "saleor/graphql/discount/inputs.py"
+ },
+ {
+  "id": 1,
+  "path": "saleor/permission/enums.py"
+ },
+ {
+  "id": 2,
+  "path": "saleor/plugins/admin_email/tasks.py"
+ },
+ {
+  "id": 3,
+  "path": "saleor/graphql/checkout/mutations/checkout_remove_promo_code.py"
+ },
+ {
+  "id": 4,
+  "path": "saleor/graphql/product/mutations/collection/collection_remove_products.py"
+ },
+ {
+  "id": 5,
+  "path": "saleor/graphql/checkout/mutations/checkout_customer_detach.py"
+ },
+ {
+  "id": 6,
+  "path": "saleor/graphql/discount/mutations/voucher/voucher_delete.py"
+ },
+ {
+  "id": 7,
+  "path": "saleor/graphql/meta/mutations/utils.py"
+ },
+ {
+  "id": 8,
+  "path": "saleor/order/search.py"
+ },
+ {
+  "id": 9,
+  "path": "saleor/product/utils/__init__.py"
+ },
+ {
+  "id": 10,
+  "path": "saleor/attribute/utils.py"
+ },
+ {
+  "id": 11,
+  "path": "saleor/graphql/webhook/types.py"
+ },
+ {
+  "id": 12,
+  "path": "saleor/graphql/tax/filters.py"
+ },
+ {
+  "id": 13,
+  "path": "saleor/graphql/order/mutations/order_discount_common.py"
+ },
+ {
+  "id": 14,
+  "path": "saleor/webhook/serializers.py"
+ },
+ {
+  "id": 15,
+  "path": "saleor/graphql/tax/dataloaders.py"
+ },
+ {
+  "id": 16,
+  "path": "saleor/graphql/payment/mutations/stored_payment_methods/payment_method_intialize_tokenization.py"
+ },
+ {
+  "id": 17,
+  "path": "saleor/shipping/postal_codes.py"
+ },
+ {
+  "id": 18,
+  "path": "saleor/graphql/webhook/mutations/webhook_create.py"
+ },
+ {
+  "id": 19,
+  "path": "saleor/core/models.py"
+ }
+]

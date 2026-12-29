@@ -1,0 +1,384 @@
+[
+ {
+  "id": 0,
+  "kind": "against-the-grain",
+  "subject": "app/Models/",
+  "says": "is used by app/Actions/ (1114 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "app/Models/User.php",
+    "text": "uses `SendEmailVerification` of app/Actions/SendEmailVerification.php"
+   }
+  ],
+  "action": "Move app/Actions/SendEmailVerification.php out of app/Actions/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 1,
+  "kind": "against-the-grain",
+  "subject": "app/Enums/",
+  "says": "is used by app/Actions/ (523 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "app/Enums/AccountImportSourceEnum.php",
+    "text": "uses `ReadMonicaFile` of app/Actions/ReadMonicaFile.php"
+   },
+   {
+    "line": 13,
+    "path": "app/Enums/AccountImportSourceEnum.php",
+    "text": "uses `ReadMonicaFourFile` of app/Actions/ReadMonicaFourFile.php"
+   }
+  ],
+  "action": "Hand these to app/Enums/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "app/Helpers/",
+  "says": "is used by app/Actions/ (203 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "app/Helpers/PossessionTagNames.php",
+    "text": "uses `CreatePossessionTag` of app/Actions/CreatePossessionTag.php"
+   },
+   {
+    "line": 12,
+    "path": "app/Helpers/StructureWriter.php",
+    "text": "uses `CreateEntityType` of app/Actions/CreateEntityType.php"
+   },
+   {
+    "line": 12,
+    "path": "app/Helpers/TestimonialPhotoWriter.php",
+    "text": "uses `ResizeImage` of app/Actions/ResizeImage.php"
+   }
+  ],
+  "action": "Move app/Actions/CreateEntityType.php, app/Actions/CreatePossessionTag.php, app/Actions/ResizeImage.php out of app/Actions/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "app/Actions/",
+  "says": "is used by app/Http/ (152 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 15,
+    "path": "app/Actions/ExportContactVCard.php",
+    "text": "uses `VCardMerger` of app/Http/Dav/VCardMerger.php"
+   },
+   {
+    "line": 15,
+    "path": "app/Actions/ExportGroupVCard.php",
+    "text": "uses `GroupVCard` of app/Http/Dav/GroupVCard.php"
+   },
+   {
+    "line": 16,
+    "path": "app/Actions/ExportGroupVCard.php",
+    "text": "uses `VCardMerger` of app/Http/Dav/VCardMerger.php"
+   }
+  ],
+  "action": "Move app/Http/Dav/GroupVCard.php, app/Http/Dav/VCardMerger.php out of app/Http/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "app/Contracts/",
+  "says": "is used by app/Enums/ (90 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "app/Contracts/FilterCriterion.php",
+    "text": "uses `FilterOperatorEnum` of app/Enums/FilterOperatorEnum.php"
+   },
+   {
+    "line": 13,
+    "path": "app/Contracts/FilterCriterion.php",
+    "text": "uses `FilterValueEnum` of app/Enums/FilterValueEnum.php"
+   },
+   {
+    "line": 12,
+    "path": "app/Contracts/HasEmailType.php",
+    "text": "uses `EmailType` of app/Enums/EmailType.php"
+   }
+  ],
+  "action": "Move app/Enums/EmailType.php, app/Enums/FilterOperatorEnum.php, app/Enums/FilterValueEnum.php out of app/Enums/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "app/Enums/",
+  "says": "is used by app/Helpers/ (148 links), but reaches back into it in at least 8 places",
+  "exhibits": [
+   {
+    "line": 14,
+    "path": "app/Enums/CalendarSystemEnum.php",
+    "text": "uses `ChineseCalendar` of app/Helpers/ChineseCalendar.php"
+   },
+   {
+    "line": 15,
+    "path": "app/Enums/CalendarSystemEnum.php",
+    "text": "uses `GregorianCalendar` of app/Helpers/GregorianCalendar.php"
+   },
+   {
+    "line": 16,
+    "path": "app/Enums/CalendarSystemEnum.php",
+    "text": "uses `HebrewCalendar` of app/Helpers/HebrewCalendar.php"
+   },
+   {
+    "line": 17,
+    "path": "app/Enums/CalendarSystemEnum.php",
+    "text": "uses `IslamicCivilCalendar` of app/Helpers/IslamicCivilCalendar.php"
+   },
+   {
+    "line": 18,
+    "path": "app/Enums/CalendarSystemEnum.php",
+    "text": "uses `KoreanCalendar` of app/Helpers/KoreanCalendar.php"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "3 more"
+   }
+  ],
+  "action": "Hand these to app/Enums/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "app/Jobs/",
+  "says": "is used by app/Actions/ (301 links), but reaches back into it in at least 17 places",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "app/Jobs/DeliverDueNotifications.php",
+    "text": "uses `DeliverNotifications` of app/Actions/DeliverNotifications.php"
+   },
+   {
+    "line": 13,
+    "path": "app/Jobs/DeliverDueNotifications.php",
+    "text": "uses `NotifyReminderOccurrence` of app/Actions/NotifyReminderOccurrence.php"
+   },
+   {
+    "line": 12,
+    "path": "app/Jobs/ExtendRecurringDateOccurrences.php",
+    "text": "uses `ProjectRecurringDateOccurrences` of app/Actions/ProjectRecurringDateOccurrences.php"
+   },
+   {
+    "line": 12,
+    "path": "app/Jobs/GenerateDueReminderOccurrences.php",
+    "text": "uses `GenerateReminderOccurrences` of app/Actions/GenerateReminderOccurrences.php"
+   },
+   {
+    "line": 12,
+    "path": "app/Jobs/PurgeAbandonedAccountImports.php",
+    "text": "uses `CancelAccountImport` of app/Actions/CancelAccountImport.php"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "12 more"
+   }
+  ],
+  "action": "Hand these to app/Jobs/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "app/Models/",
+  "says": "is used by app/Helpers/ (263 links), but reaches back into it in at least 24 places",
+  "exhibits": [
+   {
+    "line": 16,
+    "path": "app/Models/Account.php",
+    "text": "uses `StripeCatalogue` of app/Helpers/StripeCatalogue.php"
+   },
+   {
+    "line": 13,
+    "path": "app/Models/Concerns/SearchesRecords.php",
+    "text": "uses `FieldValueFormatter` of app/Helpers/FieldValueFormatter.php"
+   },
+   {
+    "line": 14,
+    "path": "app/Models/Concerns/SearchesRecords.php",
+    "text": "uses `MaterializedDatabaseEngine` of app/Helpers/MaterializedDatabaseEngine.php"
+   },
+   {
+    "line": 15,
+    "path": "app/Models/Concerns/SearchesRecords.php",
+    "text": "uses `SearchWords` of app/Helpers/SearchWords.php"
+   },
+   {
+    "line": 23,
+    "path": "app/Models/Contact.php",
+    "text": "uses `LocaleCollation` of app/Helpers/LocaleCollation.php"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "19 more"
+   }
+  ],
+  "action": "Hand these to app/Models/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "app/Models/",
+  "says": "is used by app/Notifications/ (10 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "app/Models/User.php",
+    "text": "uses `PasswordResetRequested` of app/Notifications/PasswordResetRequested.php"
+   }
+  ],
+  "action": "Hand these to app/Models/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "app/Enums/",
+  "says": "is used by app/Models/ (110 links), but reaches back into it in at least 13 places",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "app/Enums/DefaultPageEnum.php",
+    "text": "uses `StructureVersionPage` of app/Models/StructureVersionPage.php"
+   },
+   {
+    "line": 13,
+    "path": "app/Enums/KeepInTouchLaneEnum.php",
+    "text": "uses `ContactRhythm` of app/Models/ContactRhythm.php"
+   },
+   {
+    "line": 12,
+    "path": "app/Enums/ReminderOccurrenceCategoryEnum.php",
+    "text": "uses `ReminderOccurrence` of app/Models/ReminderOccurrence.php"
+   },
+   {
+    "line": 14,
+    "path": "app/Enums/TrashItemKindEnum.php",
+    "text": "uses `Account` of app/Models/Account.php"
+   },
+   {
+    "line": 15,
+    "path": "app/Enums/TrashItemKindEnum.php",
+    "text": "uses `Contact` of app/Models/Contact.php"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "8 more"
+   }
+  ],
+  "action": "Hand these to app/Enums/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 10,
+  "kind": "written-twice",
+  "subject": "app/Http/Controllers/Api/, app/Http/Controllers/App/",
+  "says": "declare 12 of the same concepts, each for itself; 12 have begun to differ",
+  "exhibits": [
+   {
+    "line": 18,
+    "path": "app/Http/Controllers/App/Admin/AgentFeedbackNoteController.php",
+    "text": "`AgentFeedbackNoteController`: has also `RedirectResponse`, `__`, `redirect`, `route` and 2 more, lacks `AgentFeedbackReportResource`, `JsonResponse`, `load`, `response` and 1 more"
+   },
+   {
+    "line": 20,
+    "path": "app/Http/Controllers/App/Admin/AgentFeedbackStatusController.php",
+    "text": "`AgentFeedbackStatusController`: has also `RedirectResponse`, `__`, `redirect`, `route` and 2 more, lacks `AgentFeedbackReportResource`, `JsonResponse`, `load`, `response` and 1 more"
+   },
+   {
+    "line": 20,
+    "path": "app/Http/Controllers/App/ChangelogVoteController.php",
+    "text": "`ChangelogVoteController`: has also `RedirectResponse`, `back`, lacks `$vote`, `JsonResponse`, `Response`, `json` and 5 more"
+   },
+   {
+    "line": 22,
+    "path": "app/Http/Controllers/App/Settings/Account/Notifications/ChannelProofController.php",
+    "text": "`ChannelProofController`: has also `RedirectResponse`, `__`, `back`, `redirect` and 3 more, lacks `JsonResponse`, `NotificationChannelResource`, `ValidationException`, `refresh` and 3 more"
+   },
+   {
+    "line": 20,
+    "path": "app/Http/Controllers/App/Settings/Account/Notifications/ChannelSetupController.php",
+    "text": "`ChannelSetupController`: has also `RedirectResponse`, `__`, `back`, `label` and 4 more, lacks `JsonResponse`, `NotificationChannelResource`, `ValidationException`, `refresh` and 3 more"
+   },
+   {
+    "line": 19,
+    "path": "app/Http/Controllers/App/Vaults/ContactMarkdownController.php",
+    "text": "`ContactMarkdownController`: lacks `$this`, `$token`, `$user`, `ApiKeyScopeEnum` and 8 more"
+   },
+   {
+    "line": 21,
+    "path": "app/Http/Controllers/App/Vaults/ContactStructureVersionController.php",
+    "text": "`ContactStructureVersionController`: has also `RedirectResponse`, `Vault`, `__`, `abort_unless` and 6 more, lacks `ContactResource`, `JsonResponse`, `addressedBy`, `filled` and 9 more"
+   },
+   {
+    "line": 19,
+    "path": "app/Http/Controllers/App/Vaults/ContactVCardController.php",
+    "text": "`ContactVCardController`: lacks `$this`, `$token`, `$user`, `ApiKeyScopeEnum` and 8 more"
+   },
+   {
+    "line": 20,
+    "path": "app/Http/Controllers/App/Admin/SupportIssueLinkController.php",
+    "text": "`SupportIssueLinkController`: has also `RedirectResponse`, `__`, `redirect`, `route` and 2 more, lacks `JsonResponse`, `Response`, `SupportIssueLinkResource`, `noContent` and 2 more"
+   },
+   {
+    "line": 19,
+    "path": "app/Http/Controllers/App/Support/SupportMessageController.php",
+    "text": "`SupportMessageController`: has also `RedirectResponse`, `__`, `redirect`, `route` and 1 more, lacks `$message`, `JsonResponse`, `SupportMessageResource`, `account_id` and 7 more"
+   },
+   {
+    "line": 20,
+    "path": "app/Http/Controllers/App/Admin/SupportStatusController.php",
+    "text": "`SupportStatusController`: has also `RedirectResponse`, `__`, `redirect`, `route` and 2 more, lacks `JsonResponse`, `SupportRequestResource`, `response`, `setStatusCode`"
+   },
+   {
+    "line": 18,
+    "path": "app/Http/Controllers/Api/TestimonialPhotoController.php",
+    "text": "`TestimonialPhotoController`: has also `$request`, `Request`, `id`, `latest` and 2 more, lacks `$record`, `download`, `photoFileName`"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 11,
+  "kind": "written-twice",
+  "subject": "SupportAttachmentController",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 17,
+    "path": "app/Http/Controllers/App/Admin/SupportAttachmentController.php",
+    "text": "`$attachment`, `$disk`, `$supportAttachment`, `Controller`, `Storage`, `StreamedResponse` and 13 more"
+   },
+   {
+    "line": 17,
+    "path": "app/Http/Controllers/App/Support/SupportAttachmentController.php",
+    "text": "lacks `$attachment`, `firstOrFail`, `query`, `string` and 1 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 12,
+  "kind": "written-twice",
+  "subject": "SupportIssueLinkResource",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 22,
+    "path": "app/Http/Resources/Admin/SupportIssueLinkResource.php",
+    "text": "`$request`, `$this`, `JsonResource`, `Request`, `created_at`, `reference` and 5 more"
+   },
+   {
+    "line": 20,
+    "path": "app/Http/Resources/SupportIssueLinkResource.php",
+    "text": "lacks `user_name`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ }
+]

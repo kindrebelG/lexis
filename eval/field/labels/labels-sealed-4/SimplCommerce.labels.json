@@ -1,0 +1,17 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "The service interface returns an Areas view model (SimplCommerce.Module.Core/Services/IThemeService.cs:4,10), so the service layer depends on the web layer."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "Each module's ModuleInitializer is its own IModuleInitializer plugin entry point that differs only in what it registers, by design (SimplCommerce.Module.Tax/ModuleInitializer.cs:10)."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "Orders/Areas/Orders/ViewModels/AddressFormVm.cs:8 is identical apart from namespace to the Checkouts copy, and only Checkouts references the class (DeliveryInformationVm.cs:25)."
+ }
+]

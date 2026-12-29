@@ -1,0 +1,47 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "util and module depend on each other, down to constants needing ModuleFactory and ModuleConstants (api/src/main/java/org/openmrs/util/OpenmrsConstants.java:30,782)."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "The context package calls the concrete Hibernate DAO directly (api/src/main/java/org/openmrs/api/context/Daemon.java:74)."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "The reach-back is only deprecated delegating methods (api/src/main/java/org/openmrs/util/OpenmrsUtil.java:478-518)."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "A single call to the static validation facade (api/src/main/java/org/openmrs/customdatatype/SerializingCustomDatatype.java:66)."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "Only a version constant is read (api/src/main/java/org/openmrs/annotation/OpenmrsProfileExcludeFilter.java:62)."
+ },
+ {
+  "id": 5,
+  "label": "true-useful",
+  "note": "Context is a global service locator used across packages (api/.../aop/AuthorizationAdvice.java:101-145), though the serialization exhibit is wrong: those calls are on Jackson's SetupContext (serialization/UuidReferenceModule.java:75-121)."
+ },
+ {
+  "id": 6,
+  "label": "true-useful",
+  "note": "One servlet filter handles wizard HTTP, JDBC, files and installation threads (web/.../InitializationFilter.java:219,1032,1201,1416)."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "ModuleUtil mixes startup, version comparison, jar expansion, HTTP download and context refresh (api/.../module/ModuleUtil.java:326,618,700,807)."
+ },
+ {
+  "id": 8,
+  "label": "true-useful",
+  "note": "The service writes HQL against SessionFactory itself with no DAO (api/.../event/outbox/OutboxEventService.java:57-145)."
+ }
+]

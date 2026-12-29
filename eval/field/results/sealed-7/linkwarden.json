@@ -1,0 +1,3148 @@
+{
+  "areas": [
+    {
+      "across": [
+        [
+          "packages/lib",
+          26
+        ],
+        [
+          "packages/router",
+          15
+        ],
+        [
+          "packages/filesystem",
+          12
+        ],
+        [
+          "packages/prisma",
+          2
+        ],
+        [
+          "packages/prisma/client",
+          2
+        ],
+        [
+          "packages/types",
+          2
+        ],
+        [
+          "packages/prisma/migrations",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20230719181459_init",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20230804230549_created_whitelisted_users_table",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231019032936_modify_archive_formats",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231025123038_added_pathname_to_files",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231027194841_add_updated_at_fields_to_tables",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231027195438_remove_unnecessary_tables",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231028041930_rename_image_path_to_image",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231029183108_added_readability_path_field_to_the_link_table",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231031100017_add_last_preserved_field",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231101085207_add_text_content_field",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231103051515_add_subscription_table",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231104052926_changed_subscription_relation",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231105202241_modify_user_password",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231108232127_recreate_table_account",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231110154938_add_blurred_favicons_field",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231111183859_add_display_link_icons_field",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231120135053_add_apikeys_table",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231120135140_rename_apikeys_to_apikey",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231120184333_set_blurred_favicon_to_false_as_default",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231125043215_add_link_type_field",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231202183159_remove_extra_fields",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20231221174844_rename_fields_and_add_preview",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240113051701_make_key_names_unique",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240113060555_minor_fix",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240124192212_added_revoke_field",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240124201018_removed_name_unique_constraint",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240125124457_added_subcollection_relations",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240207152849_add_links_route_enum_setting",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240218080348_allow_duplicate_collection_names",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240222050805_collection_order",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240305045701_add_merge_duplicate_links",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240309180643_add_singlefile_archive_format",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240310062152_added_indexes",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240310062318_added_index_to_ownerid_on_tag_model",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240327070238_add_import_date_field_for_links",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240515084924_add_unverified_new_email_field_to_user_table",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240518161814_added_password_reset_token_table",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240525002215_add_default_value_to_link_name",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240528194553_added_locale_field_for_users",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240626225737_add_new_field_to_access_tokens",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240628013747_rename_fields",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240628014129_rename_field",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240819003838_add_icon_related_fields_to_link_and_collection_model",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240819005010_remove_collection_model_default_color",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240820230618_add_default_value_for_collection_color",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20240924235035_add_quantity_to_subscriptions",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20241021175802_add_child_subscription_support",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20241026161909_assign_createdby_to_collection_owners_and_make_field_required",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20241027093300_remove_field",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20241027104510_remove_field",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20241030200844_createdby_fields_can_be_null",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20241107123356_add_field",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20241129171823_add_ai_tagging_fields",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20241204062531_add_rss_subscriptions",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20241209173822_add_field",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20241209210046_remove_pending_fields",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20241231230724_add_fields",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250102211704_modify_links_route_to_enum",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250116100419_add_field_to_link_model",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250129180119_ai_tag_existing_links",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250131033243_add_existing_tagging_method",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250201232357_add_archive_as_readable_option_for_user",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250202201004_add_archive_options_for_tags",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250203002023_add_ai_tagging_option_for_tags",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250211134725_add_field_to_links",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250215181757_add_version_to_index",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250215182023_change_field_type",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250303224623_remove_field",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250304145909_add_table",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250318123928_add_referential_actions_to_certain_fields",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250318130241_add_referential_action_to_field",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250318131012_add_referential_action_to_field",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250318131228_rename_link_to_url_in_link_type",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250329032742_add_field",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250330105338_add_field",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250404153610_remove_fields",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250601213117_add_dashboard_sections",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250602104316_add_fields_to_user_model",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250610113046_add_default_dashboard_sections",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250626175441_add_defaults_for_readable_settings",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250627132552_upgrade_to_v6",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250627155222_add_default_db_sections_fix",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250627164227_add_index_to_link_model",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250627210016_add_theme",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250811155703_add_field_to_links",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250812205616_add_field_to_user_model",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250813025203_remove_default_from_field",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250826181008_add_field_to_tags",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20250922133423_add_field_to_user",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20251013145916_add_field_to_user",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20251216090848_add_app_migration_table",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20260207203957_add_meta_description_field_to_link",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20260602155952_add_uuid_to_user_model",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20260603151955_add_revenuecat_support_for_the_database",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20260617173711_add_revenuecat_metadata",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20260618175031_replace_store_environment_with_google_purchase_token",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20260703143543_replace_revenuecat_with_store_billing",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20260729170643_add_field_to_user",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20260818000000_case_insensitive_name_sorting",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20260910181143_remove_unused_fields",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20261012205352_add_collection_order_to_link",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20261023183503_add_email_verification_code",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20261026232840_add_session_version_to_user",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20261029225139_add_share_usage_analytics_to_user",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20261104221102_add_password_retries_to_user",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20261205054701_add_created_by_id_index_to_link",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20261209233818_add_hide_cookie_banners_and_ads_to_user",
+          1
+        ],
+        [
+          "packages/prisma/migrations/20261214011023_add_better_auth_tables",
+          1
+        ]
+      ],
+      "files": [
+        "packages/filesystem/createFile.ts",
+        "packages/filesystem/createFolder.ts",
+        "packages/filesystem/fileExists.ts",
+        "packages/filesystem/index.ts",
+        "packages/filesystem/manageFiles.ts",
+        "packages/filesystem/moveFile.ts",
+        "packages/filesystem/readFile.ts",
+        "packages/filesystem/removeFile.ts",
+        "packages/filesystem/removeFolder.ts",
+        "packages/filesystem/s3Client.ts",
+        "packages/filesystem/storageFolder.ts",
+        "packages/filesystem/storagePathParity.helpers.ts",
+        "packages/lib/constants.ts",
+        "packages/lib/formatStats.ts",
+        "packages/lib/generatePreview.ts",
+        "packages/lib/getFormatBasedOnPreference.ts",
+        "packages/lib/getFormatFromContentType.ts",
+        "packages/lib/getLinkTypeFromFormat.ts",
+        "packages/lib/getOriginalFormat.ts",
+        "packages/lib/getPreservedFormatUrl.ts",
+        "packages/lib/isArchivalTag.ts",
+        "packages/lib/isDangerousLinkUrl.ts",
+        "packages/lib/linkOrder.ts",
+        "packages/lib/linkPlaceholder.ts",
+        "packages/lib/linksToIndex.ts",
+        "packages/lib/meilisearchClient.ts",
+        "packages/lib/readerViewStyles.ts",
+        "packages/lib/rssHandler.ts",
+        "packages/lib/safeFetch.ts",
+        "packages/lib/savedPage.ts",
+        "packages/lib/schemaValidation.ts",
+        "packages/lib/shortenText.ts",
+        "packages/lib/ssrf.ts",
+        "packages/lib/transporter.ts",
+        "packages/lib/uploadFileForm.ts",
+        "packages/lib/utils.ts",
+        "packages/lib/verificationCode.ts",
+        "packages/lib/verifyCapacity.ts",
+        "packages/prisma/client/index.d.ts",
+        "packages/prisma/client/index.js",
+        "packages/prisma/index.ts",
+        "packages/prisma/migrations/20230719181459_init/migration.sql",
+        "packages/prisma/migrations/20230804230549_created_whitelisted_users_table/migration.sql",
+        "packages/prisma/migrations/20231019032936_modify_archive_formats/migration.sql",
+        "packages/prisma/migrations/20231025123038_added_pathname_to_files/migration.sql",
+        "packages/prisma/migrations/20231027194841_add_updated_at_fields_to_tables/migration.sql",
+        "packages/prisma/migrations/20231027195438_remove_unnecessary_tables/migration.sql",
+        "packages/prisma/migrations/20231028041930_rename_image_path_to_image/migration.sql",
+        "packages/prisma/migrations/20231029183108_added_readability_path_field_to_the_link_table/migration.sql",
+        "packages/prisma/migrations/20231031100017_add_last_preserved_field/migration.sql",
+        "packages/prisma/migrations/20231101085207_add_text_content_field/migration.sql",
+        "packages/prisma/migrations/20231103051515_add_subscription_table/migration.sql",
+        "packages/prisma/migrations/20231104052926_changed_subscription_relation/migration.sql",
+        "packages/prisma/migrations/20231105202241_modify_user_password/migration.sql",
+        "packages/prisma/migrations/20231108232127_recreate_table_account/migration.sql",
+        "packages/prisma/migrations/20231110154938_add_blurred_favicons_field/migration.sql",
+        "packages/prisma/migrations/20231111183859_add_display_link_icons_field/migration.sql",
+        "packages/prisma/migrations/20231120135053_add_apikeys_table/migration.sql",
+        "packages/prisma/migrations/20231120135140_rename_apikeys_to_apikey/migration.sql",
+        "packages/prisma/migrations/20231120184333_set_blurred_favicon_to_false_as_default/migration.sql",
+        "packages/prisma/migrations/20231125043215_add_link_type_field/migration.sql",
+        "packages/prisma/migrations/20231202183159_remove_extra_fields/migration.sql",
+        "packages/prisma/migrations/20231221174844_rename_fields_and_add_preview/migration.sql",
+        "packages/prisma/migrations/20240113051701_make_key_names_unique/migration.sql",
+        "packages/prisma/migrations/20240113060555_minor_fix/migration.sql",
+        "packages/prisma/migrations/20240124192212_added_revoke_field/migration.sql",
+        "packages/prisma/migrations/20240124201018_removed_name_unique_constraint/migration.sql",
+        "packages/prisma/migrations/20240125124457_added_subcollection_relations/migration.sql",
+        "packages/prisma/migrations/20240207152849_add_links_route_enum_setting/migration.sql",
+        "packages/prisma/migrations/20240218080348_allow_duplicate_collection_names/migration.sql",
+        "packages/prisma/migrations/20240222050805_collection_order/migration.sql",
+        "packages/prisma/migrations/20240305045701_add_merge_duplicate_links/migration.sql",
+        "packages/prisma/migrations/20240309180643_add_singlefile_archive_format/migration.sql",
+        "packages/prisma/migrations/20240310062152_added_indexes/migration.sql",
+        "packages/prisma/migrations/20240310062318_added_index_to_ownerid_on_tag_model/migration.sql",
+        "packages/prisma/migrations/20240327070238_add_import_date_field_for_links/migration.sql",
+        "packages/prisma/migrations/20240515084924_add_unverified_new_email_field_to_user_table/migration.sql",
+        "packages/prisma/migrations/20240518161814_added_password_reset_token_table/migration.sql",
+        "packages/prisma/migrations/20240525002215_add_default_value_to_link_name/migration.sql",
+        "packages/prisma/migrations/20240528194553_added_locale_field_for_users/migration.sql",
+        "packages/prisma/migrations/20240626225737_add_new_field_to_access_tokens/migration.sql",
+        "packages/prisma/migrations/20240628013747_rename_fields/migration.sql",
+        "packages/prisma/migrations/20240628014129_rename_field/migration.sql",
+        "packages/prisma/migrations/20240819003838_add_icon_related_fields_to_link_and_collection_model/migration.sql",
+        "packages/prisma/migrations/20240819005010_remove_collection_model_default_color/migration.sql",
+        "packages/prisma/migrations/20240820230618_add_default_value_for_collection_color/migration.sql",
+        "packages/prisma/migrations/20240924235035_add_quantity_to_subscriptions/migration.sql",
+        "packages/prisma/migrations/20241021175802_add_child_subscription_support/migration.sql",
+        "packages/prisma/migrations/20241026161909_assign_createdby_to_collection_owners_and_make_field_required/migration.sql",
+        "packages/prisma/migrations/20241027093300_remove_field/migration.sql",
+        "packages/prisma/migrations/20241027104510_remove_field/migration.sql",
+        "packages/prisma/migrations/20241030200844_createdby_fields_can_be_null/migration.sql",
+        "packages/prisma/migrations/20241107123356_add_field/migration.sql",
+        "packages/prisma/migrations/20241129171823_add_ai_tagging_fields/migration.sql",
+        "packages/prisma/migrations/20241204062531_add_rss_subscriptions/migration.sql",
+        "packages/prisma/migrations/20241209173822_add_field/migration.sql",
+        "packages/prisma/migrations/20241209210046_remove_pending_fields/migration.sql",
+        "packages/prisma/migrations/20241231230724_add_fields/migration.sql",
+        "packages/prisma/migrations/20250102211704_modify_links_route_to_enum/migration.sql",
+        "packages/prisma/migrations/20250116100419_add_field_to_link_model/migration.sql",
+        "packages/prisma/migrations/20250129180119_ai_tag_existing_links/migration.sql",
+        "packages/prisma/migrations/20250131033243_add_existing_tagging_method/migration.sql",
+        "packages/prisma/migrations/20250201232357_add_archive_as_readable_option_for_user/migration.sql",
+        "packages/prisma/migrations/20250202201004_add_archive_options_for_tags/migration.sql",
+        "packages/prisma/migrations/20250203002023_add_ai_tagging_option_for_tags/migration.sql",
+        "packages/prisma/migrations/20250211134725_add_field_to_links/migration.sql",
+        "packages/prisma/migrations/20250215181757_add_version_to_index/migration.sql",
+        "packages/prisma/migrations/20250215182023_change_field_type/migration.sql",
+        "packages/prisma/migrations/20250303224623_remove_field/migration.sql",
+        "packages/prisma/migrations/20250304145909_add_table/migration.sql",
+        "packages/prisma/migrations/20250318123928_add_referential_actions_to_certain_fields/migration.sql",
+        "packages/prisma/migrations/20250318130241_add_referential_action_to_field/migration.sql",
+        "packages/prisma/migrations/20250318131012_add_referential_action_to_field/migration.sql",
+        "packages/prisma/migrations/20250318131228_rename_link_to_url_in_link_type/migration.sql",
+        "packages/prisma/migrations/20250329032742_add_field/migration.sql",
+        "packages/prisma/migrations/20250330105338_add_field/migration.sql",
+        "packages/prisma/migrations/20250404153610_remove_fields/migration.sql",
+        "packages/prisma/migrations/20250601213117_add_dashboard_sections/migration.sql",
+        "packages/prisma/migrations/20250602104316_add_fields_to_user_model/migration.sql",
+        "packages/prisma/migrations/20250610113046_add_default_dashboard_sections/migration.sql",
+        "packages/prisma/migrations/20250626175441_add_defaults_for_readable_settings/migration.sql",
+        "packages/prisma/migrations/20250627132552_upgrade_to_v6/migration.sql",
+        "packages/prisma/migrations/20250627155222_add_default_db_sections_fix/migration.sql",
+        "packages/prisma/migrations/20250627164227_add_index_to_link_model/migration.sql",
+        "packages/prisma/migrations/20250627210016_add_theme/migration.sql",
+        "packages/prisma/migrations/20250811155703_add_field_to_links/migration.sql",
+        "packages/prisma/migrations/20250812205616_add_field_to_user_model/migration.sql",
+        "packages/prisma/migrations/20250813025203_remove_default_from_field/migration.sql",
+        "packages/prisma/migrations/20250826181008_add_field_to_tags/migration.sql",
+        "packages/prisma/migrations/20250922133423_add_field_to_user/migration.sql",
+        "packages/prisma/migrations/20251013145916_add_field_to_user/migration.sql",
+        "packages/prisma/migrations/20251216090848_add_app_migration_table/migration.sql",
+        "packages/prisma/migrations/20260207203957_add_meta_description_field_to_link/migration.sql",
+        "packages/prisma/migrations/20260602155952_add_uuid_to_user_model/migration.sql",
+        "packages/prisma/migrations/20260603151955_add_revenuecat_support_for_the_database/migration.sql",
+        "packages/prisma/migrations/20260617173711_add_revenuecat_metadata/migration.sql",
+        "packages/prisma/migrations/20260618175031_replace_store_environment_with_google_purchase_token/migration.sql",
+        "packages/prisma/migrations/20260703143543_replace_revenuecat_with_store_billing/migration.sql",
+        "packages/prisma/migrations/20260729170643_add_field_to_user/migration.sql",
+        "packages/prisma/migrations/20260818000000_case_insensitive_name_sorting/migration.sql",
+        "packages/prisma/migrations/20260910181143_remove_unused_fields/migration.sql",
+        "packages/prisma/migrations/20261012205352_add_collection_order_to_link/migration.sql",
+        "packages/prisma/migrations/20261023183503_add_email_verification_code/migration.sql",
+        "packages/prisma/migrations/20261026232840_add_session_version_to_user/migration.sql",
+        "packages/prisma/migrations/20261029225139_add_share_usage_analytics_to_user/migration.sql",
+        "packages/prisma/migrations/20261104221102_add_password_retries_to_user/migration.sql",
+        "packages/prisma/migrations/20261205054701_add_created_by_id_index_to_link/migration.sql",
+        "packages/prisma/migrations/20261209233818_add_hide_cookie_banners_and_ads_to_user/migration.sql",
+        "packages/prisma/migrations/20261214011023_add_better_auth_tables/migration.sql",
+        "packages/prisma/migrations/migration_lock.toml",
+        "packages/prisma/seed.js",
+        "packages/router/collections.tsx",
+        "packages/router/config.tsx",
+        "packages/router/dashboardData.tsx",
+        "packages/router/highlights.tsx",
+        "packages/router/lib.ts",
+        "packages/router/links.tsx",
+        "packages/router/publicLinks.tsx",
+        "packages/router/publicTags.tsx",
+        "packages/router/rss.tsx",
+        "packages/router/session.tsx",
+        "packages/router/tags.tsx",
+        "packages/router/tokens.tsx",
+        "packages/router/user.tsx",
+        "packages/router/users.tsx",
+        "packages/router/worker.tsx",
+        "packages/types/global.ts",
+        "packages/types/inputSelect.ts"
+      ],
+      "name": "package"
+    },
+    {
+      "across": [
+        [
+          "apps/web/components/ModalContent",
+          4
+        ],
+        [
+          "apps/web/lib/api/controllers/tags",
+          4
+        ],
+        [
+          "apps/mobile/app/(tabs)/tags",
+          3
+        ],
+        [
+          "apps/web/lib/api/controllers/tags/tagId",
+          3
+        ],
+        [
+          "apps/web/pages/api/v1/tags",
+          3
+        ],
+        [
+          "apps/web/components",
+          2
+        ],
+        [
+          "apps/web/pages/tags",
+          2
+        ],
+        [
+          "apps/extension/src/@/components",
+          1
+        ],
+        [
+          "apps/extension/src/@/lib/actions",
+          1
+        ],
+        [
+          "apps/mobile/components",
+          1
+        ],
+        [
+          "apps/mobile/components/ActionSheets",
+          1
+        ],
+        [
+          "apps/web/components/InputSelect",
+          1
+        ],
+        [
+          "apps/web/hooks",
+          1
+        ],
+        [
+          "apps/web/lib/client",
+          1
+        ],
+        [
+          "apps/web/pages/api/v1/public/collections/tags",
+          1
+        ],
+        [
+          "apps/worker/lib",
+          1
+        ],
+        [
+          "apps/worker/workers",
+          1
+        ]
+      ],
+      "files": [
+        "apps/extension/src/@/components/TagInput.tsx",
+        "apps/extension/src/@/lib/actions/tags.ts",
+        "apps/mobile/app/(tabs)/tags/[id].tsx",
+        "apps/mobile/app/(tabs)/tags/_layout.tsx",
+        "apps/mobile/app/(tabs)/tags/index.tsx",
+        "apps/mobile/components/ActionSheets/AddTagSheet.tsx",
+        "apps/mobile/components/TagListing.tsx",
+        "apps/web/components/InputSelect/TagSelection.tsx",
+        "apps/web/components/ModalContent/BulkDeleteTagsModal.tsx",
+        "apps/web/components/ModalContent/DeleteTagModal.tsx",
+        "apps/web/components/ModalContent/MergeTagsModal.tsx",
+        "apps/web/components/ModalContent/NewTagModal.tsx",
+        "apps/web/components/TagCard.tsx",
+        "apps/web/components/TagListing.tsx",
+        "apps/web/hooks/useArchivalTags.ts",
+        "apps/web/lib/api/controllers/tags/bulkTagDelete.ts",
+        "apps/web/lib/api/controllers/tags/createOrUpdateTags.ts",
+        "apps/web/lib/api/controllers/tags/getTags.ts",
+        "apps/web/lib/api/controllers/tags/mergeTags.ts",
+        "apps/web/lib/api/controllers/tags/tagId/deleteTagById.ts",
+        "apps/web/lib/api/controllers/tags/tagId/getTagById.ts",
+        "apps/web/lib/api/controllers/tags/tagId/updateTagById.ts",
+        "apps/web/lib/client/tagSearch.ts",
+        "apps/web/pages/api/v1/public/collections/tags/index.ts",
+        "apps/web/pages/api/v1/tags/[id].ts",
+        "apps/web/pages/api/v1/tags/index.ts",
+        "apps/web/pages/api/v1/tags/merge.ts",
+        "apps/web/pages/tags/[id].tsx",
+        "apps/web/pages/tags/index.tsx",
+        "apps/worker/lib/autoTagLink.ts",
+        "apps/worker/workers/autoTagPreservedLinks.ts"
+      ],
+      "name": "tag"
+    },
+    {
+      "across": [
+        [
+          "apps/mobile/components/ActionSheets",
+          17
+        ]
+      ],
+      "files": [
+        "apps/mobile/components/ActionSheets/AddLinkSheet.tsx",
+        "apps/mobile/components/ActionSheets/DeleteAccountSheet.tsx",
+        "apps/mobile/components/ActionSheets/EditLinkSheet.tsx",
+        "apps/mobile/components/ActionSheets/LinkDetailsSheet.tsx",
+        "apps/mobile/components/ActionSheets/LoginSheet.tsx",
+        "apps/mobile/components/ActionSheets/NewCollectionSheet.tsx",
+        "apps/mobile/components/ActionSheets/ReadableHighlightSheet.tsx",
+        "apps/mobile/components/ActionSheets/ReadableHighlightsSheet.tsx",
+        "apps/mobile/components/ActionSheets/ReaderSettingsSheet.tsx",
+        "apps/mobile/components/ActionSheets/RefreshPreservedFormatsSheet.tsx",
+        "apps/mobile/components/ActionSheets/SelfHostedServerSheet.tsx",
+        "apps/mobile/components/ActionSheets/SheetHeader.tsx",
+        "apps/mobile/components/ActionSheets/Sheets.tsx",
+        "apps/mobile/components/ActionSheets/SignUpSheet.tsx",
+        "apps/mobile/components/ActionSheets/SupportSheet.tsx",
+        "apps/mobile/components/ActionSheets/VerifyEmailSheet.tsx",
+        "apps/mobile/components/ActionSheets/WhatsNewSheet.tsx"
+      ],
+      "name": "sheet"
+    },
+    {
+      "across": [
+        [
+          "apps/worker/lib/preservationScheme",
+          11
+        ],
+        [
+          "apps/web/components/Preservation",
+          4
+        ],
+        [
+          "apps/web/pages/api/v1/worker",
+          1
+        ]
+      ],
+      "files": [
+        "apps/web/components/Preservation/PreservationContent.tsx",
+        "apps/web/components/Preservation/PreservationNavbar.tsx",
+        "apps/web/components/Preservation/PreservationPageContent.tsx",
+        "apps/web/components/Preservation/ReadableView.tsx",
+        "apps/web/pages/api/v1/worker/preservation.tsx",
+        "apps/worker/lib/preservationScheme/clearCookieBanners.ts",
+        "apps/worker/lib/preservationScheme/handleArchivePreview.ts",
+        "apps/worker/lib/preservationScheme/handleMonolith.ts",
+        "apps/worker/lib/preservationScheme/handleReadability.ts",
+        "apps/worker/lib/preservationScheme/handleScreenshotAndPdf.ts",
+        "apps/worker/lib/preservationScheme/hideAds.ts",
+        "apps/worker/lib/preservationScheme/imageHandler.ts",
+        "apps/worker/lib/preservationScheme/keepDisplayedImages.ts",
+        "apps/worker/lib/preservationScheme/pdfHandler.ts",
+        "apps/worker/lib/preservationScheme/sanitizeHtmlForMonolith.ts",
+        "apps/worker/lib/preservationScheme/sendToWayback.ts"
+      ],
+      "name": "preservation"
+    },
+    {
+      "across": [
+        [
+          "apps/mobile/app/(tabs)/dashboard",
+          3
+        ],
+        [
+          "apps/web/components",
+          3
+        ],
+        [
+          "apps/web/lib/api/controllers/dashboard",
+          3
+        ],
+        [
+          "apps/mobile/components",
+          2
+        ],
+        [
+          "apps/web/pages",
+          1
+        ],
+        [
+          "apps/web/pages/api/v1/dashboard",
+          1
+        ],
+        [
+          "apps/web/pages/api/v2/dashboard",
+          1
+        ]
+      ],
+      "files": [
+        "apps/mobile/app/(tabs)/dashboard/[section].tsx",
+        "apps/mobile/app/(tabs)/dashboard/_layout.tsx",
+        "apps/mobile/app/(tabs)/dashboard/index.tsx",
+        "apps/mobile/components/DashboardItem.tsx",
+        "apps/mobile/components/DashboardSection.tsx",
+        "apps/web/components/DashboardItem.tsx",
+        "apps/web/components/DashboardLayoutDropdown.tsx",
+        "apps/web/components/DashboardLinks.tsx",
+        "apps/web/lib/api/controllers/dashboard/getDashboardData.ts",
+        "apps/web/lib/api/controllers/dashboard/getDashboardDataV2.ts",
+        "apps/web/lib/api/controllers/dashboard/updateDashboardLayout.ts",
+        "apps/web/pages/api/v1/dashboard/index.ts",
+        "apps/web/pages/api/v2/dashboard/index.ts",
+        "apps/web/pages/dashboard.tsx"
+      ],
+      "name": "dashboard"
+    },
+    {
+      "across": [
+        [
+          "apps/web/lib/api/billing",
+          6
+        ],
+        [
+          "apps/web/pages/api/v1/billing",
+          1
+        ],
+        [
+          "apps/web/pages/settings",
+          1
+        ]
+      ],
+      "files": [
+        "apps/web/lib/api/billing/appStore.ts",
+        "apps/web/lib/api/billing/googlePlay.ts",
+        "apps/web/lib/api/billing/stripeSDK.ts",
+        "apps/web/lib/api/billing/stripeStoreReset.ts",
+        "apps/web/lib/api/billing/updateSeats.ts",
+        "apps/web/lib/api/billing/updateStripeCustomerEmail.ts",
+        "apps/web/pages/api/v1/billing/verify-store-purchase.ts",
+        "apps/web/pages/settings/billing.tsx"
+      ],
+      "name": "billing"
+    },
+    {
+      "across": [
+        [
+          "apps/web/lib/api/billing",
+          4
+        ],
+        [
+          "apps/web/components/ModalContent",
+          2
+        ],
+        [
+          "apps/mobile/lib",
+          1
+        ],
+        [
+          "apps/web/pages/settings",
+          1
+        ]
+      ],
+      "files": [
+        "apps/mobile/lib/subscription.ts",
+        "apps/web/components/ModalContent/DeleteRssSubscriptionModal.tsx",
+        "apps/web/components/ModalContent/NewRssSubscriptionModal.tsx",
+        "apps/web/lib/api/billing/checkStripeSubscriptionByEmail.ts",
+        "apps/web/lib/api/billing/handleStripeSubscription.ts",
+        "apps/web/lib/api/billing/syncStoreSubscription.ts",
+        "apps/web/lib/api/billing/verifySubscription.ts",
+        "apps/web/pages/settings/rss-subscriptions.tsx"
+      ],
+      "name": "subscription"
+    },
+    {
+      "across": [
+        [
+          "apps/web/lib/api/controllers/collections",
+          1
+        ],
+        [
+          "apps/web/lib/api/controllers/highlights",
+          1
+        ],
+        [
+          "apps/web/lib/api/controllers/links",
+          1
+        ],
+        [
+          "apps/web/lib/api/controllers/tokens",
+          1
+        ],
+        [
+          "apps/web/lib/api/controllers/users",
+          1
+        ]
+      ],
+      "files": [
+        "apps/web/lib/api/controllers/collections/postCollection.ts",
+        "apps/web/lib/api/controllers/highlights/postOrUpdateHighlight.ts",
+        "apps/web/lib/api/controllers/links/postLink.ts",
+        "apps/web/lib/api/controllers/tokens/postToken.ts",
+        "apps/web/lib/api/controllers/users/postUser.ts"
+      ],
+      "name": "post"
+    },
+    {
+      "across": [
+        [
+          "apps/mobile/components",
+          2
+        ],
+        [
+          "apps/web/components",
+          2
+        ]
+      ],
+      "files": [
+        "apps/mobile/components/CollectionListing.tsx",
+        "apps/mobile/components/LinkListing.tsx",
+        "apps/web/components/CollectionListing.tsx",
+        "apps/web/components/UserListing.tsx"
+      ],
+      "name": "listing"
+    },
+    {
+      "across": [
+        [
+          "apps/extension/src/@/components",
+          1
+        ],
+        [
+          "apps/extension/src/@/lib/validators",
+          1
+        ],
+        [
+          "apps/web/lib/client",
+          1
+        ]
+      ],
+      "files": [
+        "apps/extension/src/@/components/BookmarkForm.tsx",
+        "apps/extension/src/@/lib/validators/bookmarkForm.ts",
+        "apps/web/lib/client/importBookmarks.ts"
+      ],
+      "name": "bookmark"
+    },
+    {
+      "across": [
+        [
+          "apps/web/components/ModalContent",
+          3
+        ]
+      ],
+      "files": [
+        "apps/web/components/ModalContent/BulkEditLinksModal.tsx",
+        "apps/web/components/ModalContent/EditCollectionModal.tsx",
+        "apps/web/components/ModalContent/EditCollectionSharingModal.tsx"
+      ],
+      "name": "edit"
+    },
+    {
+      "across": [
+        [
+          "apps/web/lib/api",
+          1
+        ],
+        [
+          "apps/web/pages/api/v1/auth/mobile",
+          1
+        ],
+        [
+          "apps/web/pages/api/v1/webhooks",
+          1
+        ]
+      ],
+      "files": [
+        "apps/web/lib/api/google.ts",
+        "apps/web/pages/api/v1/auth/mobile/google.ts",
+        "apps/web/pages/api/v1/webhooks/google-play.ts"
+      ],
+      "name": "google"
+    },
+    {
+      "across": [
+        [
+          "apps/web/lib/api",
+          1
+        ],
+        [
+          "apps/web/lib/client",
+          1
+        ],
+        [
+          "apps/web/pages",
+          1
+        ]
+      ],
+      "files": [
+        "apps/web/lib/api/getCollectionRootOwnerAndMembers.ts",
+        "apps/web/lib/client/addMemberToCollection.ts",
+        "apps/web/pages/member-onboarding.tsx"
+      ],
+      "name": "member"
+    },
+    {
+      "across": [
+        [
+          "apps/web/hooks",
+          2
+        ],
+        [
+          "apps/web/lib/api",
+          1
+        ]
+      ],
+      "files": [
+        "apps/web/hooks/useCollectivePermissions.ts",
+        "apps/web/hooks/usePermissions.tsx",
+        "apps/web/lib/api/getPermission.ts"
+      ],
+      "name": "permission"
+    },
+    {
+      "across": [
+        [
+          "apps/web/lib/api/controllers/users/userId",
+          1
+        ],
+        [
+          "apps/web/pages/api/v1/users/[id]",
+          1
+        ],
+        [
+          "apps/web/pages/settings",
+          1
+        ]
+      ],
+      "files": [
+        "apps/web/lib/api/controllers/users/userId/updateUserPreference.ts",
+        "apps/web/pages/api/v1/users/[id]/preference.tsx",
+        "apps/web/pages/settings/preference.tsx"
+      ],
+      "name": "preference"
+    },
+    {
+      "across": [
+        [
+          "apps/web/components",
+          1
+        ],
+        [
+          "apps/worker/templates",
+          1
+        ],
+        [
+          "apps/worker/workers",
+          1
+        ]
+      ],
+      "files": [
+        "apps/web/components/TrialBanner.tsx",
+        "apps/worker/templates/trialEnded.html",
+        "apps/worker/workers/trialEndEmailWorker.ts"
+      ],
+      "name": "trial"
+    }
+  ],
+  "claims": [
+    {
+      "action": "Move what deals with the cloud out of packages/filesystem/, and hand this file the result.",
+      "exhibits": [
+        {
+          "line": 11,
+          "path": "packages/filesystem/removeFolder.ts",
+          "text": "the cloud: `bucket`, `emptyS3Directory`, `Bucket`, `SPACES_BUCKET_NAME`"
+        }
+      ],
+      "hunch": true,
+      "kind": "leak",
+      "says": "deals with the cloud itself; names that say so were found in none of the 34 other business files in packages/",
+      "subject": "packages/filesystem/removeFolder.ts",
+      "weight": 4.0
+    },
+    {
+      "action": "Move what deals with storage out of apps/mobile/app/, and hand this file the result.",
+      "exhibits": [
+        {
+          "line": 104,
+          "path": "apps/mobile/app/_layout.tsx",
+          "text": "business: `persister`, `dehydrateOptions`, `shouldDehydrateMutation`, `shouldDehydrateQuery`"
+        },
+        {
+          "line": 103,
+          "path": "apps/mobile/app/_layout.tsx",
+          "text": "storage: `persistOptions`, `invalidateQueries`"
+        }
+      ],
+      "hunch": true,
+      "kind": "leak",
+      "says": "deals with storage itself; names that say so were found in 1 of the 16 other business files in apps/mobile/app/",
+      "subject": "apps/mobile/app/_layout.tsx",
+      "weight": 2.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "user",
+        "response",
+        "json",
+        "select",
+        "owner"
+      ],
+      "across": [
+        "apps/web/lib/api",
+        "apps/web/pages/api"
+      ],
+      "files": [
+        "apps/web/lib/api/apple.ts",
+        "apps/web/lib/api/archives/archiveContentType.ts",
+        "apps/web/lib/api/archives/resolveAccessibleArchive.ts",
+        "apps/web/lib/api/auth/authTestServer.ts",
+        "apps/web/lib/api/auth/config.ts",
+        "apps/web/lib/api/auth/index.ts",
+        "apps/web/lib/api/auth/legacySession.ts",
+        "apps/web/lib/api/auth/legacyToken.ts",
+        "apps/web/lib/api/auth/nextAuthTokenFixtures.ts",
+        "apps/web/lib/api/auth/passwordAttemptLimit.ts",
+        "apps/web/lib/api/auth/plugins/credentials.ts",
+        "apps/web/lib/api/auth/plugins/invite.ts",
+        "apps/web/lib/api/auth/plugins/nextAuthCompat.ts",
+        "apps/web/lib/api/auth/plugins/sessionRotation.ts",
+        "apps/web/lib/api/auth/prismaForAuth.ts",
+        "apps/web/lib/api/auth/startSession.ts",
+        "apps/web/lib/api/authProviders.ts",
+        "apps/web/lib/api/billing/appStore.ts",
+        "apps/web/lib/api/billing/checkStripeSubscriptionByEmail.ts",
+        "apps/web/lib/api/billing/googlePlay.ts",
+        "apps/web/lib/api/billing/handleStripeSubscription.ts",
+        "apps/web/lib/api/billing/stripeSDK.ts",
+        "apps/web/lib/api/billing/stripeStoreReset.ts",
+        "apps/web/lib/api/billing/syncStoreSubscription.ts",
+        "apps/web/lib/api/billing/updateSeats.ts",
+        "apps/web/lib/api/billing/updateStripeCustomerEmail.ts",
+        "apps/web/lib/api/billing/verifySubscription.ts",
+        "apps/web/lib/api/captureEvent.ts",
+        "apps/web/lib/api/checkPassword.ts",
+        "apps/web/lib/api/controllers/collections/collectionId/deleteCollectionById.ts",
+        "apps/web/lib/api/controllers/collections/collectionId/getCollectionById.ts",
+        "apps/web/lib/api/controllers/collections/collectionId/updateCollectionById.ts",
+        "apps/web/lib/api/controllers/collections/getCollections.ts",
+        "apps/web/lib/api/controllers/collections/postCollection.ts",
+        "apps/web/lib/api/controllers/dashboard/getDashboardData.ts",
+        "apps/web/lib/api/controllers/dashboard/getDashboardDataV2.ts",
+        "apps/web/lib/api/controllers/dashboard/updateDashboardLayout.ts",
+        "apps/web/lib/api/controllers/highlights/deleteHighlightById.ts",
+        "apps/web/lib/api/controllers/highlights/postOrUpdateHighlight.ts",
+        "apps/web/lib/api/controllers/links/bulk/deleteLinksById.ts",
+        "apps/web/lib/api/controllers/links/bulk/updateLinks.ts",
+        "apps/web/lib/api/controllers/links/getLinks.ts",
+        "apps/web/lib/api/controllers/links/linkId/deleteLinkById.ts",
+        "apps/web/lib/api/controllers/links/linkId/getLinkById.ts",
+        "apps/web/lib/api/controllers/links/linkId/highlight/getLinkHighlights.ts",
+        "apps/web/lib/api/controllers/links/linkId/updateLinkById.ts",
+        "apps/web/lib/api/controllers/links/linkId/updateLinkOrder.ts",
+        "apps/web/lib/api/controllers/links/postLink.ts",
+        "apps/web/lib/api/controllers/migration/exportData.ts",
+        "apps/web/lib/api/controllers/migration/importFromHTMLFile.ts",
+        "apps/web/lib/api/controllers/migration/importFromLinkwarden.ts",
+        "apps/web/lib/api/controllers/migration/importFromOmnivore.ts",
+        "apps/web/lib/api/controllers/migration/importFromPocket.ts",
+        "apps/web/lib/api/controllers/migration/importFromWallabag.ts",
+        "apps/web/lib/api/controllers/public/collections/getPublicCollection.ts",
+        "apps/web/lib/api/controllers/public/links/linkId/getLinkById.ts",
+        "apps/web/lib/api/controllers/public/users/getPublicUser.ts",
+        "apps/web/lib/api/controllers/search/searchLinks.ts",
+        "apps/web/lib/api/controllers/session/createSession.ts",
+        "apps/web/lib/api/controllers/session/deleteSession.ts",
+        "apps/web/lib/api/controllers/tags/bulkTagDelete.ts",
+        "apps/web/lib/api/controllers/tags/createOrUpdateTags.ts",
+        "apps/web/lib/api/controllers/tags/getTags.ts",
+        "apps/web/lib/api/controllers/tags/mergeTags.ts",
+        "apps/web/lib/api/controllers/tags/tagId/deleteTagById.ts",
+        "apps/web/lib/api/controllers/tags/tagId/getTagById.ts",
+        "apps/web/lib/api/controllers/tags/tagId/updateTagById.ts",
+        "apps/web/lib/api/controllers/tokens/getTokens.ts",
+        "apps/web/lib/api/controllers/tokens/postToken.ts",
+        "apps/web/lib/api/controllers/tokens/tokenId/deleteTokenById.ts",
+        "apps/web/lib/api/controllers/users/getUsers.ts",
+        "apps/web/lib/api/controllers/users/postUser.ts",
+        "apps/web/lib/api/controllers/users/userId/deleteUserById.ts",
+        "apps/web/lib/api/controllers/users/userId/getUserById.ts",
+        "apps/web/lib/api/controllers/users/userId/updateUserById.ts",
+        "apps/web/lib/api/controllers/users/userId/updateUserPreference.ts",
+        "apps/web/lib/api/controllers/worker/getWorkerStats.ts",
+        "apps/web/lib/api/emailVerificationCode.ts",
+        "apps/web/lib/api/getAccessibleCollectionIds.ts",
+        "apps/web/lib/api/getCollectionAncestorIds.ts",
+        "apps/web/lib/api/getCollectionRootOwnerAndMembers.ts",
+        "apps/web/lib/api/getPermission.ts",
+        "apps/web/lib/api/getTokenFromRequest.ts",
+        "apps/web/lib/api/google.ts",
+        "apps/web/lib/api/isAuthenticatedRequest.ts",
+        "apps/web/lib/api/isDemoMode.ts",
+        "apps/web/lib/api/isTokenRevoked.ts",
+        "apps/web/lib/api/oldestFirst.ts",
+        "apps/web/lib/api/paymentCheckout.ts",
+        "apps/web/lib/api/preserved/createPreservedFormatUrl.ts",
+        "apps/web/lib/api/readSecret.ts",
+        "apps/web/lib/api/revokeUserSessions.ts",
+        "apps/web/lib/api/searchQueryBuilder.ts",
+        "apps/web/lib/api/sendChangeEmailVerificationRequest.ts",
+        "apps/web/lib/api/sendInvitationRequest.ts",
+        "apps/web/lib/api/sendPasswordResetRequest.ts",
+        "apps/web/lib/api/sendVerificationRequest.ts",
+        "apps/web/lib/api/setCollection.ts",
+        "apps/web/lib/api/ssoEmailVerified.ts",
+        "apps/web/lib/api/testFileStub.ts",
+        "apps/web/lib/api/verifyByCredentials.ts",
+        "apps/web/lib/api/verifyToken.ts",
+        "apps/web/lib/api/verifyUser.ts",
+        "apps/web/pages/api/v1/archives/[linkId].ts",
+        "apps/web/pages/api/v1/archives/index.ts",
+        "apps/web/pages/api/v1/auth/[...all].ts",
+        "apps/web/pages/api/v1/auth/forgot-password.ts",
+        "apps/web/pages/api/v1/auth/mobile/apple.ts",
+        "apps/web/pages/api/v1/auth/mobile/google.ts",
+        "apps/web/pages/api/v1/auth/request-verification-email.ts",
+        "apps/web/pages/api/v1/auth/reset-password.ts",
+        "apps/web/pages/api/v1/auth/verify-email.ts",
+        "apps/web/pages/api/v1/avatar/[id].ts",
+        "apps/web/pages/api/v1/billing/verify-store-purchase.ts",
+        "apps/web/pages/api/v1/collections/[id].ts",
+        "apps/web/pages/api/v1/collections/index.ts",
+        "apps/web/pages/api/v1/config/index.ts",
+        "apps/web/pages/api/v1/dashboard/index.ts",
+        "apps/web/pages/api/v1/getFavicon/index.ts",
+        "apps/web/pages/api/v1/highlights/[id].ts",
+        "apps/web/pages/api/v1/highlights/index.ts",
+        "apps/web/pages/api/v1/links/[id]/archive/index.ts",
+        "apps/web/pages/api/v1/links/[id]/highlights/index.ts",
+        "apps/web/pages/api/v1/links/[id]/index.ts",
+        "apps/web/pages/api/v1/links/[id]/order/index.ts",
+        "apps/web/pages/api/v1/links/archive/index.ts",
+        "apps/web/pages/api/v1/links/index.ts",
+        "apps/web/pages/api/v1/logins/index.ts",
+        "apps/web/pages/api/v1/migration/index.ts",
+        "apps/web/pages/api/v1/payment/index.ts",
+        "apps/web/pages/api/v1/preserved/token.ts",
+        "apps/web/pages/api/v1/preserved/view.ts",
+        "apps/web/pages/api/v1/public/collections/[id].ts",
+        "apps/web/pages/api/v1/public/collections/links/index.ts",
+        "apps/web/pages/api/v1/public/collections/tags/index.ts",
+        "apps/web/pages/api/v1/public/links/[id].ts",
+        "apps/web/pages/api/v1/public/users/[id].ts",
+        "apps/web/pages/api/v1/rss/[id].ts",
+        "apps/web/pages/api/v1/rss/index.ts",
+        "apps/web/pages/api/v1/search/index.ts",
+        "apps/web/pages/api/v1/session/index.ts",
+        "apps/web/pages/api/v1/tags/[id].ts",
+        "apps/web/pages/api/v1/tags/index.ts",
+        "apps/web/pages/api/v1/tags/merge.ts",
+        "apps/web/pages/api/v1/tokens/[id].ts",
+        "apps/web/pages/api/v1/tokens/index.ts",
+        "apps/web/pages/api/v1/users/[id]/index.ts",
+        "apps/web/pages/api/v1/users/[id]/preference.tsx",
+        "apps/web/pages/api/v1/users/index.ts",
+        "apps/web/pages/api/v1/users/me.ts",
+        "apps/web/pages/api/v1/webhook/index.ts",
+        "apps/web/pages/api/v1/webhooks/app-store.ts",
+        "apps/web/pages/api/v1/webhooks/google-play.ts",
+        "apps/web/pages/api/v1/webhooks/stripe.ts",
+        "apps/web/pages/api/v1/worker/index.ts",
+        "apps/web/pages/api/v1/worker/preservation.tsx",
+        "apps/web/pages/api/v2/dashboard/index.ts"
+      ],
+      "flat": false,
+      "inside": 0.6399999856948853,
+      "path": "apps/web/lib/api",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/lib"
+          },
+          "links": 65
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/filesystem"
+          },
+          "links": 28
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/lib/shared"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "apps/web"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "div",
+        "click",
+        "modal",
+        "href",
+        "icon"
+      ],
+      "across": [],
+      "files": [
+        "apps/web/components/AdminSidebar.tsx",
+        "apps/web/components/Analytics.tsx",
+        "apps/web/components/Announcement.tsx",
+        "apps/web/components/CenteredForm.tsx",
+        "apps/web/components/Checkbox.tsx",
+        "apps/web/components/ClickAwayHandler.tsx",
+        "apps/web/components/CollectionCard.tsx",
+        "apps/web/components/CollectionGrid.tsx",
+        "apps/web/components/CollectionListing.tsx",
+        "apps/web/components/ConfirmationModal.tsx",
+        "apps/web/components/CopyButton.tsx",
+        "apps/web/components/DashboardItem.tsx",
+        "apps/web/components/DashboardLayoutDropdown.tsx",
+        "apps/web/components/DashboardLinks.tsx",
+        "apps/web/components/DragNDrop.tsx",
+        "apps/web/components/Drawer.tsx",
+        "apps/web/components/Dropdown.tsx",
+        "apps/web/components/Droppable.tsx",
+        "apps/web/components/HighlightDrawer.tsx",
+        "apps/web/components/Icon.tsx",
+        "apps/web/components/IconGrid.tsx",
+        "apps/web/components/IconPicker.tsx",
+        "apps/web/components/IconPopover.tsx",
+        "apps/web/components/ImportDropdown.tsx",
+        "apps/web/components/InputSelect/CollectionSelection.tsx",
+        "apps/web/components/InputSelect/TagSelection.tsx",
+        "apps/web/components/InputSelect/styles.ts",
+        "apps/web/components/InstallApp.tsx",
+        "apps/web/components/LinkDetails.tsx",
+        "apps/web/components/LinkListOptions.tsx",
+        "apps/web/components/LinkViews/LinkComponents/LinkActions.tsx",
+        "apps/web/components/LinkViews/LinkComponents/LinkCard.tsx",
+        "apps/web/components/LinkViews/LinkComponents/LinkCollection.tsx",
+        "apps/web/components/LinkViews/LinkComponents/LinkDate.tsx",
+        "apps/web/components/LinkViews/LinkComponents/LinkFormats.tsx",
+        "apps/web/components/LinkViews/LinkComponents/LinkIcon.tsx",
+        "apps/web/components/LinkViews/LinkComponents/LinkList.tsx",
+        "apps/web/components/LinkViews/LinkComponents/LinkMasonry.tsx",
+        "apps/web/components/LinkViews/LinkComponents/LinkPin.tsx",
+        "apps/web/components/LinkViews/LinkComponents/LinkPlaceholder.tsx",
+        "apps/web/components/LinkViews/LinkComponents/LinkTypeBadge.tsx",
+        "apps/web/components/LinkViews/Links.tsx",
+        "apps/web/components/LinkViews/SortableLink.tsx",
+        "apps/web/components/Modal.tsx",
+        "apps/web/components/ModalContent/BulkDeleteLinksModal.tsx",
+        "apps/web/components/ModalContent/BulkDeleteTagsModal.tsx",
+        "apps/web/components/ModalContent/BulkEditLinksModal.tsx",
+        "apps/web/components/ModalContent/DangerousLinkWarningModal.tsx",
+        "apps/web/components/ModalContent/DeleteCollectionModal.tsx",
+        "apps/web/components/ModalContent/DeleteLinkModal.tsx",
+        "apps/web/components/ModalContent/DeleteOwnAccountModal.tsx",
+        "apps/web/components/ModalContent/DeleteRssSubscriptionModal.tsx",
+        "apps/web/components/ModalContent/DeleteTagModal.tsx",
+        "apps/web/components/ModalContent/DeleteUserModal.tsx",
+        "apps/web/components/ModalContent/EditCollectionModal.tsx",
+        "apps/web/components/ModalContent/EditCollectionSharingModal.tsx",
+        "apps/web/components/ModalContent/EmailChangeVerificationModal.tsx",
+        "apps/web/components/ModalContent/InviteModal.tsx",
+        "apps/web/components/ModalContent/LinkModal.tsx",
+        "apps/web/components/ModalContent/MergeTagsModal.tsx",
+        "apps/web/components/ModalContent/NewCollectionModal.tsx",
+        "apps/web/components/ModalContent/NewLinkModal.tsx",
+        "apps/web/components/ModalContent/NewRssSubscriptionModal.tsx",
+        "apps/web/components/ModalContent/NewTagModal.tsx",
+        "apps/web/components/ModalContent/NewTokenModal.tsx",
+        "apps/web/components/ModalContent/NewUserModal.tsx",
+        "apps/web/components/ModalContent/RevokeTokenModal.tsx",
+        "apps/web/components/ModalContent/SearchModal.tsx",
+        "apps/web/components/ModalContent/SurveyModal.tsx",
+        "apps/web/components/ModalContent/UploadFileModal.tsx",
+        "apps/web/components/NoLinksFound.tsx",
+        "apps/web/components/PageHeader.tsx",
+        "apps/web/components/Popover.tsx",
+        "apps/web/components/Preservation/PreservationContent.tsx",
+        "apps/web/components/Preservation/PreservationNavbar.tsx",
+        "apps/web/components/Preservation/PreservationPageContent.tsx",
+        "apps/web/components/Preservation/ReadableView.tsx",
+        "apps/web/components/PreserverdFormatRow.tsx",
+        "apps/web/components/ProfileDropdown.tsx",
+        "apps/web/components/ProfilePhoto.tsx",
+        "apps/web/components/RadioButton.tsx",
+        "apps/web/components/SearchBar.tsx",
+        "apps/web/components/SecondarySidebar.tsx",
+        "apps/web/components/SettingsSidebar.tsx",
+        "apps/web/components/Sidebar.tsx",
+        "apps/web/components/SidebarHighlightLink.tsx",
+        "apps/web/components/SidebarScrollArea.tsx",
+        "apps/web/components/SidebarShell.tsx",
+        "apps/web/components/Skeletons.tsx",
+        "apps/web/components/SortDropdown.tsx",
+        "apps/web/components/TagCard.tsx",
+        "apps/web/components/TagListing.tsx",
+        "apps/web/components/TextInput.tsx",
+        "apps/web/components/TextStyleDropdown.tsx",
+        "apps/web/components/ToggleDarkMode.tsx",
+        "apps/web/components/TrialBanner.tsx",
+        "apps/web/components/UserListing.tsx",
+        "apps/web/components/VerificationCodeInput.tsx",
+        "apps/web/components/VerifyEmailCodeForm.tsx",
+        "apps/web/components/ViewDropdown.tsx",
+        "apps/web/components/VirtualRows.tsx",
+        "apps/web/components/ui/Loader.tsx",
+        "apps/web/components/ui/button.tsx",
+        "apps/web/components/ui/checkbox.tsx",
+        "apps/web/components/ui/dropdown-menu.tsx",
+        "apps/web/components/ui/icons.tsx",
+        "apps/web/components/ui/kbd.tsx",
+        "apps/web/components/ui/portal-container.ts",
+        "apps/web/components/ui/separator.tsx",
+        "apps/web/components/ui/tabs.tsx",
+        "apps/web/components/ui/tooltip.tsx"
+      ],
+      "flat": false,
+      "inside": 0.4399999976158142,
+      "path": "apps/web/components",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/router"
+          },
+          "links": 75
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/lib/client"
+          },
+          "links": 36
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/lib"
+          },
+          "links": 16
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/hooks"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/lib/shared"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "constraint",
+        "cascade",
+        "serial",
+        "jsonb",
+        "coalesce"
+      ],
+      "across": [],
+      "files": [
+        "packages/prisma/migrations/20230719181459_init/migration.sql",
+        "packages/prisma/migrations/20230804230549_created_whitelisted_users_table/migration.sql",
+        "packages/prisma/migrations/20231019032936_modify_archive_formats/migration.sql",
+        "packages/prisma/migrations/20231025123038_added_pathname_to_files/migration.sql",
+        "packages/prisma/migrations/20231027194841_add_updated_at_fields_to_tables/migration.sql",
+        "packages/prisma/migrations/20231027195438_remove_unnecessary_tables/migration.sql",
+        "packages/prisma/migrations/20231028041930_rename_image_path_to_image/migration.sql",
+        "packages/prisma/migrations/20231029183108_added_readability_path_field_to_the_link_table/migration.sql",
+        "packages/prisma/migrations/20231031100017_add_last_preserved_field/migration.sql",
+        "packages/prisma/migrations/20231101085207_add_text_content_field/migration.sql",
+        "packages/prisma/migrations/20231103051515_add_subscription_table/migration.sql",
+        "packages/prisma/migrations/20231104052926_changed_subscription_relation/migration.sql",
+        "packages/prisma/migrations/20231105202241_modify_user_password/migration.sql",
+        "packages/prisma/migrations/20231108232127_recreate_table_account/migration.sql",
+        "packages/prisma/migrations/20231110154938_add_blurred_favicons_field/migration.sql",
+        "packages/prisma/migrations/20231111183859_add_display_link_icons_field/migration.sql",
+        "packages/prisma/migrations/20231120135053_add_apikeys_table/migration.sql",
+        "packages/prisma/migrations/20231120135140_rename_apikeys_to_apikey/migration.sql",
+        "packages/prisma/migrations/20231120184333_set_blurred_favicon_to_false_as_default/migration.sql",
+        "packages/prisma/migrations/20231125043215_add_link_type_field/migration.sql",
+        "packages/prisma/migrations/20231202183159_remove_extra_fields/migration.sql",
+        "packages/prisma/migrations/20231221174844_rename_fields_and_add_preview/migration.sql",
+        "packages/prisma/migrations/20240113051701_make_key_names_unique/migration.sql",
+        "packages/prisma/migrations/20240113060555_minor_fix/migration.sql",
+        "packages/prisma/migrations/20240124192212_added_revoke_field/migration.sql",
+        "packages/prisma/migrations/20240124201018_removed_name_unique_constraint/migration.sql",
+        "packages/prisma/migrations/20240125124457_added_subcollection_relations/migration.sql",
+        "packages/prisma/migrations/20240207152849_add_links_route_enum_setting/migration.sql",
+        "packages/prisma/migrations/20240218080348_allow_duplicate_collection_names/migration.sql",
+        "packages/prisma/migrations/20240222050805_collection_order/migration.sql",
+        "packages/prisma/migrations/20240305045701_add_merge_duplicate_links/migration.sql",
+        "packages/prisma/migrations/20240309180643_add_singlefile_archive_format/migration.sql",
+        "packages/prisma/migrations/20240310062152_added_indexes/migration.sql",
+        "packages/prisma/migrations/20240310062318_added_index_to_ownerid_on_tag_model/migration.sql",
+        "packages/prisma/migrations/20240327070238_add_import_date_field_for_links/migration.sql",
+        "packages/prisma/migrations/20240515084924_add_unverified_new_email_field_to_user_table/migration.sql",
+        "packages/prisma/migrations/20240518161814_added_password_reset_token_table/migration.sql",
+        "packages/prisma/migrations/20240525002215_add_default_value_to_link_name/migration.sql",
+        "packages/prisma/migrations/20240528194553_added_locale_field_for_users/migration.sql",
+        "packages/prisma/migrations/20240626225737_add_new_field_to_access_tokens/migration.sql",
+        "packages/prisma/migrations/20240628013747_rename_fields/migration.sql",
+        "packages/prisma/migrations/20240628014129_rename_field/migration.sql",
+        "packages/prisma/migrations/20240819003838_add_icon_related_fields_to_link_and_collection_model/migration.sql",
+        "packages/prisma/migrations/20240819005010_remove_collection_model_default_color/migration.sql",
+        "packages/prisma/migrations/20240820230618_add_default_value_for_collection_color/migration.sql",
+        "packages/prisma/migrations/20240924235035_add_quantity_to_subscriptions/migration.sql",
+        "packages/prisma/migrations/20241021175802_add_child_subscription_support/migration.sql",
+        "packages/prisma/migrations/20241026161909_assign_createdby_to_collection_owners_and_make_field_required/migration.sql",
+        "packages/prisma/migrations/20241027093300_remove_field/migration.sql",
+        "packages/prisma/migrations/20241027104510_remove_field/migration.sql",
+        "packages/prisma/migrations/20241030200844_createdby_fields_can_be_null/migration.sql",
+        "packages/prisma/migrations/20241107123356_add_field/migration.sql",
+        "packages/prisma/migrations/20241129171823_add_ai_tagging_fields/migration.sql",
+        "packages/prisma/migrations/20241204062531_add_rss_subscriptions/migration.sql",
+        "packages/prisma/migrations/20241209173822_add_field/migration.sql",
+        "packages/prisma/migrations/20241209210046_remove_pending_fields/migration.sql",
+        "packages/prisma/migrations/20241231230724_add_fields/migration.sql",
+        "packages/prisma/migrations/20250102211704_modify_links_route_to_enum/migration.sql",
+        "packages/prisma/migrations/20250116100419_add_field_to_link_model/migration.sql",
+        "packages/prisma/migrations/20250129180119_ai_tag_existing_links/migration.sql",
+        "packages/prisma/migrations/20250131033243_add_existing_tagging_method/migration.sql",
+        "packages/prisma/migrations/20250201232357_add_archive_as_readable_option_for_user/migration.sql",
+        "packages/prisma/migrations/20250202201004_add_archive_options_for_tags/migration.sql",
+        "packages/prisma/migrations/20250203002023_add_ai_tagging_option_for_tags/migration.sql",
+        "packages/prisma/migrations/20250211134725_add_field_to_links/migration.sql",
+        "packages/prisma/migrations/20250215181757_add_version_to_index/migration.sql",
+        "packages/prisma/migrations/20250215182023_change_field_type/migration.sql",
+        "packages/prisma/migrations/20250303224623_remove_field/migration.sql",
+        "packages/prisma/migrations/20250304145909_add_table/migration.sql",
+        "packages/prisma/migrations/20250318123928_add_referential_actions_to_certain_fields/migration.sql",
+        "packages/prisma/migrations/20250318130241_add_referential_action_to_field/migration.sql",
+        "packages/prisma/migrations/20250318131012_add_referential_action_to_field/migration.sql",
+        "packages/prisma/migrations/20250318131228_rename_link_to_url_in_link_type/migration.sql",
+        "packages/prisma/migrations/20250329032742_add_field/migration.sql",
+        "packages/prisma/migrations/20250330105338_add_field/migration.sql",
+        "packages/prisma/migrations/20250404153610_remove_fields/migration.sql",
+        "packages/prisma/migrations/20250601213117_add_dashboard_sections/migration.sql",
+        "packages/prisma/migrations/20250602104316_add_fields_to_user_model/migration.sql",
+        "packages/prisma/migrations/20250610113046_add_default_dashboard_sections/migration.sql",
+        "packages/prisma/migrations/20250626175441_add_defaults_for_readable_settings/migration.sql",
+        "packages/prisma/migrations/20250627132552_upgrade_to_v6/migration.sql",
+        "packages/prisma/migrations/20250627155222_add_default_db_sections_fix/migration.sql",
+        "packages/prisma/migrations/20250627164227_add_index_to_link_model/migration.sql",
+        "packages/prisma/migrations/20250627210016_add_theme/migration.sql",
+        "packages/prisma/migrations/20250811155703_add_field_to_links/migration.sql",
+        "packages/prisma/migrations/20250812205616_add_field_to_user_model/migration.sql",
+        "packages/prisma/migrations/20250813025203_remove_default_from_field/migration.sql",
+        "packages/prisma/migrations/20250826181008_add_field_to_tags/migration.sql",
+        "packages/prisma/migrations/20250922133423_add_field_to_user/migration.sql",
+        "packages/prisma/migrations/20251013145916_add_field_to_user/migration.sql",
+        "packages/prisma/migrations/20251216090848_add_app_migration_table/migration.sql",
+        "packages/prisma/migrations/20260207203957_add_meta_description_field_to_link/migration.sql",
+        "packages/prisma/migrations/20260602155952_add_uuid_to_user_model/migration.sql",
+        "packages/prisma/migrations/20260603151955_add_revenuecat_support_for_the_database/migration.sql",
+        "packages/prisma/migrations/20260617173711_add_revenuecat_metadata/migration.sql",
+        "packages/prisma/migrations/20260618175031_replace_store_environment_with_google_purchase_token/migration.sql",
+        "packages/prisma/migrations/20260703143543_replace_revenuecat_with_store_billing/migration.sql",
+        "packages/prisma/migrations/20260729170643_add_field_to_user/migration.sql",
+        "packages/prisma/migrations/20260818000000_case_insensitive_name_sorting/migration.sql",
+        "packages/prisma/migrations/20260910181143_remove_unused_fields/migration.sql",
+        "packages/prisma/migrations/20261012205352_add_collection_order_to_link/migration.sql",
+        "packages/prisma/migrations/20261023183503_add_email_verification_code/migration.sql",
+        "packages/prisma/migrations/20261026232840_add_session_version_to_user/migration.sql",
+        "packages/prisma/migrations/20261029225139_add_share_usage_analytics_to_user/migration.sql",
+        "packages/prisma/migrations/20261104221102_add_password_retries_to_user/migration.sql",
+        "packages/prisma/migrations/20261205054701_add_created_by_id_index_to_link/migration.sql",
+        "packages/prisma/migrations/20261209233818_add_hide_cookie_banners_and_ads_to_user/migration.sql",
+        "packages/prisma/migrations/20261214011023_add_better_auth_tables/migration.sql",
+        "packages/prisma/migrations/migration_lock.toml"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "packages/prisma/migrations",
+      "uses": []
+    },
+    {
+      "about": [
+        "color",
+        "auth",
+        "inset",
+        "style",
+        "background"
+      ],
+      "across": [],
+      "files": [
+        "apps/mobile/app.config.ts",
+        "apps/mobile/app/(tabs)/_layout.tsx",
+        "apps/mobile/app/(tabs)/collections/[id].tsx",
+        "apps/mobile/app/(tabs)/collections/_layout.tsx",
+        "apps/mobile/app/(tabs)/collections/index.tsx",
+        "apps/mobile/app/(tabs)/dashboard/[section].tsx",
+        "apps/mobile/app/(tabs)/dashboard/_layout.tsx",
+        "apps/mobile/app/(tabs)/dashboard/index.tsx",
+        "apps/mobile/app/(tabs)/links/_layout.tsx",
+        "apps/mobile/app/(tabs)/links/index.tsx",
+        "apps/mobile/app/(tabs)/settings/_layout.tsx",
+        "apps/mobile/app/(tabs)/settings/index.tsx",
+        "apps/mobile/app/(tabs)/settings/preferredCollection.tsx",
+        "apps/mobile/app/(tabs)/tags/[id].tsx",
+        "apps/mobile/app/(tabs)/tags/_layout.tsx",
+        "apps/mobile/app/(tabs)/tags/index.tsx",
+        "apps/mobile/app/+not-found.tsx",
+        "apps/mobile/app/_layout.tsx",
+        "apps/mobile/app/incoming.tsx",
+        "apps/mobile/app/index.tsx",
+        "apps/mobile/app/links/[id].tsx",
+        "apps/mobile/app/subscribe.tsx",
+        "apps/mobile/app/verify-email.tsx",
+        "apps/mobile/babel.config.js",
+        "apps/mobile/components/ActionSheets/AddLinkSheet.tsx",
+        "apps/mobile/components/ActionSheets/AddTagSheet.tsx",
+        "apps/mobile/components/ActionSheets/DeleteAccountSheet.tsx",
+        "apps/mobile/components/ActionSheets/EditLinkSheet.tsx",
+        "apps/mobile/components/ActionSheets/LinkDetailsSheet.tsx",
+        "apps/mobile/components/ActionSheets/LoginSheet.tsx",
+        "apps/mobile/components/ActionSheets/NewCollectionSheet.tsx",
+        "apps/mobile/components/ActionSheets/ReadableHighlightSheet.tsx",
+        "apps/mobile/components/ActionSheets/ReadableHighlightsSheet.tsx",
+        "apps/mobile/components/ActionSheets/ReaderSettingsSheet.tsx",
+        "apps/mobile/components/ActionSheets/RefreshPreservedFormatsSheet.tsx",
+        "apps/mobile/components/ActionSheets/SelfHostedServerSheet.tsx",
+        "apps/mobile/components/ActionSheets/SheetHeader.tsx",
+        "apps/mobile/components/ActionSheets/Sheets.tsx",
+        "apps/mobile/components/ActionSheets/SignUpSheet.tsx",
+        "apps/mobile/components/ActionSheets/SupportSheet.tsx",
+        "apps/mobile/components/ActionSheets/VerifyEmailSheet.tsx",
+        "apps/mobile/components/ActionSheets/WhatsNewSheet.tsx",
+        "apps/mobile/components/Analytics.tsx",
+        "apps/mobile/components/CollectionListing.tsx",
+        "apps/mobile/components/DashboardItem.tsx",
+        "apps/mobile/components/DashboardSection.tsx",
+        "apps/mobile/components/ElementNotSupported.tsx",
+        "apps/mobile/components/EmptyState.tsx",
+        "apps/mobile/components/Formats/ImageFormat.tsx",
+        "apps/mobile/components/Formats/PdfFormat.tsx",
+        "apps/mobile/components/Formats/ReadableFormat.tsx",
+        "apps/mobile/components/Formats/WebpageFormat.tsx",
+        "apps/mobile/components/HapticTab.tsx",
+        "apps/mobile/components/LinkListing.tsx",
+        "apps/mobile/components/Links.tsx",
+        "apps/mobile/components/OfflineSyncProvider.tsx",
+        "apps/mobile/components/TagListing.tsx",
+        "apps/mobile/components/WebViewModal.tsx",
+        "apps/mobile/components/ui/Button.tsx",
+        "apps/mobile/components/ui/EdgeFade.tsx",
+        "apps/mobile/components/ui/IconSymbol.ios.tsx",
+        "apps/mobile/components/ui/IconSymbol.tsx",
+        "apps/mobile/components/ui/Icons.tsx",
+        "apps/mobile/components/ui/Input.tsx",
+        "apps/mobile/components/ui/Spinner.tsx",
+        "apps/mobile/components/ui/VerificationCodeInput.tsx",
+        "apps/mobile/lib/analytics.ts",
+        "apps/mobile/lib/cache.ts",
+        "apps/mobile/lib/colors.ts",
+        "apps/mobile/lib/customHeaders.ts",
+        "apps/mobile/lib/ensureCloudIsReachable.ts",
+        "apps/mobile/lib/iap.ts",
+        "apps/mobile/lib/offlineSync.ts",
+        "apps/mobile/lib/queryClient.ts",
+        "apps/mobile/lib/queryPersister.ts",
+        "apps/mobile/lib/sessionName.ts",
+        "apps/mobile/lib/shareRedirect.ts",
+        "apps/mobile/lib/sideInsets.ts",
+        "apps/mobile/lib/subscription.ts",
+        "apps/mobile/lib/theme.ts",
+        "apps/mobile/lib/whatsNew.ts",
+        "apps/mobile/metro.config.js",
+        "apps/mobile/nativewind-env.d.ts",
+        "apps/mobile/plugins/with-daynight-transparent-nav.js",
+        "apps/mobile/plugins/with-gradle-memory.js",
+        "apps/mobile/plugins/with-ignore-restored-share.js",
+        "apps/mobile/plugins/with-network-security-config.js",
+        "apps/mobile/store/auth.ts",
+        "apps/mobile/store/data.ts",
+        "apps/mobile/store/reader.ts",
+        "apps/mobile/store/tmp.ts",
+        "apps/mobile/tailwind.config.js",
+        "apps/mobile/types/global.ts",
+        "apps/mobile/types/nativewind-env.d.ts"
+      ],
+      "flat": false,
+      "inside": 0.7300000190734863,
+      "path": "apps/mobile",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/router"
+          },
+          "links": 57
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/lib"
+          },
+          "links": 16
+        }
+      ]
+    },
+    {
+      "about": [
+        "react",
+        "api",
+        "bookmark",
+        "primitive",
+        "form"
+      ],
+      "across": [],
+      "files": [
+        "apps/extension/index.html",
+        "apps/extension/manifest.config.ts",
+        "apps/extension/playwright.config.ts",
+        "apps/extension/postcss.config.cjs",
+        "apps/extension/safari/Linkwarden/Linkwarden Extension/SafariWebExtensionHandler.swift",
+        "apps/extension/safari/Linkwarden/Linkwarden/AppDelegate.swift",
+        "apps/extension/safari/Linkwarden/Linkwarden/Resources/Base.lproj/Main.html",
+        "apps/extension/safari/Linkwarden/Linkwarden/Resources/Script.js",
+        "apps/extension/safari/Linkwarden/Linkwarden/ViewController.swift",
+        "apps/extension/scripts/bump-build.mjs",
+        "apps/extension/scripts/safari-next-steps.mjs",
+        "apps/extension/src/@/components/BookmarkForm.tsx",
+        "apps/extension/src/@/components/CollectionInput.tsx",
+        "apps/extension/src/@/components/Container.tsx",
+        "apps/extension/src/@/components/ModeToggle.tsx",
+        "apps/extension/src/@/components/NotConfigured.tsx",
+        "apps/extension/src/@/components/OptionsForm.tsx",
+        "apps/extension/src/@/components/SelectInput.tsx",
+        "apps/extension/src/@/components/TagInput.tsx",
+        "apps/extension/src/@/components/ThemeProvider.tsx",
+        "apps/extension/src/@/components/WholeContainer.tsx",
+        "apps/extension/src/@/components/ui/Button.tsx",
+        "apps/extension/src/@/components/ui/CheckBox.tsx",
+        "apps/extension/src/@/components/ui/Dialog.tsx",
+        "apps/extension/src/@/components/ui/DropDownMenu.tsx",
+        "apps/extension/src/@/components/ui/Form.tsx",
+        "apps/extension/src/@/components/ui/Input.tsx",
+        "apps/extension/src/@/components/ui/Label.tsx",
+        "apps/extension/src/@/components/ui/Popover.tsx",
+        "apps/extension/src/@/components/ui/Separator.tsx",
+        "apps/extension/src/@/components/ui/Textarea.tsx",
+        "apps/extension/src/@/components/ui/Toast.tsx",
+        "apps/extension/src/@/components/ui/Toaster.tsx",
+        "apps/extension/src/@/lib/actions/collections.ts",
+        "apps/extension/src/@/lib/actions/links.ts",
+        "apps/extension/src/@/lib/actions/tags.ts",
+        "apps/extension/src/@/lib/api.ts",
+        "apps/extension/src/@/lib/auth/auth.ts",
+        "apps/extension/src/@/lib/cache.ts",
+        "apps/extension/src/@/lib/config.ts",
+        "apps/extension/src/@/lib/screenshot.ts",
+        "apps/extension/src/@/lib/utils.ts",
+        "apps/extension/src/@/lib/validators/bookmarkForm.ts",
+        "apps/extension/src/@/lib/validators/config.ts",
+        "apps/extension/src/@/lib/validators/optionsForm.ts",
+        "apps/extension/src/hooks/useListboxKeys.ts",
+        "apps/extension/src/hooks/useToast.ts",
+        "apps/extension/src/pages/Background/index.ts",
+        "apps/extension/src/pages/Options/App.tsx",
+        "apps/extension/src/pages/Options/Options.tsx",
+        "apps/extension/src/pages/Options/options.html",
+        "apps/extension/src/pages/Popup/App.tsx",
+        "apps/extension/src/pages/Popup/main.tsx",
+        "apps/extension/src/vite-env.d.ts",
+        "apps/extension/tailwind.config.js",
+        "apps/extension/vite.config.ts"
+      ],
+      "flat": false,
+      "inside": 0.9700000286102295,
+      "path": "apps/extension",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/lib/api"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "url",
+        "log",
+        "link",
+        "buffer",
+        "path"
+      ],
+      "across": [],
+      "files": [
+        "apps/worker/index.ts",
+        "apps/worker/lib/archiveHandler.ts",
+        "apps/worker/lib/autoTagLink.ts",
+        "apps/worker/lib/browser.ts",
+        "apps/worker/lib/countUnprocessedBillableLinks.ts",
+        "apps/worker/lib/fetchHeaders.ts",
+        "apps/worker/lib/getLinkBatch.ts",
+        "apps/worker/lib/getLinkBatchFairly.ts",
+        "apps/worker/lib/preservationScheme/clearCookieBanners.ts",
+        "apps/worker/lib/preservationScheme/handleArchivePreview.ts",
+        "apps/worker/lib/preservationScheme/handleMonolith.ts",
+        "apps/worker/lib/preservationScheme/handleReadability.ts",
+        "apps/worker/lib/preservationScheme/handleScreenshotAndPdf.ts",
+        "apps/worker/lib/preservationScheme/hideAds.ts",
+        "apps/worker/lib/preservationScheme/imageHandler.ts",
+        "apps/worker/lib/preservationScheme/keepDisplayedImages.ts",
+        "apps/worker/lib/preservationScheme/pdfHandler.ts",
+        "apps/worker/lib/preservationScheme/sanitizeHtmlForMonolith.ts",
+        "apps/worker/lib/preservationScheme/sendToWayback.ts",
+        "apps/worker/lib/prompts.ts",
+        "apps/worker/lib/protectPageRequests.ts",
+        "apps/worker/lib/ssrfProxy.ts",
+        "apps/worker/templates/trialEnded.html",
+        "apps/worker/worker.ts",
+        "apps/worker/workers/autoTagPreservedLinks.ts",
+        "apps/worker/workers/indexCleanup.ts",
+        "apps/worker/workers/linkIndexing.ts",
+        "apps/worker/workers/linkProcessing.ts",
+        "apps/worker/workers/migrationWorker.ts",
+        "apps/worker/workers/rssPolling.ts",
+        "apps/worker/workers/trialEndEmailWorker.ts"
+      ],
+      "flat": false,
+      "inside": 0.4300000071525574,
+      "path": "apps/worker",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/lib"
+          },
+          "links": 29
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/filesystem"
+          },
+          "links": 9
+        }
+      ]
+    },
+    {
+      "about": [
+        "monolith",
+        "link",
+        "jpeg",
+        "url",
+        "png"
+      ],
+      "across": [],
+      "files": [
+        "packages/lib/constants.ts",
+        "packages/lib/formatStats.ts",
+        "packages/lib/generatePreview.ts",
+        "packages/lib/getFormatBasedOnPreference.ts",
+        "packages/lib/getFormatFromContentType.ts",
+        "packages/lib/getLinkTypeFromFormat.ts",
+        "packages/lib/getOriginalFormat.ts",
+        "packages/lib/getPreservedFormatUrl.ts",
+        "packages/lib/isArchivalTag.ts",
+        "packages/lib/isDangerousLinkUrl.ts",
+        "packages/lib/linkOrder.ts",
+        "packages/lib/linkPlaceholder.ts",
+        "packages/lib/linksToIndex.ts",
+        "packages/lib/meilisearchClient.ts",
+        "packages/lib/readerViewStyles.ts",
+        "packages/lib/rssHandler.ts",
+        "packages/lib/safeFetch.ts",
+        "packages/lib/savedPage.ts",
+        "packages/lib/schemaValidation.ts",
+        "packages/lib/shortenText.ts",
+        "packages/lib/ssrf.ts",
+        "packages/lib/transporter.ts",
+        "packages/lib/uploadFileForm.ts",
+        "packages/lib/utils.ts",
+        "packages/lib/verificationCode.ts",
+        "packages/lib/verifyCapacity.ts"
+      ],
+      "flat": false,
+      "inside": 0.05000000074505806,
+      "path": "packages/lib",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/filesystem"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "json",
+        "window",
+        "document",
+        "location",
+        "react"
+      ],
+      "across": [],
+      "files": [
+        "apps/web/lib/client/addMemberToCollection.ts",
+        "apps/web/lib/client/analytics.ts",
+        "apps/web/lib/client/auth.ts",
+        "apps/web/lib/client/getLatestAnnouncement.ts",
+        "apps/web/lib/client/getPublicCollectionData.ts",
+        "apps/web/lib/client/getPublicUserData.ts",
+        "apps/web/lib/client/getServerSideProps.ts",
+        "apps/web/lib/client/icons.ts",
+        "apps/web/lib/client/importBookmarks.ts",
+        "apps/web/lib/client/linkReorder.tsx",
+        "apps/web/lib/client/masonrySortingStrategy.ts",
+        "apps/web/lib/client/oklchVariableToHex.ts",
+        "apps/web/lib/client/openLink.ts",
+        "apps/web/lib/client/pinLink.ts",
+        "apps/web/lib/client/remToPixels.ts",
+        "apps/web/lib/client/resizeImage.ts",
+        "apps/web/lib/client/scrollParent.ts",
+        "apps/web/lib/client/tagSearch.ts",
+        "apps/web/lib/client/unescapeString.ts"
+      ],
+      "flat": false,
+      "inside": 0.009999999776482582,
+      "path": "apps/web/lib/client",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/router"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/lib/api"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "json",
+        "response",
+        "client",
+        "header",
+        "stringify"
+      ],
+      "across": [],
+      "files": [
+        "packages/router/collections.tsx",
+        "packages/router/config.tsx",
+        "packages/router/dashboardData.tsx",
+        "packages/router/highlights.tsx",
+        "packages/router/lib.ts",
+        "packages/router/links.tsx",
+        "packages/router/publicLinks.tsx",
+        "packages/router/publicTags.tsx",
+        "packages/router/rss.tsx",
+        "packages/router/session.tsx",
+        "packages/router/tags.tsx",
+        "packages/router/tokens.tsx",
+        "packages/router/user.tsx",
+        "packages/router/users.tsx",
+        "packages/router/worker.tsx"
+      ],
+      "flat": false,
+      "inside": 0.05999999865889549,
+      "path": "packages/router",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/lib"
+          },
+          "links": 12
+        }
+      ]
+    },
+    {
+      "about": [
+        "window",
+        "newest",
+        "storage",
+        "permission",
+        "member"
+      ],
+      "across": [],
+      "files": [
+        "apps/web/hooks/useArchivalTags.ts",
+        "apps/web/hooks/useCollectivePermissions.ts",
+        "apps/web/hooks/useDetectPageBottom.tsx",
+        "apps/web/hooks/useInitialData.tsx",
+        "apps/web/hooks/useLinkSort.ts",
+        "apps/web/hooks/useMediaQuery.tsx",
+        "apps/web/hooks/usePermissions.tsx",
+        "apps/web/hooks/useSearchSort.ts",
+        "apps/web/hooks/useSidebarCollapse.ts",
+        "apps/web/hooks/useSort.tsx",
+        "apps/web/hooks/useTheme.ts",
+        "apps/web/hooks/useWindowDimensions.tsx"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "apps/web/hooks",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/router"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "path",
+        "file",
+        "bucket",
+        "folder",
+        "buffer"
+      ],
+      "across": [],
+      "files": [
+        "packages/filesystem/createFile.ts",
+        "packages/filesystem/createFolder.ts",
+        "packages/filesystem/fileExists.ts",
+        "packages/filesystem/index.ts",
+        "packages/filesystem/manageFiles.ts",
+        "packages/filesystem/moveFile.ts",
+        "packages/filesystem/readFile.ts",
+        "packages/filesystem/removeFile.ts",
+        "packages/filesystem/removeFolder.ts",
+        "packages/filesystem/s3Client.ts",
+        "packages/filesystem/storageFolder.ts",
+        "packages/filesystem/storagePathParity.helpers.ts"
+      ],
+      "flat": false,
+      "inside": 0.4099999964237213,
+      "path": "packages/filesystem",
+      "uses": []
+    },
+    {
+      "about": [
+        "dismiss",
+        "div",
+        "href",
+        "router",
+        "form"
+      ],
+      "across": [],
+      "files": [
+        "apps/web/pages/_app.tsx",
+        "apps/web/pages/_document.tsx",
+        "apps/web/pages/dashboard.tsx",
+        "apps/web/pages/forgot.tsx",
+        "apps/web/pages/index.tsx",
+        "apps/web/pages/login.tsx",
+        "apps/web/pages/member-onboarding.tsx",
+        "apps/web/pages/register.tsx",
+        "apps/web/pages/search.tsx",
+        "apps/web/pages/subscribe.tsx"
+      ],
+      "flat": true,
+      "inside": 0.029999999329447746,
+      "path": "apps/web/pages",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/components"
+          },
+          "links": 24
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/router"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/lib/client"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/lib/api"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/layouts"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/mobile"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/hooks"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "page",
+        "click",
+        "div",
+        "account",
+        "modal"
+      ],
+      "across": [],
+      "files": [
+        "apps/web/pages/settings/access-tokens.tsx",
+        "apps/web/pages/settings/account.tsx",
+        "apps/web/pages/settings/background-jobs.tsx",
+        "apps/web/pages/settings/billing.tsx",
+        "apps/web/pages/settings/index.tsx",
+        "apps/web/pages/settings/password.tsx",
+        "apps/web/pages/settings/preference.tsx",
+        "apps/web/pages/settings/rss-subscriptions.tsx",
+        "apps/web/pages/settings/worker.tsx"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "apps/web/pages/settings",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/components"
+          },
+          "links": 16
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/router"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/lib/client"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "apps/web/pages"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/layouts"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/hooks"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "test",
+        "daisyui",
+        "dependency",
+        "transpile",
+        "webpack"
+      ],
+      "across": [],
+      "files": [
+        "apps/web/next-i18next.config.js",
+        "apps/web/next.config.js",
+        "apps/web/playwright.config.ts",
+        "apps/web/postcss.config.js",
+        "apps/web/tailwind.config.js"
+      ],
+      "flat": true,
+      "inside": 0.5,
+      "path": "apps/web",
+      "uses": []
+    },
+    {
+      "about": [
+        "file",
+        "alpine",
+        "getmeili",
+        "ghcr",
+        "pgdata"
+      ],
+      "across": [],
+      "files": [
+        "crowdin.yml",
+        "docker-compose.dev.yml",
+        "docker-compose.yml",
+        "vitest.config.mts"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "",
+      "uses": []
+    },
+    {
+      "about": [
+        "sidebar",
+        "testid",
+        "div",
+        "unauthenticated",
+        "dismissed"
+      ],
+      "across": [],
+      "files": [
+        "apps/web/layouts/AdminLayout.tsx",
+        "apps/web/layouts/AuthRedirect.tsx",
+        "apps/web/layouts/MainLayout.tsx",
+        "apps/web/layouts/SettingsLayout.tsx"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "apps/web/layouts",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/components"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/hooks"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/router"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/lib/client"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "owner",
+        "modal",
+        "style",
+        "click",
+        "div"
+      ],
+      "across": [
+        "apps/web/pages/collections",
+        "apps/web/pages/public/collections"
+      ],
+      "files": [
+        "apps/web/pages/collections/[id].tsx",
+        "apps/web/pages/collections/index.tsx",
+        "apps/web/pages/public/collections/[id]/index.tsx",
+        "apps/web/pages/public/collections/[id]/rss.tsx"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "apps/web/pages/collections",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/components"
+          },
+          "links": 22
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/lib/client"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/router"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/hooks"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "apps/web/pages"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/layouts"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "div",
+        "link",
+        "router",
+        "card",
+        "storage"
+      ],
+      "across": [
+        "apps/web/pages/links",
+        "apps/web/pages/public/links"
+      ],
+      "files": [
+        "apps/web/pages/links/[id].tsx",
+        "apps/web/pages/links/index.tsx",
+        "apps/web/pages/links/pinned.tsx",
+        "apps/web/pages/public/links/[id].tsx"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "apps/web/pages/links",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/components"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/lib/client"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/router"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/hooks"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "apps/web/pages"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/layouts"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "antialiased",
+        "black",
+        "cellpadding",
+        "cellspacing",
+        "divider"
+      ],
+      "across": [],
+      "files": [
+        "apps/web/templates/acceptInvitation.html",
+        "apps/web/templates/passwordReset.html",
+        "apps/web/templates/verifyEmail.html",
+        "apps/web/templates/verifyEmailChange.html"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "apps/web/templates",
+      "uses": []
+    },
+    {
+      "about": [
+        "url",
+        "readability",
+        "png",
+        "jpeg",
+        "monolith"
+      ],
+      "across": [],
+      "files": [
+        "apps/web/lib/shared/fetchTitleAndHeaders.ts",
+        "apps/web/lib/shared/getSuffixFromFormat.ts",
+        "apps/web/lib/shared/isValidUrl.ts"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "apps/web/lib/shared",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "admin",
+        "modal",
+        "log",
+        "router",
+        "page"
+      ],
+      "across": [],
+      "files": [
+        "apps/web/pages/admin/background-jobs.tsx",
+        "apps/web/pages/admin/index.tsx",
+        "apps/web/pages/admin/user-administration.tsx"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "apps/web/pages/admin",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/router"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/components"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/lib/client"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "apps/web/pages"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apps/web/layouts"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "packages/lib"
+          },
+          "links": 1
+        }
+      ]
+    }
+  ],
+  "files": 711,
+  "layers": [
+    {
+      "apart": [
+        "apps/worker"
+      ],
+      "path": "apps",
+      "rows": [
+        [
+          {
+            "about": [
+              "form",
+              "bookmark",
+              "toast"
+            ],
+            "altitude": 15,
+            "files": 56,
+            "inside": 0.9700000286102295,
+            "path": "apps/extension"
+          }
+        ],
+        [
+          {
+            "about": [
+              "user",
+              "request",
+              "modal"
+            ],
+            "altitude": 22,
+            "files": 358,
+            "inside": 0.7099999785423279,
+            "path": "apps/web"
+          }
+        ],
+        [
+          {
+            "about": [
+              "color",
+              "theme",
+              "authentication"
+            ],
+            "altitude": 22,
+            "files": 94,
+            "inside": 0.7300000190734863,
+            "path": "apps/mobile"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "apps/web/scripts",
+        "apps/web/templates"
+      ],
+      "path": "apps/web",
+      "rows": [
+        [
+          {
+            "about": [
+              "request",
+              "page",
+              "api"
+            ],
+            "altitude": 23,
+            "files": 90,
+            "inside": 0.05000000074505806,
+            "path": "apps/web/pages"
+          }
+        ],
+        [
+          {
+            "about": [
+              "sidebar",
+              "announcement",
+              "path"
+            ],
+            "altitude": 25,
+            "files": 4,
+            "inside": 0.0,
+            "path": "apps/web/layouts"
+          }
+        ],
+        [
+          {
+            "about": [
+              "link",
+              "dropdown",
+              "menu"
+            ],
+            "altitude": 17,
+            "files": 111,
+            "inside": 0.4399999976158142,
+            "path": "apps/web/components"
+          }
+        ],
+        [
+          {
+            "about": [
+              "archival",
+              "permission",
+              "window"
+            ],
+            "altitude": 32,
+            "files": 12,
+            "inside": 0.0,
+            "path": "apps/web/hooks"
+          },
+          {
+            "about": [
+              "profile",
+              "url",
+              "client"
+            ],
+            "altitude": 27,
+            "files": 127,
+            "inside": 0.23999999463558197,
+            "path": "apps/web/lib"
+          }
+        ],
+        [
+          {
+            "about": [
+              "selected",
+              "storage",
+              "color"
+            ],
+            "altitude": 20,
+            "files": 2,
+            "inside": 0.0,
+            "path": "apps/web/store"
+          },
+          {
+            "about": [],
+            "altitude": 20,
+            "files": 1,
+            "inside": 0.0,
+            "path": "apps/web/types"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "packages",
+      "rows": [
+        [
+          {
+            "about": [
+              "response",
+              "page",
+              "authentication"
+            ],
+            "altitude": 20,
+            "files": 15,
+            "inside": 0.05999999865889549,
+            "path": "packages/router"
+          }
+        ],
+        [
+          {
+            "about": [
+              "address",
+              "hostname",
+              "server"
+            ],
+            "altitude": 24,
+            "files": 26,
+            "inside": 0.05000000074505806,
+            "path": "packages/lib"
+          }
+        ],
+        [
+          {
+            "about": [
+              "file",
+              "path",
+              "s3"
+            ],
+            "altitude": 13,
+            "files": 12,
+            "inside": 0.4099999964237213,
+            "path": "packages/filesystem"
+          },
+          {
+            "about": [
+              "migration",
+              "prisma",
+              "constraint"
+            ],
+            "altitude": 15,
+            "files": 113,
+            "inside": 0.0,
+            "path": "packages/prisma"
+          },
+          {
+            "about": [
+              "archival",
+              "link",
+              "member"
+            ],
+            "altitude": 40,
+            "files": 2,
+            "inside": 0.0,
+            "path": "packages/types"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "apps/web/lib",
+      "rows": [
+        [
+          {
+            "about": [
+              "client",
+              "link",
+              "reorder"
+            ],
+            "altitude": 21,
+            "files": 19,
+            "inside": 0.009999999776482582,
+            "path": "apps/web/lib/client"
+          }
+        ],
+        [
+          {
+            "about": [
+              "user",
+              "profile",
+              "email"
+            ],
+            "altitude": 28,
+            "files": 103,
+            "inside": 0.3100000023841858,
+            "path": "apps/web/lib/api"
+          }
+        ],
+        [
+          {
+            "about": [
+              "header",
+              "url",
+              "response"
+            ],
+            "altitude": 19,
+            "files": 3,
+            "inside": 0.0,
+            "path": "apps/web/lib/shared"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "apps/mobile/plugins",
+        "apps/mobile/types"
+      ],
+      "path": "apps/mobile",
+      "rows": [
+        [
+          {
+            "about": [
+              "screen",
+              "theme",
+              "dropdown"
+            ],
+            "altitude": 23,
+            "files": 22,
+            "inside": 0.0,
+            "path": "apps/mobile/app"
+          }
+        ],
+        [
+          {
+            "about": [
+              "inset",
+              "style",
+              "button"
+            ],
+            "altitude": 20,
+            "files": 42,
+            "inside": 0.23999999463558197,
+            "path": "apps/mobile/components"
+          }
+        ],
+        [
+          {
+            "about": [
+              "alert",
+              "font",
+              "response"
+            ],
+            "altitude": 22,
+            "files": 4,
+            "inside": 0.009999999776482582,
+            "path": "apps/mobile/store"
+          }
+        ],
+        [
+          {
+            "about": [
+              "file",
+              "cache",
+              "link"
+            ],
+            "altitude": 24,
+            "files": 15,
+            "inside": 0.03999999910593033,
+            "path": "apps/mobile/lib"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "apps/web/lib/api/archives"
+      ],
+      "path": "apps/web/lib/api",
+      "rows": [
+        [
+          {
+            "about": [
+              "link",
+              "user",
+              "order"
+            ],
+            "altitude": 30,
+            "files": 48,
+            "inside": 0.009999999776482582,
+            "path": "apps/web/lib/api/controllers"
+          },
+          {
+            "about": [
+              "file",
+              "path",
+              "secret"
+            ],
+            "altitude": 14,
+            "files": 1,
+            "inside": 0.0,
+            "path": "apps/web/lib/api/preserved"
+          }
+        ],
+        [
+          {
+            "about": [
+              "cookie",
+              "authentication",
+              "header"
+            ],
+            "altitude": 20,
+            "files": 13,
+            "inside": 0.47999998927116394,
+            "path": "apps/web/lib/api/auth"
+          }
+        ],
+        [
+          {
+            "about": [
+              "subscription",
+              "purchase",
+              "stripe"
+            ],
+            "altitude": 43,
+            "files": 10,
+            "inside": 0.28999999165534973,
+            "path": "apps/web/lib/api/billing"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "apps/web/components",
+      "rows": [
+        [
+          {
+            "about": [
+              "monolith",
+              "preservation",
+              "router"
+            ],
+            "altitude": 16,
+            "files": 4,
+            "inside": 0.09000000357627869,
+            "path": "apps/web/components/Preservation"
+          }
+        ],
+        [
+          {
+            "about": [
+              "link",
+              "icon",
+              "selected"
+            ],
+            "altitude": 17,
+            "files": 13,
+            "inside": 0.3199999928474426,
+            "path": "apps/web/components/LinkViews"
+          }
+        ],
+        [
+          {
+            "about": [
+              "modal",
+              "toast",
+              "form"
+            ],
+            "altitude": 18,
+            "files": 26,
+            "inside": 0.0,
+            "path": "apps/web/components/ModalContent"
+          }
+        ],
+        [
+          {
+            "about": [
+              "style",
+              "select",
+              "blur"
+            ],
+            "altitude": 13,
+            "files": 3,
+            "inside": 0.10999999940395355,
+            "path": "apps/web/components/InputSelect"
+          },
+          {
+            "about": [
+              "primitive",
+              "dropdown",
+              "react"
+            ],
+            "altitude": 12,
+            "files": 10,
+            "inside": 0.009999999776482582,
+            "path": "apps/web/components/ui"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "apps/extension/src",
+      "rows": [
+        [
+          {
+            "about": [
+              "tab",
+              "url",
+              "client"
+            ],
+            "altitude": 14,
+            "files": 6,
+            "inside": 0.10000000149011612,
+            "path": "apps/extension/src/pages"
+          }
+        ],
+        [
+          {
+            "about": [
+              "form",
+              "primitive",
+              "dropdown"
+            ],
+            "altitude": 15,
+            "files": 34,
+            "inside": 0.6800000071525574,
+            "path": "apps/extension/src/@"
+          }
+        ],
+        [
+          {
+            "about": [
+              "toast",
+              "toaster",
+              "dismiss"
+            ],
+            "altitude": 15,
+            "files": 2,
+            "inside": 0.0,
+            "path": "apps/extension/src/hooks"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "apps/mobile/components",
+      "rows": [
+        [
+          {
+            "about": [
+              "file",
+              "font",
+              "menu"
+            ],
+            "altitude": 16,
+            "files": 4,
+            "inside": 0.0,
+            "path": "apps/mobile/components/Formats"
+          }
+        ],
+        [
+          {
+            "about": [
+              "inset",
+              "email",
+              "theme"
+            ],
+            "altitude": 22,
+            "files": 18,
+            "inside": 0.2800000011920929,
+            "path": "apps/mobile/components/ActionSheets"
+          }
+        ],
+        [
+          {
+            "about": [
+              "icon",
+              "ui",
+              "fade"
+            ],
+            "altitude": 14,
+            "files": 8,
+            "inside": 0.0,
+            "path": "apps/mobile/components/ui"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 1628,
+  "name": "linkwarden",
+  "schema": "lexis.audit/1"
+}

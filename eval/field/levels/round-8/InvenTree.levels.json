@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 131-174 test importing a supplier part with its category parameters through the API."
+ },
+ {
+  "id": 1,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 1-55 are generic authentication flow types."
+ },
+ {
+  "id": 2,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 93-115 show required versus allocated stock for a part across build orders."
+ },
+ {
+  "id": 3,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 31-94 are a form for editing a list of server hosts."
+ },
+ {
+  "id": 4,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 89-116 mount plugin-provided editor and preview UI and handle their errors."
+ },
+ {
+  "id": 5,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 53-63 customize DRF routing and viewsets."
+ },
+ {
+  "id": 6,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 56-68 fetch and register icon font packages."
+ },
+ {
+  "id": 7,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 32-56 add or drop serializer fields for generic data import."
+ },
+ {
+  "id": 8,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 26-44 fetch currency exchange rates from an external API."
+ },
+ {
+  "id": 9,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 167-208 render label PDFs and PNGs and offload printing, with stock labels as the slight subject."
+ },
+ {
+  "id": 10,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 41-54 and 68-81 describe supplier search results and import parameters for parts."
+ },
+ {
+  "id": 11,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 87-145 are page size tables and base64 encoding helpers for reports."
+ },
+ {
+  "id": 12,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 49-65 implement a cross-process lease with row locks."
+ },
+ {
+  "id": 13,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 36-57 fetch and display a count for any model type in a dashboard widget."
+ },
+ {
+  "id": 14,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 126-201 test machine CRUD endpoints for label printer drivers, mostly framework behaviour."
+ },
+ {
+  "id": 15,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 99-163 load translations and set the language header."
+ },
+ {
+  "id": 16,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 26-46 are a generic add-or-import dropdown used for order line items."
+ },
+ {
+  "id": 17,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 9-33 and 88-108 are type definitions for plugin UI features."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 18-55 lay out generic users, groups and contacts panels."
+ },
+ {
+  "id": 19,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 32-41 interpret Mouser's barcode order-number field for supplier parts."
+ }
+]

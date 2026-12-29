@@ -1,0 +1,57 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "The one back link is the server composition root mounting the UI handler (internal/http/server/routes.go:47)."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "The extra internal fields are server-only, mostly json:\"-\", deliberately absent from the public client (internal/model/feed.go:77-83)."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "The public client User lacks mark_read_on_media_player_completion, which the server declares (internal/model/user.go:13)."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "API clients cannot modify MarkReadOnMediaPlayerCompletion because the client request type omits it (internal/model/user.go:58)."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "Intentional public-client mirror of the server request with agreeing fields (client/model.go:219)."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "Intentional public-client mirror of the server request with agreeing fields (client/model.go:192)."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "The only difference is the name of the enclosure slice type, with the same JSON (internal/model/entry.go:27)."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "Intentional public-client mirror with agreeing fields (client/model.go:403)."
+ },
+ {
+  "id": 8,
+  "label": "true-useful",
+  "note": "Same wire type, but Size is int in the client and int64 in the server (client/model.go:302 vs internal/model/enclosure.go:13)."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "Intentional client mirror differing only in omitempty tags (client/model.go:100)."
+ },
+ {
+  "id": 10,
+  "label": "true-idle",
+  "note": "Five-field client mirror of the server request (client/model.go:57)."
+ }
+]

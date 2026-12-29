@@ -1,0 +1,27 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "lib/data_hygiene maintenance code using app models and jobs is normal Rails structure (lib/data_hygiene/publishing_api_html_attachment_redirector.rb:55)."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "Models name and call presenters (app/models/role.rb:117-122 uses RoleTypePresenter) while presenters query models."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "Services enqueuing jobs and jobs calling services is standard Rails (app/sidekiq/asset_manager_delete_asset_job.rb:6, app/services/bulk_republisher.rb:48)."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "The single model-to-service call is a deliberate, extensively documented tech-debt hook (app/models/standard_edition.rb:55)."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "Background jobs loading Active Record models is their ordinary purpose (app/sidekiq/review_reminder_notifier_job.rb:3)."
+ }
+]

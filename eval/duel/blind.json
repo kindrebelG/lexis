@@ -1,0 +1,1040 @@
+[
+ {
+  "id": 0,
+  "repo": "ErsatzTV-0",
+  "problem": "Scheduling is split across layers in a way that leaks persistence. The playout-building rules sit in ErsatzTV.Core/Scheduling (119 files), but the DB-bound pieces sit in ErsatzTV.Infrastructure/Scheduling. The interface IDynamicPlayoutItemService lives in Infrastructure and puts TvContext in its method signatures. Application handlers (GetPlayoutItemProcessByChannelNumberHandler, SyncNextPlayoutHandler, PrepareTroubleshootingPlaybackHandler) and the web host (Startup.cs, InternalController.cs) all depend on that Infrastructure type.",
+  "paths": [
+   "ErsatzTV.Infrastructure/Scheduling/IDynamicPlayoutItemService.cs",
+   "ErsatzTV.Application/Streaming/Queries/GetPlayoutItemProcessByChannelNumberHandler.cs",
+   "ErsatzTV.Core/Interfaces/Scheduling/IPlayoutItemConverter.cs",
+   "ErsatzTV.Infrastructure/Scheduling/PlayoutGapInserter.cs"
+  ],
+  "evidence": "IDynamicPlayoutItemService.cs line 3 imports ErsatzTV.Infrastructure.Data, and lines 10 and 14 take TvContext dbContext as parameters. GetPlayoutItemProcessByChannelNumberHandler.cs line 184 passes dbContext into ValidatePlayoutItemPath, and line 197 calls CheckForFallbackFiller. Core/Interfaces/Scheduling/IPlayoutItemConverter.cs sits in Core, while its sibling PlayoutItemConverter and the service are in Infrastructure. PlayoutGapInserter.cs line 14 holds IDbContextFactory<TvContext>.",
+  "advice": "Declare IDynamicPlayoutItemService in Core/Interfaces/Scheduling, with signatures that take ids or Core types and not TvContext. Keep the EF implementation in Infrastructure. Then the scheduling rules and their ports are in one layer, and the Application and web layers stop needing Infrastructure.Scheduling."
+ },
+ {
+  "id": 1,
+  "repo": "ErsatzTV-0",
+  "problem": "MediaCollections is a grab-bag feature folder that mixes unrelated concerns. Application/MediaCollections holds 139 files, and Trakt list management (about 16 files, including Commands/AddTraktList.cs and Queries/GetPagedTraktLists.cs) lives beside playlists and collections. The Trakt API client and models are in Infrastructure/Trakt, so one external integration is split across two layers with no seam between them. This is a cohesion problem.",
+  "paths": [
+   "ErsatzTV.Application/MediaCollections/Commands/AddTraktList.cs",
+   "ErsatzTV.Application/MediaCollections/Commands/MatchTraktListItems.cs",
+   "ErsatzTV.Infrastructure/Trakt/TraktApiClient.cs",
+   "ErsatzTV.Application/MediaCollections"
+  ],
+  "evidence": "Application/MediaCollections has only Commands/ and Queries/ subfolders (139 files). 16 files under it mention Trakt, including MediaCollections/PagedTraktListsViewModel.cs and Commands/TraktCommandBase.cs. Infrastructure/Trakt holds ITraktApi.cs, TraktApiClient.cs and Models/.",
+  "advice": "Give Trakt its own feature folder, for example Application/Trakt, with its commands, queries and view models, and let it use a Core port for the external API. Then MediaCollections holds only local playlist and collection concerns. Do the same for any other external-integration folders that landed there."
+ },
+ {
+  "id": 2,
+  "repo": "ErsatzTV-0",
+  "problem": "Persistence leaks through every layer, so the repository abstraction in Core is only half used. Core defines about 20 repository interfaces (Core/Interfaces/Repositories), yet 267 Application handler files import ErsatzTV.Infrastructure.Data and inject IDbContextFactory<TvContext> directly. The web host does the same: SchedulerService resolves TvContext in every job, and InternalController holds an IDbContextFactory<TvContext> field. Separation of concerns and consistent abstraction both break here.",
+  "paths": [
+   "ErsatzTV.Application/FFmpegProfiles/Commands/DeleteFFmpegProfileHandler.cs",
+   "ErsatzTV/Services/SchedulerService.cs",
+   "ErsatzTV/Controllers/InternalController.cs",
+   "ErsatzTV.Core/Interfaces/Repositories"
+  ],
+  "evidence": "DeleteFFmpegProfileHandler.cs:3-10 imports TvContext and takes IDbContextFactory<TvContext> beside IConfigElementRepository, then at lines 27-37 runs queries and SaveChangesAsync itself. SchedulerService.cs:162, 200, 250, 275 and more call scope.ServiceProvider.GetRequiredService<TvContext>() and query Playouts directly. InternalController.cs:22 imports ErsatzTV.Infrastructure.Data and line 36 declares _dbContextFactory. Core has 0 references to TvContext, so the domain itself stays clean. The 267 count is from grep over ErsatzTV.Application.",
+  "advice": "Pick one rule. Either handlers talk only to Core repository interfaces, with the EF context hidden behind them, or the abstraction is dropped. Start with the mixed handlers in Application/FFmpegProfiles and Application/ProgramSchedules, where a single handler already uses both repositories and TvContext. Move SchedulerService's playout queries into a Core or Application query so the web host becomes a thin scheduler that only dispatches work."
+ },
+ {
+  "id": 3,
+  "repo": "ErsatzTV-0",
+  "problem": "ErsatzTV.Scanner forks part of the Application layer instead of sharing it. Scanner/Application holds 24 files, and 13 of them mirror ErsatzTV.Application by relative path. All 13 differ, and the copies have already diverged in behaviour: the Application FFmpeg RefreshFFmpegCapabilitiesHandler takes INextProbeService and calls Refresh, while the Scanner copy does neither. That is a cohesion and reuse failure, and it will keep drifting.",
+  "paths": [
+   "ErsatzTV.Scanner/Application/FFmpeg/Commands/RefreshFFmpegCapabilitiesHandler.cs",
+   "ErsatzTV.Application/FFmpeg/Commands/RefreshFFmpegCapabilitiesHandler.cs",
+   "ErsatzTV.Scanner/Application/Plex/Commands/SynchronizePlexLibraryByIdHandler.cs"
+  ],
+  "evidence": "Application/FFmpeg/Commands/RefreshFFmpegCapabilitiesHandler.cs lines 15-16 add INextProbeService nextProbeService, and lines 31-33 call _ = nextProbeService.Refresh(ffmpegPath, CancellationToken.None). Scanner/Application/FFmpeg/Commands/RefreshFFmpegCapabilitiesHandler.cs line 14 has only ILocalStatisticsProvider and no probe refresh. Scanner/Application/Plex/Commands/SynchronizePlexLibraryByIdHandler.cs is a 179-line twin of the Application handler under a different namespace (ErsatzTV.Scanner.Application.*).",
+  "advice": "Move the shared handlers and their request types into a project both hosts reference, such as ErsatzTV.Application, and let the Scanner register that project's handlers. Keep only scanner-specific handlers in ErsatzTV.Scanner/Application. Until that lands, add a test that compares the two copies or make the Scanner call the shared handler."
+ },
+ {
+  "id": 4,
+  "repo": "ErsatzTV-0",
+  "problem": "Application layer bypasses its own repository abstraction and talks to EF Core's TvContext directly. Handlers take IDbContextFactory<TvContext> in 267 of 913 Application files, while 129 files use the Core repository interfaces, and 53 files inject both. Separation of concerns and consistent abstraction both break: the same use case can read through a repository or through a raw DbContext, so query and persistence policy is scattered and the 35 Core repository interfaces are only partly authoritative. Handlers also do infrastructure work directly (process spawning and file system checks), which makes Application depend on the host environment.",
+  "paths": [
+   "ErsatzTV.Application/FFmpegProfiles/Commands/UpdateFFmpegSettingsHandler.cs",
+   "ErsatzTV.Application/FFmpegProfiles/Queries/GetFFmpegProfileByIdHandler.cs",
+   "ErsatzTV.Application/ErsatzTV.Application.csproj",
+   "ErsatzTV.Core/Interfaces/Repositories"
+  ],
+  "evidence": "UpdateFFmpegSettingsHandler.cs:4 and 11 import ErsatzTV.Infrastructure.Data; its constructor (lines 13-18) takes IConfigElementRepository and IDbContextFactory<TvContext>, and it calls Process.Start (about lines 47-60) and fileSystem.File.Exists. GetFFmpegProfileByIdHandler.cs:15 does `await using TvContext dbContext = await dbContextFactory.CreateDbContextAsync(...)`. Application.csproj references ErsatzTV.Infrastructure directly. Counts come from grep over ErsatzTV.Application/*.cs excluding obj.",
+  "advice": "Make Application depend only on Core interfaces. Add the missing repository methods, move TvContext use behind repositories in Infrastructure, and move process and file probing (FFmpeg path validation) behind a Core service interface. Remove the ProjectReference from Application to Infrastructure, or at least enforce it with an architecture test. Pick one pattern for queries and document it."
+ },
+ {
+  "id": 5,
+  "repo": "ErsatzTV-0",
+  "problem": "Scheduling logic is split across three layers, and the Infrastructure piece is EF-coupled behavior behind Core interfaces. Core/Scheduling holds the engine (46 files), Application/Scheduling holds the commands and queries (58 Commands and 44 Queries), and Infrastructure/Scheduling holds implementations such as PlayoutTimeShifter and PlayoutGapInserter that query TvContext directly. Core declares IPlayoutTimeShifter, so the contract lives in Core while the working code and its persistence are in Infrastructure, under a namespace that does not match the rest of the scheduling code. Changing how a playout is shifted means touching three projects.",
+  "paths": [
+   "ErsatzTV.Infrastructure/Scheduling/PlayoutTimeShifter.cs",
+   "ErsatzTV.Infrastructure/Scheduling/PlayoutGapInserter.cs",
+   "ErsatzTV.Core/Interfaces/Scheduling/IPlayoutTimeShifter.cs",
+   "ErsatzTV.Core/Scheduling",
+   "ErsatzTV.Application/Playouts/Commands/TimeShiftOnDemandPlayoutHandler.cs"
+  ],
+  "evidence": "PlayoutTimeShifter.cs:5 imports ErsatzTV.Infrastructure.Data and lines 12-20 take IDbContextFactory<TvContext> and open `await using TvContext dbContext`. Its namespace is ErsatzTV.Infrastructure.Scheduling. It implements IPlayoutTimeShifter from Core, and TimeShiftOnDemandPlayoutHandler and BuildPlayoutHandler call it. Infrastructure/Scheduling has 11 files, 6 of which touch TvContext, DbContext or Repository.",
+  "advice": "Decide where scheduling rules live. Keep pure time-shift, gap and rerun decisions in Core/Scheduling as functions over domain objects, with the repository load and save in an Infrastructure adapter behind a Core port. Rename or move the Infrastructure/Scheduling namespace so it no longer reads as a second engine. Keep the command handlers in Application as orchestration only."
+ },
+ {
+  "id": 6,
+  "repo": "ErsatzTV-0",
+  "problem": "The web host reaches past Application into persistence and external HTTP, and its composition root has become a large mixed-responsibility file. ErsatzTV references Infrastructure and Scanner directly. InternalController injects IDbContextFactory<TvContext> and runs queries itself. ArtworkController creates HttpClient instances and fetches remote content inline. Startup.cs is 1027 lines with 179 service registrations and also sets database-provider state and selects providers. The controller and host layers therefore own use-case logic that should sit in Application.",
+  "paths": [
+   "ErsatzTV/Controllers/InternalController.cs",
+   "ErsatzTV/Controllers/ArtworkController.cs",
+   "ErsatzTV/Startup.cs",
+   "ErsatzTV/ErsatzTV.csproj"
+  ],
+  "evidence": "InternalController.cs:39 declares `private readonly IDbContextFactory<TvContext> _dbContextFactory;` and line 499 uses `await using TvContext dbContext = await _dbContextFactory.CreateDbContextAsync(...)`. ArtworkController.cs:26 injects IHttpClientFactory, and lines 233, 286 and 350 do `HttpClient client = httpClientFactory.CreateClient();`. ErsatzTV.csproj has ProjectReferences to Infrastructure, Infrastructure.MySql, Infrastructure.Sqlite and Scanner. Startup.cs is 1027 lines with about 179 services.Add calls.",
+  "advice": "Route InternalController DB reads through Application queries. Move remote artwork fetching into an Application or Infrastructure service behind an interface. Keep Startup as a composition root only: split registrations into per-module extension methods (Infrastructure, Scanner, Web) and move the provider branching into one place. Consider dropping the direct Scanner reference from the web host and talking to Scanner through its own boundary."
+ },
+ {
+  "id": 7,
+  "repo": "ErsatzTV-0",
+  "problem": "Database provider behavior is controlled by mutable static state on the DbContext, not by an abstraction. TvContext exposes static IsSqlite, LastInsertedRowId and CaseInsensitiveCollation. Startup sets them, the Scanner host repeats provider selection, and query code reads them. This creates hidden global coupling: any code path that reads these flags depends on startup order and on whichever provider was last configured, and it blocks running SQLite and MySQL side by side, for example in tests or in the Scanner process.",
+  "paths": [
+   "ErsatzTV.Infrastructure/Data/TvContext.cs",
+   "ErsatzTV/Startup.cs",
+   "ErsatzTV.Scanner/Program.cs",
+   "ErsatzTV/Services/RunOnce/DatabaseMigratorService.cs"
+  ],
+  "evidence": "TvContext.cs:25-27 declares `public static string LastInsertedRowId`, `public static string CaseInsensitiveCollation` and `public static bool IsSqlite`, all with setters. Startup.cs:389 and 403 set IsSqlite, and 451-462 set the two strings. Scanner/Program.cs:92-131 selects Sqlite or MySql again. The flags are referenced in 17 places across Startup, DatabaseMigratorService, DbInitializer, and the TelevisionRepository, OtherVideoRepository and MovieRepository repositories.",
+  "advice": "Replace the statics with an injected database-dialect service (IDatabaseDialect with LastInsertId, CaseInsensitiveCollation and IsSqlite members), registered once per provider and resolved through DI. Have the Scanner and web hosts share one provider-selection extension. Then the repositories and DbInitializer depend on the interface rather than on process-wide mutable state."
+ },
+ {
+  "id": 8,
+  "repo": "answer-0",
+  "problem": "The MCP controller bypasses the service layer and implements its own data-access and visibility policy. It holds repositories directly and decides what is public in the HTTP handler layer.",
+  "paths": [
+   "internal/controller/mcp_controller.go"
+  ],
+  "evidence": "mcp_controller.go:51 and :53 hold comment.CommentRepo and answercommon.AnswerRepo fields. Lines 179-186 call c.answerRepo.GetAnswerList and filter on entity.AnswerStatusAvailable inside the controller. mcpQuestionIsPublic (about line 203) and mcpObjectQuestionIsPublic (about line 210) encode question visibility rules. Lines 436-437, 447-448, 479-480 and 492-493 repeat answer and comment status checks inline. Other controllers such as vote_controller.go and search_controller.go import entity only for constants, so this controller is the outlier that owns policy.",
+  "advice": "Move the MCP reads and their public-visibility rules into a service under internal/service (for example an mcp service that wraps QuestionCommon, AnswerRepo and CommentRepo). The controller should only parse the MCP request, call the service and format the response. Put visibility checks in one tested place instead of repeating them across handlers."
+ },
+ {
+  "id": 9,
+  "repo": "answer-0",
+  "problem": "The HTTP request context leaks into the service layer and into the public plugin API. Services read language and short-ID flags from gin-backed request state, and the plugin package imports internal HTTP and entity packages.",
+  "paths": [
+   "internal/service/notification/notification_service.go",
+   "internal/service/content/question_service.go",
+   "internal/service/badge/badge_service.go",
+   "internal/base/handler/lang.go",
+   "plugin/plugin.go",
+   "plugin/kv_storage.go"
+  ],
+  "evidence": "25 files under internal/service import internal/base/handler. handler.GetLangByCtx is called about 70 times in services, and handler.GetEnableShortID appears in notification_service.go:242 and question_service.go:1322. lang.go:32 type-asserts the context to *gin.Context. badge_service.go:246 and :281 take *gin.Context as a parameter. plugin/plugin.go imports internal/base/handler and internal/base/translator (lines 30-31) and declares a GinContext alias for gin.Context. plugin/kv_storage.go:28 imports internal/entity.",
+  "advice": "Have controllers resolve language and short-ID mode once and pass them to services as explicit parameters or a small request-options struct. Services would then no longer import internal/base/handler or accept *gin.Context. Give the plugin package its own contract types with no internal imports, and have the host adapt its internal types at the boundary."
+ },
+ {
+  "id": 10,
+  "repo": "answer-0",
+  "problem": "QuestionService has low cohesion. It is a 24-dependency class that combines question CRUD, personal profile pages, admin moderation, similar-question search, invitations, tag changes, sitemap generation and plugin search.",
+  "paths": [
+   "internal/service/content/question_service.go"
+  ],
+  "evidence": "NewQuestionService (lines 100-135) takes 24 dependencies, from activityRepo through vectorSyncService. The file is 1832 lines and has 37 methods. Examples: PersonalQuestionPage (line 1205), PersonalAnswerPage (1241), PersonalCollectionPage (1300), SearchUserTopList (1354), AdminSetQuestionStatus (1640), AdminQuestionPage (1725), SimilarQuestion (1504), UpdateQuestionInviteUser (811), and SitemapCron (1806). Line 1434 calls plugin.CallSearch directly from inside the service.",
+  "advice": "Split by use case: a question write service (create, update, close, recover, tags), a question read or query service (page, similar, title search), a personal-profile query service, and an admin moderation service. Each should depend only on the 5 to 8 collaborators it needs. Move sitemap generation out to a cron or SEO component, and route plugin search through a search service."
+ },
+ {
+  "id": 11,
+  "repo": "answer-0",
+  "problem": "Admin/plugin configuration fields are modelled twice. internal/schema has a stringly-typed ConfigField tree that is copied field by field from the plugin package's typed ConfigField, so the two can drift silently.",
+  "paths": [
+   "internal/schema/plugin_admin_schema.go",
+   "plugin/config.go"
+  ],
+  "evidence": "plugin/config.go:56-67 defines ConfigField (Type ConfigType, Title and Description Translator) and ConfigFieldUIOptions (with Translator fields and ConfigType/InputType enums). internal/schema/plugin_admin_schema.go:121-132 defines ConfigField (Type string, Title string, Description string) and ConfigFieldUIOptions (all strings), with near-identical field names. The conversion is hand-written inside the admin schema builder, which copies Rows, InputType, Variant, ClassName and FieldClassName one by one, and Translate()s Placeholder, Label and Text separately (about lines 80-110).",
+  "advice": "Keep one definition of the config field tree. Either the schema package uses the plugin type directly (with a JSON-facing translate step that is explicit), or the plugin package owns the schema DTO and the admin builder just calls it. Adding a UI option should then mean one edit, not two plus a mapping."
+ },
+ {
+  "id": 12,
+  "repo": "answer-0",
+  "problem": "Dependency direction between services and repositories is inverted and inconsistent. Repository implementations import service packages to get their interfaces, while one service imports a concrete repository package and uses an interface that the repo package owns.",
+  "paths": [
+   "internal/repo/role/power_repo.go",
+   "internal/repo/collection/collection_repo.go",
+   "internal/repo/collection/collection_group_repo.go",
+   "internal/repo/unique/uniqid_repo.go",
+   "internal/service/ai_conversation/ai_conversation_service.go",
+   "internal/repo/ai_conversation/ai_conversation_repo.go",
+   "internal/service/role/power_service.go"
+  ],
+  "evidence": "power_repo.go:28 imports internal/service/role and returns role.PowerRepo. collection_repo.go:31-32 imports service/collection_common and service/unique. collection_group_repo.go imports service/collection. uniqid_repo.go:30 imports service/unique. Conversely, service/role/power_service.go:29 declares PowerRepo as a consumer-side interface, which is the convention used elsewhere. ai_conversation_service.go:30 imports repo/ai_conversation, and line 59 types the field as ai_conversation.AIConversationRepo, an interface declared in ai_conversation_repo.go:36 in the repo package.",
+  "advice": "Pick one rule and apply it everywhere: interfaces are declared by the consuming service, and repo packages import only entities and shared types. Move the shared types that repos currently pull from service packages (collection_common, unique) into a neutral domain or shared package. Then move the ai_conversation interface into its service package to match the role service."
+ },
+ {
+  "id": 13,
+  "repo": "answer-0",
+  "problem": "The repository layer holds business rules about which content is public and what gets indexed, and the same visibility rule is copy-pasted in two packages. The service layer then reaches into these repo packages for behaviour rather than data access.",
+  "paths": [
+   "internal/repo/search_sync/search_sync.go",
+   "internal/repo/vector_search_sync/syncer.go",
+   "internal/service/vector_sync/vector_sync.go",
+   "internal/service/plugin_common/plugin_common_service.go"
+  ],
+  "evidence": "search_sync.go:160-163 and syncer.go:234-237 define the same isPublicQuestion (Show == QuestionShow and status Available or Closed). search_sync.go:45-55 hardcodes the answer/question visibility SQL. syncer.go:241 and :263 export BuildQuestionContentByID and BuildAnswerContentByID, which vector_sync.go:115-117 calls from the service layer. plugin_common_service.go:246-247 calls search_sync.RemoveRestrictedContents and NewPluginSyncer.",
+  "advice": "Move the publicity rule and the content-building logic into a service or domain package (for example internal/service/content_visibility or a shared search_indexing service). Keep internal/repo to plain queries. Keep one isPublicQuestion, and have the question service, search sync and vector sync all call it, so the rule cannot drift."
+ },
+ {
+  "id": 14,
+  "repo": "answer-0",
+  "problem": "The public plugin SDK depends on the application's internals, so the dependency direction is inverted. internal/ imports plugin/, but plugin/ imports internal/ packages back.",
+  "paths": [
+   "plugin/plugin.go",
+   "plugin/kv_storage.go",
+   "plugin/config.go"
+  ],
+  "evidence": "plugin/plugin.go:30-31 imports internal/base/handler and internal/base/translator; plugin/plugin.go:222-224 Translate() calls handler.GetLangByCtx and translator.Tr; plugin/kv_storage.go:28 imports internal/entity and uses entity.PluginKVStorage at ~line 149; plugin/plugin.go:35-39 defines a local Data struct with the comment 'defined here to avoid circular dependency with internal/base/data', which is a workaround for the same inversion.",
+  "advice": "Make plugin/ depend on nothing in internal/. Pass the translator and the language lookup in as interfaces or function values from the app side (for example when the plugin context is built), and move the KV storage entity into plugin/ or behind a repo interface that internal/ implements. Then the Data struct workaround can go too."
+ },
+ {
+  "id": 15,
+  "repo": "answer-0",
+  "problem": "In the UI, the utils layer and the components layer import each other. utils, the lower layer, imports the components barrel just to get a Modal, so the cycle pulls the whole components barrel into utils.",
+  "paths": [
+   "ui/src/utils/request.ts",
+   "ui/src/utils/requestAi.ts",
+   "ui/src/hooks/useCaptchaModal/index.tsx",
+   "ui/src/hooks/useChangePasswordModal/index.tsx"
+  ],
+  "evidence": "request.ts:28 `import { Modal } from '@/components'`, requestAi.ts:20 does the same, and request.ts:29 pulls in @/stores while request.ts:31 pulls in @/router/alias. Meanwhile components/hooks import @/components (useChangePasswordModal/index.tsx:27 imports SchemaForm, JSONSchema, UISchema, initFormData; useCaptchaModal/index.tsx:26 imports Icon) and 32 files under ui/src/components import from @/utils or @/hooks.",
+  "advice": "Have utils/request.ts and requestAi.ts take the modal as an injected dependency, or move the modal-raising code into hooks/ (or a small shared module) that components can import. Import components by file path, not the barrel. Move the route alias constants to a leaf module (for example common/routes) so utils does not depend on router/."
+ },
+ {
+  "id": 16,
+  "repo": "halo-0",
+  "problem": "Endpoints own business rules and write persistence directly, bypassing the service layer that already exists. Rules get duplicated or drift from UserService.",
+  "paths": [
+   "application/src/main/java/run/halo/app/core/endpoint/console/UserEndpoint.java",
+   "application/src/main/java/run/halo/app/core/endpoint/console/PluginEndpoint.java",
+   "application/src/main/java/run/halo/app/core/endpoint/console/CategoryConsoleService.java",
+   "application/src/main/java/run/halo/app/core/endpoint/console/MenuItemConsoleService.java"
+  ],
+  "evidence": "UserEndpoint.java is 1109 lines. It injects UserService (line 114) and also ReactiveExtensionClient (line 113). Profile update mutates spec fields and annotations and calls client.update (about lines 546-573), with the rule that only a super administrator may change email at about lines 549-552. Avatar and annotation logic is in deleteAvatarFor/uploadAvatarFor (about lines 405-441) and calls client.update directly. In total UserEndpoint has 9 direct client.get/update calls. PluginEndpoint.java:82 holds a ReactiveExtensionClient. About 30 endpoint and security classes use ReactiveExtensionClient directly. Service classes (CategoryConsoleService, MenuItemConsoleService, MenuConsoleService) sit inside the endpoint package.",
+  "advice": "Move the profile, avatar and email-change rules into UserService, so that endpoints only parse input, authorize and map output. Move the *ConsoleService classes out of core/endpoint into the content or menu domain. Add an ArchUnit rule that Endpoint classes may not depend on ReactiveExtensionClient."
+ },
+ {
+  "id": 17,
+  "repo": "halo-0",
+  "problem": "Dependency direction is inverted and cyclic. The bottom layer (infra) depends up into core, and security, core, and theme depend on each other, so no layer can be changed or tested alone.",
+  "paths": [
+   "application/src/main/java/run/halo/app/infra/config/WebFluxConfig.java",
+   "application/src/main/java/run/halo/app/infra/SchemeInitializer.java",
+   "application/src/main/java/run/halo/app/infra/config/WebServerSecurityConfig.java",
+   "application/src/main/java/run/halo/app/security/LoginHandlerEnhancerImpl.java",
+   "application/src/main/java/run/halo/app/core/user/service/PatService.java",
+   "application/src/main/java/run/halo/app/theme/ThemeResolver.java",
+   "application/src/main/java/run/halo/app/core/endpoint/theme/TagQueryEndpoint.java"
+  ],
+  "evidence": "infra imports core: WebFluxConfig.java:45-50 (core.attachment, core.endpoint.WebSocketHandlerMapping, core.endpoint.console.CustomEndpointsBuilder); SchemeInitializer.java:4-36 (about 30 core.extension imports); WebServerSecurityConfig.java:24-25 (core.user.service.RoleService, UserService). Cycle security <-> core: LoginHandlerEnhancerImpl.java:11 imports core.user.service.UserLoginOrLogoutProcessing; core/user/service/PatService.java:4 imports security.PersonalAccessToken; DefaultRoleService.java:27 imports security.SuperAdminInitializer. Cycle core <-> theme: ThemeResolver.java:18 imports core.user.service.RoleService; core/endpoint/theme/TagQueryEndpoint.java:24-27 imports theme.finders. Import counts from a grep of run.halo.app.* imports: infra->core 43, security->core 75, core->security 17, theme->core 89, core->theme 34.",
+  "advice": "Put shared contracts in the api module, which already holds core/user/service/UserService.java, and have security and theme depend on those interfaces, not on core implementations. Move SchemeInitializer and the WebFluxConfig wiring out of infra into a bootstrap or core module, so infra depends on nothing above it. Enforce the rule with an ArchUnit test that fails on new cycles."
+ },
+ {
+  "id": 18,
+  "repo": "halo-0",
+  "problem": "Cohesion is poor. The core package is a catch-all for the domain model, services and endpoints. The plugin lifecycle is split across four packages, so one change touches all of them.",
+  "paths": [
+   "application/src/main/java/run/halo/app/core/reconciler/PluginReconciler.java",
+   "application/src/main/java/run/halo/app/plugin/PluginServiceImpl.java",
+   "application/src/main/java/run/halo/app/core/endpoint/console/PluginEndpoint.java",
+   "application/src/main/java/run/halo/app/theme/endpoint/ThemeEndpoint.java",
+   "application/src/main/java/run/halo/app/event/post/CategoryUpdatedEvent.java"
+  ],
+  "evidence": "Plugin lifecycle: PluginReconciler.java (1040 lines) calls SpringPluginManager directly at lines 207, 226, 251, 297-299, 428 and 518, and imports PluginService. PluginServiceImpl.java (689 lines) lives in plugin/. PluginEndpoint.java (714 lines) lives in core/endpoint/console and uses the extension client directly. plugin/resources is a fourth location. Endpoints are spread over six packages: core/endpoint (console, uc, theme), theme/endpoint and theme/router, notification/endpoint, core/attachment/endpoint, and security/preauth. The core.extension model package is imported widely, e.g. content (102 imports), infra (43) and event/post (CategoryUpdatedEvent.java:5), so the model's home is not the owning domain.",
+  "advice": "Give plugin lifecycle one owner: the reconciler should call PluginService and nothing else. Move the plugin endpoint next to that service. Group endpoints by bounded context (console and uc and theme per domain) rather than by layer. Move the core.extension model types to the domain packages that own them, or to an explicit model module."
+ },
+ {
+  "id": 19,
+  "repo": "halo-0",
+  "problem": "The two frontend apps are coupled and forked, and the HTTP layer has two parallel abstractions. Shared behaviour (401 handling, sudo retry, error toasts) does not apply to every call.",
+  "paths": [
+   "ui/uc-src/modules/contents/posts/PostEditor.vue",
+   "ui/console-src/modules/contents/posts/PostEditor.vue",
+   "ui/uc-src/modules/contents/posts/components/PostListItem.vue",
+   "ui/console-src/modules/system/overview/Overview.vue",
+   "ui/console-src/modules/system/backup/tabs/Restore.vue",
+   "ui/src/setup/setupApiClient.ts",
+   "ui/packages/api-client/entry/api-client.ts",
+   "ui/src/composables/use-session-keep-alive.ts"
+  ],
+  "evidence": "uc-src/modules/contents/posts/PostEditor.vue (606 lines) and console-src/modules/contents/posts/PostEditor.vue (627 lines) differ by about 827 changed diff lines, so they are forks, not shared code. uc-src imports @console/composables in PostEditor.vue:2-3, PostListItem.vue and PostSettingForm.vue (4 imports total). The reverse direction, console-src importing @uc, appears in 5 files. api-client.ts:85 creates its own axios instance, and setupApiClient.ts registers the 401, sudo and toast interceptors on axiosInstance. Yet Overview.vue:43,56, Restore.vue:45,135, ExternalUrlForm.vue:44,60 and src/components/alerts/H2WarningAlert.vue:10 call the default axios export, and use-session-keep-alive.ts:10 calls fetch, so they appear to skip those interceptors.",
+  "advice": "Move the shared editor into src or a package that both apps import, so the console and uc apps keep only their thin shells. Ban imports across the app roots (@console and @uc) with an eslint boundary rule. Route every actuator call through the shared axiosInstance or a typed wrapper in api-client, so that error handling is uniform."
+ },
+ {
+  "id": 20,
+  "repo": "halo-0",
+  "problem": "The infra layer, the lowest tier by name, depends up into theme and localization. The global error handler renders theme templates and reads locale, so infra cannot exist without the theme engine. infra/exception has 3% of its links inside itself, so it is effectively a sink for feature packages.",
+  "paths": [
+   "application/src/main/java/run/halo/app/infra/exception/handlers/HaloErrorWebExceptionHandler.java"
+  ],
+  "evidence": "HaloErrorWebExceptionHandler.java:20-23 imports run.halo.app.localization.LocalizationContext, run.halo.app.theme.ThemeContext, run.halo.app.theme.ThemeResolver and run.halo.app.theme.engine.ThemeTemplateAvailabilityProvider. Lines 48-49 fetch ThemeTemplateAvailabilityProvider and ThemeResolver from the ApplicationContext. Lines 93-96 call themeResolver.getTheme(...) and write ThemeContext into the Reactor context. Separately, infra/exception imports core.extension.UserConnection.",
+  "advice": "Keep infra/exception generic: it should expose an error-view rendering SPI (for example an ErrorViewRenderer or ErrorTemplateResolver interface, with a default impl). Move the theme-aware implementation into the theme package and register it as a bean, so infra no longer imports theme, localization or core. Also check whether the same pattern applies to the 7 plugin files that import infra/exception."
+ },
+ {
+  "id": 21,
+  "repo": "halo-0",
+  "problem": "Components and types are copied rather than shared, and the copies have started to drift. AddButton.vue is byte-identical in two formkit folders. AttachmentSelectorModal.vue is a 177-line copy in console-src and uc-src that differs only in i18n keys and a moved ref. RouteMeta is declared in two env.d.ts files with different fields.",
+  "paths": [
+   "ui/src/formkit/inputs/list/AddButton.vue",
+   "ui/src/formkit/inputs/repeater/AddButton.vue",
+   "ui/console-src/modules/contents/attachments/components/AttachmentSelectorModal.vue",
+   "ui/uc-src/modules/contents/attachments/components/AttachmentSelectorModal.vue",
+   "ui/env.d.ts",
+   "ui/packages/shared/env.d.ts"
+  ],
+  "evidence": "diff of the two AddButton.vue files is empty. diff of the two AttachmentSelectorModal.vue files is 16 lines: line 39/40 moves the selected ref, and lines 45, 118, 165 change core.attachment.* to core.uc_attachment.* keys. ui/env.d.ts:20 RouteMeta has title, description, group, hideFooter and others. ui/packages/shared/env.d.ts:9 RouteMeta has only title, searchable, permissions.",
+  "advice": "Move AddButton into ui/packages/components and delete the second copy. Parameterise AttachmentSelectorModal by its i18n namespace and place it in the shared attachment module. Declare RouteMeta once in packages/shared and have ui/env.d.ts import or extend it. Then each concept has one owner."
+ },
+ {
+  "id": 22,
+  "repo": "halo-0",
+  "problem": "Two JSON abstractions live side by side in the same package path, one in each Gradle module, with different Jackson majors. The api module uses Jackson 2 (com.fasterxml ObjectMapper), and application uses Jackson 3 (tools.jackson JsonMapper). Callers pick one at random, and the two are split across modules under the same run.halo.app.infra.utils package.",
+  "paths": [
+   "api/src/main/java/run/halo/app/infra/utils/JsonUtils.java",
+   "application/src/main/java/run/halo/app/infra/utils/JacksonUtils.java",
+   "api/src/main/java/run/halo/app/extension/Unstructured.java",
+   "application/src/main/java/run/halo/app/content/stats"
+  ],
+  "evidence": "api JsonUtils.java:8 imports com.fasterxml.jackson.databind.ObjectMapper and exposes DEFAULT_JSON_MAPPER, mapper, mapToObject, objectToJson, jsonToObject, deepCopy. application JacksonUtils.java:14 imports tools.jackson.databind.json.JsonMapper and exposes MAPPER, objectToJson, jsonToObject, mapToObject, deepCopy, mergePatch. api's JsonUtils has 7 users (including extension/Unstructured.java, content/PatchUtils.java, notification/EmailNotifier.java, theme/finders/impl/ThemeFinderImpl.java). application's JacksonUtils has 31 users (content/stats, core/reconciler, theme/endpoint, and others).",
+  "advice": "Pick one JSON facade and one Jackson major, and keep it in a single module. Put it in api if extensions need it, or in application if not, and delete the other. Until then, document which one new code must use. Then the api and application modules stop sharing the infra.utils package root."
+ },
+ {
+  "id": 23,
+  "repo": "halo-0",
+  "problem": "Shared UI layer depends upward on the console app. ui/src (the formkit/components layer, consumed by console-src and uc-src) imports from @console in about 10 production files, so the lower layer cannot be built or reasoned about without the console module.",
+  "paths": [
+   "ui/src/formkit/inputs/category-select/components/CategoryTag.vue",
+   "ui/src/formkit/inputs/category-select/CategorySelect.vue",
+   "ui/src/formkit/inputs/tag-select/TagSelect.vue",
+   "ui/src/components/filter/CategoryFilterDropdown.vue",
+   "ui/src/formkit/inputs/PolicySettingsButton.vue",
+   "ui/src/components/attachment/AttachmentGridListItem.vue"
+  ],
+  "evidence": "CategoryTag.vue:3 imports getCategoryPath from @console/modules/contents/posts/categories/utils; CategorySelect.vue:2 imports usePostCategory from @console/.../categories/composables/use-post-category; TagSelect.vue:2-3 imports PostTag and useAllPostTagsQuery from @console/modules/contents/posts/tags/...; PolicySettingsButton.vue:16 dynamically imports @console/.../attachments/components/AttachmentPoliciesModal.vue; AttachmentGridListItem.vue:2-3 imports AttachmentError and AttachmentLoading from @console. About 10 non-test files in ui/src import @console. ui/packages/* imports nothing from @console or @uc.",
+  "advice": "Move the category and tag domain pieces that ui/src needs (use-post-category, use-post-tag, categories/utils, PostTag, AttachmentError/Loading) into ui/src or ui/packages/shared, or have console register them into ui/src through props or a provider. Then ui/src never names @console, and the arrow points one way: console -> ui/src -> packages."
+ },
+ {
+  "id": 24,
+  "repo": "immich-0",
+  "problem": "server/src/utils is not a leaf utility layer. Several utils import repositories and do I/O and orchestration, while repositories import utils helpers, which makes a cycle. The utils folder is also a grab bag mixing pure helpers with service logic.",
+  "paths": [
+   "server/src/utils/config.ts",
+   "server/src/utils/access.ts",
+   "server/src/utils/asset.util.ts",
+   "server/src/repositories/access.repository.ts",
+   "server/src/repositories/job.repository.ts",
+   "server/src/repositories/config.repository.ts"
+  ],
+  "evidence": "utils/config.ts:8-10 imports ConfigRepository, LoggingRepository and SystemMetadataRepository, and it holds YAML loading, an AsyncLock and env merging. utils/access.ts:6-7 and utils/asset.util.ts:9-12 import AccessRepository, AssetRepository, EventRepository and PartnerRepository. In the other direction, repositories/access.repository.ts:9 imports asUuid from src/utils/database.js, job.repository.ts:14 imports src/utils/misc.js, and config.repository.ts:26 imports src/utils/helmet.js.",
+  "advice": "Split server/src/utils into pure leaf helpers (database, misc, date, bytes, helmet) that import nothing from repositories or services. Move the repository-using pieces (config.ts, access.ts, asset.util.ts) into a service or core layer that sits above repositories. Repositories then depend only on the leaf helpers."
+ },
+ {
+  "id": 25,
+  "repo": "immich-0",
+  "problem": "Persistence shapes and database maintenance leak into the service layer, even though a repository layer exists to own them. At least seven services import schema table types and build insert or update rows. The person service also runs VACUUM and REINDEX logic itself. Query building for the tables is in repositories (623 builder calls), so the schema boundary is inconsistent.",
+  "paths": [
+   "server/src/services/person.service.ts",
+   "server/src/services/metadata.service.ts",
+   "server/src/services/tag.service.ts",
+   "server/src/services/library.service.ts",
+   "server/src/services/user.service.ts",
+   "server/src/services/sync.service.ts",
+   "server/src/services/base.service.ts"
+  ],
+  "evidence": "Schema imports in services: person.service.ts:48-51 (`DB`, `AssetFaceTable`, `FaceSearchTable`, `PersonUserTable`); person.service.ts:489-490 build `Insertable<AssetFaceTable>[]` and `FaceSearchTable[]` inline for face rows; person.service.ts:1023-1032 `private vacuum(...tables: (keyof DB)[])` calls `databaseRepository.vacuum` then `reindex`. Also library.service.ts:34,384 `Insertable<AssetTable>[]`; tag.service.ts:18,229 `Insertable<TagAssetTable>`; user.service.ts:17,65 `Updateable<UserTable>`; sync.service.ts:18,133 `Insertable<SessionSyncCheckpointTable>`; metadata.service.ts:28-29 imports AssetExifTable and AssetFaceTable; base.service.ts:73 imports UserTable.",
+  "advice": "Have repositories accept domain-shaped input (for example a `FaceRecord` or `TagAssignment`) and do the mapping to table rows inside the repository. Move vacuum/reindex into DatabaseRepository, or into a maintenance job, and out of PersonService. Then services no longer need to import src/schema."
+ },
+ {
+  "id": 26,
+  "repo": "immich-0",
+  "problem": "Two services are too large to have a single purpose. Each mixes request-facing API methods, background job pipelines, file and sidecar I/O, and data-shaping helpers in one class. This makes them hard to change without affecting unrelated behaviour.",
+  "paths": [
+   "server/src/services/metadata.service.ts",
+   "server/src/services/person.service.ts"
+  ],
+  "evidence": "metadata.service.ts is 1176 lines in one class (`MetadataService`, :138). It holds lifecycle hooks (:139-158), EXIF job handling (:215-426 `handleMetadataExtraction`), sidecar read and write (:427-542), EXIF tag and date logic (:563-660, :1005-1080), motion-photo linking (:664-820), tagged-face application (:821-1004), and ffprobe calls (:1112-1155). person.service.ts is 1032 lines and mixes person CRUD and merge (:67-311, :742-859), face create and delete (:860-938), user sharing of people (:939-1011), and four job pipelines (:423-741) with the vacuum helper (:1023).",
+  "advice": "Split MetadataService into an extraction pipeline, a sidecar service, and a face/motion-photo tagger, each with its own job handlers. Split PersonService into person CRUD and merge, a face-detection and recognition pipeline, and people-sharing. The job handlers stay with the pipeline they belong to, which also makes each unit testable on its own."
+ },
+ {
+  "id": 27,
+  "repo": "immich-0",
+  "problem": "The mobile domain layer depends on infrastructure, providers, repositories and services, and services depend back on domain. The domain README says the layer must never depend on infrastructure, so the stated layering is not enforced and the layers are tangled.",
+  "paths": [
+   "mobile/lib/domain/README.md",
+   "mobile/lib/domain/services/background_worker.service.dart",
+   "mobile/lib/domain/services/remote_album.service.dart",
+   "mobile/lib/services/foreground_upload.service.dart"
+  ],
+  "evidence": "domain/README.md:3 says the domain 'should never depend on anything from the presentation layer or from the infrastructure layer'. But domain/services/background_worker.service.dart:18-24 imports infrastructure/repositories/settings.repository.dart and providers/infrastructure/*.provider.dart. domain/services/remote_album.service.dart:8-12 imports infrastructure/repositories/remote_album.repository.dart, repositories/album_api_repository.dart, services/foreground_upload.service.dart and providers/album/. Lines 7-9 of foreground_upload.service.dart import domain/services/asset.service.dart and domain/models, so domain and services import each other.",
+  "advice": "Make the domain own the ports it needs: abstract repository and upload interfaces in domain/, with infrastructure and services implementing them. Wire the concrete implementations only at the composition root (providers). Move foreground_upload.service.dart's upload callbacks behind a domain interface so domain no longer imports services/. Then make the README rule checkable with an import lint."
+ },
+ {
+  "id": 28,
+  "repo": "immich-0",
+  "problem": "server/src/enum.ts is a cohesion grab bag. It is a 1410-line file holding 143 exported enums and constants about auth, assets, jobs, color, codecs and users, and 287 server files import it. The shared leaf is also not a leaf, because it imports upward from the plugin SDK and a utils module.",
+  "paths": [
+   "server/src/enum.ts"
+  ],
+  "evidence": "enum.ts:1-3 imports WorkflowTrigger from @immich/plugin-sdk and asIntegerEnum from src/utils/helpers.js. Its groups are unrelated: AuthType at line 4, asset types at about line 48, JobName around line 496 and 918, H264Profile around line 796, UserAvatarColor and ColorPrimaries around line 428. grep finds 287 files importing from 'src/enum.js'.",
+  "advice": "Split enum.ts by domain (auth, asset, job, media/profile, user) under a directory, with a barrel file kept only for compatibility. Move the plugin-SDK-dependent workflow enums out of the shared leaf, so the enum layer no longer depends on utils or plugin code. Each domain file can then change without touching the 287 importers."
+ },
+ {
+  "id": 29,
+  "repo": "immich-0",
+  "problem": "The mobile API layer has two parallel base abstractions for the same concept, and the logic is copied. Two classes named ApiRepository, with the same checkNull body, live in different directories under different file names. Map permission dialogs are also duplicated in two places.",
+  "paths": [
+   "mobile/lib/repositories/api.repository.dart",
+   "mobile/lib/data/server/api_repository.dart",
+   "mobile/lib/presentation/widgets/map/map_utils.dart",
+   "mobile/lib/utils/map_utils.dart"
+  ],
+  "evidence": "repositories/api.repository.dart:3 is 'abstract class ApiRepository' with checkNull. data/server/api_repository.dart:3 is 'class ApiRepository' with the same checkNull body, and it has a const constructor. Six files (folder, album, asset, partner, auth, sessions api repositories) import the first, while data/server/tag.dart and others extend the second. presentation/widgets/map/map_utils.dart:155 and :168 define _LocationServiceDisabledDialog and _LocationPermissionDisabledDialog. utils/map_utils.dart:70 and :83 define the same names again with different constructors.",
+  "advice": "Keep one ApiRepository base in one location and one file name, and delete the copy. Pick one naming and directory convention for API repositories across repositories/, data/server/ and infrastructure/repositories/. Keep one definition of each map dialog and have presentation/ and utils/ share it, rather than letting the two copies drift."
+ },
+ {
+  "id": 30,
+  "repo": "immich-0",
+  "problem": "BaseService is a god-injection point. Every service receives about 63 repositories through one constructor and stores each as a protected field. The subclasses use only a small slice of them, so each service depends on the whole persistence surface and on every repository's wiring.",
+  "paths": [
+   "server/src/services/base.service.ts"
+  ],
+  "evidence": "base.service.ts:86-151 `export const BASE_SERVICE_DEPENDENCIES = [LoggingRepository, AccessRepository, ... WorkflowRepository] as const`; :153 `export class BaseService`; :169-220 constructor with about 63 `protected ...Repository` parameters (for example `protected personRepository`, `protected versionRepository`, `protected webAuthnRepository`). 53 non-spec service files extend BaseService. Usage is narrow: tag.service.ts uses 6 distinct repository fields, timeline.service.ts 2, map.service.ts 3, memory.service.ts 8, person.service.ts 15.",
+  "advice": "Stop inheriting the full repository set. Let each service declare only the repositories it needs through Nest constructor injection, and keep shared behaviour (logging, access checks, config) in small composed helpers instead of a base class that holds every dependency. Start with the two or three services that use the fewest fields to set the pattern."
+ },
+ {
+  "id": 31,
+  "repo": "immich-0",
+  "problem": "HTTP transport concerns live inside the service layer. The tus resumable-upload protocol is implemented in a service that takes Express objects, writes raw HTTP/1.1 interim responses to the socket, and sets status codes and headers. Services also throw NestJS HTTP exceptions across the codebase, so the business layer is tied to HTTP.",
+  "paths": [
+   "server/src/services/asset-upload.service.ts",
+   "server/src/services/api.service.ts",
+   "server/src/controllers/asset-upload.controller.ts"
+  ],
+  "evidence": "asset-upload.service.ts:2 `import type { Response } from 'express'`; :36-45 `sendInterimResponse` calls `socket?.write('HTTP/1.1 104 Upload Resumption Supported...')`; :48, :59, :171, :174, :214, :266-275 set `res.status(...)`, `setHeader('Upload-Offset' ...)`, `application/problem+json` bodies; :104 `startUpload(auth, req: IncomingMessage, res: Response, dto)`. api.service.ts:2 imports Request/Response/NextFunction from express and :49 returns an Express middleware. 36 service files throw Nest HTTP exceptions (BadRequest/NotFound/Forbidden/Conflict etc.), 187 throw sites in total.",
+  "advice": "Move the tus status-code, header and socket logic into the controller or a transport adapter, and have the service return a result object (created/offset-mismatch/duplicate/complete) with domain error types. Map domain errors to HTTP in one exception filter. That lets services be tested and reused (for example by the job workers) without Express or Nest types."
+ },
+ {
+  "id": 32,
+  "repo": "koel-0",
+  "problem": "Service layer depends on the HTTP layer, and external API clients are split across two namespaces. Services import Http request objects and connectors, so the dependency points the wrong way and integration code is spread across two trees.",
+  "paths": [
+   "app/Services/Subsonic/FavoriteTargetResolver.php",
+   "app/Services/License/LicenseService.php",
+   "app/Services/Integrations/ITunesService.php",
+   "app/Http/Integrations",
+   "app/Services/Integrations"
+  ],
+  "evidence": "FavoriteTargetResolver.php:5 `use App\\Http\\Requests\\Subsonic\\FavoriteRequest;` and :27 `resolveForFavorite(FavoriteRequest $request, ...)` takes a FormRequest as a service parameter. LicenseService.php:6-9 imports Http\\Integrations\\LemonSqueezy connector and request classes. ITunesService.php:5-7 imports Http\\Integrations\\iTunes connectors. Every provider has a connector under Http/Integrations (13 dirs) and a paired *Service under Services/Integrations (e.g. Lastfm, Spotify, MusicBrainz, Wikidata), so one provider is spread over two layers.",
+  "advice": "Move the transport connectors (Saloon classes) to Services/Integrations/<Provider>/ or a shared Infrastructure namespace, and keep app/Http for controllers, requests and resources only. Have FavoriteTargetResolver take plain ids (or a DTO from Values) rather than FavoriteRequest, so the service no longer knows about HTTP input. Then the boundary can be enforced with an architecture test."
+ },
+ {
+  "id": 33,
+  "repo": "koel-0",
+  "problem": "Feature-gating and integration-enablement use inconsistent abstractions. Some services expose static used()/enabled() reading config, others expose instance enabled(Organization) reading the database, and the initial-data controller mixes both with direct config() and provider calls. This makes the feature flags hard to reason about and hard to mock.",
+  "paths": [
+   "app/Http/Controllers/API/FetchInitialDataController.php",
+   "app/Services/Integrations/ITunesService.php",
+   "app/Services/Integrations/YouTubeService.php",
+   "app/Services/Integrations/SpotifyService.php",
+   "app/Services/MediaBrowser.php"
+  ],
+  "evidence": "FetchInitialDataController.php:38-50 injects ITunesService and YouTubeService as instances, then at :77-81 calls LastfmService::used(), SpotifyService::enabled(), TicketmasterService::used() statically and $youTubeService->enabled($user->organization) on an instance. :76 MusicBrainzService::enabled() is static. :84-88 read config('koel.*') directly. ITunesService.php:18-21 defines static used() as config('koel.services.itunes.enabled'). YouTubeService.php:26-28 defines enabled(Organization) as a DB-backed check. MediaBrowser.php:27 has another static used(). Seven or more feature probes exist in three styles.",
+  "advice": "Introduce one contract, for example an IntegrationProvider interface with an instance isEnabled(?Organization $org) method, and resolve every provider through the container. Let the controller ask a single registry for the list of enabled features instead of naming each service. Remove the static used()/enabled() helpers once callers are migrated."
+ },
+ {
+  "id": 34,
+  "repo": "koel-0",
+  "problem": "useOfflinePlayback.ts mixes four concerns in one composable: offline-playback state, IndexedDB manifest storage, service-worker messaging, and toast UI with an icon component. It is not a cohesive module, and it is an outlier among the composables.",
+  "paths": [
+   "resources/assets/js/composables/useOfflinePlayback.ts"
+  ],
+  "evidence": "useOfflinePlayback.ts:12 imports the ProgressRing.vue component, and :406 passes it as a toast icon (icon: ProgressRing). Lines :69, :115-123, :217-228, :276-320 call navigator.serviceWorker and postMessage directly. Lines :75, :111, :120, :178, :211, :225 call offlineManifest. Lines :139-141 call navigator.storage.estimate.",
+  "advice": "Move the service-worker and cache-manifest code into a services/ module with a small API, such as cacheSongs(ids), removeSongs(ids), and a progress observable. Keep the composable to reactive state and the commands the UI calls. Let the UI layer pick the toast icon, so composables stop importing Vue components."
+ },
+ {
+  "id": 35,
+  "repo": "koel-0",
+  "problem": "Knowledge of storage types is spread across the codebase, so the SongStorage abstraction is bypassed. The Song model decides what counts as cloud storage and owns the S3 path format, while the storage classes that should own that knowledge only use it.",
+  "paths": [
+   "app/Models/Song.php",
+   "app/Models/Transcode.php",
+   "app/Services/SongStorages/S3LambdaStorage.php",
+   "app/Services/AlbumService.php",
+   "app/Http/Resources/SongFileResource.php",
+   "app/Services/SongStorages/SongStorageFactory.php"
+  ],
+  "evidence": "Song.php:175-177 defines static getPathFromS3BucketAndKey, which S3LambdaStorage.php:55 and :86 call. Song.php:245-255 isStoredOnCloud() hard-codes the S3, S3_LAMBDA and DROPBOX cases, and Transcode.php:54 calls it. AlbumService.php:94 branches on SongStorageType::LOCAL. SongFileResource.php:38 asserts SongStorageType::LOCAL. SongStorageFactory.php:9-18 is the central dispatch. Storage-type checks appear in about 17 files outside app/Enums.",
+  "advice": "Put the policy on the storage side: give SongStorage (or the enum) capability methods such as isCloud, isLocal and pathFor(bucket, key). Have Song, Transcode, AlbumService and the resources ask the storage for the answer, instead of comparing enum cases. Move S3 path construction into S3LambdaStorage so the model no longer knows the path format."
+ },
+ {
+  "id": 36,
+  "repo": "koel-0",
+  "problem": "SongService is a low-cohesion god class mixing library CRUD, file-scan ingestion, file deletion scheduling, artist/album resolution, cover-art handling and track renumbering. It also reaches past its own repository to query models directly.",
+  "paths": [
+   "app/Services/SongService.php"
+  ],
+  "evidence": "SongService.php:36-50 declares 7 injected collaborators (repositories, AlbumService, ImageStorage, cache strategy, summary, LibraryManager). It has 489 lines, the largest service after none, and spans user-facing updateSongs (:52), visibility (:189-197), deletion with queued file removal (:240-296), scan ingestion with Cache::lock (:298-316), album cover from scan (:403), track renumbering (:447), and artist/album find-or-create (:470-480). It has 9 direct Song::/Album::/Artist::/Transcode:: static calls alongside 6 repository calls, and imports Scanner cache strategy, storage factory and transcoding value objects.",
+  "advice": "Split into SongUpdateService (user edits and visibility), SongDeletionService (batched removal and file-job dispatch), and a scan-ingestion class such as SongScanImporter that owns the lock, artist/album resolution and cover handling. Route all Song queries through SongRepository. The LibraryManager already exists for cleanup, so put scan-time pruning there rather than here."
+ },
+ {
+  "id": 37,
+  "repo": "koel-0",
+  "problem": "The Values and Enums layers do work that belongs to services and HTTP. Value objects call the sanitizer and HTTP downloader and use the Cache facade, and an enum maps to HTTP resource classes. That is presentation and infrastructure inside what should be plain data.",
+  "paths": [
+   "app/Values/Album/AlbumInformation.php",
+   "app/Values/Artist/ArtistInformation.php",
+   "app/Values/Podcast/EpisodePlayable.php",
+   "app/Enums/EmbeddableType.php"
+  ],
+  "evidence": "AlbumInformation.php:5 imports App\\Services\\RichTextSanitizer, and its constructor at :33 does new RichTextSanitizer() and sanitizes the wiki text. ArtistInformation.php:5 and :25 do the same. EpisodePlayable.php:6 imports SafeHttp, :29 and :37 take SafeHttp as an argument, and :32 and :46 use the Cache facade and artifact_path to download files. EmbeddableType.php:4-8 imports App\\Http\\Resources classes, and resourceClass() at :22-30 maps enum cases to resource classes.",
+  "advice": "Have the service or fetch layer sanitize the wiki HTML and pass in clean strings, so AlbumInformation and ArtistInformation stay data-only. Move EpisodePlayable's download and caching out to a service, and have it return a plain value. Move EmbeddableType's resourceClass() mapping into app/Http/Resources, as a registry or a match in the resource layer, so the enum stays free of HTTP."
+ },
+ {
+  "id": 38,
+  "repo": "koel-0",
+  "problem": "Services depend on the HTTP layer, and the HTTP layer depends on Services. Third-party integrations are split across the two layers: the connector and request classes live in app/Http/Integrations, but the services that use them sit in app/Services/Integrations.",
+  "paths": [
+   "app/Services/Integrations/LastfmService.php",
+   "app/Services/Integrations/ITunesService.php",
+   "app/Services/Integrations/CoverArtArchiveService.php",
+   "app/Services/License/LicenseService.php",
+   "app/Services/Subsonic/FavoriteTargetResolver.php"
+  ],
+  "evidence": "LastfmService.php:5-8 imports LastfmConnector and four Lastfm request classes from App\\Http\\Integrations. ITunesService.php:5-7 and CoverArtArchiveService.php:5-7 do the same, and LicenseService.php:6-9 imports LemonSqueezy connector and requests. FavoriteTargetResolver.php:5 and :27,37,42 take the HTTP FormRequest App\\Http\\Requests\\Subsonic\\FavoriteRequest as a service parameter. 16 files under app/Services import from App\\Http.",
+  "advice": "Make the Http\\Integrations connectors and their request objects a provider-client layer that services can depend on, and keep the Http directory limited to controllers and transport. Have services receive plain arguments or a DTO instead of FavoriteRequest, so the controller translates the request before calling the service. Then the dependency runs one way: Http to Services to clients."
+ },
+ {
+  "id": 39,
+  "repo": "koel-0",
+  "problem": "Settings persistence bypasses its own service and repository layer. Controllers, services and a streamer adapter call the Setting model's static get/set directly, while SettingService and SettingRepository exist for this purpose. Keys are stringly typed in several places.",
+  "paths": [
+   "app/Http/Controllers/API/FetchInitialDataController.php",
+   "app/Services/MediaBrowser.php",
+   "app/Services/Streamer/Adapters/XAccelRedirectStreamerAdapter.php",
+   "app/Services/Integrations/YouTubeService.php",
+   "app/Services/SettingService.php"
+  ],
+  "evidence": "FetchInitialDataController.php:90 `Setting::get('media_path')` while the same method injects SettingRepository (:40) and SettingService (:47). MediaBrowser.php:75 `self::$mediaPath ??= Setting::get('media_path')` caches in a static. XAccelRedirectStreamerAdapter.php:19 `str_replace(Setting::get('media_path'), ...)`. YouTubeService.php:43 and :63 call Setting::get/set directly. Meanwhile SettingService.php:27,33,67,81,119 and 43 references to SettingRepository/SettingService show the intended route.",
+  "advice": "Make SettingService the only writer and reader of settings. Expose typed accessors such as mediaPath(), and have the streamer, browser and integrations receive it via constructor injection. Add a single key-constants home for setting keys. The static Setting::get/set calls then reduce to the repository."
+ },
+ {
+  "id": 40,
+  "repo": "kratos-0",
+  "problem": "Core identity package owns notification rendering and a specific credential strategy's cleanup logic, so separation of concerns breaks at the domain core. identity/handler.go is a 1527-line admin REST file that also holds DeviceAuthn-specific key deletion.",
+  "paths": [
+   "identity/manager.go",
+   "identity/handler.go"
+  ],
+  "evidence": "identity/manager.go:26-28 imports courier/template, courier/template/email and courier/template/sms; lines 726-810 (sendIdentityNotifications, SendVerifiableAddressChangedNotifications at 784, SendAuthenticatorKeyAddedNotifications at 801) build email and SMS templates and queue them via the courier. identity/handler.go:30 imports selfservice/strategy/deviceauthn, and lines 1494-1520 (deleteDeviceAuthnKey) unmarshal deviceauthn.CredentialsDeviceAuthnConfig and filter its keys inline. The same file also holds list, get, create, batch-patch, patch, JSON-patch helpers and the import DTOs (lines 552-620+).",
+  "advice": "Move template and message composition out of identity.Manager into the courier or a notification service that identity calls through a port. Let each credential type own its removal logic behind a small interface (for example a CredentialRemover registered per type) so identity/handler.go no longer imports deviceauthn. Split handler.go by concern (CRUD, patch, credentials, import DTOs)."
+ },
+ {
+  "id": 41,
+  "repo": "kratos-0",
+  "problem": "Organization policy is split across the registry, three flow packages and a strategy, with different rules in each place, so no single component owns which strategies apply to an organization.",
+  "paths": [
+   "driver/registry_default.go",
+   "selfservice/flow/login/organizations.go",
+   "selfservice/flow/registration/oragnizations.go",
+   "selfservice/flow/settings/organizations.go",
+   "selfservice/strategy/code/strategy_login.go"
+  ],
+  "evidence": "driver/registry_default.go:381, 410 and 451-453: supportsOrganizations() bypasses the config enablement check for organization strategies. Three copies of the same organizationFilter closure exist (login/organizations.go:15, settings/organizations.go:19, registration/oragnizations.go:12, the last with a filename typo). PrepareOrganizations differs by flow: login applies only at AAL1 and reads the org from the session (login/organizations.go:20-41); settings checks configured organizations and email domain match (settings/organizations.go:48-75); registration does neither and only parses the URL query (registration/oragnizations.go:17-30). strategy_login.go:270-273 defines a fourth variant, nonOrgFilter, used to count competing credentials.",
+  "advice": "Make one organization policy object in the flow package (filter, enablement override, configured-organization validation) and have the registry, the three flows and the code strategy call it. Decide once whether registration must validate the requested organization against configured organizations, then apply that rule consistently."
+ },
+ {
+  "id": 42,
+  "repo": "kratos-0",
+  "problem": "driver/registry_default.go is a service locator that every package depends on. One ~1000-line struct exposes about 100 accessors covering persistence, handlers, strategies, hashers, cookies, CSRF, Hydra and the router. Packages receive the whole Registry rather than the narrow capabilities they use, so the coupling is hidden and the composition root is also the API surface.",
+  "paths": [
+   "driver/registry_default.go",
+   "selfservice/flow/settings/hook.go"
+  ],
+  "evidence": "driver/registry_default.go is 978 lines. Its imports (lines 8-70) pull in nearly every domain package. Route wiring is at lines 181-241 (RegisterPublicRoutes/RegisterAdminRoutes), Init is at 669, and persister accessors are at 809-863. selfservice/flow/settings/hook.go:98-106 embeds about a dozen provider interfaces (identity, session, config, handlers, CSRF, logger, writer) into one HookExecutor dependency, so the Registry is the only way to build it.",
+  "advice": "Stop passing the full Registry into domain packages. Have each package declare the small interface it needs, and keep wiring in driver/ only. Split the registry into per-concern providers (persistence, strategies, routing) so that changing one provider does not touch the whole struct."
+ },
+ {
+  "id": 43,
+  "repo": "kratos-0",
+  "problem": "The create/get/update handler scaffolding is copied across five flow packages and has drifted: the same operation handles errors and tracing differently in each, so a fix in one place is not applied to the others.",
+  "paths": [
+   "selfservice/flow/login/handler.go",
+   "selfservice/flow/registration/handler.go",
+   "selfservice/flow/recovery/handler.go",
+   "selfservice/flow/verification/handler.go",
+   "selfservice/flow/settings/handler.go"
+  ],
+  "evidence": "login/handler.go:440-458 (createNativeLoginFlow) opens an otelx span, uses a deferred otelx.End, and skips ErrCompletedByStrategy; registration/handler.go:247-256 (createNativeRegistrationFlow) does none of that and calls WriteError directly. recovery/handler.go and verification/handler.go contain no otelx or Tracer calls (grep count 0), while login/handler.go has 11 matches. Each package re-implements the create-native, create-browser, get, update and FromOldFlow shape (for example login/handler.go:148, 328, 440, 570, 728, 894 versus registration/handler.go:135, 203, 247, 374, 545, 696). ErrCompletedByStrategy dispatch appears 4 times in login and once in each other flow.",
+  "advice": "Extract a shared flow-handler core that owns the create, get and update sequence, tracing and ErrCompletedByStrategy handling, with a small per-flow adapter for flow-specific parts. Then the error and tracing behavior is defined once."
+ },
+ {
+  "id": 44,
+  "repo": "kratos-0",
+  "problem": "selfservice/flow/settings/hook.go mixes business rules with HTTP, CSRF, cookies and storage in one 558-line file. Every hook signature takes http.ResponseWriter and *http.Request, and the file also issues session cookies and renders UI containers. Business decisions about which credentials can change are therefore tied to transport and persistence.",
+  "paths": [
+   "selfservice/flow/settings/hook.go"
+  ],
+  "evidence": "hook.go:53-76 declares the hook interfaces with w http.ResponseWriter and r *http.Request on every executor method. hook.go:98 embeds nosurfx.CSRFTokenGeneratorProvider. hook.go:156-180 handleSettingsError builds a UI container and calls f.UI.SetCSRF(e.d.GenerateCSRFToken(r)). hook.go:353 calls e.d.SessionManager().IssueCookie(ctx, w, r, ...). hook.go:162 excludeCredentialTypesFromUpdate and the PasswordGroup/OpenIDConnectGroup logic sit alongside it.",
+  "advice": "Split the file. Keep the pure settings decision logic (which credentials to update, duplicates, validation) as a service that takes and returns plain values. Move cookie issuance, CSRF and UI-container rendering into an HTTP adapter layer that calls the service. Start with the handleSettingsError path, because it is the clearest mix of UI rendering and business logic."
+ },
+ {
+  "id": 45,
+  "repo": "kratos-0",
+  "problem": "The identity domain reaches up into strategies and infrastructure. identity/ imports the deviceauthn strategy to edit its credential config, and it imports courier, email and SMS templates, and driver/config. Shared utilities in x/ also depend back on identity. So the core model is coupled to its callers in both directions.",
+  "paths": [
+   "identity/handler.go",
+   "identity/manager.go",
+   "x/webauthnx/nodes.go",
+   "x/webauthnx/signcount.go"
+  ],
+  "evidence": "identity/handler.go imports github.com/ory/kratos/selfservice/strategy/deviceauthn, and around line 1503 it calls UpdateConfig(func(cfg *deviceauthn.CredentialsDeviceAuthnConfig)...) with deviceauthn.Key. identity/manager.go:25-32 imports courier, courier/template/email, courier/template/sms and driver/config. x/webauthnx/nodes.go:18 and signcount.go:11 import identity, while identity/credentials_webauthn.go:14 imports x/webauthnx/aaguid.",
+  "advice": "Make identity/ depend only on its own types and small interfaces. Move the device-authn config edit into selfservice/strategy/deviceauthn, which can call a generic credential-update API on identity. Move webauthn node and sign-count logic out of x/ into the webauthn strategy package. Have the identity package receive courier through an interface instead of importing it."
+ },
+ {
+  "id": 46,
+  "repo": "kratos-0",
+  "problem": "The Flow type is written out four times and the copies are already drifting apart. Login, registration, settings and verification each define their own Flow struct with overlapping but different fields, and each carries its own copy of the shared flow behaviour. The result is that shared behaviour such as CSRF and continue_with is implemented in some flows and missing in others.",
+  "paths": [
+   "selfservice/flow/login/flow.go",
+   "selfservice/flow/registration/flow.go",
+   "selfservice/flow/settings/flow.go",
+   "selfservice/flow/verification/flow.go"
+  ],
+  "evidence": "selfservice/flow/settings/flow.go:39 defines Flow with no CSRFToken field, while selfservice/flow/verification/flow.go:101-102 has CSRFToken. settings/flow.go:117 has ContinueWithItems, which verification lacks. selfservice/flow/login/flow.go:44 and registration/flow.go:34 each define their own Flow. The shared package selfservice/flow/ exists but these types do not use it.",
+  "advice": "Put the common fields and methods in selfservice/flow/ as a base type that each flow embeds, then keep only the genuinely different fields in each flow. If the differences are intended, name them as intended. Either way, one file should own CSRF and continue_with behaviour."
+ },
+ {
+  "id": 47,
+  "repo": "kratos-0",
+  "problem": "Strategies are plugins in name only: they are stored as untyped values, type-asserted per flow, and each flow uses a different ID method and enablement rule. Adding or reasoning about a strategy requires knowing which flow's rules apply.",
+  "paths": [
+   "driver/registry_default.go",
+   "driver/registry_default_recovery.go",
+   "driver/registry_default_verification.go",
+   "driver/registry_default_settings.go",
+   "selfservice/flow/login/strategy.go",
+   "selfservice/flow/settings/strategy.go",
+   "selfservice/flow/recovery/strategy.go",
+   "selfservice/flow/verification/strategy.go"
+  ],
+  "evidence": "driver/registry_default.go:334-355 stores strategies as []any built from a hardcoded list of ten constructors, and every lookup type-asserts (lines 202, 233, 374-480); a value that fails the assertion is silently skipped. The ID methods differ: ID() identity.CredentialsType for login and registration, SettingsStrategyID() string for settings, RecoveryStrategyID() string and VerificationStrategyID() string for recovery and verification. Enablement differs too: login and registration call strategy*Enabled(...) || supportsOrganizations (registry_default.go:381, 410), settings does the same (registry_default_settings.go:76), recovery and verification check only config Enabled (registry_default_recovery.go:36, registry_default_verification.go:70). registry_default.go:362 special-cases the string \"profile\" inside strategyRegistrationEnabled.",
+  "advice": "Define one base strategy identity (ID() as string) and have each flow declare its own enablement policy in a single place. Replace the []any list with a typed registry keyed by flow, or build the list from constructors that return the typed interface, so an unmatched strategy fails loudly instead of being dropped. Remove the \"profile\" magic string by declaring that exemption on the strategy."
+ },
+ {
+  "id": 48,
+  "repo": "logto-0",
+  "problem": "The per-tenant service-locator bag is shared across every layer. Tenant.ts builds one Queries object (51 members) and one Libraries object (27 members) and hands them whole to all code, so every module depends on the entire data-access surface and any change to it touches everything.",
+  "paths": [
+   "packages/core/src/tenants/Tenant.ts",
+   "packages/core/src/tenants/Queries.ts",
+   "packages/core/src/tenants/Libraries.ts",
+   "packages/core/src/routes/applications/application-custom-data.ts"
+  ],
+  "evidence": "Tenant.ts:132 constructs `new Queries(envSet.pool, wellKnownCache)` and Tenant.ts:144 `new Libraries(...)`. Queries.ts has about 51 member initialisers, Libraries.ts about 27. routes/applications/application-custom-data.ts:22 reaches through `queries.applications.updateApplicationById`. Libraries.ts also takes `type Queries` and `this.queries` at construction.",
+  "advice": "Have each route, library and middleware declare the narrow set of queries or libraries it needs, and inject those. Alternatively split the bag into domain sub-containers (applications, users, organizations and so on) that each module imports explicitly. Start with the modules that use the fewest members."
+ },
+ {
+  "id": 49,
+  "repo": "logto-0",
+  "problem": "Modules that should be shared are copied between packages and have already drifted apart. Each copy receives a different set of behaviour, so the same concept has different behaviour depending on the app that uses it.",
+  "paths": [
+   "packages/account/src/Providers/AppBoundary/AppMeta.tsx",
+   "packages/experience/src/Providers/AppBoundary/AppMeta.tsx",
+   "packages/app-insights/src/normalize-error.ts",
+   "packages/shared/src/utils/normalize-error.ts",
+   "packages/console/src/hooks/use-position.ts",
+   "packages/experience/src/hooks/use-position.ts"
+  ],
+  "evidence": "account AppMeta.tsx:35 and 44 read accountCenterSettings and render accountCenterSettings.customCss, while experience AppMeta.tsx:35 and 44 read experienceSettings.customCss and isPreview. app-insights/src/normalize-error.ts and shared/src/utils/normalize-error.ts both exist, and shared's header says '/* Migrated from @logto/app-insights */' yet the original is still present with different comments.",
+  "advice": "Keep one implementation in a shared package that the account, experience, console and app-insights packages import. Where the apps genuinely need different behaviour, pass it in as a prop or config rather than maintaining a copy. Delete the migrated copy in app-insights once the import is switched."
+ },
+ {
+  "id": 50,
+  "repo": "logto-0",
+  "problem": "The experience package has two-way dependencies: components/ and containers/ import each other, and utils/ and shared/ import each other. Neither direction is a clean layer.",
+  "paths": [
+   "packages/experience/src/components/PasswordSignInForm/index.tsx",
+   "packages/experience/src/containers/MfaCodeVerification/index.tsx",
+   "packages/experience/src/utils/form.ts",
+   "packages/experience/src/shared/components/InputFields/SmartInputField/use-smart-input-field.ts"
+  ],
+  "evidence": "components/PasswordSignInForm/index.tsx:11-13 imports CaptchaBox, ForgotPasswordLink and TermsAndPrivacyCheckbox from '@/containers/...'. containers/MfaCodeVerification/index.tsx:6 imports '@/components/TextLink'. use-smart-input-field.ts:5-6 imports getDefaultCountryCallingCode and parseIdentifierValue from '@/utils/form' and '@/utils/country-code', while utils/form.ts:8 imports '@/shared/components/ErrorMessage'.",
+  "advice": "Move the cross-used pieces (CaptchaBox, ForgotPasswordLink, TermsAndPrivacyCheckbox, TextLink, identifier and country parsing) into one lower-level module that both directions can import, and keep components/ depending only on containers/ or the other way round. Make utils/ a leaf that does not import shared/ UI code."
+ },
+ {
+  "id": 51,
+  "repo": "logto-0",
+  "problem": "ExperienceInteraction is a god class mixing HTTP context, domain policy, persistence and third-party collaborators in one 2,464-line file under routes/. It has around 84 members and its constructor takes the Koa request context.",
+  "paths": [
+   "packages/core/src/routes/experience/classes/experience-interaction.ts"
+  ],
+  "evidence": "experience-interaction.ts:228 declares `export default class ExperienceInteraction`; the file is 2464 lines. Constructor at :286-293 takes `ctx: WithHooksAndLogsContext` (a Koa/HTTP context) alongside the TenantContext. The class owns MFA guarding (guardMfaVerificationStatus :711, guardMfaBinding :803), captcha (verifyCaptcha :988), trusted-device decisions (setTrustedDeviceOptInDecision :971), step-up (getStepUpEligibility :1019, finishStepUpAtCreation :1047), user identification and creation (identifyUser :487, createUser :567), and persistence (save :1081, submit :1114). submit() destructures queries and libraries directly from the tenant at :1116-1119, so the domain object itself performs database and token-set-secret writes.",
+  "advice": "Split along the seams already visible in the file. Keep the interaction state and policy decisions (MFA, captcha, step-up, trusted device) in a domain module with no ctx dependency. Move save/submit persistence into a service that the route handler calls, and keep the Koa context only in routes/experience/middleware. Mfa, Profile and TrustedDevice already exist as separate classes, so the change is mainly moving orchestration out of this file."
+ },
+ {
+  "id": 52,
+  "repo": "logto-0",
+  "problem": "Data access is handled inconsistently. Routes and libraries sometimes use the tenant Queries container, and sometimes build raw query modules with createXQueries(pool or connection) or call queries directly. The user library, which owns default-role assignment and transactional user insertion, is bypassed in several places.",
+  "paths": [
+   "packages/core/src/libraries/user.ts",
+   "packages/core/src/routes-me/tenant-membership.ts",
+   "packages/core/src/libraries/organization-invitation.ts",
+   "packages/core/src/routes/experience/classes/libraries/user-update-library.ts",
+   "packages/core/src/routes-me/user.ts"
+  ],
+  "evidence": "libraries/user.ts:37-60 creates the user library from queries and owns insertUser (:86), which resolves default roles and runs a transaction; it builds usersRoles queries inline at :104. routes-me/tenant-membership.ts:29-30 calls createRolesQueries(pool) and createUsersRolesQueries(pool) in a route-level helper, and :66 calls createUserQueries(connection). libraries/organization-invitation.ts:173 calls createUserQueries(transaction) inside a library instead of using the injected Queries. routes/experience/classes/libraries/user-update-library.ts:5 and :77 call createUserQueries(connection) directly. routes-me/user.ts:22 and :76 call updateUserById from the queries container, bypassing the user library, so the update path has no shared policy.",
+  "advice": "Pick one rule: the route calls a library, the library calls Queries, and nothing outside tenants/Queries.ts instantiates createXQueries. Route the membership, invitation and user-update paths through the existing user and users-roles library methods, starting with an updateUser method on libraries/user.ts. Then add a lint rule or test that forbids createXQueries calls outside tenants/Queries.ts and queries/."
+ },
+ {
+  "id": 53,
+  "repo": "logto-0",
+  "problem": "Layering is inverted in core: the lower-level libraries layer imports from the HTTP routes layer. Domain verification-record classes live under routes/, and libraries depend on them, so routes/ and libraries/ are tangled in both directions.",
+  "paths": [
+   "packages/core/src/libraries/verification.ts",
+   "packages/core/src/libraries/protected-app.ts",
+   "packages/core/src/routes/experience/classes/verifications/index.ts"
+  ],
+  "evidence": "libraries/verification.ts:6-8 imports buildVerificationRecord, verificationRecordDataGuard, VerificationRecordsMap and VerificationRecord from '../routes/experience/classes/verifications/...'; libraries/protected-app.ts:19 imports from '#src/routes/applications/constants.js'. and reaches back into it.",
+  "advice": "Move the verification record classes and the application constants out of routes/ into a module below both libraries/ and routes/ (for example a domain or libraries-level folder), so that routes depend on libraries and never the reverse. Then enforce the direction with an import lint rule."
+ },
+ {
+  "id": 54,
+  "repo": "logto-0",
+  "problem": "Upward dependency: lower layers (libraries, middleware) import shared verification domain code from the HTTP route tree, and libraries import route constants. The layering runs backwards, so the route folder cannot be reorganized without touching libraries and middleware.",
+  "paths": [
+   "packages/core/src/libraries/verification.ts",
+   "packages/core/src/middleware/koa-auth/koa-oidc-auth.ts",
+   "packages/core/src/libraries/protected-app.ts",
+   "packages/core/src/routes/verification/index.ts",
+   "packages/core/src/routes/account/index.ts"
+  ],
+  "evidence": "libraries/verification.ts:6-8 imports buildVerificationRecord, VerificationRecordsMap and VerificationRecord from '../routes/experience/classes/verifications/...'. middleware/koa-auth/koa-oidc-auth.ts:7-11 imports verificationRecordDataGuard and buildVerificationRecord from '#src/routes/experience/classes/verifications/index.js'. libraries/protected-app.ts:17-19 imports defaultProtectedAppPageRules and defaultProtectedAppSessionDuration from '#src/routes/applications/constants.js'. routes/verification/index.ts:25-29 and routes/account/index.ts:26 reach into routes/experience/classes (sentinel-guard, verifications, PasswordValidator) for shared logic.",
+  "advice": "Move the verification record model (verifications/, buildVerificationRecord, guards), sentinel-guard, PasswordValidator, and the protected-app default constants into a domain or libraries module that routes, middleware and libraries all import from. Then enforce the direction with an import-boundary lint rule (for example eslint no-restricted-imports banning libraries/ and middleware/ from importing routes/)."
+ },
+ {
+  "id": 55,
+  "repo": "panel-0",
+  "problem": "The same API resource concepts are written twice, once under Api/Admin and once under Api/Application, and the copies have already diverged in authorization. The result is a forked abstraction with no shared base.",
+  "paths": [
+   "app/Http/Resources/Api/Admin/AllocationResource.php",
+   "app/Http/Resources/Api/Application/AllocationResource.php",
+   "app/Http/Resources/Api/Application/UserResource.php",
+   "app/Http/Resources/Api/Application/ServerResource.php"
+  ],
+  "evidence": "Admin/AllocationResource.php:18 `class AllocationResource extends AdminResource` with eager loads and a server_id/server_name in toArray (lines 18-45). Application/AllocationResource.php:19 `class AllocationResource extends ApplicationResource` adds per-relation `'ability' => AdminAcl::RESOURCE_NODES` / `RESOURCE_SERVERS` (lines 23-24) and checks `$this->authorize(AdminAcl::RESOURCE_NODES)` / `RESOURCE_SERVERS` in includeNode and includeServer (around lines 57-75). The two files are about 80% the same code.",
+  "advice": "Extract the shared field mapping and includes into one resource per concept, parameterised by an authorization strategy (admin passes always, application checks AdminAcl). Then the two APIs differ only in their policy, not in copied code, so a field change lands in one place."
+ },
+ {
+  "id": 56,
+  "repo": "panel-0",
+  "problem": "The extension subsystem has low cohesion. Its code is spread across about nine top-level namespaces, and one provider class takes on most of the extension lifecycle.",
+  "paths": [
+   "app/Extensions/ExtensionProvider.php",
+   "app/Services/Extensions",
+   "app/Actions/Extensions",
+   "app/Contracts/Extensions",
+   "app/Events/Extensions",
+   "app/Http/Controllers/Api/Admin/Extensions"
+  ],
+  "evidence": "ExtensionProvider.php is 434 lines. Its methods cover routing (lines 113-215), migrations and views (231-243), server-operation event listeners (256), action decoration (302), console commands (318), scheduling (332), head tags (354), settings (375), fields (391), permissions (408) and raw route-file registration (416). It also imports eight Http middleware classes (lines 16-22). Extension files number about 37 in Services/Extensions, 24 in Extensions, 9 in Events/Extensions, 6 in Contracts/Extensions, 5 in Actions/Extensions, plus 7 request classes and 2 controllers elsewhere.",
+  "advice": "Make one extension bounded context, for example app/Extensions/ with Lifecycle, Registration and Settings subfolders. Split ExtensionProvider into focused registrars (routes, events, actions, settings, schedule, console), each one owning a single concern. Keep the middleware wiring in an HTTP registrar, not in the generic provider."
+ },
+ {
+  "id": 57,
+  "repo": "panel-0",
+  "problem": "Audit logging is decided separately in each layer, with inconsistent event names and placement. The same operation can be logged in one path and not another, and bulk actions log differently from single ones.",
+  "paths": [
+   "app/Http/Controllers/Api/Admin/Nodes/AllocationController.php",
+   "app/Http/Controllers/Api/Admin/Nodes/BulkDeleteAllocationsController.php",
+   "app/Http/Controllers/Api/Admin/Nodes/DeleteAllocationBlockController.php",
+   "app/Actions/Allocations/DeleteAllocation.php",
+   "app/Actions/Allocations/UnassignAllocation.php"
+  ],
+  "evidence": "AllocationController.php:148 logs 'admin:node-allocation.delete' in destroy(). BulkDeleteAllocationsController.php:47 logs the same name in a loop after the transaction. DeleteAllocationBlockController.php:43 logs 'admin:node-allocation.delete-block' once for N deletions. UnassignAllocation.php:25 logs 'server:allocation.delete' inside the Action. DeleteAllocation.php (the class bound to DeletesAllocations in ActionServiceProvider.php:330) logs nothing. Across the codebase, 49 Action files and 41 controllers call Activity::event directly.",
+  "advice": "Choose one owner for audit events, preferably the Action, since it is the only layer that runs for every entry point. Use one naming scheme for delete events, and have batch Actions emit per-item events from inside the transaction. Then the audit trail does not depend on which controller invoked the Action."
+ },
+ {
+  "id": 58,
+  "repo": "panel-0",
+  "problem": "Core domain models depend on the extension subsystem and on an access-control service, which inverts the dependency direction. The User model builds its avatar URL through the extension settings-file service, and ApiKey reads permission constants from a service class.",
+  "paths": [
+   "app/Models/User.php",
+   "app/Models/ApiKey.php",
+   "app/Services/Extensions/ExtensionSettingFiles.php"
+  ],
+  "evidence": "User.php:25 `use Pterodactyl\\Services\\Extensions\\ExtensionSettingFiles;` and User.php:249 `get: fn (): ?string => $this->avatar === null ? null : ExtensionSettingFiles::url(self::AVATAR_FILES, $this->avatar)`; User.php:68-69 says avatars are stored 'with extension setting files' and that 'no extension may take' the id. ApiKey.php:16 `use Pterodactyl\\Services\\Acl\\Api\\AdminAcl;` used at ApiKey.php:62-69 for every r_* key. ExtensionSettingFiles.php:65-67 builds a route path from a static prefix.",
+  "advice": "Move the avatar URL into a resource or a small storage-path helper that the core user feature owns, so the User model does not import the extension service. Move the AdminAcl resource constants into an Enum or Data class under Models or Enum that both the model and the ACL service import. Then the core model layer no longer depends on services or on the extension subsystem."
+ },
+ {
+  "id": 59,
+  "repo": "panel-0",
+  "problem": "Layers disagree about where write-path orchestration belongs. Two controllers open DB transactions, lock rows and loop over domain deletes, while the single-delete path sits in an Action. The Daemon client is also reached both through Actions and directly from a controller.",
+  "paths": [
+   "app/Http/Controllers/Api/Admin/Nodes/BulkDeleteAllocationsController.php",
+   "app/Http/Controllers/Api/Admin/Nodes/DeleteAllocationBlockController.php",
+   "app/Http/Controllers/Api/Admin/Nodes/SystemInformationController.php",
+   "app/Actions/Allocations/DeleteAllocation.php"
+  ],
+  "evidence": "BulkDeleteAllocationsController.php:35-41 runs DB::transaction, node->allocations()->whereIn(...)->lockForUpdate()->get() and loops over $deletions->delete(). DeleteAllocationBlockController.php:38-40 repeats the same transaction and lock pattern for IP blocks. Both are controllers, yet 47 Action files already own DB::transaction. SystemInformationController.php:12 and :46 call `Daemon::node($node)->systemInformation()` directly, while 28 Action files also use the Daemon facade. Each controller contains its own version of the rule.",
+  "advice": "Move the bulk and block selection, locking and transaction into Actions (for example DeleteAllocationsBatch and DeleteAllocationBlock) bound to a contract, so controllers only validate input and return a response. Route the system-information read through a contract-bound Action or a Service, the same path other node reads take. Then one rule holds: controllers never open transactions or call the Daemon facade."
+ },
+ {
+  "id": 60,
+  "repo": "panel-0",
+  "problem": "The public extension SDK (sdk/) is tangled with the internal views, extensions and router modules in both directions. The SDK is supposed to be the stable boundary extensions code against, but it reaches into internals and internals import its types.",
+  "paths": [
+   "resources/scripts/sdk/navigation.tsx",
+   "resources/scripts/sdk/index.ts",
+   "resources/scripts/sdk/testing.tsx",
+   "resources/scripts/views/activity/types.ts",
+   "resources/scripts/views/theme.ts",
+   "resources/scripts/extensions/registry.ts"
+  ],
+  "evidence": "sdk/navigation.tsx:3 imports findExtensionScreen/resolveScreenPath/RouteSlotData from '@/extensions/registry' and :5 imports '@/router/redirect'. views/activity/types.ts:2 imports CorePanelDestination from '@/sdk/navigation', and views/theme.ts:5 imports ExtensionSetupContext from '@/sdk'. sdk/index.ts:3 imports ViewName/ViewOverride from '@/views/registry' and :20 imports SocketEvent from '@/components/server/events'. sdk/testing.tsx:1-18 imports from '@/views/classic', '@/views/catalog', '@/views/registry', '@/views/theme', '@/views/View' and more. extensions/registry.ts:20 imports isViewComponent from '@/views/registry'.",
+  "advice": "Pull the shared contract types (CorePanelDestination, PanelSearch, ExtensionSetupContext, ViewName, SocketEvent) into one neutral types module that both sdk/ and views/ import. Make sdk/ a thin re-export layer, and keep sdk/testing.tsx's dependencies on views/ behind an explicit test-only entry point."
+ },
+ {
+  "id": 61,
+  "repo": "panel-0",
+  "problem": "Backend Services split one domain across Extensions and Themes with a two-way dependency. In addition, a Service reaches up into the Actions layer just to read a constant.",
+  "paths": [
+   "app/Services/Extensions/ExtensionManifest.php",
+   "app/Services/Extensions/ExtensionManifestValidator.php",
+   "app/Services/Themes/ThemeRepository.php"
+  ],
+  "evidence": "ExtensionManifest.php:7 `use Pterodactyl\\Actions\\Settings\\ReplaceBrandLogo;` and :35 uses `ReplaceBrandLogo::FILES` inside RESERVED_IDS. ExtensionManifest.php:9-10 and ExtensionManifestValidator.php:17-19 import Services\\Themes\\ThemeDefinition, ThemeRepository and ThemeSetting. ThemeRepository.php:10-14 imports Services\\Extensions\\ExtensionManifest, ExtensionManifestValidator, ExtensionRepository, ExtensionSettingDefinition and ExtensionSettingsDefinition.",
+  "advice": "Decide whether themes are a kind of extension (the manifest already has TYPES = ['extension','theme']). If so, make Themes a subdomain of Extensions and have one side own the shared types. If not, move the shared pieces (reserved IDs, ThemeDefinition, ThemeSetting) into a lower module that both import. Either way, move the reserved-ID list and brand-logo file names out of Actions\\Settings into a constants or config location the Service can depend on."
+ },
+ {
+  "id": 62,
+  "repo": "panel-0",
+  "problem": "Frontend API layer and router depend on each other. The HTTP layer imports the router singleton, and the router imports the API layer, so neither can be understood or tested without the other.",
+  "paths": [
+   "resources/scripts/api/interceptors.ts",
+   "resources/scripts/api/server/queries.ts",
+   "resources/scripts/router/router.tsx",
+   "resources/scripts/components/App.tsx"
+  ],
+  "evidence": "api/interceptors.ts:4-5 imports `router` from '@/router/router' and `parseRedirectSearch` from '@/router/redirect'; line 12 of the interceptor body calls `router.navigate(...)`. api/server/queries.ts:9 imports `useServerRouteId` from '@/router/params'. Meanwhile router/router.tsx, routeTree.ts, search.ts and layouts/ServerLayout.tsx import from '@/api'. components/App.tsx:12 calls setupInterceptors() as a side effect at import time.",
+  "advice": "Have setupInterceptors(router) take the router (or a navigate callback) as a parameter, called from App.tsx. Move parseRedirectSearch into a neutral lib module and move useServerRouteId into a module both layers can import, so api/ stops importing router/ at all."
+ },
+ {
+  "id": 63,
+  "repo": "pretalx-0",
+  "problem": "Rate limiting and client-IP trust are implemented in a user-facing form module, with a second mechanism elsewhere. Security logic is embedded in the person business forms, and the API uses a different throttling abstraction, so there is no single approach.",
+  "paths": [
+   "src/pretalx/person/interfaces/forms/auth.py",
+   "src/pretalx/api/throttling.py"
+  ],
+  "evidence": "person/interfaces/forms/auth.py:37-38 define LOGIN_RATE_LIMIT_THRESHOLD and LOGIN_RATE_LIMIT_WINDOW. Lines 41-60 define get_client_ip(), which parses X-Forwarded-For and TRUSTED_PROXY_COUNT. Lines 356-429 implement _is_rate_limited and _increment_rate_limit on the form mixin, using django.core.cache directly. api/throttling.py:8 defines AuthenticatedRateThrottle as a DRF SimpleRateThrottle.",
+  "advice": "Move get_client_ip, the rate-limit policy and its counter into a single common/security module (or pretalx/security) that both the web login and the API use. Expose it as a small service: check(key) and record_failure(key). The form then calls the service, and the API throttle uses the same policy. This gives one abstraction for the throttle and one trusted-IP rule, and keeps person/ about people."
+ },
+ {
+  "id": 64,
+  "repo": "pretalx-0",
+  "problem": "common/ is the shared bottom layer in name only. It imports upward into feature apps (person, submission, event, schedule, mail, orga, cfp), so the dependency arrow points the wrong way and common is tangled with the things it should support.",
+  "paths": [
+   "src/pretalx/common/middleware/event.py",
+   "src/pretalx/common/forms/fields.py",
+   "src/pretalx/common/image.py",
+   "src/pretalx/common/views/generic.py",
+   "src/pretalx/common/receivers.py",
+   "src/pretalx/common/log.py"
+  ],
+  "evidence": "common/middleware/event.py:28-32 imports event, person, schedule and submission models. common/forms/fields.py:50-53 imports person.domain.picture, person.models, schedule.domain.availability and schedule.models. common/image.py:18-20 imports event, person and submission models. common/views/generic.py:40-44 imports person.domain.user, person.domain.verification, person.interfaces.forms and person.models. common/receivers.py:6 imports orga.signals. common/log.py:27-30 imports event, mail, person and submission.",
+  "advice": "Keep common/ to primitives that know no business model: i18n, URL helpers, base model mixins, generic form and widget bases. Move the feature-specific pieces into their owning apps: the event middleware into event/, the verification and login views into person/ or cfp/, image and log helpers next to the models they use, and the orga receiver into orga/. Where common must react to a feature, use a signal the feature emits, not an import. Then the common/ to feature import arrows point one way."
+ },
+ {
+  "id": 65,
+  "repo": "pretalx-0",
+  "problem": "common/ is a shared kernel that depends upward on the domain apps and also holds domain logic, so it is neither a leaf nor cohesive. common/log.py is 648 lines and imports event, mail, person and submission models at module level. It also builds the settings-field catalogue by importing forms from event, mail, orga and submission. common/receivers.py and common/update_check.py reach into orga signals, submission models and event models.",
+  "paths": [
+   "src/pretalx/common/log.py",
+   "src/pretalx/common/receivers.py",
+   "src/pretalx/common/update_check.py"
+  ],
+  "evidence": "common/log.py:20-36 imports pretalx.event.models.event.Event, pretalx.mail.models, pretalx.person.models.SpeakerProfile and pretalx.submission.models (Answer, CfP, Review, Submission and others). common/log.py:119-122 inside settings_form_fields() imports EventForm, MailSettingsForm, CfPForm, CfPSettingsForm and ReviewSettingsForm from event, mail, orga and submission. The same file holds a roughly 300-line phrase catalogue for event, mail, submission and cfp messages (about lines 296-392), plus custom CSS and file-reading helpers. common/receivers.py:6 imports pretalx.orga.signals, and lines 47 and 122 import submission.models.Question and event.models.Event. Its _option_map and export-copy logic (about lines 40-130) is submission and event domain logic. common/update_check.py:25-26 imports event.models and mail.tasks.",
+  "advice": "Make common a true leaf with no imports from the domain apps. Move each app's activity-log phrases into that app, and have each app register them through a registry that common reads at runtime. Move settings-form introspection into the event app, since it is about event settings. Move the event-copy receivers into orga or event, next to the signal that triggers them. Move update_check into the event or mail app. Then common holds only generic utilities."
+ },
+ {
+  "id": 66,
+  "repo": "pretalx-0",
+  "problem": "common/forms/widgets.py is a grab bag. One 831-line module holds about 50 unrelated widgets (password inputs, file inputs, enhanced selects, HTML date and time inputs, color picker, availability, profile picture, honeypot), and some of them are domain-specific. This is a cohesion failure.",
+  "paths": [
+   "src/pretalx/common/forms/widgets.py"
+  ],
+  "evidence": "widgets.py:36 PasswordInput, :135 ClearableBasenameFileInput, :294 EnhancedSelectMixin, :605 ColorPickerWidget, :670 AvailabilitiesWidget, :698 ProfilePictureWidget, :820 HoneypotWidget, all in one file. widgets.py:25 imports pretalx.person.models ProfilePicture, so the generic widget module depends on the person domain.",
+  "advice": "Split by concern: auth widgets (password) into person/, ProfilePictureWidget into person/, AvailabilitiesWidget into schedule/, and the rest into a small generic set such as common/forms/widgets/select.py, file.py and date.py, keeping a re-export so imports do not break. The widget that imports person.models should live inside person/."
+ },
+ {
+  "id": 67,
+  "repo": "pretalx-0",
+  "problem": "Domain and model layers call each other in cycles, hidden by function-local imports. Models import service functions from domain/, and domain/ imports the models at module level. This is the same pattern in submission/, person/ and schedule/, and the local imports suppress the linter rather than fixing the cycle.",
+  "paths": [
+   "src/pretalx/submission/models/track.py",
+   "src/pretalx/submission/models/cfp.py",
+   "src/pretalx/submission/models/submission.py",
+   "src/pretalx/submission/domain/access_code.py",
+   "src/pretalx/submission/domain/signup.py",
+   "src/pretalx/person/models/auth_token.py",
+   "src/pretalx/schedule/models/room.py"
+  ],
+  "evidence": "submission/models/track.py:91 imports submission.domain.access_code.delete_orphan_access_codes inside delete(), marked '# noqa: PLC0415 -- thin method'. submission/models/cfp.py:180 imports submission.domain.cfp.can_submit_without_access_code inside a cached_property. submission/models/submission.py:422 imports submission.domain.queries.question. In the other direction submission/domain/access_code.py:15, domain/signup.py:10 and domain/submission.py:30 import submission.models at module level.",
+  "advice": "Make models data-only: move the behaviour (delete hooks, derived properties that call domain rules) into the domain layer, and have the callers (views, signals, services) invoke it. Where a model property genuinely needs a rule, pass the rule in or place the shared rule in a module that imports neither side, such as submission/rules or a queries module. Then drop the local imports and the noqa suppressions, which are the symptom."
+ },
+ {
+  "id": 68,
+  "repo": "pretalx-0",
+  "problem": "Each app uses a different abstraction for the same operations, so the layering is inconsistent. Many orga and api views query the ORM directly, while other apps route through domain/queries. Forms live in nine different places under two names. Some mutations go through domain services and others happen inline in views.",
+  "paths": [
+   "src/pretalx/orga/views/event.py",
+   "src/pretalx/orga/views/schedule.py",
+   "src/pretalx/orga/views/cfp.py",
+   "src/pretalx/orga/views/submission.py",
+   "src/pretalx/api/views/submission.py",
+   "src/pretalx/submission/interfaces/forms",
+   "src/pretalx/orga/forms",
+   "src/pretalx/common/forms"
+  ],
+  "evidence": "A grep for .objects. or .all_objects. in view modules finds it in 12 of 16 orga view modules and 13 of 15 api view modules, but in 0 of the person, schedule, event and mail views. orga/views/event.py:137, 298, 399, 545, 564 query models directly. orga/views/submission.py:372 and 449 build querysets in views. orga/views/schedule.py:198-206 flips a feature flag and calls save(). orga/views/schedule.py:423-426 calls talk.delete() and then enqueues a Celery task inline. orga/views/cfp.py:1221 calls cfp.save() directly. By contrast orga/views/submission.py:253 routes state changes through domain set_submission_state. Forms are split across common/forms (9 files), orga/forms, submission/interfaces/forms (11), person/interfaces/forms (7), mail/interfaces/forms (5), schedule/interfaces/forms (5), event/interfaces/forms (3) and cfp, and both 'forms' and 'interfaces' are used as package names.",
+  "advice": "Set one rule per layer and apply it everywhere: views and API viewsets call only domain services or query modules, never the ORM or model save and delete. Give mutations like feature-flag toggles, talk deletion and CfP field edits a domain function that also enqueues side effects, so the task is not left to each view. Unify form placement to one convention, for example <app>/forms, and retire the 'interfaces' naming. Then check the rule with a grep or lint job in CI."
+ },
+ {
+  "id": 69,
+  "repo": "pretalx-0",
+  "problem": "Permission and visibility policy is scattered and used as a shared dependency by the models of other apps. Each app has its own rules module, and models import predicates from another app's rules module. orga/rules.py is a tiny module, but its predicates are used in schedule and person models. agenda/rules.py combines predicates from orga, person and submission.",
+  "paths": [
+   "src/pretalx/orga/rules.py",
+   "src/pretalx/agenda/rules.py",
+   "src/pretalx/submission/rules.py",
+   "src/pretalx/schedule/models/schedule.py",
+   "src/pretalx/person/models/profile.py",
+   "src/pretalx/schedule/models/room.py"
+  ],
+  "evidence": "schedule/models/schedule.py:14 imports can_view_schedule, is_agenda_visible and is_widget_visible from agenda.rules, schedule/models/schedule.py:18 imports can_view_speaker_names from orga.rules, and schedule/models/schedule.py:26 imports is_wip and orga_can_change_submissions from submission.rules. person/models/profile.py:20 imports can_view_speaker_names from orga.rules. schedule/models/slot.py:19 and 31, and schedule/models/room.py:17 and 24, do the same. agenda/rules.py:4-8 imports rules and orga, person and submission rule modules. agenda/rules.py:20-28 defines is_submission_visible_via_featured, which combines submission visibility with an event feature flag. Models therefore encode view-permission decisions that belong to the presentation layer, and the same question (can this speaker name be seen?) is answered in orga/rules, person models and schedule models.",
+  "advice": "Create one authorization module, for example pretalx/common/policy or one per domain, and have all visibility decisions go there. Models should not import rules at all. Put the predicate that combines feature flags and visibility into that module, and have views and serializers call it. Then the agenda, orga and person rules modules stop being dependencies of the data layer, and the same question has one answer."
+ },
+ {
+  "id": 70,
+  "repo": "pretalx-0",
+  "problem": "Package dependency graph is cyclic and the cycles are hidden behind about 28 function-local imports in models, plus 16 'circular import' workarounds. submission, agenda and schedule import each other at module level, and event and mail depend on each other. Models reach into domain/queries modules that import the same models back.",
+  "paths": [
+   "src/pretalx/submission/models/submission.py",
+   "src/pretalx/agenda/rules.py",
+   "src/pretalx/schedule/models/slot.py",
+   "src/pretalx/schedule/models/schedule.py",
+   "src/pretalx/event/models/event.py",
+   "src/pretalx/mail/domain/queue.py"
+  ],
+  "evidence": "submission/models/submission.py:21 'from pretalx.agenda import rules as agenda_rules' and :31 'from pretalx.schedule.models.availability import Availability'; agenda/rules.py:8 imports pretalx.submission.rules, while agenda/views/talk.py:20-31 and agenda/views/schedule.py:45-48 import schedule and submission domain code; schedule/models/slot.py:19,31 import agenda.rules and submission.rules at module level, then slot.py:43 and schedule/models/schedule.py:109 import submission.domain.queries inside methods; event/models/event.py:47-48 import mail and schedule at module level, then lines 607, 704, 711, 718 import domain modules inside methods; submission/models/submission.py:55, 421, 455-500 do the same for submission.domain. Submission model docstring (line 117) says state changes must go through domain.submission.set_submission_state, so the model needs the domain layer and the domain layer needs the model. grep finds 16 'circular' comments across common/log.py, event/models/event.py, person/models/user.py, person/models/picture.py, schedule/domain/notifications.py and others.",
+  "advice": "Pick a direction and enforce it: models hold data and invariants only; domain modules depend on models; views and APIs depend on domain. Move the visibility predicates out of models into one policy module that both the models and agenda views call, so models stop importing agenda/rules. Replace the 'thin method' lazy imports (for example Event.talks_for_event and Submission.accept) with explicit calls from the domain layer. Then add an import-linter contract (layers or forbidden) to CI so the cycles cannot grow back."
+ },
+ {
+  "id": 71,
+  "repo": "redash-0",
+  "problem": "The query execution layer depends on the ORM and on HTTP-tier permission rules, and it forms an import cycle with the models. query_runner/python.py and query_runner/query_results.py import redash.models and call has_access on it. Query runners are supposed to be leaf adapters for data sources. Because models/__init__.py imports redash.query_runner (line 64), models and query_runner depend on each other. The access check is also duplicated: _load_query in the runner carries a TODO admitting it copies logic from handlers/query_results.py.",
+  "paths": [
+   "redash/query_runner/query_results.py",
+   "redash/query_runner/python.py",
+   "redash/handlers/query_results.py",
+   "redash/models/__init__.py"
+  ],
+  "evidence": "query_runner/query_results.py:9 'from redash import models', :11 'from redash.permissions import has_access, not_view_only, view_only', :46-47 'def _load_query(user, query_id): query = models.Query.get_by_id(query_id)', :52 'TODO: this duplicates some of the logic we already have in the redash.handlers.query_results.' ; query_runner/python.py:18 'from redash import models' and :217 'models.DataSource.query.filter(models.DataSource.org_id == user.org_id)'; destinations/asana.py:7, discord.py:6, webex.py:9 'from redash.models import Alert'.",
+  "advice": "Make the runner interface take resolved inputs (data source config plus an already-authorized user context or a pre-loaded query text), not a Query ORM lookup. Move the authorization rule into one shared function in redash/permissions.py (or the service layer from item 2) that both the HTTP handler and the runner call, and delete the TODO duplicate. That breaks the models<->query_runner cycle."
+ },
+ {
+  "id": 72,
+  "repo": "redash-0",
+  "problem": "The frontend services layer depends on UI components, and two services depend on each other in a cycle. The services are meant to be the bottom layer, yet settingsMenu imports a routing helper from a React component module, and that module pulls services back in.",
+  "paths": [
+   "client/app/services/settingsMenu.js",
+   "client/app/components/ApplicationArea/Router.jsx",
+   "client/app/services/auth.js",
+   "client/app/services/restoreSession.jsx"
+  ],
+  "evidence": "settingsMenu.js:2 `import { stripBase } from \"@/components/ApplicationArea/Router\";`. Router.jsx:6-7 imports @/services/location and @/services/url, and Router.jsx:21 defines stripBase, which is a pure URL function. auth.js:5 imports notifySessionRestored from restoreSession, and restoreSession.jsx:4 imports Auth from @/services/auth, a direct two-way cycle.",
+  "advice": "Move stripBase (and any other pure URL helpers) into client/app/services/url, which Router already imports, and have Router and settingsMenu both use it. Break the auth/restoreSession cycle by having restoreSession be a leaf that auth passes a callback into, or by moving the notification into a separate module. Then services depend only on services, and components depend on services. Owners: the client app maintainers."
+ },
+ {
+  "id": 73,
+  "repo": "redash-0",
+  "problem": "Authorization is enforced through four different mechanisms with no single rule. These are the permissions.py decorators (require_permission, require_admin), the inline checks in handlers (require_object_modify_permission, require_access_to_dropdown_queries, require_access), the model/user methods (user.has_access, can_modify), and ad hoc checks inside serializers and runners. The serializers also read the request user through flask_login.current_user to decide favorites, so serialized output depends on who is calling and on request context.",
+  "paths": [
+   "redash/permissions.py",
+   "redash/handlers/queries.py",
+   "redash/serializers/__init__.py"
+  ],
+  "evidence": "permissions.py:112-113 'def can_modify(obj, user): return is_admin_or_owner(obj.user_id) or user.has_access(obj, ACCESS_TYPE_MODIFY)'; permissions.py:116-118 'require_object_modify_permission ... abort(403)'; handlers/queries.py:336-341 'query = get_object_or_404(...); require_object_modify_permission(query, self.current_user); require_access_to_dropdown_queries(...)'; handlers/queries.py:361-362 'data_source = models.DataSource.get_by_id_and_org(...); require_access(data_source, self.current_user, not_view_only)'; serializers/__init__.py:7 'from flask_login import current_user' and :80-81 'if self.options.get(\"with_favorite_state\", True) and not current_user.is_api_user(): result[\"is_favorite\"] = models.Favorite.is_favorite(current_user.id, ...)'.",
+  "advice": "Define one authorization module with a single policy per resource (view, modify, execute, admin) that takes an explicit actor, not the Flask global. Have handlers call only that policy, and have serializers receive the actor as an argument or a precomputed favorite set, not read current_user. Then a new endpoint cannot skip or re-implement a check, and serialization can run in tests and background tasks without a request context."
+ },
+ {
+  "id": 74,
+  "repo": "redash-0",
+  "problem": "Databricks special cases are spread through every layer instead of living behind one abstraction. The generic data-source handler branches on a vendor type string, the generic settings hold a vendor config block, the generic task package hosts vendor jobs, and the frontend services and editor components are vendor-specific. The base query runner has no schema-browsing interface (get_databases, get_database_tables_with_columns, get_table_columns exist only on the Databricks runner), so each layer has to know Databricks by name.",
+  "paths": [
+   "redash/handlers/data_sources.py",
+   "redash/handlers/api.py",
+   "redash/handlers/databricks.py",
+   "redash/tasks/databricks.py",
+   "redash/settings/__init__.py",
+   "redash/query_runner/__init__.py",
+   "client/app/services/databricks-data-source.js",
+   "client/app/components/queries/editor-components/index.js",
+   "client/app/components/queries/editor-components/databricks/useDatabricksSchema.js"
+  ],
+  "evidence": "data_sources.py:82 `if data_source.type == \"databricks\":` then :84 `clear_databricks_schema_cache(data_source.id)`. api.py:150-157 registers /api/databricks/... routes. handlers/databricks.py:6-10 imports four Databricks tasks, and :24 rejects non-Databricks types. tasks/databricks.py:9-10 defines Databricks jobs with Redis caching in the generic tasks package. settings/__init__.py:493 has a '# Databricks' block. query_runner/__init__.py defines get_schema only (lines 252, 291); get_databases is defined only at databricks.py:179. editor-components/index.js:11-14 registers the Databricks browser by type name.",
+  "advice": "Put schema browsing on the query runner base class as a capability (for example get_databases, get_database_tables, get_table_columns, with a supports_hierarchical_schema flag). Make the generic handler and jobs dispatch on that capability instead of the type string, and let the frontend pick its schema browser from the same capability, so the Databricks-specific cache clearing, job wiring and editor components no longer need to be named in generic code. Owners: whoever maintains the query runner base and the data source handlers."
+ },
+ {
+  "id": 75,
+  "repo": "redash-0",
+  "problem": "Two-way dependency between redash.utils and redash.query_runner. utils is meant to be a low-level helper package, yet it imports the query runner registry and the type constants from query_runner. query_runner in turn imports redash.utils. The type constants and the registry are not in a neutral place, so the lower package depends on the higher one.",
+  "paths": [
+   "redash/utils/__init__.py",
+   "redash/utils/pandas.py",
+   "redash/query_runner/__init__.py"
+  ],
+  "evidence": "utils/__init__.py:78 inside JSONEncoder.__init__: `from redash.query_runner import query_runners`, which builds encoders from each runner's custom_json_encoder. utils/pandas.py:3-10 imports TYPE_BOOLEAN, TYPE_DATE, TYPE_DATETIME, TYPE_FLOAT, TYPE_INTEGER, TYPE_STRING from redash.query_runner. query_runner/__init__.py:13 `from redash import settings, utils`. Redash's own layer ordering puts query_runner above utils, so this is a cycle, and the function-local import in JSONEncoder hides it.",
+  "advice": "Move the TYPE_* constants into a leaf module (for example redash/query_runner/types.py or a shared redash/types.py) that depends on nothing, and have utils/pandas.py import from there. Have JSONEncoder receive its custom encoders as a parameter, or register them through a hook that query_runner fills in at startup, so utils never reaches up into query_runner. Owners: the redash/utils and redash/query_runner maintainers."
+ },
+ {
+  "id": 76,
+  "repo": "redash-0",
+  "problem": "Transaction and persistence control is spread across the HTTP handlers instead of one service or repository layer. Handlers call db.session.add, db.session.commit and StaleDataError handling directly, and they also run business rules such as version/409 checks and latest-result refresh. The same operations sit in the model layer (Query.create, update_latest_result), so the same kind of write has two homes.",
+  "paths": [
+   "redash/handlers/queries.py",
+   "redash/handlers/dashboards.py",
+   "redash/handlers/alerts.py",
+   "redash/models/__init__.py"
+  ],
+  "evidence": "grep finds 95 'db.session' references across redash/handlers/*.py. handlers/queries.py:247-251 'query = models.Query.create(**query_def); models.db.session.add(query); models.db.session.commit()'; queries.py:369-376 version check, then 'self.update_model(query, query_def)', 'models.db.session.commit()', 'query.update_latest_result_by_query_hash()', and 'except StaleDataError: abort(409)'; models/__init__.py:512 'def create(cls, **kwargs)' and :756 'def update_latest_result_by_query_hash'.",
+  "advice": "Add a service layer (for example redash/services/queries.py) that owns the unit of work: create, update with optimistic-version check, archive, fork. Handlers would only parse input, call the service, and serialize. Keep the StaleDataError-to-409 translation in one place. Then db.session calls leave the handlers, and HTTP-specific abort() calls stop being used inside business code."
+ },
+ {
+  "id": 77,
+  "repo": "redash-0",
+  "problem": "The persistence layer is a god module and reaches outward into other layers. redash/models/__init__.py is 1,536 lines holding about 15 model classes (DataSource, QueryResult, Query, Alert, Dashboard, Event, ApiKey, NotificationDestination, QuerySnippet and others) plus query-scheduling helpers and init_db. It also imports the outer layers: redash.destinations (line 27), redash.query_runner (line 64), redash.settings.organization (via models/organizations.py) and redash.metrics. The models package is therefore not a leaf that the rest of the app depends on. The user model is worse: redash/models/users.py imports flask (line 8), flask_login.current_user (line 9) and reads request-scoped state (line 51-52 and url_for at 133), so the domain model cannot run outside a request.",
+  "paths": [
+   "redash/models/__init__.py",
+   "redash/models/users.py"
+  ],
+  "evidence": "models/__init__.py:27 'from redash.destinations import (', :64 'from redash.query_runner import (', :1-1536 single file with ~15 db.Model classes; models/users.py:8-9 'from flask import current_app, request_started, url_for' and 'from flask_login import ... current_user'; users.py:51 'if current_user.is_authenticated and not current_user.is_api_user():'",
+  "advice": "Split models into a package with one module per aggregate (query, dashboard, alert, data_source, user, event) and keep __init__ as re-exports only. Move request-scoped logic out of the User model: the last-active write and the avatar URL should be done by the caller (a request hook or the serializer), not inside the model. Have destinations depend on a narrow Alert read interface, not on the whole models package."
+ },
+ {
+  "id": 78,
+  "repo": "redash-0",
+  "problem": "viz-lib's shared formatting utilities depend on one of the visualizations' own settings modules, so the lower lib layer reaches up into the consumer layer. A global settings object sits in visualizations/ but is read by lib/ and by a component, which makes it hard to reuse the formatting code or to change the settings in one place.",
+  "paths": [
+   "viz-lib/src/lib/utils.ts",
+   "viz-lib/src/lib/value-format.tsx",
+   "viz-lib/src/visualizations/visualizationsSettings.tsx",
+   "viz-lib/src/components/visualizations/editor/ContextHelp.tsx"
+  ],
+  "evidence": "lib/utils.ts:2 imports visualizationsSettings from @/visualizations/visualizationsSettings and uses it at :14 and :27 (dateTimeFormat, dateFormat). lib/value-format.tsx:6 imports it and uses nullValue (:16) and LinkComponent (:26). components/visualizations/editor/ContextHelp.tsx:4 also imports it. The module itself is a settings bag with no dependency back on lib, so the problem is only where it lives.",
+  "advice": "Move visualizationsSettings into lib/ (or a small config module below both layers) and have the visualizations, components and lib all read from there. Let the host app set values such as LinkComponent by calling a setter at startup, rather than having lib import the visualizations folder. Owners: the viz-lib maintainers."
+ }
+]

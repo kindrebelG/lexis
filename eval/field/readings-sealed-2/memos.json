@@ -1,0 +1,504 @@
+{
+ "repo": "memos",
+ "summary": "Self-hosted note-taking app: a Go backend and a React SPA. Layers are documented and lint-enforced: cmd -> server (Connect/gRPC-Gateway API, file server, MCP, auth) -> core (transport-free rules) -> store (facade plus three SQL drivers) -> provider/markdown/filter -> internal. Imports checked do point downward. The weak point is that the layering is newer than the code: much memo, attachment and notification behaviour still sits in server/api, and some setting rules sit in store. Within the web app, components/hooks/lib are mostly ordered, with small upward leaks.",
+ "layers": [
+  [
+   "cmd/"
+  ],
+  [
+   "server/"
+  ],
+  [
+   "core/"
+  ],
+  [
+   "store/"
+  ],
+  [
+   "provider/",
+   "markdown/",
+   "filter/"
+  ],
+  [
+   "internal/"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "space",
+   "paths": [
+    "server/api/space_service.go",
+    "server/api/space_service_converters.go",
+    "server/api/space_service_notifications.go",
+    "store/space.go",
+    "store/space_icon.go",
+    "store/db/mysql/space.go",
+    "store/db/mysql/space_delete.go",
+    "store/db/postgres/space.go",
+    "store/db/postgres/space_delete.go",
+    "store/db/sqlite/space.go",
+    "store/db/sqlite/space_delete.go"
+   ],
+   "about": "Spaces, memberships, invitations",
+   "basis": "documented"
+  },
+  {
+   "name": "attachment",
+   "paths": [
+    "server/api/attachment_media_metadata.go",
+    "server/api/attachment_motion.go",
+    "server/api/attachment_service.go",
+    "server/api/attachment_service_image.go",
+    "server/api/attachment_service_replace.go",
+    "server/api/attachment_service_storage.go",
+    "server/api/attachment_upload.go",
+    "server/api/upload_session.go",
+    "server/fileserver/",
+    "store/attachment.go",
+    "store/attachment_delete.go",
+    "store/storage.go",
+    "store/db/mysql/attachment.go",
+    "store/db/mysql/attachment_delete.go",
+    "store/db/postgres/attachment.go",
+    "store/db/postgres/attachment_delete.go",
+    "store/db/sqlite/attachment.go",
+    "store/db/sqlite/attachment_delete.go",
+    "provider/storage/",
+    "internal/motionphoto/",
+    "internal/jpegicc/",
+    "internal/imagelimit/"
+   ],
+   "about": "Attachments, uploads, blob storage, thumbnails and file serving",
+   "basis": "my own reading"
+  },
+  {
+   "name": "memo-export",
+   "paths": [
+    "core/memoexport/",
+    "server/api/user_service_memo_export.go",
+    "server/api/user_service_memo_import.go",
+    "server/api/user_service_memo_transfer.go"
+   ],
+   "about": "Export format, export and import of memos",
+   "basis": "documented"
+  },
+  {
+   "name": "semantic-search-and-ai",
+   "paths": [
+    "core/memoembedding/",
+    "provider/ai/",
+    "server/api/ai_service.go",
+    "server/api/ai_service_converters.go",
+    "server/api/ai_service_embedding.go",
+    "server/api/ai_service_failures.go",
+    "server/api/ai_service_providers.go",
+    "server/api/ai_service_tags.go",
+    "server/api/instance_service_ai.go",
+    "server/api/memo_service_semantic_search.go",
+    "store/memo_embedding.go",
+    "store/db/mysql/memo_embedding.go",
+    "store/db/postgres/memo_embedding.go",
+    "store/db/sqlite/memo_embedding.go"
+   ],
+   "about": "Embedding index, transcription, AI providers",
+   "basis": "my own reading"
+  },
+  {
+   "name": "notification",
+   "paths": [
+    "core/notification/",
+    "server/api/notification_email.go",
+    "server/api/memo_mention_helpers.go",
+    "server/api/user_service_notifications.go",
+    "server/api/memo_service_webhooks.go",
+    "server/api/user_service_webhooks.go",
+    "store/inbox.go",
+    "store/db/mysql/inbox.go",
+    "store/db/postgres/inbox.go",
+    "store/db/sqlite/inbox.go",
+    "internal/email/",
+    "internal/webhook/"
+   ],
+   "about": "Inbox, mentions, email and webhook notifications",
+   "basis": "documented"
+  },
+  {
+   "name": "memo",
+   "paths": [
+    "server/api/memo_access.go",
+    "server/api/memo_attachment_service.go",
+    "server/api/memo_batch_helpers.go",
+    "server/api/memo_create_helpers.go",
+    "server/api/memo_relation_service.go",
+    "server/api/memo_service.go",
+    "server/api/memo_service_comments.go",
+    "server/api/memo_service_converter.go",
+    "server/api/memo_service_filter.go",
+    "server/api/memo_service_link_metadata.go",
+    "server/api/memo_service_query.go",
+    "server/api/memo_share_service.go",
+    "server/api/memo_update_helpers.go",
+    "server/api/memo_view_icon.go",
+    "server/api/reaction_service.go",
+    "server/api/user_service_memo_views.go",
+    "server/api/filter_access.go",
+    "store/memo.go",
+    "store/memo_attachment.go",
+    "store/memo_comment.go",
+    "store/memo_delete_policy.go",
+    "store/memo_relation.go",
+    "store/memo_share.go",
+    "store/memo_view_icon.go",
+    "store/reaction.go",
+    "store/reaction_policy.go",
+    "store/db/mysql/memo.go",
+    "store/db/mysql/memo_access.go",
+    "store/db/mysql/memo_attachment.go",
+    "store/db/mysql/memo_comment.go",
+    "store/db/mysql/memo_delete_policy.go",
+    "store/db/mysql/memo_policy.go",
+    "store/db/mysql/memo_relation.go",
+    "store/db/mysql/memo_relation_policy.go",
+    "store/db/mysql/memo_share.go",
+    "store/db/postgres/memo.go",
+    "store/db/postgres/memo_access.go",
+    "store/db/postgres/memo_attachment.go",
+    "store/db/postgres/memo_comment.go",
+    "store/db/postgres/memo_delete_policy.go",
+    "store/db/postgres/memo_policy.go",
+    "store/db/postgres/memo_relation.go",
+    "store/db/postgres/memo_relation_policy.go",
+    "store/db/postgres/memo_share.go",
+    "store/db/sqlite/memo.go",
+    "store/db/sqlite/memo_access.go",
+    "store/db/sqlite/memo_attachment.go",
+    "store/db/sqlite/memo_comment.go",
+    "store/db/sqlite/memo_delete_policy.go",
+    "store/db/sqlite/memo_policy.go",
+    "store/db/sqlite/memo_relation.go",
+    "store/db/sqlite/memo_relation_policy.go",
+    "store/db/sqlite/memo_share.go",
+    "store/db/mysql/reaction.go",
+    "store/db/mysql/reaction_policy.go",
+    "store/db/postgres/reaction.go",
+    "store/db/postgres/reaction_policy.go",
+    "store/db/sqlite/reaction.go",
+    "store/db/sqlite/reaction_policy.go",
+    "core/access/",
+    "core/memopayload/",
+    "internal/linkmeta/"
+   ],
+   "about": "Memo lifecycle, comments, relations, reactions, shares, views, access rules",
+   "basis": "documented"
+  },
+  {
+   "name": "markdown-engine",
+   "paths": [
+    "markdown/"
+   ],
+   "about": "Markdown parsing, syntax extensions, rendering",
+   "basis": "documented"
+  },
+  {
+   "name": "filter-engine",
+   "paths": [
+    "filter/"
+   ],
+   "about": "CEL filter compiled to per-dialect SQL",
+   "basis": "documented"
+  },
+  {
+   "name": "identity-and-users",
+   "paths": [
+    "server/auth/",
+    "core/identityprovider/",
+    "core/user/",
+    "provider/idp/",
+    "server/api/auth_service.go",
+    "server/api/auth_service_session.go",
+    "server/api/auth_service_sso.go",
+    "server/api/idp_service.go",
+    "server/api/sso_username.go",
+    "server/api/user_service.go",
+    "server/api/user_service_access_tokens.go",
+    "server/api/user_service_converters.go",
+    "server/api/user_service_filter.go",
+    "server/api/user_service_identities.go",
+    "server/api/user_service_settings.go",
+    "server/api/user_service_stats.go",
+    "server/api/user_service_usage.go",
+    "server/api/user_resource_name.go",
+    "server/api/authz.go",
+    "server/api/acl_config.go",
+    "store/user.go",
+    "store/user_delete.go",
+    "store/user_identity.go",
+    "store/user_setting.go",
+    "store/user_unique.go",
+    "store/idp.go",
+    "store/auth_config.go",
+    "store/db/mysql/user.go",
+    "store/db/mysql/user_delete.go",
+    "store/db/mysql/user_identity.go",
+    "store/db/mysql/user_setting.go",
+    "store/db/postgres/user.go",
+    "store/db/postgres/user_delete.go",
+    "store/db/postgres/user_identity.go",
+    "store/db/postgres/user_setting.go",
+    "store/db/sqlite/user.go",
+    "store/db/sqlite/user_delete.go",
+    "store/db/sqlite/user_identity.go",
+    "store/db/sqlite/user_setting.go",
+    "store/db/mysql/idp.go",
+    "store/db/postgres/idp.go",
+    "store/db/sqlite/idp.go",
+    "store/db/mysql/auth_config.go",
+    "store/db/postgres/auth_config.go",
+    "store/db/sqlite/auth_config.go"
+   ],
+   "about": "Users, sign-in, tokens, SSO, identity providers",
+   "basis": "my own reading"
+  },
+  {
+   "name": "instance-configuration",
+   "paths": [
+    "core/instancesetting/",
+    "core/configuration/",
+    "core/usagelimit/",
+    "server/api/instance_service.go",
+    "server/api/instance_service_configuration.go",
+    "server/api/instance_service_converters.go",
+    "server/api/instance_service_usage_limits.go",
+    "server/api/instance_service_validation.go",
+    "server/api/instance_stats.go",
+    "server/api/usage_limit.go",
+    "store/instance_setting.go",
+    "store/usage_limit.go",
+    "store/configuration_state.go",
+    "store/db/mysql/instance_setting.go",
+    "store/db/postgres/instance_setting.go",
+    "store/db/sqlite/instance_setting.go"
+   ],
+   "about": "Instance settings, usage limits, declarative configuration",
+   "basis": "documented"
+  },
+  {
+   "name": "mcp",
+   "paths": [
+    "server/mcp/"
+   ],
+   "about": "Model Context Protocol server",
+   "basis": "documented"
+  },
+  {
+   "name": "web-app",
+   "paths": [
+    "web/src/components/",
+    "web/src/pages/",
+    "web/src/layouts/",
+    "web/src/router/",
+    "web/src/hooks/",
+    "web/src/contexts/",
+    "web/src/lib/",
+    "web/src/utils/",
+    "web/src/sw/"
+   ],
+   "about": "React SPA",
+   "basis": "documented"
+  }
+ ],
+ "shared": [
+  "cmd/",
+  "server/server.go",
+  "server/cors.go",
+  "server/frontend/",
+  "server/api/api.go",
+  "server/api/connect_services.go",
+  "server/api/connect_handler.go",
+  "server/api/connect_interceptors.go",
+  "server/api/common.go",
+  "server/api/resource_name.go",
+  "server/api/sse_hub.go",
+  "server/api/sse_handler.go",
+  "server/api/gateway_route_resolver.go",
+  "server/api/header_carrier.go",
+  "server/api/ratelimit.go",
+  "store/store.go",
+  "store/driver.go",
+  "store/cache.go",
+  "store/cache/",
+  "store/common.go",
+  "store/transaction.go",
+  "store/migrator.go",
+  "store/migration/",
+  "store/db/db.go",
+  "internal/",
+  "proto/"
+ ],
+ "findings": [
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "server/api/memo_service.go",
+    "server/api/memo_attachment_service.go",
+    "server/api/user_service_memo_import.go",
+    "server/api/memo_mention_helpers.go",
+    "core/"
+   ],
+   "says": "The memo write use case (authorization, placement and visibility rules, payload rebuild, transaction assembly, notifications, webhooks, indexing) lives in the RPC handlers although the docs say handlers are thin and rules go to core/. There is no core/memo, so import reaches back into handler internals.",
+   "evidence": [
+    "server/api/memo_service.go:65 createMemoWithUID: parent resolution, quota, transaction, webhooks, SSE, embedding, mentions",
+    "server/api/memo_service.go:422 UpdateMemo applies SPACE visibility/placement invariants inline",
+    "server/api/memo_attachment_service.go:157 createMemoWithMutation builds store.MemoMutation in transport",
+    "server/api/user_service_memo_import.go:279 importer calls i.service.createMemoWithMutation",
+    "server/api/user_service_memo_import.go:365 buildMemo applies visibility rules",
+    "core/README.md:4 core holds decisions more than one transport/path must apply"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "store/db/sqlite/",
+    "store/db/postgres/",
+    "store/db/mysql/"
+   ],
+   "says": "Three drivers each re-implement not only SQL but the transactional orchestration around it (user deletion, memo delete and write authorization, space membership flows), so a rule change has to be made three times. Some decisions are already shared in store; the step sequences are not.",
+   "evidence": [
+    "store/db/sqlite/user_delete.go:25 DeleteUser: admin retention, membership check, target collection, ordered sweeps (nearly identical to mysql)",
+    "store/db/sqlite/memo_policy.go:42 validateSQLiteMemoWritePolicy",
+    "store/db/sqlite/memo_delete_policy.go:12 DeleteMemoWithPolicy",
+    "store/db/postgres/memo_delete_policy.go:38 same authorization steps and errors repeated",
+    "store/db/sqlite/space.go:218 CreateSpaceInvitation",
+    "store/db/postgres/space.go:227 CreateSpaceInvitation"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "store/storage.go",
+    "store/usage_limit.go",
+    "core/instancesetting/instancesetting.go",
+    "server/api/instance_service.go"
+   ],
+   "says": "Instance-setting rules that core/instancesetting is documented to own sit partly in store: usage-limit validation, storage normalization and the API's update-preparation (keep secrets, preserve referenced storages). core calls down into store for them.",
+   "evidence": [
+    "core/README.md:16 instancesetting owns the rules each setting group must meet",
+    "store/usage_limit.go:58 ValidateInstanceUsageLimitsSetting",
+    "core/instancesetting/instancesetting.go:72 delegates to store.ValidateInstanceUsageLimitsSetting",
+    "store/storage.go:90 PrepareInstanceStorageSettingUpdate",
+    "server/api/instance_service.go:235 API handler calls it",
+    "core/instancesetting/instancesetting.go:172 calls store.NormalizeInstanceStorageSetting"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "server/api/attachment_service_storage.go",
+    "server/fileserver/fileserver.go"
+   ],
+   "says": "Opening attachment content by storage type (local path resolution, S3, database blob) is written twice, once in the API and once in the file server; a new backend or path rule must be changed in both.",
+   "evidence": [
+    "server/api/attachment_service_storage.go:291 openAttachmentContent switches on StorageType",
+    "server/fileserver/fileserver.go:360 getAttachmentReader repeats the switch",
+    "server/fileserver/fileserver.go:389 resolveLocalPath repeats the path join at api/attachment_service_storage.go:294"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "server/api/"
+   ],
+   "says": "One flat package and one APIService struct implement eight services plus attachment storage, image processing, SSE, rate limiting and webhooks, so every handler can reach every other's internals.",
+   "evidence": [
+    "server/api/api.go:62 APIService embeds eight Unimplemented*ServiceServer types",
+    "server/api/attachment_service_storage.go:71 saveAttachmentContent (storage machinery)",
+    "server/api/user_service_memo_import.go:166 memo import hosted on the same struct"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "store/user_setting.go"
+   ],
+   "says": "One 800-line file is the persistence API for refresh tokens, personal access tokens, webhooks and memo views plus the raw/proto codec; these are separate features that only share a table.",
+   "evidence": [
+    "store/user_setting.go:173 AddUserRefreshToken",
+    "store/user_setting.go:295 AddUserPersonalAccessToken",
+    "store/user_setting.go:414 AddUserWebhook",
+    "store/user_setting.go:543 AddUserMemoView",
+    "store/user_setting.go:690 convertUserSettingFromRaw"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "web/src/components/Settings/",
+    "web/src/components/UserMenu.tsx",
+    "web/src/components/DrawingSheet/DrawingViewer.tsx",
+    "web/src/components/MemoEditor/"
+   ],
+   "says": "MemoEditor is documented as the one door to memo editing, yet other components import its internal hooks and services (upload, transcription, recorder, draft cache), which are really shared capabilities.",
+   "evidence": [
+    "web/src/components/Settings/TranscriptionPlayground.tsx:5 imports MemoEditor/edit/components, hooks and services",
+    "web/src/components/UserMenu.tsx:18 imports edit/services/cacheService",
+    "web/src/components/DrawingSheet/DrawingViewer.tsx:3 imports edit/services/uploadService",
+    "web/src/components/MemoEditor/README.md:5 MemoEditor is the one way a memo is shown, edited or composed"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "web/src/lib/",
+    "web/src/contexts/MemoFilterContext.tsx"
+   ],
+   "says": "Pure lib modules take the MemoFilter and time-basis types from React context files, so the filter model lives in the UI state layer below which lib should sit.",
+   "evidence": [
+    "web/src/lib/context-suggestions.ts:1 imports MemoFilter from contexts",
+    "web/src/lib/calendar-utils.ts:2 imports MemoTimeBasis from contexts/ViewContext",
+    "web/src/contexts/MemoFilterContext.tsx:20 MemoFilter interface and pure parse/stringify functions"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "server/api/connect_services.go",
+   "why": "800 lines of near-identical wrappers, but it is the mechanical Connect-to-gRPC adapter with no logic."
+  },
+  {
+   "where": "server/mcp/ -> server/api",
+   "why": "One transport importing another looks wrong, but MCP forwards tool calls through the API routes in-process and only takes the request-size constant (server/mcp/service.go:23)."
+  },
+  {
+   "where": "core/identityprovider/, core/instancesetting/ API<->store converters",
+   "why": "Proto conversion in the business layer is deliberate and documented: declarative config files are API messages (core/README.md)."
+  },
+  {
+   "where": "server/api/usage_limit.go and core/usagelimit/",
+   "why": "Not duplication: the api file only maps core refusals to RPC errors (server/api/usage_limit.go:44)."
+  },
+  {
+   "where": "store/db/{sqlite,mysql,postgres} query builders",
+   "why": "Per-dialect SQL behind one Driver interface is expected; only the repeated orchestration is worth reducing."
+  },
+  {
+   "where": "store/ -> markdown/parser, provider/storage",
+   "why": "Downward imports allowed by the documented layering (.golangci.yaml depguard)."
+  }
+ ]
+}

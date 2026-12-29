@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+monica	reversed	0	found	app/Enums | app/Enums/MeasurementEnum.php :: app/Enums/MeasurementEnum.php
+monica	reversed	1	missed	app/Notifications | app/Notifications/ChannelTestMessage.php :: app/Notifications/ChannelTestMessage.php
+monica	reversed	2	found	app/Http/Resources | app/Http/Resources/UserResource.php :: app/Http/Resources/UserResource.php
+monica	reversed	3	found	app/Http | app/Http/Dav/AddressBookBackend.php :: app/Http/Dav/AddressBookBackend.php
+monica	reversed	4	found	app/Models | app/Models/StructureVersion.php :: app/Models/StructureVersion.php
+monica	reversed	5	found	app/ViewModels | app/ViewModels/Settings/Account/Billing/InvoicesViewModel.php :: app/ViewModels/Settings/Account/Billing/InvoicesViewModel.php
+monica	tangle	0	found	app/Helpers | app/Exceptions :: app/Exceptions/FilterTimedOut.php, app/Exceptions/ListingHasNothingToPublish.php, app/Exceptions/PossessionTypeFileIsNotReadable.php, app/Exceptions/SmartListDefinitionIsNotSavable.php, app/Exceptions/StructureFileIsNotReadable.php
+monica	tangle	1	found	app/Jobs | app/Models :: app/Models/AccountExport.php, app/Models/AccountImportItem.php, app/Models/AdministratorLog.php, app/Models/ContactDuplicateCandidate.php, app/Models/ContactNameRepresentation.php
+monica	tangle	2	found	app/Jobs | app/Models :: app/Models/AccountExport.php, app/Models/AccountImportItem.php, app/Models/AdministratorLog.php, app/Models/ContactDuplicateCandidate.php, app/Models/ContactNameRepresentation.php
+monica	tangle	3	found	app/Helpers | app/Exceptions :: app/Exceptions/FilterTimedOut.php, app/Exceptions/ListingHasNothingToPublish.php, app/Exceptions/PossessionTypeFileIsNotReadable.php, app/Exceptions/SmartListDefinitionIsNotSavable.php, app/Exceptions/StructureFileIsNotReadable.php
+monica	tangle	4	found	app/Helpers | app/Exceptions :: app/Exceptions/FilterTimedOut.php, app/Exceptions/ListingHasNothingToPublish.php, app/Exceptions/PossessionTypeFileIsNotReadable.php, app/Exceptions/SmartListDefinitionIsNotSavable.php, app/Exceptions/StructureFileIsNotReadable.php
+monica	tangle	5	found	app/Helpers | app/Exceptions :: app/Exceptions/FilterTimedOut.php, app/Exceptions/ListingHasNothingToPublish.php, app/Exceptions/PossessionTypeFileIsNotReadable.php, app/Exceptions/SmartListDefinitionIsNotSavable.php, app/Exceptions/StructureFileIsNotReadable.php
+monica	leak	0	found	app/Rules/OrderedNumberRange.php :: app/Rules/OrderedNumberRange.php
+monica	leak	1	found	app/Http/Controllers/Api/PossessionTypes/PossessionFieldGroupPositionController.php :: app/Http/Controllers/Api/PossessionTypes/PossessionFieldGroupPositionController.php
+monica	leak	2	found	app/Exceptions/StructureFileIsNotReadable.php :: app/Exceptions/StructureFileIsNotReadable.php
+monica	leak	3	found	app/Http/Controllers/Api/Admin/AgentFeedbackController.php :: app/Http/Controllers/Api/Admin/AgentFeedbackController.php
+monica	leak	4	found	app/Http/Controllers/App/Settings/Account/LifeEventTypes/LifeEventCategoryActivationController.php :: app/Http/Controllers/App/Settings/Account/LifeEventTypes/LifeEventCategoryActivationController.php
+monica	leak	5	found	app/Http/Controllers/App/Settings/Account/Billing/BillingCurrencyController.php :: app/Http/Controllers/App/Settings/Account/Billing/BillingCurrencyController.php
+monica	copied-type	0	found	UpdateDashboardSection :: resources/views/app/admin/accounts/UpdateDashboardSection.php
+monica	copied-type	1	found	UpdateLifeEventTypePosition :: lang/ta_IN/UpdateLifeEventTypePosition.php
+monica	copied-type	2	found	SaveFieldValuesRequest :: resources/views/app/admin/changelog/SaveFieldValuesRequest.php
+monica	copied-type	3	found	PasswordResetLinkController :: resources/views/app/settings/account/entity-types/PasswordResetLinkController.php
+monica	copied-type	4	found	DeleteLifeEventCategory :: app/Http/Controllers/App/Settings/Account/PossessionTypes/DeleteLifeEventCategory.php
+monica	copied-type	5	found	VaultRemindersSentViewModel :: resources/views/app/welcome/VaultRemindersSentViewModel.php
+monica	copied-directory	0	found	app/ViewModels/Admin_v2 :: app/ViewModels/Admin_v2/AccountViewModel.php, app/ViewModels/Admin_v2/AccountsViewModel.php, app/ViewModels/Admin_v2/AdminNavigationViewModel.php, app/ViewModels/Admin_v2/AdministratorLogsViewModel.php, app/ViewModels/Admin_v2/AdministratorsViewModel.php, app/ViewModels/Admin_v2/AgentFeedbackQueueViewModel.php, app/ViewModels/Admin_v2/AgentFeedbackReportViewModel.php, ap
+monica	copied-directory	1	found	app/ViewModels/Support_v2 :: app/ViewModels/Support_v2/SupportConfirmationViewModel.php, app/ViewModels/Support_v2/SupportNavigation.php, app/ViewModels/Support_v2/SupportRequestFormViewModel.php, app/ViewModels/Support_v2/SupportRequestViewModel.php, app/ViewModels/Support_v2/SupportRequestsViewModel.php
+monica	copied-directory	2	found	app/Contracts_v2 :: app/Contracts_v2/CalendarSystem.php, app/Contracts_v2/CarriesOnAccountChannel.php, app/Contracts_v2/FilterCriterion.php, app/Contracts_v2/HasEmailType.php, app/Contracts_v2/SourceFormatVisitor.php, app/Contracts_v2/SuppliedValueListItem.php, app/Contracts_v2/Translatable.php
+monica	copied-directory	3	found	app/Http/Controllers/Api/Admin_v2 :: app/Http/Controllers/Api/Admin_v2/AgentFeedbackController.php, app/Http/Controllers/Api/Admin_v2/AgentFeedbackNoteController.php, app/Http/Controllers/Api/Admin_v2/AgentFeedbackStatusController.php, app/Http/Controllers/Api/Admin_v2/SupportIssueLinkController.php, app/Http/Controllers/Api/Admin_v2/SupportNoteController.php, app/Http/Controllers/Api/Admin_v2/Sup
+monica	copied-directory	4	found	app/Http/Controllers/App/Auth_v2 :: app/Http/Controllers/App/Auth_v2/ConfirmPasswordController.php, app/Http/Controllers/App/Auth_v2/EmailVerificationController.php, app/Http/Controllers/App/Auth_v2/LocaleController.php, app/Http/Controllers/App/Auth_v2/LoginController.php, app/Http/Controllers/App/Auth_v2/MagicLinkController.php, app/Http/Controllers/App/Auth_v2/NewPasswordController.php, app/Htt
+monica	copied-directory	5	found	app/Http/Dav_v2 :: app/Http/Dav_v2/AddressBookBackend.php, app/Http/Dav_v2/CalendarBackend.php, app/Http/Dav_v2/CardDavPlugin.php, app/Http/Dav_v2/CollectionChanges.php, app/Http/Dav_v2/DAVRedirect.php, app/Http/Dav_v2/GroupVCard.php, app/Http/Dav_v2/ICalendarWriter.php, app/Http/Dav_v2/MoveGuard.php, app/Http/Dav_v2/PrincipalBackend.php, app/Http/Dav_v2/ReadOnlyCalendar.php, app/Http/Dav_v2/VCard
+monica	harmless	0	same	

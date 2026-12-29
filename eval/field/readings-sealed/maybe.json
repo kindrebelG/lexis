@@ -1,0 +1,429 @@
+{
+ "repo": "maybe",
+ "summary": "A Rails personal-finance app: families own accounts, whose dated entries (transaction, trade, valuation) are materialised into daily holdings and balances, then reported as balance sheet, income statement and budgets. Data arrives by hand, CSV import or Plaid; market data, LLM and billing come through app/models/provider. The documented convention is skinny controllers and fat models, with no service layer. The intended direction is controllers/jobs/components -> models -> providers. It mostly holds, but models also render Turbo partials, lib/money calls back into an ActiveRecord model, and several rules (transfer creation, budget-excluded kinds, currency conversion) are repeated across controllers and SQL.",
+ "layers": [
+  [
+   "app/views",
+   "app/components",
+   "app/javascript"
+  ],
+  [
+   "app/controllers",
+   "app/jobs"
+  ],
+  [
+   "app/models"
+  ],
+  [
+   "app/models/provider"
+  ],
+  [
+   "lib"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "accounts and ledger",
+   "paths": [
+    "app/models/account.rb",
+    "app/models/account",
+    "app/models/entry.rb",
+    "app/models/entry_search.rb",
+    "app/models/entryable.rb",
+    "app/models/valuation.rb",
+    "app/models/valuation",
+    "app/models/transaction.rb",
+    "app/models/transaction",
+    "app/models/depository.rb",
+    "app/models/investment.rb",
+    "app/models/crypto.rb",
+    "app/models/property.rb",
+    "app/models/vehicle.rb",
+    "app/models/loan.rb",
+    "app/models/credit_card.rb",
+    "app/models/other_asset.rb",
+    "app/models/other_liability.rb",
+    "app/models/concerns/accountable.rb",
+    "app/models/address.rb",
+    "app/controllers/accounts_controller.rb",
+    "app/controllers/transactions_controller.rb",
+    "app/controllers/transactions",
+    "app/controllers/valuations_controller.rb",
+    "app/controllers/depositories_controller.rb",
+    "app/controllers/investments_controller.rb",
+    "app/controllers/cryptos_controller.rb",
+    "app/controllers/properties_controller.rb",
+    "app/controllers/vehicles_controller.rb",
+    "app/controllers/loans_controller.rb",
+    "app/controllers/credit_cards_controller.rb",
+    "app/controllers/other_assets_controller.rb",
+    "app/controllers/other_liabilities_controller.rb"
+   ],
+   "about": "Accounts, their types and the dated entries that change them",
+   "basis": "documented"
+  },
+  {
+   "name": "balances and holdings",
+   "paths": [
+    "app/models/balance",
+    "app/models/balance.rb",
+    "app/models/holding",
+    "app/models/holding.rb",
+    "app/models/series.rb",
+    "app/models/trend.rb"
+   ],
+   "about": "Daily materialisation of balances and holdings, and chart series",
+   "basis": "directory"
+  },
+  {
+   "name": "trading and securities",
+   "paths": [
+    "app/models/trade.rb",
+    "app/models/trade",
+    "app/models/security.rb",
+    "app/models/security",
+    "app/controllers/trades_controller.rb",
+    "app/controllers/holdings_controller.rb",
+    "app/controllers/securities_controller.rb"
+   ],
+   "about": "Trades, securities and their prices",
+   "basis": "my own reading"
+  },
+  {
+   "name": "transfers",
+   "paths": [
+    "app/models/transfer.rb",
+    "app/models/transfer",
+    "app/models/rejected_transfer.rb",
+    "app/models/family/auto_transfer_matchable.rb",
+    "app/controllers/transfers_controller.rb",
+    "app/controllers/transfer_matches_controller.rb"
+   ],
+   "about": "Pairing money movements between accounts",
+   "basis": "documented"
+  },
+  {
+   "name": "classification and rules",
+   "paths": [
+    "app/models/category.rb",
+    "app/models/tag.rb",
+    "app/models/tagging.rb",
+    "app/models/merchant.rb",
+    "app/models/family_merchant.rb",
+    "app/models/provider_merchant.rb",
+    "app/models/rule.rb",
+    "app/models/rule",
+    "app/models/data_enrichment.rb",
+    "app/models/concerns/enrichable.rb",
+    "app/models/family/auto_categorizer.rb",
+    "app/models/family/auto_merchant_detector.rb",
+    "app/controllers/categories_controller.rb",
+    "app/controllers/category",
+    "app/controllers/tags_controller.rb",
+    "app/controllers/tag",
+    "app/controllers/rules_controller.rb",
+    "app/controllers/family_merchants_controller.rb"
+   ],
+   "about": "Categories, tags, merchants and automated enrichment",
+   "basis": "my own reading"
+  },
+  {
+   "name": "reporting and budgeting",
+   "paths": [
+    "app/models/balance_sheet.rb",
+    "app/models/balance_sheet",
+    "app/models/income_statement.rb",
+    "app/models/income_statement",
+    "app/models/budget.rb",
+    "app/models/budget_category.rb",
+    "app/models/period.rb",
+    "app/controllers/budgets_controller.rb",
+    "app/controllers/budget_categories_controller.rb",
+    "app/controllers/pages_controller.rb"
+   ],
+   "about": "Net worth, income/expense analytics and budgets",
+   "basis": "my own reading"
+  },
+  {
+   "name": "CSV import",
+   "paths": [
+    "app/models/import.rb",
+    "app/models/import",
+    "app/models/account_import.rb",
+    "app/models/mint_import.rb",
+    "app/models/trade_import.rb",
+    "app/models/transaction_import.rb",
+    "app/controllers/imports_controller.rb",
+    "app/controllers/import"
+   ],
+   "about": "CSV upload, mapping, publish and revert",
+   "basis": "documented"
+  },
+  {
+   "name": "Plaid bank linking",
+   "paths": [
+    "app/models/plaid_item.rb",
+    "app/models/plaid_item",
+    "app/models/plaid_account.rb",
+    "app/models/plaid_account",
+    "app/models/plaid_entry",
+    "app/models/family/plaid_connectable.rb",
+    "app/controllers/plaid_items_controller.rb"
+   ],
+   "about": "Fetching and normalising Plaid data",
+   "basis": "documented"
+  },
+  {
+   "name": "market data",
+   "paths": [
+    "app/models/exchange_rate.rb",
+    "app/models/exchange_rate",
+    "app/models/market_data_importer.rb"
+   ],
+   "about": "Exchange rates and the bulk market-data import",
+   "basis": "my own reading"
+  },
+  {
+   "name": "AI assistant",
+   "paths": [
+    "app/models/assistant.rb",
+    "app/models/assistant",
+    "app/models/chat.rb",
+    "app/models/chat",
+    "app/models/message.rb",
+    "app/models/user_message.rb",
+    "app/models/assistant_message.rb",
+    "app/models/developer_message.rb",
+    "app/models/tool_call.rb",
+    "app/models/tool_call",
+    "app/controllers/chats_controller.rb",
+    "app/controllers/messages_controller.rb"
+   ],
+   "about": "LLM chat with function calling",
+   "basis": "my own reading"
+  },
+  {
+   "name": "identity, household and subscription",
+   "paths": [
+    "app/models/user.rb",
+    "app/models/session.rb",
+    "app/models/current.rb",
+    "app/models/family.rb",
+    "app/models/family/subscribeable.rb",
+    "app/models/family/data_exporter.rb",
+    "app/models/family_export.rb",
+    "app/models/invitation.rb",
+    "app/models/invite_code.rb",
+    "app/models/api_key.rb",
+    "app/models/mobile_device.rb",
+    "app/models/impersonation_session.rb",
+    "app/models/impersonation_session_log.rb",
+    "app/models/subscription.rb",
+    "app/controllers/sessions_controller.rb",
+    "app/controllers/users_controller.rb",
+    "app/controllers/registrations_controller.rb",
+    "app/controllers/mfa_controller.rb",
+    "app/controllers/subscriptions_controller.rb",
+    "app/controllers/invitations_controller.rb"
+   ],
+   "about": "Users, families, auth, billing and export",
+   "basis": "my own reading"
+  },
+  {
+   "name": "sync engine",
+   "paths": [
+    "app/models/sync.rb",
+    "app/models/concerns/syncable.rb",
+    "app/models/family/syncer.rb",
+    "app/models/family/sync_complete_event.rb"
+   ],
+   "about": "Background sync tree and completion",
+   "basis": "documented"
+  },
+  {
+   "name": "external API",
+   "paths": [
+    "app/controllers/api"
+   ],
+   "about": "Versioned JSON API with OAuth and API keys",
+   "basis": "documented"
+  }
+ ],
+ "shared": [
+  "app/models/provider",
+  "app/models/provider.rb",
+  "app/models/application_record.rb",
+  "app/models/setting.rb",
+  "app/models/concerns/monetizable.rb",
+  "app/models/demo",
+  "app/components",
+  "app/helpers",
+  "app/javascript",
+  "app/services",
+  "app/jobs",
+  "app/mailers",
+  "lib",
+  "app/controllers/concerns",
+  "app/controllers/application_controller.rb"
+ ],
+ "findings": [
+  {
+   "kind": "scattered",
+   "where": [
+    "app/models/family/auto_transfer_matchable.rb",
+    "app/models/transfer/creator.rb",
+    "app/models/transfer.rb",
+    "app/controllers/transfer_matches_controller.rb"
+   ],
+   "says": "Creating a transfer and stamping both transactions' kind is done three separate ways (auto-match, Creator, a controller), and the account-to-kind rule exists twice.",
+   "evidence": [
+    "app/models/transfer.rb:16 Transfer.kind_for_account",
+    "app/models/transfer/creator.rb:68 outflow_transaction_kind repeats the same loan/liability/funds_movement branch",
+    "app/controllers/transfer_matches_controller.rb:13 controller sets outflow and inflow kinds itself",
+    "app/models/family/auto_transfer_matchable.rb:63 third path: Transfer.create! then update kinds"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "app/models/income_statement/totals.rb",
+    "app/models/income_statement/family_stats.rb",
+    "app/models/income_statement/category_stats.rb",
+    "app/models/transaction/search.rb"
+   ],
+   "says": "Which transaction kinds count as income or expense is hard-coded in several SQL strings, and they disagree: income statement queries exclude one_time, search totals do not.",
+   "evidence": [
+    "app/models/income_statement/totals.rb:47 NOT IN ('funds_movement','one_time','cc_payment')",
+    "app/models/income_statement/family_stats.rb:47 same list",
+    "app/models/income_statement/category_stats.rb:50 same list",
+    "app/models/transaction/search.rb:50 NOT IN ('funds_movement','cc_payment')"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "app/models/balance_sheet/account_totals.rb",
+    "app/models/concerns/accountable.rb",
+    "app/models/holding.rb",
+    "app/models/transaction/search.rb",
+    "app/models/income_statement/totals.rb",
+    "app/models/family/auto_transfer_matchable.rb"
+   ],
+   "says": "Currency conversion by joining exchange_rates with a COALESCE(rate,1) fallback is rewritten in many queries, so the missing-rate policy has no single home.",
+   "evidence": [
+    "app/models/balance_sheet/account_totals.rb:51 LEFT JOIN exchange_rates",
+    "app/models/concerns/accountable.rb:63 same join",
+    "app/models/holding.rb:33 same join",
+    "app/models/transaction/search.rb:56 same join",
+    "app/models/income_statement/totals.rb:42 same join"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "app/models/account/sync_complete_event.rb",
+    "app/models/family/sync_complete_event.rb",
+    "app/models/plaid_item/sync_complete_event.rb",
+    "app/models/balance_sheet/account_group.rb"
+   ],
+   "says": "Domain models know view partial paths, DOM ids and desktop/mobile sidebar variants in order to push Turbo updates, so markup changes reach into app/models.",
+   "evidence": [
+    "app/models/account/sync_complete_event.rb:15 partial: \"accounts/account\"",
+    "app/models/account/sync_complete_event.rb:43 builds [tab, mobile] target tuples",
+    "app/models/family/sync_complete_event.rb:11 partial: \"pages/dashboard/balance_sheet\"",
+    "app/models/balance_sheet/account_group.rb:24 dom_id(tab:, mobile:)"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "app/controllers/api/v1/transactions_controller.rb",
+    "app/controllers/transactions_controller.rb",
+    "app/models/transaction/search.rb"
+   ],
+   "says": "The API controller reimplements transaction filtering, search and sign rules that Transaction::Search and the web controller already have, and repeats the save/sync/lock sequence.",
+   "evidence": [
+    "app/controllers/api/v1/transactions_controller.rb:172 apply_filters",
+    "app/controllers/api/v1/transactions_controller.rb:242 apply_search",
+    "app/models/transaction/search.rb:108 apply_type_filter",
+    "app/controllers/transactions_controller.rb:60 save, sync_account_later, lock attributes"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "app/controllers/pages_controller.rb"
+   ],
+   "says": "The dashboard controller builds the whole cashflow Sankey graph (nodes, links, percentages, surplus, colours) as private controller code.",
+   "evidence": [
+    "app/controllers/pages_controller.rb:60 build_cashflow_sankey_data, about 95 lines",
+    "app/controllers/pages_controller.rb:140 surplus computed in the controller"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "app/controllers/api/v1/auth_controller.rb"
+   ],
+   "says": "The API auth controller holds password policy, signup/invite rules, device registration and OAuth token issuance inline.",
+   "evidence": [
+    "app/controllers/api/v1/auth_controller.rb:151 validate_password policy defined in the controller",
+    "app/controllers/api/v1/auth_controller.rb:175 create_or_update_device",
+    "app/controllers/api/v1/auth_controller.rb:192 Doorkeeper::AccessToken.create!"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "lib/money.rb"
+   ],
+   "says": "The Money value library defaults its rate store to the ActiveRecord model ExchangeRate, so lib depends on app and a conversion can trigger a lookup or provider fetch.",
+   "evidence": [
+    "lib/money.rb:33 store: ExchangeRate default",
+    "lib/money.rb:49 store.find_or_fetch_rate inside exchange_to"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "app/models/provider with the */provided.rb concerns",
+   "why": "Registry plus concept interfaces plus per-model Provided concerns is a documented, consistent seam; models do not call vendor HTTP clients directly."
+  },
+  {
+   "where": "app/models/balance and app/models/holding",
+   "why": "Forward/reverse calculators and materializers look duplicated but are two real strategies (manual vs linked accounts) over one pipeline; balances depending on holdings is the natural direction."
+  },
+  {
+   "where": "app/models/account.rb and app/models/entry.rb delegated types",
+   "why": "Account/Accountable and Entry/Entryable mutual references are how delegated_type works, not a tangle."
+  },
+  {
+   "where": "app/models/plaid_item, plaid_account, plaid_entry",
+   "why": "Three directories for Plaid follow the three records and keep vendor mapping at the edge, writing into the core models one way."
+  },
+  {
+   "where": "app/models/income_statement",
+   "why": "Raw SQL in small query objects is a sensible place for aggregation; the problem is only the repeated business predicates."
+  },
+  {
+   "where": "app/models/demo/generator.rb",
+   "why": "Very large, but it is development seed data with no runtime dependents worth splitting for."
+  }
+ ]
+}

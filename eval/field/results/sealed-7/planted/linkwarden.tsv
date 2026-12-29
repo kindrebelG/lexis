@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+linkwarden	reversed	0	found	apps/extension/src/@/lib | apps/extension/src/@/lib/actions/tags.ts :: apps/extension/src/@/lib/actions/tags.ts
+linkwarden	reversed	1	missed	apps/web/layouts | apps/web/layouts/AuthRedirect.tsx :: apps/web/layouts/AuthRedirect.tsx
+linkwarden	reversed	2	found	apps/extension/src/@/lib | apps/extension/src/@/lib/actions/tags.ts :: apps/extension/src/@/lib/actions/tags.ts
+linkwarden	reversed	3	found	apps/web/hooks | apps/web/hooks/usePermissions.tsx :: apps/web/hooks/usePermissions.tsx
+linkwarden	reversed	4	found	apps/extension/src/@/lib | apps/extension/src/@/lib/actions/tags.ts :: apps/extension/src/@/lib/actions/tags.ts
+linkwarden	reversed	5	found	apps/mobile/lib | apps/mobile/lib/colors.ts :: apps/mobile/lib/colors.ts
+linkwarden	tangle	0	no-site	
+linkwarden	tangle	1	no-site	
+linkwarden	tangle	2	no-site	
+linkwarden	tangle	3	no-site	
+linkwarden	tangle	4	no-site	
+linkwarden	tangle	5	no-site	
+linkwarden	leak	0	missed	apps/mobile/app/subscribe.tsx :: apps/mobile/app/subscribe.tsx
+linkwarden	leak	1	missed	apps/mobile/components/ActionSheets/ReaderSettingsSheet.tsx :: apps/mobile/components/ActionSheets/ReaderSettingsSheet.tsx
+linkwarden	leak	2	found	apps/web/components/VirtualRows.tsx :: apps/web/components/VirtualRows.tsx
+linkwarden	leak	3	missed	apps/mobile/app/index.tsx :: apps/mobile/app/index.tsx
+linkwarden	leak	4	missed	apps/web/pages/register.tsx :: apps/web/pages/register.tsx
+linkwarden	leak	5	missed	apps/mobile/components/ui/VerificationCodeInput.tsx :: apps/mobile/components/ui/VerificationCodeInput.tsx
+linkwarden	copied-type	0	missed	TextareaProps :: apps/web/pages/api/v1/avatar/Textarea.tsx
+linkwarden	copied-type	1	missed	WhatsNewItem :: apps/web/components/ModalContent/whatsNew.ts
+linkwarden	copied-type	2	missed	TextareaProps :: apps/web/pages/auth/Textarea.tsx
+linkwarden	copied-type	3	missed	LatestAnnouncement :: apps/web/lib/api/controllers/collections/collectionId/getLatestAnnouncement.ts
+linkwarden	copied-type	4	missed	ThemeName :: apps/mobile/components/Formats/colors.ts
+linkwarden	copied-type	5	found	MobileData :: apps/worker/lib/global.ts
+linkwarden	copied-directory	0	found	apps/web/pages_v2 :: apps/web/pages_v2/_app.tsx, apps/web/pages_v2/_document.tsx, apps/web/pages_v2/dashboard.tsx, apps/web/pages_v2/forgot.tsx, apps/web/pages_v2/index.tsx, apps/web/pages_v2/login.tsx, apps/web/pages_v2/member-onboarding.tsx, apps/web/pages_v2/register.tsx, apps/web/pages_v2/search.tsx, apps/web/pages_v2/subscribe.tsx
+linkwarden	copied-directory	1	found	apps/web/pages/api/v1/auth_v2 :: apps/web/pages/api/v1/auth_v2/[...all].ts, apps/web/pages/api/v1/auth_v2/forgot-password.ts, apps/web/pages/api/v1/auth_v2/request-verification-email.ts, apps/web/pages/api/v1/auth_v2/reset-password.ts, apps/web/pages/api/v1/auth_v2/verify-email.ts
+linkwarden	copied-directory	2	found	apps/worker/lib/preservationScheme_v2 :: apps/worker/lib/preservationScheme_v2/clearCookieBanners.ts, apps/worker/lib/preservationScheme_v2/handleArchivePreview.ts, apps/worker/lib/preservationScheme_v2/handleMonolith.ts, apps/worker/lib/preservationScheme_v2/handleReadability.ts, apps/worker/lib/preservationScheme_v2/handleScreenshotAndPdf.ts, apps/worker/lib/preservationScheme_v2/hideAds.ts, app
+linkwarden	copied-directory	3	found	apps/extension/src/@/components_v2 :: apps/extension/src/@/components_v2/BookmarkForm.tsx, apps/extension/src/@/components_v2/CollectionInput.tsx, apps/extension/src/@/components_v2/Container.tsx, apps/extension/src/@/components_v2/ModeToggle.tsx, apps/extension/src/@/components_v2/NotConfigured.tsx, apps/extension/src/@/components_v2/OptionsForm.tsx, apps/extension/src/@/components_v2/SelectInput
+linkwarden	copied-directory	4	found	apps/web/lib/api/auth_v2 :: apps/web/lib/api/auth_v2/authTestServer.ts, apps/web/lib/api/auth_v2/config.ts, apps/web/lib/api/auth_v2/index.ts, apps/web/lib/api/auth_v2/legacySession.ts, apps/web/lib/api/auth_v2/legacyToken.ts, apps/web/lib/api/auth_v2/nextAuthTokenFixtures.ts, apps/web/lib/api/auth_v2/passwordAttemptLimit.ts, apps/web/lib/api/auth_v2/prismaForAuth.ts, apps/web/lib/api/auth_v2/star
+linkwarden	copied-directory	5	found	packages/lib_v2 :: packages/lib_v2/constants.ts, packages/lib_v2/formatStats.ts, packages/lib_v2/generatePreview.ts, packages/lib_v2/getFormatBasedOnPreference.ts, packages/lib_v2/getFormatFromContentType.ts, packages/lib_v2/getLinkTypeFromFormat.ts, packages/lib_v2/getOriginalFormat.ts, packages/lib_v2/getPreservedFormatUrl.ts, packages/lib_v2/isArchivalTag.ts, packages/lib_v2/isDangerousLinkUrl.
+linkwarden	harmless	0	same	

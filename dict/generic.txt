@@ -1,0 +1,73 @@
+# Generic vocabulary: English verbs, adjectives and nouns that show up in
+# code of every domain and say nothing about the business. Merged into the
+# `construct` category. Keep real domain nouns (user, order, invoice) out.
+
+[construct]
+accept access accumulate acc achieve acquire act activate adapt adjust advance affect
+aggregate align allow alter alternate analyze annotate announce anticipate
+appear approach appropriate arrange ask assign associate assume attach attempt
+augment auto automatic available avoid await aware
+back backward bad basic bear become behave behavior behaviour belong best better bind
+blank boot bottom bound boundary branch break bridge bring broad broken bump bundle
+calculate capture care carry case cast catch cause center centre chain change
+changed character cheap choice choose chosen clean cleanup clear close closed code
+collapse collect combine come commit common compact complex component compute concrete
+condition confirm conflict connect consider consist constant construct consume contain
+content continue control convention core correct create creation critical
+cross current cut
+dangerous decide declare decorate decrease dedupe deep define definition degrade delta
+demand depend deprecated derive describe design desired detach detect determine develop
+dev differ different difficult dim direct direction directly dirty disable discard
+discover distinct divide document draw drive duplicate dynamic
+early easy edge edit effective else emit empty enable encounter enforce enough
+enter entire equal equivalent escape essential establish estimate evaluate even eventually
+evict exact example exceed except exclude exist existing expand expect expected expensive
+explain explicit expose express extend extension ext extract
+fact factor fall fallback false fast feature feed fetch figure fill final finalize finish
+fire fix fixed flag flat flip flow flush follow force forward found free fresh full fully
+gather general generate give global go good grow guarantee
+half happen hard heavy hello help hidden high hint hit hold hook hot ignore illegal
+immediate implement implicit import important improve improvement include increase
+indicate individual infer inherit initial inline insert inspect install instead integrate
+intend intent internal interpret introduce invalid invariant issue
+keep kind known large last late later latest lazy lead leave left legacy less level light
+like likely limit linear little live long look loose lose low
+maintain major make manage manual mark match matter maybe measure meet mention merge method
+middle minor miss missing modify more move much multiple must mutate
+native natural near necessary need negative nested never next nice normal note nothing
+notice
+observe obtain occur odd old once only open operate opposite optimize optional original
+otherwise outer overall override own
+pack pair partial pass past path pattern pending perform permanent pick place plain 
+plus point positive possible post potential prefer prefix prepare present preserve
+prevent primary prior private probably problem proceed produce proper protect provide
+public pull pure purpose push put
+quick quickly
+raise rank rather reach real realize reason rebuild receive recent recognize record
+recover reduce refer reflect refresh regular reject relate relative relevant rely remain
+remember render repeat replace report represent request require required reserve respect
+respond rest restore restrict retain reuse reveal right rule run
+safe same satisfy save scan second see seek select send separate sequence serve share
+shift short show side significant similar simple simply skip slow small smart soft solve
+sort special specific specify split stable stage standard stash stay step still stop
+straight strategy strict strip strong structure system submit subsequent succeed suggest suitable
+summary super supply support suppose sure surface suspend
+take tell tend term test third thought throw tight top touch track translate
+treat trim try turn twice typical
+ultimate unexpected unique unit unknown unless unlike unused upper upstream usage use
+useful usual
+vary verify view visit
+walk want warn watch weak whole wide win wire wish within work worth wrap wrong
+yield
+
+# Short forms and code slang that are not business words.
+fg bg st wg lid gid ix iy iz dx dy dz dt du dv nx ny nz px py pz rx ry rz tx ty tz
+cb fn ok tw el sb td nc sw hw rv ws ns cs js ts db fs ui ux io os
+viz uvs djb uv xyz rgb hsl abc qwe asdf foo bar baz qux
+cmp cpy mov lhs rhs acc tmp ret len cnt prv nxt dbg
+impl decl stmt expr ident tok lit sym arr obj fmt kv nb dir
+
+# ---- additions from eval/terms.tsv grading ----
+busy secondary tertiary readable writable zero smooth cold warm scratch variant
+identifier resource platform developer engine phase preview shape graph
+coll pts dist tex obs mat num cnt

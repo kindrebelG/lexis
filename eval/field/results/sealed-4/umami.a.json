@@ -1,0 +1,5358 @@
+{
+  "claims": [
+    {
+      "action": "Hand these to src/components/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 2,
+          "path": "src/components/hooks/context/useBoard.ts",
+          "text": "uses `BoardContext`, `BoardContextValue` of src/app/(main)/boards/BoardProvider.tsx"
+        },
+        {
+          "line": 2,
+          "path": "src/components/hooks/context/useLink.ts",
+          "text": "uses `LinkContext` of src/app/(main)/links/LinkProvider.tsx"
+        },
+        {
+          "line": 2,
+          "path": "src/components/hooks/context/usePixel.ts",
+          "text": "uses `PixelContext` of src/app/(main)/pixels/PixelProvider.tsx"
+        },
+        {
+          "line": 2,
+          "path": "src/components/hooks/context/useShare.ts",
+          "text": "uses `ShareContext` of src/app/share/ShareProvider.tsx"
+        },
+        {
+          "line": 2,
+          "path": "src/components/hooks/context/useTeam.ts",
+          "text": "uses `TeamContext` of src/app/(main)/teams/TeamProvider.tsx"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "8 more"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by src/app/ (774 links), but reaches back into it in at least 13 places",
+      "subject": "src/components/",
+      "weight": 59.540000915527344
+    },
+    {
+      "action": "Move src/queries/prisma/apiKey.ts, src/queries/prisma/board.ts, src/queries/prisma/link.ts and 9 more out of src/queries/: what is taken needs nothing else in there.",
+      "exhibits": [
+        {
+          "line": 26,
+          "path": "src/lib/auth.ts",
+          "text": "uses `getApiKeyByHash`, `updateApiKeyLastUsed` of src/queries/prisma/apiKey.ts"
+        },
+        {
+          "line": 27,
+          "path": "src/lib/auth.ts",
+          "text": "uses `getShare` of src/queries/prisma/share.ts"
+        },
+        {
+          "line": 28,
+          "path": "src/lib/auth.ts",
+          "text": "uses `getUser` of src/queries/prisma/user.ts"
+        },
+        {
+          "line": 2,
+          "path": "src/lib/entity.ts",
+          "text": "uses `getBoard` of src/queries/prisma/board.ts"
+        },
+        {
+          "line": 2,
+          "path": "src/lib/entity.ts",
+          "text": "uses `getLink` of src/queries/prisma/link.ts"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "9 more"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by src/queries/ (364 links), but reaches back into it in at least 14 places",
+      "subject": "src/lib/",
+      "weight": 26.0
+    },
+    {
+      "action": "Hand these to src/lib/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 5,
+          "path": "src/lib/errors/access.ts",
+          "text": "uses `canViewAuthenticatedWebsite` of src/permissions/share.ts"
+        },
+        {
+          "line": 5,
+          "path": "src/lib/errors/access.ts",
+          "text": "uses `canUpdateWebsite` of src/permissions/website.ts"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by src/permissions/ (33 links), but reaches back into it in at least 2 places",
+      "subject": "src/lib/",
+      "weight": 16.5
+    },
+    {
+      "action": "If they are kept as snapshots, leave them out with an `.ignore` file: every number here counts them too. If all are in use, make them one.",
+      "exhibits": [
+        {
+          "line": 1,
+          "path": "src/app/api/websites/[websiteId]/event-data-pivot/array-series/route.ts",
+          "text": "src/app/api/websites/[websiteId]/event-data-pivot/ has 3 of them"
+        },
+        {
+          "line": 1,
+          "path": "src/app/api/websites/[websiteId]/session-data/array-series/route.ts",
+          "text": "src/app/api/websites/[websiteId]/session-data/ has 3 of them"
+        }
+      ],
+      "kind": "copied-directory",
+      "says": "2 directories hold nearly the same files: `array-series/route.ts`, `numeric-series/route.ts`, `property-series/route.ts`",
+      "subject": "src/app/api/websites/[websiteId]/event-data-pivot, src/app/api/websites/[websiteId]/session-data",
+      "weight": 3.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "request",
+        "response",
+        "post",
+        "operation",
+        "website"
+      ],
+      "across": [],
+      "files": [
+        "src/app/api/2fa/disable/route.ts",
+        "src/app/api/2fa/setup/cancel/route.ts",
+        "src/app/api/2fa/setup/confirm/route.ts",
+        "src/app/api/2fa/setup/initiate/route.ts",
+        "src/app/api/2fa/status/route.ts",
+        "src/app/api/2fa/verify/route.ts",
+        "src/app/api/admin/2fa/global/route.ts",
+        "src/app/api/admin/teams/[teamId]/2fa/route.ts",
+        "src/app/api/admin/teams/route.ts",
+        "src/app/api/admin/users/[userId]/2fa/route.ts",
+        "src/app/api/admin/users/route.ts",
+        "src/app/api/admin/websites/route.ts",
+        "src/app/api/auth/login/contract.ts",
+        "src/app/api/auth/login/route.ts",
+        "src/app/api/auth/login/schema.ts",
+        "src/app/api/auth/logout/route.ts",
+        "src/app/api/auth/sso/route.ts",
+        "src/app/api/auth/subscription/route.ts",
+        "src/app/api/auth/verify/route.ts",
+        "src/app/api/batch/route.ts",
+        "src/app/api/boards/[boardId]/clone/route.ts",
+        "src/app/api/boards/[boardId]/route.ts",
+        "src/app/api/boards/[boardId]/shares/route.ts",
+        "src/app/api/boards/route.ts",
+        "src/app/api/dashboard/route.ts",
+        "src/app/api/heartbeat/route.ts",
+        "src/app/api/links/[linkId]/route.ts",
+        "src/app/api/links/[linkId]/shares/route.ts",
+        "src/app/api/links/charts/route.ts",
+        "src/app/api/links/route.ts",
+        "src/app/api/me/api-keys/[keyId]/route.ts",
+        "src/app/api/me/api-keys/route.ts",
+        "src/app/api/me/password/route.ts",
+        "src/app/api/me/route.ts",
+        "src/app/api/me/teams/route.ts",
+        "src/app/api/me/websites/route.ts",
+        "src/app/api/pixels/[pixelId]/route.ts",
+        "src/app/api/pixels/[pixelId]/shares/route.ts",
+        "src/app/api/pixels/charts/route.ts",
+        "src/app/api/pixels/route.ts",
+        "src/app/api/realtime/[websiteId]/route.ts",
+        "src/app/api/record/route.ts",
+        "src/app/api/scripts/telemetry/route.ts",
+        "src/app/api/send/contract.ts",
+        "src/app/api/send/request-schema.ts",
+        "src/app/api/send/route.ts",
+        "src/app/api/share/[slug]/route.ts",
+        "src/app/api/share/id/[shareId]/route.ts",
+        "src/app/api/share/route.ts",
+        "src/app/api/teams/[teamId]/boards/route.ts",
+        "src/app/api/teams/[teamId]/links/route.ts",
+        "src/app/api/teams/[teamId]/pixels/route.ts",
+        "src/app/api/teams/[teamId]/route.ts",
+        "src/app/api/teams/[teamId]/users/[userId]/route.ts",
+        "src/app/api/teams/[teamId]/users/route.ts",
+        "src/app/api/teams/[teamId]/websites/route.ts",
+        "src/app/api/teams/join/route.ts",
+        "src/app/api/teams/route.ts",
+        "src/app/api/users/[userId]/route.ts",
+        "src/app/api/users/[userId]/teams/route.ts",
+        "src/app/api/users/[userId]/websites/route.ts",
+        "src/app/api/users/route.ts",
+        "src/app/api/websites/[websiteId]/active/contract.ts",
+        "src/app/api/websites/[websiteId]/active/route.ts",
+        "src/app/api/websites/[websiteId]/analytics-schema.ts",
+        "src/app/api/websites/[websiteId]/annotations/[annotationId]/route.ts",
+        "src/app/api/websites/[websiteId]/annotations/route.ts",
+        "src/app/api/websites/[websiteId]/attribution/contract.ts",
+        "src/app/api/websites/[websiteId]/attribution/route.ts",
+        "src/app/api/websites/[websiteId]/breakdown/contract.ts",
+        "src/app/api/websites/[websiteId]/breakdown/route.ts",
+        "src/app/api/websites/[websiteId]/contract.ts",
+        "src/app/api/websites/[websiteId]/daterange/route.ts",
+        "src/app/api/websites/[websiteId]/errors/[issueId]/contract.ts",
+        "src/app/api/websites/[websiteId]/errors/[issueId]/events/[eventId]/contract.ts",
+        "src/app/api/websites/[websiteId]/errors/[issueId]/events/[eventId]/route.ts",
+        "src/app/api/websites/[websiteId]/errors/[issueId]/events/contract.ts",
+        "src/app/api/websites/[websiteId]/errors/[issueId]/events/route.ts",
+        "src/app/api/websites/[websiteId]/errors/[issueId]/route.ts",
+        "src/app/api/websites/[websiteId]/errors/[issueId]/values/contract.ts",
+        "src/app/api/websites/[websiteId]/errors/[issueId]/values/route.ts",
+        "src/app/api/websites/[websiteId]/errors/contract.ts",
+        "src/app/api/websites/[websiteId]/errors/route.ts",
+        "src/app/api/websites/[websiteId]/errors/stats/contract.ts",
+        "src/app/api/websites/[websiteId]/errors/stats/route.ts",
+        "src/app/api/websites/[websiteId]/errors/values/contract.ts",
+        "src/app/api/websites/[websiteId]/errors/values/route.ts",
+        "src/app/api/websites/[websiteId]/event-data-pivot/array-series/route.ts",
+        "src/app/api/websites/[websiteId]/event-data-pivot/date-series/route.ts",
+        "src/app/api/websites/[websiteId]/event-data-pivot/numeric-series/route.ts",
+        "src/app/api/websites/[websiteId]/event-data-pivot/numeric-stats/route.ts",
+        "src/app/api/websites/[websiteId]/event-data-pivot/property-series/route.ts",
+        "src/app/api/websites/[websiteId]/event-data-pivot/route.ts",
+        "src/app/api/websites/[websiteId]/event-data/[eventId]/route.ts",
+        "src/app/api/websites/[websiteId]/event-data/events/route.ts",
+        "src/app/api/websites/[websiteId]/event-data/fields/route.ts",
+        "src/app/api/websites/[websiteId]/event-data/properties/route.ts",
+        "src/app/api/websites/[websiteId]/event-data/route.ts",
+        "src/app/api/websites/[websiteId]/event-data/stats/route.ts",
+        "src/app/api/websites/[websiteId]/event-data/values/route.ts",
+        "src/app/api/websites/[websiteId]/events/contract.ts",
+        "src/app/api/websites/[websiteId]/events/route.ts",
+        "src/app/api/websites/[websiteId]/events/series/route.ts",
+        "src/app/api/websites/[websiteId]/events/stats/route.ts",
+        "src/app/api/websites/[websiteId]/export/route.ts",
+        "src/app/api/websites/[websiteId]/funnels/[funnelId]/breakdown/contract.ts",
+        "src/app/api/websites/[websiteId]/funnels/[funnelId]/breakdown/route.ts",
+        "src/app/api/websites/[websiteId]/funnels/[funnelId]/chart/contract.ts",
+        "src/app/api/websites/[websiteId]/funnels/[funnelId]/chart/route.ts",
+        "src/app/api/websites/[websiteId]/funnels/[funnelId]/contract.ts",
+        "src/app/api/websites/[websiteId]/funnels/[funnelId]/route.ts",
+        "src/app/api/websites/[websiteId]/funnels/[funnelId]/stats/contract.ts",
+        "src/app/api/websites/[websiteId]/funnels/[funnelId]/stats/route.ts",
+        "src/app/api/websites/[websiteId]/funnels/[funnelId]/times/contract.ts",
+        "src/app/api/websites/[websiteId]/funnels/[funnelId]/times/route.ts",
+        "src/app/api/websites/[websiteId]/funnels/contract.ts",
+        "src/app/api/websites/[websiteId]/funnels/route.ts",
+        "src/app/api/websites/[websiteId]/funnels/stats/contract.ts",
+        "src/app/api/websites/[websiteId]/funnels/stats/route.ts",
+        "src/app/api/websites/[websiteId]/goals/[goalId]/breakdown/contract.ts",
+        "src/app/api/websites/[websiteId]/goals/[goalId]/breakdown/route.ts",
+        "src/app/api/websites/[websiteId]/goals/[goalId]/chart/contract.ts",
+        "src/app/api/websites/[websiteId]/goals/[goalId]/chart/route.ts",
+        "src/app/api/websites/[websiteId]/goals/[goalId]/contract.ts",
+        "src/app/api/websites/[websiteId]/goals/[goalId]/route.ts",
+        "src/app/api/websites/[websiteId]/goals/[goalId]/stats/contract.ts",
+        "src/app/api/websites/[websiteId]/goals/[goalId]/stats/route.ts",
+        "src/app/api/websites/[websiteId]/goals/[goalId]/summary/contract.ts",
+        "src/app/api/websites/[websiteId]/goals/[goalId]/summary/route.ts",
+        "src/app/api/websites/[websiteId]/goals/contract.ts",
+        "src/app/api/websites/[websiteId]/goals/route.ts",
+        "src/app/api/websites/[websiteId]/goals/stats/contract.ts",
+        "src/app/api/websites/[websiteId]/goals/stats/route.ts",
+        "src/app/api/websites/[websiteId]/heatmaps/contract.ts",
+        "src/app/api/websites/[websiteId]/heatmaps/route.ts",
+        "src/app/api/websites/[websiteId]/journeys/contract.ts",
+        "src/app/api/websites/[websiteId]/journeys/route.ts",
+        "src/app/api/websites/[websiteId]/metrics/contract.ts",
+        "src/app/api/websites/[websiteId]/metrics/expanded/route.ts",
+        "src/app/api/websites/[websiteId]/metrics/route.ts",
+        "src/app/api/websites/[websiteId]/pageviews/contract.ts",
+        "src/app/api/websites/[websiteId]/pageviews/route.ts",
+        "src/app/api/websites/[websiteId]/performance/chart/contract.ts",
+        "src/app/api/websites/[websiteId]/performance/chart/route.ts",
+        "src/app/api/websites/[websiteId]/performance/metrics/contract.ts",
+        "src/app/api/websites/[websiteId]/performance/metrics/route.ts",
+        "src/app/api/websites/[websiteId]/performance/stats/contract.ts",
+        "src/app/api/websites/[websiteId]/performance/stats/route.ts",
+        "src/app/api/websites/[websiteId]/recorder/route.ts",
+        "src/app/api/websites/[websiteId]/replays/[replayId]/route.ts",
+        "src/app/api/websites/[websiteId]/replays/route.ts",
+        "src/app/api/websites/[websiteId]/replays/saved/[replayId]/route.ts",
+        "src/app/api/websites/[websiteId]/replays/saved/route.ts",
+        "src/app/api/websites/[websiteId]/reset/route.ts",
+        "src/app/api/websites/[websiteId]/retention/contract.ts",
+        "src/app/api/websites/[websiteId]/retention/route.ts",
+        "src/app/api/websites/[websiteId]/revenue/chart/route.ts",
+        "src/app/api/websites/[websiteId]/revenue/metrics/route.ts",
+        "src/app/api/websites/[websiteId]/revenue/sessions/route.ts",
+        "src/app/api/websites/[websiteId]/revenue/stats/route.ts",
+        "src/app/api/websites/[websiteId]/route.ts",
+        "src/app/api/websites/[websiteId]/segments/[segmentId]/route.ts",
+        "src/app/api/websites/[websiteId]/segments/route.ts",
+        "src/app/api/websites/[websiteId]/session-data-pivot/route.ts",
+        "src/app/api/websites/[websiteId]/session-data/array-series/route.ts",
+        "src/app/api/websites/[websiteId]/session-data/date-series/route.ts",
+        "src/app/api/websites/[websiteId]/session-data/numeric-series/route.ts",
+        "src/app/api/websites/[websiteId]/session-data/numeric-stats/route.ts",
+        "src/app/api/websites/[websiteId]/session-data/properties/route.ts",
+        "src/app/api/websites/[websiteId]/session-data/property-series/route.ts",
+        "src/app/api/websites/[websiteId]/session-data/stats/route.ts",
+        "src/app/api/websites/[websiteId]/session-data/values/route.ts",
+        "src/app/api/websites/[websiteId]/sessions/[sessionId]/activity/route.ts",
+        "src/app/api/websites/[websiteId]/sessions/[sessionId]/contract.ts",
+        "src/app/api/websites/[websiteId]/sessions/[sessionId]/properties/route.ts",
+        "src/app/api/websites/[websiteId]/sessions/[sessionId]/replays/route.ts",
+        "src/app/api/websites/[websiteId]/sessions/[sessionId]/route.ts",
+        "src/app/api/websites/[websiteId]/sessions/contract.ts",
+        "src/app/api/websites/[websiteId]/sessions/route.ts",
+        "src/app/api/websites/[websiteId]/sessions/stats/route.ts",
+        "src/app/api/websites/[websiteId]/sessions/weekly/route.ts",
+        "src/app/api/websites/[websiteId]/shares/route.ts",
+        "src/app/api/websites/[websiteId]/stats/contract.ts",
+        "src/app/api/websites/[websiteId]/stats/route.ts",
+        "src/app/api/websites/[websiteId]/transfer/route.ts",
+        "src/app/api/websites/[websiteId]/utm/metrics/contract.ts",
+        "src/app/api/websites/[websiteId]/utm/metrics/route.ts",
+        "src/app/api/websites/[websiteId]/values/route.ts",
+        "src/app/api/websites/charts/route.ts",
+        "src/app/api/websites/contract.ts",
+        "src/app/api/websites/request-schema.ts",
+        "src/app/api/websites/response-schema.ts",
+        "src/app/api/websites/route.ts"
+      ],
+      "flat": false,
+      "inside": 0.019999999552965164,
+      "path": "src/app/api",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 555
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/permissions"
+          },
+          "links": 143
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/queries/sql"
+          },
+          "links": 104
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/queries/prisma"
+          },
+          "links": 79
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/openapi"
+          },
+          "links": 68
+        }
+      ]
+    },
+    {
+      "about": [
+        "unit",
+        "pagination",
+        "refetch",
+        "event",
+        "reconnect"
+      ],
+      "across": [],
+      "files": [
+        "src/components/hooks/context/useBoard.ts",
+        "src/components/hooks/context/useLink.ts",
+        "src/components/hooks/context/usePixel.ts",
+        "src/components/hooks/context/useShare.ts",
+        "src/components/hooks/context/useTeam.ts",
+        "src/components/hooks/context/useUser.ts",
+        "src/components/hooks/context/useWebsite.ts",
+        "src/components/hooks/index.ts",
+        "src/components/hooks/queries/useActiveUsersQuery.ts",
+        "src/components/hooks/queries/useAdsConnectionsQuery.ts",
+        "src/components/hooks/queries/useAnalyticsQuery.ts",
+        "src/components/hooks/queries/useApiKeysQuery.ts",
+        "src/components/hooks/queries/useAttributionQuery.ts",
+        "src/components/hooks/queries/useBoardQuery.ts",
+        "src/components/hooks/queries/useBoardSharesQuery.ts",
+        "src/components/hooks/queries/useBoardsQuery.ts",
+        "src/components/hooks/queries/useBreakdownQuery.ts",
+        "src/components/hooks/queries/useDashboardQuery.ts",
+        "src/components/hooks/queries/useDateRangeQuery.ts",
+        "src/components/hooks/queries/useDeleteQuery.ts",
+        "src/components/hooks/queries/useEventDataPivotQuery.ts",
+        "src/components/hooks/queries/useEventDataPropertiesQuery.ts",
+        "src/components/hooks/queries/useEventDataQuery.ts",
+        "src/components/hooks/queries/useEventStatsQuery.ts",
+        "src/components/hooks/queries/useFunnelQuery.ts",
+        "src/components/hooks/queries/useGoalQuery.ts",
+        "src/components/hooks/queries/useGoogleAdsQuery.ts",
+        "src/components/hooks/queries/useHeatmapQuery.ts",
+        "src/components/hooks/queries/useJourneyQuery.ts",
+        "src/components/hooks/queries/useLinkQuery.ts",
+        "src/components/hooks/queries/useLinkSharesQuery.ts",
+        "src/components/hooks/queries/useLinksQuery.ts",
+        "src/components/hooks/queries/useLoginQuery.ts",
+        "src/components/hooks/queries/usePerformanceChartQuery.ts",
+        "src/components/hooks/queries/usePerformanceMetricsQuery.ts",
+        "src/components/hooks/queries/usePerformanceStatsQuery.ts",
+        "src/components/hooks/queries/usePixelQuery.ts",
+        "src/components/hooks/queries/usePixelSharesQuery.ts",
+        "src/components/hooks/queries/usePixelsQuery.ts",
+        "src/components/hooks/queries/usePropertyArraySeriesQuery.ts",
+        "src/components/hooks/queries/usePropertyDateSeriesQuery.ts",
+        "src/components/hooks/queries/usePropertyFieldsQuery.ts",
+        "src/components/hooks/queries/usePropertyNumericSeriesQuery.ts",
+        "src/components/hooks/queries/usePropertyNumericStatsQuery.ts",
+        "src/components/hooks/queries/usePropertySeriesQuery.ts",
+        "src/components/hooks/queries/usePropertyValuesQuery.ts",
+        "src/components/hooks/queries/useRealtimeQuery.ts",
+        "src/components/hooks/queries/useReplayQuery.ts",
+        "src/components/hooks/queries/useReplaySavedQuery.ts",
+        "src/components/hooks/queries/useReplaysQuery.ts",
+        "src/components/hooks/queries/useRetentionQuery.ts",
+        "src/components/hooks/queries/useRevenueChartQuery.ts",
+        "src/components/hooks/queries/useRevenueMetricsQuery.ts",
+        "src/components/hooks/queries/useRevenueSessionsQuery.ts",
+        "src/components/hooks/queries/useRevenueStatsQuery.ts",
+        "src/components/hooks/queries/useSavedDefinitionsQuery.ts",
+        "src/components/hooks/queries/useSavedReplaysQuery.ts",
+        "src/components/hooks/queries/useSearchConsoleQuery.ts",
+        "src/components/hooks/queries/useSessionActivityQuery.ts",
+        "src/components/hooks/queries/useSessionDataActivityStatsQuery.ts",
+        "src/components/hooks/queries/useSessionDataPivotQuery.ts",
+        "src/components/hooks/queries/useSessionDataPropertiesQuery.ts",
+        "src/components/hooks/queries/useSessionDataQuery.ts",
+        "src/components/hooks/queries/useSessionDataValuesQuery.ts",
+        "src/components/hooks/queries/useSessionReplaysQuery.ts",
+        "src/components/hooks/queries/useShareTokenQuery.ts",
+        "src/components/hooks/queries/useTeamMembersQuery.ts",
+        "src/components/hooks/queries/useTeamQuery.ts",
+        "src/components/hooks/queries/useTeamWebsitesQuery.ts",
+        "src/components/hooks/queries/useTeamsQuery.ts",
+        "src/components/hooks/queries/useTwoFactorStatusQuery.ts",
+        "src/components/hooks/queries/useTwoFactorUserStatus.ts",
+        "src/components/hooks/queries/useTwoFactorVerifyMutation.ts",
+        "src/components/hooks/queries/useUTMMetricsQuery.ts",
+        "src/components/hooks/queries/useUpdateQuery.ts",
+        "src/components/hooks/queries/useUserQuery.ts",
+        "src/components/hooks/queries/useUserTeamsQuery.ts",
+        "src/components/hooks/queries/useUserWebsitesQuery.ts",
+        "src/components/hooks/queries/useUsersQuery.ts",
+        "src/components/hooks/queries/useWebsiteAnnotationsQuery.ts",
+        "src/components/hooks/queries/useWebsiteCohortQuery.ts",
+        "src/components/hooks/queries/useWebsiteCohortsQuery.ts",
+        "src/components/hooks/queries/useWebsiteEventsQuery.ts",
+        "src/components/hooks/queries/useWebsiteEventsSeriesQuery.ts",
+        "src/components/hooks/queries/useWebsiteExpandedMetricsQuery.ts",
+        "src/components/hooks/queries/useWebsiteListChartsQuery.ts",
+        "src/components/hooks/queries/useWebsiteMetricsQuery.ts",
+        "src/components/hooks/queries/useWebsitePageviewsQuery.ts",
+        "src/components/hooks/queries/useWebsiteQuery.ts",
+        "src/components/hooks/queries/useWebsiteSegmentQuery.ts",
+        "src/components/hooks/queries/useWebsiteSegmentsQuery.ts",
+        "src/components/hooks/queries/useWebsiteSessionQuery.ts",
+        "src/components/hooks/queries/useWebsiteSessionStatsQuery.ts",
+        "src/components/hooks/queries/useWebsiteSessionsQuery.ts",
+        "src/components/hooks/queries/useWebsiteSharesQuery.ts",
+        "src/components/hooks/queries/useWebsiteStatsQuery.ts",
+        "src/components/hooks/queries/useWebsiteValuesQuery.ts",
+        "src/components/hooks/queries/useWebsitesQuery.ts",
+        "src/components/hooks/queries/useWeeklyTrafficQuery.ts",
+        "src/components/hooks/useApi.ts",
+        "src/components/hooks/useBarDrillDown.ts",
+        "src/components/hooks/useConfig.ts",
+        "src/components/hooks/useCountryNames.ts",
+        "src/components/hooks/useDateParameters.ts",
+        "src/components/hooks/useDateRange.ts",
+        "src/components/hooks/useDocumentClick.ts",
+        "src/components/hooks/useEscapeKey.ts",
+        "src/components/hooks/useFields.ts",
+        "src/components/hooks/useFilterParameters.ts",
+        "src/components/hooks/useFilters.ts",
+        "src/components/hooks/useFlag.ts",
+        "src/components/hooks/useForceUpdate.ts",
+        "src/components/hooks/useFormat.ts",
+        "src/components/hooks/useGlobalState.ts",
+        "src/components/hooks/useLanguageNames.ts",
+        "src/components/hooks/useLocale.ts",
+        "src/components/hooks/useMessages.ts",
+        "src/components/hooks/useMobile.ts",
+        "src/components/hooks/useModified.ts",
+        "src/components/hooks/useNavigation.ts",
+        "src/components/hooks/useOperatorLabels.ts",
+        "src/components/hooks/usePageParameters.ts",
+        "src/components/hooks/usePagedQuery.ts",
+        "src/components/hooks/useReducedMotion.ts",
+        "src/components/hooks/useRegionNames.ts",
+        "src/components/hooks/useSlug.ts",
+        "src/components/hooks/useSticky.ts",
+        "src/components/hooks/useSubscription.ts",
+        "src/components/hooks/useTimezone.ts",
+        "src/components/hooks/useWebsiteNavItems.tsx"
+      ],
+      "flat": false,
+      "inside": 0.27000001072883606,
+      "path": "src/components/hooks",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 108
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/queries/sql"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/store"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/boards"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/admin"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/teams"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/links"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/pixels"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/share"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "clickhouse",
+        "relational",
+        "session",
+        "cohort",
+        "sql"
+      ],
+      "across": [],
+      "files": [
+        "src/queries/sql/attribution/getAttribution.ts",
+        "src/queries/sql/breakdown/getBreakdown.ts",
+        "src/queries/sql/errors/query.ts",
+        "src/queries/sql/errors/store.ts",
+        "src/queries/sql/events/getEventData.ts",
+        "src/queries/sql/events/getEventDataArraySeries.ts",
+        "src/queries/sql/events/getEventDataById.ts",
+        "src/queries/sql/events/getEventDataDateSeries.ts",
+        "src/queries/sql/events/getEventDataEvents.ts",
+        "src/queries/sql/events/getEventDataFields.ts",
+        "src/queries/sql/events/getEventDataNumericSeries.ts",
+        "src/queries/sql/events/getEventDataNumericStats.ts",
+        "src/queries/sql/events/getEventDataPivot.ts",
+        "src/queries/sql/events/getEventDataProperties.ts",
+        "src/queries/sql/events/getEventDataPropertySeries.ts",
+        "src/queries/sql/events/getEventDataStats.ts",
+        "src/queries/sql/events/getEventDataUsage.ts",
+        "src/queries/sql/events/getEventDataValues.ts",
+        "src/queries/sql/events/getEventExpandedMetrics.ts",
+        "src/queries/sql/events/getEventMetrics.ts",
+        "src/queries/sql/events/getEventStats.ts",
+        "src/queries/sql/events/getEventUsage.ts",
+        "src/queries/sql/events/getWebsiteEventStats.ts",
+        "src/queries/sql/events/getWebsiteEvents.ts",
+        "src/queries/sql/events/saveEvent.ts",
+        "src/queries/sql/events/saveEventData.ts",
+        "src/queries/sql/events/saveRevenue.ts",
+        "src/queries/sql/funnels/getFunnel.ts",
+        "src/queries/sql/getActiveVisitors.ts",
+        "src/queries/sql/getChannelExpandedMetrics.ts",
+        "src/queries/sql/getChannelMetrics.ts",
+        "src/queries/sql/getRealtimeActivity.ts",
+        "src/queries/sql/getRealtimeData.ts",
+        "src/queries/sql/getValues.ts",
+        "src/queries/sql/getWebsiteDateRange.ts",
+        "src/queries/sql/getWebsiteListCharts.ts",
+        "src/queries/sql/getWebsiteStats.ts",
+        "src/queries/sql/getWeeklyTraffic.ts",
+        "src/queries/sql/goals/getGoal.ts",
+        "src/queries/sql/heatmap/extractHeatmapEvents.ts",
+        "src/queries/sql/heatmap/getHeatmap.ts",
+        "src/queries/sql/heatmap/saveHeatmapEvents.ts",
+        "src/queries/sql/index.ts",
+        "src/queries/sql/journeys/getJourney.ts",
+        "src/queries/sql/pageviews/getPageviewExpandedMetrics.ts",
+        "src/queries/sql/pageviews/getPageviewMetrics.ts",
+        "src/queries/sql/pageviews/getPageviewStats.ts",
+        "src/queries/sql/performance/getPerformance.ts",
+        "src/queries/sql/performance/getPerformanceChart.ts",
+        "src/queries/sql/performance/getPerformanceMetrics.ts",
+        "src/queries/sql/performance/getPerformanceStats.ts",
+        "src/queries/sql/replays/getReplayChunks.ts",
+        "src/queries/sql/replays/getReplayDistinctIds.ts",
+        "src/queries/sql/replays/getSessionReplays.ts",
+        "src/queries/sql/replays/saveRecording.ts",
+        "src/queries/sql/retention/getRetention.ts",
+        "src/queries/sql/revenue/getRevenueChart.ts",
+        "src/queries/sql/revenue/getRevenueMetrics.ts",
+        "src/queries/sql/revenue/getRevenueSessions.ts",
+        "src/queries/sql/revenue/getRevenueStats.ts",
+        "src/queries/sql/revenue/importedRevenue.ts",
+        "src/queries/sql/sessions/createSession.ts",
+        "src/queries/sql/sessions/getLinkedDistinctIds.ts",
+        "src/queries/sql/sessions/getLinkedSessionIds.ts",
+        "src/queries/sql/sessions/getSessionActivity.ts",
+        "src/queries/sql/sessions/getSessionData.ts",
+        "src/queries/sql/sessions/getSessionDataActivityStats.ts",
+        "src/queries/sql/sessions/getSessionDataArraySeries.ts",
+        "src/queries/sql/sessions/getSessionDataDateSeries.ts",
+        "src/queries/sql/sessions/getSessionDataNumericSeries.ts",
+        "src/queries/sql/sessions/getSessionDataNumericStats.ts",
+        "src/queries/sql/sessions/getSessionDataPivot.ts",
+        "src/queries/sql/sessions/getSessionDataProperties.ts",
+        "src/queries/sql/sessions/getSessionDataPropertySeries.ts",
+        "src/queries/sql/sessions/getSessionDataValues.ts",
+        "src/queries/sql/sessions/getSessionExpandedMetrics.ts",
+        "src/queries/sql/sessions/getSessionMetrics.ts",
+        "src/queries/sql/sessions/getSessionStats.ts",
+        "src/queries/sql/sessions/getWebsiteSession.ts",
+        "src/queries/sql/sessions/getWebsiteSessionStats.ts",
+        "src/queries/sql/sessions/getWebsiteSessions.ts",
+        "src/queries/sql/sessions/saveSessionData.ts",
+        "src/queries/sql/sessions/saveSessionLink.ts",
+        "src/queries/sql/sessions/tryClaimAnonymousSession.ts",
+        "src/queries/sql/sessions/updateSession.ts",
+        "src/queries/sql/utm/getUTM.ts"
+      ],
+      "flat": false,
+      "inside": 0.1599999964237213,
+      "path": "src/queries/sql",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 320
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/queries/prisma"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "url",
+        "client",
+        "user",
+        "header",
+        "request"
+      ],
+      "across": [],
+      "files": [
+        "src/lib/analytics-query.ts",
+        "src/lib/analytics-schema.ts",
+        "src/lib/annotations.ts",
+        "src/lib/api-key.ts",
+        "src/lib/api-url.ts",
+        "src/lib/app-secret.ts",
+        "src/lib/auth.ts",
+        "src/lib/boardComponentCompatibility.ts",
+        "src/lib/boards.ts",
+        "src/lib/charts.ts",
+        "src/lib/clickhouse.ts",
+        "src/lib/client.ts",
+        "src/lib/collection-session.ts",
+        "src/lib/colors.ts",
+        "src/lib/config.ts",
+        "src/lib/constants.ts",
+        "src/lib/cors.ts",
+        "src/lib/country-codes.ts",
+        "src/lib/crypto.ts",
+        "src/lib/csp.ts",
+        "src/lib/data.ts",
+        "src/lib/date.ts",
+        "src/lib/db.ts",
+        "src/lib/detect.ts",
+        "src/lib/entity.ts",
+        "src/lib/errors/access.ts",
+        "src/lib/errors/collect.ts",
+        "src/lib/errors/contracts.ts",
+        "src/lib/errors/metrics.ts",
+        "src/lib/errors/normalize.ts",
+        "src/lib/errors/schema.ts",
+        "src/lib/fetch.ts",
+        "src/lib/filters.ts",
+        "src/lib/flags.ts",
+        "src/lib/format.ts",
+        "src/lib/generate.ts",
+        "src/lib/get-base-url.ts",
+        "src/lib/ip.ts",
+        "src/lib/jwt.ts",
+        "src/lib/kafka.ts",
+        "src/lib/lang.ts",
+        "src/lib/load.ts",
+        "src/lib/match-configured-path.ts",
+        "src/lib/mcp/auth.ts",
+        "src/lib/mcp/dispatch.ts",
+        "src/lib/params.ts",
+        "src/lib/password.ts",
+        "src/lib/prisma.ts",
+        "src/lib/react.ts",
+        "src/lib/recorder.ts",
+        "src/lib/redis.ts",
+        "src/lib/replay.ts",
+        "src/lib/request.ts",
+        "src/lib/response.ts",
+        "src/lib/return-url.ts",
+        "src/lib/schema.ts",
+        "src/lib/search.ts",
+        "src/lib/share.ts",
+        "src/lib/sort.ts",
+        "src/lib/storage.ts",
+        "src/lib/subscription.ts",
+        "src/lib/two-factor/backup-codes.ts",
+        "src/lib/two-factor/crypto.ts",
+        "src/lib/two-factor/policy.ts",
+        "src/lib/two-factor/rate-limit.ts",
+        "src/lib/two-factor/replay-prevention.ts",
+        "src/lib/two-factor/totp.ts",
+        "src/lib/types.ts",
+        "src/lib/url.ts",
+        "src/lib/utils.ts"
+      ],
+      "flat": false,
+      "inside": 0.05000000074505806,
+      "path": "src/lib",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/queries/prisma"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/queries/sql"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/openapi"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/permissions"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "svg",
+        "path",
+        "height",
+        "width",
+        "xml"
+      ],
+      "across": [],
+      "files": [
+        "src/components/svg/AddUser.tsx",
+        "src/components/svg/BarChart.tsx",
+        "src/components/svg/Bars.tsx",
+        "src/components/svg/Bolt.tsx",
+        "src/components/svg/Bookmark.tsx",
+        "src/components/svg/Calendar.tsx",
+        "src/components/svg/Change.tsx",
+        "src/components/svg/Clock.tsx",
+        "src/components/svg/Compare.tsx",
+        "src/components/svg/Dashboard.tsx",
+        "src/components/svg/Download.tsx",
+        "src/components/svg/Expand.tsx",
+        "src/components/svg/Export.tsx",
+        "src/components/svg/Flag.tsx",
+        "src/components/svg/Funnel.tsx",
+        "src/components/svg/Gauge.tsx",
+        "src/components/svg/Gear.tsx",
+        "src/components/svg/Globe.tsx",
+        "src/components/svg/Lightbulb.tsx",
+        "src/components/svg/Lightning.tsx",
+        "src/components/svg/Link.tsx",
+        "src/components/svg/Location.tsx",
+        "src/components/svg/Lock.tsx",
+        "src/components/svg/Logo.tsx",
+        "src/components/svg/LogoWhite.tsx",
+        "src/components/svg/Magnet.tsx",
+        "src/components/svg/Money.tsx",
+        "src/components/svg/Moon.tsx",
+        "src/components/svg/Network.tsx",
+        "src/components/svg/Nodes.tsx",
+        "src/components/svg/Overview.tsx",
+        "src/components/svg/Path.tsx",
+        "src/components/svg/Profile.tsx",
+        "src/components/svg/Pushpin.tsx",
+        "src/components/svg/Redo.tsx",
+        "src/components/svg/Reports.tsx",
+        "src/components/svg/Security.tsx",
+        "src/components/svg/Speaker.tsx",
+        "src/components/svg/Sun.tsx",
+        "src/components/svg/Switch.tsx",
+        "src/components/svg/Tag.tsx",
+        "src/components/svg/Target.tsx",
+        "src/components/svg/Visitor.tsx",
+        "src/components/svg/Website.tsx",
+        "src/components/svg/index.ts"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "src/components/svg",
+      "uses": []
+    },
+    {
+      "about": [
+        "board",
+        "pixel",
+        "untitled",
+        "width",
+        "url"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/boards/BoardAddButton.tsx",
+        "src/app/(main)/boards/BoardCloneButton.tsx",
+        "src/app/(main)/boards/BoardCloneForm.tsx",
+        "src/app/(main)/boards/BoardDeleteButton.tsx",
+        "src/app/(main)/boards/BoardDesignButton.tsx",
+        "src/app/(main)/boards/BoardEditButton.tsx",
+        "src/app/(main)/boards/BoardEditForm.tsx",
+        "src/app/(main)/boards/BoardEntityBadge.tsx",
+        "src/app/(main)/boards/BoardEventPropertyField.tsx",
+        "src/app/(main)/boards/BoardProvider.tsx",
+        "src/app/(main)/boards/BoardsDataTable.tsx",
+        "src/app/(main)/boards/BoardsPage.tsx",
+        "src/app/(main)/boards/BoardsTable.tsx",
+        "src/app/(main)/boards/TextBlock.tsx",
+        "src/app/(main)/boards/[boardId]/BoardComponentRenderer.tsx",
+        "src/app/(main)/boards/[boardId]/BoardComponentSelect.tsx",
+        "src/app/(main)/boards/[boardId]/BoardControls.tsx",
+        "src/app/(main)/boards/[boardId]/BoardEditBody.tsx",
+        "src/app/(main)/boards/[boardId]/BoardEditColumn.tsx",
+        "src/app/(main)/boards/[boardId]/BoardEditHeader.tsx",
+        "src/app/(main)/boards/[boardId]/BoardEditPage.tsx",
+        "src/app/(main)/boards/[boardId]/BoardEditRow.tsx",
+        "src/app/(main)/boards/[boardId]/BoardShareButton.tsx",
+        "src/app/(main)/boards/[boardId]/BoardShareCreateForm.tsx",
+        "src/app/(main)/boards/[boardId]/BoardShareDialog.tsx",
+        "src/app/(main)/boards/[boardId]/BoardSharesTable.tsx",
+        "src/app/(main)/boards/[boardId]/BoardViewBody.tsx",
+        "src/app/(main)/boards/[boardId]/BoardViewColumn.tsx",
+        "src/app/(main)/boards/[boardId]/BoardViewHeader.tsx",
+        "src/app/(main)/boards/[boardId]/BoardViewPage.tsx",
+        "src/app/(main)/boards/[boardId]/BoardViewRow.tsx",
+        "src/app/(main)/boards/[boardId]/boardConstants.ts",
+        "src/app/(main)/boards/[boardId]/design/page.tsx",
+        "src/app/(main)/boards/[boardId]/edit/BoardEditPage.tsx",
+        "src/app/(main)/boards/[boardId]/edit/page.tsx",
+        "src/app/(main)/boards/[boardId]/page.tsx",
+        "src/app/(main)/boards/boardComponentRegistry.tsx",
+        "src/app/(main)/boards/create/page.tsx",
+        "src/app/(main)/boards/eventPropertyConfig.ts",
+        "src/app/(main)/boards/page.tsx",
+        "src/app/(main)/boards/useBoardEntityAvailability.ts",
+        "src/app/(main)/boards/useBoardEntityBadgeProps.ts"
+      ],
+      "flat": false,
+      "inside": 0.23999999463558197,
+      "path": "src/app/(main)/boards",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 65
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 31
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 26
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/(reports)/revenue"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/realtime"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/links"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/pixels"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/events"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/share"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/settings"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/(reports)/funnels"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/(reports)/goals"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/(reports)/utm"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "client",
+        "event",
+        "request",
+        "logger",
+        "mcp"
+      ],
+      "across": [],
+      "files": [
+        "packages/api-client/src/client.ts",
+        "packages/api-client/src/errors.ts",
+        "packages/api-client/src/http.ts",
+        "packages/api-client/src/index.ts",
+        "packages/api-client/src/types.ts",
+        "packages/api-client/tsup.config.ts",
+        "packages/api-client/vitest.config.ts",
+        "packages/mcp/bin/umami-mcp.js",
+        "packages/mcp/src/cli.ts",
+        "packages/mcp/src/http.ts",
+        "packages/mcp/src/index.ts",
+        "packages/mcp/src/lib/dates.ts",
+        "packages/mcp/src/lib/errors.ts",
+        "packages/mcp/src/lib/filters.ts",
+        "packages/mcp/src/lib/limits.ts",
+        "packages/mcp/src/lib/logger.ts",
+        "packages/mcp/src/lib/tool.ts",
+        "packages/mcp/src/server.ts",
+        "packages/mcp/src/stdio.ts",
+        "packages/mcp/src/tools/annotations.ts",
+        "packages/mcp/src/tools/daterange.ts",
+        "packages/mcp/src/tools/event-properties.ts",
+        "packages/mcp/src/tools/event-stats.ts",
+        "packages/mcp/src/tools/events.ts",
+        "packages/mcp/src/tools/funnels.ts",
+        "packages/mcp/src/tools/goals.ts",
+        "packages/mcp/src/tools/index.ts",
+        "packages/mcp/src/tools/metrics.ts",
+        "packages/mcp/src/tools/performance.ts",
+        "packages/mcp/src/tools/realtime.ts",
+        "packages/mcp/src/tools/reports.ts",
+        "packages/mcp/src/tools/segments.ts",
+        "packages/mcp/src/tools/session-stats.ts",
+        "packages/mcp/src/tools/session.ts",
+        "packages/mcp/src/tools/sessions.ts",
+        "packages/mcp/src/tools/stats.ts",
+        "packages/mcp/src/tools/traffic.ts",
+        "packages/mcp/src/tools/websites.ts",
+        "packages/mcp/tsup.config.ts",
+        "packages/mcp/vitest.config.ts"
+      ],
+      "flat": false,
+      "inside": 0.9900000095367432,
+      "path": "packages",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/queries/sql"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "button",
+        "select",
+        "style",
+        "align",
+        "router"
+      ],
+      "across": [],
+      "files": [
+        "src/components/input/ActionSelect.tsx",
+        "src/components/input/BoardSelect.tsx",
+        "src/components/input/BounceFilter.tsx",
+        "src/components/input/CurrencySelect.tsx",
+        "src/components/input/DateFilter.tsx",
+        "src/components/input/DialogButton.tsx",
+        "src/components/input/DownloadButton.tsx",
+        "src/components/input/ExportButton.tsx",
+        "src/components/input/FieldFilters.tsx",
+        "src/components/input/FilterBar.tsx",
+        "src/components/input/FilterButtons.tsx",
+        "src/components/input/FilterEditForm.tsx",
+        "src/components/input/LanguageButton.tsx",
+        "src/components/input/LanguageMenu.tsx",
+        "src/components/input/LinkSelect.tsx",
+        "src/components/input/LookupField.tsx",
+        "src/components/input/MenuButton.tsx",
+        "src/components/input/MobileMenuButton.tsx",
+        "src/components/input/MonthFilter.tsx",
+        "src/components/input/MonthSelect.tsx",
+        "src/components/input/PanelButton.tsx",
+        "src/components/input/PixelSelect.tsx",
+        "src/components/input/PreferencesButton.tsx",
+        "src/components/input/ProfileButton.tsx",
+        "src/components/input/RefreshButton.tsx",
+        "src/components/input/SavedDefinitionEditButton.tsx",
+        "src/components/input/SegmentFilters.tsx",
+        "src/components/input/SegmentSaveButton.tsx",
+        "src/components/input/SettingsButton.tsx",
+        "src/components/input/TeamsButton.tsx",
+        "src/components/input/ThemeModeSelector.tsx",
+        "src/components/input/UnitFilter.tsx",
+        "src/components/input/UserButton.tsx",
+        "src/components/input/UserSelect.tsx",
+        "src/components/input/WebsiteDateFilter.tsx",
+        "src/components/input/WebsiteFilterButton.tsx",
+        "src/components/input/WebsiteSelect.tsx",
+        "src/components/input/WebsiteValueComboBox.tsx"
+      ],
+      "flat": false,
+      "inside": 0.03999999910593033,
+      "path": "src/components/input",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 84
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 24
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 15
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/settings/preferences"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/segments"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/property-data"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/store"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "align",
+        "height",
+        "gap",
+        "color",
+        "icon"
+      ],
+      "across": [],
+      "files": [
+        "src/components/common/ActionForm.tsx",
+        "src/components/common/AnimatedDiv.tsx",
+        "src/components/common/Avatar.tsx",
+        "src/components/common/Badge.tsx",
+        "src/components/common/ComboBox.tsx",
+        "src/components/common/ConfirmationForm.tsx",
+        "src/components/common/ControlledDialog.tsx",
+        "src/components/common/CopyButton.tsx",
+        "src/components/common/DataGrid.tsx",
+        "src/components/common/DateDisplay.tsx",
+        "src/components/common/DateDistance.tsx",
+        "src/components/common/Empty.tsx",
+        "src/components/common/EmptyPlaceholder.tsx",
+        "src/components/common/ErrorBoundary.tsx",
+        "src/components/common/ErrorMessage.tsx",
+        "src/components/common/ExternalLink.tsx",
+        "src/components/common/Favicon.tsx",
+        "src/components/common/FilterLink.tsx",
+        "src/components/common/FilterRecord.tsx",
+        "src/components/common/GridRow.tsx",
+        "src/components/common/IconLabel.tsx",
+        "src/components/common/Link.tsx",
+        "src/components/common/LinkButton.tsx",
+        "src/components/common/LoadingPanel.tsx",
+        "src/components/common/MultiSelect.tsx",
+        "src/components/common/NavMenu.tsx",
+        "src/components/common/OtpInput.tsx",
+        "src/components/common/OverlayScrollArea.tsx",
+        "src/components/common/PageBody.tsx",
+        "src/components/common/PageHeader.tsx",
+        "src/components/common/Pager.tsx",
+        "src/components/common/Panel.tsx",
+        "src/components/common/SectionHeader.tsx",
+        "src/components/common/SortableLabel.tsx",
+        "src/components/common/TypeConfirmationForm.tsx",
+        "src/components/common/TypeIcon.tsx"
+      ],
+      "flat": false,
+      "inside": 0.029999999329447746,
+      "path": "src/components/common",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 23
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 7
+        }
+      ]
+    },
+    {
+      "about": [
+        "user",
+        "admin",
+        "test",
+        "team",
+        "role"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/admin/AdminLayout.tsx",
+        "src/app/(main)/admin/AdminNav.tsx",
+        "src/app/(main)/admin/layout.tsx",
+        "src/app/(main)/admin/security/AdminSecurityPage.tsx",
+        "src/app/(main)/admin/security/page.tsx",
+        "src/app/(main)/admin/teams/AdminTeamsDataTable.tsx",
+        "src/app/(main)/admin/teams/AdminTeamsPage.tsx",
+        "src/app/(main)/admin/teams/AdminTeamsTable.tsx",
+        "src/app/(main)/admin/teams/[teamId]/AdminTeamPage.tsx",
+        "src/app/(main)/admin/teams/[teamId]/page.tsx",
+        "src/app/(main)/admin/teams/page.tsx",
+        "src/app/(main)/admin/users/UserAddButton.tsx",
+        "src/app/(main)/admin/users/UserAddForm.tsx",
+        "src/app/(main)/admin/users/UserDeleteButton.tsx",
+        "src/app/(main)/admin/users/UserDeleteForm.tsx",
+        "src/app/(main)/admin/users/UsersDataTable.tsx",
+        "src/app/(main)/admin/users/UsersPage.tsx",
+        "src/app/(main)/admin/users/UsersTable.tsx",
+        "src/app/(main)/admin/users/[userId]/UserEditForm.tsx",
+        "src/app/(main)/admin/users/[userId]/UserHeader.tsx",
+        "src/app/(main)/admin/users/[userId]/UserPage.tsx",
+        "src/app/(main)/admin/users/[userId]/UserProvider.tsx",
+        "src/app/(main)/admin/users/[userId]/UserSettings.tsx",
+        "src/app/(main)/admin/users/[userId]/UserTwoFactorSettings.tsx",
+        "src/app/(main)/admin/users/[userId]/UserWebsites.tsx",
+        "src/app/(main)/admin/users/[userId]/page.tsx",
+        "src/app/(main)/admin/users/page.tsx",
+        "src/app/(main)/admin/websites/AdminWebsitesDataTable.tsx",
+        "src/app/(main)/admin/websites/AdminWebsitesPage.tsx",
+        "src/app/(main)/admin/websites/AdminWebsitesTable.tsx",
+        "src/app/(main)/admin/websites/[websiteId]/AdminWebsitePage.tsx",
+        "src/app/(main)/admin/websites/[websiteId]/page.tsx",
+        "src/app/(main)/admin/websites/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.20000000298023224,
+      "path": "src/app/(main)/admin",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 38
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 34
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/teams"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/settings"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/settings/websites"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "team",
+        "member",
+        "touch",
+        "message",
+        "user"
+      ],
+      "across": [
+        "src/app/(main)/settings/teams",
+        "src/app/(main)/teams"
+      ],
+      "files": [
+        "src/app/(main)/settings/teams/TeamsSettingsPage.tsx",
+        "src/app/(main)/settings/teams/[teamId]/TeamSettingsPage.tsx",
+        "src/app/(main)/settings/teams/[teamId]/page.tsx",
+        "src/app/(main)/settings/teams/page.tsx",
+        "src/app/(main)/teams/TeamAddForm.tsx",
+        "src/app/(main)/teams/TeamJoinForm.tsx",
+        "src/app/(main)/teams/TeamLeaveButton.tsx",
+        "src/app/(main)/teams/TeamLeaveForm.tsx",
+        "src/app/(main)/teams/TeamMemberAddForm.tsx",
+        "src/app/(main)/teams/TeamProvider.tsx",
+        "src/app/(main)/teams/TeamsAddButton.tsx",
+        "src/app/(main)/teams/TeamsDataTable.tsx",
+        "src/app/(main)/teams/TeamsHeader.tsx",
+        "src/app/(main)/teams/TeamsJoinButton.tsx",
+        "src/app/(main)/teams/TeamsMemberAddButton.tsx",
+        "src/app/(main)/teams/TeamsPage.tsx",
+        "src/app/(main)/teams/TeamsTable.tsx",
+        "src/app/(main)/teams/[teamId]/TeamDeleteForm.tsx",
+        "src/app/(main)/teams/[teamId]/TeamEditForm.tsx",
+        "src/app/(main)/teams/[teamId]/TeamManage.tsx",
+        "src/app/(main)/teams/[teamId]/TeamMemberEditButton.tsx",
+        "src/app/(main)/teams/[teamId]/TeamMemberEditForm.tsx",
+        "src/app/(main)/teams/[teamId]/TeamMemberRemoveButton.tsx",
+        "src/app/(main)/teams/[teamId]/TeamMembersDataTable.tsx",
+        "src/app/(main)/teams/[teamId]/TeamMembersTable.tsx",
+        "src/app/(main)/teams/[teamId]/TeamSettings.tsx",
+        "src/app/(main)/teams/[teamId]/TeamTwoFactorSettings.tsx",
+        "src/app/(main)/teams/[teamId]/TeamWebsiteRemoveButton.tsx",
+        "src/app/(main)/teams/[teamId]/TeamWebsitesDataTable.tsx",
+        "src/app/(main)/teams/[teamId]/TeamWebsitesTable.tsx",
+        "src/app/(main)/teams/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.25,
+      "path": "src/app/(main)/teams",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 53
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 18
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 4
+        }
+      ]
+    },
+    {
+      "about": [
+        "log",
+        "cwd",
+        "file",
+        "url",
+        "path"
+      ],
+      "across": [],
+      "files": [
+        "scripts/build-geo.js",
+        "scripts/build-prisma-client.js",
+        "scripts/bump-components.js",
+        "scripts/check-db.js",
+        "scripts/check-env.js",
+        "scripts/check-missing-messages.js",
+        "scripts/check-openapi.ts",
+        "scripts/download-country-names.js",
+        "scripts/download-language-names.js",
+        "scripts/generate-api-client.ts",
+        "scripts/generate-openapi-contracts.ts",
+        "scripts/generate-openapi.ts",
+        "scripts/postbuild.js",
+        "scripts/seed-data.ts",
+        "scripts/seed/distributions/devices.ts",
+        "scripts/seed/distributions/geographic.ts",
+        "scripts/seed/distributions/referrers.ts",
+        "scripts/seed/distributions/temporal.ts",
+        "scripts/seed/generators/events.ts",
+        "scripts/seed/generators/revenue.ts",
+        "scripts/seed/generators/sessions.ts",
+        "scripts/seed/index.ts",
+        "scripts/seed/sites/blog.ts",
+        "scripts/seed/sites/saas.ts",
+        "scripts/seed/utils.ts",
+        "scripts/start-docker.sh",
+        "scripts/start-env.js",
+        "scripts/telemetry.js",
+        "scripts/test-api.ts",
+        "scripts/update-tracker.js"
+      ],
+      "flat": false,
+      "inside": 0.6499999761581421,
+      "path": "scripts",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/openapi"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/sessions"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "varchar",
+        "timestamptz",
+        "constraint",
+        "jsonb",
+        "agg"
+      ],
+      "across": [],
+      "files": [
+        "prisma/migrations/01_init/migration.sql",
+        "prisma/migrations/02_report_schema_session_data/migration.sql",
+        "prisma/migrations/03_metric_performance_index/migration.sql",
+        "prisma/migrations/04_team_redesign/migration.sql",
+        "prisma/migrations/05_add_visit_id/migration.sql",
+        "prisma/migrations/06_session_data/migration.sql",
+        "prisma/migrations/07_add_tag/migration.sql",
+        "prisma/migrations/08_add_utm_clid/migration.sql",
+        "prisma/migrations/09_update_hostname_region/migration.sql",
+        "prisma/migrations/10_add_distinct_id/migration.sql",
+        "prisma/migrations/11_add_segment/migration.sql",
+        "prisma/migrations/12_update_report_parameter/migration.sql",
+        "prisma/migrations/13_add_revenue/migration.sql",
+        "prisma/migrations/14_add_link_and_pixel/migration.sql",
+        "prisma/migrations/15_add_share/migration.sql",
+        "prisma/migrations/16_boards/migration.sql",
+        "prisma/migrations/17_remove_duplicate_key/migration.sql",
+        "prisma/migrations/18_add_performance/migration.sql",
+        "prisma/migrations/19_add_session_replay/migration.sql",
+        "prisma/migrations/20_add_heatmap/migration.sql",
+        "prisma/migrations/21_add_session_link/migration.sql",
+        "prisma/migrations/22_add_2fa/migration.sql",
+        "prisma/migrations/23_update_session_data/migration.sql",
+        "prisma/migrations/24_lowercase_username/migration.sql",
+        "prisma/migrations/25_add_annotation/migration.sql",
+        "prisma/migrations/26_add_api_key/migration.sql",
+        "prisma/migrations/27_add_error_tracking/migration.sql",
+        "prisma/migrations/migration_lock.toml"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "prisma",
+      "uses": []
+    },
+    {
+      "about": [
+        "event",
+        "session",
+        "url",
+        "path",
+        "website"
+      ],
+      "across": [],
+      "files": [
+        "db/clickhouse/migrations/01_edit_keys.sql",
+        "db/clickhouse/migrations/02_add_visit_id.sql",
+        "db/clickhouse/migrations/03_session_data.sql",
+        "db/clickhouse/migrations/04_add_tag.sql",
+        "db/clickhouse/migrations/05_add_utm_clid.sql",
+        "db/clickhouse/migrations/06_update_subdivision.sql",
+        "db/clickhouse/migrations/07_add_distinct_id.sql",
+        "db/clickhouse/migrations/08_update_hostname_view.sql",
+        "db/clickhouse/migrations/09_add_performance.sql",
+        "db/clickhouse/migrations/10_add_session_replay.sql",
+        "db/clickhouse/migrations/11_add_event_session_data_pivot.sql",
+        "db/clickhouse/migrations/12_add_heatmap.sql",
+        "db/clickhouse/migrations/13_add_session_link.sql",
+        "db/clickhouse/migrations/14_add_performance_projections.sql",
+        "db/clickhouse/migrations/16_add_error_tracking.sql",
+        "db/clickhouse/migrations/17_drop_revenue_view.sql",
+        "db/clickhouse/migrations/18_add_session_replay_projection.sql",
+        "db/clickhouse/schema.sql",
+        "db/postgresql/data-migrations/convert-utm-clid-columns.sql",
+        "db/postgresql/data-migrations/populate-revenue-table.sql"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "db",
+      "uses": []
+    },
+    {
+      "about": [
+        "link",
+        "gap",
+        "icon",
+        "url",
+        "href"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/links/LinkAddButton.tsx",
+        "src/app/(main)/links/LinkDeleteButton.tsx",
+        "src/app/(main)/links/LinkEditButton.tsx",
+        "src/app/(main)/links/LinkEditForm.tsx",
+        "src/app/(main)/links/LinkProvider.tsx",
+        "src/app/(main)/links/LinksDataTable.tsx",
+        "src/app/(main)/links/LinksPage.tsx",
+        "src/app/(main)/links/LinksTable.tsx",
+        "src/app/(main)/links/LinksUpgradePlaceholder.tsx",
+        "src/app/(main)/links/[linkId]/LinkControls.tsx",
+        "src/app/(main)/links/[linkId]/LinkHeader.tsx",
+        "src/app/(main)/links/[linkId]/LinkMetricsBar.tsx",
+        "src/app/(main)/links/[linkId]/LinkPage.tsx",
+        "src/app/(main)/links/[linkId]/LinkPanels.tsx",
+        "src/app/(main)/links/[linkId]/LinkShareForm.tsx",
+        "src/app/(main)/links/[linkId]/edit/LinkEditPage.tsx",
+        "src/app/(main)/links/[linkId]/edit/page.tsx",
+        "src/app/(main)/links/[linkId]/page.tsx",
+        "src/app/(main)/links/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.17000000178813934,
+      "path": "src/app/(main)/links",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 39
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 28
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/queries/prisma"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/share"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "pixel",
+        "url",
+        "gap",
+        "icon",
+        "href"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/pixels/PixelAddButton.tsx",
+        "src/app/(main)/pixels/PixelDeleteButton.tsx",
+        "src/app/(main)/pixels/PixelEditButton.tsx",
+        "src/app/(main)/pixels/PixelEditForm.tsx",
+        "src/app/(main)/pixels/PixelProvider.tsx",
+        "src/app/(main)/pixels/PixelsDataTable.tsx",
+        "src/app/(main)/pixels/PixelsPage.tsx",
+        "src/app/(main)/pixels/PixelsTable.tsx",
+        "src/app/(main)/pixels/[pixelId]/PixelControls.tsx",
+        "src/app/(main)/pixels/[pixelId]/PixelHeader.tsx",
+        "src/app/(main)/pixels/[pixelId]/PixelMetricsBar.tsx",
+        "src/app/(main)/pixels/[pixelId]/PixelPage.tsx",
+        "src/app/(main)/pixels/[pixelId]/PixelPanels.tsx",
+        "src/app/(main)/pixels/[pixelId]/PixelShareForm.tsx",
+        "src/app/(main)/pixels/[pixelId]/edit/PixelEditPage.tsx",
+        "src/app/(main)/pixels/[pixelId]/edit/page.tsx",
+        "src/app/(main)/pixels/[pixelId]/page.tsx",
+        "src/app/(main)/pixels/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.1599999964237213,
+      "path": "src/app/(main)/pixels",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 36
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 25
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/queries/prisma"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/share"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "session",
+        "width",
+        "website",
+        "replay",
+        "activity"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/sessions/SessionActivity.tsx",
+        "src/app/(main)/websites/[websiteId]/sessions/SessionData.tsx",
+        "src/app/(main)/websites/[websiteId]/sessions/SessionDeleteButton.tsx",
+        "src/app/(main)/websites/[websiteId]/sessions/SessionInfo.tsx",
+        "src/app/(main)/websites/[websiteId]/sessions/SessionModal.tsx",
+        "src/app/(main)/websites/[websiteId]/sessions/SessionProfile.tsx",
+        "src/app/(main)/websites/[websiteId]/sessions/SessionProfileModal.tsx",
+        "src/app/(main)/websites/[websiteId]/sessions/SessionProperties.tsx",
+        "src/app/(main)/websites/[websiteId]/sessions/SessionReplaysDataTable.tsx",
+        "src/app/(main)/websites/[websiteId]/sessions/SessionReplaysTable.tsx",
+        "src/app/(main)/websites/[websiteId]/sessions/SessionStats.tsx",
+        "src/app/(main)/websites/[websiteId]/sessions/SessionsDataTable.tsx",
+        "src/app/(main)/websites/[websiteId]/sessions/SessionsMetricsBar.tsx",
+        "src/app/(main)/websites/[websiteId]/sessions/SessionsPage.tsx",
+        "src/app/(main)/websites/[websiteId]/sessions/SessionsTable.tsx",
+        "src/app/(main)/websites/[websiteId]/sessions/[sessionId]/page.tsx",
+        "src/app/(main)/websites/[websiteId]/sessions/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.14000000059604645,
+      "path": "src/app/(main)/websites/[websiteId]/sessions",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 32
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 24
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/property-data"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/replays"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/store"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "touch",
+        "message",
+        "share",
+        "form",
+        "website"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/settings/SettingsPage.tsx",
+        "src/app/(main)/websites/[websiteId]/settings/ShareDeleteButton.tsx",
+        "src/app/(main)/websites/[websiteId]/settings/ShareEditButton.tsx",
+        "src/app/(main)/websites/[websiteId]/settings/ShareEditForm.tsx",
+        "src/app/(main)/websites/[websiteId]/settings/SharesTable.tsx",
+        "src/app/(main)/websites/[websiteId]/settings/WebsiteData.tsx",
+        "src/app/(main)/websites/[websiteId]/settings/WebsiteDeleteForm.tsx",
+        "src/app/(main)/websites/[websiteId]/settings/WebsiteEditForm.tsx",
+        "src/app/(main)/websites/[websiteId]/settings/WebsiteReplaySettings.tsx",
+        "src/app/(main)/websites/[websiteId]/settings/WebsiteResetForm.tsx",
+        "src/app/(main)/websites/[websiteId]/settings/WebsiteSettings.tsx",
+        "src/app/(main)/websites/[websiteId]/settings/WebsiteSettingsHeader.tsx",
+        "src/app/(main)/websites/[websiteId]/settings/WebsiteShareForm.tsx",
+        "src/app/(main)/websites/[websiteId]/settings/WebsiteTrackingCode.tsx",
+        "src/app/(main)/websites/[websiteId]/settings/WebsiteTransferForm.tsx",
+        "src/app/(main)/websites/[websiteId]/settings/constants.ts",
+        "src/app/(main)/websites/[websiteId]/settings/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.1599999964237213,
+      "path": "src/app/(main)/websites/[websiteId]/settings",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 40
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/share"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/settings/websites"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "background",
+        "color",
+        "metric",
+        "border",
+        "padding"
+      ],
+      "across": [],
+      "files": [
+        "src/components/metrics/ActiveUsers.tsx",
+        "src/components/metrics/ChangeLabel.tsx",
+        "src/components/metrics/DatePickerForm.tsx",
+        "src/components/metrics/EventData.tsx",
+        "src/components/metrics/EventsChart.tsx",
+        "src/components/metrics/Legend.tsx",
+        "src/components/metrics/ListTable.tsx",
+        "src/components/metrics/MetricCard.tsx",
+        "src/components/metrics/MetricLabel.tsx",
+        "src/components/metrics/MetricsBar.tsx",
+        "src/components/metrics/MetricsExpandedTable.tsx",
+        "src/components/metrics/MetricsTable.tsx",
+        "src/components/metrics/PageviewsChart.tsx",
+        "src/components/metrics/RealtimeChart.tsx",
+        "src/components/metrics/WeeklyTraffic.tsx",
+        "src/components/metrics/WorldMap.tsx"
+      ],
+      "flat": false,
+      "inside": 0.03999999910593033,
+      "path": "src/components/metrics",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 33
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 24
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 16
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/charts"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "website",
+        "url",
+        "click",
+        "icon",
+        "gap"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/ExpandedViewModal.tsx",
+        "src/app/(main)/websites/[websiteId]/WebsiteChart.tsx",
+        "src/app/(main)/websites/[websiteId]/WebsiteControls.tsx",
+        "src/app/(main)/websites/[websiteId]/WebsiteExpandedMenu.tsx",
+        "src/app/(main)/websites/[websiteId]/WebsiteExpandedView.tsx",
+        "src/app/(main)/websites/[websiteId]/WebsiteHeader.tsx",
+        "src/app/(main)/websites/[websiteId]/WebsiteLayout.tsx",
+        "src/app/(main)/websites/[websiteId]/WebsiteMenu.tsx",
+        "src/app/(main)/websites/[websiteId]/WebsiteMetricsBar.tsx",
+        "src/app/(main)/websites/[websiteId]/WebsiteNav.tsx",
+        "src/app/(main)/websites/[websiteId]/WebsitePage.tsx",
+        "src/app/(main)/websites/[websiteId]/WebsitePanels.tsx",
+        "src/app/(main)/websites/[websiteId]/WebsiteTabs.tsx",
+        "src/app/(main)/websites/[websiteId]/layout.tsx",
+        "src/app/(main)/websites/[websiteId]/page.tsx"
+      ],
+      "flat": true,
+      "inside": 0.09000000357627869,
+      "path": "src/app/(main)/websites/[websiteId]",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 31
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 16
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/annotations"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/queries/prisma"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/charts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "client",
+        "paged",
+        "user",
+        "order",
+        "select"
+      ],
+      "across": [],
+      "files": [
+        "src/queries/prisma/annotation.ts",
+        "src/queries/prisma/apiKey.ts",
+        "src/queries/prisma/board.ts",
+        "src/queries/prisma/index.ts",
+        "src/queries/prisma/link.ts",
+        "src/queries/prisma/pixel.ts",
+        "src/queries/prisma/report.ts",
+        "src/queries/prisma/segment.ts",
+        "src/queries/prisma/session.ts",
+        "src/queries/prisma/sessionReplay.ts",
+        "src/queries/prisma/share.ts",
+        "src/queries/prisma/team.ts",
+        "src/queries/prisma/teamUser.ts",
+        "src/queries/prisma/user.ts",
+        "src/queries/prisma/website.ts"
+      ],
+      "flat": false,
+      "inside": 0.09000000357627869,
+      "path": "src/queries/prisma",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 44
+        }
+      ]
+    },
+    {
+      "about": [
+        "file",
+        "test",
+        "api",
+        "url",
+        "esbuild"
+      ],
+      "across": [],
+      "files": [
+        "docker-compose.yml",
+        "netlify.toml",
+        "next.config.ts",
+        "playwright.api.config.ts",
+        "playwright.config.ts",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "postcss.config.js",
+        "prisma.config.ts",
+        "rollup.recorder.config.js",
+        "rollup.tracker.config.js",
+        "tsup.config.js",
+        "vitest.config.ts"
+      ],
+      "flat": true,
+      "inside": 0.0,
+      "path": "",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "request",
+        "post",
+        "website",
+        "chart",
+        "channel"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(compat)/compat/api/reports/[reportId]/route.ts",
+        "src/app/(compat)/compat/api/reports/attribution/route.ts",
+        "src/app/(compat)/compat/api/reports/breakdown/route.ts",
+        "src/app/(compat)/compat/api/reports/funnel/route.ts",
+        "src/app/(compat)/compat/api/reports/goal/route.ts",
+        "src/app/(compat)/compat/api/reports/heatmap/route.ts",
+        "src/app/(compat)/compat/api/reports/journey/route.ts",
+        "src/app/(compat)/compat/api/reports/performance/route.ts",
+        "src/app/(compat)/compat/api/reports/retention/route.ts",
+        "src/app/(compat)/compat/api/reports/revenue/route.ts",
+        "src/app/(compat)/compat/api/reports/route.ts",
+        "src/app/(compat)/compat/api/reports/utm/route.ts",
+        "src/app/(compat)/compat/api/websites/[websiteId]/reports/route.ts"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "src/app/(compat)",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 42
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/permissions"
+          },
+          "links": 15
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/queries/sql"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/queries/prisma"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "operation",
+        "api",
+        "path",
+        "contract",
+        "json"
+      ],
+      "across": [],
+      "files": [
+        "src/openapi/contracts.ts",
+        "src/openapi/coverage.ts",
+        "src/openapi/discover.ts",
+        "src/openapi/document.ts",
+        "src/openapi/field-descriptions.ts",
+        "src/openapi/infer.ts",
+        "src/openapi/operation-descriptions.ts",
+        "src/openapi/operation-ids.ts",
+        "src/openapi/operation.ts",
+        "src/openapi/schemas.ts",
+        "src/openapi/security.ts",
+        "src/openapi/serialize.ts",
+        "src/openapi/source-analysis.ts"
+      ],
+      "flat": false,
+      "inside": 0.2199999988079071,
+      "path": "src/openapi",
+      "uses": []
+    },
+    {
+      "about": [
+        "funnel",
+        "color",
+        "website",
+        "width",
+        "align"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/(reports)/funnels/BoardFunnel.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/funnels/EventDataFilterRow.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/funnels/Funnel.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/funnels/FunnelAddButton.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/funnels/FunnelBreakdown.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/funnels/FunnelChart.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/funnels/FunnelEditForm.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/funnels/FunnelExpandedView.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/funnels/FunnelStepLabel.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/funnels/FunnelsPage.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/funnels/format.ts",
+        "src/app/(main)/websites/[websiteId]/(reports)/funnels/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.18000000715255737,
+      "path": "src/app/(main)/websites/[websiteId]/(reports)/funnels",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 29
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/queries/sql"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/charts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "replay",
+        "router",
+        "website",
+        "window",
+        "portrait"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/replays/ReplayFilterButton.tsx",
+        "src/app/(main)/websites/[websiteId]/replays/ReplayModal.tsx",
+        "src/app/(main)/websites/[websiteId]/replays/ReplaysDataTable.tsx",
+        "src/app/(main)/websites/[websiteId]/replays/ReplaysPage.tsx",
+        "src/app/(main)/websites/[websiteId]/replays/ReplaysTable.tsx",
+        "src/app/(main)/websites/[websiteId]/replays/SavedReplaysDataTable.tsx",
+        "src/app/(main)/websites/[websiteId]/replays/SavedReplaysTable.tsx",
+        "src/app/(main)/websites/[websiteId]/replays/[replayId]/ReplayPlayback.tsx",
+        "src/app/(main)/websites/[websiteId]/replays/[replayId]/ReplayPlayer.tsx",
+        "src/app/(main)/websites/[websiteId]/replays/[replayId]/ReplaySaveForm.tsx",
+        "src/app/(main)/websites/[websiteId]/replays/[replayId]/page.tsx",
+        "src/app/(main)/websites/[websiteId]/replays/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.17000000178813934,
+      "path": "src/app/(main)/websites/[websiteId]/replays",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 26
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/store"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/sessions"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "revenue",
+        "unit",
+        "board",
+        "metric",
+        "selected"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/(reports)/revenue/BoardRevenueChart.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/revenue/BoardRevenueMetricsBar.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/revenue/BoardRevenueMetricsTable.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/revenue/Revenue.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/revenue/RevenueChart.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/revenue/RevenueMetricsBar.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/revenue/RevenueMetricsTable.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/revenue/RevenuePage.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/revenue/RevenueSessionsDataTable.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/revenue/page.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/revenue/useBoardRevenueCurrency.ts"
+      ],
+      "flat": false,
+      "inside": 0.17000000178813934,
+      "path": "src/app/(main)/websites/[websiteId]/(reports)/revenue",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 27
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/sessions"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/charts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "country",
+        "visitor",
+        "metric",
+        "website",
+        "board"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/realtime/BoardRealtimeActiveUsers.tsx",
+        "src/app/(main)/websites/[websiteId]/realtime/BoardRealtimeChart.tsx",
+        "src/app/(main)/websites/[websiteId]/realtime/BoardRealtimeMetricsBar.tsx",
+        "src/app/(main)/websites/[websiteId]/realtime/RealtimeCountries.tsx",
+        "src/app/(main)/websites/[websiteId]/realtime/RealtimeHeader.tsx",
+        "src/app/(main)/websites/[websiteId]/realtime/RealtimeLog.tsx",
+        "src/app/(main)/websites/[websiteId]/realtime/RealtimePage.tsx",
+        "src/app/(main)/websites/[websiteId]/realtime/RealtimePaths.tsx",
+        "src/app/(main)/websites/[websiteId]/realtime/RealtimeReferrers.tsx",
+        "src/app/(main)/websites/[websiteId]/realtime/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.10999999940395355,
+      "path": "src/app/(main)/websites/[websiteId]/realtime",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 23
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/sessions"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "user",
+        "admin",
+        "billing",
+        "role",
+        "team"
+      ],
+      "across": [],
+      "files": [
+        "src/permissions/board.ts",
+        "src/permissions/entity.ts",
+        "src/permissions/index.ts",
+        "src/permissions/link.ts",
+        "src/permissions/pixel.ts",
+        "src/permissions/report.ts",
+        "src/permissions/share.ts",
+        "src/permissions/team.ts",
+        "src/permissions/user.ts",
+        "src/permissions/website.ts"
+      ],
+      "flat": false,
+      "inside": 0.07000000029802322,
+      "path": "src/permissions",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 33
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/queries/prisma"
+          },
+          "links": 12
+        }
+      ]
+    },
+    {
+      "about": [
+        "gap",
+        "button",
+        "language",
+        "style",
+        "theme"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/settings/preferences/DateRangeSetting.tsx",
+        "src/app/(main)/settings/preferences/LanguageSetting.tsx",
+        "src/app/(main)/settings/preferences/PreferenceSettings.tsx",
+        "src/app/(main)/settings/preferences/PreferencesPage.tsx",
+        "src/app/(main)/settings/preferences/ThemeSetting.tsx",
+        "src/app/(main)/settings/preferences/TimeFormatSetting.tsx",
+        "src/app/(main)/settings/preferences/TimezoneSetting.tsx",
+        "src/app/(main)/settings/preferences/VersionSetting.tsx",
+        "src/app/(main)/settings/preferences/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.23999999463558197,
+      "path": "src/app/(main)/settings/preferences",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/store"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "team",
+        "website",
+        "padding",
+        "test",
+        "role"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/WebsiteAddButton.tsx",
+        "src/app/(main)/websites/WebsiteAddForm.tsx",
+        "src/app/(main)/websites/WebsiteProvider.tsx",
+        "src/app/(main)/websites/WebsiteSparkline.tsx",
+        "src/app/(main)/websites/WebsitesDataTable.tsx",
+        "src/app/(main)/websites/WebsitesHeader.tsx",
+        "src/app/(main)/websites/WebsitesPage.tsx",
+        "src/app/(main)/websites/WebsitesTable.tsx",
+        "src/app/(main)/websites/page.tsx"
+      ],
+      "flat": true,
+      "inside": 0.12999999523162842,
+      "path": "src/app/(main)/websites",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 19
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/settings"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "event",
+        "width",
+        "border",
+        "align",
+        "gap"
+      ],
+      "across": [],
+      "files": [
+        "src/components/property-data/PropertyChart.tsx",
+        "src/components/property-data/PropertyDateChart.tsx",
+        "src/components/property-data/PropertyFilterBar.tsx",
+        "src/components/property-data/PropertyFilterButton.tsx",
+        "src/components/property-data/PropertyFilterEditForm.tsx",
+        "src/components/property-data/PropertyFilterRecord.tsx",
+        "src/components/property-data/PropertyFilters.tsx",
+        "src/components/property-data/PropertyNumericChart.tsx",
+        "src/components/property-data/getPropertyTableData.ts"
+      ],
+      "flat": false,
+      "inside": 0.029999999329447746,
+      "path": "src/components/property-data",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 31
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 23
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/charts"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "goal",
+        "website",
+        "maximize",
+        "color",
+        "width"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/(reports)/goals/BoardGoal.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/goals/Goal.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/goals/GoalAddButton.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/goals/GoalBreakdown.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/goals/GoalEditForm.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/goals/GoalExpandedView.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/goals/GoalsPage.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/goals/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.14000000059604645,
+      "path": "src/app/(main)/websites/[websiteId]/(reports)/goals",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 21
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/(reports)/funnels"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/queries/sql"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "cohort",
+        "website",
+        "width",
+        "button",
+        "icon"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/cohorts/CohortAddButton.tsx",
+        "src/app/(main)/websites/[websiteId]/cohorts/CohortDeleteButton.tsx",
+        "src/app/(main)/websites/[websiteId]/cohorts/CohortEditButton.tsx",
+        "src/app/(main)/websites/[websiteId]/cohorts/CohortEditForm.tsx",
+        "src/app/(main)/websites/[websiteId]/cohorts/CohortsDataTable.tsx",
+        "src/app/(main)/websites/[websiteId]/cohorts/CohortsPage.tsx",
+        "src/app/(main)/websites/[websiteId]/cohorts/CohortsTable.tsx",
+        "src/app/(main)/websites/[websiteId]/cohorts/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.23999999463558197,
+      "path": "src/app/(main)/websites/[websiteId]/cohorts",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "website",
+        "button",
+        "icon",
+        "width",
+        "focus"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/segments/SegmentAddButton.tsx",
+        "src/app/(main)/websites/[websiteId]/segments/SegmentDeleteButton.tsx",
+        "src/app/(main)/websites/[websiteId]/segments/SegmentEditButton.tsx",
+        "src/app/(main)/websites/[websiteId]/segments/SegmentEditForm.tsx",
+        "src/app/(main)/websites/[websiteId]/segments/SegmentsDataTable.tsx",
+        "src/app/(main)/websites/[websiteId]/segments/SegmentsPage.tsx",
+        "src/app/(main)/websites/[websiteId]/segments/SegmentsTable.tsx",
+        "src/app/(main)/websites/[websiteId]/segments/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.23999999463558197,
+      "path": "src/app/(main)/websites/[websiteId]/segments",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/property-data"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "padding",
+        "align",
+        "color",
+        "style",
+        "height"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/App.tsx",
+        "src/app/(main)/MobileNav.tsx",
+        "src/app/(main)/SideNav.tsx",
+        "src/app/(main)/TopNav.tsx",
+        "src/app/(main)/UpdateNotice.tsx",
+        "src/app/(main)/error.tsx",
+        "src/app/(main)/layout.tsx"
+      ],
+      "flat": true,
+      "inside": 0.10999999940395355,
+      "path": "src/app/(main)",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/admin"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/modals"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/settings"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/store"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "dashboard",
+        "board",
+        "router",
+        "header",
+        "team"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/dashboard/DashboardEditHeader.tsx",
+        "src/app/(main)/dashboard/DashboardEditPage.tsx",
+        "src/app/(main)/dashboard/DashboardProvider.tsx",
+        "src/app/(main)/dashboard/DashboardViewHeader.tsx",
+        "src/app/(main)/dashboard/DashboardViewPage.tsx",
+        "src/app/(main)/dashboard/edit/page.tsx",
+        "src/app/(main)/dashboard/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.18000000715255737,
+      "path": "src/app/(main)/dashboard",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/boards"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "event",
+        "website",
+        "select",
+        "style",
+        "metric"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/events/BoardEventProperties.tsx",
+        "src/app/(main)/websites/[websiteId]/events/EventProperties.tsx",
+        "src/app/(main)/websites/[websiteId]/events/EventsDataTable.tsx",
+        "src/app/(main)/websites/[websiteId]/events/EventsMetricsBar.tsx",
+        "src/app/(main)/websites/[websiteId]/events/EventsPage.tsx",
+        "src/app/(main)/websites/[websiteId]/events/EventsTable.tsx",
+        "src/app/(main)/websites/[websiteId]/events/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.09000000357627869,
+      "path": "src/app/(main)/websites/[websiteId]/events",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/property-data"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/sessions"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/charts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "ads",
+        "google",
+        "color",
+        "metric",
+        "height"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/google-ads/AdsConnectionSelect.tsx",
+        "src/app/(main)/websites/[websiteId]/google-ads/GoogleAdsChart.tsx",
+        "src/app/(main)/websites/[websiteId]/google-ads/GoogleAdsConversionsTable.tsx",
+        "src/app/(main)/websites/[websiteId]/google-ads/GoogleAdsPage.tsx",
+        "src/app/(main)/websites/[websiteId]/google-ads/GoogleAdsTable.tsx",
+        "src/app/(main)/websites/[websiteId]/google-ads/format.ts",
+        "src/app/(main)/websites/[websiteId]/google-ads/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.1899999976158142,
+      "path": "src/app/(main)/websites/[websiteId]/google-ads",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 20
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/charts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "share",
+        "slug",
+        "margin",
+        "white",
+        "padding"
+      ],
+      "across": [],
+      "files": [
+        "src/app/share/ShareProvider.tsx",
+        "src/app/share/[slug]/[[...path]]/ShareBranding.tsx",
+        "src/app/share/[slug]/[[...path]]/ShareFooter.tsx",
+        "src/app/share/[slug]/[[...path]]/ShareNav.tsx",
+        "src/app/share/[slug]/[[...path]]/SharePage.tsx",
+        "src/app/share/[slug]/[[...path]]/page.tsx",
+        "src/app/share/[slug]/layout.tsx"
+      ],
+      "flat": false,
+      "inside": 0.12999999523162842,
+      "path": "src/app/share",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/boards"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/links"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/pixels"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/sessions"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/(reports)/funnels"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/(reports)/revenue"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/realtime"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/(reports)/goals"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/events"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/store"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/(reports)/breakdown"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/(reports)/utm"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/(reports)/attribution"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/(reports)/journeys"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/(reports)/performance"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/(reports)/retention"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/compare"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "tooltip",
+        "chart",
+        "background",
+        "color",
+        "opacity"
+      ],
+      "across": [],
+      "files": [
+        "src/components/charts/BarChart.tsx",
+        "src/components/charts/BubbleChart.tsx",
+        "src/components/charts/Chart.tsx",
+        "src/components/charts/ChartAnnotationMarkers.tsx",
+        "src/components/charts/ChartTooltip.tsx",
+        "src/components/charts/DistributionBarChart.tsx",
+        "src/components/charts/PieChart.tsx"
+      ],
+      "flat": false,
+      "inside": 0.20000000298023224,
+      "path": "src/components/charts",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "api",
+        "message",
+        "touch",
+        "button",
+        "width"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/settings/api-keys/ApiKeyAddButton.tsx",
+        "src/app/(main)/settings/api-keys/ApiKeyAddForm.tsx",
+        "src/app/(main)/settings/api-keys/ApiKeyDeleteButton.tsx",
+        "src/app/(main)/settings/api-keys/ApiKeysPage.tsx",
+        "src/app/(main)/settings/api-keys/ApiKeysTable.tsx",
+        "src/app/(main)/settings/api-keys/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.20000000298023224,
+      "path": "src/app/(main)/settings/api-keys",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "json",
+        "cache",
+        "dashboard",
+        "order",
+        "replay"
+      ],
+      "across": [],
+      "files": [
+        "src/store/app.ts",
+        "src/store/cache.ts",
+        "src/store/dashboard.ts",
+        "src/store/replays.ts",
+        "src/store/version.ts",
+        "src/store/websites.ts"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "src/store",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 9
+        }
+      ]
+    },
+    {
+      "about": [
+        "url",
+        "salt",
+        "cache",
+        "screen",
+        "language"
+      ],
+      "across": [],
+      "files": [
+        "src/tracker/error-utils.d.ts",
+        "src/tracker/error-utils.ts",
+        "src/tracker/errors.d.ts",
+        "src/tracker/errors.ts",
+        "src/tracker/index.d.ts",
+        "src/tracker/index.ts"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "src/tracker",
+      "uses": []
+    },
+    {
+      "about": [
+        "page",
+        "issue",
+        "occurrence",
+        "website",
+        "align"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/errors/ErrorShared.tsx",
+        "src/app/(main)/websites/[websiteId]/errors/ErrorsPage.tsx",
+        "src/app/(main)/websites/[websiteId]/errors/[issueId]/ErrorIssuePage.tsx",
+        "src/app/(main)/websites/[websiteId]/errors/[issueId]/page.tsx",
+        "src/app/(main)/websites/[websiteId]/errors/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.10000000149011612,
+      "path": "src/app/(main)/websites/[websiteId]/errors",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 18
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/sessions"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/charts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "login",
+        "router",
+        "user",
+        "style",
+        "storage"
+      ],
+      "across": [],
+      "files": [
+        "src/app/login/LoginForm.tsx",
+        "src/app/login/LoginPage.tsx",
+        "src/app/login/page.tsx",
+        "src/app/login/two-factor/LoginTwoFactorPage.tsx",
+        "src/app/login/two-factor/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.28999999165534973,
+      "path": "src/app/login",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/store"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "share",
+        "slug",
+        "post",
+        "theme",
+        "form"
+      ],
+      "across": [],
+      "files": [
+        "src/components/share/SharedSharesTable.tsx",
+        "src/components/share/SimpleShareCreateForm.tsx",
+        "src/components/share/SimpleShareEditButton.tsx",
+        "src/components/share/SimpleShareEditForm.tsx",
+        "src/components/share/SimpleSharesTable.tsx"
+      ],
+      "flat": false,
+      "inside": 0.10999999940395355,
+      "path": "src/components/share",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/settings"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "page",
+        "refetch",
+        "media",
+        "document",
+        "flex"
+      ],
+      "across": [],
+      "files": [
+        "src/app/Providers.tsx",
+        "src/app/layout.tsx",
+        "src/app/not-found.tsx",
+        "src/app/page.tsx"
+      ],
+      "flat": true,
+      "inside": 0.09000000357627869,
+      "path": "src/app",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "profile",
+        "admin",
+        "role",
+        "header",
+        "gap"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/settings/profile/ProfileHeader.tsx",
+        "src/app/(main)/settings/profile/ProfilePage.tsx",
+        "src/app/(main)/settings/profile/ProfileSettings.tsx",
+        "src/app/(main)/settings/profile/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.18000000715255737,
+      "path": "src/app/(main)/settings/profile",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "password",
+        "message",
+        "invalidate",
+        "toast",
+        "form"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/settings/security/PasswordChangeButton.tsx",
+        "src/app/(main)/settings/security/PasswordEditForm.tsx",
+        "src/app/(main)/settings/security/UserSecurityPage.tsx",
+        "src/app/(main)/settings/security/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.18000000715255737,
+      "path": "src/app/(main)/settings/security",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/modals"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "team",
+        "page",
+        "website",
+        "margin",
+        "style"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/settings/websites/WebsitesSettingsPage.tsx",
+        "src/app/(main)/settings/websites/[websiteId]/WebsiteSettingsPage.tsx",
+        "src/app/(main)/settings/websites/[websiteId]/page.tsx",
+        "src/app/(main)/settings/websites/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.20000000298023224,
+      "path": "src/app/(main)/settings/websites",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/settings"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "selected",
+        "height",
+        "breakdown",
+        "align",
+        "toolbar"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/(reports)/breakdown/Breakdown.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/breakdown/BreakdownPage.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/breakdown/FieldSelectForm.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/breakdown/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.15000000596046448,
+      "path": "src/app/(main)/websites/[websiteId]/(reports)/breakdown",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "utm",
+        "website",
+        "dataset",
+        "chart",
+        "metric"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/(reports)/utm/BoardUTM.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/utm/UTM.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/utm/UTMPage.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/utm/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.09000000357627869,
+      "path": "src/app/(main)/websites/[websiteId]/(reports)/utm",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/charts"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "note",
+        "width",
+        "icon",
+        "website",
+        "touch"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/annotations/AnnotationDeleteButton.tsx",
+        "src/app/(main)/websites/[websiteId]/annotations/AnnotationEditForm.tsx",
+        "src/app/(main)/websites/[websiteId]/annotations/AnnotationsButton.tsx",
+        "src/app/(main)/websites/[websiteId]/annotations/AnnotationsModal.tsx"
+      ],
+      "flat": false,
+      "inside": 0.10000000149011612,
+      "path": "src/app/(main)/websites/[websiteId]/annotations",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 15
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/charts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "console",
+        "height",
+        "impression",
+        "unit",
+        "cloud"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/search-console/SearchConsoleChart.tsx",
+        "src/app/(main)/websites/[websiteId]/search-console/SearchConsolePage.tsx",
+        "src/app/(main)/websites/[websiteId]/search-console/SearchConsoleTable.tsx",
+        "src/app/(main)/websites/[websiteId]/search-console/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.10000000149011612,
+      "path": "src/app/(main)/websites/[websiteId]/search-console",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/charts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "modal",
+        "message",
+        "gap",
+        "otp",
+        "backup"
+      ],
+      "across": [],
+      "files": [
+        "src/components/modals/PasswordChangeRequiredModal.tsx",
+        "src/components/modals/TwoFactorDisableModal.tsx",
+        "src/components/modals/TwoFactorSetupModal.tsx",
+        "src/components/modals/TwoFactorSuccessModal.tsx"
+      ],
+      "flat": false,
+      "inside": 0.05000000074505806,
+      "path": "src/components/modals",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/settings/security"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [],
+      "across": [],
+      "files": [
+        "src/declaration.d.ts",
+        "src/index.ts",
+        "src/instrumentation.ts"
+      ],
+      "flat": true,
+      "inside": 0.0,
+      "path": "src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "margin",
+        "gap",
+        "hover",
+        "profile",
+        "nav"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/settings/SettingsLayout.tsx",
+        "src/app/(main)/settings/SettingsNav.tsx",
+        "src/app/(main)/settings/layout.tsx"
+      ],
+      "flat": true,
+      "inside": 0.12999999523162842,
+      "path": "src/app/(main)/settings",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "attribution",
+        "website",
+        "paid",
+        "gap",
+        "ads"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/(reports)/attribution/Attribution.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/attribution/AttributionPage.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/attribution/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.10999999940395355,
+      "path": "src/app/(main)/websites/[websiteId]/(reports)/attribution",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "heatmap",
+        "scroll",
+        "window",
+        "click",
+        "padding"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/(reports)/heatmaps/Heatmap.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/heatmaps/HeatmapsPage.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/heatmaps/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.10999999940395355,
+      "path": "src/app/(main)/websites/[websiteId]/(reports)/heatmaps",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/queries/sql"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "journey",
+        "event",
+        "website",
+        "height",
+        "arrow"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/(reports)/journeys/Journey.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/journeys/JourneysPage.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/journeys/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.12999999523162842,
+      "path": "src/app/(main)/websites/[websiteId]/(reports)/journeys",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/input"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "unit",
+        "website",
+        "page",
+        "rating",
+        "poor"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/(reports)/performance/Performance.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/performance/PerformancePage.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/performance/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.07999999821186066,
+      "path": "src/app/(main)/websites/[websiteId]/(reports)/performance",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/charts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "retention",
+        "website",
+        "intensity",
+        "gap",
+        "fullscreen"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/(reports)/retention/Retention.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/retention/RetentionPage.tsx",
+        "src/app/(main)/websites/[websiteId]/(reports)/retention/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.15000000596046448,
+      "path": "src/app/(main)/websites/[websiteId]/(reports)/retention",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "session",
+        "replay",
+        "website"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/@modal/(.)replays/[sessionId]/page.tsx",
+        "src/app/(main)/websites/[websiteId]/@modal/(.)sessions/[sessionId]/page.tsx",
+        "src/app/(main)/websites/[websiteId]/@modal/default.tsx"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "src/app/(main)/websites/[websiteId]/@modal",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/sessions"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/app/(main)/websites/[websiteId]/replays"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "website",
+        "height",
+        "gap",
+        "channel",
+        "city"
+      ],
+      "across": [],
+      "files": [
+        "src/app/(main)/websites/[websiteId]/compare/ComparePage.tsx",
+        "src/app/(main)/websites/[websiteId]/compare/CompareTables.tsx",
+        "src/app/(main)/websites/[websiteId]/compare/page.tsx"
+      ],
+      "flat": false,
+      "inside": 0.12999999523162842,
+      "path": "src/app/(main)/websites/[websiteId]/compare",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/hooks"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/common"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/app/(main)/websites/[websiteId]"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/components/metrics"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/lib"
+          },
+          "links": 1
+        }
+      ]
+    }
+  ],
+  "files": 1241,
+  "layers": [
+    {
+      "apart": [
+        "db",
+        "prisma"
+      ],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "url",
+              "path",
+              "request"
+            ],
+            "altitude": 5,
+            "files": 1,
+            "inside": 0.0,
+            "path": "docker"
+          },
+          {
+            "about": [
+              "mcp",
+              "website",
+              "client"
+            ],
+            "altitude": 26,
+            "files": 40,
+            "inside": 0.9900000095367432,
+            "path": "packages"
+          },
+          {
+            "about": [
+              "file",
+              "log",
+              "revenue"
+            ],
+            "altitude": 39,
+            "files": 30,
+            "inside": 0.6499999761581421,
+            "path": "scripts"
+          }
+        ],
+        [
+          {
+            "about": [
+              "team",
+              "board",
+              "button"
+            ],
+            "altitude": 32,
+            "files": 1108,
+            "inside": 1.0,
+            "path": "src"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src/tracker"
+      ],
+      "path": "src",
+      "rows": [
+        [
+          {
+            "about": [
+              "id]",
+              "request",
+              "(main)"
+            ],
+            "altitude": 30,
+            "files": 604,
+            "inside": 0.1599999964237213,
+            "path": "src/app"
+          }
+        ],
+        [
+          {
+            "about": [
+              "svg",
+              "react",
+              "chart"
+            ],
+            "altitude": 27,
+            "files": 292,
+            "inside": 0.3199999928474426,
+            "path": "src/components"
+          },
+          {
+            "about": [
+              "user",
+              "team",
+              "authentication"
+            ],
+            "altitude": 59,
+            "files": 10,
+            "inside": 0.07000000029802322,
+            "path": "src/permissions"
+          }
+        ],
+        [
+          {
+            "about": [
+              "clickhouse",
+              "event",
+              "prisma"
+            ],
+            "altitude": 40,
+            "files": 101,
+            "inside": 0.14000000059604645,
+            "path": "src/queries"
+          },
+          {
+            "about": [
+              "replay",
+              "dashboard",
+              "theme"
+            ],
+            "altitude": 53,
+            "files": 6,
+            "inside": 0.0,
+            "path": "src/store"
+          }
+        ],
+        [
+          {
+            "about": [
+              "ip",
+              "header",
+              "client"
+            ],
+            "altitude": 33,
+            "files": 70,
+            "inside": 0.05000000074505806,
+            "path": "src/lib"
+          }
+        ],
+        [
+          {
+            "about": [
+              "operation",
+              "api",
+              "contract"
+            ],
+            "altitude": 36,
+            "files": 13,
+            "inside": 0.2199999988079071,
+            "path": "src/openapi"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src/app/(compat)",
+        "src/app/login",
+        "src/app/logout",
+        "src/app/sso"
+      ],
+      "path": "src/app",
+      "rows": [
+        [
+          {
+            "about": [
+              "link",
+              "pixel",
+              "request"
+            ],
+            "altitude": 11,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src/app/(collect)"
+          },
+          {
+            "about": [
+              "share",
+              "path",
+              "page"
+            ],
+            "altitude": 35,
+            "files": 7,
+            "inside": 0.12999999523162842,
+            "path": "src/app/share"
+          }
+        ],
+        [
+          {
+            "about": [
+              "(main)",
+              "form",
+              "board"
+            ],
+            "altitude": 29,
+            "files": 375,
+            "inside": 0.2199999988079071,
+            "path": "src/app/(main)"
+          },
+          {
+            "about": [
+              "website",
+              "authentication",
+              "json"
+            ],
+            "altitude": 33,
+            "files": 193,
+            "inside": 0.019999999552965164,
+            "path": "src/app/api"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "src/app/(main)",
+      "rows": [
+        [
+          {
+            "about": [
+              "user",
+              "admin",
+              "menu"
+            ],
+            "altitude": 41,
+            "files": 33,
+            "inside": 0.20000000298023224,
+            "path": "src/app/(main)/admin"
+          },
+          {
+            "about": [
+              "div",
+              "event",
+              "test"
+            ],
+            "altitude": 20,
+            "files": 2,
+            "inside": 0.12999999523162842,
+            "path": "src/app/(main)/console"
+          },
+          {
+            "about": [
+              "dashboard",
+              "header",
+              "router"
+            ],
+            "altitude": 57,
+            "files": 7,
+            "inside": 0.18000000715255737,
+            "path": "src/app/(main)/dashboard"
+          }
+        ],
+        [
+          {
+            "about": [
+              "board",
+              "select",
+              "[board"
+            ],
+            "altitude": 48,
+            "files": 42,
+            "inside": 0.23999999463558197,
+            "path": "src/app/(main)/boards"
+          },
+          {
+            "about": [
+              "api",
+              "profile",
+              "password"
+            ],
+            "altitude": 21,
+            "files": 34,
+            "inside": 0.20999999344348907,
+            "path": "src/app/(main)/settings"
+          }
+        ],
+        [
+          {
+            "about": [
+              "link",
+              "[link",
+              "url"
+            ],
+            "altitude": 16,
+            "files": 19,
+            "inside": 0.17000000178813934,
+            "path": "src/app/(main)/links"
+          },
+          {
+            "about": [
+              "pixel",
+              "[pixel",
+              "slug"
+            ],
+            "altitude": 16,
+            "files": 18,
+            "inside": 0.1599999964237213,
+            "path": "src/app/(main)/pixels"
+          },
+          {
+            "about": [
+              "team",
+              "member",
+              "form"
+            ],
+            "altitude": 52,
+            "files": 27,
+            "inside": 0.20999999344348907,
+            "path": "src/app/(main)/teams"
+          }
+        ],
+        [
+          {
+            "about": [
+              "session",
+              "width",
+              "replay"
+            ],
+            "altitude": 24,
+            "files": 186,
+            "inside": 0.18000000715255737,
+            "path": "src/app/(main)/websites"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src/components/svg"
+      ],
+      "path": "src/components",
+      "rows": [
+        [
+          {
+            "about": [
+              "modal",
+              "password",
+              "otp"
+            ],
+            "altitude": 13,
+            "files": 4,
+            "inside": 0.05000000074505806,
+            "path": "src/components/modals"
+          },
+          {
+            "about": [
+              "unit",
+              "grand",
+              "less"
+            ],
+            "altitude": 32,
+            "files": 9,
+            "inside": 0.029999999329447746,
+            "path": "src/components/property-data"
+          },
+          {
+            "about": [
+              "share",
+              "form",
+              "url"
+            ],
+            "altitude": 33,
+            "files": 5,
+            "inside": 0.10999999940395355,
+            "path": "src/components/share"
+          }
+        ],
+        [
+          {
+            "about": [
+              "menu",
+              "select",
+              "tab"
+            ],
+            "altitude": 21,
+            "files": 38,
+            "inside": 0.03999999910593033,
+            "path": "src/components/input"
+          },
+          {
+            "about": [
+              "metric",
+              "spring",
+              "pageview"
+            ],
+            "altitude": 23,
+            "files": 16,
+            "inside": 0.03999999910593033,
+            "path": "src/components/metrics"
+          }
+        ],
+        [
+          {
+            "about": [
+              "chart",
+              "tooltip",
+              "color"
+            ],
+            "altitude": 39,
+            "files": 7,
+            "inside": 0.20000000298023224,
+            "path": "src/components/charts"
+          }
+        ],
+        [
+          {
+            "about": [
+              "link",
+              "scroll",
+              "page"
+            ],
+            "altitude": 8,
+            "files": 36,
+            "inside": 0.029999999329447746,
+            "path": "src/components/common"
+          }
+        ],
+        [
+          {
+            "about": [
+              "website",
+              "api",
+              "analytic"
+            ],
+            "altitude": 40,
+            "files": 130,
+            "inside": 0.27000001072883606,
+            "path": "src/components/hooks"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src/app/(main)/websites/[websiteId]/annotations",
+        "src/app/(main)/websites/[websiteId]/cohorts",
+        "src/app/(main)/websites/[websiteId]/compare",
+        "src/app/(main)/websites/[websiteId]/google-ads",
+        "src/app/(main)/websites/[websiteId]/search-console",
+        "src/app/(main)/websites/[websiteId]/segments",
+        "src/app/(main)/websites/[websiteId]/settings"
+      ],
+      "path": "src/app/(main)/websites/[websiteId]",
+      "rows": [
+        [
+          {
+            "about": [
+              "revenue",
+              "bucket",
+              "funnel"
+            ],
+            "altitude": 22,
+            "files": 54,
+            "inside": 0.1599999964237213,
+            "path": "src/app/(main)/websites/[websiteId]/(reports)"
+          },
+          {
+            "about": [
+              "website",
+              "id]",
+              "@modal"
+            ],
+            "altitude": 19,
+            "files": 3,
+            "inside": 0.0,
+            "path": "src/app/(main)/websites/[websiteId]/@modal"
+          },
+          {
+            "about": [
+              "issue",
+              "occurrence",
+              "[issue"
+            ],
+            "altitude": 26,
+            "files": 5,
+            "inside": 0.10000000149011612,
+            "path": "src/app/(main)/websites/[websiteId]/errors"
+          },
+          {
+            "about": [
+              "event",
+              "grand",
+              "style"
+            ],
+            "altitude": 36,
+            "files": 7,
+            "inside": 0.09000000357627869,
+            "path": "src/app/(main)/websites/[websiteId]/events"
+          },
+          {
+            "about": [
+              "country",
+              "log",
+              "board"
+            ],
+            "altitude": 29,
+            "files": 10,
+            "inside": 0.10999999940395355,
+            "path": "src/app/(main)/websites/[websiteId]/realtime"
+          }
+        ],
+        [
+          {
+            "about": [
+              "width",
+              "path",
+              "avatar"
+            ],
+            "altitude": 35,
+            "files": 1,
+            "inside": 0.0,
+            "path": "src/app/(main)/websites/[websiteId]/event-data"
+          },
+          {
+            "about": [
+              "replay",
+              "player",
+              "button"
+            ],
+            "altitude": 45,
+            "files": 12,
+            "inside": 0.17000000178813934,
+            "path": "src/app/(main)/websites/[websiteId]/replays"
+          }
+        ],
+        [
+          {
+            "about": [
+              "icon",
+              "share",
+              "stitched"
+            ],
+            "altitude": 33,
+            "files": 17,
+            "inside": 0.14000000059604645,
+            "path": "src/app/(main)/websites/[websiteId]/sessions"
+          }
+        ],
+        [
+          {
+            "about": [
+              "chart",
+              "align",
+              "background"
+            ],
+            "altitude": 32,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src/app/(main)/websites/[websiteId]/session-data"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "scripts/seed",
+      "rows": [
+        [
+          {
+            "about": [
+              "page",
+              "saa",
+              "journey"
+            ],
+            "altitude": 53,
+            "files": 2,
+            "inside": 0.0,
+            "path": "scripts/seed/sites"
+          }
+        ],
+        [
+          {
+            "about": [
+              "event",
+              "session",
+              "revenue"
+            ],
+            "altitude": 55,
+            "files": 3,
+            "inside": 0.07000000029802322,
+            "path": "scripts/seed/generators"
+          }
+        ],
+        [
+          {
+            "about": [
+              "city",
+              "campaign",
+              "device"
+            ],
+            "altitude": 58,
+            "files": 4,
+            "inside": 0.0,
+            "path": "scripts/seed/distributions"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 4778,
+  "name": "umami",
+  "schema": "lexis.audit/1"
+}

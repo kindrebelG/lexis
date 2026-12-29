@@ -1,0 +1,325 @@
+{
+ "repo": "django-oscar",
+ "summary": "An e-commerce framework for Django, built as a set of overridable apps under src/oscar/apps: catalogue, partner (stock and pricing), basket, offer and voucher, checkout, order, payment, shipping, customer, communication and others, plus a dashboard tree of back-office apps. Each domain app keeps its business rules on abstract Django models with sibling utility, view and form modules. Cross-app references go through oscar.core.loading (get_class/get_model) so that projects can fork any app, so dependencies are runtime strings rather than imports. core, models, forms, views, utils and templatetags are the shared base. The intended direction is dashboard and storefront flows (checkout, customer) on top of order/basket/offer, on top of catalogue/partner, on top of core. The main breaks are domain apps reaching up into the dashboard for report classes, and workflow logic living in views and view mixins.",
+ "layers": [
+  [
+   "src/oscar/config.py",
+   "src/oscar/apps/dashboard",
+   "src/oscar/apps/checkout",
+   "src/oscar/apps/order",
+   "src/oscar/apps/basket",
+   "src/oscar/apps/offer",
+   "src/oscar/apps/partner",
+   "src/oscar/apps/catalogue",
+   "src/oscar/core"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "catalogue",
+   "paths": [
+    "src/oscar/apps/catalogue/"
+   ],
+   "about": "products, categories, attributes, options, images, reviews",
+   "basis": "documented"
+  },
+  {
+   "name": "partner",
+   "paths": [
+    "src/oscar/apps/partner/"
+   ],
+   "about": "fulfilment partners, stock records, price and availability strategy",
+   "basis": "documented"
+  },
+  {
+   "name": "basket",
+   "paths": [
+    "src/oscar/apps/basket/"
+   ],
+   "about": "basket and lines, merging, discounts on lines",
+   "basis": "documented"
+  },
+  {
+   "name": "offer",
+   "paths": [
+    "src/oscar/apps/offer/"
+   ],
+   "about": "offers, conditions, benefits, ranges, discount application",
+   "basis": "documented"
+  },
+  {
+   "name": "voucher",
+   "paths": [
+    "src/oscar/apps/voucher/"
+   ],
+   "about": "voucher codes and voucher sets",
+   "basis": "documented"
+  },
+  {
+   "name": "shipping",
+   "paths": [
+    "src/oscar/apps/shipping/"
+   ],
+   "about": "shipping methods and charges",
+   "basis": "documented"
+  },
+  {
+   "name": "checkout",
+   "paths": [
+    "src/oscar/apps/checkout/"
+   ],
+   "about": "checkout flow, session, order totals, surcharges, placement",
+   "basis": "documented"
+  },
+  {
+   "name": "order",
+   "paths": [
+    "src/oscar/apps/order/"
+   ],
+   "about": "placed orders, status pipelines, payment and shipping events",
+   "basis": "documented"
+  },
+  {
+   "name": "payment",
+   "paths": [
+    "src/oscar/apps/payment/"
+   ],
+   "about": "payment sources, transactions, bankcards",
+   "basis": "documented"
+  },
+  {
+   "name": "customer",
+   "paths": [
+    "src/oscar/apps/customer/"
+   ],
+   "about": "accounts, order history, product alerts, wishlist pages",
+   "basis": "documented"
+  },
+  {
+   "name": "wishlists",
+   "paths": [
+    "src/oscar/apps/wishlists/"
+   ],
+   "about": "wishlist model, sharing and public view",
+   "basis": "directory"
+  },
+  {
+   "name": "address",
+   "paths": [
+    "src/oscar/apps/address/"
+   ],
+   "about": "address models and forms",
+   "basis": "documented"
+  },
+  {
+   "name": "communication",
+   "paths": [
+    "src/oscar/apps/communication/"
+   ],
+   "about": "email and notification templates and dispatch",
+   "basis": "directory"
+  },
+  {
+   "name": "analytics",
+   "paths": [
+    "src/oscar/apps/analytics/"
+   ],
+   "about": "product and user activity counters",
+   "basis": "documented"
+  },
+  {
+   "name": "search",
+   "paths": [
+    "src/oscar/apps/search/"
+   ],
+   "about": "Haystack search, facets and indexes",
+   "basis": "documented"
+  },
+  {
+   "name": "dashboard",
+   "paths": [
+    "src/oscar/apps/dashboard/"
+   ],
+   "about": "back-office views, forms and tables over all domains",
+   "basis": "documented"
+  }
+ ],
+ "shared": [
+  "src/oscar/core/",
+  "src/oscar/models/",
+  "src/oscar/forms/",
+  "src/oscar/views/",
+  "src/oscar/utils/",
+  "src/oscar/templatetags/",
+  "src/oscar/management/",
+  "src/oscar/config.py",
+  "src/oscar/defaults.py",
+  "src/oscar/checks.py"
+ ],
+ "findings": [
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/oscar/apps/order/reports.py",
+    "src/oscar/apps/basket/reports.py",
+    "src/oscar/apps/offer/reports.py",
+    "src/oscar/apps/voucher/reports.py",
+    "src/oscar/apps/analytics/reports.py",
+    "src/oscar/apps/dashboard/reports/reports.py"
+   ],
+   "says": "Five domain apps subclass report base classes that live in the dashboard UI app, while dashboard.reports loads their generators back, making a cycle. The generic ReportGenerator and formatters belong in a shared module below both.",
+   "evidence": [
+    "src/oscar/apps/order/reports.py:5 ReportGenerator = get_class('dashboard.reports.reports', ...)",
+    "src/oscar/apps/basket/reports.py:5 same",
+    "src/oscar/apps/analytics/reports.py:5 same",
+    "src/oscar/apps/dashboard/reports/utils.py:3 loads order.reports back",
+    "src/oscar/apps/dashboard/reports/reports.py:11 ReportGenerator depends only on core utils and HttpResponse"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "src/oscar/apps/checkout/mixins.py",
+    "src/oscar/apps/checkout/views.py",
+    "src/oscar/apps/order/utils.py"
+   ],
+   "says": "Order placement is a view mixin: it persists addresses, address-book counters, payment events and sources, then builds the redirect, writes the session and composes email context. It cannot be reused without a request and view.",
+   "evidence": [
+    "src/oscar/apps/checkout/mixins.py:27 OrderPlacementMixin extends CheckoutSessionMixin",
+    "src/oscar/apps/checkout/mixins.py:125 place_order writes the order and payment models",
+    "src/oscar/apps/checkout/mixins.py:233 save_payment_events creates PaymentEventQuantity rows",
+    "src/oscar/apps/checkout/mixins.py:267 handle_successful_order returns HttpResponseRedirect and sets session"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "src/oscar/apps/catalogue/abstract_models.py"
+   ],
+   "says": "A 1900-line module holding the category tree (with a custom SQL lookup), product and variant rules, the typed attribute-value system, options, images and a filesystem symlink helper.",
+   "evidence": [
+    "src/oscar/apps/catalogue/abstract_models.py:53 ReverseStartsWith SQL lookup",
+    "src/oscar/apps/catalogue/abstract_models.py:132 AbstractCategory",
+    "src/oscar/apps/catalogue/abstract_models.py:376 AbstractProduct",
+    "src/oscar/apps/catalogue/abstract_models.py:1100 AbstractProductAttribute with per-type validation",
+    "src/oscar/apps/catalogue/abstract_models.py:1792 MissingProductImage symlinks static files into MEDIA_ROOT"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "src/oscar/apps/dashboard/catalogue/views.py"
+   ],
+   "says": "A 1400-line views file covering product listing with bulk actions, product create/edit/delete, stock alerts, category management and lookup endpoints.",
+   "evidence": [
+    "src/oscar/apps/dashboard/catalogue/views.py:97 ProductListView",
+    "src/oscar/apps/dashboard/catalogue/views.py:485 ProductCreateUpdateView",
+    "src/oscar/apps/dashboard/catalogue/views.py:900 StockAlertListView",
+    "src/oscar/apps/dashboard/catalogue/views.py:925 CategoryListView",
+    "src/oscar/apps/dashboard/catalogue/views.py:1037 ProductLookupView"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-abstraction",
+   "where": [
+    "src/oscar/apps/dashboard/orders/views.py"
+   ],
+   "says": "Order list and detail views combine search filtering, CSV writing, and the status, shipping-event and payment-event operations with their form parsing and messaging.",
+   "evidence": [
+    "src/oscar/apps/dashboard/orders/views.py:157 OrderListView.get_queryset",
+    "src/oscar/apps/dashboard/orders/views.py:389 download_selected_orders writes CSV",
+    "src/oscar/apps/dashboard/orders/views.py:404 comment noting change_order_status duplicates OrderDetailView",
+    "src/oscar/apps/dashboard/orders/views.py:600 the second change_order_status",
+    "src/oscar/apps/dashboard/orders/views.py:647 change_line_statuses",
+    "src/oscar/apps/dashboard/orders/views.py:708 create_payment_event"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "src/oscar/apps/offer/abstract_models.py",
+    "src/oscar/apps/dashboard/ranges/views.py"
+   ],
+   "says": "The range file-upload model also parses the CSV, resolves SKUs/UPCs with queries, mutates the range and records statistics. This is an importer living inside a model.",
+   "evidence": [
+    "src/oscar/apps/offer/abstract_models.py:1247 AbstractRangeProductFileUpload",
+    "src/oscar/apps/offer/abstract_models.py:1318 process(file_obj) queries and adds products",
+    "src/oscar/apps/offer/abstract_models.py:1337 get_model('catalogue','Product') bulk lookup",
+    "src/oscar/apps/offer/abstract_models.py:1358 extract_ids uses csv.reader",
+    "src/oscar/apps/dashboard/ranges/views.py:302 creates the upload object and calls process"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "src/oscar/apps/customer/wishlists/views.py",
+    "src/oscar/apps/wishlists/",
+    "src/oscar/apps/customer/apps.py"
+   ],
+   "says": "Wishlists are split: models, forms and the public view are in the wishlists app, while all create/edit/delete/add-product views and their URLs are in customer.",
+   "evidence": [
+    "src/oscar/apps/customer/wishlists/views.py:30 WishListListView",
+    "src/oscar/apps/customer/wishlists/views.py:296 WishListAddProduct",
+    "src/oscar/apps/customer/apps.py:77 wires customer.wishlists.views",
+    "src/oscar/apps/wishlists/views.py:14 only the public WishListView",
+    "src/oscar/apps/wishlists/abstract_models.py:10 AbstractWishList"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/oscar/apps/basket/views.py",
+    "src/oscar/apps/checkout/applicator.py",
+    "src/oscar/apps/checkout/calculators.py"
+   ],
+   "says": "Basket views import the surcharge applicator and order total calculator from checkout, although checkout sits above basket. Totals and surcharges are pricing rules that belong below both.",
+   "evidence": [
+    "src/oscar/apps/basket/views.py:29 OrderTotalCalculator from checkout.calculators",
+    "src/oscar/apps/basket/views.py:31 SurchargeApplicator from checkout.applicator",
+    "src/oscar/apps/basket/views.py:142 applies surcharges for the basket page"
+   ],
+   "worth": "low",
+   "confidence": "medium"
+  }
+ ],
+ "fine": [
+  {
+   "where": "src/oscar/apps/*/ (get_class/get_model mutual references between offer, basket, order, catalogue)",
+   "why": "String-based dynamic loading is the documented override mechanism; most back references are a few lazy lookups inside methods."
+  },
+  {
+   "where": "src/oscar/apps/order/abstract_models.py",
+   "why": "OrderDiscount stores offer and voucher ids and looks them up lazily, deliberately, so order history survives deletion of the offer."
+  },
+  {
+   "where": "src/oscar/apps/offer/ and src/oscar/apps/basket/",
+   "why": "Offers read basket lines and the basket holds offer results; this is one discounting protocol, joined through the small OfferApplications type."
+  },
+  {
+   "where": "src/oscar/apps/dashboard/",
+   "why": "A parallel tree that repeats domain names is a back-office presentation layer, not duplicated domain code; each sub-app can be overridden or disabled."
+  },
+  {
+   "where": "src/oscar/apps/*/abstract_models.py and models.py",
+   "why": "The abstract model plus thin concrete model pair looks like every type declared twice but is what allows projects to customise models."
+  },
+  {
+   "where": "src/oscar/apps/shipping/methods.py",
+   "why": "OfferDiscount wraps a shipping method and calls the offer, a small decorator that keeps shipping methods unaware of offers."
+  }
+ ]
+}

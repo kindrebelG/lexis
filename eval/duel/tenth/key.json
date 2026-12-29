@@ -1,0 +1,1188 @@
+{
+ "appwrite-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "crates/utopia/query/src/builder"
+   ],
+   "files": [
+    "crates/utopia/query/src/builder/clickhouse.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "packages/nats/src"
+   ],
+   "files": [
+    "packages/nats/src/JetStream/Consumer.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/Appwrite/Bus",
+    "src/Appwrite/Event"
+   ],
+   "files": [
+    "src/Appwrite/Event/Message/Execution.php",
+    "src/Appwrite/Event/Message/ExecutionCancelled.php",
+    "src/Appwrite/Event/Message/Usage.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "crates/appwrite/project/src/http",
+    "crates/appwrite/project/src/model"
+   ],
+   "files": [
+    "crates/appwrite/project/src/model/videos.rs",
+    "crates/appwrite/project/src/model/platforms.rs",
+    "crates/appwrite/project/src/model/policies.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/Appwrite/Certificates/LetsEncrypt.php"
+   ],
+   "files": [
+    "src/Appwrite/Certificates/LetsEncrypt.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/Appwrite/Abuse/Limit.php"
+   ],
+   "files": [
+    "src/Appwrite/Abuse/Limit.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "crates/utopia/client/src/cookie.rs"
+   ],
+   "files": [
+    "crates/utopia/client/src/cookie.rs"
+   ],
+   "source": "crates/utopia/http/src/response/cookie.rs"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "src/Appwrite/Reviews/PullRequest.php"
+   ],
+   "files": [
+    "src/Appwrite/Reviews/PullRequest.php"
+   ],
+   "source": "src/Appwrite/Event/Message/Review.php"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/Appwrite/Auth/EmailAliases"
+   ],
+   "files": [
+    "src/Appwrite/Auth/EmailAliases/Provider.php",
+    "src/Appwrite/Auth/EmailAliases/Providers/Fastmail.php",
+    "src/Appwrite/Auth/EmailAliases/Providers/Generic.php",
+    "src/Appwrite/Auth/EmailAliases/Providers/Gmail.php",
+    "src/Appwrite/Auth/EmailAliases/Providers/Icloud.php",
+    "src/Appwrite/Auth/EmailAliases/Providers/Outlook.php",
+    "src/Appwrite/Auth/EmailAliases/Providers/Protonmail.php",
+    "src/Appwrite/Auth/EmailAliases/Providers/Walla.php",
+    "src/Appwrite/Auth/EmailAliases/Providers/Yahoo.php",
+    "src/Appwrite/Auth/EmailAliases/Providers/Yandex.php"
+   ],
+   "source": "packages/emails/src/Canonicals"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/Appwrite/Deployment/Hosts"
+   ],
+   "files": [
+    "src/Appwrite/Deployment/Hosts/DNS.php",
+    "src/Appwrite/Deployment/Hosts/DeploymentHostname.php",
+    "src/Appwrite/Deployment/Hosts/Fingerprint.php",
+    "src/Appwrite/Deployment/Hosts/HostnameOrIP.php",
+    "src/Appwrite/Deployment/Hosts/Origin.php",
+    "src/Appwrite/Deployment/Hosts/PublicHostname.php",
+    "src/Appwrite/Deployment/Hosts/PublicURL.php",
+    "src/Appwrite/Deployment/Hosts/Redirect.php"
+   ],
+   "source": "src/Appwrite/Network/Validator"
+  }
+ ],
+ "argo-cd-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "ui/src/app/applications"
+   ],
+   "files": [
+    "ui/src/app/applications/components/application-node-info/application-node-info.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "util/argo"
+   ],
+   "files": [
+    "util/argo/argo.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "ui/src/app/settings",
+    "ui/src/app/shared"
+   ],
+   "files": [
+    "ui/src/app/shared/components/status-bar/status-bar.tsx",
+    "ui/src/app/shared/components/events-list/events-list.tsx",
+    "ui/src/app/shared/components/app-utils.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "server",
+    "util/db"
+   ],
+   "files": [
+    "util/db/cluster.go",
+    "util/db/gpgkeys.go",
+    "util/db/repository_secrets.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "server/badge/badge.go"
+   ],
+   "files": [
+    "server/badge/badge.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "controller/hydrator/hydrator.go"
+   ],
+   "files": [
+    "controller/hydrator/hydrator.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "applicationset/generators/pull_request_info.go"
+   ],
+   "files": [
+    "applicationset/generators/pull_request_info.go"
+   ],
+   "source": "applicationset/services/pull_request/interface.go"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "ui/src/app/applications/components/application-deployment-history/revision-details.ts"
+   ],
+   "files": [
+    "ui/src/app/applications/components/application-deployment-history/revision-details.ts"
+   ],
+   "source": "ui/src/app/shared/models.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "util/chartrepo"
+   ],
+   "files": [
+    "util/chartrepo/client.go",
+    "util/chartrepo/cmd.go",
+    "util/chartrepo/creds.go",
+    "util/chartrepo/helm.go",
+    "util/chartrepo/index.go"
+   ],
+   "source": "util/helm"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "ui/src/app/applications/components/source-settings"
+   ],
+   "files": [
+    "ui/src/app/applications/components/source-settings/application-parameters-source.tsx",
+    "ui/src/app/applications/components/source-settings/application-parameters.scss",
+    "ui/src/app/applications/components/source-settings/application-parameters.tsx",
+    "ui/src/app/applications/components/source-settings/kustomize-image.ts",
+    "ui/src/app/applications/components/source-settings/kustomize.tsx",
+    "ui/src/app/applications/components/source-settings/source-panel.scss",
+    "ui/src/app/applications/components/source-settings/source-panel.tsx",
+    "ui/src/app/applications/components/source-settings/vars-input-field.tsx"
+   ],
+   "source": "ui/src/app/applications/components/application-parameters"
+  }
+ ],
+ "directus-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "packages/cli/src/kernel"
+   ],
+   "files": [
+    "packages/cli/src/kernel/config/file.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "app/src/stores"
+   ],
+   "files": [
+    "app/src/stores/server.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "api/src/services",
+    "api/src/permissions/modules"
+   ],
+   "files": [
+    "api/src/permissions/modules/fetch-accountability-policy-globals/fetch-accountability-policy-globals.ts",
+    "api/src/permissions/modules/fetch-policies-ip-access/fetch-policies-ip-access.ts",
+    "api/src/permissions/modules/validate-remaining-admin/validate-remaining-admin-users.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/src/modules",
+    "app/src/interfaces"
+   ],
+   "files": [
+    "app/src/interfaces/_system/system-mcp-prompts-collection-validation/use-collection-validation.ts",
+    "app/src/interfaces/_system/system-mcp-prompts-collection-validation/system-mcp-prompts-collection-generate-dialog.vue",
+    "app/src/interfaces/_system/system-collections-translations/system-collections-translations-dialog.vue"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "api/src/websocket/utils/validate-subscription-access.ts"
+   ],
+   "files": [
+    "api/src/websocket/utils/validate-subscription-access.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "api/src/ai/chat/lib/create-ui-stream.ts"
+   ],
+   "files": [
+    "api/src/ai/chat/lib/create-ui-stream.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "app/src/modules/deployment/types.ts"
+   ],
+   "files": [
+    "app/src/modules/deployment/types.ts"
+   ],
+   "source": "packages/types/src/deployment.ts"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "api/src/types/pressure.ts"
+   ],
+   "files": [
+    "api/src/types/pressure.ts"
+   ],
+   "source": "packages/pressure/src/monitor.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "app/src/layouts/map/basemaps"
+   ],
+   "files": [
+    "app/src/layouts/map/basemaps/basemap.ts",
+    "app/src/layouts/map/basemaps/controls.ts",
+    "app/src/layouts/map/basemaps/index.ts",
+    "app/src/layouts/map/basemaps/mapbox.ts",
+    "app/src/layouts/map/basemaps/maplibre-worker.ts"
+   ],
+   "source": "app/src/utils/geometry"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "api/src/auth/oauth-client"
+   ],
+   "files": [
+    "api/src/auth/oauth-client/cimd-egress.ts",
+    "api/src/auth/oauth-client/domain.ts",
+    "api/src/auth/oauth-client/loopback.ts",
+    "api/src/auth/oauth-client/redirect.ts",
+    "api/src/auth/oauth-client/registration-debug.ts"
+   ],
+   "source": "api/src/services/mcp-oauth/utils"
+  }
+ ],
+ "openproject-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "modules/grids"
+   ],
+   "files": [
+    "modules/grids/app/contracts/grids/delete_contract.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "frontend/src/stimulus/helpers"
+   ],
+   "files": [
+    "frontend/src/stimulus/helpers/flip-helper.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "modules/overviews",
+    "modules/budgets"
+   ],
+   "files": [
+    "modules/budgets/app/views/budgets/show.html.erb",
+    "modules/budgets/app/views/budgets/index.html.erb",
+    "modules/budgets/app/views/budgets/new.html.erb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "frontend/src/app/features/boards",
+    "frontend/src/app/features/work-packages"
+   ],
+   "files": [
+    "frontend/src/app/features/work-packages/components/wp-card-view/wp-card-view.component.ts",
+    "frontend/src/app/features/work-packages/components/wp-list/wp-query-view.service.ts",
+    "frontend/src/app/features/work-packages/components/wp-buttons/wp-create-button/wp-create-button.component.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "app/services/import/jira_wiki_markup/renderer.rb"
+   ],
+   "files": [
+    "app/services/import/jira_wiki_markup/renderer.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "app/services/work_packages/schedule_dependency/dependency.rb"
+   ],
+   "files": [
+    "app/services/work_packages/schedule_dependency/dependency.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "frontend/src/app/shared/components/storages/storage-file-list-item/storage-file-details.model.ts"
+   ],
+   "files": [
+    "frontend/src/app/shared/components/storages/storage-file-list-item/storage-file-details.model.ts"
+   ],
+   "source": "frontend/src/app/core/state/file-links/file-link.model.ts"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "modules/meeting/app/services/recurring_meetings/series_state.rb"
+   ],
+   "files": [
+    "modules/meeting/app/services/recurring_meetings/series_state.rb"
+   ],
+   "source": "modules/meeting/app/models/recurring_meetings/schedule_snapshot.rb"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "modules/webhooks/app/services/webhooks/payload_filters"
+   ],
+   "files": [
+    "modules/webhooks/app/services/webhooks/payload_filters/hash_filter.rb",
+    "modules/webhooks/app/services/webhooks/payload_filters/remove_activity_details.rb",
+    "modules/webhooks/app/services/webhooks/payload_filters/remove_deprecated_schema_properties.rb",
+    "modules/webhooks/app/services/webhooks/payload_filters/remove_embedded_allowed_values.rb",
+    "modules/webhooks/app/services/webhooks/payload_filters/remove_formattable_html.rb",
+    "modules/webhooks/app/services/webhooks/payload_filters/remove_inactive_work_package_form_fields.rb",
+    "modules/webhooks/app/services/webhooks/payload_filters/remove_keys.rb",
+    "modules/webhooks/app/services/webhooks/payload_filters/remove_links.rb",
+    "modules/webhooks/app/services/webhooks/payload_filters/remove_read_only_schema_properties.rb",
+    "modules/webhooks/app/services/webhooks/payload_filters/remove_work_package_action_links.rb"
+   ],
+   "source": "app/services/mcp_output_filters"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "frontend/src/app/shared/components/attachments/direct-upload"
+   ],
+   "files": [
+    "frontend/src/app/shared/components/attachments/direct-upload/direct-upload.service.ts",
+    "frontend/src/app/shared/components/attachments/direct-upload/nextcloud-upload.strategy.ts",
+    "frontend/src/app/shared/components/attachments/direct-upload/one-drive-upload.strategy.ts",
+    "frontend/src/app/shared/components/attachments/direct-upload/sharepoint-upload.strategy.ts",
+    "frontend/src/app/shared/components/attachments/direct-upload/upload-strategy.ts"
+   ],
+   "source": "frontend/src/app/shared/components/storages/upload"
+  }
+ ],
+ "orchardcore-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "src/OrchardCore.Modules/OrchardCore.Media/Services"
+   ],
+   "files": [
+    "src/OrchardCore.Modules/OrchardCore.Media/Services/SlugifyMediaNameNormalizerService.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "src/OrchardCore.Modules/OrchardCore.Workflows/Assets/designer/src/api"
+   ],
+   "files": [
+    "src/OrchardCore.Modules/OrchardCore.Workflows/Assets/designer/src/api/designerApi.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/OrchardCore.Modules/OrchardCore.DataPipelines/Assets/designer/src/canvas",
+    "src/OrchardCore.Modules/OrchardCore.DataPipelines/Assets/designer/src/state"
+   ],
+   "files": [
+    "src/OrchardCore.Modules/OrchardCore.DataPipelines/Assets/designer/src/state/commands.ts",
+    "src/OrchardCore.Modules/OrchardCore.DataPipelines/Assets/designer/src/state/designerStore.ts",
+    "src/OrchardCore.Modules/OrchardCore.DataPipelines/Assets/designer/src/state/ports.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/OrchardCore.Modules/OrchardCore.Media/Assets/media-gallery/src/composables",
+    "src/OrchardCore.Modules/OrchardCore.Media/Assets/media-gallery/src/services"
+   ],
+   "files": [
+    "src/OrchardCore.Modules/OrchardCore.Media/Assets/media-gallery/src/services/FolderActionModalService.ts",
+    "src/OrchardCore.Modules/OrchardCore.Media/Assets/media-gallery/src/services/Utils.ts",
+    "src/OrchardCore.Modules/OrchardCore.Media/Assets/media-gallery/src/services/RouterService.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/OrchardCore.Modules/OrchardCore.Markdown/Services/DefaultMarkdownService.cs"
+   ],
+   "files": [
+    "src/OrchardCore.Modules/OrchardCore.Markdown/Services/DefaultMarkdownService.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/OrchardCore.Modules/OrchardCore.ContentFields/Handlers/ContentPickerFieldHandler.cs"
+   ],
+   "files": [
+    "src/OrchardCore.Modules/OrchardCore.ContentFields/Handlers/ContentPickerFieldHandler.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "src/OrchardCore.Modules/OrchardCore.Email/Workflows/WorkflowEmailMessage.cs"
+   ],
+   "files": [
+    "src/OrchardCore.Modules/OrchardCore.Email/Workflows/WorkflowEmailMessage.cs"
+   ],
+   "source": "src/OrchardCore/OrchardCore.Email.Abstractions/MailMessage.cs"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "src/OrchardCore.Modules/OrchardCore.Workflows/Assets/designer/src/panel/journalEntry.ts"
+   ],
+   "files": [
+    "src/OrchardCore.Modules/OrchardCore.Workflows/Assets/designer/src/panel/journalEntry.ts"
+   ],
+   "source": "src/OrchardCore.Modules/OrchardCore.Workflows/Assets/designer/src/api/types.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/OrchardCore.Modules/OrchardCore.RateLimits/Limiters"
+   ],
+   "files": [
+    "src/OrchardCore.Modules/OrchardCore.RateLimits/Limiters/ConcurrencyRateLimiterSource.cs",
+    "src/OrchardCore.Modules/OrchardCore.RateLimits/Limiters/FixedWindowRateLimiterSource.cs",
+    "src/OrchardCore.Modules/OrchardCore.RateLimits/Limiters/RateLimiterSourceOptionsExtensions.cs",
+    "src/OrchardCore.Modules/OrchardCore.RateLimits/Limiters/SlidingWindowRateLimiterSource.cs",
+    "src/OrchardCore.Modules/OrchardCore.RateLimits/Limiters/TokenBucketRateLimiterSource.cs"
+   ],
+   "source": "src/OrchardCore.Modules/OrchardCore.RateLimits/Services"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/OrchardCore.Modules/OrchardCore.Media/Assets/media-picker/src/shared"
+   ],
+   "files": [
+    "src/OrchardCore.Modules/OrchardCore.Media/Assets/media-picker/src/shared/FieldUploadService.ts",
+    "src/OrchardCore.Modules/OrchardCore.Media/Assets/media-picker/src/shared/FontAwesomeThumbnails.ts",
+    "src/OrchardCore.Modules/OrchardCore.Media/Assets/media-picker/src/shared/InitialMediaLoader.ts",
+    "src/OrchardCore.Modules/OrchardCore.Media/Assets/media-picker/src/shared/MediaPath.ts",
+    "src/OrchardCore.Modules/OrchardCore.Media/Assets/media-picker/src/shared/UploadToastStack.ts",
+    "src/OrchardCore.Modules/OrchardCore.Media/Assets/media-picker/src/shared/authorizedFetch.ts"
+   ],
+   "source": "src/OrchardCore.Modules/OrchardCore.Media/Assets/media-picker/src/services"
+  }
+ ],
+ "plane-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "apps/api/plane/utils"
+   ],
+   "files": [
+    "apps/api/plane/utils/host.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "packages/blocks/src/select"
+   ],
+   "files": [
+    "packages/blocks/src/select/value.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "apps/api/plane/api",
+    "apps/api/plane/utils"
+   ],
+   "files": [
+    "apps/api/plane/utils/openapi/auth.py",
+    "apps/api/plane/utils/openapi/decorators.py",
+    "apps/api/plane/utils/cycle_transfer_issues.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "apps/web/components",
+    "apps/web/helpers"
+   ],
+   "files": [
+    "apps/web/helpers/issue-filter.helper.ts",
+    "apps/web/helpers/cover-image.helper.ts",
+    "apps/web/helpers/dashboard.helper.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "apps/api/plane/utils/porters/exporter.py"
+   ],
+   "files": [
+    "apps/api/plane/utils/porters/exporter.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "apps/live/src/services/pdf-export/pdf-export.service.ts"
+   ],
+   "files": [
+    "apps/live/src/services/pdf-export/pdf-export.service.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "apps/api/plane/utils/state_groups.py"
+   ],
+   "files": [
+    "apps/api/plane/utils/state_groups.py"
+   ],
+   "source": "apps/api/plane/db/models/state.py"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "apps/web/components/web-hooks/types.ts"
+   ],
+   "files": [
+    "apps/web/components/web-hooks/types.ts"
+   ],
+   "source": "packages/types/src/webhook.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "apps/api/plane/space/filters"
+   ],
+   "files": [
+    "apps/api/plane/space/filters/__init__.py",
+    "apps/api/plane/space/filters/converters.py",
+    "apps/api/plane/space/filters/filter_backend.py",
+    "apps/api/plane/space/filters/filter_migrations.py",
+    "apps/api/plane/space/filters/filterset.py"
+   ],
+   "source": "apps/api/plane/utils/filters"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "apps/web/components/project-lifecycle"
+   ],
+   "files": [
+    "apps/web/components/project-lifecycle/auto-archive-automation.tsx",
+    "apps/web/components/project-lifecycle/auto-close-automation.tsx",
+    "apps/web/components/project-lifecycle/automation-panel.tsx",
+    "apps/web/components/project-lifecycle/index.ts",
+    "apps/web/components/project-lifecycle/select-month-modal.tsx"
+   ],
+   "source": "apps/web/components/automation"
+  }
+ ],
+ "risingwave-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "dashboard/lib"
+   ],
+   "files": [
+    "dashboard/lib/utils/timeUtils.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "src/stream/src/cache"
+   ],
+   "files": [
+    "src/stream/src/cache/managed_lru.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/meta/src/barrier",
+    "src/meta/src/hummock"
+   ],
+   "files": [
+    "src/meta/src/hummock/manager/time_travel.rs",
+    "src/meta/src/hummock/manager/commit_epoch.rs",
+    "src/meta/src/hummock/manager/table_change_log.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/frontend/src/handler",
+    "src/frontend/src/user"
+   ],
+   "files": [
+    "src/frontend/src/user/mod.rs",
+    "src/frontend/src/user/user_catalog.rs",
+    "src/frontend/src/user/user_privilege.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/meta/src/serving/mod.rs"
+   ],
+   "files": [
+    "src/meta/src/serving/mod.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/frontend/src/webhook/mod.rs"
+   ],
+   "files": [
+    "src/frontend/src/webhook/mod.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "src/batch/executors/src/executor/postgres_connection.rs"
+   ],
+   "files": [
+    "src/batch/executors/src/executor/postgres_connection.rs"
+   ],
+   "source": "src/connector/src/connector_common/postgres.rs"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "java/connector-node/risingwave-jdbc-runner/src/main/java/com/risingwave/runner/JdbcConnectionSettings.java"
+   ],
+   "files": [
+    "java/connector-node/risingwave-jdbc-runner/src/main/java/com/risingwave/runner/JdbcConnectionSettings.java"
+   ],
+   "source": "java/connector-node/risingwave-sink-jdbc/src/main/java/com/risingwave/connector/JDBCSinkConfig.java"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/stream/src/executor/emit_on_close"
+   ],
+   "files": [
+    "src/stream/src/executor/emit_on_close/buffer_table_cache.rs",
+    "src/stream/src/executor/emit_on_close/eowc_gap_fill.rs",
+    "src/stream/src/executor/emit_on_close/mod.rs",
+    "src/stream/src/executor/emit_on_close/sort.rs",
+    "src/stream/src/executor/emit_on_close/sort_buffer.rs"
+   ],
+   "source": "src/stream/src/executor/eowc"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "dashboard/lib/services"
+   ],
+   "files": [
+    "dashboard/lib/services/api.ts",
+    "dashboard/lib/services/cluster.ts",
+    "dashboard/lib/services/fetch.ts",
+    "dashboard/lib/services/streaming.ts",
+    "dashboard/lib/services/streamingStats.ts"
+   ],
+   "source": "dashboard/lib/api"
+  }
+ ],
+ "shardingsphere-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "mcp/features/shadow/src/main/java/org/apache/shardingsphere/mcp/feature/shadow/tool/model"
+   ],
+   "files": [
+    "mcp/features/shadow/src/main/java/org/apache/shardingsphere/mcp/feature/shadow/tool/model/ShadowRuleWorkflowRequest.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "infra/binder/core/src/main/java/org/apache/shardingsphere/infra/binder/context/segment/select/projection/impl"
+   ],
+   "files": [
+    "infra/binder/core/src/main/java/org/apache/shardingsphere/infra/binder/context/segment/select/projection/impl/ShorthandProjection.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "mcp/support/src/main/java/org/apache/shardingsphere/mcp/support/workflow/service",
+    "mcp/support/src/main/java/org/apache/shardingsphere/mcp/support/workflow/model"
+   ],
+   "files": [
+    "mcp/support/src/main/java/org/apache/shardingsphere/mcp/support/workflow/model/WorkflowRequest.java",
+    "mcp/support/src/main/java/org/apache/shardingsphere/mcp/support/workflow/model/WorkflowContextSnapshot.java",
+    "mcp/support/src/main/java/org/apache/shardingsphere/mcp/support/workflow/model/AlgorithmCandidate.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/job/progress/yaml/swapper",
+    "data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/job/progress"
+   ],
+   "files": [
+    "data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/job/progress/PipelineJobProgressDetector.java",
+    "data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/job/progress/JobItemInventoryTasksProgress.java",
+    "data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/job/progress/TransmissionJobItemProgress.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "infra/algorithm/type/key-generator/type/snowflake/src/main/java/org/apache/shardingsphere/infra/algorithm/keygen/snowflake/SnowflakeKeyGenerateAlgorithm.java"
+   ],
+   "files": [
+    "infra/algorithm/type/key-generator/type/snowflake/src/main/java/org/apache/shardingsphere/infra/algorithm/keygen/snowflake/SnowflakeKeyGenerateAlgorithm.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "features/mask/core/src/main/java/org/apache/shardingsphere/mask/algorithm/replace/GenericTableRandomReplaceAlgorithm.java"
+   ],
+   "files": [
+    "features/mask/core/src/main/java/org/apache/shardingsphere/mask/algorithm/replace/GenericTableRandomReplaceAlgorithm.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "mcp/core/src/main/java/org/apache/shardingsphere/mcp/core/resource/handler/metadata/DatabaseProfileSummary.java"
+   ],
+   "files": [
+    "mcp/core/src/main/java/org/apache/shardingsphere/mcp/core/resource/handler/metadata/DatabaseProfileSummary.java"
+   ],
+   "source": "mcp/support/src/main/java/org/apache/shardingsphere/mcp/support/database/metadata/jdbc/RuntimeDatabaseProfile.java"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "proxy/backend/dialect/mysql/src/main/java/org/apache/shardingsphere/proxy/backend/mysql/handler/admin/executor/show/ProcessSnapshot.java"
+   ],
+   "files": [
+    "proxy/backend/dialect/mysql/src/main/java/org/apache/shardingsphere/proxy/backend/mysql/handler/admin/executor/show/ProcessSnapshot.java"
+   ],
+   "source": "infra/executor/src/main/java/org/apache/shardingsphere/infra/executor/sql/process/Process.java"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/consistencycheck/chunk"
+   ],
+   "files": [
+    "data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/consistencycheck/chunk/AbstractRecordTableInventoryCalculator.java",
+    "data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/consistencycheck/chunk/AbstractStreamingTableInventoryCalculator.java",
+    "data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/consistencycheck/chunk/AbstractTableInventoryCalculator.java",
+    "data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/consistencycheck/chunk/CalculationContext.java",
+    "data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/consistencycheck/chunk/TableInventoryCalculateParameter.java",
+    "data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/consistencycheck/chunk/TableInventoryCalculator.java"
+   ],
+   "source": "data-pipeline/core/src/main/java/org/apache/shardingsphere/data/pipeline/core/ingest/dumper/inventory/query/calculator"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/algorithm/sharding/datetime/chrono"
+   ],
+   "files": [
+    "features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/algorithm/sharding/datetime/chrono/LocalDateTemporalHandler.java",
+    "features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/algorithm/sharding/datetime/chrono/LocalDateTimeTemporalHandler.java",
+    "features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/algorithm/sharding/datetime/chrono/LocalTimeTemporalHandler.java",
+    "features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/algorithm/sharding/datetime/chrono/MonthTemporalHandler.java",
+    "features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/algorithm/sharding/datetime/chrono/YearMonthTemporalHandler.java",
+    "features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/algorithm/sharding/datetime/chrono/YearTemporalHandler.java"
+   ],
+   "source": "features/sharding/core/src/main/java/org/apache/shardingsphere/sharding/algorithm/sharding/datetime/temporal/type"
+  }
+ ],
+ "temporal-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "common/persistence/versionhistory"
+   ],
+   "files": [
+    "common/persistence/versionhistory/version_history.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "common/tasktoken"
+   ],
+   "files": [
+    "common/tasktoken/token.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "service/history",
+    "common/tasks"
+   ],
+   "files": [
+    "common/tasks/fifo_scheduler.go",
+    "common/tasks/sequential_scheduler.go",
+    "common/tasks/execution_queue_scheduler.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "service/matching",
+    "common/quotas"
+   ],
+   "files": [
+    "common/quotas/rate_burst.go",
+    "common/quotas/rate_limiter_impl.go",
+    "common/quotas/dynamic_rate_limiter_impl.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "service/worker/batcher/activities.go"
+   ],
+   "files": [
+    "service/worker/batcher/activities.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "service/worker/deletenamespace/reclaimresources/activities.go"
+   ],
+   "files": [
+    "service/worker/deletenamespace/reclaimresources/activities.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "service/frontend/remote_cluster.go"
+   ],
+   "files": [
+    "service/frontend/remote_cluster.go"
+   ],
+   "source": "common/cluster/metadata.go"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "service/worker/parentclosepolicy/progress.go"
+   ],
+   "files": [
+    "service/worker/parentclosepolicy/progress.go"
+   ],
+   "source": "service/worker/batcher/workflow.go"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "chasm/lib/scheduler/filters"
+   ],
+   "files": [
+    "chasm/lib/scheduler/filters/and.go",
+    "chasm/lib/scheduler/filters/empty.go",
+    "chasm/lib/scheduler/filters/filter.go",
+    "chasm/lib/scheduler/filters/not.go",
+    "chasm/lib/scheduler/filters/or.go",
+    "chasm/lib/scheduler/filters/universal.go"
+   ],
+   "source": "common/predicates"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "service/matching/syncutil"
+   ],
+   "files": [
+    "service/matching/syncutil/condition_variable.go",
+    "service/matching/syncutil/condition_variable_impl.go",
+    "service/matching/syncutil/id_mutex.go",
+    "service/matching/syncutil/lock.go",
+    "service/matching/syncutil/priority_mutex.go",
+    "service/matching/syncutil/priority_mutex_impl.go",
+    "service/matching/syncutil/priority_semaphore.go",
+    "service/matching/syncutil/priority_semaphore_impl.go"
+   ],
+   "source": "common/locks"
+  }
+ ],
+ "twenty-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "packages/twenty-website/src/pricing-state"
+   ],
+   "files": [
+    "packages/twenty-website/src/pricing-state/plans-data.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "packages/twenty-cli/src/config"
+   ],
+   "files": [
+    "packages/twenty-cli/src/config/get-credential-kind.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "packages/twenty-server/src/modules/messaging",
+    "packages/twenty-server/src/modules/blocklist"
+   ],
+   "files": [
+    "packages/twenty-server/src/modules/blocklist/utils/is-email-blocklisted.util.ts",
+    "packages/twenty-server/src/modules/blocklist/utils/group-blocklist-handles-by-owner.util.ts",
+    "packages/twenty-server/src/modules/blocklist/blocklist-validation-manager/services/blocklist-validation.service.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "packages/twenty-front/src/modules/ai-chat",
+    "packages/twenty-front/src/modules/chat"
+   ],
+   "files": [
+    "packages/twenty-front/src/modules/chat/components/ChatMessageHeader.tsx",
+    "packages/twenty-front/src/modules/chat/components/ChatMessageAttachment.tsx",
+    "packages/twenty-front/src/modules/chat/components/ChatComposerAttachments.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "packages/twenty-server/src/engine/core-modules/record-transformer/services/record-input-transformer.service.ts"
+   ],
+   "files": [
+    "packages/twenty-server/src/engine/core-modules/record-transformer/services/record-input-transformer.service.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "packages/twenty-server/src/engine/guards/access-policy/access-policy.service.ts"
+   ],
+   "files": [
+    "packages/twenty-server/src/engine/guards/access-policy/access-policy.service.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "packages/twenty-cli/src/doctor/types/doctor-connection-target.type.ts"
+   ],
+   "files": [
+    "packages/twenty-cli/src/doctor/types/doctor-connection-target.type.ts"
+   ],
+   "source": "packages/twenty-cli/src/target/types/resolved-target.type.ts"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "packages/twenty-companion/src/main/types/OAuthServer.ts"
+   ],
+   "files": [
+    "packages/twenty-companion/src/main/types/OAuthServer.ts"
+   ],
+   "source": "packages/twenty-cli/src/oauth/types/oauth-server.type.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "packages/twenty-front/src/modules/auth/bot-protection/utils"
+   ],
+   "files": [
+    "packages/twenty-front/src/modules/auth/bot-protection/utils/getCaptchaUrlByProvider.ts",
+    "packages/twenty-front/src/modules/auth/bot-protection/utils/isCaptchaRequiredForPath.ts",
+    "packages/twenty-front/src/modules/auth/bot-protection/utils/isCaptchaTokenFresh.ts",
+    "packages/twenty-front/src/modules/auth/bot-protection/utils/requestCaptchaTokenFromProvider.ts",
+    "packages/twenty-front/src/modules/auth/bot-protection/utils/requestCaptchaTokenWhenReady.ts",
+    "packages/twenty-front/src/modules/auth/bot-protection/utils/waitForAtomValue.ts",
+    "packages/twenty-front/src/modules/auth/bot-protection/utils/withTimeout.ts"
+   ],
+   "source": "packages/twenty-front/src/modules/captcha/utils"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "packages/twenty-server/src/engine/core-modules/public-domain/utils"
+   ],
+   "files": [
+    "packages/twenty-server/src/engine/core-modules/public-domain/utils/append-search-params-to-url.util.ts",
+    "packages/twenty-server/src/engine/core-modules/public-domain/utils/build-url-with-pathname-and-search-params.util.ts",
+    "packages/twenty-server/src/engine/core-modules/public-domain/utils/get-subdomain-and-custom-domain-from-hostname.util.ts",
+    "packages/twenty-server/src/engine/core-modules/public-domain/utils/is-hostname-or-subdomain-of.util.ts",
+    "packages/twenty-server/src/engine/core-modules/public-domain/utils/parse-relative-url.util.ts",
+    "packages/twenty-server/src/engine/core-modules/public-domain/utils/public-function-domain.util.ts"
+   ],
+   "source": "packages/twenty-server/src/engine/core-modules/domain/domain-server-config/utils"
+  }
+ ]
+}

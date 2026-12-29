@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+firefly-iii	reversed	0	found	app/Validation | app/Validation/FireflyValidator.php :: app/Validation/FireflyValidator.php
+firefly-iii	reversed	1	missed	app/Models | app/Models/AutoBudget.php :: app/Models/AutoBudget.php
+firefly-iii	reversed	2	missed	app/Repositories | app/Repositories/PiggyBank/PiggyBankRepository.php :: app/Repositories/PiggyBank/PiggyBankRepository.php
+firefly-iii	reversed	3	found	app/Events | app/Events/Model/TransactionGroup/DestroyedSingleTransactionGroup.php :: app/Events/Model/TransactionGroup/DestroyedSingleTransactionGroup.php
+firefly-iii	reversed	4	missed	app/Repositories | app/Repositories/User/UserRepositoryInterface.php :: app/Repositories/User/UserRepositoryInterface.php
+firefly-iii	reversed	5	found	app/Events | app/Events/Model/TransactionGroup/CreatedSingleTransactionGroup.php :: app/Events/Model/TransactionGroup/CreatedSingleTransactionGroup.php
+firefly-iii	tangle	0	found	app/Helpers | app/Models :: app/Models/PiggyBank.php, app/Models/TransactionGroup.php, app/Models/TransactionJournal.php, app/Models/TransactionJournalMeta.php, app/Models/UserGroup.php, app/Models/WebhookMessage.php
+firefly-iii	tangle	1	found	app/Repositories | app/Events :: app/Events/Model/Budget/CreatedBudget.php, app/Events/Model/Budget/UpdatedBudget.php, app/Events/Model/BudgetLimit/CreatedBudgetLimit.php, app/Events/Model/BudgetLimit/UpdatedBudgetLimit.php, app/Events/Model/PiggyBank/PiggyBankAmountIsChanged.php
+firefly-iii	tangle	2	found	app/Transformers | app/Models :: app/Models/AvailableBudget.php, app/Models/BudgetLimit.php, app/Models/CurrencyExchangeRate.php, app/Models/GroupMembership.php, app/Models/LinkType.php, app/Models/ObjectGroup.php
+firefly-iii	tangle	3	found	app/Services | app/Exceptions :: app/Exceptions/DuplicateTransactionException.php, app/Exceptions/FireflyException.php
+firefly-iii	tangle	4	found	app/Factory | app/Exceptions :: app/Exceptions/FireflyException.php, app/Exceptions/DuplicateTransactionException.php
+firefly-iii	tangle	5	found	app/Factory | app/Exceptions :: app/Exceptions/FireflyException.php, app/Exceptions/DuplicateTransactionException.php
+firefly-iii	leak	0	no-site	
+firefly-iii	leak	1	no-site	
+firefly-iii	leak	2	no-site	
+firefly-iii	leak	3	no-site	
+firefly-iii	leak	4	no-site	
+firefly-iii	leak	5	no-site	
+firefly-iii	copied-type	0	found	PreferencesRequest :: app/Listeners/Model/Account/PreferencesRequest.php
+firefly-iii	copied-type	1	found	UserStoreRequest :: app/Rules/TransactionType/UserStoreRequest.php
+firefly-iii	copied-type	2	found	AvailableBudgetEnrichment :: app/Api/V1/Requests/Models/Account/AvailableBudgetEnrichment.php
+firefly-iii	copied-type	3	found	PiggyBankEventEnrichment :: app/Events/Model/Rule/PiggyBankEventEnrichment.php
+firefly-iii	copied-type	4	found	AttemptController :: app/Generator/Report/Budget/AttemptController.php
+firefly-iii	copied-type	5	found	UpgradesMultiPiggyBanks :: resources/views/components/elements/alpine/UpgradesMultiPiggyBanks.php
+firefly-iii	copied-directory	0	found	app/Http/Controllers/Rule_v2 :: app/Http/Controllers/Rule_v2/CreateController.php, app/Http/Controllers/Rule_v2/DeleteController.php, app/Http/Controllers/Rule_v2/EditController.php, app/Http/Controllers/Rule_v2/IndexController.php, app/Http/Controllers/Rule_v2/SelectController.php
+firefly-iii	copied-directory	1	found	app/Api/V1/Controllers/Models/Transaction_v2 :: app/Api/V1/Controllers/Models/Transaction_v2/DestroyController.php, app/Api/V1/Controllers/Models/Transaction_v2/ListController.php, app/Api/V1/Controllers/Models/Transaction_v2/ShowController.php, app/Api/V1/Controllers/Models/Transaction_v2/StoreController.php, app/Api/V1/Controllers/Models/Transaction_v2/UpdateController.php
+firefly-iii	copied-directory	2	found	app/Events/Security/User_v2 :: app/Events/Security/User_v2/UserChangedEmailAddress.php, app/Events/Security/User_v2/UserFailedLoginAttempt.php, app/Events/Security/User_v2/UserHasDisabledMFA.php, app/Events/Security/User_v2/UserHasEnabledMFA.php, app/Events/Security/User_v2/UserHasFewMFABackupCodesLeft.php, app/Events/Security/User_v2/UserHasGeneratedNewBackupCodes.php, app/Events/Security/User_v2
+firefly-iii	copied-directory	3	found	app/Api/V1/Controllers/Models/TransactionLinkType_v2 :: app/Api/V1/Controllers/Models/TransactionLinkType_v2/DestroyController.php, app/Api/V1/Controllers/Models/TransactionLinkType_v2/ListController.php, app/Api/V1/Controllers/Models/TransactionLinkType_v2/ShowController.php, app/Api/V1/Controllers/Models/TransactionLinkType_v2/StoreController.php, app/Api/V1/Controllers/Models/TransactionLinkTyp
+firefly-iii	copied-directory	4	found	app/Api/V1/Controllers/Models/Rule_v2 :: app/Api/V1/Controllers/Models/Rule_v2/DestroyController.php, app/Api/V1/Controllers/Models/Rule_v2/ExpressionController.php, app/Api/V1/Controllers/Models/Rule_v2/ShowController.php, app/Api/V1/Controllers/Models/Rule_v2/StoreController.php, app/Api/V1/Controllers/Models/Rule_v2/TriggerController.php, app/Api/V1/Controllers/Models/Rule_v2/UpdateController.p
+firefly-iii	copied-directory	5	missed	app/Support/Calendar/Periodicity_v2 :: app/Support/Calendar/Periodicity_v2/Bimonthly.php, app/Support/Calendar/Periodicity_v2/Daily.php, app/Support/Calendar/Periodicity_v2/Fortnightly.php, app/Support/Calendar/Periodicity_v2/HalfYearly.php, app/Support/Calendar/Periodicity_v2/Interspacable.php, app/Support/Calendar/Periodicity_v2/Interval.php, app/Support/Calendar/Periodicity_v2/Monthly.php, app/
+firefly-iii	harmless	0	same	

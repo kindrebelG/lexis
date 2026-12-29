@@ -1,0 +1,388 @@
+[
+ {
+  "id": 0,
+  "kind": "grab-bag",
+  "subject": "src/pretix/control/forms/__init__.py",
+  "says": "504 lines, used by at least 18 files: 22 functions and classes in 15 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 118,
+    "path": "src/pretix/control/forms/__init__.py",
+    "text": "file: `ClearableBasenameFileInput`, `FakeFile`, `CachedFileInput`, `FakeFile` and 3 more"
+   },
+   {
+    "line": 434,
+    "path": "src/pretix/control/forms/__init__.py",
+    "text": "select: `FontSelect`, `ButtonGroupRadioSelect`, `SalesChannelCheckboxSelectMultiple`"
+   },
+   {
+    "line": 315,
+    "path": "src/pretix/control/forms/__init__.py",
+    "text": "widget: `SlugWidget`, `MultipleLanguagesWidget`, `SingleLanguageWidget`"
+   },
+   {
+    "line": 149,
+    "path": "src/pretix/control/forms/__init__.py",
+    "text": "cached: `CachedFileInput`, `CachedFileField`"
+   },
+   {
+    "line": 121,
+    "path": "src/pretix/control/forms/__init__.py",
+    "text": "fake: `FakeFile`, `FakeFile`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "src/pretix/multidomain/ and src/pretix/presale/",
+  "says": "use each other: 15 links from src/pretix/presale/ to src/pretix/multidomain/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 28,
+    "path": "src/pretix/multidomain/event_domain_urlconf.py",
+    "text": "uses `event_patterns`, `locale_patterns` of src/pretix/presale/urls.py, as do 3 other files of src/pretix/multidomain/"
+   },
+   {
+    "line": 22,
+    "path": "src/pretix/multidomain/plugin_handler.py",
+    "text": "uses `_event_view` of src/pretix/presale/utils.py"
+   },
+   {
+    "line": 34,
+    "path": "src/pretix/multidomain/organizer_alternative_domain_urlconf.py",
+    "text": "uses `RedirectToOrganizerIndex` of src/pretix/presale/views/organizer.py"
+   }
+  ],
+  "action": "src/pretix/multidomain/ takes only `RedirectToOrganizerIndex`, `_event_view`, `event_patterns`, `locale_patterns`, `organizer_patterns` from src/pretix/presale/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "src/pretix/helpers/",
+  "says": "is used by src/pretix/presale/ (24 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 38,
+    "path": "src/pretix/helpers/reportlab.py",
+    "text": "uses `get_fonts` of src/pretix/presale/style.py"
+   }
+  ],
+  "action": "Hand these to src/pretix/helpers/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "src/pretix/api/",
+  "says": "is used by src/pretix/control/ (8 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 30,
+    "path": "src/pretix/api/serializers/forms.py",
+    "text": "uses `SplitDateTimeField` of src/pretix/control/forms/__init__.py"
+   }
+  ],
+  "action": "Move only `SplitDateTimeField` below both: the rest of src/pretix/control/forms/__init__.py is used where it is."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "src/pretix/control/",
+  "says": "is used by src/pretix/plugins/ (15 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 86,
+    "path": "src/pretix/control/forms/event.py",
+    "text": "uses `BankTransfer` of src/pretix/plugins/banktransfer/payment.py"
+   },
+   {
+    "line": 1792,
+    "path": "src/pretix/control/views/event.py",
+    "text": "uses `StripeSettingsHolder` of src/pretix/plugins/stripe/payment.py"
+   }
+  ],
+  "action": "Hand these to src/pretix/control/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 5,
+  "kind": "hub",
+  "subject": "src/pretix/base/",
+  "says": "goes both ways with 5 directories beside it: 559 links in, 123 out",
+  "exhibits": [
+   {
+    "line": 578,
+    "path": "src/pretix/base/models/event.py",
+    "text": "`Event` is taken by 4 of them"
+   },
+   {
+    "line": 69,
+    "path": "src/pretix/base/models/organizer.py",
+    "text": "`Organizer` is taken by 4 of them"
+   },
+   {
+    "line": 3751,
+    "path": "src/pretix/base/settings.py",
+    "text": "`PERSON_NAME_SCHEMES` is taken by 4 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/pretix/helpers/ reaches at least `timezone` through `event`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/pretix/multidomain/ reaches at least `alternative_domain_assignment`, `cache`, `get_cache`, `log_action`, `pk` through `event`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/pretix/presale/ reaches at least `all_sales_channels`, `annotated`, `cache`, `cached_default_tax_rule`, `currency` and 28 more through `event`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/pretix/api/ reaches at least `DoesNotExist`, `annotated`, `categories`, `checkin_lists`, `clean_dates` and 29 more through `event`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/pretix/control/ reaches at least `_cached_item_meta_properties`, `allow_delete`, `cache`, `cartposition_set`, `categories` and 54 more through `event`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `Event`, and have src/pretix/base/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 6,
+  "kind": "hub",
+  "subject": "src/pretix/base/models/",
+  "says": "goes both ways with 4 directories beside it: 98 links in, 10 out",
+  "exhibits": [
+   {
+    "line": 578,
+    "path": "src/pretix/base/models/event.py",
+    "text": "`Event` is taken by 3 of them"
+   },
+   {
+    "line": 3628,
+    "path": "src/pretix/base/models/orders.py",
+    "text": "`InvoiceAddress` is taken by 3 of them"
+   },
+   {
+    "line": 329,
+    "path": "src/pretix/base/models/checkin.py",
+    "text": "`Checkin` is taken by 2 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/pretix/base/datasync/ reaches at least `checkin_lists`, `orderdatafields`, `positiondatafields`, `slug` through `event`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/pretix/base/invoicing/ reaches at least `currency`, `date_from`, `date_to`, `get_date_range_display`, `has_subevents` and 2 more through `event`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/pretix/base/services/ reaches at least `cached_default_tax_rule`, `cartposition_set`, `categories`, `currency`, `date_from` and 26 more through `event`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `Event`, and have src/pretix/base/models/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 7,
+  "kind": "written-twice",
+  "subject": "src/pretix/plugins/badges/, src/pretix/plugins/ticketoutputpdf/",
+  "says": "declare 5 of the same concepts, each for itself; 5 have begun to differ",
+  "exhibits": [
+   {
+    "line": 186,
+    "path": "src/pretix/plugins/ticketoutputpdf/views.py",
+    "text": "`LayoutDelete`: has also `TicketLayout`, `ticket_layouts`, lacks `BadgeLayout`, `badge_layouts`"
+   },
+   {
+    "line": 237,
+    "path": "src/pretix/plugins/ticketoutputpdf/views.py",
+    "text": "`LayoutEditorView`: has also `TicketLayout`, `apply_async`, `checkin_qr_warning`, `invalidate_cache` and 2 more, lacks `BadgeLayout`, `badge_layouts`"
+   },
+   {
+    "line": 158,
+    "path": "src/pretix/plugins/ticketoutputpdf/views.py",
+    "text": "`LayoutSetDefault`: has also `TicketLayout`, `ticket_layouts`, lacks `BadgeLayout`, `badge_layouts`, `http_method_not_allowed`"
+   },
+   {
+    "line": 306,
+    "path": "src/pretix/plugins/ticketoutputpdf/views.py",
+    "text": "`OrderPrintDo`: has also `position`, `tickets_create_pdf`, lacks `all`, `badges_create_pdf`, `filter`, `p` and 1 more"
+   },
+   {
+    "line": 34,
+    "path": "src/pretix/plugins/banktransfer/apps.py",
+    "text": "`PretixPluginMeta`: has also `PLUGIN_LEVEL_EVENT_ORGANIZER_HYBRID`, `level`, `navigation_links`"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 8,
+  "kind": "written-twice",
+  "subject": "PretixPluginMeta",
+  "says": "is written down in 9 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 32,
+    "path": "src/pretix/plugins/badges/apps.py",
+    "text": "`_`, `author`, `category`, `description`, `featured`, `name` and 2 more"
+   },
+   {
+    "line": 34,
+    "path": "src/pretix/plugins/banktransfer/apps.py",
+    "text": "has also `PLUGIN_LEVEL_EVENT_ORGANIZER_HYBRID`, `level`, `navigation_links`"
+   },
+   {
+    "line": 32,
+    "path": "src/pretix/plugins/manualpayment/apps.py",
+    "text": "lacks `featured`"
+   },
+   {
+    "line": 33,
+    "path": "src/pretix/plugins/paypal2/apps.py",
+    "text": "has also `picture`"
+   },
+   {
+    "line": 46,
+    "path": "src/pretix/plugins/reports/apps.py",
+    "text": "lacks `featured`, `settings_links`"
+   },
+   {
+    "line": 32,
+    "path": "src/pretix/plugins/returnurl/apps.py",
+    "text": "lacks `featured`"
+   },
+   {
+    "line": 32,
+    "path": "src/pretix/plugins/sendmail/apps.py",
+    "text": "lacks `settings_links`"
+   },
+   {
+    "line": 33,
+    "path": "src/pretix/plugins/stripe/apps.py",
+    "text": "has also `picture`"
+   },
+   {
+    "line": 46,
+    "path": "src/pretix/plugins/ticketoutputpdf/apps.py",
+    "text": "the same names"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 9,
+  "kind": "written-twice",
+  "subject": "AnswerDownload",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 1162,
+    "path": "src/pretix/presale/views/order.py",
+    "text": "`EventViewMixin`, `FileResponse`, `GET`, `Http404`, `Q`, `QuestionAnswer` and 32 more"
+   },
+   {
+    "line": 2605,
+    "path": "src/pretix/control/views/orders.py",
+    "text": "has also `EventPermissionRequiredMixin`, `ListView`, `OrderViewMixin`, `order` and 2 more, lacks `EventViewMixin`, `View`, `associated_order`, `order__event` and 1 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 10,
+  "kind": "written-twice",
+  "subject": "InvoiceDownload",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 1821,
+    "path": "src/pretix/control/views/orders.py",
+    "text": "`DoesNotExist`, `EventPermissionRequiredMixin`, `FileNotFoundError`, `FileResponse`, `Http404`, `Invoice` and 31 more"
+   },
+   {
+    "line": 1377,
+    "path": "src/pretix/presale/views/order.py",
+    "text": "has also `EventViewMixin`, `OrderDetailMixin`, lacks `EventPermissionRequiredMixin`, `code`, `organizer`, `permission` and 2 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 11,
+  "kind": "written-twice",
+  "subject": "OrganizerSettingsFormView",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 259,
+    "path": "src/pretix/control/views/organizer.py",
+    "text": "`File`, `FormView`, `Organizer`, `OrganizerDetailViewMixin`, `OrganizerPermissionRequiredMixin`, `_` and 26 more"
+   },
+   {
+    "line": 493,
+    "path": "src/pretix/plugins/stripe/views.py",
+    "text": "has also `AdministratorPermissionRequiredMixin`, `DecoupleMixin`, `OrganizerStripeSettingsForm`, `form_class` and 4 more, lacks `File`, `OrganizerPermissionRequiredMixin`, `name`, `redirect`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 12,
+  "kind": "written-twice",
+  "subject": "RuleViewSet",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 106,
+    "path": "src/pretix/plugins/autocheckin/api.py",
+    "text": "`AutoCheckinRule`, `AutoCheckinRuleSerializer`, `DjangoFilterBackend`, `ModelViewSet`, `Rule`, `TotalOrderingFilter` and 23 more"
+   },
+   {
+    "line": 114,
+    "path": "src/pretix/plugins/sendmail/api.py",
+    "text": "has also `RuleFilter`, `RuleSerializer`, `atomic`, `filterset_class` and 1 more, lacks `AutoCheckinRule`, `AutoCheckinRuleSerializer`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 13,
+  "kind": "many-concerns",
+  "subject": "src/pretix/static/pdfjs/pdf.js",
+  "says": "15616 lines, used by at least 0 files: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 78,
+    "path": "src/pretix/static/pdfjs/pdf.js",
+    "text": "business: `LINE_DESCENT_FACTOR`, `AnnotationEditorPrefix`, `AnnotationEditorType`, `INK`, `AnnotationEditorParamsType` and 309 more"
+   },
+   {
+    "line": 85,
+    "path": "src/pretix/static/pdfjs/pdf.js",
+    "text": "storage: `ANNOTATIONS_STORAGE`, `ENABLE_STORAGE`, `_annotation_storage`, `contentDispositionFilename`, `annotationStorage` and 49 more"
+   },
+   {
+    "line": 115,
+    "path": "src/pretix/static/pdfjs/pdf.js",
+    "text": "security: `PermissionFlag`, `PASSWORD`, `PasswordResponses`, `NEED_PASSWORD`, `INCORRECT_PASSWORD` and 9 more"
+   },
+   {
+    "line": 259,
+    "path": "src/pretix/static/pdfjs/pdf.js",
+    "text": "the network: `WS`, `decodeURIComponent`, `encodeURIComponent`, `createPDFNetworkStream`, `pdfNetworkStreamFactory` and 67 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ }
+]

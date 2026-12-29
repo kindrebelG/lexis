@@ -1,0 +1,11 @@
+[package]
+name = "lexis-explorer"
+version = "0.1.0"
+edition = "2024"
+description = "One self-contained page to explore a repository: map, concepts, notes, time."
+license = "MIT"
+
+[dependencies]
+
+[dev-dependencies]
+serde_json = "1"

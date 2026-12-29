@@ -1,0 +1,184 @@
+{
+ "coral-b": {
+  "out": 17215,
+  "calls": 23,
+  "lexis": 0,
+  "secs": 119,
+  "odd": [],
+  "repairs": 9,
+  "files": 44
+ },
+ "YesPlayMusic-b": {
+  "out": 10329,
+  "calls": 14,
+  "lexis": 0,
+  "secs": 73,
+  "odd": [],
+  "repairs": 8,
+  "files": 30
+ },
+ "dokploy-b": {
+  "out": 14678,
+  "calls": 18,
+  "lexis": 0,
+  "secs": 97,
+  "odd": [],
+  "repairs": 9,
+  "files": 32
+ },
+ "OpenWA-b": {
+  "out": 12169,
+  "calls": 12,
+  "lexis": 0,
+  "secs": 82,
+  "odd": [],
+  "repairs": 10,
+  "files": 98
+ },
+ "pangolin-b": {
+  "out": 14986,
+  "calls": 15,
+  "lexis": 0,
+  "secs": 92,
+  "odd": [],
+  "repairs": 10,
+  "files": 63
+ },
+ "OpenWA-a": {
+  "out": 15354,
+  "calls": 14,
+  "lexis": 2,
+  "secs": 101,
+  "odd": [],
+  "repairs": 10,
+  "files": 104
+ },
+ "QuantDinger-b": {
+  "out": 16872,
+  "calls": 22,
+  "lexis": 0,
+  "secs": 175,
+  "odd": [
+   "{\"command\": \"cd /tmp/work/fix/QuantDinger-b/backend_api_python/app; grep -rn \\\"_record_quick_trade\\\\|_reject_quick_trade_if_desktop_broker\\\\|_run_factor_researc"
+  ],
+  "repairs": 10,
+  "files": 76
+ },
+ "pentagi-a": {
+  "out": 17506,
+  "calls": 18,
+  "lexis": 2,
+  "secs": 116,
+  "odd": [],
+  "repairs": 10,
+  "files": 173
+ },
+ "pentagi-b": {
+  "out": 18445,
+  "calls": 17,
+  "lexis": 0,
+  "secs": 122,
+  "odd": [],
+  "repairs": 9,
+  "files": 69
+ },
+ "Piik-b": {
+  "out": 14808,
+  "calls": 22,
+  "lexis": 0,
+  "secs": 107,
+  "odd": [],
+  "repairs": 9,
+  "files": 123
+ },
+ "pangolin-a": {
+  "out": 16955,
+  "calls": 14,
+  "lexis": 2,
+  "secs": 112,
+  "odd": [],
+  "repairs": 10,
+  "files": 199
+ },
+ "PraisonAI-b": {
+  "out": 19304,
+  "calls": 17,
+  "lexis": 0,
+  "secs": 156,
+  "odd": [],
+  "repairs": 9,
+  "files": 132
+ },
+ "YesPlayMusic-a": {
+  "out": 9992,
+  "calls": 13,
+  "lexis": 3,
+  "secs": 72,
+  "odd": [],
+  "repairs": 7,
+  "files": 29
+ },
+ "PraisonAI-a": {
+  "out": 12259,
+  "calls": 14,
+  "lexis": 1,
+  "secs": 88,
+  "odd": [],
+  "repairs": 10,
+  "files": 82
+ },
+ "dokploy-a": {
+  "out": 14993,
+  "calls": 13,
+  "lexis": 3,
+  "secs": 99,
+  "odd": [],
+  "repairs": 10,
+  "files": 168
+ },
+ "coral-a": {
+  "out": 12621,
+  "calls": 23,
+  "lexis": 2,
+  "secs": 90,
+  "odd": [],
+  "repairs": 6,
+  "files": 24
+ },
+ "Piik-a": {
+  "out": 17009,
+  "calls": 14,
+  "lexis": 3,
+  "secs": 116,
+  "odd": [],
+  "repairs": 10,
+  "files": 134
+ },
+ "QuantDinger-a": {
+  "out": 19368,
+  "calls": 25,
+  "lexis": 2,
+  "secs": 186,
+  "odd": [],
+  "repairs": 10,
+  "files": 99
+ },
+ "nanobot-b": {
+  "out": 13815,
+  "calls": 16,
+  "lexis": 0,
+  "secs": 101,
+  "odd": [],
+  "repairs": 10,
+  "files": 206
+ },
+ "nanobot-a": {
+  "out": 11366,
+  "calls": 9,
+  "lexis": 2,
+  "secs": 75,
+  "odd": [],
+  "repairs": 10,
+  "files": 52
+ }
+}

@@ -1,0 +1,18 @@
+[package]
+name = "lexis-lang-typescript"
+version = "0.1.0"
+edition = "2024"
+description = "TypeScript and JavaScript for lexis."
+license = "MIT"
+
+[dependencies]
+lexis-tree = { path = "../tree" }
+lexis-sitter = { path = "../sitter" }
+serde_json = "1"
+oxc_allocator = "0.158"
+oxc_ast = "0.158"
+oxc_ast_visit = "0.158"
+oxc_parser = "0.158"
+oxc_span = "0.158"
+oxc_syntax = "0.158"
+stacker = "0.1"

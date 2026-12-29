@@ -1,0 +1,206 @@
+[
+ {
+  "id": 0,
+  "kind": "against-the-grain",
+  "subject": "internal/http/",
+  "says": "is used by internal/ui/ (241 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 47,
+    "path": "internal/http/server/routes.go",
+    "text": "uses `Serve` of internal/ui/ui.go"
+   }
+  ],
+  "action": "Hand these to internal/http/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 1,
+  "kind": "written-twice",
+  "subject": "Feed",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 143,
+    "path": "client/model.go",
+    "text": "`AllowSelfSignedCertificates`, `AppriseServiceURLs`, `BlockFilterEntryRules`, `BlocklistRules`, `Category`, `CheckedAt` and 42 more"
+   },
+   {
+    "line": 24,
+    "path": "internal/model/feed.go",
+    "text": "has also `Duration`, `Entries`, `IconURL`, `NumberOfVisibleEntries` and 3 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 2,
+  "kind": "written-twice",
+  "subject": "User",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 18,
+    "path": "client/model.go",
+    "text": "`AlwaysOpenExternalLinks`, `BlockFilterEntryRules`, `CJKReadingSpeed`, `CategoriesSortingOrder`, `CustomJS`, `DefaultHomePage` and 27 more"
+   },
+   {
+    "line": 13,
+    "path": "internal/model/user.go",
+    "text": "has also `MarkReadOnMediaPlayerCompletion`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 3,
+  "kind": "written-twice",
+  "subject": "UserModificationRequest",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 66,
+    "path": "client/model.go",
+    "text": "`AlwaysOpenExternalLinks`, `BlockFilterEntryRules`, `CJKReadingSpeed`, `CategoriesSortingOrder`, `CustomJS`, `DefaultHomePage` and 21 more"
+   },
+   {
+    "line": 58,
+    "path": "internal/model/user.go",
+    "text": "has also `MarkReadOnMediaPlayerCompletion`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 4,
+  "kind": "written-twice",
+  "subject": "FeedModificationRequest",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 219,
+    "path": "client/model.go",
+    "text": "`AllowSelfSignedCertificates`, `BlockFilterEntryRules`, `BlocklistRules`, `CategoryID`, `Cookie`, `Crawler` and 20 more"
+   },
+   {
+    "line": 190,
+    "path": "internal/model/feed.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 5,
+  "kind": "written-twice",
+  "subject": "FeedCreationRequest",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 192,
+    "path": "client/model.go",
+    "text": "`AllowSelfSignedCertificates`, `BlockFilterEntryRules`, `BlocklistRules`, `CategoryID`, `Cookie`, `Crawler` and 17 more"
+   },
+   {
+    "line": 155,
+    "path": "internal/model/feed.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 6,
+  "kind": "written-twice",
+  "subject": "Entry",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 264,
+    "path": "client/model.go",
+    "text": "`Author`, `ChangedAt`, `CommentsURL`, `Content`, `CreatedAt`, `Date` and 16 more"
+   },
+   {
+    "line": 27,
+    "path": "internal/model/entry.go",
+    "text": "has also `EnclosureList`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 7,
+  "kind": "written-twice",
+  "subject": "APIKey",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 403,
+    "path": "client/model.go",
+    "text": "`CreatedAt`, `Description`, `ID`, `LastUsedAt`, `Time`, `Token` and 2 more"
+   },
+   {
+    "line": 13,
+    "path": "internal/model/api_key.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 8,
+  "kind": "written-twice",
+  "subject": "Enclosure",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 302,
+    "path": "client/model.go",
+    "text": "`EntryID`, `ID`, `MediaProgression`, `MimeType`, `Size`, `URL` and 1 more"
+   },
+   {
+    "line": 13,
+    "path": "internal/model/enclosure.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 9,
+  "kind": "written-twice",
+  "subject": "Category",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 100,
+    "path": "client/model.go",
+    "text": "`FeedCount`, `HideGlobally`, `ID`, `Title`, `TotalUnread`, `UserID`"
+   },
+   {
+    "line": 9,
+    "path": "internal/model/category.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 10,
+  "kind": "written-twice",
+  "subject": "UserCreationRequest",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 57,
+    "path": "client/model.go",
+    "text": "`GoogleID`, `IsAdmin`, `OpenIDConnectID`, `Password`, `Username`"
+   },
+   {
+    "line": 49,
+    "path": "internal/model/user.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ }
+]

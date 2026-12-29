@@ -1,0 +1,554 @@
+[
+ {
+  "k": "board",
+  "n": 1,
+  "answers": [
+   {
+    "pair": 1,
+    "better": "left",
+    "because": "Left has clearer grouping and somewhat less dense wiring than the right, though both have many return traces.",
+    "sure": 2
+   },
+   {
+    "pair": 2,
+    "better": "right",
+    "because": "Right has almost no backward traces, nested folders and a regular grid of middle parts.",
+    "sure": 4
+   },
+   {
+    "pair": 3,
+    "better": "right",
+    "because": "Right separates into distinct blocks with orderly parallel buses; left is one dense tangle despite few back uses.",
+    "sure": 2
+   },
+   {
+    "pair": 4,
+    "better": "left",
+    "because": "Left has fewer and shorter backward traces and slightly calmer wiring.",
+    "sure": 3
+   },
+   {
+    "pair": 5,
+    "better": "right",
+    "because": "Right has far fewer return traces and a clearer left to right flow.",
+    "sure": 3
+   },
+   {
+    "pair": 6,
+    "better": "left",
+    "because": "Left is sparse, one-directional and has only a couple of back uses; right is a knot of orange.",
+    "sure": 5
+   },
+   {
+    "pair": 7,
+    "better": "left",
+    "because": "Left has clear layered groups and few, bundled connections with one return loop; right has many crossing long traces.",
+    "sure": 3
+   },
+   {
+    "pair": 8,
+    "better": "right",
+    "because": "Right has fewer back traces and a more orderly spread of parts.",
+    "sure": 4
+   },
+   {
+    "pair": 9,
+    "better": "left",
+    "because": "Left has fewer and less packed return traces and more breathing room between parts.",
+    "sure": 3
+   },
+   {
+    "pair": 10,
+    "better": "left",
+    "because": "Left is strictly one-directional with repeated regular columns; right is heavily cyclic and dense.",
+    "sure": 5
+   }
+  ],
+  "cue": "Mostly the amount of orange backward traces, then wiring density and crossings, and finally regular columns and clear folder grouping.",
+  "beauty": 6,
+  "clarity": 4
+ },
+ {
+  "k": "board",
+  "n": 2,
+  "answers": [
+   {
+    "pair": 10,
+    "better": "left",
+    "because": "No backward traces, tidy columns and buses; the right is full of orange cycles.",
+    "sure": 5
+   },
+   {
+    "pair": 9,
+    "better": "left",
+    "because": "Both are heavily cyclic; the left is a little more spaced out, with a less fused central cluster.",
+    "sure": 2
+   },
+   {
+    "pair": 8,
+    "better": "right",
+    "because": "Only two backward loops and a clearer flow from one hub, against many loops on the left.",
+    "sure": 4
+   },
+   {
+    "pair": 7,
+    "better": "left",
+    "because": "Clearer groups, sparser wiring and a strong bus, despite one local set of back uses; the right is more interwoven.",
+    "sure": 2
+   },
+   {
+    "pair": 6,
+    "better": "left",
+    "because": "Few backward uses and roomy, orderly columns; the right is a dense orange knot.",
+    "sure": 5
+   },
+   {
+    "pair": 5,
+    "better": "right",
+    "because": "Far fewer backward traces than the left, especially compared with its lower block.",
+    "sure": 3
+   },
+   {
+    "pair": 4,
+    "better": "right",
+    "because": "Somewhat more regular columns and fewer tight local cycles.",
+    "sure": 2
+   },
+   {
+    "pair": 3,
+    "better": "right",
+    "because": "Parts separate into groups with a regular fan-out; the left is one very dense mesh, though it has few back uses.",
+    "sure": 2
+   },
+   {
+    "pair": 2,
+    "better": "right",
+    "because": "Only a couple of backward uses and repeated regular chips; the left has many loops.",
+    "sure": 5
+   },
+   {
+    "pair": 1,
+    "better": "right",
+    "because": "Cycles are more contained in separate blocks, while the left's large core is thoroughly looped.",
+    "sure": 2
+   }
+  ],
+  "cue": "Mostly the amount and spread of orange backward traces, then how dense and crossed the wiring is and whether parts separate into regular columns or groups.",
+  "beauty": 6,
+  "clarity": 5
+ },
+ {
+  "k": "weave",
+  "n": 1,
+  "answers": [
+   {
+    "pair": 1,
+    "better": "right",
+    "because": "Right has many separate diagonal modules with clean independence and few backward stitches. Left has two big blocks with tangled backward links.",
+    "sure": 4
+   },
+   {
+    "pair": 2,
+    "better": "right",
+    "because": "Right is sparse, with several small parts, a shared column and only two backward stitches. Left is one dense block with more cycles.",
+    "sure": 4
+   },
+   {
+    "pair": 3,
+    "better": "right",
+    "because": "Right is split into many compact folder blocks with regular connections. Left is one giant folder with heavy spread and backward clusters.",
+    "sure": 5
+   },
+   {
+    "pair": 4,
+    "better": "right",
+    "because": "Right has mostly one-way stitches and very few backward ones across clear parts. Left has a dense shared column and several backward chains.",
+    "sure": 3
+   },
+   {
+    "pair": 5,
+    "better": "left",
+    "because": "Left's smaller modules are cleanly separated, with one self-contained big block. Right has dense cross-module coupling and several cycle clusters.",
+    "sure": 3
+   },
+   {
+    "pair": 6,
+    "better": "left",
+    "because": "Left is almost entirely one direction with only a few backward stitches. Right has a heavily tangled block with many backward links, although its other large part is very clean.",
+    "sure": 3
+   },
+   {
+    "pair": 7,
+    "better": "right",
+    "because": "Right has clear blocks, repeated structure and almost no backward links. Left has many small modules but more cycles, including a tangled large folder.",
+    "sure": 3
+   },
+   {
+    "pair": 8,
+    "better": "right",
+    "because": "Right has a few large clear parts, one direction and hardly any real cycles inside them. Left is densely cross-connected with visible backward stitches.",
+    "sure": 4
+   },
+   {
+    "pair": 9,
+    "better": "left",
+    "because": "Left has several distinct blocks and somewhat fewer backward stitches. Right has a huge block full of cycles.",
+    "sure": 3
+   },
+   {
+    "pair": 10,
+    "better": "left",
+    "because": "Left shows highly regular independent modules feeding one shared block, with almost no cycles. Right is a large tangle.",
+    "sure": 5
+   }
+  ],
+  "cue": "Mostly the amount and spread of orange backward stitches, then whether there were distinct, evenly sized diagonal blocks with sparse off-diagonal connections.",
+  "beauty": 7,
+  "clarity": 6
+ },
+ {
+  "k": "weave",
+  "n": 2,
+  "answers": [
+   {
+    "pair": 10,
+    "better": "left",
+    "because": "Repeated, self-contained folders feed a shared area on the right, with almost no backward stitches. The other side has a large tangled block.",
+    "sure": 5
+   },
+   {
+    "pair": 9,
+    "better": "left",
+    "because": "Its backward stitches cluster in a few lines and its sub-blocks are clearer. The right side has backward links spread across its main block.",
+    "sure": 2
+   },
+   {
+    "pair": 8,
+    "better": "right",
+    "because": "Large clean blocks, nearly all one direction and sparse. The left is dense with cross-links and several backward stitches.",
+    "sure": 3
+   },
+   {
+    "pair": 7,
+    "better": "right",
+    "because": "Many small separate modules with a regular pattern and very little backward use. The left has a heavily tangled gray block.",
+    "sure": 3
+   },
+   {
+    "pair": 6,
+    "better": "left",
+    "because": "Almost everything runs one way, with only a few backward spots. The right has a densely cyclic green part, though its parts are well separated.",
+    "sure": 2
+   },
+   {
+    "pair": 5,
+    "better": "right",
+    "because": "It is broken into several modest folders. The left is dominated by one huge block full of long backward links.",
+    "sure": 3
+   },
+   {
+    "pair": 4,
+    "better": "right",
+    "because": "Small tidy modules along the diagonal use a few shared columns, with little backward flow. The left has one large block and a backward tangle.",
+    "sure": 3
+   },
+   {
+    "pair": 3,
+    "better": "right",
+    "because": "Many compact folders form a clear diagonal. The left is essentially one giant block with many internal cycles.",
+    "sure": 4
+   },
+   {
+    "pair": 2,
+    "better": "right",
+    "because": "Almost entirely forward, with only one or two backward stitches and simple shared targets. The left has several long backward links for its size.",
+    "sure": 4
+   },
+   {
+    "pair": 1,
+    "better": "right",
+    "because": "More clearly separated folders with a regular layering and backward links kept local. The left has a big cyclic block with long returns.",
+    "sure": 4
+   }
+  ],
+  "cue": "How much orange (backward) there was, especially long-range, then whether the diagonal broke into several distinct folders with orderly links to shared columns rather than one giant block.",
+  "beauty": 7,
+  "clarity": 6
+ },
+ {
+  "k": "bundle",
+  "n": 1,
+  "answers": [
+   {
+    "pair": 1,
+    "better": "right",
+    "because": "Distinct folder wedges, a single flow down into one shared base and no pink counter-flow; the left has many pink strands and crossing traffic.",
+    "sure": 5
+   },
+   {
+    "pair": 2,
+    "better": "right",
+    "because": "Sparse, one-directional fan into one base. The left has clear clusters but far more tangled traffic between parts. Close call.",
+    "sure": 2
+   },
+   {
+    "pair": 3,
+    "better": "right",
+    "because": "Many evenly repeated, self-contained wedges with bright inner arcs and no counter-flow. The left has broader mixing and one pink strand.",
+    "sure": 3
+   },
+   {
+    "pair": 4,
+    "better": "left",
+    "because": "Cleaner fan into the base, only a couple of pink strands and more bright self-contained arcs. The right has many back-edges.",
+    "sure": 4
+   },
+   {
+    "pair": 5,
+    "better": "right",
+    "because": "Far fewer pink strands, confined to one area, with clearer gaps between parts and a consistent direction.",
+    "sure": 4
+   },
+   {
+    "pair": 6,
+    "better": "right",
+    "because": "Almost all use stays inside parts, with very few strands crossing between them. The left funnels everything across folders.",
+    "sure": 4
+   },
+   {
+    "pair": 7,
+    "better": "left",
+    "because": "Many regular self-contained groups feeding one shared base, with no pink. The right has more cross-cutting links and some back-edges.",
+    "sure": 4
+   },
+   {
+    "pair": 8,
+    "better": "right",
+    "because": "Stronger single direction into a base and larger coherent blocks. The left is crossed in many directions with several pink strands.",
+    "sure": 2
+   },
+   {
+    "pair": 9,
+    "better": "left",
+    "because": "Pink is mostly one coherent bundle plus scattered strands. The right is saturated with counter-flow between many parts.",
+    "sure": 3
+   },
+   {
+    "pair": 10,
+    "better": "left",
+    "because": "Highly regular repeated wedges all pointing one way into a base. The right is tangled with long pink strands.",
+    "sure": 5
+   }
+  ],
+  "cue": "Mainly the amount and spread of pink counter-flow, then whether strands converge one way into a base, then repeated self-contained wedges with bright outer arcs and less crossing through the middle.",
+  "beauty": 8,
+  "clarity": 6
+ },
+ {
+  "k": "bundle",
+  "n": 2,
+  "answers": [
+   {
+    "pair": 10,
+    "better": "left",
+    "because": "No counter-direction strands, evenly divided folders and one orderly flow into a shared base. The right is a crossing tangle with pink strands.",
+    "sure": 5
+   },
+   {
+    "pair": 9,
+    "better": "right",
+    "because": "Flow gathers into one hub and several parts stand almost alone. The left has a thick pink band cutting across the whole ring. Both are messy.",
+    "sure": 3
+   },
+   {
+    "pair": 8,
+    "better": "right",
+    "because": "Uses converge in tidy bundles with fewer pink strands and more use kept inside parts. The left criss-crosses more.",
+    "sure": 2
+   },
+   {
+    "pair": 7,
+    "better": "left",
+    "because": "Repeated self-contained folders, one central spine and no pink. The right has more long crossings and some reverse uses.",
+    "sure": 5
+   },
+   {
+    "pair": 6,
+    "better": "right",
+    "because": "Nearly all use stays inside parts, with very few links between them. The left funnels everything into shared hubs.",
+    "sure": 4
+   },
+   {
+    "pair": 5,
+    "better": "right",
+    "because": "Far less pink and a cleaner hub. The left is full of reverse strands.",
+    "sure": 4
+   },
+   {
+    "pair": 4,
+    "better": "left",
+    "because": "Only a single pair of reverse strands and a calm one-way flow. The right has much more pink and more interweaving.",
+    "sure": 4
+   },
+   {
+    "pair": 3,
+    "better": "right",
+    "because": "Many regular, similar parts that each keep their use inside, and no pink. The left has larger overlapping fans and one reverse strand.",
+    "sure": 3
+   },
+   {
+    "pair": 2,
+    "better": "left",
+    "because": "Distinct folder clusters, including a self-contained one, and no pink. The right is sparse, with one hub, little use kept inside parts and a reverse strand.",
+    "sure": 2
+   },
+   {
+    "pair": 1,
+    "better": "right",
+    "because": "No reverse strands, a single clear flow and regular folder blocks. The left has a bundle of pink cutting back across.",
+    "sure": 4
+   }
+  ],
+  "cue": "Mostly the amount of pink, then how much use stays inside parts (local loops and bright outer arcs), then whether the cross-strands form a few clean bundles rather than a web.",
+  "beauty": 8,
+  "clarity": 5
+ },
+ {
+  "k": "growth",
+  "n": 1,
+  "answers": [
+   {
+    "pair": 1,
+    "better": "left",
+    "because": "Fewer clusters with a clear trunk and less tangle of crossing and backward lines.",
+    "sure": 3
+   },
+   {
+    "pair": 2,
+    "better": "right",
+    "because": "A single vertical spine with very few backward stems, while the left has many red ones.",
+    "sure": 4
+   },
+   {
+    "pair": 3,
+    "better": "right",
+    "because": "Fewer links between clusters and much less red and grey criss-crossing.",
+    "sure": 4
+   },
+   {
+    "pair": 4,
+    "better": "left",
+    "because": "Repeated fan shapes feeding one base; the right has very heavy backward stems.",
+    "sure": 2
+   },
+   {
+    "pair": 5,
+    "better": "right",
+    "because": "A tidy layered chain of similar parts, whereas the left has a huge dense mass and a detached blob.",
+    "sure": 3
+   },
+   {
+    "pair": 6,
+    "better": "left",
+    "because": "A connected structure of distinct parts with a readable direction; the right is largely scattered fragments.",
+    "sure": 2
+   },
+   {
+    "pair": 7,
+    "better": "left",
+    "because": "Tree-like parts converging downward with few backward runs.",
+    "sure": 4
+   },
+   {
+    "pair": 8,
+    "better": "left",
+    "because": "Three or four parts in a simple stack with minimal links.",
+    "sure": 4
+   },
+   {
+    "pair": 9,
+    "better": "left",
+    "because": "A narrow one-directional chain with sparse connections; the right is heavily interlinked.",
+    "sure": 5
+   },
+   {
+    "pair": 10,
+    "better": "right",
+    "because": "Regular compact clusters in clear layers, with less sprawl and fewer crossing lines.",
+    "sure": 4
+   }
+  ],
+  "cue": "Mostly the number and weight of red dashed backward stems and crossing links between clusters, then whether there is a clear top-to-bottom spine with few, distinct parts.",
+  "beauty": 7,
+  "clarity": 5
+ },
+ {
+  "k": "growth",
+  "n": 2,
+  "answers": [
+   {
+    "pair": 10,
+    "better": "right",
+    "because": "Few clusters with a central spine and one clear downward flow; left is scattered with many crossing red stems and stray pieces.",
+    "sure": 4
+   },
+   {
+    "pair": 9,
+    "better": "left",
+    "because": "A single vertical chain of few clusters with sparse links; right has dense crossings and many reverse stems.",
+    "sure": 5
+   },
+   {
+    "pair": 8,
+    "better": "left",
+    "because": "Three stacked clusters and one side cluster with very few connections; right has many clusters and much interlinking.",
+    "sure": 4
+   },
+   {
+    "pair": 7,
+    "better": "left",
+    "because": "Repeated tree-like fans feed a clear base with few red stems; right has heavy back-running stems.",
+    "sure": 4
+   },
+   {
+    "pair": 6,
+    "better": "left",
+    "because": "Connected, mostly tree-like parts with a clear spine; right is largely disconnected fragments that show little structure.",
+    "sure": 2
+   },
+   {
+    "pair": 5,
+    "better": "right",
+    "because": "A layered chain of compact clusters; left is dominated by two huge dense webs, one of them isolated.",
+    "sure": 3
+   },
+   {
+    "pair": 4,
+    "better": "left",
+    "because": "Cleaner fans converging on a base with fewer, weaker reverse stems than the heavy red ones on the right.",
+    "sure": 2
+   },
+   {
+    "pair": 3,
+    "better": "right",
+    "because": "Fewer crossings and reverse stems, with a more legible sequence of clusters; left has many links among its large dense top clusters.",
+    "sure": 3
+   },
+   {
+    "pair": 2,
+    "better": "left",
+    "because": "Five small clusters in a clear downward order; right has a few thick reverse stems and loose fragments, though it is also simple.",
+    "sure": 2
+   },
+   {
+    "pair": 1,
+    "better": "left",
+    "because": "Fewer, more distinct clusters with colour matching folders and a clear trunk; right is a tangle of many crossing links.",
+    "sure": 4
+   }
+  ],
+  "cue": "Number of clusters and crossing links, especially red reverse stems, and whether there is a clear one-way downward spine.",
+  "beauty": 7,
+  "clarity": 5
+ }
+]

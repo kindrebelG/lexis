@@ -1,0 +1,1353 @@
+{
+ "ErsatzTV-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "ErsatzTV.Application/MediaCards",
+    "ErsatzTV.Application/MediaCards/RemoteStreamCardResultsViewModel.cs"
+   ],
+   "files": [
+    "ErsatzTV.Application/MediaCards/RemoteStreamCardResultsViewModel.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "ErsatzTV.FFmpeg/Capabilities",
+    "ErsatzTV.FFmpeg/Format"
+   ],
+   "files": [
+    "ErsatzTV.FFmpeg/Format/IPixelFormat.cs",
+    "ErsatzTV.FFmpeg/Format/VideoProfile.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "ErsatzTV.Core/Interfaces/Emby/IEmbyPathReplacementService.cs"
+   ],
+   "files": [
+    "ErsatzTV.Core/Interfaces/Emby/IEmbyPathReplacementService.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "FFmpegPngService"
+   ],
+   "files": [
+    "ErsatzTV.FFmpeg/Capabilities/Nvidia/FFmpegPngService.cs"
+   ],
+   "source": "ErsatzTV.Scanner/Core/FFmpeg/FFmpegPngService.cs"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "ErsatzTV.Application/Emby/Commands_common"
+   ],
+   "files": [
+    "ErsatzTV.Application/Emby/Commands_common/CallEmbyCollectionScannerHandler.cs",
+    "ErsatzTV.Application/Emby/Commands_common/CallEmbyLibraryScannerHandler.cs",
+    "ErsatzTV.Application/Emby/Commands_common/CallEmbyShowScannerHandler.cs",
+    "ErsatzTV.Application/Emby/Commands_common/DisconnectEmby.cs",
+    "ErsatzTV.Application/Emby/Commands_common/DisconnectEmbyHandler.cs",
+    "ErsatzTV.Application/Emby/Commands_common/SaveEmbySecrets.cs",
+    "ErsatzTV.Application/Emby/Commands_common/SaveEmbySecretsHandler.cs",
+    "ErsatzTV.Application/Emby/Commands_common/SynchronizeEmbyCollections.cs",
+    "ErsatzTV.Application/Emby/Commands_common/SynchronizeEmbyLibraries.cs",
+    "ErsatzTV.Application/Emby/Commands_common/SynchronizeEmbyLibrariesHandler.cs",
+    "ErsatzTV.Application/Emby/Commands_common/SynchronizeEmbyLibraryById.cs",
+    "ErsatzTV.Application/Emby/Commands_common/SynchronizeEmbyMediaSources.cs",
+    "ErsatzTV.Application/Emby/Commands_common/SynchronizeEmbyMediaSourcesHandler.cs",
+    "ErsatzTV.Application/Emby/Commands_common/SynchronizeEmbyShowById.cs",
+    "ErsatzTV.Application/Emby/Commands_common/UpdateEmbyLibraryPreferences.cs",
+    "ErsatzTV.Application/Emby/Commands_common/UpdateEmbyLibraryPreferencesHandler.cs",
+    "ErsatzTV.Application/Emby/Commands_common/UpdateEmbyPathReplacements.cs",
+    "ErsatzTV.Application/Emby/Commands_common/UpdateEmbyPathReplacementsHandler.cs"
+   ],
+   "source": null
+  }
+ ],
+ "ErsatzTV-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "ErsatzTV.FFmpeg/Format",
+    "ErsatzTV.FFmpeg/Format/PixelFormatYuva420P.cs"
+   ],
+   "files": [
+    "ErsatzTV.FFmpeg/Format/PixelFormatYuva420P.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "ErsatzTV.Infrastructure/Scheduling",
+    "ErsatzTV.Infrastructure/Data"
+   ],
+   "files": [
+    "ErsatzTV.Infrastructure/Data/TvContext.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "ErsatzTV.FFmpeg/Capabilities/FFmpegKnownFormat.cs"
+   ],
+   "files": [
+    "ErsatzTV.FFmpeg/Capabilities/FFmpegKnownFormat.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "RerunHelper"
+   ],
+   "files": [
+    "ErsatzTV.Application/Streaming/Commands/RerunHelper.cs"
+   ],
+   "source": "ErsatzTV.Infrastructure/Scheduling/RerunHelper.cs"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "ErsatzTV.Application/Configuration/Queries_shared"
+   ],
+   "files": [
+    "ErsatzTV.Application/Configuration/Queries_shared/GetConfigElementByKey.cs",
+    "ErsatzTV.Application/Configuration/Queries_shared/GetConfigElementByKeyHandler.cs",
+    "ErsatzTV.Application/Configuration/Queries_shared/GetLibraryRefreshInterval.cs",
+    "ErsatzTV.Application/Configuration/Queries_shared/GetLibraryRefreshIntervalHandler.cs",
+    "ErsatzTV.Application/Configuration/Queries_shared/GetLoggingSettings.cs",
+    "ErsatzTV.Application/Configuration/Queries_shared/GetLoggingSettingsHandler.cs",
+    "ErsatzTV.Application/Configuration/Queries_shared/GetMpegTsScripts.cs",
+    "ErsatzTV.Application/Configuration/Queries_shared/GetMpegTsScriptsHandler.cs",
+    "ErsatzTV.Application/Configuration/Queries_shared/GetPlayoutSettings.cs",
+    "ErsatzTV.Application/Configuration/Queries_shared/GetPlayoutSettingsHandler.cs",
+    "ErsatzTV.Application/Configuration/Queries_shared/GetUiSettings.cs",
+    "ErsatzTV.Application/Configuration/Queries_shared/GetUiSettingsHandler.cs",
+    "ErsatzTV.Application/Configuration/Queries_shared/GetXmltvSettings.cs",
+    "ErsatzTV.Application/Configuration/Queries_shared/GetXmltvSettingsHandler.cs"
+   ],
+   "source": null
+  }
+ ],
+ "answer-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "internal/base",
+    "internal/base/middleware/auth.go"
+   ],
+   "files": [
+    "internal/base/middleware/auth.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "ui/src/services",
+    "ui/src/common"
+   ],
+   "files": [
+    "ui/src/common/interface.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "pkg/checker/url.go"
+   ],
+   "files": [
+    "pkg/checker/url.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "FollowResp"
+   ],
+   "files": [
+    "internal/service/report_handle/follow_schema.go"
+   ],
+   "source": "internal/schema/follow_schema.go"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "internal/entity_shared"
+   ],
+   "files": [
+    "internal/entity_shared/activity_entity.go",
+    "internal/entity_shared/ai_conversation.go",
+    "internal/entity_shared/ai_conversation_record.go",
+    "internal/entity_shared/answer_entity.go",
+    "internal/entity_shared/api_key_entity.go",
+    "internal/entity_shared/auth_user_entity.go",
+    "internal/entity_shared/badge_award_entity.go",
+    "internal/entity_shared/badge_entity.go",
+    "internal/entity_shared/badge_group_entity.go",
+    "internal/entity_shared/captcha_entity.go",
+    "internal/entity_shared/collection_entity.go",
+    "internal/entity_shared/collection_group_entity.go",
+    "internal/entity_shared/comment_entity.go",
+    "internal/entity_shared/config_entity.go",
+    "internal/entity_shared/file_record_entity.go",
+    "internal/entity_shared/meta_entity.go",
+    "internal/entity_shared/notification_entity.go",
+    "internal/entity_shared/personal_access_token_entity.go",
+    "internal/entity_shared/plugin_config_entity.go",
+    "internal/entity_shared/plugin_kv_storage_entity.go",
+    "internal/entity_shared/plugin_user_config_entity.go",
+    "internal/entity_shared/power_entity.go",
+    "internal/entity_shared/question_entity.go",
+    "internal/entity_shared/question_link_entity.go",
+    "internal/entity_shared/report_entity.go",
+    "internal/entity_shared/review_entity.go",
+    "internal/entity_shared/revision_entity.go",
+    "internal/entity_shared/role_entity.go",
+    "internal/entity_shared/role_power_rel_entity.go",
+    "internal/entity_shared/site_info.go",
+    "internal/entity_shared/tag_entity.go",
+    "internal/entity_shared/tag_rel_entity.go",
+    "internal/entity_shared/uniqid_entity.go",
+    "internal/entity_shared/user_entity.go",
+    "internal/entity_shared/user_external_login_entity.go",
+    "internal/entity_shared/user_notification_config_entity.go",
+    "internal/entity_shared/user_role_rel_entity.go",
+    "internal/entity_shared/version_entity.go"
+   ],
+   "source": null
+  }
+ ],
+ "answer-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "internal/service",
+    "internal/service/user_admin/user_backyard.go"
+   ],
+   "files": [
+    "internal/service/user_admin/user_backyard.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "ui/src/services",
+    "ui/src/common"
+   ],
+   "files": [
+    "ui/src/common/interface.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "internal/router/static_router.go"
+   ],
+   "files": [
+    "internal/router/static_router.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "EventType"
+   ],
+   "files": [
+    "pkg/converter/event.go"
+   ],
+   "source": "internal/base/constant/event.go"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "internal/service/content_common"
+   ],
+   "files": [
+    "internal/service/content_common/answer_service.go",
+    "internal/service/content_common/question_hottest_service.go",
+    "internal/service/content_common/question_service.go",
+    "internal/service/content_common/revision_service.go",
+    "internal/service/content_common/search_service.go",
+    "internal/service/content_common/user_service.go",
+    "internal/service/content_common/vote_service.go"
+   ],
+   "source": null
+  }
+ ],
+ "halo-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "ui/packages",
+    "ui/packages/api-client/src/models/user-permission.ts"
+   ],
+   "files": [
+    "ui/packages/api-client/src/models/user-permission.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "ui/packages/editor/src/extensions",
+    "ui/packages/editor/src/tiptap"
+   ],
+   "files": [
+    "ui/packages/editor/src/tiptap/vue-3/index.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "application/src/main/java/run/halo/app/core/user/service/UserConnectionService.java"
+   ],
+   "files": [
+    "application/src/main/java/run/halo/app/core/user/service/UserConnectionService.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "SinglePageQueryEndpoint"
+   ],
+   "files": [
+    "api/src/main/java/run/halo/app/theme/dialect/SinglePageQueryEndpoint.java"
+   ],
+   "source": "application/src/main/java/run/halo/app/core/endpoint/theme/SinglePageQueryEndpoint.java"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "api/src/main/java/run/halo/app/security_shared"
+   ],
+   "files": [
+    "api/src/main/java/run/halo/app/security_shared/AdditionalWebFilter.java",
+    "api/src/main/java/run/halo/app/security_shared/AfterSecurityWebFilter.java",
+    "api/src/main/java/run/halo/app/security_shared/AnonymousAuthenticationSecurityWebFilter.java",
+    "api/src/main/java/run/halo/app/security_shared/AuthenticationSecurityWebFilter.java",
+    "api/src/main/java/run/halo/app/security_shared/BeforeSecurityWebFilter.java",
+    "api/src/main/java/run/halo/app/security_shared/FormLoginSecurityWebFilter.java",
+    "api/src/main/java/run/halo/app/security_shared/HttpBasicSecurityWebFilter.java",
+    "api/src/main/java/run/halo/app/security_shared/LoginHandlerEnhancer.java",
+    "api/src/main/java/run/halo/app/security_shared/OAuth2AuthorizationCodeSecurityWebFilter.java",
+    "api/src/main/java/run/halo/app/security_shared/PersonalAccessToken.java"
+   ],
+   "source": null
+  }
+ ],
+ "halo-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "ui/src",
+    "ui/src/utils/ui-theme.ts"
+   ],
+   "files": [
+    "ui/src/utils/ui-theme.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "ui/src/formkit/inputs",
+    "ui/src/formkit/utils"
+   ],
+   "files": [
+    "ui/src/formkit/utils/permission.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "application/src/main/java/run/halo/app/core/user/service/PatService.java"
+   ],
+   "files": [
+    "application/src/main/java/run/halo/app/core/user/service/PatService.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "PostStatus"
+   ],
+   "files": [
+    "ui/packages/components/src/components/scroll-area/post-status.ts"
+   ],
+   "source": "ui/packages/api-client/src/models/post-status.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "application/src/main/java/run/halo/app/infra/ui_core"
+   ],
+   "files": [
+    "application/src/main/java/run/halo/app/infra/ui_core/UIThemeBootstrap.java",
+    "application/src/main/java/run/halo/app/infra/ui_core/UIThemeProtectedException.java",
+    "application/src/main/java/run/halo/app/infra/ui_core/UIThemeService.java",
+    "application/src/main/java/run/halo/app/infra/ui_core/UIThemeTokenRules.java",
+    "application/src/main/java/run/halo/app/infra/ui_core/UIThemeValidator.java",
+    "application/src/main/java/run/halo/app/infra/ui_core/UIThemeWriteProtectionFilter.java",
+    "application/src/main/java/run/halo/app/infra/ui_core/WebSocketRequestPredicate.java",
+    "application/src/main/java/run/halo/app/infra/ui_core/WebSocketServerWebExchangeMatcher.java",
+    "application/src/main/java/run/halo/app/infra/ui_core/WebSocketUtils.java"
+   ],
+   "source": null
+  }
+ ],
+ "immich-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "server/src/schema",
+    "server/src/schema/tables/asset-exif.table.ts"
+   ],
+   "files": [
+    "server/src/schema/tables/asset-exif.table.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "server/src/controllers",
+    "server/src/utils"
+   ],
+   "files": [
+    "server/src/utils/asset.util.ts",
+    "server/src/utils/config.ts",
+    "server/src/utils/file.ts",
+    "server/src/utils/maintenance.ts",
+    "server/src/utils/preferences.ts",
+    "server/src/utils/response.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "web/src/lib/actions/context-menu-navigation.ts"
+   ],
+   "files": [
+    "web/src/lib/actions/context-menu-navigation.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "VersionHistoryRepository"
+   ],
+   "files": [
+    "web/src/lib/utils/version-history.repository.ts"
+   ],
+   "source": "server/src/repositories/version-history.repository.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "web/src/lib/managers_shared"
+   ],
+   "files": [
+    "web/src/lib/managers_shared/AssetCacheManager.svelte.ts",
+    "web/src/lib/managers_shared/accordion-manager.svelte.ts",
+    "web/src/lib/managers_shared/asset-multi-select-manager.svelte.ts",
+    "web/src/lib/managers_shared/asset-viewer-manager.svelte.ts",
+    "web/src/lib/managers_shared/auth-manager.svelte.ts",
+    "web/src/lib/managers_shared/cast-manager.svelte.ts",
+    "web/src/lib/managers_shared/download-manager.svelte.ts",
+    "web/src/lib/managers_shared/event-manager.svelte.ts",
+    "web/src/lib/managers_shared/geolocation.manager.svelte.ts",
+    "web/src/lib/managers_shared/language-manager.svelte.ts",
+    "web/src/lib/managers_shared/media-capabilities-manager.svelte.ts",
+    "web/src/lib/managers_shared/memory-manager.svelte.ts",
+    "web/src/lib/managers_shared/plugin-manager.svelte.ts",
+    "web/src/lib/managers_shared/release-manager.svelte.ts",
+    "web/src/lib/managers_shared/resource-manager.svelte.ts",
+    "web/src/lib/managers_shared/search-manager.svelte.ts",
+    "web/src/lib/managers_shared/upload-manager.svelte.ts",
+    "web/src/lib/managers_shared/user-preferences-manager.svelte.ts"
+   ],
+   "source": null
+  }
+ ],
+ "immich-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "server/src/utils",
+    "server/src/utils/workflow.ts"
+   ],
+   "files": [
+    "server/src/utils/workflow.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "server/src/controllers",
+    "server/src/repositories"
+   ],
+   "files": [
+    "server/src/repositories/email.repository.ts",
+    "server/src/repositories/logging.repository.ts",
+    "server/src/repositories/person.repository.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "native/crates/native_core/src/ictcp.rs"
+   ],
+   "files": [
+    "native/crates/native_core/src/ictcp.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "TrashRepository"
+   ],
+   "files": [
+    "web/src/routes/(user)/utilities/geolocation/photos/[photoId]/trash.repository.ts"
+   ],
+   "source": "server/src/repositories/trash.repository.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "web/src/lib_core"
+   ],
+   "files": [
+    "web/src/lib_core/commands.ts",
+    "web/src/lib_core/constants.ts",
+    "web/src/lib_core/index.ts",
+    "web/src/lib_core/route.ts",
+    "web/src/lib_core/types.ts",
+    "web/src/lib_core/utils.ts"
+   ],
+   "source": null
+  }
+ ],
+ "koel-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "app/Http",
+    "app/Http/Integrations/MusicBrainz/Requests/SearchForArtistRequest.php"
+   ],
+   "files": [
+    "app/Http/Integrations/MusicBrainz/Requests/SearchForArtistRequest.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/Services",
+    "app/Enums"
+   ],
+   "files": [
+    "app/Enums/EmailChangeResult.php",
+    "app/Enums/EmbeddableType.php",
+    "app/Enums/ImageChangeType.php",
+    "app/Enums/LibraryStatisticUnit.php",
+    "app/Enums/ListenBrainzListenType.php",
+    "app/Enums/ListeningPeriod.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "resources/assets/js/registerHooks.ts"
+   ],
+   "files": [
+    "resources/assets/js/registerHooks.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "FavoriteableBuilder"
+   ],
+   "files": [
+    "app/Http/Requests/API/Embed/FavoriteableBuilder.php"
+   ],
+   "source": "app/Builders/FavoriteableBuilder.php"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "resources/assets/js/config_shared"
+   ],
+   "files": [
+    "resources/assets/js/config_shared/acceptedImageTypes.ts",
+    "resources/assets/js/config_shared/audio.ts",
+    "resources/assets/js/config_shared/contextMenus.ts",
+    "resources/assets/js/config_shared/events.ts",
+    "resources/assets/js/config_shared/fonts.ts",
+    "resources/assets/js/config_shared/genres.ts",
+    "resources/assets/js/config_shared/hooks.ts",
+    "resources/assets/js/config_shared/modals.ts",
+    "resources/assets/js/config_shared/routes.ts",
+    "resources/assets/js/config_shared/sponsors.ts",
+    "resources/assets/js/config_shared/symbols.ts",
+    "resources/assets/js/config_shared/tables.ts",
+    "resources/assets/js/config_shared/themes.ts",
+    "resources/assets/js/config_shared/visualizers.ts"
+   ],
+   "source": null
+  }
+ ],
+ "koel-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "app/Pipelines",
+    "app/Pipelines/Encyclopedia/GetReleaseAndReleaseGroupMbidsForAlbum.php"
+   ],
+   "files": [
+    "app/Pipelines/Encyclopedia/GetReleaseAndReleaseGroupMbidsForAlbum.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/Services",
+    "app/Models"
+   ],
+   "files": [
+    "app/Models/DuplicateUpload.php",
+    "app/Models/PersonalAccessToken.php",
+    "app/Models/PlaylistCollaborationToken.php",
+    "app/Models/PlaylistFolder.php",
+    "app/Models/PodcastUserPivot.php",
+    "app/Models/RadioStation.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "app/Http/Requests/API/FetchSongsForQueueRequest.php"
+   ],
+   "files": [
+    "app/Http/Requests/API/FetchSongsForQueueRequest.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "PaginateSongsByGenreController"
+   ],
+   "files": [
+    "app/Values/Statistics/PaginateSongsByGenreController.php"
+   ],
+   "source": "app/Http/Controllers/API/PaginateSongsByGenreController.php"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "app/Http/Integrations/MusicBrainz/Requests_shared"
+   ],
+   "files": [
+    "app/Http/Integrations/MusicBrainz/Requests_shared/GetArtistUrlRelationshipsRequest.php",
+    "app/Http/Integrations/MusicBrainz/Requests_shared/GetRecordingsRequest.php",
+    "app/Http/Integrations/MusicBrainz/Requests_shared/GetReleaseGroupForReleaseRequest.php",
+    "app/Http/Integrations/MusicBrainz/Requests_shared/GetReleaseGroupUrlRelationshipsRequest.php",
+    "app/Http/Integrations/MusicBrainz/Requests_shared/SearchForArtistRequest.php",
+    "app/Http/Integrations/MusicBrainz/Requests_shared/SearchForReleaseRequest.php"
+   ],
+   "source": null
+  }
+ ],
+ "kratos-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "selfservice/flow",
+    "selfservice/flow/settings/handler.go"
+   ],
+   "files": [
+    "selfservice/flow/settings/handler.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "session",
+    "oryx"
+   ],
+   "files": [
+    "oryx/configx/options.go",
+    "oryx/errorsx/errors.go",
+    "oryx/fetcher/fetcher.go",
+    "oryx/jwksx/fetcher_v2.go",
+    "oryx/otelx/semconv/deprecated.go",
+    "oryx/pagination/keysetpagination/page_token.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "oryx/watcherx/directory.go"
+   ],
+   "files": [
+    "oryx/watcherx/directory.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "BeforeFunc"
+   ],
+   "files": [
+    "oryx/assertx/middleware.go"
+   ],
+   "source": "oryx/reqlog/middleware.go"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "oryx/popx_common"
+   ],
+   "files": [
+    "oryx/popx_common/cmd.go",
+    "oryx/popx_common/db_columns.go",
+    "oryx/popx_common/dialect_check.go",
+    "oryx/popx_common/loggers.go",
+    "oryx/popx_common/match.go",
+    "oryx/popx_common/migration_box.go",
+    "oryx/popx_common/migration_content.go",
+    "oryx/popx_common/migration_info.go",
+    "oryx/popx_common/migrator.go",
+    "oryx/popx_common/span.go",
+    "oryx/popx_common/sql_template_funcs.go",
+    "oryx/popx_common/sqlite_template.go",
+    "oryx/popx_common/transaction.go"
+   ],
+   "source": null
+  }
+ ],
+ "kratos-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "identity",
+    "identity/identity_verification.go"
+   ],
+   "files": [
+    "identity/identity_verification.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "continuity",
+    "oryx"
+   ],
+   "files": [
+    "oryx/errorsx/errors.go",
+    "oryx/sqlcon/error.go",
+    "oryx/sqlxx/types.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "oryx/contextx/testhelpers.go"
+   ],
+   "files": [
+    "oryx/contextx/testhelpers.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "InternalContextReferenceStore"
+   ],
+   "files": [
+    "selfservice/hook/internal_context_reference_store.go"
+   ],
+   "source": "continuity/internal_context_reference_store.go"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "selfservice/flow/settings_core"
+   ],
+   "files": [
+    "selfservice/flow/settings_core/error.go",
+    "selfservice/flow/settings_core/flow.go",
+    "selfservice/flow/settings_core/handler.go",
+    "selfservice/flow/settings_core/hook.go",
+    "selfservice/flow/settings_core/organizations.go",
+    "selfservice/flow/settings_core/persistence.go",
+    "selfservice/flow/settings_core/sort.go",
+    "selfservice/flow/settings_core/state.go",
+    "selfservice/flow/settings_core/strategy.go",
+    "selfservice/flow/settings_core/strategy_helper.go"
+   ],
+   "source": null
+  }
+ ],
+ "logto-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "packages/experience/src/hooks",
+    "packages/experience/src/hooks/use-confirm-modal.ts"
+   ],
+   "files": [
+    "packages/experience/src/hooks/use-confirm-modal.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "packages/core",
+    "packages/app-insights"
+   ],
+   "files": [
+    "packages/app-insights/src/custom-event.ts",
+    "packages/app-insights/src/node.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "packages/core/src/routes/interaction/additional.ts"
+   ],
+   "files": [
+    "packages/core/src/routes/interaction/additional.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "VerificationCodeMfaFactor"
+   ],
+   "files": [
+    "packages/phrases/src/locales/es/pending-step-up.ts"
+   ],
+   "source": "packages/account/src/utils/pending-step-up.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "packages/core/src/routes/logto-config_common"
+   ],
+   "files": [
+    "packages/core/src/routes/logto-config_common/action.ts",
+    "packages/core/src/routes/logto-config_common/cimd.ts",
+    "packages/core/src/routes/logto-config_common/demo-apps.ts",
+    "packages/core/src/routes/logto-config_common/id-token.ts",
+    "packages/core/src/routes/logto-config_common/index.ts",
+    "packages/core/src/routes/logto-config_common/jwt-customizer.ts",
+    "packages/core/src/routes/logto-config_common/oidc-conformance.ts"
+   ],
+   "source": null
+  }
+ ],
+ "logto-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "packages/core/src/routes/interaction/utils",
+    "packages/core/src/routes/interaction/utils/index.ts"
+   ],
+   "files": [
+    "packages/core/src/routes/interaction/utils/index.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "packages/core/src/libraries",
+    "packages/core/src/sso"
+   ],
+   "files": [
+    "packages/core/src/sso/OidcConnector/utils.ts",
+    "packages/core/src/sso/index.ts",
+    "packages/core/src/sso/types/connector.ts",
+    "packages/core/src/sso/utils.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "packages/core/src/utils/connectors/platform.ts"
+   ],
+   "files": [
+    "packages/core/src/utils/connectors/platform.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "UsernameCaseSensitivityConflicts"
+   ],
+   "files": [
+    "packages/console/src/pages/ApiResourceDetails/components/ApiGuide/sign-in-experience.ts"
+   ],
+   "source": "packages/integration-tests/src/api/sign-in-experience.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "packages/core/src/routes/interaction/utils_core"
+   ],
+   "files": [
+    "packages/core/src/routes/interaction/utils_core/find-user-by-identifier.ts",
+    "packages/core/src/routes/interaction/utils_core/index.ts",
+    "packages/core/src/routes/interaction/utils_core/interaction.ts",
+    "packages/core/src/routes/interaction/utils_core/sign-in-experience-validation.ts",
+    "packages/core/src/routes/interaction/utils_core/validate-password.ts",
+    "packages/core/src/routes/interaction/utils_core/verification-code-validation.ts"
+   ],
+   "source": null
+  }
+ ],
+ "panel-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "app/Models",
+    "app/Models/UserSSHKey.php"
+   ],
+   "files": [
+    "app/Models/UserSSHKey.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/Contracts",
+    "app/Models"
+   ],
+   "files": [
+    "app/Models/DatabaseHost.php",
+    "app/Models/EggVariable.php",
+    "app/Models/Objects/DeploymentObject.php",
+    "app/Models/ServerTransfer.php",
+    "app/Models/UserSSHKey.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "app/Contracts/Eggs/CreatesEggVariables.php"
+   ],
+   "files": [
+    "app/Contracts/Eggs/CreatesEggVariables.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "NamedIconProps"
+   ],
+   "files": [
+    "resources/scripts/themes/classic/views/NamedIcon.tsx"
+   ],
+   "source": "resources/scripts/components/elements/NamedIcon.tsx"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "app/Http/Controllers/Api/Application/Servers_core"
+   ],
+   "files": [
+    "app/Http/Controllers/Api/Application/Servers_core/DatabaseController.php",
+    "app/Http/Controllers/Api/Application/Servers_core/ExternalServerController.php",
+    "app/Http/Controllers/Api/Application/Servers_core/ServerController.php",
+    "app/Http/Controllers/Api/Application/Servers_core/ServerDetailsController.php",
+    "app/Http/Controllers/Api/Application/Servers_core/ServerManagementController.php",
+    "app/Http/Controllers/Api/Application/Servers_core/StartupController.php"
+   ],
+   "source": null
+  }
+ ],
+ "panel-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "app/Events",
+    "app/Events/Server/OperationCompleted.php"
+   ],
+   "files": [
+    "app/Events/Server/OperationCompleted.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/Contracts",
+    "app/Models"
+   ],
+   "files": [
+    "app/Models/DatabaseHost.php",
+    "app/Models/EggVariable.php",
+    "app/Models/Objects/DeploymentObject.php",
+    "app/Models/ServerTransfer.php",
+    "app/Models/UserSSHKey.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "app/Exceptions/Service/Allocation/CidrOutOfRangeException.php"
+   ],
+   "files": [
+    "app/Exceptions/Service/Allocation/CidrOutOfRangeException.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "AreaNavEntry"
+   ],
+   "files": [
+    "resources/scripts/themes/classic/views/shared/nav.ts"
+   ],
+   "source": "resources/scripts/router/nav.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "app/Contracts/Databases_common"
+   ],
+   "files": [
+    "app/Contracts/Databases_common/CreatesDatabaseHosts.php",
+    "app/Contracts/Databases_common/CreatesDatabases.php",
+    "app/Contracts/Databases_common/DeletesDatabaseHosts.php",
+    "app/Contracts/Databases_common/DeletesDatabases.php",
+    "app/Contracts/Databases_common/DeploysServerDatabases.php",
+    "app/Contracts/Databases_common/RotatesDatabasePasswords.php",
+    "app/Contracts/Databases_common/UpdatesDatabaseHosts.php"
+   ],
+   "source": null
+  }
+ ],
+ "pretalx-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "src/pretalx/common",
+    "src/pretalx/common/exceptions.py"
+   ],
+   "files": [
+    "src/pretalx/common/exceptions.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/pretalx/schedule/interfaces",
+    "src/pretalx/schedule/domain"
+   ],
+   "files": [
+    "src/pretalx/schedule/domain/ical.py",
+    "src/pretalx/schedule/domain/release.py",
+    "src/pretalx/schedule/domain/room.py",
+    "src/pretalx/schedule/domain/slot.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/pretalx/orga/phrases.py"
+   ],
+   "files": [
+    "src/pretalx/orga/phrases.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "AuthTokenForm"
+   ],
+   "files": [
+    "src/pretalx/common/formats/en/auth_token.py"
+   ],
+   "source": "src/pretalx/person/interfaces/forms/auth_token.py"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/pretalx/common/templatetags_shared"
+   ],
+   "files": [
+    "src/pretalx/common/templatetags_shared/__init__.py",
+    "src/pretalx/common/templatetags_shared/components.py",
+    "src/pretalx/common/templatetags_shared/copyable.py",
+    "src/pretalx/common/templatetags_shared/datetimerange.py",
+    "src/pretalx/common/templatetags_shared/event_tags.py",
+    "src/pretalx/common/templatetags_shared/filesize.py",
+    "src/pretalx/common/templatetags_shared/form_errors.py",
+    "src/pretalx/common/templatetags_shared/form_media.py",
+    "src/pretalx/common/templatetags_shared/history.py",
+    "src/pretalx/common/templatetags_shared/html_signal.py",
+    "src/pretalx/common/templatetags_shared/page_title.py",
+    "src/pretalx/common/templatetags_shared/phrases.py",
+    "src/pretalx/common/templatetags_shared/rich_text.py",
+    "src/pretalx/common/templatetags_shared/safelink.py",
+    "src/pretalx/common/templatetags_shared/table_context.py",
+    "src/pretalx/common/templatetags_shared/thumbnail.py",
+    "src/pretalx/common/templatetags_shared/times.py",
+    "src/pretalx/common/templatetags_shared/vite.py",
+    "src/pretalx/common/templatetags_shared/wrap_in.py",
+    "src/pretalx/common/templatetags_shared/xmlescape.py"
+   ],
+   "source": null
+  }
+ ],
+ "pretalx-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "src/pretalx/common",
+    "src/pretalx/common/exporter.py"
+   ],
+   "files": [
+    "src/pretalx/common/exporter.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/pretalx/schedule/interfaces",
+    "src/pretalx/schedule/domain"
+   ],
+   "files": [
+    "src/pretalx/schedule/domain/ical.py",
+    "src/pretalx/schedule/domain/release.py",
+    "src/pretalx/schedule/domain/room.py",
+    "src/pretalx/schedule/domain/slot.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/pretalx/api/views/schedule.py"
+   ],
+   "files": [
+    "src/pretalx/api/views/schedule.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "QueuedMailStates"
+   ],
+   "files": [
+    "src/pretalx/mail/interfaces/forms/enums.py"
+   ],
+   "source": "src/pretalx/mail/enums.py"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/pretalx/api/views_shared"
+   ],
+   "files": [
+    "src/pretalx/api/views_shared/__init__.py",
+    "src/pretalx/api/views_shared/access_code.py",
+    "src/pretalx/api/views_shared/event.py",
+    "src/pretalx/api/views_shared/feedback.py",
+    "src/pretalx/api/views_shared/mail.py",
+    "src/pretalx/api/views_shared/mixins.py",
+    "src/pretalx/api/views_shared/question.py",
+    "src/pretalx/api/views_shared/review.py",
+    "src/pretalx/api/views_shared/room.py",
+    "src/pretalx/api/views_shared/root.py",
+    "src/pretalx/api/views_shared/schedule.py",
+    "src/pretalx/api/views_shared/speaker.py",
+    "src/pretalx/api/views_shared/speaker_information.py",
+    "src/pretalx/api/views_shared/submission.py",
+    "src/pretalx/api/views_shared/team.py",
+    "src/pretalx/api/views_shared/upload.py"
+   ],
+   "source": null
+  }
+ ],
+ "redash-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "redash/serializers",
+    "redash/serializers/__init__.py"
+   ],
+   "files": [
+    "redash/serializers/__init__.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "redash/models",
+    "redash/utils"
+   ],
+   "files": [
+    "redash/utils/__init__.py",
+    "redash/utils/configuration.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "viz-lib/src/visualizations/sankey/index.ts"
+   ],
+   "files": [
+    "viz-lib/src/visualizations/sankey/index.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "VisualizationResource"
+   ],
+   "files": [
+    "redash/metrics/visualizations.py"
+   ],
+   "source": "redash/handlers/visualizations.py"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "viz-lib/src/visualizations_common"
+   ],
+   "files": [
+    "viz-lib/src/visualizations_common/ColorPalette.ts",
+    "viz-lib/src/visualizations_common/Editor.tsx",
+    "viz-lib/src/visualizations_common/Renderer.tsx",
+    "viz-lib/src/visualizations_common/index.ts",
+    "viz-lib/src/visualizations_common/prop-types.ts",
+    "viz-lib/src/visualizations_common/registeredVisualizations.ts",
+    "viz-lib/src/visualizations_common/visualizationsSettings.tsx"
+   ],
+   "source": null
+  }
+ ],
+ "redash-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "redash/serializers",
+    "redash/serializers/__init__.py"
+   ],
+   "files": [
+    "redash/serializers/__init__.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "redash/models",
+    "redash/utils"
+   ],
+   "files": [
+    "redash/utils/__init__.py",
+    "redash/utils/configuration.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "viz-lib/src/components/ColorPicker/utils.ts"
+   ],
+   "files": [
+    "viz-lib/src/components/ColorPicker/utils.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "ConfigurationContainer"
+   ],
+   "files": [
+    "redash/models/configuration.py"
+   ],
+   "source": "redash/utils/configuration.py"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "viz-lib/src/visualizations/chart/Editor_common"
+   ],
+   "files": [
+    "viz-lib/src/visualizations/chart/Editor_common/AxisSettings.tsx",
+    "viz-lib/src/visualizations/chart/Editor_common/ChartTypeSelect.tsx",
+    "viz-lib/src/visualizations/chart/Editor_common/ColorsSettings.tsx",
+    "viz-lib/src/visualizations/chart/Editor_common/ColumnMappingSelect.tsx",
+    "viz-lib/src/visualizations/chart/Editor_common/CustomChartSettings.tsx",
+    "viz-lib/src/visualizations/chart/Editor_common/DataLabelsSettings.tsx",
+    "viz-lib/src/visualizations/chart/Editor_common/DefaultColorsSettings.tsx",
+    "viz-lib/src/visualizations/chart/Editor_common/GeneralSettings.tsx",
+    "viz-lib/src/visualizations/chart/Editor_common/HeatmapColorsSettings.tsx",
+    "viz-lib/src/visualizations/chart/Editor_common/PieColorsSettings.tsx",
+    "viz-lib/src/visualizations/chart/Editor_common/SeriesSettings.tsx",
+    "viz-lib/src/visualizations/chart/Editor_common/XAxisSettings.tsx",
+    "viz-lib/src/visualizations/chart/Editor_common/YAxisSettings.tsx",
+    "viz-lib/src/visualizations/chart/Editor_common/index.tsx"
+   ],
+   "source": null
+  }
+ ]
+}

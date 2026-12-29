@@ -1,0 +1,106 @@
+[
+ {
+  "id": 0,
+  "kind": "written-twice",
+  "subject": "MinimalClean/, sample/, src/",
+  "says": "declare 19 of the same concepts, each for itself; 9 have begun to differ",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "src/Clean.Architecture.Infrastructure/Data/AppDbContext.cs",
+    "text": "`AppDbContext`: lacks `ConfigureConventions`, `ModelConfigurationBuilder`, `Project`, `Projects` and 3 more"
+   },
+   {
+    "line": 3,
+    "path": "src/Clean.Architecture.Infrastructure/Data/AppDbContextExtensions.cs",
+    "text": "`AppDbContextExtensions`: has also `UseSqlite`, lacks `UseSqlServer`"
+   },
+   {
+    "line": 3,
+    "path": "src/Clean.Architecture.Core/ContributorAggregate/Specifications/ContributorByIdSpec.cs",
+    "text": "`ContributorByIdSpec`: lacks `ISingleResultSpecification`"
+   },
+   {
+    "line": 6,
+    "path": "src/Clean.Architecture.Core/ContributorAggregate/ContributorName.cs",
+    "text": "`ContributorName`: has also `IsNullOrEmpty`, lacks `IsNullOrWhiteSpace`"
+   },
+   {
+    "line": 7,
+    "path": "sample/src/NimblePros.SampleToDo.Infrastructure/Data/EventDispatchInterceptor.cs",
+    "text": "`EventDispatchInterceptor`: has also `IHasDomainEvents`, lacks `HasDomainEventsBase`"
+   },
+   {
+    "line": 9,
+    "path": "src/Clean.Architecture.UseCases/Contributors/GetById/GetContributorByIdHandler.cs",
+    "text": "`GetContributorByIdHandler`: has also `_repository`, lacks `repository`"
+   },
+   {
+    "line": 8,
+    "path": "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/InfrastructureServiceExtensions.cs",
+    "text": "`InfrastructureServiceExtensions`: has also `IListProductsQueryService`, `ListProductsQueryService`, lacks `DeleteContributorService`, `Environment`, `GetEnvironmentVariable`, `IDeleteContributorService` and 7 more"
+   },
+   {
+    "line": 7,
+    "path": "sample/src/NimblePros.SampleToDo.Web/Configurations/MediatorConfig.cs",
+    "text": "`MediatorConfig`: has also `CachingBehavior`, `Contributor`, `CreateContributorCommand`, `Extensions` and 3 more"
+   },
+   {
+    "line": 7,
+    "path": "src/Clean.Architecture.Web/Configurations/MiddlewareConfig.cs",
+    "text": "`MiddlewareConfig`: has also `Configuration`, `DocumentPath`, `EnsureCreatedAsync`, `GetValue` and 6 more, lacks `ApplyMigrationsOnStartup`, `DatabaseOptions`, `EnsureDeletedAsync`, `GetService` and 6 more"
+   },
+   {
+    "line": 98,
+    "path": "src/Clean.Architecture.Web/Contributors/List.cs",
+    "text": "`ContributorListResponse`: the same names"
+   },
+   {
+    "line": 3,
+    "path": "src/Clean.Architecture.Web/Contributors/Delete.DeleteContributorRequest.cs",
+    "text": "`DeleteContributorRequest`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "src/Clean.Architecture.Web/Contributors/Delete.DeleteContributorValidator.cs",
+    "text": "`DeleteContributorValidator`: the same names"
+   },
+   {
+    "line": 5,
+    "path": "sample/src/NimblePros.SampleToDo.Infrastructure/Email/FakeEmailSender.cs",
+    "text": "`FakeEmailSender`: the same names"
+   },
+   {
+    "line": 9,
+    "path": "src/Clean.Architecture.Web/Contributors/GetById.cs",
+    "text": "`GetById`: the same names"
+   },
+   {
+    "line": 3,
+    "path": "src/Clean.Architecture.Web/Contributors/GetById.GetContributorByIdRequest.cs",
+    "text": "`GetContributorByIdRequest`: the same names"
+   },
+   {
+    "line": 9,
+    "path": "src/Clean.Architecture.Web/Contributors/GetById.GetContributorValidator.cs",
+    "text": "`GetContributorValidator`: the same names"
+   },
+   {
+    "line": 3,
+    "path": "src/Clean.Architecture.UseCases/Contributors/List/ListContributorsHandler.cs",
+    "text": "`ListContributorsHandler`: the same names"
+   },
+   {
+    "line": 5,
+    "path": "src/Clean.Architecture.UseCases/Contributors/Update/UpdateContributorCommand.cs",
+    "text": "`UpdateContributorCommand`: the same names"
+   },
+   {
+    "line": 5,
+    "path": "src/Clean.Architecture.Web/Contributors/Update.UpdateContributorRequest.cs",
+    "text": "`UpdateContributorRequest`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ }
+]

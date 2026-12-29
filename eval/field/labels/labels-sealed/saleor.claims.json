@@ -1,0 +1,245 @@
+[
+ {
+  "id": 3,
+  "kind": "leak",
+  "subject": "saleor/shipping/models.py",
+  "says": "deals with storage itself; none of the 7 other business files in saleor/shipping/ does",
+  "exhibits": [
+   {
+    "line": 14,
+    "path": "saleor/shipping/models.py",
+    "text": "business: `MoneyField`, `SanitizedJSONField`, `ShippingPermissions`, `TaxClass`, `tax` and 79 more"
+   },
+   {
+    "line": 49,
+    "path": "saleor/shipping/models.py",
+    "text": "storage: `DATABASE_CONNECTION_DEFAULT_NAME`, `database_connection_name`, `ForeignKey`"
+   }
+  ],
+  "action": "Move what deals with storage out of saleor/shipping/, and hand this file the result."
+ },
+ {
+  "id": 8,
+  "kind": "hub",
+  "subject": "saleor/plugins/",
+  "says": "goes both ways with 7 directories beside it: 18 links in, 30 out",
+  "exhibits": [
+   {
+    "line": 2846,
+    "path": "saleor/plugins/manager.py",
+    "text": "`get_plugins_manager` is taken by 6 of them"
+   },
+   {
+    "line": 89,
+    "path": "saleor/plugins/manager.py",
+    "text": "`PluginsManager` is taken by 4 of them"
+   },
+   {
+    "line": 1,
+    "path": "saleor/plugins/openid_connect/exceptions.py",
+    "text": "`AuthenticationError` is taken by 1 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `get_plugins_manager`, and have saleor/plugins/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 9,
+  "kind": "hub",
+  "subject": "saleor/graphql/translations/",
+  "says": "goes both ways with 6 directories beside it: 31 links in, 13 out",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "saleor/graphql/translations/fields.py",
+    "text": "`TranslationField` is taken by 6 of them"
+   },
+   {
+    "line": 56,
+    "path": "saleor/graphql/translations/mutations/attribute_bulk_translate.py",
+    "text": "`AttributeBulkTranslate` is taken by 1 of them"
+   },
+   {
+    "line": 13,
+    "path": "saleor/graphql/translations/mutations/attribute_translate.py",
+    "text": "`AttributeTranslate` is taken by 1 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `TranslationField`, and have saleor/graphql/translations/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 10,
+  "kind": "hub",
+  "subject": "saleor/webhook/",
+  "says": "goes both ways with 4 directories beside it: 27 links in, 16 out",
+  "exhibits": [
+   {
+    "line": 69,
+    "path": "saleor/webhook/utils.py",
+    "text": "`get_webhooks_for_event` is taken by 4 of them"
+   },
+   {
+    "line": 24,
+    "path": "saleor/webhook/event_types.py",
+    "text": "`WebhookEventAsyncType` is taken by 3 of them"
+   },
+   {
+    "line": 874,
+    "path": "saleor/webhook/event_types.py",
+    "text": "`WebhookEventSyncType` is taken by 2 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `get_webhooks_for_event`, and have saleor/webhook/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 13,
+  "kind": "against-the-grain",
+  "subject": "saleor/graphql/core/",
+  "says": "is used by saleor/graphql/channel/ (45 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 19,
+    "path": "saleor/graphql/core/connection.py",
+    "text": "uses `get_default_channel_slug_or_graphql_error` of saleor/graphql/channel/utils.py"
+   }
+  ],
+  "action": "Move saleor/graphql/channel/utils.py out of saleor/graphql/channel/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 14,
+  "kind": "against-the-grain",
+  "subject": "saleor/graphql/core/",
+  "says": "is used by saleor/graphql/meta/ (23 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 40,
+    "path": "saleor/graphql/core/mutations.py",
+    "text": "uses `MetadataInput` of saleor/graphql/meta/inputs.py"
+   }
+  ],
+  "action": "Move saleor/graphql/meta/inputs.py out of saleor/graphql/meta/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 15,
+  "kind": "against-the-grain",
+  "subject": "saleor/graphql/core/",
+  "says": "is used by saleor/graphql/webhook/ (63 links), but reaches back into it in 3 places",
+  "exhibits": [
+   {
+    "line": 73,
+    "path": "saleor/graphql/core/mutations.py",
+    "text": "uses `deprecation_reason` of saleor/graphql/webhook/enums.py"
+   },
+   {
+    "line": 16,
+    "path": "saleor/graphql/core/schema.py",
+    "text": "uses `deprecation_reason` of saleor/graphql/webhook/enums.py"
+   },
+   {
+    "line": 138,
+    "path": "saleor/graphql/core/types/common.py",
+    "text": "uses `deprecation_reason` of saleor/graphql/webhook/enums.py"
+   }
+  ],
+  "action": "Move only `deprecation_reason` below both: the rest of saleor/graphql/webhook/enums.py is used where it is."
+ },
+ {
+  "id": 19,
+  "kind": "against-the-grain",
+  "subject": "saleor/graphql/channel/",
+  "says": "is used by saleor/graphql/checkout/ (5 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "saleor/graphql/channel/dataloaders/by_checkout.py",
+    "text": "uses `CheckoutByTokenLoader` of saleor/graphql/checkout/dataloaders/models.py"
+   }
+  ],
+  "action": "Hand these to saleor/graphql/channel/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 21,
+  "kind": "entangled",
+  "subject": "saleor/discount/ and saleor/product/",
+  "says": "use each other: 7 links from saleor/discount/ to saleor/product/, 6 back",
+  "exhibits": [
+   {
+    "line": 432,
+    "path": "saleor/product/models.py",
+    "text": "uses `calculate_discounted_price_for_rules` of saleor/discount/utils/promotion.py, as do 3 other files of saleor/product/"
+   },
+   {
+    "line": 20,
+    "path": "saleor/product/tasks.py",
+    "text": "uses `PromotionType` of saleor/discount/__init__.py, as does 1 other file of saleor/product/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 22,
+  "kind": "entangled",
+  "subject": "saleor/graphql/account/ and saleor/graphql/app/",
+  "says": "use each other: 8 links from saleor/graphql/account/ to saleor/graphql/app/, 5 back",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "saleor/graphql/app/mutations/app_delete.py",
+    "text": "uses `can_manage_app` of saleor/graphql/account/utils.py, as do 4 other files of saleor/graphql/app/"
+   }
+  ],
+  "action": "saleor/graphql/app/ takes only `can_manage_app`, `get_out_of_scope_permissions` from saleor/graphql/account/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 23,
+  "kind": "grab-bag",
+  "subject": "saleor/webhook/transport/utils.py",
+  "says": "811 lines, used by at least 10 files: 35 functions and classes in 16 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 67,
+    "path": "saleor/webhook/transport/utils.py",
+    "text": "delivery: `EventDeliveryWithAttemptCount`, `get_delivery_for_webhook`, `get_deliveries_for_app`, `get_multiple_deliveries_for_webhooks` and 6 more"
+   },
+   {
+    "line": 59,
+    "path": "saleor/webhook/transport/utils.py",
+    "text": "webhook: `WebhookSchemes`, `WebhookResponse`, `generate_cache_key_for_webhook`, `send_webhook_using_http` and 6 more"
+   },
+   {
+    "line": 73,
+    "path": "saleor/webhook/transport/utils.py",
+    "text": "app: `PaymentAppData`, `get_deliveries_for_app`, `from_payment_app_id`, `to_payment_app_id`"
+   },
+   {
+    "line": 290,
+    "path": "saleor/webhook/transport/utils.py",
+    "text": "sqs: `send_webhook_using_aws_sqs`, `get_sqs_message_group_id`, `get_boto3_sqs_client`, `get_boto3_sqs_message_kwargs`"
+   },
+   {
+    "line": 73,
+    "path": "saleor/webhook/transport/utils.py",
+    "text": "payment: `PaymentAppData`, `from_payment_app_id`, `to_payment_app_id`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 24,
+  "kind": "written-twice",
+  "subject": "WithAvailableQuantity",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 38,
+    "path": "saleor/graphql/warehouse/dataloaders.py",
+    "text": "`Stock`, `StockWithAvailableQuantity`, `TypedDict`, `WithAnnotations`, `WithAvailableQuantity`, `available_quantity`"
+   },
+   {
+    "line": 28,
+    "path": "saleor/warehouse/models.py",
+    "text": "has also `StockWithTotalAvailableQuantity`, `WithTotalAvailableQuantity`, lacks `Stock`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ }
+]

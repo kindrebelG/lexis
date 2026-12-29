@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 27 posts a CAPTCHA token to an HTTP API and decodes the reply, which any product could use."
+ },
+ {
+  "id": 1,
+  "level": 1,
+  "mixes": false,
+  "why": "From line 28 it is paging, SQL ordering and sitemap output for a user directory, with little about code hosting."
+ },
+ {
+  "id": 2,
+  "level": 3,
+  "mixes": true,
+  "why": "createLogLineMessage at line 84 applies Actions log command rules while building DOM elements."
+ },
+ {
+  "id": 3,
+  "level": 0,
+  "mixes": false,
+  "why": "File copy (line 16) and AES-GCM encryption (line 45) are generic helpers."
+ },
+ {
+  "id": 4,
+  "level": 1,
+  "mixes": false,
+  "why": "From line 99 it is DOM sizing and mouse handling for an image comparison view used in diffs."
+ },
+ {
+  "id": 5,
+  "level": 3,
+  "mixes": true,
+  "why": "AddTopic and SaveTopics (lines 226 and 272) carry repository topic rules alongside SQL counts and joins."
+ },
+ {
+  "id": 6,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 20 attaches a request-scoped cache to a context."
+ },
+ {
+  "id": 7,
+  "level": 2,
+  "mixes": true,
+  "why": "UpsertActionRunJobSummary (line 79) enforces summary limits next to per-database upsert SQL from line 138."
+ },
+ {
+  "id": 8,
+  "level": 4,
+  "mixes": false,
+  "why": "Line 56 onwards is issue label permissions and notifications, with persistence behind named calls."
+ },
+ {
+  "id": 9,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 8-47 are plain data shapes for indexing and searching repository code."
+ },
+ {
+  "id": 10,
+  "level": 3,
+  "mixes": false,
+  "why": "ToTimelineComment (line 33) maps issue comment concepts to API form, loading data through named methods."
+ },
+ {
+  "id": 11,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 44 tries a chain of authentication methods against an HTTP request."
+ },
+ {
+  "id": 12,
+  "level": 2,
+  "mixes": true,
+  "why": "respondCodeSearch (line 34) combines result window and code read permission rules with HTTP headers and responses."
+ },
+ {
+  "id": 13,
+  "level": 3,
+  "mixes": false,
+  "why": "GetDiffPreview (line 15) previews an uncommitted file change through git clone, index and diff calls."
+ },
+ {
+  "id": 14,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 10-56 are Swagger response wrappers around key types."
+ },
+ {
+  "id": 15,
+  "level": 3,
+  "mixes": true,
+  "why": "ParseNuspecMetaData (line 173) applies NuGet package rules while decoding zip and XML."
+ },
+ {
+  "id": 16,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 16 onwards pairs notification status changes with count pushes through named calls."
+ },
+ {
+  "id": 17,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 17 is a paged admin API listing of email addresses, mostly HTTP and swagger plumbing."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "mixes": false,
+  "why": "handleUploadFiles (line 103) is paste and drop upload handling for a markdown editor."
+ },
+ {
+  "id": 19,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 101 compiles glob patterns into regular expressions."
+ }
+]

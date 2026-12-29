@@ -1,0 +1,62 @@
+[
+ {
+  "id": 14,
+  "label": "false",
+  "note": "A translation catalogue only holds UI strings and deals with no storage, security or network logic (config/locales/sk.yml:15)."
+ },
+ {
+  "id": 16,
+  "label": "false",
+  "note": "A translation catalogue only holds UI strings and deals with no storage, security or network logic (config/locales/vi.yml:15)."
+ },
+ {
+  "id": 18,
+  "label": "false",
+  "note": "A translation catalogue only holds UI strings and deals with no storage, security or network logic (config/locales/es-AR.yml:15)."
+ },
+ {
+  "id": 20,
+  "label": "false",
+  "note": "A translation catalogue only holds UI strings and deals with no storage, security or network logic (config/locales/ga.yml:15)."
+ },
+ {
+  "id": 26,
+  "label": "false",
+  "note": "A translation catalogue only holds UI strings and deals with no storage, security or network logic (config/locales/cy.yml:15)."
+ },
+ {
+  "id": 28,
+  "label": "false",
+  "note": "A translation catalogue only holds UI strings and deals with no storage, security or network logic (config/locales/gd.yml:15)."
+ },
+ {
+  "id": 31,
+  "label": "true-idle",
+  "note": "Configuring S3, Swift and Azure storage is this initializer's whole purpose (config/initializers/paperclip.rb:41)."
+ },
+ {
+  "id": 33,
+  "label": "true-useful",
+  "note": "Shared components import features, actions, selectors and store while being used by them (app/javascript/mastodon/components/, 34 imports of features)."
+ },
+ {
+  "id": 34,
+  "label": "true-idle",
+  "note": "Registering the Snowflake ID callback on a model is ordinary wiring (app/models/status.rb:171)."
+ },
+ {
+  "id": 36,
+  "label": "true-idle",
+  "note": "Thunks using Redux Toolkit slice selectors and action creators, plus a few type imports, is the intended pattern (actions/compose_typed.ts:22)."
+ },
+ {
+  "id": 38,
+  "label": "true-idle",
+  "note": "InlineRenderer exists to render records through serializers (app/lib/inline_renderer.rb:13-22)."
+ },
+ {
+  "id": 51,
+  "label": "true-idle",
+  "note": "The relay and ordinary Undo Follow serializers are intentionally separate namespaced variants with different payloads (relay/undo_follow_serializer.rb:6)."
+ }
+]

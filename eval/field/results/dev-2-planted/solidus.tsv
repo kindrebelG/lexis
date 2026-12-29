@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+solidus	reversed	0	found	core | core/app/mailers/spree/base_mailer.rb :: core/app/mailers/spree/base_mailer.rb
+solidus	reversed	1	found	core | core/app/models/spree/line_item.rb :: core/app/models/spree/line_item.rb
+solidus	reversed	2	found	core | core/app/mailers/spree/base_mailer.rb :: core/app/mailers/spree/base_mailer.rb
+solidus	reversed	3	found	core | core/app/models/spree/order.rb :: core/app/models/spree/order.rb
+solidus	reversed	4	found	core | core/app/models/spree/refund_reason.rb :: core/app/models/spree/refund_reason.rb
+solidus	reversed	5	found	core | core/app/models/spree/customer_return.rb :: core/app/models/spree/customer_return.rb
+solidus	tangle	0	no-site	
+solidus	tangle	1	no-site	
+solidus	tangle	2	no-site	
+solidus	tangle	3	no-site	
+solidus	tangle	4	no-site	
+solidus	tangle	5	no-site	
+solidus	leak	0	found	core/app/models/spree/return_item/eligibility_validator/inventory_shipped.rb :: core/app/models/spree/return_item/eligibility_validator/inventory_shipped.rb
+solidus	leak	1	found	core/app/models/spree/permission_sets/order_management.rb :: core/app/models/spree/permission_sets/order_management.rb
+solidus	leak	2	found	core/app/models/spree/reimbursement_type/original_payment.rb :: core/app/models/spree/reimbursement_type/original_payment.rb
+solidus	leak	3	found	core/app/models/spree/calculator/shipping/per_item.rb :: core/app/models/spree/calculator/shipping/per_item.rb
+solidus	leak	4	found	legacy_promotions/app/models/spree/calculator/flat_percent_item_total.rb :: legacy_promotions/app/models/spree/calculator/flat_percent_item_total.rb
+solidus	leak	5	found	promotions/app/models/solidus_promotions/promotion_category.rb :: promotions/app/models/solidus_promotions/promotion_category.rb
+solidus	copied-type	0	no-site	
+solidus	copied-type	1	no-site	
+solidus	copied-type	2	no-site	
+solidus	copied-type	3	no-site	
+solidus	copied-type	4	no-site	
+solidus	copied-type	5	no-site	
+solidus	copied-directory	0	found	promotions/app/models/solidus_promotions_v2 :: promotions/app/models/solidus_promotions_v2/benefit.rb, promotions/app/models/solidus_promotions_v2/condition.rb, promotions/app/models/solidus_promotions_v2/condition_product.rb, promotions/app/models/solidus_promotions_v2/condition_store.rb, promotions/app/models/solidus_promotions_v2/condition_taxon.rb, promotions/app/models/solidus_promotions_v2/c
+solidus	copied-directory	1	found	promotions/app/models/solidus_promotions/benefits_v2 :: promotions/app/models/solidus_promotions/benefits_v2/adjust_line_item.rb, promotions/app/models/solidus_promotions/benefits_v2/adjust_line_item_quantity_groups.rb, promotions/app/models/solidus_promotions/benefits_v2/adjust_shipment.rb, promotions/app/models/solidus_promotions/benefits_v2/advertise_price.rb, promotions/app/models/solidus_prom
+solidus	copied-directory	2	found	legacy_promotions/app/models/spree/promotion/rules_v2 :: legacy_promotions/app/models/spree/promotion/rules_v2/first_order.rb, legacy_promotions/app/models/spree/promotion/rules_v2/first_repeat_purchase_since.rb, legacy_promotions/app/models/spree/promotion/rules_v2/item_total.rb, legacy_promotions/app/models/spree/promotion/rules_v2/minimum_quantity.rb, legacy_promotions/app/models/spree/promotio
+solidus	copied-directory	3	found	core/lib/spree/core_v2 :: core/lib/spree/core_v2/active_merchant_dependencies.rb, core/lib/spree/core_v2/class_constantizer.rb, core/lib/spree/core_v2/engine.rb, core/lib/spree/core_v2/environment.rb, core/lib/spree/core_v2/environment_extension.rb, core/lib/spree/core_v2/importer.rb, core/lib/spree/core_v2/nested_class_set.rb, core/lib/spree/core_v2/null_promotion_configuration.rb, core/lib/spree
+solidus	copied-directory	4	found	admin/app/controllers/solidus_admin_v2 :: admin/app/controllers/solidus_admin_v2/accounts_controller.rb, admin/app/controllers/solidus_admin_v2/addresses_controller.rb, admin/app/controllers/solidus_admin_v2/adjustment_reasons_controller.rb, admin/app/controllers/solidus_admin_v2/adjustments_controller.rb, admin/app/controllers/solidus_admin_v2/base_controller.rb, admin/app/controllers/solidus_adm
+solidus	copied-directory	5	found	core/lib/spree/core_v2 :: core/lib/spree/core_v2/active_merchant_dependencies.rb, core/lib/spree/core_v2/class_constantizer.rb, core/lib/spree/core_v2/engine.rb, core/lib/spree/core_v2/environment.rb, core/lib/spree/core_v2/environment_extension.rb, core/lib/spree/core_v2/importer.rb, core/lib/spree/core_v2/nested_class_set.rb, core/lib/spree/core_v2/null_promotion_configuration.rb, core/lib/spree
+solidus	harmless	0	same	

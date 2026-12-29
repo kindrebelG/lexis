@@ -1,0 +1,40 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "app/ and lib/",
+  "says": "use each other: 24 links from app/ to lib/, at least 8 back",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "lib/gem_cache_purger.rb",
+    "text": "uses `GemInfo` of app/models/gem_info.rb, as do 2 other files of lib/"
+   },
+   {
+    "line": 36,
+    "path": "lib/gemcutter/middleware/admin_auth.rb",
+    "text": "uses `ApplicationController` of app/controllers/application_controller.rb"
+   },
+   {
+    "line": 30,
+    "path": "lib/shoryuken/sqs_worker.rb",
+    "text": "uses `FastlyLogProcessorJob` of app/jobs/fastly_log_processor_job.rb"
+   }
+  ],
+  "action": "lib/ takes only `ApplicationController`, `FastlyLogProcessorJob`, `FastlyPurgeJob`, `GemInfo`, `GitHubUser`, `UserAgentInfo` from app/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 1,
+  "kind": "against-the-grain",
+  "subject": "config/",
+  "says": "is used by app/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 16,
+    "path": "config/initializers/flipper.rb",
+    "text": "uses `FeatureFlagActor` of app/models/feature_flag_actor.rb"
+   }
+  ],
+  "action": "Hand these to config/ from outside, or move what it takes below both."
+ }
+]

@@ -1,0 +1,1783 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/cli/ and quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/",
+  "says": "use each other: 25 links from quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/cli/ to quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/, at least 20 back",
+  "exhibits": [
+   {
+    "line": 18,
+    "path": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/CachingPropertyMappers.java",
+    "text": "uses `PropertyException` of quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/cli/PropertyException.java, as do 9 other files of quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/"
+   },
+   {
+    "line": 39,
+    "path": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/PersistedConfigSource.java",
+    "text": "uses `Picocli` of quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/cli/Picocli.java, as do 6 other files of quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/"
+   },
+   {
+    "line": 41,
+    "path": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/mappers/PropertyMapper.java",
+    "text": "uses `ShortErrorMessageHandler` of quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/cli/ShortErrorMessageHandler.java"
+   }
+  ],
+  "action": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/ takes only `Build`, `Main`, `Picocli`, `PropertyException`, `ShortErrorMessageHandler` from quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/cli/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "js/apps/admin-ui/src/identity-providers/add/ and js/apps/admin-ui/src/identity-providers/routes/",
+  "says": "use each other: 18 links from js/apps/admin-ui/src/identity-providers/add/ to js/apps/admin-ui/src/identity-providers/routes/, at least 13 back",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "js/apps/admin-ui/src/identity-providers/routes/AddMapper.tsx",
+    "text": "uses `AddMapper` of js/apps/admin-ui/src/identity-providers/add/AddMapper.tsx, as does 1 other file of js/apps/admin-ui/src/identity-providers/routes/"
+   },
+   {
+    "line": 8,
+    "path": "js/apps/admin-ui/src/identity-providers/routes/IdentityProviderKeycloakOidc.tsx",
+    "text": "uses `AddOpenIdConnect` of js/apps/admin-ui/src/identity-providers/add/AddOpenIdConnect.tsx, as does 1 other file of js/apps/admin-ui/src/identity-providers/routes/"
+   },
+   {
+    "line": 8,
+    "path": "js/apps/admin-ui/src/identity-providers/routes/IdentityProviderDefaultTrust.tsx",
+    "text": "uses `AddDefaultTrust` of js/apps/admin-ui/src/identity-providers/add/AddDefaultTrust.tsx"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "services/src/main/java/org/keycloak/broker/ and services/src/main/java/org/keycloak/protocol/",
+  "says": "use each other: 29 links from services/src/main/java/org/keycloak/broker/ to services/src/main/java/org/keycloak/protocol/, at least 8 back",
+  "exhibits": [
+   {
+    "line": 36,
+    "path": "services/src/main/java/org/keycloak/protocol/ProtocolMapperUtils.java",
+    "text": "uses `OIDCIdentityProvider` of services/src/main/java/org/keycloak/broker/oidc/OIDCIdentityProvider.java, as do 2 other files of services/src/main/java/org/keycloak/protocol/"
+   },
+   {
+    "line": 43,
+    "path": "services/src/main/java/org/keycloak/protocol/saml/SamlProtocol.java",
+    "text": "uses `SAMLDataMarshaller` of services/src/main/java/org/keycloak/broker/saml/SAMLDataMarshaller.java, as does 1 other file of services/src/main/java/org/keycloak/protocol/"
+   },
+   {
+    "line": 35,
+    "path": "services/src/main/java/org/keycloak/protocol/ProtocolMapperUtils.java",
+    "text": "uses `AbstractOAuth2IdentityProvider` of services/src/main/java/org/keycloak/broker/oidc/AbstractOAuth2IdentityProvider.java"
+   }
+  ],
+  "action": "services/src/main/java/org/keycloak/protocol/ takes only `AbstractOAuth2IdentityProvider`, `OIDCIdentityProvider`, `OIDCIdentityProviderConfig`, `SAMLDataMarshaller`, `TrustMaterialResolver` from services/src/main/java/org/keycloak/broker/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 3,
+  "kind": "entangled",
+  "subject": "server-spi-private/src/main/java/org/keycloak/authorization/ and server-spi-private/src/main/java/org/keycloak/models/",
+  "says": "use each other: 25 links from server-spi-private/src/main/java/org/keycloak/models/ to server-spi-private/src/main/java/org/keycloak/authorization/, at least 7 back",
+  "exhibits": [
+   {
+    "line": 67,
+    "path": "server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java",
+    "text": "uses `ModelToRepresentation` of server-spi-private/src/main/java/org/keycloak/models/utils/ModelToRepresentation.java, as does 1 other file of server-spi-private/src/main/java/org/keycloak/authorization/"
+   },
+   {
+    "line": 48,
+    "path": "server-spi-private/src/main/java/org/keycloak/authorization/AuthorizationProvider.java",
+    "text": "uses `RepresentationToModel` of server-spi-private/src/main/java/org/keycloak/models/utils/RepresentationToModel.java, as does 1 other file of server-spi-private/src/main/java/org/keycloak/authorization/"
+   },
+   {
+    "line": 55,
+    "path": "server-spi-private/src/main/java/org/keycloak/authorization/fgap/AdminPermissionsSchema.java",
+    "text": "uses `Constants` of server-spi-private/src/main/java/org/keycloak/models/Constants.java"
+   }
+  ],
+  "action": "server-spi-private/src/main/java/org/keycloak/authorization/ takes only `CachedStoreFactoryProvider`, `Constants`, `KeycloakModelUtils`, `ModelToRepresentation`, `RepresentationToModel` from server-spi-private/src/main/java/org/keycloak/models/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 4,
+  "kind": "entangled",
+  "subject": "services/src/main/java/org/keycloak/protocol/oid4vc/ and services/src/main/java/org/keycloak/protocol/oidc/",
+  "says": "use each other: 11 links from services/src/main/java/org/keycloak/protocol/oidc/ to services/src/main/java/org/keycloak/protocol/oid4vc/, at least 7 back",
+  "exhibits": [
+   {
+    "line": 59,
+    "path": "services/src/main/java/org/keycloak/protocol/oid4vc/OID4VCLoginProtocolFactory.java",
+    "text": "uses `OIDCLoginProtocolFactory` of services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolFactory.java"
+   },
+   {
+    "line": 116,
+    "path": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java",
+    "text": "uses `AccessTokenContext`, `SessionType` of services/src/main/java/org/keycloak/protocol/oidc/encode/AccessTokenContext.java"
+   },
+   {
+    "line": 117,
+    "path": "services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerEndpoint.java",
+    "text": "uses `TokenContextEncoderProvider` of services/src/main/java/org/keycloak/protocol/oidc/encode/TokenContextEncoderProvider.java"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 5,
+  "kind": "entangled",
+  "subject": "common/src/main/java/org/keycloak/common/crypto/ and common/src/main/java/org/keycloak/common/util/",
+  "says": "use each other: 6 links from common/src/main/java/org/keycloak/common/crypto/ to common/src/main/java/org/keycloak/common/util/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 23,
+    "path": "common/src/main/java/org/keycloak/common/util/BouncyIntegration.java",
+    "text": "uses `CryptoIntegration` of common/src/main/java/org/keycloak/common/crypto/CryptoIntegration.java, as do 5 other files of common/src/main/java/org/keycloak/common/util/"
+   }
+  ],
+  "action": "Consider common/src/main/java/org/keycloak/common/crypto/CryptoIntegration.java for common/src/main/java/org/keycloak/common/util/: nothing in common/src/main/java/org/keycloak/common/util/ would use common/src/main/java/org/keycloak/common/crypto/ any more. Tried on the links only."
+ },
+ {
+  "id": 6,
+  "kind": "entangled",
+  "subject": "model/ and quarkus/",
+  "says": "use each other: 22 links from quarkus/ to model/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 32,
+    "path": "model/infinispan/src/main/java/org/keycloak/spi/infinispan/impl/embedded/CacheConfigurator.java",
+    "text": "uses `OptionsUtil` of quarkus/config-api/src/main/java/org/keycloak/config/OptionsUtil.java, as does 1 other file of model/"
+   },
+   {
+    "line": 31,
+    "path": "model/infinispan/src/main/java/org/keycloak/spi/infinispan/impl/embedded/CacheConfigurator.java",
+    "text": "uses `CachingOptions` of quarkus/config-api/src/main/java/org/keycloak/config/CachingOptions.java"
+   },
+   {
+    "line": 26,
+    "path": "model/jpa/src/main/java/org/keycloak/connections/jpa/updater/liquibase/conn/DefaultLiquibaseConnectionProvider.java",
+    "text": "uses `DatabaseOptions` of quarkus/config-api/src/main/java/org/keycloak/config/DatabaseOptions.java"
+   }
+  ],
+  "action": "model/ takes only `CachingOptions`, `DatabaseOptions`, `HttpOptions`, `Option`, `OptionsUtil` from quarkus/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 7,
+  "kind": "entangled",
+  "subject": "model/infinispan/src/main/java/org/keycloak/connections/ and model/infinispan/src/main/java/org/keycloak/models/",
+  "says": "use each other: 11 links from model/infinispan/src/main/java/org/keycloak/models/ to model/infinispan/src/main/java/org/keycloak/connections/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 49,
+    "path": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProviderFactory.java",
+    "text": "uses `ClearCacheEvent` of model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/ClearCacheEvent.java"
+   },
+   {
+    "line": 50,
+    "path": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProviderFactory.java",
+    "text": "uses `RealmRemovedEvent` of model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/events/RealmRemovedEvent.java"
+   },
+   {
+    "line": 51,
+    "path": "model/infinispan/src/main/java/org/keycloak/connections/infinispan/DefaultInfinispanConnectionProviderFactory.java",
+    "text": "uses `RealmUpdatedEvent` of model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/events/RealmUpdatedEvent.java"
+   }
+  ],
+  "action": "Consider model/infinispan/src/main/java/org/keycloak/connections/infinispan/InfinispanConnectionProvider.java, model/infinispan/src/main/java/org/keycloak/connections/infinispan/NodeInfo.java for model/infinispan/src/main/java/org/keycloak/models/: 1 link from model/infinispan/src/main/java/org/keycloak/models/ to model/infinispan/src/main/java/org/keycloak/connections/ would be left. Tried on the links only."
+ },
+ {
+  "id": 8,
+  "kind": "entangled",
+  "subject": "services/src/main/java/org/keycloak/organization/ and services/src/main/java/org/keycloak/protocol/",
+  "says": "use each other: 17 links from services/src/main/java/org/keycloak/organization/ to services/src/main/java/org/keycloak/protocol/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 44,
+    "path": "services/src/main/java/org/keycloak/protocol/oidc/OIDCLoginProtocolFactory.java",
+    "text": "uses `OrganizationMembershipMapper` of services/src/main/java/org/keycloak/organization/protocol/mappers/oidc/OrganizationMembershipMapper.java, as does 1 other file of services/src/main/java/org/keycloak/protocol/"
+   },
+   {
+    "line": 93,
+    "path": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+    "text": "uses `OrganizationScope` of services/src/main/java/org/keycloak/organization/protocol/mappers/oidc/OrganizationScope.java, as does 1 other file of services/src/main/java/org/keycloak/protocol/"
+   },
+   {
+    "line": 94,
+    "path": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+    "text": "uses `Organizations` of services/src/main/java/org/keycloak/organization/utils/Organizations.java, as does 1 other file of services/src/main/java/org/keycloak/protocol/"
+   }
+  ],
+  "action": "services/src/main/java/org/keycloak/protocol/ takes only `OrganizationMembershipMapper`, `OrganizationScope`, `Organizations` from services/src/main/java/org/keycloak/organization/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 9,
+  "kind": "entangled",
+  "subject": "model/ and services/",
+  "says": "use each other: 7 links from model/ to services/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 48,
+    "path": "services/src/main/java/org/keycloak/services/resources/admin/fgap/MgmtPermissions.java",
+    "text": "uses `CacheRealmProvider` of model/storage-private/src/main/java/org/keycloak/models/cache/CacheRealmProvider.java"
+   },
+   {
+    "line": 45,
+    "path": "services/src/main/java/org/keycloak/authentication/authenticators/util/LoAUtil.java",
+    "text": "uses `CachedRealmModel` of model/storage-private/src/main/java/org/keycloak/models/cache/CachedRealmModel.java"
+   },
+   {
+    "line": 33,
+    "path": "services/src/main/java/org/keycloak/services/resources/KeycloakApplication.java",
+    "text": "uses `DBLockManager` of model/storage-private/src/main/java/org/keycloak/models/dblock/DBLockManager.java"
+   }
+  ],
+  "action": "services/ takes only `CacheRealmProvider`, `CachedRealmModel`, `DBLockManager`, `DBLockProvider`, `InMemoryUserAdapter`, `Namespace` from model/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 10,
+  "kind": "entangled",
+  "subject": "core/src/main/java/org/keycloak/representations/ and core/src/main/java/org/keycloak/util/",
+  "says": "use each other: 6 links from core/src/main/java/org/keycloak/representations/ to core/src/main/java/org/keycloak/util/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 37,
+    "path": "core/src/main/java/org/keycloak/util/TokenUtil.java",
+    "text": "uses `Access`, `AccessToken` of core/src/main/java/org/keycloak/representations/AccessToken.java"
+   },
+   {
+    "line": 6,
+    "path": "core/src/main/java/org/keycloak/util/AuthorizationDetailsParser.java",
+    "text": "uses `AuthorizationDetailsJSONRepresentation` of core/src/main/java/org/keycloak/representations/AuthorizationDetailsJSONRepresentation.java"
+   },
+   {
+    "line": 38,
+    "path": "core/src/main/java/org/keycloak/util/TokenUtil.java",
+    "text": "uses `JsonWebToken` of core/src/main/java/org/keycloak/representations/JsonWebToken.java"
+   }
+  ],
+  "action": "core/src/main/java/org/keycloak/util/ takes only `Access`, `AccessToken`, `AuthorizationDetailsJSONRepresentation`, `JsonWebToken`, `RefreshToken` from core/src/main/java/org/keycloak/representations/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 11,
+  "kind": "entangled",
+  "subject": "saml-core/src/main/java/org/keycloak/saml/processing/core/parsers/ and saml-core/src/main/java/org/keycloak/saml/processing/core/saml/",
+  "says": "use each other: 13 links from saml-core/src/main/java/org/keycloak/saml/processing/core/parsers/ to saml-core/src/main/java/org/keycloak/saml/processing/core/saml/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 62,
+    "path": "saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/util/AssertionUtil.java",
+    "text": "uses `SAMLParser` of saml-core/src/main/java/org/keycloak/saml/processing/core/parsers/saml/SAMLParser.java, as does 1 other file of saml-core/src/main/java/org/keycloak/saml/processing/core/saml/"
+   },
+   {
+    "line": 48,
+    "path": "saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/writers/SAMLAssertionWriter.java",
+    "text": "uses `SAMLAssertionQNames` of saml-core/src/main/java/org/keycloak/saml/processing/core/parsers/saml/assertion/SAMLAssertionQNames.java"
+   },
+   {
+    "line": 63,
+    "path": "saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/util/AssertionUtil.java",
+    "text": "uses `SAMLParserUtil` of saml-core/src/main/java/org/keycloak/saml/processing/core/parsers/util/SAMLParserUtil.java"
+   }
+  ],
+  "action": "Consider saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v1/SAML11Constants.java, saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/util/XMLTimeUtil.java for saml-core/src/main/java/org/keycloak/saml/processing/core/parsers/: nothing in saml-core/src/main/java/org/keycloak/saml/processing/core/parsers/ would use saml-core/src/main/java/org/keycloak/saml/processing/core/saml/ any more. Tried on the links only."
+ },
+ {
+  "id": 12,
+  "kind": "entangled",
+  "subject": "server-spi-private/src/main/java/org/keycloak/broker/ and server-spi-private/src/main/java/org/keycloak/models/",
+  "says": "use each other: 8 links from server-spi-private/src/main/java/org/keycloak/models/ to server-spi-private/src/main/java/org/keycloak/broker/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 24,
+    "path": "server-spi-private/src/main/java/org/keycloak/broker/provider/mappersync/RoleConfigPropertyByClientIdSynchronizer.java",
+    "text": "uses `KeycloakModelUtils` of server-spi-private/src/main/java/org/keycloak/models/utils/KeycloakModelUtils.java, as does 1 other file of server-spi-private/src/main/java/org/keycloak/broker/"
+   },
+   {
+    "line": 24,
+    "path": "server-spi-private/src/main/java/org/keycloak/broker/provider/AbstractIdentityProviderMapper.java",
+    "text": "uses `AdminRoles` of server-spi-private/src/main/java/org/keycloak/models/AdminRoles.java"
+   },
+   {
+    "line": 28,
+    "path": "server-spi-private/src/main/java/org/keycloak/broker/provider/BrokeredIdentityContext.java",
+    "text": "uses `Constants` of server-spi-private/src/main/java/org/keycloak/models/Constants.java"
+   }
+  ],
+  "action": "server-spi-private/src/main/java/org/keycloak/broker/ takes only `AdminRoles`, `Constants`, `KeycloakModelUtils` from server-spi-private/src/main/java/org/keycloak/models/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 13,
+  "kind": "against-the-grain",
+  "subject": "model/storage-private/src/main/java/org/keycloak/migration/",
+  "says": "is used by model/storage-private/src/main/java/org/keycloak/storage/ (53 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 24,
+    "path": "model/storage-private/src/main/java/org/keycloak/migration/MigrationModelManager.java",
+    "text": "uses `DefaultDatastoreProvider` of model/storage-private/src/main/java/org/keycloak/storage/datastore/DefaultDatastoreProvider.java"
+   }
+  ],
+  "action": "Hand these to model/storage-private/src/main/java/org/keycloak/migration/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 14,
+  "kind": "against-the-grain",
+  "subject": "js/apps/admin-ui/src/components/",
+  "says": "is used by js/apps/admin-ui/src/realm-settings/ (91 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "js/apps/admin-ui/src/components/dynamic/UserProfileAttributeListComponent.tsx",
+    "text": "uses `KeySelect` of js/apps/admin-ui/src/realm-settings/user-profile/attribute/KeySelect.tsx"
+   },
+   {
+    "line": 10,
+    "path": "js/apps/admin-ui/src/components/roles-list/RolesList.tsx",
+    "text": "uses `toRealmSettings` of js/apps/admin-ui/src/realm-settings/routes/RealmSettings.tsx"
+   }
+  ],
+  "action": "Hand these to js/apps/admin-ui/src/components/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 15,
+  "kind": "against-the-grain",
+  "subject": "saml-core/src/main/java/org/keycloak/saml/common/",
+  "says": "is used by saml-core/src/main/java/org/keycloak/saml/processing/ (128 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 59,
+    "path": "saml-core/src/main/java/org/keycloak/saml/common/util/StaxParserUtil.java",
+    "text": "uses `HasQName` of saml-core/src/main/java/org/keycloak/saml/processing/core/parsers/util/HasQName.java"
+   },
+   {
+    "line": 60,
+    "path": "saml-core/src/main/java/org/keycloak/saml/common/util/StaxParserUtil.java",
+    "text": "uses `XMLTimeUtil` of saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/util/XMLTimeUtil.java"
+   },
+   {
+    "line": 55,
+    "path": "saml-core/src/main/java/org/keycloak/saml/common/util/TransformerUtil.java",
+    "text": "uses `FixXMLConstants` of saml-core/src/main/java/org/keycloak/saml/processing/core/util/FixXMLConstants.java"
+   }
+  ],
+  "action": "Move saml-core/src/main/java/org/keycloak/saml/processing/core/parsers/util/HasQName.java, saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/util/XMLTimeUtil.java, saml-core/src/main/java/org/keycloak/saml/processing/core/util/FixXMLConstants.java out of saml-core/src/main/java/org/keycloak/saml/processing/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 16,
+  "kind": "against-the-grain",
+  "subject": "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/changes/",
+  "says": "is used by model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/remote/ (22 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 38,
+    "path": "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/changes/remote/updater/client/AuthenticatedClientSessionUpdater.java",
+    "text": "uses `ClientSessionChangeLogTransaction` of model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/remote/transaction/ClientSessionChangeLogTransaction.java"
+   }
+  ],
+  "action": "Hand these to model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/changes/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 17,
+  "kind": "against-the-grain",
+  "subject": "core/src/main/java/org/keycloak/jose/",
+  "says": "is used by core/src/main/java/org/keycloak/util/ (16 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "core/src/main/java/org/keycloak/jose/JOSEParser.java",
+    "text": "uses `JsonSerialization` of core/src/main/java/org/keycloak/util/JsonSerialization.java"
+   }
+  ],
+  "action": "Move core/src/main/java/org/keycloak/util/JsonSerialization.java out of core/src/main/java/org/keycloak/util/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 18,
+  "kind": "against-the-grain",
+  "subject": "core/src/main/java/org/keycloak/crypto/",
+  "says": "is used by core/src/main/java/org/keycloak/jose/ (15 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 42,
+    "path": "core/src/main/java/org/keycloak/crypto/X509CertificateChainValidator.java",
+    "text": "uses `JWKBuilder` of core/src/main/java/org/keycloak/jose/jwk/JWKBuilder.java"
+   }
+  ],
+  "action": "Hand these to core/src/main/java/org/keycloak/crypto/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 19,
+  "kind": "against-the-grain",
+  "subject": "services/",
+  "says": "is used by quarkus/ (28 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 25,
+    "path": "services/src/main/java/org/keycloak/credential/PasswordCredentialProviderFactory.java",
+    "text": "uses `MetricsOptions` of quarkus/config-api/src/main/java/org/keycloak/config/MetricsOptions.java"
+   },
+   {
+    "line": 22,
+    "path": "services/src/main/java/org/keycloak/services/managers/ApplianceBootstrap.java",
+    "text": "uses `BootstrapAdminOptions` of quarkus/config-api/src/main/java/org/keycloak/config/BootstrapAdminOptions.java"
+   }
+  ],
+  "action": "Hand these to services/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 20,
+  "kind": "against-the-grain",
+  "subject": "test-framework/ui/src/main/java/org/keycloak/testframework/ui/webdriver/",
+  "says": "is used by test-framework/ui/src/main/java/org/keycloak/testframework/ui/page/ (33 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "test-framework/ui/src/main/java/org/keycloak/testframework/ui/webdriver/NavigateUtils.java",
+    "text": "uses `AbstractPage` of test-framework/ui/src/main/java/org/keycloak/testframework/ui/page/AbstractPage.java"
+   },
+   {
+    "line": 5,
+    "path": "test-framework/ui/src/main/java/org/keycloak/testframework/ui/webdriver/PageUtils.java",
+    "text": "uses `AbstractPage` of test-framework/ui/src/main/java/org/keycloak/testframework/ui/page/AbstractPage.java"
+   },
+   {
+    "line": 7,
+    "path": "test-framework/ui/src/main/java/org/keycloak/testframework/ui/webdriver/WaitUtils.java",
+    "text": "uses `AbstractPage` of test-framework/ui/src/main/java/org/keycloak/testframework/ui/page/AbstractPage.java"
+   }
+  ],
+  "action": "Move only `AbstractPage` below both: the rest of test-framework/ui/src/main/java/org/keycloak/testframework/ui/page/AbstractPage.java is used where it is."
+ },
+ {
+  "id": 21,
+  "kind": "against-the-grain",
+  "subject": "saml-core/src/main/java/org/keycloak/saml/processing/core/",
+  "says": "is used by saml-core/src/main/java/org/keycloak/saml/processing/api/ (21 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 61,
+    "path": "saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/util/AssertionUtil.java",
+    "text": "uses `SAML2Signature` of saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/sig/SAML2Signature.java"
+   },
+   {
+    "line": 40,
+    "path": "saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/util/SAMLMetadataUtil.java",
+    "text": "uses `SAML2Signature` of saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/sig/SAML2Signature.java"
+   }
+  ],
+  "action": "Move saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/sig/SAML2Signature.java out of saml-core/src/main/java/org/keycloak/saml/processing/api/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 22,
+  "kind": "against-the-grain",
+  "subject": "services/src/main/java/org/keycloak/protocol/oid4vc/model/",
+  "says": "is used by services/src/main/java/org/keycloak/protocol/oid4vc/issuance/ (63 links), but reaches back into it in at least 6 places",
+  "exhibits": [
+   {
+    "line": 25,
+    "path": "services/src/main/java/org/keycloak/protocol/oid4vc/model/Claim.java",
+    "text": "uses `OID4VCMapper` of services/src/main/java/org/keycloak/protocol/oid4vc/issuance/mappers/OID4VCMapper.java"
+   },
+   {
+    "line": 27,
+    "path": "services/src/main/java/org/keycloak/protocol/oid4vc/model/CredentialBuildConfig.java",
+    "text": "uses `OID4VCIssuerWellKnownProvider` of services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerWellKnownProvider.java"
+   },
+   {
+    "line": 6,
+    "path": "services/src/main/java/org/keycloak/protocol/oid4vc/model/PreAuthCodeCtx.java",
+    "text": "uses `CredentialOfferState` of services/src/main/java/org/keycloak/protocol/oid4vc/issuance/credentialoffer/CredentialOfferState.java"
+   },
+   {
+    "line": 26,
+    "path": "services/src/main/java/org/keycloak/protocol/oid4vc/model/ProofTypesSupported.java",
+    "text": "uses `ProofValidator` of services/src/main/java/org/keycloak/protocol/oid4vc/issuance/keybinding/ProofValidator.java"
+   },
+   {
+    "line": 30,
+    "path": "services/src/main/java/org/keycloak/protocol/oid4vc/model/SupportedCredentialConfiguration.java",
+    "text": "uses `CredentialBuilder` of services/src/main/java/org/keycloak/protocol/oid4vc/issuance/credentialbuilder/CredentialBuilder.java"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "1 more"
+   }
+  ],
+  "action": "Hand these to services/src/main/java/org/keycloak/protocol/oid4vc/model/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 23,
+  "kind": "against-the-grain",
+  "subject": "js/apps/admin-ui/src/components/",
+  "says": "is used by js/apps/admin-ui/src/groups/ (10 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "js/apps/admin-ui/src/components/bread-crumb/GroupBreadCrumbs.tsx",
+    "text": "uses `useSubGroups` of js/apps/admin-ui/src/groups/SubGroupsContext.tsx"
+   }
+  ],
+  "action": "Move only `useSubGroups` below both: the rest of js/apps/admin-ui/src/groups/SubGroupsContext.tsx is used where it is."
+ },
+ {
+  "id": 24,
+  "kind": "against-the-grain",
+  "subject": "saml-core/src/main/java/org/keycloak/saml/processing/core/parsers/util/",
+  "says": "is used by saml-core/src/main/java/org/keycloak/saml/processing/core/parsers/saml/ (18 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 58,
+    "path": "saml-core/src/main/java/org/keycloak/saml/processing/core/parsers/util/SAML11ParserUtil.java",
+    "text": "uses `SAML11SubjectParser` of saml-core/src/main/java/org/keycloak/saml/processing/core/parsers/saml/SAML11SubjectParser.java"
+   },
+   {
+    "line": 27,
+    "path": "saml-core/src/main/java/org/keycloak/saml/processing/core/parsers/util/SAMLParserUtil.java",
+    "text": "uses `SAMLAssertionQNames` of saml-core/src/main/java/org/keycloak/saml/processing/core/parsers/saml/assertion/SAMLAssertionQNames.java"
+   }
+  ],
+  "action": "Hand these to saml-core/src/main/java/org/keycloak/saml/processing/core/parsers/util/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 25,
+  "kind": "against-the-grain",
+  "subject": "server-spi-private/src/main/java/org/keycloak/authentication/",
+  "says": "is used by server-spi-private/src/main/java/org/keycloak/utils/ (9 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 28,
+    "path": "server-spi-private/src/main/java/org/keycloak/authentication/RequiredActionProvider.java",
+    "text": "uses `RequiredActionHelper` of server-spi-private/src/main/java/org/keycloak/utils/RequiredActionHelper.java"
+   }
+  ],
+  "action": "Move server-spi-private/src/main/java/org/keycloak/utils/RequiredActionHelper.java out of server-spi-private/src/main/java/org/keycloak/utils/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 26,
+  "kind": "against-the-grain",
+  "subject": "federation/ldap/src/main/java/org/keycloak/storage/ldap/idm/",
+  "says": "is used by federation/ldap/src/main/java/org/keycloak/storage/ldap/mappers/ (34 links), but reaches back into it in at least 4 places",
+  "exhibits": [
+   {
+    "line": 45,
+    "path": "federation/ldap/src/main/java/org/keycloak/storage/ldap/idm/query/internal/LDAPQuery.java",
+    "text": "uses `LDAPMappersComparator` of federation/ldap/src/main/java/org/keycloak/storage/ldap/mappers/LDAPMappersComparator.java"
+   },
+   {
+    "line": 46,
+    "path": "federation/ldap/src/main/java/org/keycloak/storage/ldap/idm/query/internal/LDAPQuery.java",
+    "text": "uses `LDAPStorageMapper` of federation/ldap/src/main/java/org/keycloak/storage/ldap/mappers/LDAPStorageMapper.java"
+   },
+   {
+    "line": 64,
+    "path": "federation/ldap/src/main/java/org/keycloak/storage/ldap/idm/store/ldap/LDAPIdentityStore.java",
+    "text": "uses `LDAPOperationDecorator` of federation/ldap/src/main/java/org/keycloak/storage/ldap/mappers/LDAPOperationDecorator.java"
+   },
+   {
+    "line": 66,
+    "path": "federation/ldap/src/main/java/org/keycloak/storage/ldap/idm/store/ldap/LDAPOperationManager.java",
+    "text": "uses `LDAPOperationDecorator` of federation/ldap/src/main/java/org/keycloak/storage/ldap/mappers/LDAPOperationDecorator.java"
+   }
+  ],
+  "action": "Hand these to federation/ldap/src/main/java/org/keycloak/storage/ldap/idm/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 27,
+  "kind": "against-the-grain",
+  "subject": "services/src/main/java/org/keycloak/protocol/oidc/endpoints/",
+  "says": "is used by services/src/main/java/org/keycloak/protocol/oidc/par/ (8 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 40,
+    "path": "services/src/main/java/org/keycloak/protocol/oidc/endpoints/request/AuthorizationEndpointRequestParserProcessor.java",
+    "text": "uses `AuthzEndpointParParser` of services/src/main/java/org/keycloak/protocol/oidc/par/endpoints/request/AuthzEndpointParParser.java"
+   }
+  ],
+  "action": "Hand these to services/src/main/java/org/keycloak/protocol/oidc/endpoints/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 28,
+  "kind": "against-the-grain",
+  "subject": "core/src/main/java/org/keycloak/json/",
+  "says": "is used by core/src/main/java/org/keycloak/representations/ (21 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "core/src/main/java/org/keycloak/json/MultivaluedHashMapValue.java",
+    "text": "uses `MultivaluedHashMapValueDeserializer` of core/src/main/java/org/keycloak/representations/workflows/MultivaluedHashMapValueDeserializer.java"
+   },
+   {
+    "line": 9,
+    "path": "core/src/main/java/org/keycloak/json/MultivaluedHashMapValue.java",
+    "text": "uses `MultivaluedHashMapValueSerializer` of core/src/main/java/org/keycloak/representations/workflows/MultivaluedHashMapValueSerializer.java"
+   },
+   {
+    "line": 9,
+    "path": "core/src/main/java/org/keycloak/json/ResourceTypeMapDeserializer.java",
+    "text": "uses `ResourceType` of core/src/main/java/org/keycloak/representations/idm/authorization/ResourceType.java"
+   }
+  ],
+  "action": "Move core/src/main/java/org/keycloak/representations/idm/authorization/ResourceType.java, core/src/main/java/org/keycloak/representations/workflows/MultivaluedHashMapValueDeserializer.java, core/src/main/java/org/keycloak/representations/workflows/MultivaluedHashMapValueSerializer.java out of core/src/main/java/org/keycloak/representations/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 29,
+  "kind": "against-the-grain",
+  "subject": "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/config/",
+  "says": "is used by integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/util/ (7 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 30,
+    "path": "integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/config/FileConfigHandler.java",
+    "text": "uses `IoUtil` of integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/util/IoUtil.java"
+   }
+  ],
+  "action": "Move integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/util/IoUtil.java out of integration/client-cli/admin-cli/src/main/java/org/keycloak/client/cli/util/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 30,
+  "kind": "against-the-grain",
+  "subject": "js/apps/admin-ui/src/realm-settings/routes/",
+  "says": "is used by js/apps/admin-ui/src/realm-settings/keys/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 23,
+    "path": "js/apps/admin-ui/src/realm-settings/routes/KeyProvider.tsx",
+    "text": "uses `KeyProviderForm` of js/apps/admin-ui/src/realm-settings/keys/key-providers/KeyProviderForm.tsx"
+   }
+  ],
+  "action": "Move js/apps/admin-ui/src/realm-settings/keys/key-providers/KeyProviderForm.tsx out of js/apps/admin-ui/src/realm-settings/keys/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 31,
+  "kind": "against-the-grain",
+  "subject": "server-spi-private/src/main/java/org/keycloak/protocol/",
+  "says": "is used by server-spi-private/src/main/java/org/keycloak/models/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 36,
+    "path": "server-spi-private/src/main/java/org/keycloak/protocol/oidc/grants/OAuth2GrantType.java",
+    "text": "uses `Constants` of server-spi-private/src/main/java/org/keycloak/models/Constants.java"
+   }
+  ],
+  "action": "Hand these to server-spi-private/src/main/java/org/keycloak/protocol/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 32,
+  "kind": "against-the-grain",
+  "subject": "services/src/main/java/org/keycloak/protocol/oid4vc/utils/",
+  "says": "is used by services/src/main/java/org/keycloak/protocol/oid4vc/issuance/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "services/src/main/java/org/keycloak/protocol/oid4vc/utils/OID4VCUtil.java",
+    "text": "uses `OID4VCIssuerWellKnownProvider` of services/src/main/java/org/keycloak/protocol/oid4vc/issuance/OID4VCIssuerWellKnownProvider.java"
+   }
+  ],
+  "action": "Hand these to services/src/main/java/org/keycloak/protocol/oid4vc/utils/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 33,
+  "kind": "against-the-grain",
+  "subject": "services/src/main/java/org/keycloak/protocol/oidc/endpoints/",
+  "says": "is used by services/src/main/java/org/keycloak/protocol/oidc/grants/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 54,
+    "path": "services/src/main/java/org/keycloak/protocol/oidc/endpoints/AuthorizationEndpoint.java",
+    "text": "uses `DeviceEndpoint` of services/src/main/java/org/keycloak/protocol/oidc/grants/device/endpoints/DeviceEndpoint.java"
+   }
+  ],
+  "action": "Hand these to services/src/main/java/org/keycloak/protocol/oidc/endpoints/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 34,
+  "kind": "hub",
+  "subject": "services/src/main/java/org/keycloak/services/",
+  "says": "goes both ways with 17 directories beside it: 586 links in, 314 out",
+  "exhibits": [
+   {
+    "line": 22,
+    "path": "services/src/main/java/org/keycloak/services/messages/Messages.java",
+    "text": "`Messages` is taken by 8 of them"
+   },
+   {
+    "line": 42,
+    "path": "services/src/main/java/org/keycloak/services/Urls.java",
+    "text": "`Urls` is taken by 7 of them"
+   },
+   {
+    "line": 143,
+    "path": "services/src/main/java/org/keycloak/services/managers/AuthenticationManager.java",
+    "text": "`AuthenticationManager` is taken by 6 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "services/src/main/java/org/keycloak/theme/ reaches at least `computeIfAbsent` through `messages`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "services/src/main/java/org/keycloak/forms/ reaches at least `CONFIGURE_BACKUP_CODES`, `LINK_IDP`, `RESET_PASSWORD` through `messages`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "services/src/main/java/org/keycloak/organization/ reaches at least `EMAIL_VERIFICATION_PENDING`, `INVALID_USER`, `INVALID_USERNAME`, `STALE_INVITE_ORG_LINK` through `messages`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "services/src/main/java/org/keycloak/validation/ reaches at least `CLIENT_IDLE`, `CLIENT_IDLE_REMEMBERME`, `CLIENT_MAXLIFESPAN_REMEMBERME`, `CLIENT_MAXLIFE_SPAN` through `messages`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "services/src/main/java/org/keycloak/userprofile/ reaches at least `EMAIL_EXISTS`, `INVALID_EMAIL`, `MISSING_EMAIL`, `MISSING_USERNAME`, `READ_ONLY_USERNAME` and 1 more through `messages`"
+   }
+  ],
+  "action": "Nothing in it is taken by most of them. See whether what they take and what puts them together are two things that share services/src/main/java/org/keycloak/services/."
+ },
+ {
+  "id": 35,
+  "kind": "hub",
+  "subject": "server-spi/src/main/java/org/keycloak/models/",
+  "says": "goes both ways with 12 directories beside it: 74 links in, 71 out",
+  "exhibits": [
+   {
+    "line": 35,
+    "path": "server-spi/src/main/java/org/keycloak/models/RealmModel.java",
+    "text": "`RealmModel` is taken by 8 of them"
+   },
+   {
+    "line": 38,
+    "path": "server-spi/src/main/java/org/keycloak/models/KeycloakSession.java",
+    "text": "`KeycloakSession` is taken by 4 of them"
+   },
+   {
+    "line": 33,
+    "path": "server-spi/src/main/java/org/keycloak/models/UserModel.java",
+    "text": "`UserModel` is taken by 4 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `RealmModel`, and have server-spi/src/main/java/org/keycloak/models/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 36,
+  "kind": "hub",
+  "subject": "js/apps/admin-ui/src/clients/",
+  "says": "goes both ways with 7 directories beside it: 30 links in, 167 out",
+  "exhibits": [
+   {
+    "line": 38,
+    "path": "js/apps/admin-ui/src/clients/routes/Client.tsx",
+    "text": "`toClient` is taken by 4 of them"
+   },
+   {
+    "line": 10,
+    "path": "js/apps/admin-ui/src/clients/authorization/policy/Aggregate.tsx",
+    "text": "`Aggregate` is taken by 1 of them"
+   },
+   {
+    "line": 69,
+    "path": "js/apps/admin-ui/src/clients/authorization/Policies.tsx",
+    "text": "`AuthorizationPolicies` is taken by 1 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `toClient`, and have js/apps/admin-ui/src/clients/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 37,
+  "kind": "hub",
+  "subject": "js/apps/admin-ui/src/clients/routes/",
+  "says": "goes both ways with 7 directories beside it: 51 links in, 14 out",
+  "exhibits": [
+   {
+    "line": 38,
+    "path": "js/apps/admin-ui/src/clients/routes/Client.tsx",
+    "text": "`toClient` is taken by 3 of them"
+   },
+   {
+    "line": 32,
+    "path": "js/apps/admin-ui/src/clients/routes/Clients.tsx",
+    "text": "`toClients` is taken by 3 of them"
+   },
+   {
+    "line": 21,
+    "path": "js/apps/admin-ui/src/clients/routes/Client.tsx",
+    "text": "`ClientParams` is taken by 1 of them"
+   }
+  ],
+  "action": "Nothing in it is taken by most of them. See whether what they take and what puts them together are two things that share js/apps/admin-ui/src/clients/routes/."
+ },
+ {
+  "id": 38,
+  "kind": "hub",
+  "subject": "services/src/main/java/org/keycloak/authentication/",
+  "says": "goes both ways with 7 directories beside it: 81 links in, 63 out",
+  "exhibits": [
+   {
+    "line": 48,
+    "path": "services/src/main/java/org/keycloak/authentication/authenticators/browser/AbstractUsernameFormAuthenticator.java",
+    "text": "`AbstractUsernameFormAuthenticator` is taken by 3 of them"
+   },
+   {
+    "line": 91,
+    "path": "services/src/main/java/org/keycloak/authentication/AuthenticationProcessor.java",
+    "text": "`AuthenticationProcessor` is taken by 3 of them"
+   },
+   {
+    "line": 39,
+    "path": "services/src/main/java/org/keycloak/authentication/authenticators/broker/AbstractIdpAuthenticator.java",
+    "text": "`AbstractIdpAuthenticator` is taken by 2 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "services/src/main/java/org/keycloak/protocol/ reaches at least `ATTEMPTED_USERNAME` through `abstractusernameformauthenticator`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "services/src/main/java/org/keycloak/forms/ reaches at least `ATTEMPTED_USERNAME`, `USERNAME_HIDDEN` through `abstractusernameformauthenticator`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "services/src/main/java/org/keycloak/organization/ reaches at least `ATTEMPTED_USERNAME`, `USERNAME_HIDDEN` through `abstractusernameformauthenticator`"
+   }
+  ],
+  "action": "Nothing in it is taken by most of them. See whether what they take and what puts them together are two things that share services/src/main/java/org/keycloak/authentication/."
+ },
+ {
+  "id": 39,
+  "kind": "hub",
+  "subject": "js/apps/admin-ui/src/user/",
+  "says": "goes both ways with 6 directories beside it: 12 links in, 47 out",
+  "exhibits": [
+   {
+    "line": 37,
+    "path": "js/apps/admin-ui/src/user/routes/User.tsx",
+    "text": "`toUser` is taken by 6 of them"
+   },
+   {
+    "line": 1,
+    "path": "js/apps/admin-ui/src/user/details/SearchFilter.tsx",
+    "text": "`SearchFilter` is taken by 1 of them"
+   },
+   {
+    "line": 28,
+    "path": "js/apps/admin-ui/src/user/routes/User.tsx",
+    "text": "`UserRoute` is taken by 1 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `toUser`, and have js/apps/admin-ui/src/user/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 40,
+  "kind": "hub",
+  "subject": "services/src/main/java/org/keycloak/services/resources/",
+  "says": "goes both ways with 5 directories beside it: 21 links in, 114 out",
+  "exhibits": [
+   {
+    "line": 25,
+    "path": "services/src/main/java/org/keycloak/services/resources/admin/fgap/AdminPermissionEvaluator.java",
+    "text": "`AdminPermissionEvaluator` is taken by 2 of them"
+   },
+   {
+    "line": 37,
+    "path": "services/src/main/java/org/keycloak/services/resources/admin/fgap/AdminPermissions.java",
+    "text": "`AdminPermissions` is taken by 2 of them"
+   },
+   {
+    "line": 128,
+    "path": "services/src/main/java/org/keycloak/services/resources/LoginActionsService.java",
+    "text": "`LoginActionsService` is taken by 2 of them"
+   }
+  ],
+  "action": "Nothing in it is taken by most of them. See whether what they take and what puts them together are two things that share services/src/main/java/org/keycloak/services/resources/."
+ },
+ {
+  "id": 41,
+  "kind": "hub",
+  "subject": "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/stream/",
+  "says": "goes both ways with 5 directories beside it: 13 links in, 11 out",
+  "exhibits": [
+   {
+    "line": 26,
+    "path": "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/stream/StreamConfig.java",
+    "text": "`StreamConfig` is taken by 3 of them"
+   },
+   {
+    "line": 37,
+    "path": "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/stream/storage/client/ClientStreamStore.java",
+    "text": "`ClientStreamStore` is taken by 2 of them"
+   },
+   {
+    "line": 14,
+    "path": "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/stream/ManagedBy.java",
+    "text": "`ManagedBy` is taken by 1 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/event/ reaches at least `getSignatureAlgorithm`, `getUserSubjectFormat` through `streamconfig`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `StreamConfig`, and have ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/stream/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 42,
+  "kind": "hub",
+  "subject": "js/apps/admin-ui/src/events/",
+  "says": "goes both ways with 4 directories beside it: 4 links in, 4 out",
+  "exhibits": [
+   {
+    "line": 115,
+    "path": "js/apps/admin-ui/src/events/AdminEvents.tsx",
+    "text": "`AdminEvents` is taken by 4 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `AdminEvents`, and have js/apps/admin-ui/src/events/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 43,
+  "kind": "hub",
+  "subject": "model/infinispan/src/main/java/org/keycloak/marshalling/",
+  "says": "goes both ways with 4 directories beside it: 79 links in, 77 out",
+  "exhibits": [
+   {
+    "line": 51,
+    "path": "model/infinispan/src/main/java/org/keycloak/marshalling/Marshalling.java",
+    "text": "`Marshalling` is taken by 4 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "model/infinispan/src/main/java/org/keycloak/jgroups/ reaches at least `RELOAD_CERTIFICATE_FUNCTION` through `marshalling`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "model/infinispan/src/main/java/org/keycloak/keys/ reaches at least `PUBLIC_KEY_INVALIDATION_EVENT` through `marshalling`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "model/infinispan/src/main/java/org/keycloak/cluster/ reaches at least `CLOCK_SKEW_TIMESTAMP_SAMPLE`, `LOCK_ENTRY`, `LOCK_ENTRY_PREDICATE`, `WRAPPED_CLUSTER_EVENT` through `marshalling`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "model/infinispan/src/main/java/org/keycloak/models/ reaches at least `AUTHENTICATED_CLIENT_SESSION_ENTITY`, `AUTHENTICATED_CLIENT_SESSION_STORE`, `AUTHENTICATION_CLIENT_SESSION_KEY_SET_MAPPER`, `AUTHENTICATION_SESSION_ENTITY`, `CACHE_KEY_INVALIDATION_EVENT` and 63 more through `marshalling`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `Marshalling`, and have model/infinispan/src/main/java/org/keycloak/marshalling/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 44,
+  "kind": "written-twice",
+  "subject": "ClientAdapter",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 42,
+    "path": "model/infinispan/src/main/java/org/keycloak/models/cache/infinispan/ClientAdapter.java",
+    "text": "`CachedClient`, `CachedObject`, `ClientAdapter`, `ClientModel`, `ClientScopeModel`, `Collections` and 189 more"
+   },
+   {
+    "line": 51,
+    "path": "model/jpa/src/main/java/org/keycloak/models/jpa/ClientAdapter.java",
+    "text": "has also `ClientAttributeEntity`, `ClientEntity`, `ClientProtocolUpdatedEvent`, `ClientUpdatedEvent` and 59 more, lacks `CachedClient`, `CachedObject`, `IllegalStateException`, `LazyModel` and 18 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 45,
+  "kind": "written-twice",
+  "subject": "SubjectAltNameExtractorBCProvider",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 101,
+    "path": "crypto/default/src/main/java/org/keycloak/crypto/def/BCUserIdentityExtractorProvider.java",
+    "text": "`ASN1Encodable`, `ASN1InputStream`, `ASN1ObjectIdentifier`, `ASN1Sequence`, `ASN1TaggedObject`, `ASN1UTF8String` and 56 more"
+   },
+   {
+    "line": 99,
+    "path": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSUserIdentityExtractorProvider.java",
+    "text": "has also `getObject`, lacks `ASN1UTF8String`, `BERTags`, `CONTEXT_SPECIFIC`, `getBaseObject` and 1 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 46,
+  "kind": "written-twice",
+  "subject": "SecurityActions",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 25,
+    "path": "saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/response/SecurityActions.java",
+    "text": "`AccessController`, `Class`, `ClassLoader`, `ClassNotFoundException`, `PrivilegedAction`, `SecurityManager` and 19 more"
+   },
+   {
+    "line": 29,
+    "path": "saml-core/src/main/java/org/keycloak/saml/processing/api/saml/v2/request/SecurityActions.java",
+    "text": "has also `URL`, `clazzLoader`, `getResource`, `loadResource` and 2 more"
+   },
+   {
+    "line": 28,
+    "path": "saml-core/src/main/java/org/keycloak/saml/processing/core/saml/v2/factories/SecurityActions.java",
+    "text": "the same names"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 47,
+  "kind": "written-twice",
+  "subject": "X500NameRDNExtractorBCProvider",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 60,
+    "path": "crypto/default/src/main/java/org/keycloak/crypto/def/BCUserIdentityExtractorProvider.java",
+    "text": "`ASN1ObjectIdentifier`, `Arrays`, `AttributeTypeAndValue`, `BCStyle`, `Function`, `IETFUtils` and 39 more"
+   },
+   {
+    "line": 58,
+    "path": "crypto/fips1402/src/main/java/org/keycloak/crypto/fips/BCFIPSUserIdentityExtractorProvider.java",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 48,
+  "kind": "written-twice",
+  "subject": "ServicesUtils",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 36,
+    "path": "model/storage/src/main/java/org/keycloak/utils/ServicesUtils.java",
+    "text": "`Consumer`, `ExecutorService`, `ExecutorsProvider`, `Function`, `Future`, `InterruptedException` and 36 more"
+   },
+   {
+    "line": 37,
+    "path": "services/src/main/java/org/keycloak/utils/ServicesUtils.java",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 49,
+  "kind": "written-twice",
+  "subject": "LoginFailureEntity",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 34,
+    "path": "model/infinispan/src/main/java/org/keycloak/models/sessions/infinispan/entities/LoginFailureEntity.java",
+    "text": "`LoginFailureEntity`, `Object`, `Objects`, `ProtoFactory`, `ProtoField`, `SessionEntity` and 31 more"
+   },
+   {
+    "line": 58,
+    "path": "model/jpa/src/main/java/org/keycloak/loginfailures/jpa/LoginFailureEntity.java",
+    "text": "has also `Column`, `Id`, `hash`, `length` and 3 more, lacks `ProtoFactory`, `ProtoField`, `SessionEntity`, `clearFailures` and 2 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 50,
+  "kind": "written-twice",
+  "subject": "Key",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 84,
+    "path": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/RealmAttributeEntity.java",
+    "text": "`Key`, `Object`, `RealmEntity`, `Serializable`, `equals`, `getClass` and 10 more"
+   },
+   {
+    "line": 84,
+    "path": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/DefaultClientScopeRealmMappingEntity.java",
+    "text": "has also `DefaultClientScopeRealmMappingEntity`, `clientScopeId`, `getClientScopeId`, lacks `getName`, `name`, `user`"
+   },
+   {
+    "line": 95,
+    "path": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/RequiredCredentialEntity.java",
+    "text": "has also `getType`, `type`, lacks `getName`, `name`, `user`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 51,
+  "kind": "written-twice",
+  "subject": "PrincipalAuthenticationMechanismType",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 65,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/PrincipalAuthenticationMechanismType.java",
+    "text": "`ActivationPinType`, `ArrayList`, `BigInteger`, `ExtensionOnlyType`, `ExtensionType`, `PasswordType` and 26 more"
+   },
+   {
+    "line": 50,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/PrincipalAuthenticationMechanismType.java",
+    "text": "has also `ExtensionListType`, lacks `ArrayList`, `ExtensionType`, `XmlAttribute`, `XmlElement` and 3 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 52,
+  "kind": "written-twice",
+  "subject": "KeycloakLogger",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 30,
+    "path": "model/jpa/src/main/java/org/keycloak/connections/jpa/updater/liquibase/log/KeycloakLogger.java",
+    "text": "`AbstractLogger`, `Class`, `FINE`, `FINER`, `FINEST`, `INFO` and 23 more"
+   },
+   {
+    "line": 30,
+    "path": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/liquibase/KeycloakLogger.java",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 53,
+  "kind": "written-twice",
+  "subject": "LogTrimmer",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "misc/log/LogTrimmer.java",
+    "text": "`Matcher`, `Pattern`, `Scanner`, `StringBuilder`, `System`, `TEST_NAME_GROUP` and 21 more"
+   },
+   {
+    "line": 14,
+    "path": "testsuite/utils/src/main/java/org/keycloak/testsuite/LogTrimmer.java",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 54,
+  "kind": "written-twice",
+  "subject": "IdentificationType",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 62,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/IdentificationType.java",
+    "text": "`ArrayList`, `ExtensionOnlyType`, `ExtensionType`, `GoverningAgreementsType`, `NymType`, `PhysicalVerification` and 18 more"
+   },
+   {
+    "line": 47,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/IdentificationType.java",
+    "text": "has also `ExtensionListType`, lacks `ArrayList`, `ExtensionType`, `XmlAttribute`, `XmlElement` and 3 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 55,
+  "kind": "written-twice",
+  "subject": "PasswordType",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 64,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/PasswordType.java",
+    "text": "`AlphabetType`, `ArrayList`, `ExtensionType`, `Generation`, `LengthType`, `XmlAttribute` and 18 more"
+   },
+   {
+    "line": 44,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/PasswordType.java",
+    "text": "has also `ExtensionListType`, lacks `ArrayList`, `ExtensionType`, `XmlAttribute`, `XmlElement` and 4 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 56,
+  "kind": "written-twice",
+  "subject": "ActivationPinType",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 60,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/ActivationPinType.java",
+    "text": "`ActivationLimitType`, `AlphabetType`, `ArrayList`, `ExtensionType`, `Generation`, `LengthType` and 17 more"
+   },
+   {
+    "line": 45,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/ActivationPinType.java",
+    "text": "has also `ExtensionListType`, lacks `ArrayList`, `ExtensionType`, `XmlElement`, `extension` and 2 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 57,
+  "kind": "written-twice",
+  "subject": "PrivateKeyProtectionType",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 59,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/PrivateKeyProtectionType.java",
+    "text": "`ArrayList`, `ExtensionType`, `KeyActivationType`, `KeySharingType`, `KeyStorageType`, `XmlElement` and 13 more"
+   },
+   {
+    "line": 44,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/PrivateKeyProtectionType.java",
+    "text": "has also `ExtensionListType`, lacks `ArrayList`, `ExtensionType`, `XmlElement`, `extension` and 2 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 58,
+  "kind": "written-twice",
+  "subject": "ErrorListener",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "model/jpa/src/main/java/org/keycloak/models/workflow/expression/ErrorListener.java",
+    "text": "`ArrayList`, `BaseErrorListener`, `Object`, `RecognitionException`, `Recognizer`, `add` and 12 more"
+   },
+   {
+    "line": 15,
+    "path": "scim/core/src/main/java/org/keycloak/scim/filter/ErrorListener.java",
+    "text": "lacks `error`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 59,
+  "kind": "written-twice",
+  "subject": "TimeSyncTokenType",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 55,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/TimeSyncTokenType.java",
+    "text": "`BigInteger`, `BooleanType`, `DeviceTypeType`, `XmlAttribute`, `deviceInHand`, `deviceType` and 10 more"
+   },
+   {
+    "line": 43,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/TimeSyncTokenType.java",
+    "text": "has also `Boolean`, `FALSE`, lacks `BooleanType`, `XmlAttribute`, `name`, `required`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 60,
+  "kind": "written-twice",
+  "subject": "ActivationLimitType",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 56,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/ActivationLimitType.java",
+    "text": "`ActivationLimitDurationType`, `ActivationLimitSessionType`, `ActivationLimitUsagesType`, `XmlElement`, `activationLimitDuration`, `activationLimitSession` and 9 more"
+   },
+   {
+    "line": 41,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/ActivationLimitType.java",
+    "text": "lacks `XmlElement`, `name`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 61,
+  "kind": "written-twice",
+  "subject": "OperationalProtectionType",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 58,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/OperationalProtectionType.java",
+    "text": "`ArrayList`, `ExtensionOnlyType`, `ExtensionType`, `SecurityAuditType`, `XmlElement`, `deactivationCallCenter` and 9 more"
+   },
+   {
+    "line": 44,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/OperationalProtectionType.java",
+    "text": "has also `ExtensionListType`, lacks `ArrayList`, `ExtensionType`, `XmlElement`, `extension` and 2 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 62,
+  "kind": "written-twice",
+  "subject": "SecretKeyProtectionType",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 58,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/SecretKeyProtectionType.java",
+    "text": "`ArrayList`, `ExtensionType`, `KeyActivationType`, `KeyStorageType`, `XmlElement`, `extension` and 9 more"
+   },
+   {
+    "line": 43,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/SecretKeyProtectionType.java",
+    "text": "has also `ExtensionListType`, lacks `ArrayList`, `ExtensionType`, `XmlElement`, `extension` and 2 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 63,
+  "kind": "written-twice",
+  "subject": "TechnicalProtectionBaseType",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 60,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/TechnicalProtectionBaseType.java",
+    "text": "`ArrayList`, `ExtensionType`, `PrivateKeyProtectionType`, `SecretKeyProtectionType`, `XmlElement`, `extension` and 9 more"
+   },
+   {
+    "line": 44,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/TechnicalProtectionBaseType.java",
+    "text": "has also `ExtensionListType`, lacks `ArrayList`, `ExtensionType`, `XmlElement`, `extension` and 2 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 64,
+  "kind": "written-twice",
+  "subject": "MediumType",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 53,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/MediumType.java",
+    "text": "`IllegalArgumentException`, `MEMORY`, `MOBILE_AUTH_CARD`, `MOBILE_DEVICE`, `MediumType`, `SMARTCARD` and 8 more"
+   },
+   {
+    "line": 40,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/MediumType.java",
+    "text": "lacks `XmlEnumValue`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 65,
+  "kind": "written-twice",
+  "subject": "AlphabetType",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 53,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/AlphabetType.java",
+    "text": "`XmlAttribute`, `_case`, `excludedChars`, `getCase`, `getExcludedChars`, `getRequiredChars` and 7 more"
+   },
+   {
+    "line": 39,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/AlphabetType.java",
+    "text": "lacks `XmlAttribute`, `name`, `required`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 66,
+  "kind": "written-twice",
+  "subject": "AddSubjectRequest",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "ssf/core/src/main/java/org/keycloak/ssf/stream/AddSubjectRequest.java",
+    "text": "`Boolean`, `JsonProperty`, `SubjectId`, `getStreamId`, `getSubject`, `getVerified` and 6 more"
+   },
+   {
+    "line": 11,
+    "path": "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/resources/AddSubjectRequest.java",
+    "text": "has also `JsonDeserialize`, `SubjectIdJsonDeserializer`, `using`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 67,
+  "kind": "written-twice",
+  "subject": "NymType",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 51,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/NymType.java",
+    "text": "`ANONYMITY`, `IllegalArgumentException`, `NymType`, `PSEUDONYMITY`, `VERINYMITY`, `XmlEnumValue` and 6 more"
+   },
+   {
+    "line": 38,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/NymType.java",
+    "text": "lacks `XmlEnumValue`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 68,
+  "kind": "written-twice",
+  "subject": "AdapterHttpClientConfig",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 27,
+    "path": "adapters/saml/core/src/main/java/org/keycloak/adapters/cloned/AdapterHttpClientConfig.java",
+    "text": "`getClientKeystore`, `getClientKeystorePassword`, `getConnectionPoolSize`, `getConnectionTTL`, `getConnectionTimeout`, `getProxyUrl` and 5 more"
+   },
+   {
+    "line": 27,
+    "path": "core/src/main/java/org/keycloak/representations/adapters/config/AdapterHttpClientConfig.java",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 69,
+  "kind": "written-twice",
+  "subject": "DeviceTypeType",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 50,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/DeviceTypeType.java",
+    "text": "`DeviceTypeType`, `HARDWARE`, `IllegalArgumentException`, `SOFTWARE`, `XmlEnumValue`, `c` and 5 more"
+   },
+   {
+    "line": 37,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/DeviceTypeType.java",
+    "text": "lacks `XmlEnumValue`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 70,
+  "kind": "written-twice",
+  "subject": "LengthType",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 56,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/LengthType.java",
+    "text": "`BigInteger`, `XmlAttribute`, `getMax`, `getMin`, `max`, `min` and 4 more"
+   },
+   {
+    "line": 40,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/LengthType.java",
+    "text": "lacks `XmlAttribute`, `required`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 71,
+  "kind": "written-twice",
+  "subject": "UserProfileAttributeMetadata",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 79,
+    "path": "js/apps/account-ui/src/api/representations.ts",
+    "text": "`annotations`, `defaultValue`, `displayName`, `index`, `multivalued`, `name` and 3 more"
+   },
+   {
+    "line": 38,
+    "path": "js/libs/keycloak-admin-client/src/defs/userProfileMetadata.ts",
+    "text": "has also `group`, lacks `index`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 72,
+  "kind": "written-twice",
+  "subject": "KeycloakLogService",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 28,
+    "path": "model/jpa/src/main/java/org/keycloak/connections/jpa/updater/liquibase/log/KeycloakLogService.java",
+    "text": "`AbstractLogService`, `Class`, `KeycloakLogger`, `Logger`, `PRIORITY_DEFAULT`, `clazz` and 2 more"
+   },
+   {
+    "line": 28,
+    "path": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/storage/database/liquibase/KeycloakLogService.java",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 73,
+  "kind": "written-twice",
+  "subject": "LocalizedMessage",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 26,
+    "path": "core/src/main/java/org/keycloak/representations/account/LocalizedMessage.java",
+    "text": "`JsonCreator`, `JsonProperty`, `LocalizedMessage`, `getKey`, `getParameters`, `key` and 2 more"
+   },
+   {
+    "line": 73,
+    "path": "server-spi/src/main/java/org/keycloak/credential/CredentialMetadata.java",
+    "text": "has also `Object`, lacks `JsonCreator`, `JsonProperty`, `length`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 74,
+  "kind": "written-twice",
+  "subject": "PassthroughTrustManager",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 90,
+    "path": "adapters/saml/core/src/main/java/org/keycloak/adapters/cloned/HttpClientBuilder.java",
+    "text": "`CertificateException`, `X509Certificate`, `X509TrustManager`, `authType`, `chain`, `checkClientTrusted` and 2 more"
+   },
+   {
+    "line": 60,
+    "path": "services/src/main/java/org/keycloak/connections/httpclient/HttpClientBuilder.java",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 75,
+  "kind": "written-twice",
+  "subject": "RemoveSubjectRequest",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "ssf/core/src/main/java/org/keycloak/ssf/stream/RemoveSubjectRequest.java",
+    "text": "`JsonProperty`, `SubjectId`, `getStreamId`, `getSubject`, `setStreamId`, `setSubject` and 2 more"
+   },
+   {
+    "line": 11,
+    "path": "ssf/transmitter/src/main/java/org/keycloak/ssf/transmitter/resources/RemoveSubjectRequest.java",
+    "text": "has also `JsonDeserialize`, `SubjectIdJsonDeserializer`, `using`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 76,
+  "kind": "written-twice",
+  "subject": "KeyStorageType",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 51,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/KeyStorageType.java",
+    "text": "`MediumType`, `XmlAttribute`, `getMedium`, `medium`, `required`, `setMedium` and 1 more"
+   },
+   {
+    "line": 38,
+    "path": "saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/KeyStorageType.java",
+    "text": "lacks `XmlAttribute`, `required`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 77,
+  "kind": "written-twice",
+  "subject": "Policy",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 47,
+    "path": "js/apps/admin-ui/src/clients/authorization/policy/PolicyDetails.tsx",
+    "text": "`GroupValue`, `PolicyRepresentation`, `RequiredIdValue`, `clientScopes`, `groups`, `roles`"
+   },
+   {
+    "line": 44,
+    "path": "js/apps/admin-ui/src/permissions-configuration/permission-configuration/NewPermissionPolicyDialog.tsx",
+    "text": "has also `clients`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 78,
+  "kind": "written-twice",
+  "subject": "playwright.config.ts",
+  "says": "is nearly the same file in 2 places",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "js/apps/account-ui/playwright.config.ts",
+    "text": "declares `viewport`"
+   },
+   {
+    "line": 1,
+    "path": "js/apps/admin-ui/playwright.config.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Keep one and let the others use it. If they are meant to go their own ways, name them for what sets them apart."
+ },
+ {
+  "id": 79,
+  "kind": "written-twice",
+  "subject": "Mapper.tsx",
+  "says": "is nearly the same file in 2 places",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "js/apps/admin-ui/src/client-scopes/routes/Mapper.tsx",
+    "text": "declares `MapperParams`, `MapperRoute`, `MappingDetails`, `toMapper`"
+   },
+   {
+    "line": 1,
+    "path": "js/apps/admin-ui/src/clients/routes/Mapper.tsx",
+    "text": "the same names"
+   }
+  ],
+  "action": "Keep one and let the others use it. If they are meant to go their own ways, name them for what sets them apart."
+ },
+ {
+  "id": 80,
+  "kind": "many-concerns",
+  "subject": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+  "says": "1775 lines, used by at least 59 files: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 169,
+    "path": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+    "text": "business: `user`, `userSession`, `clientSessionCtx`, `realm`, `session` and 207 more"
+   },
+   {
+    "line": 180,
+    "path": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+    "text": "storage: `connection`, `SessionPersistenceState`, `getPersistenceState`, `CREATED_FROM_PERSISTENT`, `CREATED_FROM_PERSISTENT_OFFLINE`"
+   },
+   {
+    "line": 221,
+    "path": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+    "text": "security: `backchannelLogout`, `getAuthenticatedClientSessionByClient`, `removeAuthenticatedClientSessions`, `OIDCAdvancedConfigWrapper`, `getCertThumbprint` and 51 more"
+   },
+   {
+    "line": 180,
+    "path": "services/src/main/java/org/keycloak/protocol/oidc/TokenManager.java",
+    "text": "the network: `uriInfo`, `RealmUrlCheck`, `getBaseUri`, `getUri`, `getRedirectUri` and 9 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 81,
+  "kind": "many-concerns",
+  "subject": "testsuite/utils/src/main/java/org/keycloak/testsuite/KeycloakServer.java",
+  "says": "653 lines, used by at least 2 files: speaks of the business and of the network, files and processes, concurrency",
+  "exhibits": [
+   {
+    "line": 165,
+    "path": "testsuite/utils/src/main/java/org/keycloak/testsuite/KeycloakServer.java",
+    "text": "business: `System`, `containsKey`, `undertowWorkerThreads`, `addShutdownHook`, `run` and 39 more"
+   },
+   {
+    "line": 92,
+    "path": "testsuite/utils/src/main/java/org/keycloak/testsuite/KeycloakServer.java",
+    "text": "the network: `KeycloakServer`, `KeycloakServerConfig`, `host`, `port`, `portHttps` and 18 more"
+   },
+   {
+    "line": 102,
+    "path": "testsuite/utils/src/main/java/org/keycloak/testsuite/KeycloakServer.java",
+    "text": "files and processes: `path`, `getPath`, `setPath`, `getenv`, `pathSeparator` and 14 more"
+   },
+   {
+    "line": 104,
+    "path": "testsuite/utils/src/main/java/org/keycloak/testsuite/KeycloakServer.java",
+    "text": "concurrency: `Runtime`, `getRuntime`, `workerThreads`, `getWorkerThreads`, `setWorkerThreads` and 5 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 82,
+  "kind": "many-concerns",
+  "subject": "services/src/main/java/org/keycloak/services/util/UserSessionUtil.java",
+  "says": "281 lines, used by at least 9 files: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 34,
+    "path": "services/src/main/java/org/keycloak/services/util/UserSessionUtil.java",
+    "text": "business: `UserSessionUtil`, `findValidSessionForIdentityCookie`, `invalidSessionCallback`, `realm`, `session` and 63 more"
+   },
+   {
+    "line": 162,
+    "path": "services/src/main/java/org/keycloak/services/util/UserSessionUtil.java",
+    "text": "storage: `SessionPersistenceState`, `getPersistenceState`, `CREATED_FROM_PERSISTENT_OFFLINE`, `CREATED_FROM_PERSISTENT_ONLINE`, `CREATED_FROM_PERSISTENT` and 2 more"
+   },
+   {
+    "line": 100,
+    "path": "services/src/main/java/org/keycloak/services/util/UserSessionUtil.java",
+    "text": "security: `getAuthenticatedClientSessionByClient`, `getLoginUsername`, `authenticationSessions`, `createRootAuthenticationSession`, `createAuthenticationSession` and 3 more"
+   },
+   {
+    "line": 38,
+    "path": "services/src/main/java/org/keycloak/services/util/UserSessionUtil.java",
+    "text": "the network: `findValidSessionForIdentityCookie`, `getIpAddress`, `getBaseUri`, `getUri`, `getRemoteHost`"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 83,
+  "kind": "many-concerns",
+  "subject": "quarkus/config-api/src/main/java/org/keycloak/config/database/Database.java",
+  "says": "314 lines, used by at least 5 files: speaks of the business and of storage, the network, files and processes",
+  "exhibits": [
+   {
+    "line": 41,
+    "path": "quarkus/config-api/src/main/java/org/keycloak/config/database/Database.java",
+    "text": "business: `String`, `vendor`, `getVendor`, `getDefaultUrl`, `getDialect` and 13 more"
+   },
+   {
+    "line": 39,
+    "path": "quarkus/config-api/src/main/java/org/keycloak/config/database/Database.java",
+    "text": "storage: `Database`, `DATABASES`, `databaseType`, `getDatabaseKind`, `getDatabaseAliases` and 7 more"
+   },
+   {
+    "line": 74,
+    "path": "quarkus/config-api/src/main/java/org/keycloak/config/database/Database.java",
+    "text": "the network: `getDefaultUrl`, `url`, `DB_URL_PROPERTIES`, `urlProps`, `DB_URL_HOST` and 5 more"
+   },
+   {
+    "line": 78,
+    "path": "quarkus/config-api/src/main/java/org/keycloak/config/database/Database.java",
+    "text": "files and processes: `getDriver`, `getFolder`, `xaDriver`, `nonXaDriver`"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ }
+]

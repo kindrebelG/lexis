@@ -1,0 +1,5 @@
+{
+  "name": "lexis",
+  "owner": { "name": "kindrebelG" },
+  "plugins": [{ "name": "lexis", "source": "./plugin", "description": "Experimental static analysis and code visualization, to help people and agents grok the architecture of a project from a high level." }]
+}

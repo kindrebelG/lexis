@@ -1,0 +1,301 @@
+[
+ {
+  "id": 0,
+  "kind": "hub",
+  "subject": "app/App/",
+  "says": "goes both ways with 11 directories beside it: 39 links in, 39 out",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "app/App/Model.php",
+    "text": "`Model` is taken by 8 of them"
+   },
+   {
+    "line": 5,
+    "path": "app/App/AppVersion.php",
+    "text": "`AppVersion` is taken by 5 of them"
+   },
+   {
+    "line": 12,
+    "path": "app/App/MailNotification.php",
+    "text": "`MailNotification` is taken by 3 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `Model`, and have app/App/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 1,
+  "kind": "hub",
+  "subject": "app/Users/",
+  "says": "goes both ways with 10 directories beside it: 82 links in, 54 out",
+  "exhibits": [
+   {
+    "line": 48,
+    "path": "app/Users/Models/User.php",
+    "text": "`User` is taken by 10 of them"
+   },
+   {
+    "line": 5,
+    "path": "app/Users/Models/OwnableInterface.php",
+    "text": "`OwnableInterface` is taken by 5 of them"
+   },
+   {
+    "line": 13,
+    "path": "app/Users/Models/HasCreatorAndUpdater.php",
+    "text": "`HasCreatorAndUpdater` is taken by 3 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/Access/ reaches at least `query` through `user`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/Entities/ reaches at least `query` through `user`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/Settings/ reaches at least `getGuest` through `user`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/Activity/ reaches at least `query`, `whereIn` through `user`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `User`, and have app/Users/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 2,
+  "kind": "hub",
+  "subject": "app/Entities/",
+  "says": "goes both ways with 7 directories beside it: 123 links in, 97 out",
+  "exhibits": [
+   {
+    "line": 55,
+    "path": "app/Entities/Models/Entity.php",
+    "text": "`Entity` is taken by 7 of them"
+   },
+   {
+    "line": 31,
+    "path": "app/Entities/Models/Page.php",
+    "text": "`Page` is taken by 7 of them"
+   },
+   {
+    "line": 14,
+    "path": "app/Entities/Queries/EntityQueries.php",
+    "text": "`EntityQueries` is taken by 5 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `Entity`, and have app/Entities/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "app/Exceptions/",
+  "says": "is used by app/Access/ (30 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "app/Exceptions/StoppedAuthenticationException.php",
+    "text": "uses `LoginService` of app/Access/LoginService.php"
+   }
+  ],
+  "action": "Hand these to app/Exceptions/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "resources/js/services/",
+  "says": "is used by resources/js/components/ (54 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "resources/js/services/components.ts",
+    "text": "uses `Component` of resources/js/components/component.js"
+   },
+   {
+    "line": 3,
+    "path": "resources/js/services/drawio.ts",
+    "text": "uses `ConfirmDialog` of resources/js/components/confirm-dialog.ts"
+   }
+  ],
+  "action": "Hand these to resources/js/services/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "app/Permissions/",
+  "says": "is used by app/Activity/ (16 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "app/Permissions/PermissionsRepo.php",
+    "text": "uses `ActivityType` of app/Activity/ActivityType.php"
+   }
+  ],
+  "action": "Hand these to app/Permissions/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "resources/js/wysiwyg/lexical/",
+  "says": "is used by resources/js/wysiwyg/ui/ (41 links), but reaches back into it in at least 5 places",
+  "exhibits": [
+   {
+    "line": 48,
+    "path": "resources/js/wysiwyg/lexical/core/LexicalEditor.ts",
+    "text": "uses `EditorUiContext` of resources/js/wysiwyg/ui/framework/core.ts"
+   },
+   {
+    "line": 10,
+    "path": "resources/js/wysiwyg/lexical/link/LexicalMentionNode.ts",
+    "text": "uses `EditorDecoratorAdapter` of resources/js/wysiwyg/ui/framework/decorator.ts"
+   },
+   {
+    "line": 11,
+    "path": "resources/js/wysiwyg/lexical/rich-text/LexicalCodeBlockNode.ts",
+    "text": "uses `EditorDecoratorAdapter` of resources/js/wysiwyg/ui/framework/decorator.ts"
+   },
+   {
+    "line": 12,
+    "path": "resources/js/wysiwyg/lexical/rich-text/LexicalDetailsNode.ts",
+    "text": "uses `$showDetailsForm` of resources/js/wysiwyg/ui/defaults/forms/objects.ts"
+   },
+   {
+    "line": 11,
+    "path": "resources/js/wysiwyg/lexical/rich-text/LexicalDiagramNode.ts",
+    "text": "uses `EditorDecoratorAdapter` of resources/js/wysiwyg/ui/framework/decorator.ts"
+   }
+  ],
+  "action": "Hand these to resources/js/wysiwyg/lexical/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "app/Entities/Models/",
+  "says": "is used by app/Entities/Tools/ (60 links), but reaches back into it in at least 9 places",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "app/Entities/Models/Book.php",
+    "text": "uses `EntityCover` of app/Entities/Tools/EntityCover.php"
+   },
+   {
+    "line": 6,
+    "path": "app/Entities/Models/Book.php",
+    "text": "uses `EntityDefaultTemplate` of app/Entities/Tools/EntityDefaultTemplate.php"
+   },
+   {
+    "line": 5,
+    "path": "app/Entities/Models/Bookshelf.php",
+    "text": "uses `EntityCover` of app/Entities/Tools/EntityCover.php"
+   },
+   {
+    "line": 5,
+    "path": "app/Entities/Models/Chapter.php",
+    "text": "uses `EntityDefaultTemplate` of app/Entities/Tools/EntityDefaultTemplate.php"
+   },
+   {
+    "line": 5,
+    "path": "app/Entities/Models/ContainerTrait.php",
+    "text": "uses `EntityHtmlDescription` of app/Entities/Tools/EntityHtmlDescription.php"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "4 more"
+   }
+  ],
+  "action": "Hand these to app/Entities/Models/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "resources/js/wysiwyg/lexical/",
+  "says": "is used by resources/js/wysiwyg/utils/ (81 links), but reaches back into it in at least 15 places",
+  "exhibits": [
+   {
+    "line": 34,
+    "path": "resources/js/wysiwyg/lexical/clipboard/clipboard.ts",
+    "text": "uses `$getSingleSelectableNode` of resources/js/wysiwyg/utils/nodes.ts"
+   },
+   {
+    "line": 35,
+    "path": "resources/js/wysiwyg/lexical/clipboard/clipboard.ts",
+    "text": "uses `$createSingleNodeSelection`, `$selectSingleNode` of resources/js/wysiwyg/utils/selection.ts"
+   },
+   {
+    "line": 1,
+    "path": "resources/js/wysiwyg/lexical/core/nodes/common.ts",
+    "text": "uses `sizeToPixels` of resources/js/wysiwyg/utils/dom.ts"
+   },
+   {
+    "line": 38,
+    "path": "resources/js/wysiwyg/lexical/list/LexicalListItemNode.ts",
+    "text": "uses `el` of resources/js/wysiwyg/utils/dom.ts"
+   },
+   {
+    "line": 39,
+    "path": "resources/js/wysiwyg/lexical/list/LexicalListItemNode.ts",
+    "text": "uses `$escapeListAtItem` of resources/js/wysiwyg/utils/lists.ts"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "10 more"
+   }
+  ],
+  "action": "Hand these to resources/js/wysiwyg/lexical/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 9,
+  "kind": "entangled",
+  "subject": "app/Entities/Repos/ and app/Entities/Tools/",
+  "says": "use each other: 12 links from app/Entities/Repos/ to app/Entities/Tools/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "app/Entities/Tools/Cloner.php",
+    "text": "uses `BookRepo` of app/Entities/Repos/BookRepo.php, as does 1 other file of app/Entities/Tools/"
+   },
+   {
+    "line": 12,
+    "path": "app/Entities/Tools/HierarchyTransformer.php",
+    "text": "uses `BookshelfRepo` of app/Entities/Repos/BookshelfRepo.php"
+   },
+   {
+    "line": 13,
+    "path": "app/Entities/Tools/Cloner.php",
+    "text": "uses `ChapterRepo` of app/Entities/Repos/ChapterRepo.php"
+   }
+  ],
+  "action": "Consider app/Entities/Tools/Cloner.php, app/Entities/Tools/HierarchyTransformer.php for app/Entities/Repos/: nothing in app/Entities/Tools/ would use app/Entities/Repos/ any more. Tried on the links only."
+ },
+ {
+  "id": 10,
+  "kind": "entangled",
+  "subject": "resources/js/components/ and resources/js/wysiwyg/",
+  "says": "use each other: 8 links from resources/js/components/ to resources/js/wysiwyg/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "resources/js/wysiwyg/utils/diagrams.ts",
+    "text": "uses `ImageManager` of resources/js/components/image-manager.js, as does 1 other file of resources/js/wysiwyg/"
+   },
+   {
+    "line": 12,
+    "path": "resources/js/wysiwyg/lexical/rich-text/LexicalCodeBlockNode.ts",
+    "text": "uses `CodeEditor` of resources/js/components/code-editor.js"
+   },
+   {
+    "line": 1,
+    "path": "resources/js/wysiwyg/utils/links.ts",
+    "text": "uses `EntitySelectorPopup` of resources/js/components/entity-selector-popup.ts"
+   }
+  ],
+  "action": "resources/js/wysiwyg/ takes only `CodeEditor`, `EntitySelectorPopup`, `ImageManager` from resources/js/components/. Hand those in from outside, or give them a place below both."
+ }
+]

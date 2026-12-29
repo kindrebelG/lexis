@@ -1,0 +1,515 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "packages/Webkul/Product/src/Database/ and packages/Webkul/Product/src/Models/",
+  "says": "use each other: 12 links from packages/Webkul/Product/src/Database/ to packages/Webkul/Product/src/Models/, at least 12 back",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "packages/Webkul/Product/src/Models/ProductAttributeValue.php",
+    "text": "uses `ProductAttributeValueFactory` of packages/Webkul/Product/src/Database/Factories/ProductAttributeValueFactory.php"
+   },
+   {
+    "line": 9,
+    "path": "packages/Webkul/Product/src/Models/ProductBundleOptionProduct.php",
+    "text": "uses `ProductBundleOptionProductFactory` of packages/Webkul/Product/src/Database/Factories/ProductBundleOptionProductFactory.php"
+   },
+   {
+    "line": 8,
+    "path": "packages/Webkul/Product/src/Models/ProductBundleOptionTranslation.php",
+    "text": "uses `ProductBundleOptionTranslationFactory` of packages/Webkul/Product/src/Database/Factories/ProductBundleOptionTranslationFactory.php"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "packages/Webkul/Sales/src/Database/ and packages/Webkul/Sales/src/Models/",
+  "says": "use each other: 9 links from packages/Webkul/Sales/src/Database/ to packages/Webkul/Sales/src/Models/, at least 9 back",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "packages/Webkul/Sales/src/Models/Invoice.php",
+    "text": "uses `InvoiceFactory` of packages/Webkul/Sales/src/Database/Factories/InvoiceFactory.php"
+   },
+   {
+    "line": 14,
+    "path": "packages/Webkul/Sales/src/Models/InvoiceItem.php",
+    "text": "uses `InvoiceItemFactory` of packages/Webkul/Sales/src/Database/Factories/InvoiceItemFactory.php"
+   },
+   {
+    "line": 12,
+    "path": "packages/Webkul/Sales/src/Models/OrderAddress.php",
+    "text": "uses `OrderAddressFactory` of packages/Webkul/Sales/src/Database/Factories/OrderAddressFactory.php"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "packages/Webkul/Core/src/Database/ and packages/Webkul/Core/src/Models/",
+  "says": "use each other: 9 links from packages/Webkul/Core/src/Database/ to packages/Webkul/Core/src/Models/, at least 7 back",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "packages/Webkul/Core/src/Models/Channel.php",
+    "text": "uses `ChannelFactory` of packages/Webkul/Core/src/Database/Factories/ChannelFactory.php"
+   },
+   {
+    "line": 9,
+    "path": "packages/Webkul/Core/src/Models/ChannelTranslation.php",
+    "text": "uses `ChannelTranslationFactory` of packages/Webkul/Core/src/Database/Factories/ChannelTranslationFactory.php"
+   },
+   {
+    "line": 9,
+    "path": "packages/Webkul/Core/src/Models/CoreConfig.php",
+    "text": "uses `CoreConfigFactory` of packages/Webkul/Core/src/Database/Factories/CoreConfigFactory.php"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 3,
+  "kind": "entangled",
+  "subject": "packages/Webkul/DataGrid/src/ColumnTypes/ and packages/Webkul/DataGrid/src/Enums/",
+  "says": "use each other: 7 links from packages/Webkul/DataGrid/src/ColumnTypes/ to packages/Webkul/DataGrid/src/Enums/, at least 7 back",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "packages/Webkul/DataGrid/src/Enums/ColumnTypeEnum.php",
+    "text": "uses `Aggregate` of packages/Webkul/DataGrid/src/ColumnTypes/Aggregate.php"
+   },
+   {
+    "line": 6,
+    "path": "packages/Webkul/DataGrid/src/Enums/ColumnTypeEnum.php",
+    "text": "uses `Boolean` of packages/Webkul/DataGrid/src/ColumnTypes/Boolean.php"
+   },
+   {
+    "line": 7,
+    "path": "packages/Webkul/DataGrid/src/Enums/ColumnTypeEnum.php",
+    "text": "uses `Date` of packages/Webkul/DataGrid/src/ColumnTypes/Date.php"
+   }
+  ],
+  "action": "Consider packages/Webkul/DataGrid/src/Enums/ColumnTypeEnum.php for packages/Webkul/DataGrid/src/ColumnTypes/: nothing in packages/Webkul/DataGrid/src/Enums/ would use packages/Webkul/DataGrid/src/ColumnTypes/ any more. Tried on the links only."
+ },
+ {
+  "id": 4,
+  "kind": "entangled",
+  "subject": "packages/Webkul/Marketing/src/Database/ and packages/Webkul/Marketing/src/Models/",
+  "says": "use each other: 8 links from packages/Webkul/Marketing/src/Database/ to packages/Webkul/Marketing/src/Models/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "packages/Webkul/Marketing/src/Models/Campaign.php",
+    "text": "uses `CampaignFactory` of packages/Webkul/Marketing/src/Database/Factories/CampaignFactory.php"
+   },
+   {
+    "line": 10,
+    "path": "packages/Webkul/Marketing/src/Models/Event.php",
+    "text": "uses `EventFactory` of packages/Webkul/Marketing/src/Database/Factories/EventFactory.php"
+   },
+   {
+    "line": 9,
+    "path": "packages/Webkul/Marketing/src/Models/SearchSynonym.php",
+    "text": "uses `SearchSynonymFactory` of packages/Webkul/Marketing/src/Database/Factories/SearchSynonymFactory.php"
+   }
+  ],
+  "action": "packages/Webkul/Marketing/src/Models/ takes only `CampaignFactory`, `EventFactory`, `SearchSynonymFactory`, `SearchTermsFactory`, `TemplateFactory`, `UrlRewriteFactory` from packages/Webkul/Marketing/src/Database/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 5,
+  "kind": "entangled",
+  "subject": "packages/Webkul/Theme/src/Enums/ and packages/Webkul/Theme/src/Sections/",
+  "says": "use each other: 6 links from packages/Webkul/Theme/src/Enums/ to packages/Webkul/Theme/src/Sections/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "packages/Webkul/Theme/src/Sections/CategoryCarousel.php",
+    "text": "uses `SectionTypeEnum` of packages/Webkul/Theme/src/Enums/SectionTypeEnum.php, as do 5 other files of packages/Webkul/Theme/src/Sections/"
+   }
+  ],
+  "action": "packages/Webkul/Theme/src/Sections/ takes only `SectionTypeEnum` from packages/Webkul/Theme/src/Enums/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 6,
+  "kind": "entangled",
+  "subject": "packages/Webkul/Checkout/src/Database/ and packages/Webkul/Checkout/src/Models/",
+  "says": "use each other: 5 links from packages/Webkul/Checkout/src/Database/ to packages/Webkul/Checkout/src/Models/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "packages/Webkul/Checkout/src/Models/CartAddress.php",
+    "text": "uses `CartAddressFactory` of packages/Webkul/Checkout/src/Database/Factories/CartAddressFactory.php"
+   },
+   {
+    "line": 12,
+    "path": "packages/Webkul/Checkout/src/Models/Cart.php",
+    "text": "uses `CartFactory` of packages/Webkul/Checkout/src/Database/Factories/CartFactory.php"
+   },
+   {
+    "line": 12,
+    "path": "packages/Webkul/Checkout/src/Models/CartItem.php",
+    "text": "uses `CartItemFactory` of packages/Webkul/Checkout/src/Database/Factories/CartItemFactory.php"
+   }
+  ],
+  "action": "packages/Webkul/Checkout/src/Models/ takes only `CartAddressFactory`, `CartFactory`, `CartItemFactory`, `CartPaymentFactory`, `CartShippingRateFactory` from packages/Webkul/Checkout/src/Database/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 7,
+  "kind": "entangled",
+  "subject": "packages/Webkul/Core/ and packages/Webkul/Customer/",
+  "says": "use each other: 11 links from packages/Webkul/Customer/ to packages/Webkul/Core/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "packages/Webkul/Core/src/Models/Address.php",
+    "text": "uses `CustomerProxy` of packages/Webkul/Customer/src/Models/CustomerProxy.php, as does 1 other file of packages/Webkul/Core/"
+   },
+   {
+    "line": 19,
+    "path": "packages/Webkul/Core/src/Core.php",
+    "text": "uses `AddressSettings` of packages/Webkul/Customer/src/Facades/AddressSettings.php"
+   },
+   {
+    "line": 21,
+    "path": "packages/Webkul/Core/src/Core.php",
+    "text": "uses `CustomerGroupRepository` of packages/Webkul/Customer/src/Repositories/CustomerGroupRepository.php"
+   }
+  ],
+  "action": "packages/Webkul/Core/ takes only `AddressSettings`, `CustomerGroupRepository`, `CustomerProxy`, `CustomerRepository` from packages/Webkul/Customer/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 8,
+  "kind": "entangled",
+  "subject": "packages/Webkul/Customer/src/Database/ and packages/Webkul/Customer/src/Models/",
+  "says": "use each other: 5 links from packages/Webkul/Customer/src/Database/ to packages/Webkul/Customer/src/Models/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "packages/Webkul/Customer/src/Models/CompareItem.php",
+    "text": "uses `CompareItemFactory` of packages/Webkul/Customer/src/Database/Factories/CompareItemFactory.php"
+   },
+   {
+    "line": 10,
+    "path": "packages/Webkul/Customer/src/Models/CustomerAddress.php",
+    "text": "uses `CustomerAddressFactory` of packages/Webkul/Customer/src/Database/Factories/CustomerAddressFactory.php"
+   },
+   {
+    "line": 19,
+    "path": "packages/Webkul/Customer/src/Models/Customer.php",
+    "text": "uses `CustomerFactory` of packages/Webkul/Customer/src/Database/Factories/CustomerFactory.php"
+   }
+  ],
+  "action": "packages/Webkul/Customer/src/Models/ takes only `CompareItemFactory`, `CustomerAddressFactory`, `CustomerFactory`, `CustomerGroupFactory`, `CustomerWishlistFactory` from packages/Webkul/Customer/src/Database/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "packages/Webkul/Customer/",
+  "says": "is used by packages/Webkul/Shop/ (16 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 23,
+    "path": "packages/Webkul/Customer/src/Models/Customer.php",
+    "text": "uses `ResetPasswordNotification` of packages/Webkul/Shop/src/Mail/Customer/ResetPasswordNotification.php"
+   }
+  ],
+  "action": "Hand these to packages/Webkul/Customer/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 10,
+  "kind": "against-the-grain",
+  "subject": "packages/Webkul/Attribute/",
+  "says": "is used by packages/Webkul/Product/ (15 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "packages/Webkul/Attribute/src/Models/AttributeFamily.php",
+    "text": "uses `ProductProxy` of packages/Webkul/Product/src/Models/ProductProxy.php"
+   }
+  ],
+  "action": "Move only `ProductProxy` below both: the rest of packages/Webkul/Product/src/Models/ProductProxy.php is used where it is."
+ },
+ {
+  "id": 11,
+  "kind": "against-the-grain",
+  "subject": "packages/Webkul/Core/",
+  "says": "is used by packages/Webkul/Sales/ (15 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "packages/Webkul/Core/src/Console/Commands/InvoiceOverdueCron.php",
+    "text": "uses `InvoiceProxy` of packages/Webkul/Sales/src/Models/InvoiceProxy.php"
+   }
+  ],
+  "action": "Move packages/Webkul/Sales/src/Models/InvoiceProxy.php out of packages/Webkul/Sales/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 12,
+  "kind": "against-the-grain",
+  "subject": "packages/Webkul/Sales/",
+  "says": "is used by packages/Webkul/Shop/ (13 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "packages/Webkul/Sales/src/Traits/InvoiceReminder.php",
+    "text": "uses `InvoiceOverdueReminder` of packages/Webkul/Shop/src/Mail/Customer/InvoiceOverdueReminder.php"
+   }
+  ],
+  "action": "Hand these to packages/Webkul/Sales/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 13,
+  "kind": "against-the-grain",
+  "subject": "packages/Webkul/Core/src/Repositories/",
+  "says": "is used by packages/Webkul/Core/src/Helpers/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "packages/Webkul/Core/src/Repositories/ChannelRepository.php",
+    "text": "uses `MediaFileName` of packages/Webkul/Core/src/Helpers/MediaFileName.php"
+   }
+  ],
+  "action": "Move packages/Webkul/Core/src/Helpers/MediaFileName.php out of packages/Webkul/Core/src/Helpers/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 14,
+  "kind": "against-the-grain",
+  "subject": "packages/Webkul/Product/",
+  "says": "is used by packages/Webkul/CatalogRule/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "packages/Webkul/Product/src/Helpers/Indexers/Price/AbstractType.php",
+    "text": "uses `CatalogRuleProductPriceRepository` of packages/Webkul/CatalogRule/src/Repositories/CatalogRuleProductPriceRepository.php"
+   }
+  ],
+  "action": "Hand these to packages/Webkul/Product/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 15,
+  "kind": "written-twice",
+  "subject": "packages/Webkul/Admin/, packages/Webkul/Shop/",
+  "says": "declare 17 of the same concepts, each for itself; 10 have begun to differ",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "packages/Webkul/Shop/src/Http/Resources/AttributeResource.php",
+    "text": "`AttributeResource`: has also `name`, lacks `AttributeOptionResource`, `collection`, `options`"
+   },
+   {
+    "line": 10,
+    "path": "packages/Webkul/Shop/src/Mail/Order/CanceledNotification.php",
+    "text": "`CanceledNotification`: has also `$this`, `customer_email`, `customer_full_name`, `order`, lacks `Order`, `core`, `getAdminEmailDetails`"
+   },
+   {
+    "line": 11,
+    "path": "packages/Webkul/Shop/src/Mail/Order/CreatedNotification.php",
+    "text": "`CreatedNotification`: has also `$this`, `customer_email`, `customer_full_name`, `order`, lacks `core`, `getAdminEmailDetails`"
+   },
+   {
+    "line": 11,
+    "path": "packages/Webkul/Shop/src/Mail/Customer/GDPR/NewRequestNotification.php",
+    "text": "`NewRequestNotification`: has also `email`, lacks `core`, `getAdminEmailDetails`"
+   },
+   {
+    "line": 11,
+    "path": "packages/Webkul/Shop/src/Listeners/Order.php",
+    "text": "`Order`: has also `$comment`, `CommentedNotification`, `afterCommented`, `customer_notified`"
+   },
+   {
+    "line": 11,
+    "path": "packages/Webkul/Shop/src/Mail/Order/RefundedNotification.php",
+    "text": "`RefundedNotification`: has also `$this`, `customer_email`, `customer_full_name`, `order` and 1 more, lacks `core`, `getAdminEmailDetails`"
+   },
+   {
+    "line": 11,
+    "path": "packages/Webkul/Shop/src/Mail/Customer/RegistrationNotification.php",
+    "text": "`RegistrationNotification`: has also `$this`, `customer`, `email`, lacks `core`, `getAdminEmailDetails`"
+   },
+   {
+    "line": 20,
+    "path": "packages/Webkul/Shop/src/Http/Controllers/Customer/ResetPasswordController.php",
+    "text": "`ResetPasswordController`: has also `$customer`, `$customerRepository`, `$request`, `CustomerRepository` and 11 more, lacks `$admin`, `auth`, `guard`, `login`"
+   },
+   {
+    "line": 11,
+    "path": "packages/Webkul/Shop/src/Mail/Order/ShippedNotification.php",
+    "text": "`ShippedNotification`: has also `$this`, `customer_email`, `customer_full_name`, `order` and 1 more, lacks `core`, `getAdminEmailDetails`"
+   },
+   {
+    "line": 11,
+    "path": "packages/Webkul/Shop/src/Mail/Customer/GDPR/StatusUpdateNotification.php",
+    "text": "`StatusUpdateNotification`: has also `$this`, `email`, `gdprRequest`, lacks `core`, `getAdminEmailDetails`"
+   },
+   {
+    "line": 8,
+    "path": "packages/Webkul/Shop/src/Http/Resources/AddressResource.php",
+    "text": "`AddressResource`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "packages/Webkul/Shop/src/Http/Resources/AttributeOptionResource.php",
+    "text": "`AttributeOptionResource`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "packages/Webkul/Shop/src/Http/Resources/CategoryTreeResource.php",
+    "text": "`CategoryTreeResource`: the same names"
+   },
+   {
+    "line": 11,
+    "path": "packages/Webkul/Shop/src/Mail/Order/CommentedNotification.php",
+    "text": "`CommentedNotification`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "packages/Webkul/Shop/src/Http/Controllers/DataGridController.php",
+    "text": "`DataGridController`: the same names"
+   },
+   {
+    "line": 11,
+    "path": "packages/Webkul/Marketing/src/Mail/Mailable.php",
+    "text": "`Mailable`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "packages/Webkul/Shop/src/Mail/Customer/ResetPasswordNotification.php",
+    "text": "`ResetPasswordNotification`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 16,
+  "kind": "written-twice",
+  "subject": "OrderDataGrid",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "packages/Webkul/Admin/src/DataGrids/Customers/View/OrderDataGrid.php",
+    "text": "`$channel`, `$leftJoin`, `$queryBuilder`, `$row`, `$tablePrefix`, `$this` and 43 more"
+   },
+   {
+    "line": 12,
+    "path": "packages/Webkul/Admin/src/DataGrids/Sales/OrderDataGrid.php",
+    "text": "has also `$method`, `$order`, `$value`, `ADDRESS_TYPE_SHIPPING` and 14 more, lacks `$tablePrefix`, `request`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 17,
+  "kind": "written-twice",
+  "subject": "ReviewDataGrid",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "packages/Webkul/Admin/src/DataGrids/Customers/ReviewDataGrid.php",
+    "text": "`$primaryColumn`, `$queryBuilder`, `$row`, `$this`, `$value`, `DB` and 31 more"
+   },
+   {
+    "line": 9,
+    "path": "packages/Webkul/Admin/src/DataGrids/Customers/View/ReviewDataGrid.php",
+    "text": "has also `$leftJoin`, `on`, `product_id`, `request` and 2 more, lacks `addMassAction`, `prepareMassActions`, `product_review_id`, `product_review_status`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 18,
+  "kind": "written-twice",
+  "subject": "DateRangeOptionEnum",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "packages/Webkul/Admin/src/Enums/Components/DateRangeOptionEnum.php",
+    "text": "`$format`, `LAST_MONTH`, `LAST_SIX_MONTHS`, `LAST_THIRTY_DAYS`, `LAST_THREE_MONTHS`, `THIS_MONTH` and 24 more"
+   },
+   {
+    "line": 5,
+    "path": "packages/Webkul/DataGrid/src/Enums/DateRangeOptionEnum.php",
+    "text": "lacks `LAST_THIRTY_DAYS`, `startOfDay`, `subDays`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 19,
+  "kind": "written-twice",
+  "subject": "Mailable",
+  "says": "is written down in 3 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "packages/Webkul/Admin/src/Mail/Mailable.php",
+    "text": "`$message`, `$this`, `BaseMailable`, `Mailable`, `Queueable`, `SerializesModels` and 5 more"
+   },
+   {
+    "line": 11,
+    "path": "packages/Webkul/Marketing/src/Mail/Mailable.php",
+    "text": "the same names"
+   },
+   {
+    "line": 11,
+    "path": "packages/Webkul/Shop/src/Mail/Mailable.php",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 20,
+  "kind": "written-twice",
+  "subject": "EventServiceProvider",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "packages/Webkul/SocialLogin/src/Providers/EventServiceProvider.php",
+    "text": "`$viewRenderEventManager`, `Event`, `ServiceProvider`, `addTemplate`, `boot`, `listen` and 1 more"
+   },
+   {
+    "line": 9,
+    "path": "packages/Webkul/Paypal/src/Providers/EventServiceProvider.php",
+    "text": "has also `ViewRenderEventManager`"
+   },
+   {
+    "line": 8,
+    "path": "packages/Webkul/SocialShare/src/Providers/EventServiceProvider.php",
+    "text": "the same names"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 21,
+  "kind": "written-twice",
+  "subject": "Base.php",
+  "says": "is nearly the same file in 2 places",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "packages/Webkul/Admin/src/Listeners/Base.php",
+    "text": "declares `Base`"
+   },
+   {
+    "line": 1,
+    "path": "packages/Webkul/Shop/src/Listeners/Base.php",
+    "text": "the same names"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "so are `GDPR.php`"
+   }
+  ],
+  "action": "Keep one and let the others use it. If they are meant to go their own ways, name them for what sets them apart."
+ }
+]

@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 79-117 and 205-242 declare HTTP routes for gems, owners, yanking and ownership transfer."
+ },
+ {
+  "id": 1,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 16-39 obfuscate email addresses and build social links."
+ },
+ {
+  "id": 2,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 57-90 and 183-197 build links and display rules for a gem's page."
+ },
+ {
+  "id": 3,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 32-40 render a table of OIDC ID tokens and grey out expired ones."
+ },
+ {
+  "id": 4,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 26-32 format a gem version's compact index line with platform, checksum and dependencies."
+ },
+ {
+  "id": 5,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 4-9 and 37-42 define the scopes, lifetime and gem restriction an issued API key may have."
+ },
+ {
+  "id": 6,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 35-48 match blocked email domains with an allowlist, an account-abuse rule any service could use."
+ },
+ {
+  "id": 7,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 172-230 are a local and S3 file storage abstraction."
+ },
+ {
+  "id": 8,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 24-47 read a tar entry from a gem and detect mime type, size and checksum."
+ },
+ {
+  "id": 9,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 75-103 resolve a version's dependency to a known or unresolved gem and normalize its requirements."
+ },
+ {
+  "id": 10,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 13-59 configure the admin panel's actions and fields for a gem."
+ },
+ {
+  "id": 11,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 10-83 are Rails test environment configuration."
+ },
+ {
+  "id": 12,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 46-78 add, update and remove gem owners with confirmation mail inside controller actions."
+ },
+ {
+  "id": 13,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 31-39 verify webhook signatures with fetched public keys."
+ },
+ {
+  "id": 14,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 9-41 recreate background job cron indexes."
+ },
+ {
+  "id": 15,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 68-82 dominate with ETag, digest and byte-range serving of the gem index."
+ },
+ {
+  "id": 16,
+  "level": 4,
+  "mixes": false,
+  "why": "Lines 17-47 state which owners may configure publishing, manage owners or transfer a gem."
+ },
+ {
+  "id": 17,
+  "level": 2,
+  "mixes": true,
+  "why": "Lines 11-22 and 182-196 put jsonb queries and random token generation beside the role's gem and workload-binding rules."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 8-28 render a generic table of API key roles."
+ },
+ {
+  "id": 19,
+  "level": 1,
+  "mixes": true,
+  "why": "Lines 149-177 decide which accounts to block while querying users with SQL, in a class that also calls Fastly and DNS."
+ }
+]

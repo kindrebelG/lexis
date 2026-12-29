@@ -1,0 +1,73 @@
+case	docs	answer	layout	planted	found	gone	false_alarms	adapter_alarms	notes	introduced	cosmetic_same	shuffled
+clean-s-0	15	candidates	contexts					0	1	0	true	0
+clean-s-1	15	candidates	contexts					0	0	0	true	0
+clean-m-0	45	candidates	contexts					0	0	0	true	0
+clean-m-1	46	candidates	contexts					0	1	0	true	0
+clean-l-0	151	candidates	contexts					0	17	0	true	0
+clean-l-1	152	candidates	contexts					0	7	0	true	0
+layer-first-s-0	14	candidates	something-else					0	1	0	true	0
+layer-first-s-1	15	candidates	something-else					0	1	0	true	0
+layer-first-m-0	45	candidates	something-else					0	2	0	true	0
+layer-first-m-1	49	candidates	something-else					0	5	0	true	0
+layer-first-l-0	155	candidates	something-else					0	11	0	true	0
+layer-first-l-1	154	candidates	something-else					0	5	0	true	0
+shared-kernel-s-0	15	candidates	contexts					0	0	0	true	0
+shared-kernel-s-1	15	candidates	contexts					0	1	0	true	0
+shared-kernel-m-0	49	candidates	contexts					0	5	0	true	0
+shared-kernel-m-1	48	candidates	contexts					0	1	0	true	0
+shared-kernel-l-0	159	candidates	contexts					0	4	0	true	0
+shared-kernel-l-1	166	candidates	contexts					0	10	0	true	0
+infra-leak-s-0	16	candidates	contexts	mixed-concerns	true	true		0	0	0	true	0
+infra-leak-s-1	15	candidates	contexts	mixed-concerns	true	true		0	2	0	true	0
+infra-leak-m-0	45	candidates	contexts	mixed-concerns,mixed-concerns	true,true	true,true		0	1	0	true	0
+infra-leak-m-1	45	candidates	contexts	mixed-concerns,mixed-concerns	true,true	true,true		0	1	0	true	0
+infra-leak-l-0	150	candidates	contexts	mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns	true,true,true,true,true,true,true	true,true,true,true,true,true,true		0	11	0	true	0
+infra-leak-l-1	161	candidates	contexts	mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns	true,true,true,true,true,true,true,true	true,true,true,true,true,true,true,true		0	12	0	true	0
+misplaced-s-0	17	candidates	contexts	misplaced-file	true	true		0	1	0	true	0
+misplaced-s-1	16	candidates	contexts	misplaced-file	true	true		0	0	0	true	0
+misplaced-m-0	48	candidates	contexts	misplaced-file,misplaced-file	true,true	true,true		0	1	0	true	0
+misplaced-m-1	48	candidates	contexts	misplaced-file,misplaced-file	true,true	true,true		0	1	0	true	0
+misplaced-l-0	171	candidates	contexts	misplaced-file,misplaced-file,misplaced-file,misplaced-file,misplaced-file,misplaced-file,misplaced-file,misplaced-file	true,true,true,true,true,true,true,true	true,true,true,true,true,true,true,true		0	9	0	true	0
+misplaced-l-1	162	candidates	contexts	misplaced-file,misplaced-file,misplaced-file,misplaced-file,misplaced-file,misplaced-file,misplaced-file,misplaced-file	true,true,true,true,true,true,true,true	true,true,true,true,true,true,true,true		0	7	0	true	0
+single-context-s-0	18	one-vocabulary	unknown					0	0	0	true	0
+single-context-s-1	15	one-vocabulary	unknown					0	0	0	true	0
+single-context-m-0	44	one-vocabulary	unknown					0	0	0	true	0
+single-context-m-1	40	one-vocabulary	unknown					0	0	0	true	0
+single-context-l-0	170	one-vocabulary	unknown					0	0	0	true	0
+single-context-l-1	165	one-vocabulary	unknown					0	0	0	true	0
+no-signal-s-0	13	too-little	unknown					0	0	0	true	0
+no-signal-s-1	17	too-little	unknown					0	0	0	true	0
+no-signal-m-0	53	too-little	unknown					0	0	0	true	0
+no-signal-m-1	50	too-little	unknown					0	0	0	true	0
+no-signal-l-0	159	too-little	unknown					0	0	0	true	0
+no-signal-l-1	152	too-little	unknown					0	0	0	true	0
+thin-s-0	15	candidates	contexts					0	3	0	true	0
+thin-s-1	14	candidates	contexts					0	4	0	true	0
+thin-m-0	50	candidates	contexts					0	11	0	true	0
+thin-m-1	44	candidates	contexts					0	9	0	true	0
+thin-l-0	156	candidates	contexts					0	31	0	true	0
+thin-l-1	166	candidates	contexts					0	46	0	true	0
+blurred-s-0	14	candidates	contexts					0	1	0	true	0
+blurred-s-1	15	candidates	contexts					0	0	0	true	0
+blurred-m-0	49	candidates	contexts					0	5	0	true	0
+blurred-m-1	46	candidates	contexts					0	0	0	true	0
+blurred-l-0	165	candidates	contexts					0	8	0	true	0
+blurred-l-1	159	candidates	contexts					0	12	0	true	0
+coreless-s-0	14	candidates	contexts					0	1	0	true	0
+coreless-s-1	16	candidates	contexts					0	0	0	true	0
+coreless-m-0	46	candidates	contexts					0	2	0	true	0
+coreless-m-1	50	candidates	contexts					0	2	0	true	0
+coreless-l-0	158	candidates	contexts					0	4	0	true	0
+coreless-l-1	155	candidates	contexts					0	8	0	true	0
+whisper-s-0	15	candidates	contexts					0	1	0	true	0
+whisper-s-1	16	one-vocabulary	unknown					0	0	0	true	0
+whisper-m-0	48	one-vocabulary	unknown					0	0	0	true	0
+whisper-m-1	52	one-vocabulary	unknown					0	0	0	true	0
+whisper-l-0	159	one-vocabulary	unknown					0	0	0	true	0
+whisper-l-1	158	one-vocabulary	unknown					0	0	0	true	0
+grown-s-0	67	candidates	contexts					0	4	0	true	0
+grown-s-1	56	candidates	contexts					0	3	0	true	0
+grown-m-0	137	candidates	contexts				split-context:2	0	6	0	true	0
+grown-m-1	102	candidates	contexts				split-context:1	0	7	0	true	0
+grown-l-0	568	candidates	contexts					0	39	0	true	0
+grown-l-1	512	candidates	contexts				split-context:1	0	23	0	true	0

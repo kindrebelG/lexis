@@ -1,0 +1,27 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "Per-module copies are intended bounded-context separation, e.g. Administration and Meetings each own Member (Domain/Members/Member.cs)."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "The BuildingBlocks decorator (DomainEventsDispatching/UnitOfWorkCommandHandlerDecorator.cs:5) is shadowed by module-local ones (Payments ProcessingModule.cs:33), apparently dead, and there are five such copies."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "Identical but a tiny rule kept per aggregate (SubscriptionRenewalPayments/Rules/PriceOfferMustMatchPriceInPriceListRule.cs:6)."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "Three-line Autofac registration repeated in two composition roots (Registrations/Infrastructure/Configuration/UserAccess/UserAccessAutofacModule.cs:7)."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "Same-named boilerplate such as AllConstructorFinder.cs is the template's intended per-module autonomy, not snapshot directories."
+ }
+]

@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+lldap	reversed	0	found	crates/domain | crates/domain/src/types.rs :: crates/domain/src/types.rs
+lldap	reversed	1	missed	crates | crates/sql-backend-handler/src/sql_tables.rs :: crates/sql-backend-handler/src/sql_tables.rs
+lldap	reversed	2	found	crates/domain-handlers | crates/domain-handlers/src/handler.rs :: crates/domain-handlers/src/handler.rs
+lldap	reversed	3	missed	crates/domain-handlers | crates/domain-handlers/src/handler.rs :: crates/domain-handlers/src/handler.rs
+lldap	reversed	4	found	crates/domain | crates/domain/src/types.rs :: crates/domain/src/types.rs
+lldap	reversed	5	missed	crates/domain-handlers | crates/domain-handlers/src/handler.rs :: crates/domain-handlers/src/handler.rs
+lldap	tangle	0	no-site	
+lldap	tangle	1	no-site	
+lldap	tangle	2	no-site	
+lldap	tangle	3	no-site	
+lldap	tangle	4	no-site	
+lldap	tangle	5	no-site	
+lldap	leak	0	found	app/src/components/logout.rs :: app/src/components/logout.rs
+lldap	leak	1	found	app/src/components/app.rs :: app/src/components/app.rs
+lldap	leak	2	found	app/src/components/create_user_attribute.rs :: app/src/components/create_user_attribute.rs
+lldap	leak	3	found	crates/ldap/src/core/user.rs :: crates/ldap/src/core/user.rs
+lldap	leak	4	found	app/src/components/group_details_form.rs :: app/src/components/group_details_form.rs
+lldap	leak	5	found	crates/domain-model/src/model/password_reset_tokens.rs :: crates/domain-model/src/model/password_reset_tokens.rs
+lldap	copied-type	0	found	CreateGroupForm :: app/src/components/fragments/create_group.rs
+lldap	copied-type	1	missed	CreateUserInput :: app/src/components/form/inputs.rs
+lldap	copied-type	2	missed	DeleteGroup :: crates/access-control/src/delete_group.rs
+lldap	copied-type	3	missed	RemoveUserFromGroup :: migration-tool/src/remove_user_from_group.rs
+lldap	copied-type	4	found	CreateUserAttributeForm :: set-password/src/create_user_attribute.rs
+lldap	copied-type	5	missed	ValidationResults :: crates/access-control/src/access_control.rs
+lldap	copied-directory	0	found	app/src/infra_v2 :: app/src/infra_v2/api.rs, app/src/infra_v2/attributes.rs, app/src/infra_v2/common_component.rs, app/src/infra_v2/cookies.rs, app/src/infra_v2/form_utils.rs, app/src/infra_v2/functional.rs, app/src/infra_v2/graphql.rs, app/src/infra_v2/mod.rs, app/src/infra_v2/modal.rs, app/src/infra_v2/schema.rs, app/src/infra_v2/tooltip.rs
+lldap	copied-directory	1	found	app/src/components_v2 :: app/src/components_v2/add_group_member.rs, app/src/components_v2/add_user_to_group.rs, app/src/components_v2/app.rs, app/src/components_v2/avatar.rs, app/src/components_v2/banner.rs, app/src/components_v2/change_password.rs, app/src/components_v2/create_group.rs, app/src/components_v2/create_group_attribute.rs, app/src/components_v2/create_user.rs, app/src/components_v2/cr
+lldap	copied-directory	2	found	crates/sql-backend-handler/src_v2 :: crates/sql-backend-handler/src_v2/jwt_sql_tables.rs, crates/sql-backend-handler/src_v2/lib.rs, crates/sql-backend-handler/src_v2/logging.rs, crates/sql-backend-handler/src_v2/sql_backend_handler.rs, crates/sql-backend-handler/src_v2/sql_group_backend_handler.rs, crates/sql-backend-handler/src_v2/sql_migrations.rs, crates/sql-backend-handler/src_v2/sql_opaque_ha
+lldap	copied-directory	3	found	app/src/infra_v2 :: app/src/infra_v2/api.rs, app/src/infra_v2/attributes.rs, app/src/infra_v2/common_component.rs, app/src/infra_v2/cookies.rs, app/src/infra_v2/form_utils.rs, app/src/infra_v2/functional.rs, app/src/infra_v2/graphql.rs, app/src/infra_v2/mod.rs, app/src/infra_v2/modal.rs, app/src/infra_v2/schema.rs, app/src/infra_v2/tooltip.rs
+lldap	copied-directory	4	missed	crates/domain-model/src/model_v2 :: crates/domain-model/src/model_v2/deserialize.rs, crates/domain-model/src/model_v2/group_attribute_schema.rs, crates/domain-model/src/model_v2/group_attributes.rs, crates/domain-model/src/model_v2/group_object_classes.rs, crates/domain-model/src/model_v2/groups.rs, crates/domain-model/src/model_v2/jwt_refresh_storage.rs, crates/domain-model/src/model_v2/jwt_stora
+lldap	copied-directory	5	found	crates/graphql-server/src/query_v2 :: crates/graphql-server/src/query_v2/attribute.rs, crates/graphql-server/src/query_v2/filters.rs, crates/graphql-server/src/query_v2/group.rs, crates/graphql-server/src/query_v2/mod.rs, crates/graphql-server/src/query_v2/schema.rs, crates/graphql-server/src/query_v2/user.rs
+lldap	harmless	0	same	

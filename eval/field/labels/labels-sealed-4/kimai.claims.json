@@ -1,0 +1,255 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "src/Doctrine/ and src/Entity/",
+  "says": "use each other: 8 links from src/Entity/ to src/Doctrine/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "src/Doctrine/SecurityNotificationSubscriber.php",
+    "text": "uses `User` of src/Entity/User.php, as does 1 other file of src/Doctrine/"
+   },
+   {
+    "line": 12,
+    "path": "src/Doctrine/SecurityNotificationSubscriber.php",
+    "text": "uses `AccessToken` of src/Entity/AccessToken.php"
+   },
+   {
+    "line": 12,
+    "path": "src/Doctrine/TimesheetSubscriber.php",
+    "text": "uses `Timesheet` of src/Entity/Timesheet.php"
+   }
+  ],
+  "action": "Consider src/Doctrine/SecurityNotificationSubscriber.php, src/Doctrine/UserSecuritySignatureSubscriber.php for src/Entity/: 1 link from src/Doctrine/ to src/Entity/ would be left. Tried on the links only."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "src/Event/ and src/Invoice/",
+  "says": "use each other: 8 links from src/Invoice/ to src/Event/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "src/Event/InvoiceCreatedEvent.php",
+    "text": "uses `InvoiceModel` of src/Invoice/InvoiceModel.php, as do 2 other files of src/Event/"
+   },
+   {
+    "line": 13,
+    "path": "src/Event/InvoicePostRenderEvent.php",
+    "text": "uses `RendererInterface` of src/Invoice/RendererInterface.php, as does 1 other file of src/Event/"
+   }
+  ],
+  "action": "Consider src/Event/InvoicePostRenderEvent.php, src/Event/InvoicePreRenderEvent.php for src/Invoice/: 1 link from src/Event/ to src/Invoice/ would be left. Tried on the links only."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "src/Entity/",
+  "says": "is used by src/Form/ (78 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "src/Entity/MetaTableTypeTrait.php",
+    "text": "uses `YesNoType` of src/Form/Type/YesNoType.php"
+   },
+   {
+    "line": 12,
+    "path": "src/Entity/UserPreference.php",
+    "text": "uses `YesNoType` of src/Form/Type/YesNoType.php"
+   }
+  ],
+  "action": "Move only `YesNoType` below both: the rest of src/Form/Type/YesNoType.php is used where it is."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "src/Entity/",
+  "says": "is used by src/Invoice/ (27 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "src/Entity/Invoice.php",
+    "text": "uses `InvoiceModel` of src/Invoice/InvoiceModel.php"
+   }
+  ],
+  "action": "Hand these to src/Entity/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "src/Form/",
+  "says": "is used by src/Reporting/ (29 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 14,
+    "path": "src/Form/WeekByUserForm.php",
+    "text": "uses `WeekByUser` of src/Reporting/WeekByUser/WeekByUser.php"
+   },
+   {
+    "line": 14,
+    "path": "src/Form/YearByUserForm.php",
+    "text": "uses `YearByUser` of src/Reporting/YearByUser/YearByUser.php"
+   }
+  ],
+  "action": "Hand these to src/Form/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "src/Utils/",
+  "says": "is used by src/Form/ (12 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "src/Utils/DataTable.php",
+    "text": "uses `MultiUpdateTableDTO` of src/Form/MultiUpdate/MultiUpdateTableDTO.php"
+   }
+  ],
+  "action": "Move src/Form/MultiUpdate/MultiUpdateTableDTO.php out of src/Form/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "src/Repository/",
+  "says": "is used by src/Form/ (53 links), but reaches back into it in at least 5 places",
+  "exhibits": [
+   {
+    "line": 15,
+    "path": "src/Repository/Query/BaseQuery.php",
+    "text": "uses `DateRange` of src/Form/Model/DateRange.php"
+   },
+   {
+    "line": 12,
+    "path": "src/Repository/Query/DateRangeInterface.php",
+    "text": "uses `DateRange` of src/Form/Model/DateRange.php"
+   },
+   {
+    "line": 12,
+    "path": "src/Repository/Query/DateRangeTrait.php",
+    "text": "uses `DateRange` of src/Form/Model/DateRange.php"
+   },
+   {
+    "line": 14,
+    "path": "src/Repository/Query/InvoiceArchiveQuery.php",
+    "text": "uses `DateRange` of src/Form/Model/DateRange.php"
+   },
+   {
+    "line": 15,
+    "path": "src/Repository/Query/TimesheetQuery.php",
+    "text": "uses `DateRange` of src/Form/Model/DateRange.php"
+   }
+  ],
+  "action": "Move src/Form/Model/DateRange.php out of src/Form/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "src/Entity/",
+  "says": "is used by src/Validator/ (10 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "src/Entity/ExportTemplate.php",
+    "text": "uses `ExportRenderer` of src/Validator/Constraints/ExportRenderer.php"
+   }
+  ],
+  "action": "Move src/Validator/Constraints/ExportRenderer.php out of src/Validator/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "src/Entity/",
+  "says": "is used by src/Repository/ (116 links), but reaches back into it in at least 19 places",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "src/Entity/AccessToken.php",
+    "text": "uses `AccessTokenRepository` of src/Repository/AccessTokenRepository.php"
+   },
+   {
+    "line": 15,
+    "path": "src/Entity/Activity.php",
+    "text": "uses `ActivityRepository` of src/Repository/ActivityRepository.php"
+   },
+   {
+    "line": 12,
+    "path": "src/Entity/ActivityRate.php",
+    "text": "uses `ActivityRateRepository` of src/Repository/ActivityRateRepository.php"
+   },
+   {
+    "line": 12,
+    "path": "src/Entity/Bookmark.php",
+    "text": "uses `BookmarkRepository` of src/Repository/BookmarkRepository.php"
+   },
+   {
+    "line": 12,
+    "path": "src/Entity/Configuration.php",
+    "text": "uses `ConfigurationRepository` of src/Repository/ConfigurationRepository.php"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "14 more"
+   }
+  ],
+  "action": "Hand these to src/Entity/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "src/Utils/",
+  "says": "is used by src/Repository/ (11 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "src/Utils/DataTable.php",
+    "text": "uses `BaseQuery` of src/Repository/Query/BaseQuery.php"
+   },
+   {
+    "line": 12,
+    "path": "src/Utils/Pagination.php",
+    "text": "uses `BaseQuery` of src/Repository/Query/BaseQuery.php"
+   }
+  ],
+  "action": "Hand these to src/Utils/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 10,
+  "kind": "written-twice",
+  "subject": "WeekByUserForm",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 19,
+    "path": "src/Form/WeekByUserForm.php",
+    "text": "`$builder`, `$options`, `$resolver`, `AbstractType`, `FormBuilderInterface`, `OptionsResolver` and 9 more"
+   },
+   {
+    "line": 22,
+    "path": "src/Reporting/WeekByUser/WeekByUserForm.php",
+    "text": "has also `ReportSumType`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 11,
+  "kind": "written-twice",
+  "subject": "YearByUserForm",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 19,
+    "path": "src/Form/YearByUserForm.php",
+    "text": "`$builder`, `$options`, `$resolver`, `AbstractType`, `FormBuilderInterface`, `OptionsResolver` and 9 more"
+   },
+   {
+    "line": 22,
+    "path": "src/Reporting/YearByUser/YearByUserForm.php",
+    "text": "has also `ReportSumType`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ }
+]

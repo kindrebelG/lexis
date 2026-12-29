@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lexis · {{TITLE}}</title>
+<style>
+/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="brand">lexis<b id="title"></b></div>
+  <nav id="nav"></nav>
+  <div class="search"><input id="q" placeholder="find a module, file or word" autocomplete="off" spellcheck="false"></div>
+  <div class="meta" id="meta"></div>
+</header>
+<main>
+  <section class="view" id="v-overview"></section>
+  <section class="view" id="v-boundaries"></section>
+  <section class="view" id="v-map"><div class="card" id="mapwrap"><canvas id="field"></canvas><div class="maptools" id="maptools"></div><div class="maphint">scroll to zoom · drag to pan · click a word</div></div></section>
+  <section class="view" id="v-modules"><div class="split"><div class="card tree" id="tree"></div><div class="card detail" id="detail"></div></div></section>
+  <section class="view" id="v-contexts"></section>
+</main>
+<div class="tip" id="tip"></div>
+<footer id="foot"></footer>
+<script>
+const A=/*LEXIS_AUDIT*/null;
+const R=/*LEXIS_DATA*/null;
+/*SCRIPT*/</script>
+</body>
+</html>

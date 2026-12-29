@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+navidrome	reversed	0	found	model | model/plugin.go :: model/plugin.go
+navidrome	reversed	1	found	model | model/scanner.go :: model/scanner.go
+navidrome	reversed	2	found	core | core/artwork/artwork.go :: core/artwork/artwork.go
+navidrome	reversed	3	found	model | model/datastore.go :: model/datastore.go
+navidrome	reversed	4	found	model | model/mediafile.go :: model/mediafile.go
+navidrome	reversed	5	found	model | model/lyrics_parse.go :: model/lyrics_parse.go
+navidrome	tangle	0	found	core | db :: db/db.go, db/sqlb/sqlb.go
+navidrome	tangle	1	found	core | db :: db/db.go, db/sqlb/sqlb.go
+navidrome	tangle	2	found	core | log :: log/log.go
+navidrome	tangle	3	found	core | log :: log/log.go
+navidrome	tangle	4	found	core | log :: log/log.go
+navidrome	tangle	5	found	core | log :: log/log.go
+navidrome	leak	0	found	server/public/public.go :: server/public/public.go
+navidrome	leak	1	found	plugins/capabilities/auth.go :: plugins/capabilities/auth.go
+navidrome	leak	2	found	core/scrobbler/buffered_scrobbler.go :: core/scrobbler/buffered_scrobbler.go
+navidrome	leak	3	found	core/scrobbler/play_tracker.go :: core/scrobbler/play_tracker.go
+navidrome	leak	4	found	core/scrobbler/play_tracker.go :: core/scrobbler/play_tracker.go
+navidrome	leak	5	missed	utils/cache/file_caches.go :: utils/cache/file_caches.go
+navidrome	copied-type	0	found	ArtistCursor :: core/pluginauth/artist.go
+navidrome	copied-type	1	missed	SonicSimilarityResponse :: plugins/testdata/test-streams-rs/src/sonicsimilarity.rs
+navidrome	copied-type	2	found	FolderRepository :: utils/natural/folder.go
+navidrome	copied-type	3	missed	ArtistMBIDRetriever :: utils/interfaces.go
+navidrome	copied-type	4	missed	SonicSimilarityResponse :: plugins/testdata/test-streams-rs/src/sonicsimilarity.rs
+navidrome	copied-type	5	found	LibraryService :: adapters/listenbrainz/library.go
+navidrome	copied-directory	0	missed	plugins/pdk/rust/nd-pdk-host/src_v2 :: plugins/pdk/rust/nd-pdk-host/src_v2/lib.rs, plugins/pdk/rust/nd-pdk-host/src_v2/nd_host_artwork.rs, plugins/pdk/rust/nd-pdk-host/src_v2/nd_host_cache.rs, plugins/pdk/rust/nd-pdk-host/src_v2/nd_host_config.rs, plugins/pdk/rust/nd-pdk-host/src_v2/nd_host_http.rs, plugins/pdk/rust/nd-pdk-host/src_v2/nd_host_kvstore.rs, plugins/pdk/rust/nd-pdk-host/src_v2/nd_host
+navidrome	copied-directory	1	found	plugins_v2 :: plugins_v2/auth_adapter.go, plugins_v2/capabilities.go, plugins_v2/capability_lifecycle.go, plugins_v2/config_validation.go, plugins_v2/host_artwork.go, plugins_v2/host_cache.go, plugins_v2/host_config.go, plugins_v2/host_httpclient.go, plugins_v2/host_kvstore.go, plugins_v2/host_library.go, plugins_v2/host_matcher.go, plugins_v2/host_netguard.go, plugins_v2/host_scheduler.go, plugin
+navidrome	copied-directory	2	found	plugins/pdk/go/host_v2 :: plugins/pdk/go/host_v2/doc.go, plugins/pdk/go/host_v2/nd_host_artwork.go, plugins/pdk/go/host_v2/nd_host_artwork_stub.go, plugins/pdk/go/host_v2/nd_host_cache.go, plugins/pdk/go/host_v2/nd_host_cache_stub.go, plugins/pdk/go/host_v2/nd_host_config.go, plugins/pdk/go/host_v2/nd_host_config_stub.go, plugins/pdk/go/host_v2/nd_host_http.go, plugins/pdk/go/host_v2/nd_host_http_
+navidrome	copied-directory	3	found	plugins/cmd/ndpgen/internal_v2 :: plugins/cmd/ndpgen/internal_v2/generator.go, plugins/cmd/ndpgen/internal_v2/parser.go, plugins/cmd/ndpgen/internal_v2/pdk_parser.go, plugins/cmd/ndpgen/internal_v2/types.go, plugins/cmd/ndpgen/internal_v2/xtp_schema.go, plugins/cmd/ndpgen/internal_v2/xtp_schema_validate.go
+navidrome	copied-directory	4	found	core/artwork_v2 :: core/artwork_v2/agent_images.go, core/artwork_v2/animation.go, core/artwork_v2/artwork.go, core/artwork_v2/disc.go, core/artwork_v2/folders_album.go, core/artwork_v2/folders_artist.go, core/artwork_v2/gate.go, core/artwork_v2/housekeeping.go, core/artwork_v2/image_cache.go, core/artwork_v2/image_store.go, core/artwork_v2/library_fs.go, core/artwork_v2/playlist_cover.go, core/art
+navidrome	copied-directory	5	missed	plugins/cmd/ndpgen/testdata_v2 :: plugins/cmd/ndpgen/testdata_v2/codec_client_expected.rs, plugins/cmd/ndpgen/testdata_v2/comprehensive_client_expected.rs, plugins/cmd/ndpgen/testdata_v2/config_client_expected.rs, plugins/cmd/ndpgen/testdata_v2/counter_client_expected.rs, plugins/cmd/ndpgen/testdata_v2/echo_client_expected.rs, plugins/cmd/ndpgen/testdata_v2/list_client_expected.rs, plugins/cmd/ndp
+navidrome	harmless	0	same	

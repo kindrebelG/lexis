@@ -1,0 +1,1218 @@
+[
+ {
+  "kind": "reversed",
+  "paths": [
+   "src/common/security/chat-scope.ts"
+  ],
+  "side": "a",
+  "id": 0,
+  "repo": "OpenWA-1",
+  "true": true,
+  "breach": true,
+  "reason": "chat-scope.ts is the only non-spec file in src/common importing src/engine (identity/wa-id and jid-candidates) while engine imports common widely, so a shared low-level layer reaches up into the engine."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "src/engine/interfaces/whatsapp-engine.interface.ts",
+   "src/engine/adapters/baileys-message-mapper.ts"
+  ],
+  "side": "a",
+  "id": 1,
+  "repo": "OpenWA-1",
+  "true": false,
+  "breach": false,
+  "reason": "The mapper declares raw Baileys proto subsets and an input shape (BaileysIncomingFields) that takes most nested types from IncomingMessage by indexed access, so I saw no interface type declared a second time."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "src/modules/queue",
+   "src/modules/integration"
+  ],
+  "side": "b",
+  "id": 2,
+  "repo": "OpenWA-1",
+  "true": true,
+  "breach": true,
+  "reason": "The queue ingress processor imports integration's lock, enqueue service and entities, while five integration files import the job type IngressJobData back from the processor file, leaving the job contract inside a consumer."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "src/common",
+   "src/config"
+  ],
+  "side": "a",
+  "id": 3,
+  "repo": "OpenWA-1",
+  "true": true,
+  "breach": false,
+  "reason": "common/cache and common/throttler import config helpers and config imports common utilities and the logger, which is two-way use between foundation helper directories that I judge harmless."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "dashboard/src/services/api.ts",
+   "src/modules/session/dto/session-proxy.dto.ts"
+  ],
+  "side": "a",
+  "id": 4,
+  "repo": "OpenWA-1",
+  "true": true,
+  "breach": false,
+  "reason": "The dashboard's SessionProxy mirrors SessionProxyResponseDto because it is a separate frontend package, and scripts/check-contract-shapes.mjs explicitly maps and compares the pair."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "src/modules/chat-media",
+   "src/modules/message"
+  ],
+  "side": "b",
+  "id": 5,
+  "repo": "OpenWA-1",
+  "true": true,
+  "breach": false,
+  "reason": "message imports ChatMediaArchiveService while chat-media imports only the Message entity, and chat-media.module.ts documents that it is standalone on purpose to avoid a module cycle."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "src/modules/message/message.controller.ts",
+   "src/modules/auth"
+  ],
+  "side": "b",
+  "id": 6,
+  "repo": "OpenWA-1",
+  "true": true,
+  "breach": false,
+  "reason": "message.controller.ts is the only non-spec message file importing auth (decorators, permissions, ChatScopeService), which is normal NestJS controller wiring, while auth's return use is the guard importing BULK_MESSAGES_MAX."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "src/modules/message/entities/message-batch.entity.ts",
+   "dashboard/src/services/api.ts"
+  ],
+  "side": "b",
+  "id": 7,
+  "repo": "OpenWA-1",
+  "true": true,
+  "breach": false,
+  "reason": "BatchStatus, BatchProgress and BatchMessageResult are restated in the dashboard's api.ts with wire-format differences, which is the intended client-side copy of the HTTP contract in a separate package."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "src/modules/auth",
+   "src/modules/events"
+  ],
+  "side": "a",
+  "id": 8,
+  "repo": "OpenWA-1",
+  "true": true,
+  "breach": true,
+  "reason": "auth.service and browser-session.service import EventsGateway while the gateway imports AuthService and BrowserSessionService, a real service cycle patched with forwardRef."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "src/core/agent-tools/chat-id-schema.ts",
+   "src/modules/message"
+  ],
+  "side": "b",
+  "id": 9,
+  "repo": "OpenWA-1",
+  "true": false,
+  "breach": false,
+  "reason": "chat-id-schema.ts is not the single agent-tools file using message, since agent-tools.module.ts and many files under tools/ import it too; the lone back edge is actually bulk-message.service.ts importing chatIdSchema."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "src/client/lib/room-preferences.ts",
+   "src/client/media"
+  ],
+  "side": "b",
+  "id": 10,
+  "repo": "Piik-1",
+  "true": true,
+  "breach": false,
+  "reason": "media imports lib helpers widely and room-preferences.ts is the only lib file importing media (viewer-playback, voice-gate), but it only takes limits and mode lists for its storage schema, lib already reaches into channel and ui elsewhere, and there is no file cycle."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "src/client/webrtc",
+   "src/client/media"
+  ],
+  "side": "a",
+  "id": 11,
+  "repo": "Piik-1",
+  "true": true,
+  "breach": true,
+  "reason": "webrtc's stats.ts and video-codec-preflight.ts import media/sender-video-track and opus-receive-sdp.ts imports a constant from media/quality, while several media files import webrtc, so the two directories depend on each other."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "src/client/lib/release-update.ts",
+   "crates/server/src/release.rs"
+  ],
+  "side": "b",
+  "id": 12,
+  "repo": "Piik-1",
+  "true": true,
+  "breach": false,
+  "reason": "PublishedRelease and the release headline shape appear in both release-update.ts and release.rs, but these are separate TypeScript browser and Rust server implementations, and release.rs says it deliberately matches the shared headline format."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "src/shared/protocol.ts",
+   "crates/core/src/wire.rs"
+  ],
+  "side": "a",
+  "id": 13,
+  "repo": "Piik-1",
+  "true": true,
+  "breach": false,
+  "reason": "VideoCeiling and DegradationPreference are declared both as zod schemas in protocol.ts and as Rust types in wire.rs, which is the expected two-language statement of one wire contract."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "src/client/channel",
+   "src/client/webrtc"
+  ],
+  "side": "b",
+  "id": 14,
+  "repo": "Piik-1",
+  "true": false,
+  "breach": false,
+  "reason": "Only one webrtc file, sender-codec.ts (importing roomRequestTimeout), uses channel, so this is a single back-reference and not the several-file tangle described."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "src/client/lib/room-preferences.ts",
+   "src/client/media/viewer-playback.ts"
+  ],
+  "side": "a",
+  "id": 15,
+  "repo": "Piik-1",
+  "true": true,
+  "breach": false,
+  "reason": "room-preferences.ts imports SCREEN_BUFFER_TARGET_MAX_MS from media/viewer-playback.ts while media uses lib, but it is one constant used for schema validation and viewer-playback.ts imports nothing, so there is no cycle."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "crates/native/src/capture/linux/source.rs",
+   "crates/native/src/input"
+  ],
+  "side": "a",
+  "id": 16,
+  "repo": "Piik-1",
+  "true": true,
+  "breach": false,
+  "reason": "linux/source.rs uses input's EIS Connection and Source while input uses capture::Target, which follows from one Portal session granting both capture and input, as input/linux.rs states."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "src/client/media/quality.ts",
+   "src/client/ui"
+  ],
+  "side": "b",
+  "id": 17,
+  "repo": "Piik-1",
+  "true": true,
+  "breach": false,
+  "reason": "quality.ts is the media file importing from ui (a type-only CopyKey for label tables) while ui/diagnosis.ts imports a type from media, a compile-time-only link."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "src/client/components/ChannelDiagnosisHelp.tsx",
+   "src/client/components/living"
+  ],
+  "side": "a",
+  "id": 18,
+  "repo": "Piik-1",
+  "true": true,
+  "breach": false,
+  "reason": "ChannelDiagnosisHelp.tsx imports living/primitives and living/ReportProblem while living files import it back, which is ordinary composition between a component folder and its subfolder."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "crates/native/src/capture/linux/source.rs",
+   "crates/native/src/input"
+  ],
+  "side": "b",
+  "id": 19,
+  "repo": "Piik-1",
+  "true": true,
+  "breach": false,
+  "reason": "source.rs is the only capture file using crate::input, and input uses capture::Target; the coupling is the intentional shared Portal capture and input session."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "src/praisonai-agents/praisonaiagents",
+   "src/praisonai/praisonai"
+  ],
+  "side": "b",
+  "id": 20,
+  "repo": "PraisonAI-1",
+  "true": true,
+  "breach": true,
+  "reason": "The wrapper imports praisonaiagents throughout, and the core SDK lazily imports praisonai back (e.g. agent/agent.py:630 and 669, workflows.py:1886, gateway/__init__.py), so the lower layer depends on the upper one even though the imports are guarded."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "src/praisonai-agents/praisonaiagents/profiling/__init__.py",
+   "src/praisonai/praisonai/profiler.py"
+  ],
+  "side": "a",
+  "id": 21,
+  "repo": "PraisonAI-1",
+  "true": true,
+  "breach": true,
+  "reason": "TimingRecord, StreamingRecord and StreamingTracker are deliberately subclassed from core, but the wrapper's profiler.py still builds a second, separate Profiler implementation (_ProfilerImpl/ProfilerCompat) with its own parallel enable, record and clear API beside the core Profiler."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "src/praisonai-agents/praisonaiagents/llm/model_router.py",
+   "src/praisonai-code/praisonai_code/cli/features/router.py"
+  ],
+  "side": "a",
+  "id": 22,
+  "repo": "PraisonAI-1",
+  "true": true,
+  "breach": true,
+  "reason": "TaskComplexity is declared identically and ModelProfile slightly changed (added auto_select, optional strengths) in both llm/model_router.py and cli/features/router.py, each with its own model table."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "src/praisonai/praisonai",
+   "src/praisonai-code/praisonai_code"
+  ],
+  "side": "b",
+  "id": 23,
+  "repo": "PraisonAI-1",
+  "true": true,
+  "breach": true,
+  "reason": "The wrapper declares praisonai-code as a dependency and imports it widely, while praisonai_code reaches back into praisonai through _wrapper_bridge.py and its many callers, a two-way package dependency that stays a fault although it is lazy and optional."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "src/praisonai-code/praisonai_code/cli/execution/profiler.py",
+   "src/praisonai-code/praisonai_code/cli/features/benchmark.py"
+  ],
+  "side": "a",
+  "id": 24,
+  "repo": "PraisonAI-1",
+  "true": true,
+  "breach": true,
+  "reason": "FunctionStat is field-for-field identical in cli/execution/profiler.py and cli/features/benchmark.py, and CallGraph/CallGraphData and ModuleBreakdown are near-duplicates."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "src/praisonai-bot/praisonai_bot/bots/_rate_limit.py",
+   "src/praisonai-agents/praisonaiagents/llm/rate_limiter.py"
+  ],
+  "side": "b",
+  "id": 25,
+  "repo": "PraisonAI-1",
+  "true": false,
+  "breach": false,
+  "reason": "Both classes are called RateLimiter but are different types: one is an async per-channel messaging limiter with penalties and a shared store, the other a dataclass limiting LLM API requests and tokens per minute."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "src/praisonai/praisonai/context/artifact_store.py",
+   "src/praisonai-agents/praisonaiagents/context/artifact_store.py"
+  ],
+  "side": "b",
+  "id": 26,
+  "repo": "PraisonAI-1",
+  "true": true,
+  "breach": true,
+  "reason": "FileSystemArtifactStore is implemented twice with largely the same methods (store, load, tail, head, grep, chunk, delete, list_artifacts) but different default directories and layouts."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "src/praisonai-ts/src/ai",
+   "src/praisonai-ts/src/agent"
+  ],
+  "side": "a",
+  "id": 27,
+  "repo": "PraisonAI-1",
+  "true": true,
+  "breach": true,
+  "reason": "Many files in src/agent import from ../ai, while ai/request-agent.ts imports forkAgent and the Agent type from ../agent and ai/agent-loop.ts imports agent/cancelled, so the two directories use each other."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "src/praisonai-code/praisonai_code/_wrapper_bridge.py",
+   "src/praisonai-code/praisonai_code/cli/commands/endpoints.py",
+   "src/praisonai-code/praisonai_code/cli/commands/github.py"
+  ],
+  "side": "a",
+  "id": 28,
+  "repo": "PraisonAI-1",
+  "true": false,
+  "breach": false,
+  "reason": "Neither cli/commands/endpoints.py nor github.py imports _wrapper_bridge, and _wrapper_bridge.py imports neither of them (it only imports cli.main), so these files do not form the stated two-way use."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "src/praisonai-agents/praisonaiagents/rag/retriever.py",
+   "src/praisonai-agents/praisonaiagents/knowledge/rerankers.py"
+  ],
+  "side": "b",
+  "id": 29,
+  "repo": "PraisonAI-1",
+  "true": true,
+  "breach": true,
+  "reason": "SimpleReranker is defined in both rag/retriever.py and knowledge/rerankers.py with the same name 'simple' but different input, output and scoring, although retriever.py already imports the shared RerankerProtocol."
+ },
+ {
+  "kind": "leak",
+  "paths": [
+   "backend_api_python/app/services/strategy_v2/equity_data.py"
+  ],
+  "side": "a",
+  "id": 30,
+  "repo": "QuantDinger-1",
+  "true": true,
+  "breach": true,
+  "reason": "equity_data.py calls yfinance's Ticker.history itself (lines 114-130) and also opens a DB connection (line 177), and no other file in strategy_v2 calls an outside market provider, although app/data_sources exists for that."
+ },
+ {
+  "kind": "leak",
+  "paths": [
+   "backend_api_python/app/routes/agent_v1/runtime.py"
+  ],
+  "side": "b",
+  "id": 31,
+  "repo": "QuantDinger-1",
+  "true": true,
+  "breach": true,
+  "reason": "The route handlers in agent_v1/runtime.py run raw SQL through get_db_connection for the overview counts and strategy logs, while most sibling agent_v1 files have no SQL (a few, such as trading_data.py, do)."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "backend_api_python/app/services/alpaca_trading/client.py",
+   "backend_api_python/app/services/ibkr_trading/client.py"
+  ],
+  "side": "a",
+  "id": 32,
+  "repo": "QuantDinger-1",
+  "true": true,
+  "breach": true,
+  "reason": "Both client.py files define an OrderResult dataclass with the same fields, differing only in order_id's type (str against int), and the Alpaca docstring says it mirrors the IBKR one."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "backend_api_python/app/services",
+   "backend_api_python/app/services/market"
+  ],
+  "side": "b",
+  "id": 33,
+  "repo": "QuantDinger-1",
+  "true": true,
+  "breach": true,
+  "reason": "services/market imports kline, market_data_service, market_scheduler and others, while kline, market_data_service, market_scheduler and many other services files import services.market back, often through function-local imports."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "backend_api_python/app/observability",
+   "backend_api_python/app/utils"
+  ],
+  "side": "b",
+  "id": 34,
+  "repo": "QuantDinger-1",
+  "true": true,
+  "breach": false,
+  "reason": "utils/logger and utils/db_postgres import the leaf modules observability/context and db_metrics while observability/metrics and trading import utils.db and utils.logger, which is ordinary cross-cutting instrumentation with a cycle only at directory level."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "backend_api_python/app/utils/agent_jobs.py",
+   "backend_api_python/app/tasks"
+  ],
+  "side": "b",
+  "id": 35,
+  "repo": "QuantDinger-1",
+  "true": true,
+  "breach": true,
+  "reason": "utils/agent_jobs.py imports execute_agent_job from app.tasks.agent_jobs (line 198) while that task file drives utils.agent_jobs, including its private functions, and it is the only utils file that imports tasks."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "backend_api_python/app/services/live_trading",
+   "backend_api_python/app/services/pending_orders"
+  ],
+  "side": "a",
+  "id": 36,
+  "repo": "QuantDinger-1",
+  "true": true,
+  "breach": true,
+  "reason": "Several live_trading files (executors, adapters, htx, position_query) import pending_orders helpers and many pending_orders files import live_trading clients and records."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "backend_api_python/app/services/strategy_v2",
+   "backend_api_python/app/services/strategy_runtime"
+  ],
+  "side": "b",
+  "id": 37,
+  "repo": "QuantDinger-1",
+  "true": true,
+  "breach": true,
+  "reason": "strategy_v2 (live_execution, deployment, market_data) imports strategy_runtime, and strategy_runtime (timeframes, signal_lane, executors, live_portfolio) imports strategy_v2."
+ },
+ {
+  "kind": "leak",
+  "paths": [
+   "backend_api_python/app/routes/portfolio.py"
+  ],
+  "side": "a",
+  "id": 38,
+  "repo": "QuantDinger-1",
+  "true": true,
+  "breach": true,
+  "reason": "routes/portfolio.py opens get_db_connection and executes SQL directly in many handlers, even though a services/portfolio package exists."
+ },
+ {
+  "kind": "leak",
+  "paths": [
+   "backend_api_python/app/routes/alpaca.py"
+  ],
+  "side": "a",
+  "id": 39,
+  "repo": "QuantDinger-1",
+  "true": true,
+  "breach": true,
+  "reason": "routes/alpaca.py itself selects, updates and inserts rows in qd_exchange_credentials, including the upsert logic, whereas the sibling ibkr.py has no database code."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "mygo/internal/platform/island.go",
+   "mygo/internal/ui/shell/island.go"
+  ],
+  "side": "b",
+  "id": 40,
+  "repo": "YesPlayMusic-1",
+  "true": true,
+  "breach": false,
+  "reason": "IslandSong is field-for-field identical in platform/island.go and ui/shell/island.go, but this is deliberate decoupling: the shell declares its own interface and data type, and the root island.go adapts it with the compile-checked conversion platform.IslandSong(i)."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "mygo/internal/app/shortcuts/config.go",
+   "mygo/internal/ui/pages/shortcuts.go"
+  ],
+  "side": "a",
+  "id": 41,
+  "repo": "YesPlayMusic-1",
+  "true": true,
+  "breach": false,
+  "reason": "The `draft` struct in pages/shortcuts.go repeats Binding's Key, Ctrl, Alt, Shift and Meta and adds More, but it is private form state for the shortcut editor (partial, with the picker's 'more' flag) that is turned into a shortcuts.Binding to check and save."
+ },
+ {
+  "kind": "leak",
+  "paths": [
+   "mygo/internal/app/online/data.go"
+  ],
+  "side": "b",
+  "id": 42,
+  "repo": "YesPlayMusic-1",
+  "true": true,
+  "breach": false,
+  "reason": "data.go reads, writes and trims JSON files with os calls itself, but its Data type is the package's dedicated memory-and-disk response cache, so file access is its job rather than a business file bypassing a storage layer."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "mygo/internal/mcp/server.go"
+  ],
+  "side": "a",
+  "id": 43,
+  "repo": "YesPlayMusic-1",
+  "true": false,
+  "breach": false,
+  "reason": "server.go imports ui/l10n, but l10n does not import mcp, and if A is taken as internal/ui (whose agent and pages use mcp) then config.go and http.go also use l10n, so server.go is not the single file going back."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "mygo/internal/ui/shell/island.go",
+   "mygo/internal/platform/island.go"
+  ],
+  "side": "a",
+  "id": 44,
+  "repo": "YesPlayMusic-1",
+  "true": true,
+  "breach": false,
+  "reason": "This is the same pair as 40: the two identical IslandSong types keep ui/shell independent of the platform package, and the root adapter's direct type conversion would fail to compile if they drifted apart."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "crates/coral-run/src/invocation.rs",
+   "crates/coral-v8/src/lib.rs"
+  ],
+  "side": "a",
+  "id": 45,
+  "repo": "coral-1",
+  "true": true,
+  "breach": true,
+  "reason": "`ToolBodyOutcome` in coral-run/src/invocation.rs has the same three variants and fields as the public one in coral-v8/src/lib.rs, and coral-run already depends on coral-v8 and uses its types directly, though the copy is filled from wire messages, so this is a minor fault."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "apps/reef/app/views/accounts",
+   "apps/reef/app/views/providers"
+  ],
+  "side": "a",
+  "id": 46,
+  "repo": "coral-1",
+  "true": true,
+  "breach": true,
+  "reason": "Several files in views/accounts import from views/providers (types, account-labels) and several in views/providers import from views/accounts (types, account-states, device-code, oauth-failure), so the two feature folders depend on each other."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "apps/reef/app/wax/theme/global.css.ts"
+  ],
+  "side": "a",
+  "id": 47,
+  "repo": "coral-1",
+  "true": true,
+  "breach": false,
+  "reason": "global.css.ts is the only theme file importing from wax/components, and it takes just SIDEBAR_MOUNTED_SELECTOR so an app-wide body rule, explained by its comment, does not repeat the selector string."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "crates/coral-tools/src/types.rs",
+   "crates/coral-workspace/src/types.rs"
+  ],
+  "side": "b",
+  "id": 48,
+  "repo": "coral-1",
+  "true": true,
+  "breach": false,
+  "reason": "Both crates define `LifecycleOutcome { Accepted }` and an `AdministrativeLifecycleEvent`, but each event has its own domain's actor, action and target fields, so these are deliberately separate per-domain vocabularies."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "crates/coral-policy/src/types.rs",
+   "crates/coral-tools/src/types.rs"
+  ],
+  "side": "b",
+  "id": 49,
+  "repo": "coral-1",
+  "true": true,
+  "breach": false,
+  "reason": "coral-policy and coral-tools repeat the `LifecycleOutcome`, `LifecycleAction` and `AdministrativeLifecycleEvent` names, but the actions, storage strings and event fields are specific to each domain."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "apps/reef/app/views/management",
+   "apps/reef/app/views/accounts"
+  ],
+  "side": "a",
+  "id": 50,
+  "repo": "coral-1",
+  "true": true,
+  "breach": true,
+  "reason": "views/accounts imports layout, forms, the connect dialog and types from views/management, while several management files import types, device-code and oauth-failure from views/accounts, so each uses the other."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "crates/coral-search/src/retriever/plan.rs"
+  ],
+  "side": "b",
+  "id": 51,
+  "repo": "coral-1",
+  "true": true,
+  "breach": true,
+  "reason": "retriever/plan.rs imports `compact_identifier_variant` from the indexer, while indexer.rs and indexer/tools.rs import `split_words` and `path_words` from plan.rs, a module cycle over shared text helpers that belong in a neutral module."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "crates/coral-provider/src/types.rs",
+   "crates/coral-tools/src/types.rs"
+  ],
+  "side": "a",
+  "id": 52,
+  "repo": "coral-1",
+  "true": true,
+  "breach": false,
+  "reason": "Both crates have `LifecycleOutcome` and `AdministrativeLifecycleEvent`, but the provider versions have different variants (Succeeded, Failed) and fields (LifecycleActor, optional workspace), so they are domain-owned types."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "crates/coral-app/src/telemetry/mod.rs"
+  ],
+  "side": "b",
+  "id": 53,
+  "repo": "coral-1",
+  "true": true,
+  "breach": true,
+  "reason": "telemetry/mod.rs imports `crate::bootstrap::AppError` as its initialization return type, while bootstrap imports telemetry's config and error types, so the lower-level module depends back on startup code."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "crates/coral-run/src/tool_result_shape.rs",
+   "crates/coral-agent/src/run_tools.rs"
+  ],
+  "side": "b",
+  "id": 54,
+  "repo": "coral-1",
+  "true": true,
+  "breach": false,
+  "reason": "The `ToolResultShape` in coral-agent/src/run_tools.rs is a private borrowing `Serialize` view with the same four fields, built from coral-run's getters to shape the JSON shown to the model, which is a deliberate output DTO."
+ },
+ {
+  "kind": "leak",
+  "paths": [
+   "packages/server/src/utils/traefik/forward-auth.ts"
+  ],
+  "side": "a",
+  "id": 55,
+  "repo": "dokploy-1",
+  "true": true,
+  "breach": true,
+  "reason": "forward-auth.ts queries db.query.forwardAuthSettings itself while the other traefik utils do not query the database, and it repeats the lookup that getForwardAuthSettings in services/proprietary/forward-auth.ts already provides."
+ },
+ {
+  "kind": "leak",
+  "paths": [
+   "apps/dokploy/server/api/utils/plan-limits.ts"
+  ],
+  "side": "a",
+  "id": 56,
+  "repo": "dokploy-1",
+  "true": true,
+  "breach": false,
+  "reason": "plan-limits.ts runs four db queries and most sibling utils do not (demo-privacy.ts does), but they are just the row counts a plan-limit guard exists to make."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "packages/server/src/services/server-security.ts",
+   "apps/dokploy/src/components/dashboard/settings/servers/security/ssh-tab.tsx"
+  ],
+  "side": "b",
+  "id": 57,
+  "repo": "dokploy-1",
+  "true": true,
+  "breach": false,
+  "reason": "The PermitRootLogin union is declared both in server-security.ts and in ssh-tab.tsx, but it is a three-literal UI copy that the type checker checks against the tRPC data where it is assigned."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "apps/dokploy/src/components/layouts",
+   "apps/dokploy/src/components/dashboard"
+  ],
+  "side": "a",
+  "id": 58,
+  "repo": "dokploy-1",
+  "true": true,
+  "breach": false,
+  "reason": "header.tsx and update-server.tsx import dashboard widgets while project-page.tsx and onboarding-shell.tsx import HeaderSlot and AuthBackdrop, which is ordinary composition of app chrome and pages with no file cycle seen among these."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "packages/server/src/services/patch-repo.ts",
+   "apps/dokploy/src/components/dashboard/application/patches/patch-editor.tsx"
+  ],
+  "side": "b",
+  "id": 59,
+  "repo": "dokploy-1",
+  "true": true,
+  "breach": false,
+  "reason": "DirectoryEntry is declared identically in patch-repo.ts and patch-editor.tsx, but it is a small local client copy of a tRPC response shape that type checking would flag if it became incompatible."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "apps/dokploy/server/wss/authorize.ts",
+   "apps/dokploy/server/wss/plan.ts"
+  ],
+  "side": "a",
+  "id": 60,
+  "repo": "dokploy-1",
+  "true": true,
+  "breach": false,
+  "reason": "WssSession is declared identically in both files (WssUser differs), but they sit in the same server/wss directory and it is a one-line structural alias."
+ },
+ {
+  "kind": "leak",
+  "paths": [
+   "apps/dokploy/server/queues/concurrency.ts"
+  ],
+  "side": "b",
+  "id": 61,
+  "repo": "dokploy-1",
+  "true": true,
+  "breach": false,
+  "reason": "concurrency.ts queries db.query.server directly, unlike the other queue files, but it is a small dedicated resolver reading one column with a fallback."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "apps/dokploy/src/components/proprietary",
+   "apps/dokploy/src/components/dashboard"
+  ],
+  "side": "b",
+  "id": 62,
+  "repo": "dokploy-1",
+  "true": true,
+  "breach": false,
+  "reason": "Dashboard files import proprietary sections and gates, and proprietary files import SwitchRow, DnsHelperModal and others from dashboard, which is feature composition across a licence-based folder split rather than a layering fault."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "apps/api/src/schema.ts",
+   "apps/dokploy/server/queues/queue-types.ts"
+  ],
+  "side": "b",
+  "id": 63,
+  "repo": "dokploy-1",
+  "true": true,
+  "breach": true,
+  "reason": "DeployJob in apps/api/src/schema.ts and queue-types.ts is the wire contract used by utils/deploy.ts and has drifted: freshVolumes is missing from the zod schema (so it would be stripped) and optionality differs."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "packages/server/src/utils/docker/compose/service.ts",
+   "packages/server/src/utils/docker/isolation/service.ts"
+  ],
+  "side": "a",
+  "id": 64,
+  "repo": "dokploy-1",
+  "true": true,
+  "breach": true,
+  "reason": "compose/service.ts and isolation/service.ts are identical, including DependsOnObject, and only the compose copy is imported by compose.ts, so the other is a dead duplicate."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "nanobot/utils/restart.py"
+  ],
+  "side": "b",
+  "id": 65,
+  "repo": "nanobot-1",
+  "true": true,
+  "breach": true,
+  "reason": "utils/restart.py is the only utils file importing nanobot.command (command.results line/render) while command/builtin.py imports it back, so restart-notice logic sitting in utils makes a low-level package depend on higher ones (command, bus, session)."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "nanobot/utils/llm_runtime.py",
+   "nanobot/utils/tool_hints.py"
+  ],
+  "side": "a",
+  "id": 66,
+  "repo": "nanobot-1",
+  "true": true,
+  "breach": true,
+  "reason": "utils/llm_runtime.py and utils/tool_hints.py import providers.base and related modules, while providers import utils (fallback_provider even imports LLMRuntime from utils), so the two packages depend on each other."
+ },
+ {
+  "kind": "leak",
+  "paths": [
+   "nanobot/utils/searchusage.py"
+  ],
+  "side": "b",
+  "id": 67,
+  "repo": "nanobot-1",
+  "true": true,
+  "breach": false,
+  "reason": "searchusage.py does call api.tavily.com with httpx, but the whole file is a small dedicated usage client used by the /status command, not business logic with a call mixed in."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "nanobot/command/application.py"
+  ],
+  "side": "a",
+  "id": 68,
+  "repo": "nanobot-1",
+  "true": true,
+  "breach": false,
+  "reason": "command/application.py imports goal.command.register_goal_command while goal/command.py uses command, but application.py is the composition point that registers core and feature commands."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "nanobot/channels/manager.py"
+  ],
+  "side": "b",
+  "id": 69,
+  "repo": "nanobot-1",
+  "true": true,
+  "breach": false,
+  "reason": "channels/manager.py is the only non-test channels file importing nanobot.agent (the MCPRuntimeSnapshot data type, used to annotate a callback passed through), while agent uses channels.notification_routes, and the manager is the hub that wires services together."
+ },
+ {
+  "kind": "leak",
+  "paths": [
+   "nanobot/utils/searchusage.py"
+  ],
+  "side": "a",
+  "id": 70,
+  "repo": "nanobot-1",
+  "true": true,
+  "breach": false,
+  "reason": "Same as 67: the outbound Tavily request is in searchusage.py, which exists only as the adapter for that usage endpoint."
+ },
+ {
+  "kind": "leak",
+  "paths": [
+   "nanobot/utils/media_metadata.py"
+  ],
+  "side": "b",
+  "id": 71,
+  "repo": "nanobot-1",
+  "true": true,
+  "breach": false,
+  "reason": "media_metadata.py opens SQLite itself, but it is a self-contained best-effort dimension cache module that owns that index file, so the database access is its purpose."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "nanobot/utils",
+   "nanobot/providers"
+  ],
+  "side": "a",
+  "id": 72,
+  "repo": "nanobot-1",
+  "true": true,
+  "breach": true,
+  "reason": "utils/llm_runtime.py and tool_hints.py import providers, and several providers files import utils, including LLMRuntime, a provider-domain type misplaced in utils that closes the cycle."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "packages/client-core/gateway-requests.ts",
+   "tui/src/client/validation.ts"
+  ],
+  "side": "a",
+  "id": 73,
+  "repo": "nanobot-1",
+  "true": true,
+  "breach": true,
+  "reason": "The webui_response wire shape is declared in GatewayReply in client-core/gateway-requests.ts and again as WebUIResponseEvent in tui/src/client/validation.ts (ok as boolean, error optional), so the protocol type can drift."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "nanobot/session/turn_continuation.py",
+   "nanobot/session/webui_titles.py",
+   "nanobot/session/webui_turns.py",
+   "nanobot/agent"
+  ],
+  "side": "b",
+  "id": 74,
+  "repo": "nanobot-1",
+  "true": true,
+  "breach": true,
+  "reason": "session/webui_titles.py and webui_turns.py import agent.subagent and agent.tools.context at runtime (turn_continuation.py only for typing), while agent/loop.py and others import session, so the session layer and agent depend on each other."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "src/components/AdminUsersTable.tsx",
+   "src/app/admin/users/AdminUsersTable.tsx"
+  ],
+  "side": "b",
+  "id": 75,
+  "repo": "pangolin-1",
+  "true": true,
+  "breach": true,
+  "reason": "GlobalUserRow is declared in both files, differing only by serverAdmin, and page.tsx imports only the components version, so the app/admin copy is a stale leftover."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "server/emails/index.ts"
+  ],
+  "side": "b",
+  "id": 76,
+  "repo": "pangolin-1",
+  "true": true,
+  "breach": false,
+  "reason": "server/emails/index.ts imports config and logger to build the SMTP client while server/lib/sendVirtualApiKeyEmail.ts imports sendEmail, which is ordinary use of shared configuration and logging."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "server/routers/dnsBlocking/types.ts",
+   "server/private/lib/dnsBlocklist/logDnsQueries.ts"
+  ],
+  "side": "b",
+  "id": 77,
+  "repo": "pangolin-1",
+  "true": true,
+  "breach": true,
+  "reason": "DnsQueryAction = \"allowed\" | \"blocked\" is declared identically in dnsBlocking/types.ts and again in logDnsQueries.ts instead of being imported."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "src/lib/launcherResourceAccess.ts",
+   "server/routers/launcher/formatLauncherAccess.ts"
+  ],
+  "side": "b",
+  "id": 78,
+  "repo": "pangolin-1",
+  "true": true,
+  "breach": true,
+  "reason": "PublicResourceAccessInput, SiteResourceAccessInput and LauncherAccessFields are declared in both files along with copied formatting logic, and they have drifted (only the server one has exitNodeEndpoint)."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "server/routers/launcher/formatLauncherAccess.ts",
+   "src/lib/launcherResourceAccess.ts"
+  ],
+  "side": "b",
+  "id": 79,
+  "repo": "pangolin-1",
+  "true": true,
+  "breach": true,
+  "reason": "The server formatter and src/lib/launcherResourceAccess.ts each declare the same access input and output types, already diverged by exitNodeEndpoint."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "server/lib/lock.ts",
+   "server/private/lib/lock.ts"
+  ],
+  "side": "a",
+  "id": 80,
+  "repo": "pangolin-1",
+  "true": true,
+  "breach": false,
+  "reason": "LocalLockRecord and the LockManager class exist in both files on purpose, as the in-memory open-source version and the Redis-backed private version of one module swapped by edition."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "server/lib/exitNodes/exitNodeComms.ts",
+   "server/private/lib/exitNodes/exitNodeComms.ts"
+  ],
+  "side": "a",
+  "id": 81,
+  "repo": "pangolin-1",
+  "true": true,
+  "breach": false,
+  "reason": "ExitNodeRequest is repeated (the open-source one adds timeoutMs) inside the two edition-specific implementations of sendToExitNode that the #dynamic alias swaps."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "server/private/routers/ws/messageHandlers.ts"
+  ],
+  "side": "a",
+  "id": 82,
+  "repo": "pangolin-1",
+  "true": true,
+  "breach": false,
+  "reason": "private/routers/ws/messageHandlers.ts imports handlers from remoteExitNode, newt and olm while remoteExitNode files import sendToClient from ws, but it is just the message-type registry that wires handlers up."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "server/routers/launcher/formatLauncherAccess.ts",
+   "src/lib/launcherResourceAccess.ts"
+  ],
+  "side": "a",
+  "id": 83,
+  "repo": "pangolin-1",
+  "true": true,
+  "breach": true,
+  "reason": "LauncherAccessFields and the two resource access input types are duplicated between formatLauncherAccess.ts and launcherResourceAccess.ts, with one field of drift."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "src/app/auth/reset-password/ResetPasswordForm.tsx",
+   "src/components/ResetPasswordForm.tsx"
+  ],
+  "side": "a",
+  "id": 84,
+  "repo": "pangolin-1",
+  "true": true,
+  "breach": true,
+  "reason": "ResetPasswordFormProps is declared in both files and page.tsx imports only the components one, leaving the app/auth form as an unused, diverged copy."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "backend/pkg/database",
+   "backend/pkg/tools"
+  ],
+  "side": "b",
+  "id": 85,
+  "repo": "pentagi-1",
+  "true": true,
+  "breach": false,
+  "reason": "Many files in tools import database and database/converter/converter.go imports tools, but the only return edge is a mapping subpackage (GetToolTypeMapping), so the sqlc database package has no real cycle."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "backend/pkg/templates/validator/testdata.go"
+  ],
+  "side": "a",
+  "id": 86,
+  "repo": "pentagi-1",
+  "true": true,
+  "breach": false,
+  "reason": "validator/testdata.go is the only templates file importing database, providers and tools (which import templates back), and it deliberately builds dummy data of the production types for ValidatePrompt in a separate subpackage."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "frontend/src/components/shared/file-manager/use-file-manager-dnd.ts",
+   "frontend/src/hooks/use-files-drag-and-drop.ts"
+  ],
+  "side": "a",
+  "id": 87,
+  "repo": "pentagi-1",
+  "true": true,
+  "breach": false,
+  "reason": "FileManagerContainerDndHandlers and DragHandlers share the four onDragEnter/Leave/Over/Drop signatures (each adds one member), but that is the standard DOM handler shape for two different behaviours (intra-tree move versus external file drop)."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "backend/cmd/ctester/models.go",
+   "backend/pkg/providers/tester/cases/result.go"
+  ],
+  "side": "a",
+  "id": 88,
+  "repo": "pentagi-1",
+  "true": true,
+  "breach": false,
+  "reason": "cmd/ctester TestResult repeats cases.TestResult with LatencyMs, Response and Expected changes, but it is a commented CLI view model ('for CLI compatibility') filled by convertToAgentResults."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "backend/cmd/installer/processor/logic.go",
+   "backend/cmd/installer/processor/pull_reference.go",
+   "backend/cmd/installer/processor/state.go"
+  ],
+  "side": "a",
+  "id": 89,
+  "repo": "pentagi-1",
+  "true": false,
+  "breach": false,
+  "reason": "All three files are one Go package and do not use each other both ways: state.go calls nothing from logic.go or pull_reference.go (its ProductStack comes from processor.go), and pull_reference.go's p.state is the external state package, not state.go."
+ },
+ {
+  "kind": "reversed",
+  "paths": [
+   "frontend/src/features/flows/vector-stores/flow-vector-stores.tsx"
+  ],
+  "side": "b",
+  "id": 90,
+  "repo": "pentagi-1",
+  "true": true,
+  "breach": false,
+  "reason": "features/flows/flow-tabs.tsx imports FlowVectorStores and flow-vector-stores.tsx alone imports '../flow-tasks-dropdown' back, which is ordinary composition within one feature with no file cycle."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "backend/pkg/server/models/prompts.go",
+   "backend/pkg/database/models.go"
+  ],
+  "side": "b",
+  "id": 91,
+  "repo": "pentagi-1",
+  "true": true,
+  "breach": false,
+  "reason": "models.Prompt mirrors the sqlc-generated database.Prompt with different scalar types, being the REST layer's GORM and validation DTO beside generated code."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "backend/pkg/database",
+   "backend/pkg/providers"
+  ],
+  "side": "b",
+  "id": 92,
+  "repo": "pentagi-1",
+  "true": true,
+  "breach": false,
+  "reason": "providers imports database while database/converter and database/knowledge import providers packages, but these are adapter and service subpackages and the generated database package does not depend on providers."
+ },
+ {
+  "kind": "copied-type",
+  "paths": [
+   "backend/pkg/server/models/flows.go",
+   "backend/pkg/database/models.go"
+  ],
+  "side": "b",
+  "id": 93,
+  "repo": "pentagi-1",
+  "true": true,
+  "breach": false,
+  "reason": "models.Flow has the same fields as the generated database.Flow, but it is the REST API model with validation and swagger tags, converted explicitly by convertFlowToDatabase."
+ },
+ {
+  "kind": "tangle",
+  "paths": [
+   "frontend/src/features/resources",
+   "frontend/src/features/flows"
+  ],
+  "side": "a",
+  "id": 94,
+  "repo": "pentagi-1",
+  "true": true,
+  "breach": true,
+  "reason": "features/resources imports SEARCH_DEBOUNCE_MS and stripFlowRootPrefix from features/flows/files while several flows files import resources helpers and hooks, so shared utilities sit inside features that depend on each other."
+ }
+]

@@ -1,0 +1,47 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "frontend/app/lib/validators/inputs.ts:2 does import useGlobalI18n, a tiny i18n accessor, which is ordinary wiring."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "Only the startup bootstrap mealie/db/init_db.py:16-18 reaches into repos, by design (the exhibit's `init_users` is just the module name, not a used symbol)."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "Only the seeding bootstrap mealie/db/init_db.py:19-20 takes these schemas, which is intended."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "mealie/core does link both ways (core/dependencies/dependencies.py:19), but the exhibits are ubiquitous settings and logger accessors that nobody would inject instead."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "mealie/repos/repository_generic.py:25 and schema/cookbook/cookbook.py:15 depend on services/query_filter/builder.py, a low-level query builder placed in the service layer."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "mealie/alembic/versions/2024-10-08-21.17.31_86054b40fd06_added_query_filter_string_to_cookbook_.py:108 is a frozen migration snapshot of mealie/db/models/household/mealplan.py:30, meant to differ."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "mealie/alembic/versions/2023-02-14-20.45.41_5ab195a474eb_add_normalized_search_properties.py:29 and 2025-02-09 ...remove_instructions_index.py:30 are deliberately minimal per-migration snapshots."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "mealie/alembic/versions/2024-11-20-17.30.41_b9e516e2d3b3_add_household_to_recipe_last_made_.py:41 is a per-migration table snapshot that must stay independent."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "mealie/alembic/versions/2023-10-04-14.29.26_dded3119c1fe_added_unique_constraints.py:35 repeats a three-line migration snapshot on purpose."
+ }
+]

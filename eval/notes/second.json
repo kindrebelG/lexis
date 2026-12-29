@@ -1,0 +1,899 @@
+[
+ {
+  "repo": "risingwave",
+  "rank": 4,
+  "kind": "values without a type",
+  "says": "`columns`, `emit_mode`, `name` are handed on side by side through 7 differently named functions in 3 files",
+  "places": [
+   "src/frontend/src/binder/create_view.rs:35 new",
+   "src/frontend/src/handler/alter_mv.rs:134 handle_alter_mv_bound",
+   "src/frontend/src/handler/create_mv.rs:107 explain_create_mv_plan",
+   "src/frontend/src/handler/create_mv.rs:121 gen_create_mv_plan_bound"
+  ],
+  "id": 1,
+  "factual": "true",
+  "worth": "consider",
+  "reason": "name, columns and emit_mode go side by side from handle_create_mv through handle_create_mv_bound, gen_create_mv_graph, gen_create_mv_plan_bound, explain_create_mv_plan, handle_alter_mv_bound and BoundCreateView::new. A small statement struct would shorten these long signatures, but they are straight pass-throughs within one feature, so the gain is modest."
+ },
+ {
+  "repo": "quickwit",
+  "rank": 1,
+  "kind": "values without a type",
+  "says": "`enable_ingest_v1`, `enable_ingest_v2`, `ingest_router`, `ingest_service` are handed on side by side through 7 differently named functions in 3 files",
+  "places": [
+   "quickwit/quickwit-serve/src/elasticsearch_api/bulk.rs:37 es_compat_bulk_handler",
+   "quickwit/quickwit-serve/src/elasticsearch_api/bulk.rs:65 es_compat_index_bulk_handler",
+   "quickwit/quickwit-serve/src/elasticsearch_api/bulk.rs:95 elastic_ingest_bulk",
+   "quickwit/quickwit-serve/src/elasticsearch_api/mod.rs:60 elastic_api_handlers"
+  ],
+  "id": 2,
+  "factual": "true",
+  "worth": "consider",
+  "reason": "The two ingest clients and two flags are threaded through elastic_api_handlers, the two bulk handlers, elastic_ingest_bulk and three functions in ingest_api/rest_handler.rs, so an ingest context struct would help. A comment in elasticsearch_api/mod.rs says the long argument list goes away when ingest v1 is removed, so this is partly transitional."
+ },
+ {
+  "repo": "insomnia",
+  "rank": 4,
+  "kind": "written more than once",
+  "says": "`getTagDefinitions`: the same 16 lines in 2 places, but for the values written into them",
+  "places": [
+   "packages/insomnia/src/templating/index.ts:81 getTagDefinitions",
+   "packages/insomnia/src/ui/templating/worker.ts:79 getTagDefinitions"
+  ],
+  "id": 3,
+  "factual": "true",
+  "worth": "act",
+  "reason": "templating/index.ts and ui/templating/worker.ts hold an identical mapping from tagMetadata to the tag definition shape, with the same filter, sort and defaults. Both already share buildLiquidEngine, so moving the mapping next to it is easy and stops the main-process and worker definitions drifting apart."
+ },
+ {
+  "repo": "influxdb",
+  "rank": 3,
+  "kind": "values without a type",
+  "says": "`input_time_array`, `params`, `series_ends` are handed on side by side through 9 differently named functions in 2 files",
+  "places": [
+   "core/iox_query/src/exec/gapfill/algo.rs:446 build_time_vec",
+   "core/iox_query/src/exec/gapfill/algo.rs:478 build_group_take_vec",
+   "core/iox_query/src/exec/gapfill/algo.rs:519 build_aggr_col",
+   "core/iox_query/src/exec/gapfill/algo.rs:555 build_aggr_fill_val"
+  ],
+  "id": 4,
+  "factual": "true",
+  "worth": "consider",
+  "reason": "params, series_ends and input_time_array are repeated through build_time_vec, build_group_take_vec, the build_aggr_* methods and build_vec in algo.rs and interpolate.rs. A borrowed series-batch struct would trim the signatures, but these are internal Cursor methods and the change is optional."
+ },
+ {
+  "repo": "quickwit",
+  "rank": 5,
+  "kind": "written more than once",
+  "says": "`mock_leaf_search_request`: the same 37 lines in 2 places, but for the values written into them",
+  "places": [
+   "quickwit/quickwit-search/src/cluster_client.rs:381 mock_leaf_search_request",
+   "quickwit/quickwit-search/src/retry/search.rs:78 mock_leaf_search_request"
+  ],
+  "id": 5,
+  "factual": "true",
+  "worth": "no",
+  "reason": "Both copies of mock_leaf_search_request are fixtures inside #[cfg(test)] modules (cluster_client.rs and retry/search.rs). Keeping each test module self-contained is conventional.",
+  "pattern": "test fixture helpers"
+ },
+ {
+  "repo": "strapi",
+  "rank": 15,
+  "kind": "written more than once",
+  "says": "`ensureContainerRunning`: the same 22 lines in 2 places, but for the values written into them",
+  "places": [
+   "examples/complex/scripts/v4/develop-with-db.ts:34 ensureContainerRunning",
+   "examples/complex/scripts/v4/seed-with-db.ts:39 ensureContainerRunning"
+  ],
+  "id": 6,
+  "factual": "true",
+  "worth": "consider",
+  "reason": "The two v4 templates have identical ensureContainerRunning functions, and setup-v4-project.ts already copies db-utils.ts beside them, so the function could move there with dbType and the compose file as parameters. These are small example migration scripts, and scripts/develop-with-db.ts has a slightly different third variant."
+ },
+ {
+  "repo": "zed",
+  "rank": 3,
+  "kind": "values without a type",
+  "says": "`api_key`, `api_url`, `client` are handed on side by side through 18 differently named functions in 10 files",
+  "places": [
+   "crates/anthropic/src/anthropic.rs:383 stream_completion",
+   "crates/anthropic/src/anthropic.rs:467 list_models",
+   "crates/anthropic/src/anthropic.rs:516 non_streaming_completion",
+   "crates/anthropic/src/anthropic.rs:551 count_input_tokens"
+  ],
+  "id": 7,
+  "factual": "true",
+  "worth": "consider",
+  "reason": "client, api_url and api_key recur across the request functions in anthropic, open_ai, llama_cpp, ollama, lmstudio and other provider crates; my search found at least as many names and files as claimed. A connection struct per crate would help, but the crates are independent public APIs and the change touches many callers."
+ },
+ {
+  "repo": "risingwave",
+  "rank": 12,
+  "kind": "values without a type",
+  "says": "`ctx`, `dist`, `schema` are handed on side by side through 5 differently named functions in 2 files",
+  "places": [
+   "src/frontend/src/optimizer/plan_node/plan_base.rs:260 new_stream",
+   "src/frontend/src/optimizer/plan_node/plan_base.rs:286 new_stream_with_id",
+   "src/frontend/src/optimizer/plan_node/plan_base.rs:359 new_batch",
+   "src/frontend/src/optimizer/plan_node/plan_base.rs:368 new_batch_with_orders"
+  ],
+  "id": 8,
+  "factual": "true",
+  "worth": "no",
+  "reason": "Four of the five are PlanBase constructors and their delegating variants, and the fifth is StreamUpstreamSinkUnion::new, which already packs the values into an inner struct. ctx, schema and dist are just fields of the node being built, so grouping them would not simplify anything.",
+  "pattern": "constructor arguments and overload delegation"
+ },
+ {
+  "repo": "influxdb",
+  "rank": 11,
+  "kind": "written more than once",
+  "says": "`resource_name_to_id`: the same 68 lines in 2 places, but for the values written into them",
+  "places": [
+   "influxdb3_catalog/src/catalog/versions/v1/enterprise.rs:272 resource_name_to_id",
+   "influxdb3_catalog/src/catalog/versions/v2/enterprise.rs:844 resource_name_to_id"
+  ],
+  "id": 9,
+  "factual": "true",
+  "worth": "no",
+  "reason": "The two `resource_name_to_id` bodies are identical, but v1 is the old catalog version, loaded by catalog/migrations to upgrade into v2. Sharing the code would couple the legacy format to changes in the current one.",
+  "pattern": "frozen versioned or legacy copy kept for migration"
+ },
+ {
+  "repo": "zed",
+  "rank": 2,
+  "kind": "one decision in many places",
+  "says": "`row == 0` of `Point` is decided in 8 functions, in 3 modules",
+  "places": [
+   "crates/editor/src/display_map/tab_map.rs:671 ==",
+   "crates/editor/src/display_map/tab_map.rs:675 ==",
+   "crates/multi_buffer/src/multi_buffer.rs:1109 ==",
+   "crates/multi_buffer/src/multi_buffer.rs:1113 =="
+  ],
+  "id": 10,
+  "factual": "partly",
+  "worth": "no",
+  "reason": "These are trivial single-line checks, mostly inside TextSummary/Point AddAssign monoids, where `row == 0` is the natural arithmetic. grep also shows more such sites (vim, search_bar, fold, movement) than 8 functions in 3 modules, and a named predicate would not make any of them easier to change.",
+  "pattern": "primitive field compared with zero"
+ },
+ {
+  "repo": "zed",
+  "rank": 10,
+  "kind": "values without a type",
+  "says": "`repository`, `window`, `workspace` are handed on side by side through 12 differently named functions in 4 files",
+  "places": [
+   "crates/git_ui/src/branch_picker.rs:52 popover",
+   "crates/git_ui/src/branch_picker.rs:72 select_popover",
+   "crates/git_ui/src/branch_picker.rs:97 select_modal",
+   "crates/git_ui/src/branch_picker.rs:122 select_embedded"
+  ],
+  "id": 11,
+  "factual": "true",
+  "worth": "no",
+  "reason": "`window: &mut Window` is GPUI's context handle, passed to nearly every UI function. The remaining workspace/repository pair is ordinary constructor wiring through the branch, stash and git pickers, and it is not even ordered consistently enough to suggest a missing type that matters.",
+  "pattern": "framework context parameters passed along"
+ },
+ {
+  "repo": "strapi",
+  "rank": 7,
+  "kind": "written more than once",
+  "says": "`config`: the same 66 lines in 2 places, but for the values written into them",
+  "places": [
+   "examples/empty/config/database.ts:5 config",
+   "templates/website/config/database.ts:5 config"
+  ],
+  "id": 12,
+  "factual": "true",
+  "worth": "no",
+  "reason": "examples/empty and templates/website have identical database.ts files, but each is a standalone scaffolded app whose config is meant to be self-contained and edited by its user.",
+  "pattern": "starter template or example app config"
+ },
+ {
+  "repo": "zed",
+  "rank": 5,
+  "kind": "written more than once",
+  "says": "`check_if_version_installed`: the same 34 lines in 5 places, but for the values written into them",
+  "places": [
+   "crates/languages/src/css.rs:92 check_if_version_installed",
+   "crates/languages/src/json.rs:186 check_if_version_installed",
+   "crates/languages/src/tailwind.rs:97 check_if_version_installed",
+   "crates/languages/src/tailwindcss.rs:93 check_if_version_installed"
+  ],
+  "id": 13,
+  "factual": "true",
+  "worth": "act",
+  "reason": "css, json, tailwind, tailwindcss and yaml adapters carry the same body, differing only in their own SERVER_PATH, PACKAGE_NAME and argument function. One helper beside NpmInstaller taking those values would leave a single place to change the install check."
+ },
+ {
+  "repo": "influxdb",
+  "rank": 13,
+  "kind": "written more than once",
+  "says": "`hydrate_token_permissions`: the same 54 lines in 2 places, but for the values written into them",
+  "places": [
+   "influxdb3_catalog/src/catalog/versions/v1/enterprise.rs:367 hydrate_token_permissions",
+   "influxdb3_catalog/src/catalog/versions/v2/enterprise.rs:939 hydrate_token_permissions"
+  ],
+  "id": 14,
+  "factual": "true",
+  "worth": "no",
+  "reason": "The v1 and v2 `hydrate_token_permissions` are identical, but v1 exists to load old catalogs for migration and each version works on its own snapshot types. The duplication is deliberate version isolation.",
+  "pattern": "frozen versioned or legacy copy kept for migration"
+ },
+ {
+  "repo": "insomnia",
+  "rank": 3,
+  "kind": "written more than once",
+  "says": "`onReorder`: the same 31 lines in 2 places, but for the values written into them",
+  "places": [
+   "packages/insomnia/src/routes/organization.$organizationId.project.$projectId.workspace.$workspaceId.environment.tsx:247 onReorder",
+   "packages/insomnia/src/ui/components/workspace-environments-editor.tsx:219 onReorder"
+  ],
+  "id": 15,
+  "factual": "true",
+  "worth": "act",
+  "reason": "The environment route and WorkspaceEnvironmentsEditor, which is used by a modal and the collection tab, carry the same `onReorder` with the metaSortKey midpoint arithmetic. A shared reorder helper would stop ordering fixes from landing in only one of them."
+ },
+ {
+  "repo": "cal.com",
+  "rank": 14,
+  "kind": "written more than once",
+  "says": "`QueryCell`: the same 33 lines in 2 places, but for the values written into them",
+  "places": [
+   "apps/web/lib/QueryCell.tsx:49 QueryCell",
+   "packages/trpc/components/QueryCell.tsx:49 QueryCell"
+  ],
+  "id": 16,
+  "factual": "true",
+  "worth": "act",
+  "reason": "apps/web/lib/QueryCell.tsx and packages/trpc/components/QueryCell.tsx are byte-identical, and the web app can already depend on the trpc package. Deleting or re-exporting the app copy is cheap and removes drift, even though the component is marked deprecated."
+ },
+ {
+  "repo": "influxdb",
+  "rank": 10,
+  "kind": "written more than once",
+  "says": "`create_admin_token`: the same 78 lines in 2 places, but for the values written into them",
+  "places": [
+   "influxdb3_catalog/src/catalog/versions/v1.rs:272 create_admin_token",
+   "influxdb3_catalog/src/catalog/versions/v2.rs:947 create_admin_token"
+  ],
+  "id": 17,
+  "factual": "true",
+  "worth": "no",
+  "pattern": "versioned legacy snapshot",
+  "reason": "catalog/versions/v1.rs and v2.rs are deliberately separate schema-version snapshots (v1 is kept for migrations/v2.rs, and a v3 also exists). Sharing the body would couple a frozen old version to the newer one."
+ },
+ {
+  "repo": "cal.com",
+  "rank": 12,
+  "kind": "written more than once",
+  "says": "`getStripeCustomerId`: the same 34 lines in 2 places, but for the values written into them",
+  "places": [
+   "packages/app-store/_utils/stripe.ts:34 getStripeCustomerId",
+   "packages/app-store/stripepayment/lib/customer.ts:34 getStripeCustomerId"
+  ],
+  "id": 18,
+  "factual": "true",
+  "worth": "act",
+  "reason": "_utils/stripe.ts and stripepayment/lib/customer.ts both define getStripeCustomerIdFromUserId and getStripeCustomerId, which create Stripe customers and write user metadata, each against its own client. I found no importer of the _utils/stripe copy, so it can be deleted or merged."
+ },
+ {
+  "repo": "cal.com",
+  "rank": 2,
+  "kind": "written more than once",
+  "says": "`EventTypeAppCard`: the same 29 lines in 5 places, but for the values written into them",
+  "places": [
+   "packages/app-store/databuddy/components/EventTypeAppCardInterface.tsx:9 EventTypeAppCard",
+   "packages/app-store/fathom/components/EventTypeAppCardInterface.tsx:9 EventTypeAppCard",
+   "packages/app-store/ga4/components/EventTypeAppCardInterface.tsx:9 EventTypeAppCard",
+   "packages/app-store/gtm/components/EventTypeAppCardInterface.tsx:9 EventTypeAppCard"
+  ],
+  "id": 19,
+  "factual": "true",
+  "worth": "consider",
+  "pattern": "scaffolded plugin boilerplate",
+  "reason": "databuddy, fathom, ga4, gtm and plausible have the same card apart from formatting, and could use one shared settings-card component. These files are per-app scaffolds from app-store/templates, and self-contained apps are the convention."
+ },
+ {
+  "repo": "directus",
+  "rank": 9,
+  "kind": "written more than once",
+  "says": "`generateFields`: the same 56 lines in 2 places, but for the values written into them",
+  "places": [
+   "app/src/modules/settings/routes/data-model/field-detail/store/alterations/files.ts:154 generateFields",
+   "app/src/modules/settings/routes/data-model/field-detail/store/alterations/translations.ts:279 generateFields"
+  ],
+  "id": 20,
+  "factual": "true",
+  "worth": "act",
+  "reason": "files.ts and translations.ts carry the same generateFields, with m2m.ts and m2a.ts holding close variants. The copies have already drifted: translations reads 'relations.o2m.sort_field' where the others read 'relations.o2m.meta.sort_field', so a shared helper with a type parameter would prevent this."
+ },
+ {
+  "repo": "quickwit",
+  "rank": 2,
+  "kind": "written more than once",
+  "says": "`merge_field`: the same 33 lines in 3 places, but for the values written into them",
+  "places": [
+   "quickwit/quickwit-proto/src/types/doc_mapping_uid.rs:81 merge_field",
+   "quickwit/quickwit-proto/src/types/doc_uid.rs:80 merge_field",
+   "quickwit/quickwit-proto/src/types/pipeline_uid.rs:84 merge_field"
+  ],
+  "id": 21,
+  "factual": "true",
+  "worth": "consider",
+  "reason": "DocMappingUid, DocUid and PipelineUid have identical hand-written prost::Message impls apart from the struct and field names, so one macro_rules for Ulid newtypes would cover them. The code is small and stable, so the change is optional."
+ },
+ {
+  "repo": "strapi",
+  "rank": 12,
+  "kind": "written more than once",
+  "says": "`updateBlocks`: the same 27 lines in 2 places, but for the values written into them",
+  "places": [
+   "packages/cli/create-strapi-app/templates/example-js/scripts/seed.js:147 updateBlocks",
+   "packages/cli/create-strapi-app/templates/example/scripts/seed.js:147 updateBlocks"
+  ],
+  "id": 22,
+  "factual": "true",
+  "worth": "no",
+  "pattern": "standalone project templates",
+  "reason": "templates/example and templates/example-js are the TypeScript and JavaScript starters copied into new user projects. Each needs its own self-contained seed.js, and they differ only in comments."
+ },
+ {
+  "repo": "directus",
+  "rank": 8,
+  "kind": "values without a type",
+  "says": "`knex`, `permissions`, `schema` are handed on side by side through 5 differently named functions in 5 files",
+  "places": [
+   "api/src/database/run-ast/lib/apply-query/filter/index.ts:19 applyFilter",
+   "api/src/database/run-ast/lib/apply-query/index.ts:25 applyQuery",
+   "api/src/database/run-ast/lib/apply-query/search.ts:10 applySearch",
+   "api/src/database/run-ast/utils/get-column-pre-processor.ts:17 getColumnPreprocessor"
+  ],
+  "id": 23,
+  "factual": "true",
+  "worth": "consider",
+  "reason": "applyFilter, applyQuery, applySearch, getColumnPreprocessor and getDBQuery all pass knex, schema and permissions along, and a {knex, schema} context type already exists for applyCaseWhen and getDBQuery. Extending it would shorten long positional lists, but it touches several callers and permissions is separate request data."
+ },
+ {
+  "repo": "risingwave",
+  "rank": 5,
+  "kind": "values without a type",
+  "says": "`day`, `month`, `year` are handed on side by side through 7 differently named functions in 2 files",
+  "places": [
+   "src/common/src/types/datetime.rs:412 from_ymd_uncheck",
+   "src/expr/impl/src/scalar/make_time.rs:22 make_naive_date",
+   "src/expr/impl/src/scalar/make_time.rs:57 make_date",
+   "src/expr/impl/src/scalar/make_time.rs:69 make_timestamp"
+  ],
+  "id": 24,
+  "factual": "true",
+  "worth": "no",
+  "pattern": "natural value triple / SQL function signature",
+  "reason": "year, month, day are the parameters of SQL functions declared with #[function(\"make_date(int4, int4, int4)\")] and its timestamp siblings, plus a from_ymd constructor. The macro requires flat arguments and make_naive_date already centralises the validation."
+ },
+ {
+  "repo": "risingwave",
+  "rank": 14,
+  "kind": "values without a type",
+  "says": "`ctx`, `schema`, `stream_key` are handed on side by side through 5 differently named functions in 2 files",
+  "places": [
+   "src/frontend/src/optimizer/plan_node/generic/values.rs:54 new_inner",
+   "src/frontend/src/optimizer/plan_node/plan_base.rs:212 new_logical",
+   "src/frontend/src/optimizer/plan_node/plan_base.rs:222 new_logical_with_id",
+   "src/frontend/src/optimizer/plan_node/plan_base.rs:260 new_stream"
+  ],
+  "id": 25,
+  "factual": "true",
+  "worth": "no",
+  "reason": "These are constructors and their private delegates (Values::new_inner, PlanBase::new_logical(_with_id), new_stream(_with_id)) that just fill struct fields of the same names. PlanBase already offers new_*_with_core(&impl GenericPlanNode) to take them from one object, so a new type would not help.",
+  "pattern": "constructor forwarding its own struct fields"
+ },
+ {
+  "repo": "risingwave",
+  "rank": 7,
+  "kind": "values without a type",
+  "says": "`epoch`, `read_options`, `table_key_range` are handed on side by side through 6 differently named functions in 2 files",
+  "places": [
+   "src/storage/src/hummock/store/local_hummock_storage.rs:217 iter_all",
+   "src/storage/src/hummock/store/local_hummock_storage.rs:239 rev_iter_all",
+   "src/storage/src/hummock/store/version.rs:875 iter",
+   "src/storage/src/hummock/store/version.rs:896 iter_with_memtable"
+  ],
+  "id": 26,
+  "factual": "true",
+  "worth": "consider",
+  "reason": "table_key_range, epoch and read_options travel through iter_all, rev_iter_all, iter, iter_with_memtable, rev_iter and iter_inner, usually with table_id and table_option as well. A read-request struct would shorten these long signatures, but the trio mirrors the StateStore iter API on a hot read path."
+ },
+ {
+  "repo": "cal.com",
+  "rank": 7,
+  "kind": "values without a type",
+  "says": "`externalId`, `integration`, `userId` are handed on side by side through 6 differently named functions in 3 files",
+  "places": [
+   "apps/api/v2/src/modules/destination-calendars/destination-calendars.repository.ts:8 updateCalendar",
+   "apps/api/v2/src/modules/destination-calendars/services/destination-calendars.service.ts:15 updateDestinationCalendars",
+   "apps/api/v2/src/modules/selected-calendars/selected-calendars.repository.ts:17 upsertSelectedCalendar",
+   "apps/api/v2/src/modules/selected-calendars/selected-calendars.repository.ts:57 getUserSelectedCalendar"
+  ],
+  "id": 27,
+  "factual": "true",
+  "worth": "consider",
+  "reason": "The same calendar identity is passed positionally in differing orders, e.g. (integration, externalId, userId), (externalId, credentialId, userId, integration) and (userId, integration, externalId), so two strings can easily be swapped. A small calendar-reference object would help, though the surface is only a few repository and service methods."
+ },
+ {
+  "repo": "strapi",
+  "rank": 4,
+  "kind": "written more than once",
+  "says": "`useKeyboardDragAndDrop`: the same 81 lines in 2 places, but for the values written into them",
+  "places": [
+   "packages/core/content-manager/admin/src/hooks/useKeyboardDragAndDrop.ts:16 useKeyboardDragAndDrop",
+   "packages/core/review-workflows/admin/src/routes/settings/hooks/useKeyboardDragAndDrop.ts:16 useKeyboardDragAndDrop"
+  ],
+  "id": 28,
+  "factual": "true",
+  "worth": "act",
+  "reason": "The two useKeyboardDragAndDrop.ts files are byte-identical (empty diff), and useDragAndDrop.ts beside them showed no difference either. review-workflows already depends on @strapi/content-manager and @strapi/admin, so one shared copy is feasible and stops fixes to keyboard accessibility from diverging."
+ },
+ {
+  "repo": "zed",
+  "rank": 1,
+  "kind": "written more than once",
+  "says": "`test_c_autoindent_switch_case` and `test_cpp_autoindent_access_specifier` and `test_cpp_autoindent_access_specifier_next_line` and `test_cpp_autoindent_access_specifier_with_method_bodies` and `test_cpp_autoindent_consecutive_access_specifiers` and `test_cpp_autoindent_indented_access_specifiers` and `test_cpp_autoindent_nested_class_access_specifiers` and `test_cpp_autoindent_switch_case`: the same 62 lines in 8 places, but for the values written into them",
+  "places": [
+   "crates/languages/src/c.rs:488 test_c_autoindent_switch_case",
+   "crates/languages/src/cpp.rs:22 test_cpp_autoindent_switch_case",
+   "crates/languages/src/cpp.rs:86 test_cpp_autoindent_access_specifier",
+   "crates/languages/src/cpp.rs:136 test_cpp_autoindent_access_specifier_next_line"
+  ],
+  "id": 29,
+  "factual": "true",
+  "worth": "consider",
+  "reason": "The eight tests in c.rs and cpp.rs repeat the same settings setup, buffer edit and assert, differing only in language and input and expected strings. A helper would cut much of it, but this is self-contained test code and the gain is modest."
+ },
+ {
+  "repo": "insomnia",
+  "rank": 5,
+  "kind": "written more than once",
+  "says": "`clientAction`: the same 15 lines in 2 places, but for the values written into them",
+  "places": [
+   "packages/insomnia/src/routes/organization.$organizationId.project.$projectId.workspace.$workspaceId.environment.set-active-global.tsx:9 clientAction",
+   "packages/insomnia/src/routes/organization.$organizationId.project.$projectId.workspace.$workspaceId.environment.set-active.tsx:9 clientAction"
+  ],
+  "id": 30,
+  "factual": "true",
+  "worth": "no",
+  "reason": "The two clientActions are short React Router file-route actions differing only in activeEnvironmentId versus activeGlobalEnvironmentId. A shared helper would save about ten lines while adding indirection across route modules.",
+  "pattern": "small per-route action boilerplate"
+ },
+ {
+  "repo": "quickwit",
+  "rank": 4,
+  "kind": "values without a type",
+  "says": "`indexer_infos`, `shard_locations`, `sources` are handed on side by side through 6 differently named functions in 3 files",
+  "places": [
+   "quickwit/quickwit-control-plane/src/indexing_scheduler/mod.rs:589 build_new_plan",
+   "quickwit/quickwit-control-plane/src/indexing_scheduler/scheduling/mod.rs:408 convert_scheduling_solution_to_physical_plan",
+   "quickwit/quickwit-control-plane/src/indexing_scheduler/scheduling/mod.rs:934 build_physical_indexing_plan",
+   "quickwit/quickwit-control-plane/src/indexing_scheduler/scheduling/mod.rs:1020 convert_to_simplified_problem"
+  ],
+  "id": 31,
+  "factual": "true",
+  "worth": "consider",
+  "reason": "sources, indexer_infos and shard_locations appear together in build_new_plan, build_physical_indexing_plan and its without_locality variant, convert_to_simplified_problem, the solution-to-plan conversion and try_optimize_plan. A borrowed scheduling-inputs struct would trim these signatures, but they are pure functions whose explicit inputs are easy to follow and test."
+ },
+ {
+  "repo": "strapi",
+  "rank": 10,
+  "kind": "written more than once",
+  "says": "`checkFileExistsBeforeUpload`: the same 28 lines in 2 places, but for the values written into them",
+  "places": [
+   "packages/cli/create-strapi-app/templates/example-js/scripts/seed.js:118 checkFileExistsBeforeUpload",
+   "packages/cli/create-strapi-app/templates/example/scripts/seed.js:118 checkFileExistsBeforeUpload"
+  ],
+  "id": 32,
+  "factual": "true",
+  "worth": "no",
+  "reason": "example and example-js are parallel TypeScript and JavaScript project templates, each copied out as a standalone app by create-strapi-app. Their seed scripts must be self-contained.",
+  "pattern": "standalone scaffolding template variants"
+ },
+ {
+  "repo": "zed",
+  "rank": 4,
+  "kind": "values without a type",
+  "says": "`motion`, `times`, `window` are handed on side by side through 18 differently named functions in 13 files",
+  "places": [
+   "crates/vim/src/command.rs:2338 shell_command_motion",
+   "crates/vim/src/helix.rs:150 helix_normal_motion",
+   "crates/vim/src/helix.rs:160 helix_select_motion",
+   "crates/vim/src/helix.rs:363 helix_move_and_collapse"
+  ],
+  "id": 33,
+  "factual": "true",
+  "worth": "consider",
+  "reason": "motion: Motion and times: Option<usize> are threaded through many Vim methods across indent, rewrap, yank, delete, change, helix, command and others, often with forced_motion too, so a small request struct is fair. window is ordinary gpui context that travels with cx and would not belong in that type, so the gain is modest.",
+  "pattern": "framework context parameters counted as data"
+ },
+ {
+  "repo": "risingwave",
+  "rank": 15,
+  "kind": "written more than once",
+  "says": "`filter_expression`: the same 28 lines in 2 places, but for the values written into them",
+  "places": [
+   "src/connector/src/source/cdc/external/mysql.rs:1135 filter_expression",
+   "src/connector/src/source/cdc/external/sql_server.rs:605 filter_expression"
+  ],
+  "id": 34,
+  "factual": "true",
+  "worth": "act",
+  "reason": "mysql.rs:1135 and sql_server.rs:605 build the same keyset-pagination OR/AND predicate and differ only in the placeholder spelling and base index (:p0 versus @P1); quoting already goes through Self::quote_column. One shared builder taking a quote and a placeholder function would keep this subtle logic in one place."
+ },
+ {
+  "repo": "insomnia",
+  "rank": 1,
+  "kind": "written more than once",
+  "says": "`getAllLocalFiles`: the same 96 lines in 2 places, but for the values written into them",
+  "places": [
+   "packages/insomnia/src/common/project.ts:156 getAllLocalFiles",
+   "packages/insomnia/src/routes/organization.$organizationId.project.$projectId.list-workspaces.tsx:16 getAllLocalFiles"
+  ],
+  "id": 35,
+  "factual": "true",
+  "worth": "act",
+  "reason": "list-workspaces.tsx:16 is a private copy of the getAllLocalFiles already exported from common/project.ts:156, which the sibling _index route imports and the copy's own file already imports types from. Deleting the copy and importing the export is a trivial, clear fix."
+ },
+ {
+  "repo": "strapi",
+  "rank": 1,
+  "kind": "written more than once",
+  "says": "`useDragAndDrop`: the same 194 lines in 2 places, but for the values written into them",
+  "places": [
+   "packages/core/content-manager/admin/src/hooks/useDragAndDrop.ts:67 useDragAndDrop",
+   "packages/core/review-workflows/admin/src/routes/settings/hooks/useDragAndDrop.ts:67 useDragAndDrop"
+  ],
+  "id": 36,
+  "factual": "true",
+  "worth": "act",
+  "reason": "The two useDragAndDrop.ts files (268 lines each) are byte-identical, and review-workflows already depends on @strapi/admin and @strapi/content-manager. The hook could be exported from one shared place instead of being maintained twice."
+ },
+ {
+  "repo": "cal.com",
+  "rank": 3,
+  "kind": "values without a type",
+  "says": "`calendarId`, `credentialId`, `userId` are handed on side by side through 10 differently named functions in 3 files",
+  "places": [
+   "apps/api/v2/src/modules/cal-unified-calendars/controllers/cal-unified-calendars.controller.ts:110 createConnectionEvent",
+   "apps/api/v2/src/modules/cal-unified-calendars/controllers/cal-unified-calendars.controller.ts:137 getConnectionEvent",
+   "apps/api/v2/src/modules/cal-unified-calendars/controllers/cal-unified-calendars.controller.ts:164 updateConnectionEvent",
+   "apps/api/v2/src/modules/cal-unified-calendars/controllers/cal-unified-calendars.controller.ts:193 deleteConnectionEvent"
+  ],
+  "id": 37,
+  "factual": "true",
+  "worth": "consider",
+  "reason": "userId, credentialId and calendarId pass positionally through the connection methods of the controller, unified-calendar.service and google-calendar.service (10 distinct names in 3 files). A connection reference object would prevent swapping the two numeric ids, but the chain is shallow and confined to one module."
+ },
+ {
+  "repo": "directus",
+  "rank": 13,
+  "kind": "written more than once",
+  "says": "`updateModuleBar`: the same 14 lines in 2 places, but for the values written into them",
+  "places": [
+   "api/src/database/migrations/20250224A-visual-editor.ts:35 updateModuleBar",
+   "api/src/database/migrations/20260909A-add-flows-module.ts:30 updateModuleBar"
+  ],
+  "id": 38,
+  "factual": "true",
+  "worth": "no",
+  "reason": "Both copies of updateModuleBar are private helpers inside dated database migrations (20250224A and 20260909A). Migrations are meant to be self-contained and frozen, and sharing the helper would let a later edit change how an old migration behaves.",
+  "pattern": "database migration files"
+ },
+ {
+  "repo": "cal.com",
+  "rank": 11,
+  "kind": "written more than once",
+  "says": "`createEvent`: the same 34 lines in 2 places, but for the values written into them",
+  "places": [
+   "packages/app-store/exchange2013calendar/lib/CalendarService.ts:65 createEvent",
+   "packages/app-store/exchange2016calendar/lib/CalendarService.ts:66 createEvent"
+  ],
+  "id": 39,
+  "factual": "true",
+  "worth": "act",
+  "reason": "The exchange2013 and exchange2016 CalendarService.ts files differ only in integrationName, ExchangeVersion, comments and a few type annotations, so createEvent and nearly the whole class are duplicated. A base class parameterised by version and integration name would remove about 240 duplicated lines."
+ },
+ {
+  "repo": "directus",
+  "rank": 5,
+  "kind": "written more than once",
+  "says": "`count`: the same 14 lines in 4 places, but for the values written into them",
+  "places": [
+   "api/src/database/helpers/fn/dialects/mssql.ts:48 count",
+   "api/src/database/helpers/fn/dialects/mysql.ts:40 count",
+   "api/src/database/helpers/fn/dialects/oracle.ts:48 count",
+   "api/src/database/helpers/fn/dialects/sqlite.ts:72 count"
+  ],
+  "id": 40,
+  "factual": "true",
+  "worth": "act",
+  "reason": "count() in the mssql, mysql, oracle and sqlite helpers repeats the same type lookup, alias branch and error, differing only in the JSON length SQL, and postgres repeats the same skeleton. The abstract FnHelper already holds _relationalCount, so a base count() with a per-dialect JSON length hook is a small, clean fix."
+ },
+ {
+  "repo": "directus",
+  "rank": 2,
+  "kind": "one decision in many places",
+  "says": "`emitEvents != false` of `MutationOptions` is decided in 19 functions, in 1 modules",
+  "places": [
+   "api/src/services/collections.ts:267 !=",
+   "api/src/services/collections.ts:319 !=",
+   "api/src/services/collections.ts:515 !=",
+   "api/src/services/collections.ts:575 !="
+  ],
+  "id": 41,
+  "factual": "partly",
+  "worth": "consider",
+  "reason": "The `emitEvents !== false` checks are spread over five service files (items, collections, fields, relations, files), not one module. The default itself is a stable one-line idiom, though the repeated 'emit nested action events' finally-block in collections, fields and relations could reasonably become a helper.",
+  "pattern": "module count wrong; optional-flag default check"
+ },
+ {
+  "repo": "cal.com",
+  "rank": 9,
+  "kind": "written more than once",
+  "says": "`CropContainer`: the same 39 lines in 2 places, but for the values written into them",
+  "places": [
+   "packages/ui/components/image-uploader/BannerUploader.tsx:29 CropContainer",
+   "packages/ui/components/image-uploader/ImageUploader.tsx:32 CropContainer"
+  ],
+  "id": 42,
+  "factual": "true",
+  "worth": "act",
+  "reason": "BannerUploader and ImageUploader each define a private CropContainer that differs only in two classNames and the aspect ratio (3 vs 1). One shared component with those as props would mean zoom and slider changes are made once."
+ },
+ {
+  "repo": "risingwave",
+  "rank": 11,
+  "kind": "values without a type",
+  "says": "`column_id`, `data_type`, `name` are handed on side by side through 5 differently named functions in 2 files",
+  "places": [
+   "src/common/src/catalog/column.rs:145 named",
+   "src/common/src/catalog/column.rs:159 named_with_default_value",
+   "src/common/src/catalog/column.rs:180 named_with_additional_column",
+   "src/common/src/catalog/column.rs:192 named_with_system_column"
+  ],
+  "id": 43,
+  "factual": "true",
+  "worth": "no",
+  "reason": "The listed functions are constructor variants of ColumnDesc (`named_with_*` delegate to `named`), so these values already have a type and these are how it is built.",
+  "pattern": "constructors of the type that already groups the values"
+ },
+ {
+  "repo": "cal.com",
+  "rank": 5,
+  "kind": "written more than once",
+  "says": "`fromEntriesWithDuplicateKeys`: the same 23 lines in 3 places, but for the values written into them",
+  "places": [
+   "packages/embeds/embed-core/src/lib/utils.ts:28 fromEntriesWithDuplicateKeys",
+   "packages/lib/fromEntriesWithDuplicateKeys.ts:1 fromEntriesWithDuplicateKeys",
+   "packages/lib/hooks/useRouterQuery.ts:7 fromEntriesWithDuplicateKeys"
+  ],
+  "id": 44,
+  "factual": "true",
+  "worth": "act",
+  "reason": "The three bodies are identical apart from the ts-suppression comment, and useRouterQuery.ts keeps a private copy although packages/lib/fromEntriesWithDuplicateKeys.ts in the same package exports it and can simply be imported. The embed-core copy may stay for bundle independence."
+ },
+ {
+  "repo": "quickwit",
+  "rank": 3,
+  "kind": "values without a type",
+  "says": "`index_uid`, `shard_id`, `source_id` are handed on side by side through 6 differently named functions in 3 files",
+  "places": [
+   "quickwit/quickwit-ingest/src/ingest_v2/fetch.rs:297 subscribe",
+   "quickwit/quickwit-ingest/src/ingest_v2/fetch.rs:381 retrying_fetch_stream",
+   "quickwit/quickwit-ingest/src/ingest_v2/fetch.rs:415 fetch_stream_once",
+   "quickwit/quickwit-ingest/src/ingest_v2/models.rs:161 builder"
+  ],
+  "id": 45,
+  "factual": "true",
+  "worth": "consider",
+  "reason": "`index_uid, source_id, shard_id` travel together through subscribe, retrying_fetch_stream, fetch_stream_once, IngesterShard::builder and others, with no shard key struct. A struct would shorten the signatures, but the three are already distinct types, so mix-up risk is low and the change touches many call sites."
+ },
+ {
+  "repo": "directus",
+  "rank": 7,
+  "kind": "written more than once",
+  "says": "`matchJunctionCollectionName`: the same 9 lines in 4 places, but for the values written into them",
+  "places": [
+   "app/src/modules/settings/routes/data-model/field-detail/store/alterations/files.ts:231 matchJunctionCollectionName",
+   "app/src/modules/settings/routes/data-model/field-detail/store/alterations/m2a.ts:253 matchJunctionCollectionName",
+   "app/src/modules/settings/routes/data-model/field-detail/store/alterations/m2m.ts:281 matchJunctionCollectionName",
+   "app/src/modules/settings/routes/data-model/field-detail/store/alterations/translations.ts:366 matchJunctionCollectionName"
+  ],
+  "id": 46,
+  "factual": "true",
+  "worth": "act",
+  "reason": "files.ts, m2a.ts, m2m.ts and translations.ts in the same alterations directory each export an identical matchJunctionCollectionName. Moving it to one shared module is trivial and keeps the junction-sync rule in one place."
+ },
+ {
+  "repo": "risingwave",
+  "rank": 1,
+  "kind": "written more than once",
+  "says": "`call`: the same 245 lines in 2 places, but for the values written into them",
+  "places": [
+   "integration_tests/feature-store/server/src/server_pb.rs:429 call",
+   "integration_tests/feature-store/simulator/src/server_pb.rs:429 call"
+  ],
+  "id": 47,
+  "factual": "true",
+  "worth": "no",
+  "reason": "server_pb.rs is tonic/prost output, and server/build.rs generates it and copies it into simulator/src.",
+  "pattern": "generated file"
+ },
+ {
+  "repo": "strapi",
+  "rank": 8,
+  "kind": "written more than once",
+  "says": "`normalizeMediaIds`: the same 55 lines in 2 places, but for the values written into them",
+  "places": [
+   "packages/core/core/src/services/document-service/internationalization.ts:96 normalizeMediaIds",
+   "packages/plugins/i18n/server/src/services/localizations.ts:10 normalizeMediaIds"
+  ],
+  "id": 48,
+  "factual": "true",
+  "worth": "act",
+  "reason": "normalizeMediaIds, a recursive walk over media, components and dynamic zones, is duplicated verbatim in core's document-service/internationalization.ts and the i18n plugin's localizations.ts. A fix to media normalisation has to be made twice, and a shared package such as @strapi/utils could hold it."
+ },
+ {
+  "repo": "strapi",
+  "rank": 2,
+  "kind": "written more than once",
+  "says": "`actions`: the same 42 lines in 3 places, but for the values written into them",
+  "places": [
+   "packages/generators/generators/src/plops/controller.ts:24 actions",
+   "packages/generators/generators/src/plops/policy.ts:24 actions",
+   "packages/generators/generators/src/plops/service.ts:24 actions"
+  ],
+  "id": 49,
+  "factual": "true",
+  "worth": "act",
+  "reason": "The controller, policy and service generators differ only in kind/folder names, the validator and the rootFolder option, and middleware.ts is a fourth near-copy. One factory taking those as parameters is a small, clear fix, and the copies have already drifted (`answers?.destination`, different validators)."
+ },
+ {
+  "repo": "influxdb",
+  "rank": 8,
+  "kind": "values without a type",
+  "says": "`args`, `catalog_id`, `time_provider` are handed on side by side through 6 differently named functions in 4 files",
+  "places": [
+   "influxdb3_catalog/src/catalog/versions/v1.rs:439 new_in_memory_with_args",
+   "influxdb3_catalog/src/catalog/versions/v2.rs:1392 new_in_memory_with_args",
+   "influxdb3_catalog/src/catalog/versions/v2.rs:1407 new_in_memory_with_args_limits",
+   "influxdb3_catalog/src/catalog/versions/v2/enterprise.rs:109 new_enterprise"
+  ],
+  "id": 50,
+  "factual": "true",
+  "worth": "no",
+  "reason": "These are constructors (mostly in-memory test conveniences plus new_enterprise) in the v1 and v2 catalog versions, while the crate now re-exports v3. Bundling catalog_id, time_provider and args into a struct would churn legacy code and its many test calls for no gain.",
+  "pattern": "frozen legacy version copies; test constructors"
+ },
+ {
+  "repo": "influxdb",
+  "rank": 15,
+  "kind": "written more than once",
+  "says": "`create_named_admin_token_with_permission`: the same 51 lines in 2 places, but for the values written into them",
+  "places": [
+   "influxdb3_catalog/src/catalog/versions/v1.rs:351 create_named_admin_token_with_permission",
+   "influxdb3_catalog/src/catalog/versions/v2.rs:1026 create_named_admin_token_with_permission"
+  ],
+  "id": 51,
+  "factual": "true",
+  "worth": "no",
+  "reason": "The method bodies in versions/v1.rs and v2.rs are identical, but these are versioned catalog snapshots superseded by v3 and kept for migration; the callers found are migration tests. Sharing code between them would couple versions that are meant to stay independent.",
+  "pattern": "intentionally versioned copies"
+ },
+ {
+  "repo": "insomnia",
+  "rank": 2,
+  "kind": "written more than once",
+  "says": "`handleSetFilter`: the same 18 lines in 3 places, but for the values written into them",
+  "places": [
+   "packages/insomnia/src/ui/components/mcp/event-view.tsx:130 handleSetFilter",
+   "packages/insomnia/src/ui/components/panes/response-pane.tsx:84 handleSetFilter",
+   "packages/insomnia/src/ui/components/socket-io/event-view.tsx:47 handleSetFilter"
+  ],
+  "id": 52,
+  "factual": "true",
+  "worth": "act",
+  "reason": "The MCP event view, response pane and socket.io event view hold the identical handleSetFilter, including the history cap of 10 and the de-duplication logic, next to the same filterHistory reads. A useResponseFilter hook would replace all three."
+ },
+ {
+  "repo": "directus",
+  "rank": 12,
+  "kind": "written more than once",
+  "says": "`constructor`: the same 15 lines in 2 places, but for the values written into them",
+  "places": [
+   "packages/schema/src/dialects/cockroachdb.ts:30 constructor",
+   "packages/schema/src/dialects/postgres.ts:55 constructor"
+  ],
+  "id": 53,
+  "factual": "true",
+  "worth": "consider",
+  "reason": "The CockroachDB and Postgres constructors parse knex searchPath in the same way. A small shared helper would remove it, but the dialect classes are otherwise self-contained and this logic is small and stable."
+ },
+ {
+  "repo": "directus",
+  "rank": 1,
+  "kind": "one decision in many places",
+  "says": "`admin != true` of `Accountability` is decided in 29 functions, in 4 modules",
+  "places": [
+   "api/src/ai/tools/registry.ts:249 !=",
+   "api/src/services/assets.ts:280 !=",
+   "api/src/services/collections.ts:66 !=",
+   "api/src/services/collections.ts:350 !="
+  ],
+  "id": 54,
+  "factual": "true",
+  "worth": "consider",
+  "reason": "I found about 40 `admin !== true` checks across services, controllers and AI/MCP code, many spelling `this.accountability && ...admin !== true` although utils/is-admin.ts already exists. Moving to a helper is reasonable, but each check is a one-line field test and null/undefined handling differs between sites (e.g. schema.ts uses `?.`), so it is not a mechanical swap."
+ },
+ {
+  "repo": "zed",
+  "rank": 13,
+  "kind": "written more than once",
+  "says": "`test_c_autoindent_if_else` and `test_cpp_autoindent_if_else`: the same 212 lines in 2 places, but for the values written into them",
+  "places": [
+   "crates/languages/src/c.rs:552 test_c_autoindent_if_else",
+   "crates/languages/src/cpp.rs:442 test_cpp_autoindent_if_else"
+  ],
+  "id": 55,
+  "factual": "true",
+  "worth": "consider",
+  "reason": "The two autoindent test bodies differ only in the test name and the language/grammar passed in, so a shared helper would work. It is test code that deliberately covers C and C++ separately, so the change is optional.",
+  "pattern": "duplicated test bodies across languages"
+ },
+ {
+  "repo": "influxdb",
+  "rank": 9,
+  "kind": "values without a type",
+  "says": "`object_store`, `start`, `wal_config` are handed on side by side through 6 differently named functions in 2 files",
+  "places": [
+   "influxdb3_processing_engine/src/tests.rs:344 setup",
+   "influxdb3_write/src/write_buffer/tests.rs:2998 setup",
+   "influxdb3_write/src/write_buffer/tests.rs:3012 setup_cache_optional",
+   "influxdb3_write/src/write_buffer/tests.rs:3027 setup_with_metrics"
+  ],
+  "id": 56,
+  "factual": "true",
+  "worth": "no",
+  "reason": "These are private test fixtures: the write_buffer setup variants are already thin wrappers over setup_inner, and the processing_engine setup is a separate local helper. A struct for start, object_store and wal_config would only add noise at call sites.",
+  "pattern": "test helpers"
+ },
+ {
+  "repo": "influxdb",
+  "rank": 1,
+  "kind": "written more than once",
+  "says": "`from_string_rep`: the same 64 lines in 4 places, but for the values written into them",
+  "places": [
+   "influxdb3_catalog/src/catalog/versions/v3/schema/trigger.rs:268 from_string_rep",
+   "influxdb3_catalog/src/log/versions/v2.rs:793 from_string_rep",
+   "influxdb3_catalog/src/log/versions/v3.rs:925 from_string_rep",
+   "influxdb3_catalog/src/log/versions/v4.rs:1283 from_string_rep"
+  ],
+  "id": 57,
+  "factual": "true",
+  "worth": "no",
+  "pattern": "frozen versioned schema snapshots",
+  "reason": "The four from_string_rep bodies match (only `cron::Schedule` vs `Schedule` differs) and sit in catalog v3 and the log v2, v3 and v4 modules, each owning its own TriggerSpecificationDefinition with conversions between versions. This is deliberate per-version isolation of a persisted format, and sharing the parser would couple old versions to future grammar changes."
+ },
+ {
+  "repo": "zed",
+  "rank": 14,
+  "kind": "values without a type",
+  "says": "`object`, `times`, `window` are handed on side by side through 9 differently named functions in 8 files",
+  "places": [
+   "crates/vim/src/indent.rs:136 indent_object",
+   "crates/vim/src/normal.rs:500 normal_object",
+   "crates/vim/src/normal/change.rs:111 change_object",
+   "crates/vim/src/normal/convert.rs:80 convert_object"
+  ],
+  "id": 58,
+  "factual": "true",
+  "worth": "consider",
+  "pattern": "framework context parameter counted in clump",
+  "reason": "Nine *_object methods across 8 files (change, delete, yank, indent, rewrap, convert, two toggle_comments, normal_object) all take object, times and window, mostly dispatched from the match in normal_object. A small struct for object, around and times could shorten those signatures, but `window` is GPUI's usual context argument and should stay out, `around` is omitted from the claim, and the gain is modest."
+ }
+]

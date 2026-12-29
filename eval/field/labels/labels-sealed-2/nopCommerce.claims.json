@@ -1,0 +1,345 @@
+[
+ {
+  "id": 0,
+  "kind": "against-the-grain",
+  "subject": "src/Libraries/Nop.Core/",
+  "says": "is used by src/Libraries/Nop.Services/ (583 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 28,
+    "path": "src/Libraries/Nop.Core/Domain/Catalog/ProductSpecificationAttribute.cs",
+    "text": "uses `CustomValue` of src/Libraries/Nop.Services/Orders/CustomValue.cs"
+   }
+  ],
+  "action": "Hand these to src/Libraries/Nop.Core/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 1,
+  "kind": "against-the-grain",
+  "subject": "src/Libraries/",
+  "says": "is used by src/Presentation/ (441 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 50,
+    "path": "src/Libraries/Nop.Core/Domain/Menus/MenuItem.cs",
+    "text": "uses `RouteName` of src/Presentation/Nop.Web.Framework/Mvc/Routing/NopRoutingDefaults.cs"
+   }
+  ],
+  "action": "Move only `RouteName` below both: the rest of src/Presentation/Nop.Web.Framework/Mvc/Routing/NopRoutingDefaults.cs is used where it is."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "src/Libraries/",
+  "says": "is used by src/Plugins/ (734 links), but reaches back into it in at least 7 places",
+  "exhibits": [
+   {
+    "line": 66,
+    "path": "src/Libraries/Nop.Core/Domain/Common/Address.cs",
+    "text": "uses `PhoneNumber` of src/Plugins/Nop.Plugin.Payments.PayPalCommerce/Services/Api/Models/PhoneNumber.cs"
+   },
+   {
+    "line": 36,
+    "path": "src/Libraries/Nop.Core/Domain/Discounts/Discount.cs",
+    "text": "uses `DiscountAmount` of src/Plugins/Nop.Plugin.Misc.Zettle/Domain/Api/Product/Discount.cs"
+   },
+   {
+    "line": 45,
+    "path": "src/Libraries/Nop.Core/Domain/Orders/GetShoppingCartItemUnitPriceEvent.cs",
+    "text": "uses `DiscountAmount` of src/Plugins/Nop.Plugin.Misc.Zettle/Domain/Api/Product/Discount.cs"
+   },
+   {
+    "line": 32,
+    "path": "src/Libraries/Nop.Services/Authentication/External/ExternalAuthenticationParameters.cs",
+    "text": "uses `AccessToken` of src/Plugins/Nop.Plugin.Payments.PayPalCommerce/Services/Api/Models/AccessToken.cs"
+   },
+   {
+    "line": 38,
+    "path": "src/Libraries/Nop.Services/Installation/SampleData/SampleAddress.cs",
+    "text": "uses `PhoneNumber` of src/Plugins/Nop.Plugin.Payments.PayPalCommerce/Services/Api/Models/PhoneNumber.cs"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "2 more"
+   }
+  ],
+  "action": "Hand these to src/Libraries/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 5,
+  "kind": "written-twice",
+  "subject": "RouteProvider",
+  "says": "is written down in 12 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "src/Plugins/Nop.Plugin.DiscountRules.CustomerRoles/Infrastructure/RouteProvider.cs",
+    "text": "`ADMIN`, `AreaNames`, `ConfigurationRouteName`, `DiscountRequirementDefaults`, `IEndpointRouteBuilder`, `IRouteProvider` and 10 more"
+   },
+   {
+    "line": 11,
+    "path": "src/Plugins/Nop.Plugin.AIRecommendation.GoogleAI/Infrastructure/RouteProvider.cs",
+    "text": "has also `GoogleAiDefaults`, lacks `DiscountRequirementDefaults`"
+   },
+   {
+    "line": 11,
+    "path": "src/Plugins/Nop.Plugin.Feed.ChatGptShopping/Infrastructure/RouteProvider.cs",
+    "text": "has also `ChatGptShoppingDefaults`, lacks `DiscountRequirementDefaults`"
+   },
+   {
+    "line": 11,
+    "path": "src/Plugins/Nop.Plugin.Misc.Omnisend/Infrastructure/RouteProvider.cs",
+    "text": "has also `AbandonedCheckoutRouteName`, `OmnisendDefaults`, lacks `DiscountRequirementDefaults`"
+   },
+   {
+    "line": 12,
+    "path": "src/Plugins/Nop.Plugin.Misc.Polls/Infrastructure/RouteProvider.cs",
+    "text": "has also `$`, `BaseRouteProvider`, `PollVoteRouteName`, `PollsDefaults` and 1 more, lacks `DiscountRequirementDefaults`"
+   },
+   {
+    "line": 11,
+    "path": "src/Plugins/Nop.Plugin.Misc.PunchOut/Infrastructure/RouteProvider.cs",
+    "text": "has also `PunchOutDefaults`, lacks `DiscountRequirementDefaults`"
+   },
+   {
+    "line": 11,
+    "path": "src/Plugins/Nop.Plugin.Misc.Zettle/Infrastructure/RouteProvider.cs",
+    "text": "has also `WebhookRouteName`, `ZettleDefaults`, lacks `DiscountRequirementDefaults`"
+   },
+   {
+    "line": 11,
+    "path": "src/Plugins/Nop.Plugin.MultiFactorAuth.GoogleAuthenticator/Infrastructure/RouteProvider.cs",
+    "text": "has also `GoogleAuthenticatorDefaults`, lacks `DiscountRequirementDefaults`, `defaults`, `name`, `pattern`"
+   },
+   {
+    "line": 11,
+    "path": "src/Plugins/Nop.Plugin.Sms.Twilio/Infrastructure/RouteProvider.cs",
+    "text": "has also `TwilioDefaults`, lacks `DiscountRequirementDefaults`, `defaults`, `name`, `pattern`"
+   },
+   {
+    "line": 11,
+    "path": "src/Plugins/Nop.Plugin.Widgets.FacebookPixel/Infrastructure/RouteProvider.cs",
+    "text": "has also `FacebookPixelDefaults`, lacks `DiscountRequirementDefaults`, `defaults`, `name`, `pattern`"
+   },
+   {
+    "line": 12,
+    "path": "src/Plugins/Nop.Plugin.Widgets.GoogleAnalytics/Infrastructure/RouteProvider.cs",
+    "text": "has also `BaseRouteProvider`, `GoogleAnalyticsDefaults`, lacks `DiscountRequirementDefaults`"
+   },
+   {
+    "line": 11,
+    "path": "src/Plugins/Nop.Plugin.Widgets.Jotform/Infrastructure/RouteProvider.cs",
+    "text": "has also `JotformDefaults`, lacks `DiscountRequirementDefaults`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 6,
+  "kind": "written-twice",
+  "subject": "NopStartup",
+  "says": "is written down in 6 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "src/Plugins/Nop.Plugin.AIRecommendation.GoogleAI/Infrastructure/NopStartup.cs",
+    "text": "`AddScoped`, `Configure`, `ConfigureServices`, `GoogleAiService`, `IApplicationBuilder`, `IConfiguration` and 6 more"
+   },
+   {
+    "line": 12,
+    "path": "src/Plugins/Nop.Plugin.Feed.ChatGptShopping/Infrastructure/NopStartup.cs",
+    "text": "has also `ChatGptShoppingService`, lacks `GoogleAiService`"
+   },
+   {
+    "line": 13,
+    "path": "src/Plugins/Nop.Plugin.MultiFactorAuth.GoogleAuthenticator/Infrastructure/NopStartup.cs",
+    "text": "has also `AuthenticationModelFactory`, `GoogleAuthenticatorService`, lacks `GoogleAiService`"
+   },
+   {
+    "line": 12,
+    "path": "src/Plugins/Nop.Plugin.Shipping.FixedByWeightByTotal/Infrastructure/NopStartup.cs",
+    "text": "has also `IShippingByWeightByTotalService`, `ShippingByWeightByTotalService`, lacks `GoogleAiService`"
+   },
+   {
+    "line": 12,
+    "path": "src/Plugins/Nop.Plugin.Shipping.UPS/Infrastructure/NopStartup.cs",
+    "text": "has also `UPSService`, lacks `GoogleAiService`"
+   },
+   {
+    "line": 13,
+    "path": "src/Plugins/Nop.Plugin.Widgets.FacebookPixel/Infrastructure/NopStartup.cs",
+    "text": "has also `AddHttpClient`, `FacebookConversionsHttpClient`, `FacebookPixelService`, `WithProxy`, lacks `GoogleAiService`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 7,
+  "kind": "written-twice",
+  "subject": "AddressValidator",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "src/Presentation/Nop.Web/Areas/Admin/Validators/Common/AddressValidator.cs",
+    "text": "`Address`, `Address1`, `Address2`, `AddressModel`, `AddressSettings`, `AddressValidator` and 48 more"
+   },
+   {
+    "line": 11,
+    "path": "src/Presentation/Nop.Web/Validators/Common/AddressValidator.cs",
+    "text": "has also `Any`, `GetStateProvincesByCountryIdAsync`, `HasValue`, `IStateProvinceService` and 8 more, lacks `Address`, `CountryRequired`, `EmailRequired`, `FirstNameRequired` and 3 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 8,
+  "kind": "written-twice",
+  "subject": "EventConsumer",
+  "says": "is written down in 6 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "src/Plugins/Nop.Plugin.Misc.Dynamics365/Services/EventConsumer.cs",
+    "text": "`BaseAdminMenuCreatedEventConsumer`, `BeforeMenuSystemName`, `Dynamics365Defaults`, `EventConsumer`, `IPlugin`, `IPluginManager` and 3 more"
+   },
+   {
+    "line": 9,
+    "path": "src/Plugins/Nop.Plugin.Misc.NopMobileApp/Services/EventConsumer.cs",
+    "text": "has also `NopMobileAppDefaults`, lacks `Dynamics365Defaults`"
+   },
+   {
+    "line": 9,
+    "path": "src/Plugins/Nop.Plugin.Misc.OmnibusDirective/Services/EventConsumer.cs",
+    "text": "has also `OmnibusDefaults`, lacks `Dynamics365Defaults`"
+   },
+   {
+    "line": 9,
+    "path": "src/Plugins/Nop.Plugin.Misc.PowerBI/Services/EventConsumer.cs",
+    "text": "has also `PowerBIDefaults`, lacks `Dynamics365Defaults`"
+   },
+   {
+    "line": 9,
+    "path": "src/Plugins/Nop.Plugin.Misc.WebApi.Frontend/Services/EventConsumer.cs",
+    "text": "has also `WebApiFrontendDefaults`, lacks `Dynamics365Defaults`"
+   },
+   {
+    "line": 9,
+    "path": "src/Plugins/Nop.Plugin.Search.Lucene/Services/EventConsumer.cs",
+    "text": "has also `LuceneDefaults`, lacks `Dynamics365Defaults`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 9,
+  "kind": "written-twice",
+  "subject": "ApiException",
+  "says": "is written down in 3 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 431,
+    "path": "src/Plugins/Nop.Plugin.Shipping.UPS/API/OAuth/OAuthClient.cs",
+    "text": "`ApiException`, `Collections`, `Exception`, `Format`, `Generic`, `Headers` and 13 more"
+   },
+   {
+    "line": 5975,
+    "path": "src/Plugins/Nop.Plugin.Shipping.UPS/API/Rates/RateClient.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 1048,
+    "path": "src/Plugins/Nop.Plugin.Shipping.UPS/API/Track/TrackClient.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 10,
+  "kind": "written-twice",
+  "subject": "ConfigurationValidator",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "src/Plugins/Nop.Plugin.Feed.ChatGptShopping/Validators/ConfigurationValidator.cs",
+    "text": "`AutoSyncEnabled`, `AutoSyncPeriod`, `BaseNopValidator`, `ConfigurationModel`, `ConfigurationValidator`, `Ctor` and 11 more"
+   },
+   {
+    "line": 11,
+    "path": "src/Plugins/Nop.Plugin.Misc.Zettle/Validators/ConfigurationValidator.cs",
+    "text": "has also `ApiKey`, `ClientId`, `IsNullOrEmpty`"
+   },
+   {
+    "line": 11,
+    "path": "src/Plugins/Nop.Plugin.Widgets.Jotform/Validators/ConfigurationValidator.cs",
+    "text": "has also `EmbedCode`, `Enabled`, lacks `AutoSyncEnabled`, `AutoSyncPeriod`, `GreaterThan`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 11,
+  "kind": "written-twice",
+  "subject": "AdminMenuCreatedEventConsumer",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "src/Plugins/Nop.Plugin.Misc.Polls/Services/Events/AdminMenuCreatedEventConsumer.cs",
+    "text": "`AdminMenuCreatedEvent`, `AdminMenuCreatedEventConsumer`, `Ctor`, `Fields`, `GetMenuItemUrl`, `GetResourceAsync` and 25 more"
+   },
+   {
+    "line": 11,
+    "path": "src/Plugins/Nop.Plugin.Misc.Forums/Services/Events/AdminMenuCreatedEventConsumer.cs",
+    "text": "has also `FORUMS_VIEW`, `ForumDefaults`, `ForumSettings`, `ForumsEnabled` and 3 more, lacks `POLLS_VIEW`, `PollsDefaults`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 12,
+  "kind": "written-twice",
+  "subject": "SchemaMigration",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "src/Plugins/Nop.Plugin.Payments.PayPalCommerce/Data/SchemaMigration.cs",
+    "text": "`CreateTableIfNotExists`, `DeleteTableIfExists`, `Down`, `Methods`, `Migration`, `PayPalToken` and 3 more"
+   },
+   {
+    "line": 8,
+    "path": "src/Plugins/Nop.Plugin.Misc.CloudflareImages/Data/SchemaMigration.cs",
+    "text": "has also `CloudflareImages`, `Domain`, lacks `PayPalToken`"
+   },
+   {
+    "line": 9,
+    "path": "src/Plugins/Nop.Plugin.Misc.Zettle/Data/SchemaMigration.cs",
+    "text": "has also `ZettleRecord`, lacks `PayPalToken`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 13,
+  "kind": "written-twice",
+  "subject": "TaxCategorySearchModel",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "src/Plugins/Nop.Plugin.Tax.Avalara/Models/Tax/TaxCategorySearchModel.cs",
+    "text": "`AddTaxCategory`, `AvailableTypes`, `BaseSearchModel`, `Ctor`, `IList`, `Properties` and 5 more"
+   },
+   {
+    "line": 8,
+    "path": "src/Presentation/Nop.Web/Areas/Admin/Models/Tax/TaxCategorySearchModel.cs",
+    "text": "lacks `AvailableTypes`, `IList`, `SelectListItem`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ }
+]

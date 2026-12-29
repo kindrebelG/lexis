@@ -1,0 +1,17 @@
+rest-requests: Composing, authorising, sending and inspecting HTTP requests and responses.
+graphql: The GraphQL client: schema explorer, query building and subscriptions.
+realtime: WebSocket, SSE, Socket.IO and MQTT sessions.
+collections: Saved requests and folders, personal and team, with ordering and sync.
+environments: Variables and secrets at personal, team and global level.
+history: A record of sent requests, synced per user.
+teams-and-workspaces: Teams, membership, roles, invitations and workspace switching.
+identity-and-account: Sign-in, sessions, user profile and preferences, and personal access tokens.
+sharing-and-embeds: Shareable short links and embeddable request widgets.
+api-documentation: Generating, editing and publishing versioned collection documentation.
+mock-servers: Mock endpoints served from collection examples, with request logs.
+scripting-and-test-runs: Pre-request and test scripts, the sandbox, the collection runner and the CLI.
+import-export: Importing from and exporting to Postman, Insomnia, OpenAPI, HAR, Gist and native formats.
+request-transport: Interceptors (browser, proxy, extension, agent, native) and the kernel that actually carries requests out.
+desktop-and-instances: The desktop shell, app bundle loading and verification, updates and switching between instances.
+ai-assistance: The AI chat assistant and AI-assisted editing of scripts and bodies.
+instance-administration: The self-hosted admin dashboard: users, teams, server configuration, onboarding and infra tokens.

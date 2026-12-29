@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 1,
+  "mixes": false,
+  "why": "Mostly a generic zod filter-schema builder (line 232), with a little document status logic in statusToFilter (line 27)."
+ },
+ {
+  "id": 1,
+  "level": 1,
+  "mixes": false,
+  "why": "Draws a document icon as raw SVG (line 32), with only the empty/non-empty document distinction from the product."
+ },
+ {
+  "id": 2,
+  "level": 3,
+  "mixes": true,
+  "why": "Decides who is notified of a group mention in a comment (line 56) with Sequelize batch queries in the same method (line 28)."
+ },
+ {
+  "id": 3,
+  "level": 3,
+  "mixes": false,
+  "why": "Edits and saves a collection description and creates linked documents (line 72), with some React and styling detail."
+ },
+ {
+  "id": 4,
+  "level": 3,
+  "mixes": false,
+  "why": "Builds the table-of-contents menu from document headings and the heading prefix preference (line 30)."
+ },
+ {
+  "id": 5,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic JSON type, equality and clone helpers (line 39)."
+ },
+ {
+  "id": 6,
+  "level": 1,
+  "mixes": false,
+  "why": "Renders SVG icons chosen by pull request state (line 32), mostly drawing with a little integration concept."
+ },
+ {
+  "id": 7,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic hook tracking window scroll position (line 19)."
+ },
+ {
+  "id": 8,
+  "level": 1,
+  "mixes": false,
+  "why": "List row for an API key showing expiry, scope and copy (line 34), an account feature that any SaaS product has."
+ },
+ {
+  "id": 9,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic animated collapsible component (line 29)."
+ },
+ {
+  "id": 10,
+  "level": 2,
+  "mixes": false,
+  "why": "Defines the editor's hard break with keymap rules for tables and code plus ProseMirror and Markdown plumbing (line 39)."
+ },
+ {
+  "id": 11,
+  "level": 3,
+  "mixes": false,
+  "why": "Store for templates: published and active filtering, duplicate and templatize through the API client (line 55)."
+ },
+ {
+  "id": 12,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic sidebar link with disclosure, menu and styling (line 96); the draft border at line 335 is a trivial product touch."
+ },
+ {
+  "id": 13,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic date range picker dialog (line 46)."
+ },
+ {
+  "id": 14,
+  "level": 2,
+  "mixes": true,
+  "why": "Repairs colliding collection sort indexes (line 95) with transaction, row locks, paging and collation in the same class (line 35)."
+ },
+ {
+  "id": 15,
+  "level": 1,
+  "mixes": false,
+  "why": "Tracks connection sync and unsynced-change state for the collaborative document provider (line 167)."
+ },
+ {
+  "id": 16,
+  "level": 1,
+  "mixes": false,
+  "why": "Search input with keyboard shortcuts (line 62) that navigates to a collection-scoped search."
+ },
+ {
+  "id": 17,
+  "level": 4,
+  "mixes": false,
+  "why": "Builds the navigation tree of collections and their sorted documents (line 30)."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "mixes": false,
+  "why": "Generic icon and emoji picker popover (line 111)."
+ },
+ {
+  "id": 19,
+  "level": 3,
+  "mixes": true,
+  "why": "Detaches drafts from a deleted or archived collection (line 27) with queries and a transaction in the same method (line 35)."
+ }
+]

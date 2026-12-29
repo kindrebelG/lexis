@@ -1,0 +1,27 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "config.rs holds, besides settings, the opendal operator factory, template loading and rendering helpers and the rocket shutdown handle (config.rs:1822-1994)."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "ciphers.rs is a 3232-line route file that also does attachment storage I/O (ciphers.rs:890, 1989), though many 'files/security' names are just vault folder and cipher fields."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "sends.rs:46-60 is the Rocket route module for Sends, where password protection and file upload/download (lines 404, 510) are the feature itself."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "db code depends upward on api: models/archive.rs:5 uses api::EmptyResult, models/org_policy.rs:346 calls two_factor::email, db/mod.rs:886 uses CipherSyncData."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "util.rs mixes Rocket fairings and responders (lines 28-341), date and env parsing, JSON casing, retry, IP checks and file saving (line 971)."
+ }
+]

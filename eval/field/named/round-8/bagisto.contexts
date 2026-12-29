@@ -1,0 +1,20 @@
+catalog: Products and their types, attributes and families, categories, reviews and product search, in admin and storefront.
+booking: Bookable products: slots, tickets, rentals and the resulting bookings.
+inventory: Inventory sources that stock is held in.
+promotions-and-pricing: Cart and catalog price rules, coupons, and prior-price (Omnibus) disclosure.
+cart-and-checkout: The cart and one-page checkout up to order placement.
+orders-and-fulfilment: Orders, invoices, shipments, refunds, transactions and downloadable purchases.
+returns-and-withdrawals: Return merchandise authorisations and the EU right-of-withdrawal flow.
+payments: The payment method registry and each gateway integration.
+shipping: Shipping carriers and rate calculation.
+tax: Tax categories, rates and calculation.
+customers: Customer accounts, groups, addresses, wishlist, compare, social sign-in and data-protection requests.
+marketing-and-seo: Campaigns, email templates, events, newsletter subscriptions, search terms, URL rewrites and sitemaps.
+content-and-theming: CMS pages and the storefront's themes and configurable sections.
+admin-identity-and-access: Admin users, roles, permissions, sign-in and two-factor authentication.
+store-setup: Sales channels, locales, currencies and exchange rates.
+data-transfer: Queued bulk import of products, customers and tax rates.
+reporting: Dashboard and sales, customer and product analytics.
+notifications-and-health: The admin notification feed and the system health checks that raise problems into it.
+ai-assistance: Provider-agnostic AI content and image generation.
+installation: Command-line and web installer with seed data.

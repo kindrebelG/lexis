@@ -1,0 +1,420 @@
+# lexis technical dictionary
+#
+# Format: `[category]` header, then whitespace-separated lowercase terms.
+# Terms are matched against identifier sub-words after splitting
+# (camelCase / snake_case / kebab) and light plural stemming, so list the
+# singular form. `[construct]` is special: generic programming vocabulary
+# that carries no business meaning but is not tied to a specific technology.
+# Anything not listed here (and not a keyword or stopword) is treated as a
+# domain candidate.
+
+[memory]
+buffer buffers byte bytes
+
+[construct]
+get set put add remove delete del create make new init initialize setup teardown
+update upsert insert append prepend push pop peek shift unshift clear reset reload
+load save store fetch read write open close start stop begin end run exec execute
+call invoke apply handle handler process processor manager service controller
+provider factory builder adapter wrapper helper util utils utility utilities common
+shared base abstract impl implementation interface proto prototype mixin trait
+module package lib library core internal external main entry entrypoint app application
+component element item entry node leaf root parent child children sibling tree list
+array map dict dictionary hash hashmap hashset set collection queue stack heap
+pool registry container context ctx scope env environment state status
+flag flags option options opt opts param params parameter parameters arg args argument
+arguments config configuration setting settings preference preferences prop props
+property properties attr attribute attributes field fields value values val key keys
+id ids uid uuid guid index idx count counter total size len length num number
+min max sum avg mean first last next prev previous current cur head tail
+start end offset limit range span pos position cursor iter iterator iterate loop
+item items elem element entries record records row rows column columns col cols
+data info meta metadata detail details payload body content contents text label
+name title description desc type kind mode level tag tags category categories
+group groups batch chunk chunks part parts piece segment block section
+result results res ret retval return output input in out src source dst dest
+destination target origin from to by with via of on at as
+error err errors exception panic fail failure failed success ok okay valid validate
+validation validator invalid check checker verify ensure assert guard require
+expect warn warning
+callback cb hook hooks listener observer observable subscribe subscriber subscription
+emit emitter event events dispatch dispatcher signal trigger notify notifier notification
+action actions effect effects reducer selector command cmd query mutation
+handle wrap unwrap map filter reduce fold flat flatten sort sorted find
+search match matcher compare equal equals eq ne lt gt le ge cmp diff merge split
+join concat combine compose pipe chain transform convert converter parse parser
+format formatter render renderer print printer display show hide toggle enable
+disable enabled disabled visible active inactive
+default defaults custom generic dynamic static global local temp tmp
+sync async await promise future task job worker work queue schedule scheduler
+timer timeout interval delay retry retries attempt attempts backoff
+copy clone move swap replace patch diff version ver rev revision
+enum struct class object obj instance self this that other
+build builder spec specs definition def schema model models entity entities dto dao
+repo repository view views viewmodel presenter template layout
+util misc extra extras aux tmp foo bar baz qux todo fixme hack xxx
+flag bit bits mask char chars str string text line lines word words
+lookup resolve resolver register unregister attach detach bind unbind mount unmount
+spawn kill exit quit abort cancel cancelled canceled complete completed done pending
+ready wait waiting running stopped paused resume pause
+handle ref refs reference pointer ptr raw inner outer wrapper proxy delegate
+alloc dealloc free drop dispose release acquire own owned borrow borrowed
+encode decode encoder decoder codec serialize deserialize serializer marshal unmarshal
+is has can should will did does not no yes none null nil undefined void empty
+true false bool boolean int integer float double long short unsigned signed
+some any all each every many one two three single multi multiple
+is_empty len size capacity cap
+lhs rhs op ops operand operator expr expression stmt statement token tokens
+debug trace verbose quiet silent dry
+main mod sub super
+id key val tmp buf msg err ex e i j k n x y z
+maximum minimum average standard synchronize asynchronous specification information
+calculate compute computed reference
+
+[lang]
+fn func function method lambda closure proc procedure routine subroutine
+var let const mut static final readonly volatile
+str string int i8 i16 i32 i64 i128 isize u8 u16 u32 u64 u128 usize f32 f64
+uint uint8 uint16 uint32 uint64 int8 int16 int32 int64 float32 float64
+char bool byte rune vec vector slice tuple option some none result box rc arc
+cell refcell mutex rwlock cow pin phantom marker sized dyn
+println printf sprintf fprintf eprintln dbg fmt stdin stdout stderr
+async await yield generator coroutine
+typeof instanceof keyof readonly namespace declare infer satisfies
+nullable optional unknown never any object symbol bigint
+lambda decorator annotation attribute macro derive pragma
+constructor destructor ctor dtor getter setter accessor mutator
+iterable enumerable comparable hashable serializable cloneable
+impl trait generic template typename
+sizeof alignof offsetof nullptr
+args kwargs varargs
+def elif lambda pass none
+init deinit
+println
+std core alloc
+
+[cloud]
+aws gcp azure s3 ec2 ecs eks ecr rds dynamo dynamodb lambda sqs sns ses iam vpc
+cloudfront cloudwatch route53 kinesis firehose athena glue redshift emr fargate
+bucket buckets blob blobs arn az gcs gke bigquery pubsub
+cloudrun firestore firebase spanner bigtable dataflow
+cosmos cosmosdb keyvault aks acr
+terraform tf pulumi cdk cloudformation helm kubernetes k8s kube kubectl pod pods
+ingress egress daemonset
+statefulset configmap docker dockerfile
+nomad consul vault
+heroku vercel netlify flyio cloudflare r2 d1
+supabase railway digitalocean droplet linode
+serverless cdn
+lambda stepfunction stepfunctions eventbridge appsync amplify cognito
+tpu vm vms autoscale autoscaling
+deployer rollout rollback provision provisioner
+runpod replicate
+
+[storage]
+db database databases sql nosql sqlite postgres postgresql pg psql mysql mariadb
+mssql oracle mongo mongodb mongoose redis memcache memcached cassandra scylla
+couchdb couchbase rocksdb leveldb lmdb sled duckdb clickhouse snowflake
+elasticsearch elastic opensearch solr meilisearch typesense algolia
+neo4j cypher graphql gremlin
+schema schemas migration migrations migrate
+query queries sql orm prisma sequelize typeorm drizzle knex sqlalchemy diesel
+sqlx activerecord hibernate jpa jdbc odbc
+pk fk foreign constraint
+transaction transactions tx txn commit rollback savepoint isolation
+upsert
+cursor cursors conn connection connections pool pooling dsn
+cache caching cached lru ttl evict eviction invalidate invalidation
+kv keyvalue persist persistence persistent storage disk
+fs filesystem filename filepath
+blob bucket shard shards sharding replica
+backup wal
+parquet avro orc arrow csv tsv
+s3 gcs
+
+[network]
+http https http2 http3 tcp udp ip ipv4 ipv6 dns tls ssl quic
+url uri urls uris endpoint endpoints host hostname port ports addr address socket
+sockets websocket ws wss grpc rpc protobuf proto thrift soap rest restful
+api apis server servers proxy reverse gateway
+request req requests response resp responses header headers cookie cookies
+statuscode
+fetch axios curl wget ajax xhr
+cors csrf origin referer useragent
+mime contenttype multipart formdata urlencoded querystring qs
+download upload streaming chunked
+latency bandwidth throughput timeout keepalive
+mqtt amqp rabbitmq kafka nats zeromq zmq pulsar sqs
+webhook webhooks
+smtp imap pop3 email mail mailer
+ssh ftp sftp scp telnet
+net network networking packet packets
+peer peers p2p webrtc stun turn ice sdp
+hyper reqwest tokio axum actix warp rocket tonic
+express koa fastify nestjs hapi
+flask django fastapi starlette uvicorn gunicorn wsgi asgi
+rails sinatra laravel symfony spring
+nginx apache caddy haproxy envoy traefik
+loadbalancer lb balancer
+ip
+
+[web]
+html css scss sass less dom document window navigator location history
+div span img anchor href src style styles stylesheet classname
+react reactdom jsx tsx vue svelte angular solid preact next nextjs nuxt remix
+astro gatsby vite webpack rollup esbuild parcel babel swc turbopack
+npm yarn pnpm bun deno node nodejs
+redux zustand mobx recoil jotai pinia vuex
+usestate useeffect usememo usecallback useref usecontext usereducer
+component components props children jsx hook hooks
+tailwind bootstrap mui chakra
+localstorage sessionstorage indexeddb
+serviceworker worker manifest pwa
+seo meta og sitemap robots
+ssr ssg isr csr hydrate hydration
+router routing link navigate redirect
+spa
+
+[ui]
+ui ux gui view views widget widgets button buttons btn input inputs textbox
+textarea checkbox radio dropdown select picker slider toggle switch
+modal dialog popup popover tooltip toast snackbar alert banner
+menu menubar navbar nav sidebar toolbar statusbar tab tabs panel pane
+card cards grid flex row col column layout container wrapper
+header footer section main aside
+icon icons image images img thumbnail logo
+font fonts typography text label caption heading
+color colors colour palette theme themes dark light
+margin padding border radius shadow opacity
+width height size sizes px em rem vh vw
+click onclick hover focus blur keydown keyup mousedown mouseup scroll
+drag drop swipe tap gesture touch pointer cursor
+animation animate transition easing keyframe keyframes
+screen screens page pages scene scenes window
+form forms field fields validation
+render renderer rendering paint repaint layout reflow
+canvas svg viewport
+uikit swiftui appkit storyboard nib xib
+flutter widget stateless stateful scaffold
+compose jetpack activity fragment intent
+qt gtk tkinter wx imgui egui iced tauri electron
+
+[concurrency]
+thread threads threading threadpool mutex mutexes lock locks locked unlock
+rwlock semaphore condvar barrier latch atomic atomics cas
+async await future futures promise promises spawn
+channel channels chan mpsc oneshot broadcast
+actor actors mailbox goroutine coroutine coroutines fiber fibers
+executor executors runtime scheduler parallel concurrent concurrency
+deadlock livelock contention
+sync synchronized volatile
+rayon tokio crossbeam asyncio trio gevent celery sidekiq bull
+cron
+
+[serialization]
+json yaml yml toml xml ini csv tsv protobuf msgpack cbor bson avro
+serde serialize deserialize serializer deserializer serialization
+marshal unmarshal pickle unpickle
+encode decode encoding decoding encoder decoder
+base64 base32 hex utf8 utf16 ascii unicode charset
+parse parser parsing stringify lexer tokenizer ast grammar
+schema jsonschema openapi swagger
+bytes byte buffer buffers bytebuffer
+
+[security]
+auth authn authz authenticate authentication authorize authorization authorized
+oauth oauth2 oidc saml sso jwt jwk jwks jws jwe token tokens bearer
+password passwd pwd passphrase credential credentials secret secrets
+apikey api_key keypair pubkey privkey publickey privatekey
+crypto cryptography cipher encrypt decrypt encryption decryption
+aes rsa ecdsa ed25519 hmac sha sha1 sha256 sha512 md5 bcrypt scrypt argon2 pbkdf2
+salt nonce iv
+cert certs certificate certificates ca pem der x509 csr
+tls ssl https mtls
+permission permissions rbac acl
+login logout signin signout signup cookie
+csrf xss cors sanitizer
+mfa 2fa totp otp captcha
+firewall waf
+vault kms hsm
+
+[observability]
+log logs logger logging logged trace traces tracing tracer span spans
+metric metrics telemetry monitor monitoring observe observability
+prometheus grafana datadog newrelic sentry honeycomb opentelemetry otel jaeger zipkin
+statsd influx influxdb loki elk kibana splunk
+alert alerts alerting pager pagerduty oncall
+health healthcheck heartbeat ping probe liveness readiness
+debug info warn warning error fatal
+profile profiler profiling flamegraph benchmark bench perf
+audit
+
+[testing]
+test tests testing spec specs mock mocks mocking stub stubs fake fakes
+spy spies fixture fixtures setup teardown beforeeach aftereach beforeall afterall
+assert asserts assertion expect expects should
+jest mocha chai vitest jasmine karma cypress playwright puppeteer selenium
+pytest unittest nose rspec minitest junit testng xunit nunit
+snapshot snapshots coverage harness e2e integration unit
+fuzz fuzzing proptest quickcheck hypothesis
+golden baseline
+
+[build]
+build builds builder make makefile cmake bazel buck gradle maven ant sbt
+cargo rustc rustup crate crates npm yarn pip pipenv poetry conda venv virtualenv
+gem gemfile bundler composer nuget go mod gomod
+ci cd pipeline pipelines workflow workflows github gitlab jenkins circleci travis
+action actions runner runners artifact artifacts release releases
+version versions semver changelog tag
+lint linter eslint prettier rustfmt clippy black ruff flake8 mypy pylint tsc
+compile compiler compiled transpile bundle bundler minify
+dependency dependencies dep deps devdeps package packages manifest lockfile
+git commit branch merge rebase checkout clone diff patch
+docker dockerfile image
+env dotenv
+
+[system]
+file files filename filepath path paths dir directory directories folder fs
+os sys kernel pid ppid syscall
+memory mem heap stack alloc allocator allocation malloc calloc realloc gc
+garbage pointer ptr address addr offset align alignment mmap
+fd stdin stdout stderr fork exec spawn
+cpu cpus simd avx neon sse
+io ioctl epoll kqueue poll select inotify fsevents
+cwd tmp temp tempfile tempdir
+uid gid sudo chmod chown umask
+exit errno panic abort segfault coredump
+getenv setenv
+rtc
+driver drivers device devices usb pci bios uefi firmware
+dll so dylib lib ffi abi
+shell bash zsh sh cmd powershell terminal tty pty console
+x86 x64 amd64 arm arm64 aarch64 riscv wasm wasi wasm32
+endian bigendian littleendian
+
+[math]
+math vec vec2 vec3 vec4 mat mat2 mat3 mat4 matrix matrices vector vectors
+quat quaternion tensor tensors scalar scalars dot cross norm normalize normal normals
+sin cos tan atan atan2 sqrt pow exp log ln abs floor ceil round clamp lerp
+min max mean median variance std stddev sigma mu
+rand random rng seed noise perlin simplex
+pi tau epsilon eps inf nan
+sum integral derivative gradient grad jacobian hessian
+fft dft ifft convolution conv kernel filter
+interpolate interpolation spline bezier curve curves
+angle radians degrees deg rad
+axis axes transform translate rotate rotation scale scaling
+linear affine projection inverse transpose determinant eigen svd
+approx tolerance precision
+
+[ml]
+ml ai trainer
+embedding embeddings embed vectorstore
+llm gpt claude openai anthropic gemini llama mistral ollama huggingface hf
+transformer transformers tokenizer tokenize logits softmax
+neural relu gelu sigmoid
+optimizer adam sgd epoch epochs dataset datasets dataloader
+checkpoint checkpoints finetune lora quantize quantization
+pytorch torch tensorflow tf keras jax onnx coreml mlx
+sklearn scikit xgboost lightgbm
+kmeans
+
+prompt prompts completion completions rag
+
+[graphics]
+gpu gl opengl gles webgl webgpu wgpu vulkan vk metal mtl dx dx11 dx12 directx d3d
+shader shaders vertex vertices fragment frag pixel pixels texel texture textures
+sampler mipmap mip uniform uniforms attribute varying
+mesh meshes polygon polygons triangle triangles quad quads primitive primitives
+framebuffer renderbuffer swapchain surface viewport scissor stencil depth zbuffer
+pipeline renderpass pass passes draw drawcall instanced
+rgb rgba hsl hsv srgb linear gamma hdr ldr tonemap
+camera projection orthographic perspective frustum
+raster rasterize raytrace raymarch bvh
+sprite sprites atlas tileset
+png jpg jpeg gif webp bmp tiff exr svg
+blender unity unreal godot bevy
+glsl hlsl wgsl msl spirv
+
+[media]
+audio sound sample samples samplerate sr hz khz frequency freq
+pcm wav mp3 aac ogg flac opus midi
+buffer frames frame channel channels mono stereo
+dsp fft filter eq compressor reverb delay gain db decibel
+oscillator osc envelope adsr lfo
+video codec codecs h264 h265 hevc av1 vp8 vp9 mp4 mov mkv webm
+fps framerate bitrate keyframe ffmpeg gstreamer avfoundation
+encode decode encoder decoder mux demux muxer container
+stream streaming rtmp hls dash webrtc
+coreaudio alsa pulseaudio jack portaudio cpal vst au clap
+
+[time]
+time timestamp timestamps ts datetime date dates timezone tz utc gmt iso8601
+duration durations ms millis micros nanos ns sec secs seconds minute minutes
+hour hours day days week weeks month months year years epoch unix
+now today tomorrow yesterday elapsed deadline expiry expire expires expiration
+clock calendar cron
+
+[ml]
+logits softmax backprop finetune finetuning lora qlora gguf safetensors vllm
+
+[cloud]
+amazonaws sdk presign presigned presigning infra infrastructure deploy deployment boto boto3 awscli gcloud
+
+[network]
+client clients
+
+[lang]
+anyhow thiserror serde tokio
+
+[graphics]
+binding bindings workgroup workgroups descriptor descriptors dispatch compute shader
+
+[lang]
+writeln write println format vec_macro impl_block repr cfg_attr
+
+[ui]
+background foreground gap tip tooltip glyph glyphs ansi truecolor tty
+
+# ---- additions from eval/terms.tsv grading (2026-12) ----
+[platform]
+google mozilla mdn android ios macos windows linux apple microsoft github gitlab bitbucket
+java kotlin kotlinx ktor swift python ruby php node deno rust golang dotnet jvm
+numpy np scipy pandas matplotlib seaborn torch bpy blender moderngl pyglet pygame
+three threejs pixi d3 lodash jquery rxjs immer zod yup trpc
+astype linspace linalg hypot arange reshape ndarray dtype meshgrid argmax argmin
+mcp lsp vscode xcode chrome chromium safari firefox webkit electron
+slack discord stripe twilio sendgrid mailgun shopify notion figma airtable
+openai anthropic ollama
+
+[cloud]
+cloud durable
+
+[network]
+route routes routing
+
+[ui]
+red green blue yellow orange purple pink gray grey white black cyan magenta violet
+overlay rect rounded hover
+
+[graphics]
+lod meshlet geometry alpha face faces material materials attachment tint rough roughness
+metallic fbm euler ring
+
+[math]
+mix
+
+[time]
+monthly weekly daily yearly hourly annual annually tick iso
+
+[concurrency]
+sleep
+
+[system]
+subprocess serial unsafe mutable
+
+[media]
+media
+
+[ml]
+vectorize vectorized

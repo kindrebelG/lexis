@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+wild-workouts-go-ddd-example	reversed	0	found	internal/common | internal/common/decorator/metrics.go :: internal/common/decorator/metrics.go
+wild-workouts-go-ddd-example	reversed	1	found	internal/common | internal/common/decorator/metrics.go :: internal/common/decorator/metrics.go
+wild-workouts-go-ddd-example	reversed	2	found	internal/common | internal/common/logs/cqrs.go :: internal/common/logs/cqrs.go
+wild-workouts-go-ddd-example	reversed	3	found	internal/common | internal/common/decorator/command.go :: internal/common/decorator/command.go
+wild-workouts-go-ddd-example	reversed	4	found	internal/common | internal/common/decorator/command.go :: internal/common/decorator/command.go
+wild-workouts-go-ddd-example	reversed	5	found	internal/common | internal/common/decorator/metrics.go :: internal/common/decorator/metrics.go
+wild-workouts-go-ddd-example	tangle	0	no-site	
+wild-workouts-go-ddd-example	tangle	1	no-site	
+wild-workouts-go-ddd-example	tangle	2	no-site	
+wild-workouts-go-ddd-example	tangle	3	no-site	
+wild-workouts-go-ddd-example	tangle	4	no-site	
+wild-workouts-go-ddd-example	tangle	5	no-site	
+wild-workouts-go-ddd-example	leak	0	found	internal/trainings/app/command/cancel_training.go :: internal/trainings/app/command/cancel_training.go
+wild-workouts-go-ddd-example	leak	1	found	internal/users/grpc.go :: internal/users/grpc.go
+wild-workouts-go-ddd-example	leak	2	found	internal/users/http.go :: internal/users/http.go
+wild-workouts-go-ddd-example	leak	3	found	internal/trainings/app/command/request_training_reschedule.go :: internal/trainings/app/command/request_training_reschedule.go
+wild-workouts-go-ddd-example	leak	4	found	internal/trainings/app/command/request_training_reschedule.go :: internal/trainings/app/command/request_training_reschedule.go
+wild-workouts-go-ddd-example	leak	5	found	internal/users/http.go :: internal/users/http.go
+wild-workouts-go-ddd-example	copied-type	0	missed	MySQLHourRepository :: internal/trainings/app/command/hour_mysql_repository.go
+wild-workouts-go-ddd-example	copied-type	1	missed	TrainerGrpc :: internal/trainer/app/trainer_grpc.go
+wild-workouts-go-ddd-example	copied-type	2	found	AvailableHours :: internal/trainer/domain/hour/available_hours.go
+wild-workouts-go-ddd-example	copied-type	3	missed	TrainingsForUserHandler :: internal/users/trainings_for_user.go
+wild-workouts-go-ddd-example	copied-type	4	missed	TrainingsForUserHandler :: internal/common/metrics/trainings_for_user.go
+wild-workouts-go-ddd-example	copied-type	5	missed	TooDistantDateError :: internal/common/server/hour.go
+wild-workouts-go-ddd-example	copied-directory	0	found	internal/trainings/app/command_v2 :: internal/trainings/app/command_v2/approve_training_reschedule.go, internal/trainings/app/command_v2/cancel_training.go, internal/trainings/app/command_v2/reject_training_reschedule.go, internal/trainings/app/command_v2/request_training_reschedule.go, internal/trainings/app/command_v2/reschedule_training.go, internal/trainings/app/command_v2/schedule_training.go
+wild-workouts-go-ddd-example	copied-directory	1	found	internal/trainings/app/command_v2 :: internal/trainings/app/command_v2/approve_training_reschedule.go, internal/trainings/app/command_v2/cancel_training.go, internal/trainings/app/command_v2/reject_training_reschedule.go, internal/trainings/app/command_v2/request_training_reschedule.go, internal/trainings/app/command_v2/reschedule_training.go, internal/trainings/app/command_v2/schedule_training.go
+wild-workouts-go-ddd-example	copied-directory	2	found	internal/users_v2 :: internal/users_v2/firestore.go, internal/users_v2/fixtures.go, internal/users_v2/grpc.go, internal/users_v2/http.go, internal/users_v2/main.go, internal/users_v2/openapi_api.gen.go, internal/users_v2/openapi_types.gen.go
+wild-workouts-go-ddd-example	copied-directory	3	found	internal/users_v2 :: internal/users_v2/firestore.go, internal/users_v2/fixtures.go, internal/users_v2/grpc.go, internal/users_v2/http.go, internal/users_v2/main.go, internal/users_v2/openapi_api.gen.go, internal/users_v2/openapi_types.gen.go
+wild-workouts-go-ddd-example	copied-directory	4	found	internal/trainings/app/command_v2 :: internal/trainings/app/command_v2/approve_training_reschedule.go, internal/trainings/app/command_v2/cancel_training.go, internal/trainings/app/command_v2/reject_training_reschedule.go, internal/trainings/app/command_v2/request_training_reschedule.go, internal/trainings/app/command_v2/reschedule_training.go, internal/trainings/app/command_v2/schedule_training.go
+wild-workouts-go-ddd-example	copied-directory	5	found	internal/users_v2 :: internal/users_v2/firestore.go, internal/users_v2/fixtures.go, internal/users_v2/grpc.go, internal/users_v2/http.go, internal/users_v2/main.go, internal/users_v2/openapi_api.gen.go, internal/users_v2/openapi_types.gen.go
+wild-workouts-go-ddd-example	harmless	0	same	

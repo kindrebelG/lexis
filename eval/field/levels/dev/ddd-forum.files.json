@@ -1,0 +1,82 @@
+[
+ {
+  "id": 0,
+  "path": "src/modules/forum/repos/implementations/sequelizeCommentVotesRepo.ts"
+ },
+ {
+  "id": 1,
+  "path": "src/modules/forum/infra/http/routes/post.ts"
+ },
+ {
+  "id": 2,
+  "path": "public/app/src/modules/forum/components/posts/points/components/Points.tsx"
+ },
+ {
+  "id": 3,
+  "path": "src/modules/forum/useCases/post/updatePostStats/UpdatePostStats.ts"
+ },
+ {
+  "id": 4,
+  "path": "src/modules/forum/mappers/postMap.ts"
+ },
+ {
+  "id": 5,
+  "path": "src/modules/users/useCases/getUserByUserName/GetUserByUserName.ts"
+ },
+ {
+  "id": 6,
+  "path": "src/modules/forum/repos/implementations/sequelizePostRepo.ts"
+ },
+ {
+  "id": 7,
+  "path": "public/app/src/shared/infra/router/AuthenticatedRoute.tsx"
+ },
+ {
+  "id": 8,
+  "path": "public/app/src/modules/users/redux/reducers.tsx"
+ },
+ {
+  "id": 9,
+  "path": "src/modules/forum/useCases/post/upvotePost/UpvotePostController.ts"
+ },
+ {
+  "id": 10,
+  "path": "public/app/src/modules/forum/redux/operators/index.tsx"
+ },
+ {
+  "id": 11,
+  "path": "public/app/src/modules/forum/hocs/withVoting.tsx"
+ },
+ {
+  "id": 12,
+  "path": "public/app/src/pages/index.tsx"
+ },
+ {
+  "id": 13,
+  "path": "public/app/src/pages/login.tsx"
+ },
+ {
+  "id": 14,
+  "path": "src/shared/domain/WatchedList.ts"
+ },
+ {
+  "id": 15,
+  "path": "src/modules/forum/useCases/comments/replyToComment/ReplyToCommentController.ts"
+ },
+ {
+  "id": 16,
+  "path": "src/modules/forum/domain/post.ts"
+ },
+ {
+  "id": 17,
+  "path": "src/modules/forum/useCases/comments/getCommentsByPostSlug/GetCommentsByPostSlug.ts"
+ },
+ {
+  "id": 18,
+  "path": "src/modules/users/services/redis/redisAuthService.ts"
+ },
+ {
+  "id": 19,
+  "path": "public/app/src/shared/utils/DateUtil.tsx"
+ }
+]

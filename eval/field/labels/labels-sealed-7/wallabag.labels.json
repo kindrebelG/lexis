@@ -1,0 +1,32 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "src/Entity/Annotation.php:19 and peers use repositoryClass attributes, the standard Doctrine entity/repository pairing."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "Entities use EntityTimestampsTrait and UrlHasher (src/Entity/Entry.php:15-16), small shared helpers; moving the trait changes little."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "src/Import/ImportCompilerPass.php:10,59 names ImportController only to inject a DI argument, which is compiler-pass wiring."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "src/Entity/Entry.php:292 calls the one-method static UrlHasher, a trivial utility dependency."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "src/Helper/EntriesList.php:53 reads EntryController::LAST_ENTRIES_LIST_SESSION_KEY, so a helper depends on a controller for a constant."
+ },
+ {
+  "id": 5,
+  "label": "true-useful",
+  "note": "src/Helper/FeedFetcher.php:23 depends on FeedsImport: feed-import orchestration sits in the Helper grab bag and cycles with Import."
+ }
+]

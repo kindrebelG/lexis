@@ -1,0 +1,235 @@
+[
+ {
+  "id": 0,
+  "kind": "many-concerns",
+  "subject": "packages/loot-core/src/server/cloud-storage.ts",
+  "says": "546 lines, used by 1 file: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 32,
+    "path": "packages/loot-core/src/server/cloud-storage.ts",
+    "text": "business: `UsersWithAccess`, `userId`, `userName`, `owner`, `usersWithAccess` and 21 more"
+   },
+   {
+    "line": 60,
+    "path": "packages/loot-core/src/server/cloud-storage.ts",
+    "text": "storage: `asyncStorage`, `fs`, `openDatabase`, `sqlite`, `exportDatabase` and 1 more"
+   },
+   {
+    "line": 43,
+    "path": "packages/loot-core/src/server/cloud-storage.ts",
+    "text": "security: `encryptKeyId`, `encryption`, `keySalt`, `salt`, `encryptMeta` and 3 more"
+   },
+   {
+    "line": 30,
+    "path": "packages/loot-core/src/server/cloud-storage.ts",
+    "text": "the network: `UPLOAD_FREQUENCY_IN_DAYS`, `checkHTTPStatus`, `lastUploaded`, `upload`, `uploadContent` and 5 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 3,
+  "kind": "leak",
+  "subject": "packages/loot-core/src/mocks/setup.ts",
+  "says": "deals with storage itself; none of the 3 other business files in packages/loot-core/src/mocks/ does",
+  "exhibits": [
+   {
+    "line": 64,
+    "path": "packages/loot-core/src/mocks/setup.ts",
+    "text": "business: `importActual`, `tables`, `runQuery`, `table`, `openDatabase` and 3 more"
+   },
+   {
+    "line": 78,
+    "path": "packages/loot-core/src/mocks/setup.ts",
+    "text": "storage: `migrate`, `getDatabaseDump`, `sqlite`, `getDatabase`, `emptyDatabase` and 3 more"
+   }
+  ],
+  "action": "Move what deals with storage out of packages/loot-core/src/mocks/, and hand this file the result."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "packages/desktop-client/src/modals/",
+  "says": "is used by packages/desktop-client/src/components/ (27 links), but reaches back into it in 2 places",
+  "exhibits": [
+   {
+    "line": 29,
+    "path": "packages/desktop-client/src/modals/modalsSlice.ts",
+    "text": "uses `SelectLinkedAccountsModalProps` of packages/desktop-client/src/components/modals/SelectLinkedAccountsModal.tsx"
+   },
+   {
+    "line": 30,
+    "path": "packages/desktop-client/src/modals/modalsSlice.ts",
+    "text": "uses `TransactionTableColumn` of packages/desktop-client/src/components/transactions/table/columns.ts"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "only types are taken: nothing breaks when it runs, but neither side can be read or moved alone"
+   }
+  ],
+  "action": "Hand these to packages/desktop-client/src/modals/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "packages/desktop-client/src/auth/",
+  "says": "is used by packages/desktop-client/src/components/ (10 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "packages/desktop-client/src/auth/AuthProvider.tsx",
+    "text": "uses `useServerURL` of packages/desktop-client/src/components/ServerContext.tsx"
+   }
+  ],
+  "action": "Move only `useServerURL` below both: the rest of packages/desktop-client/src/components/ServerContext.tsx is used where it is."
+ },
+ {
+  "id": 15,
+  "kind": "against-the-grain",
+  "subject": "packages/loot-core/src/server/sync/",
+  "says": "is used by packages/loot-core/src/server/budget/ (5 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 15,
+    "path": "packages/loot-core/src/server/sync/index.ts",
+    "text": "uses `setType`, `triggerBudgetChanges` of packages/loot-core/src/server/budget/base.ts"
+   }
+  ],
+  "action": "Hand these to packages/loot-core/src/server/sync/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 17,
+  "kind": "entangled",
+  "subject": "packages/loot-core/src/shared/ and packages/loot-core/src/types/",
+  "says": "use each other: 12 links from packages/loot-core/src/shared/ to packages/loot-core/src/types/, 4 back",
+  "exhibits": [
+   {
+    "line": 25,
+    "path": "packages/loot-core/src/types/api-handlers.ts",
+    "text": "uses `QueryState` of packages/loot-core/src/shared/query.ts, as do 2 other files of packages/loot-core/src/types/"
+   },
+   {
+    "line": 1,
+    "path": "packages/loot-core/src/types/models/transaction.ts",
+    "text": "uses `IntegerAmount` of packages/loot-core/src/shared/util.ts"
+   }
+  ],
+  "action": "Only types are taken from packages/loot-core/src/shared/query.ts, packages/loot-core/src/shared/util.ts. Declare them in packages/loot-core/src/types/, where they are needed, and the direction is settled."
+ },
+ {
+  "id": 19,
+  "kind": "written-twice",
+  "subject": "Query",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "packages/api/app/query.ts",
+    "text": "`ObjectExpression`, `Query`, `QueryState`, `WithRequired`, `calculate`, `calculation` and 35 more"
+   },
+   {
+    "line": 22,
+    "path": "packages/loot-core/src/shared/query.ts",
+    "text": "lacks `query`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 22,
+  "kind": "written-twice",
+  "subject": "RemoteFile",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 38,
+    "path": "packages/loot-core/src/server/cloud-storage.ts",
+    "text": "`UsersWithAccess`, `deleted`, `encryptKeyId`, `fileId`, `groupId`, `hasKey` and 3 more"
+   },
+   {
+    "line": 36,
+    "path": "packages/loot-core/src/types/file.ts",
+    "text": "has also `cloudFileId`, `state`, lacks `deleted`, `fileId`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 23,
+  "kind": "written-twice",
+  "subject": "EnableBankingSession",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 30,
+    "path": "packages/loot-core/src/types/models/enablebanking.ts",
+    "text": "`EnableBankingSessionAccount`, `access`, `accounts`, `aspsp`, `country`, `name` and 2 more"
+   },
+   {
+    "line": 57,
+    "path": "packages/sync-server/src/app-enablebanking/services/enablebanking-service.ts",
+    "text": "lacks `access`, `valid_until`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 24,
+  "kind": "written-twice",
+  "subject": "NewsEntry",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 17,
+    "path": "packages/ci-actions/src/news-feed/parse.ts",
+    "text": "`NewsEntryType`, `body`, `date`, `details`, `id`, `title` and 2 more"
+   },
+   {
+    "line": 3,
+    "path": "packages/desktop-client/src/news/types.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 25,
+  "kind": "written-twice",
+  "subject": "BudgetAnalysisIntervalData",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 34,
+    "path": "packages/desktop-client/src/components/reports/graphs/BudgetAnalysisGraph.tsx",
+    "text": "`balance`, `budgeted`, `date`, `overspendingAdjustment`, `spent`"
+   },
+   {
+    "line": 13,
+    "path": "packages/desktop-client/src/components/reports/spreadsheets/budget-analysis-spreadsheet.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 26,
+  "kind": "written-twice",
+  "subject": "QueryConfig",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 43,
+    "path": "packages/desktop-client/src/components/formula/QueryManager.tsx",
+    "text": "`RuleConditionEntity`, `TimeFrame`, `conditions`, `conditionsOp`, `timeFrame`"
+   },
+   {
+    "line": 35,
+    "path": "packages/desktop-client/src/hooks/useFormulaExecution.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ }
+]

@@ -1,0 +1,5303 @@
+{
+  "areas": [
+    {
+      "across": [
+        [
+          "app/Http/Resources/Customer",
+          40
+        ],
+        [
+          "database/migrations",
+          9
+        ],
+        [
+          "resources/scripts/customer/stores",
+          8
+        ],
+        [
+          "resources/scripts/customer/views/dashboard",
+          6
+        ],
+        [
+          "resources/scripts/admin/views/customers/partials",
+          4
+        ],
+        [
+          "app/Http/Controllers/V1/Customer",
+          3
+        ],
+        [
+          "app/Http/Controllers/V1/Customer/Auth",
+          3
+        ],
+        [
+          "app/Http/Controllers/V1/Customer/General",
+          3
+        ],
+        [
+          "app/Http/Requests",
+          3
+        ],
+        [
+          "resources/scripts/admin/views/customers",
+          3
+        ],
+        [
+          "resources/scripts/components/base",
+          3
+        ],
+        [
+          "resources/scripts/customer/layouts/partials",
+          3
+        ],
+        [
+          "resources/scripts/customer/views/auth",
+          3
+        ],
+        [
+          "resources/scripts/customer/views/settings",
+          3
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Customer",
+          2
+        ],
+        [
+          "app/Http/Controllers/V1/Customer/Estimate",
+          2
+        ],
+        [
+          "app/Http/Controllers/V1/Customer/Payment",
+          2
+        ],
+        [
+          "app/Http/Requests/Customer",
+          2
+        ],
+        [
+          "app/Http/Resources",
+          2
+        ],
+        [
+          "resources/scripts/customer/layouts",
+          2
+        ],
+        [
+          "resources/scripts/customer/views",
+          2
+        ],
+        [
+          "resources/scripts/customer/views/estimates",
+          2
+        ],
+        [
+          "resources/scripts/customer/views/invoices",
+          2
+        ],
+        [
+          "resources/scripts/customer/views/payments",
+          2
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Report",
+          1
+        ],
+        [
+          "app/Http/Controllers/V1/Customer/Expense",
+          1
+        ],
+        [
+          "app/Http/Controllers/V1/Customer/Invoice",
+          1
+        ],
+        [
+          "app/Http/Middleware",
+          1
+        ],
+        [
+          "app/Models",
+          1
+        ],
+        [
+          "app/Notifications",
+          1
+        ],
+        [
+          "app/Policies",
+          1
+        ],
+        [
+          "database/factories",
+          1
+        ],
+        [
+          "resources/scripts/admin/components/dropdowns",
+          1
+        ],
+        [
+          "resources/scripts/admin/components/modal-components",
+          1
+        ],
+        [
+          "resources/scripts/admin/stores",
+          1
+        ],
+        [
+          "resources/scripts/admin/stub",
+          1
+        ],
+        [
+          "resources/scripts/components/icons/dashboard",
+          1
+        ],
+        [
+          "resources/scripts/customer",
+          1
+        ],
+        [
+          "resources/scripts/customer/helpers",
+          1
+        ],
+        [
+          "resources/scripts/customer/stubs",
+          1
+        ],
+        [
+          "resources/views/app/pdf/reports",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Admin/Customer/CustomerStatsController.php",
+        "app/Http/Controllers/V1/Admin/Customer/CustomersController.php",
+        "app/Http/Controllers/V1/Admin/Report/CustomerSalesReportController.php",
+        "app/Http/Controllers/V1/Customer/Auth/ForgotPasswordController.php",
+        "app/Http/Controllers/V1/Customer/Auth/LoginController.php",
+        "app/Http/Controllers/V1/Customer/Auth/ResetPasswordController.php",
+        "app/Http/Controllers/V1/Customer/Estimate/AcceptEstimateController.php",
+        "app/Http/Controllers/V1/Customer/Estimate/EstimatesController.php",
+        "app/Http/Controllers/V1/Customer/EstimatePdfController.php",
+        "app/Http/Controllers/V1/Customer/Expense/ExpensesController.php",
+        "app/Http/Controllers/V1/Customer/General/BootstrapController.php",
+        "app/Http/Controllers/V1/Customer/General/DashboardController.php",
+        "app/Http/Controllers/V1/Customer/General/ProfileController.php",
+        "app/Http/Controllers/V1/Customer/Invoice/InvoicesController.php",
+        "app/Http/Controllers/V1/Customer/InvoicePdfController.php",
+        "app/Http/Controllers/V1/Customer/Payment/PaymentMethodController.php",
+        "app/Http/Controllers/V1/Customer/Payment/PaymentsController.php",
+        "app/Http/Controllers/V1/Customer/PaymentPdfController.php",
+        "app/Http/Middleware/CustomerPortalMiddleware.php",
+        "app/Http/Requests/Customer/CustomerLoginRequest.php",
+        "app/Http/Requests/Customer/CustomerProfileRequest.php",
+        "app/Http/Requests/CustomerEstimateStatusRequest.php",
+        "app/Http/Requests/CustomerRequest.php",
+        "app/Http/Requests/DeleteCustomersRequest.php",
+        "app/Http/Resources/Customer/AddressCollection.php",
+        "app/Http/Resources/Customer/AddressResource.php",
+        "app/Http/Resources/Customer/CompanyResource.php",
+        "app/Http/Resources/Customer/CountryCollection.php",
+        "app/Http/Resources/Customer/CountryResource.php",
+        "app/Http/Resources/Customer/CurrencyCollection.php",
+        "app/Http/Resources/Customer/CurrencyResource.php",
+        "app/Http/Resources/Customer/CustomFieldCollection.php",
+        "app/Http/Resources/Customer/CustomFieldResource.php",
+        "app/Http/Resources/Customer/CustomFieldValueCollection.php",
+        "app/Http/Resources/Customer/CustomFieldValueResource.php",
+        "app/Http/Resources/Customer/CustomerCollection.php",
+        "app/Http/Resources/Customer/CustomerResource.php",
+        "app/Http/Resources/Customer/EstimateCollection.php",
+        "app/Http/Resources/Customer/EstimateItemCollection.php",
+        "app/Http/Resources/Customer/EstimateItemResource.php",
+        "app/Http/Resources/Customer/EstimateResource.php",
+        "app/Http/Resources/Customer/ExpenseCategoryCollection.php",
+        "app/Http/Resources/Customer/ExpenseCategoryResource.php",
+        "app/Http/Resources/Customer/ExpenseCollection.php",
+        "app/Http/Resources/Customer/ExpenseResource.php",
+        "app/Http/Resources/Customer/InvoiceCollection.php",
+        "app/Http/Resources/Customer/InvoiceItemCollection.php",
+        "app/Http/Resources/Customer/InvoiceItemResource.php",
+        "app/Http/Resources/Customer/InvoiceResource.php",
+        "app/Http/Resources/Customer/ItemCollection.php",
+        "app/Http/Resources/Customer/PaymentCollection.php",
+        "app/Http/Resources/Customer/PaymentMethodCollection.php",
+        "app/Http/Resources/Customer/PaymentMethodResource.php",
+        "app/Http/Resources/Customer/PaymentResource.php",
+        "app/Http/Resources/Customer/RecurringInvoiceCollection.php",
+        "app/Http/Resources/Customer/RecurringInvoiceResource.php",
+        "app/Http/Resources/Customer/TaxCollection.php",
+        "app/Http/Resources/Customer/TaxResource.php",
+        "app/Http/Resources/Customer/TaxTypeCollection.php",
+        "app/Http/Resources/Customer/TaxTypeResource.php",
+        "app/Http/Resources/Customer/TransactionCollection.php",
+        "app/Http/Resources/Customer/TransactionResource.php",
+        "app/Http/Resources/Customer/UserCollection.php",
+        "app/Http/Resources/Customer/UserResource.php",
+        "app/Http/Resources/CustomerCollection.php",
+        "app/Http/Resources/CustomerResource.php",
+        "app/Models/Customer.php",
+        "app/Notifications/CustomerMailResetPasswordNotification.php",
+        "app/Policies/CustomerPolicy.php",
+        "database/factories/CustomerFactory.php",
+        "database/migrations/2021_06_28_111647_create_customers_table.php",
+        "database/migrations/2021_06_28_120010_add_customer_id_to_estimates_table.php",
+        "database/migrations/2021_06_28_120133_add_customer_id_to_expenses_table.php",
+        "database/migrations/2021_06_28_120208_add_customer_id_to_invoices_table.php",
+        "database/migrations/2021_06_28_120231_add_customer_id_to_payments_table.php",
+        "database/migrations/2021_06_29_052745_add_customer_id_to_addresses_table.php",
+        "database/migrations/2021_06_30_062411_update_customer_id_in_all_tables.php",
+        "database/migrations/2021_12_09_065718_drop_unique_email_on_customers_table.php",
+        "database/migrations/2021_12_21_102521_change_enable_portal_field_of_customers_table.php",
+        "resources/scripts/admin/components/dropdowns/CustomerIndexDropdown.vue",
+        "resources/scripts/admin/components/modal-components/CustomerModal.vue",
+        "resources/scripts/admin/stores/customer.js",
+        "resources/scripts/admin/stub/customer.js",
+        "resources/scripts/admin/views/customers/Create.vue",
+        "resources/scripts/admin/views/customers/Index.vue",
+        "resources/scripts/admin/views/customers/View.vue",
+        "resources/scripts/admin/views/customers/partials/CustomerChart.vue",
+        "resources/scripts/admin/views/customers/partials/CustomerChartPlaceholder.vue",
+        "resources/scripts/admin/views/customers/partials/CustomerInfo.vue",
+        "resources/scripts/admin/views/customers/partials/CustomerViewSidebar.vue",
+        "resources/scripts/components/base/BaseCustomerAddressDisplay.vue",
+        "resources/scripts/components/base/BaseCustomerSelectInput.vue",
+        "resources/scripts/components/base/BaseCustomerSelectPopup.vue",
+        "resources/scripts/components/icons/dashboard/CustomerIcon.vue",
+        "resources/scripts/customer/customer-router.js",
+        "resources/scripts/customer/helpers/error-handling.js",
+        "resources/scripts/customer/layouts/LayoutBasic.vue",
+        "resources/scripts/customer/layouts/LayoutLogin.vue",
+        "resources/scripts/customer/layouts/partials/TheSiteFooter.vue",
+        "resources/scripts/customer/layouts/partials/TheSiteHeader.vue",
+        "resources/scripts/customer/layouts/partials/TheSiteSidebar.vue",
+        "resources/scripts/customer/stores/auth.js",
+        "resources/scripts/customer/stores/customer.js",
+        "resources/scripts/customer/stores/dashboard.js",
+        "resources/scripts/customer/stores/estimate.js",
+        "resources/scripts/customer/stores/global.js",
+        "resources/scripts/customer/stores/invoice.js",
+        "resources/scripts/customer/stores/payment.js",
+        "resources/scripts/customer/stores/user.js",
+        "resources/scripts/customer/stubs/address.js",
+        "resources/scripts/customer/views/BaseCheckon.vue",
+        "resources/scripts/customer/views/SamplePage.vue",
+        "resources/scripts/customer/views/auth/ForgotPassword.vue",
+        "resources/scripts/customer/views/auth/Login.vue",
+        "resources/scripts/customer/views/auth/ResetPassword.vue",
+        "resources/scripts/customer/views/dashboard/Dashboard.vue",
+        "resources/scripts/customer/views/dashboard/DashboardStats.vue",
+        "resources/scripts/customer/views/dashboard/DashboardStatsItem.vue",
+        "resources/scripts/customer/views/dashboard/DashboardStatsPlaceholder.vue",
+        "resources/scripts/customer/views/dashboard/DashboardStatsSmPlaceholder.vue",
+        "resources/scripts/customer/views/dashboard/DashboardTable.vue",
+        "resources/scripts/customer/views/estimates/Index.vue",
+        "resources/scripts/customer/views/estimates/View.vue",
+        "resources/scripts/customer/views/invoices/Index.vue",
+        "resources/scripts/customer/views/invoices/View.vue",
+        "resources/scripts/customer/views/payments/Index.vue",
+        "resources/scripts/customer/views/payments/View.vue",
+        "resources/scripts/customer/views/settings/AddressInformation.vue",
+        "resources/scripts/customer/views/settings/CustomerSettings.vue",
+        "resources/scripts/customer/views/settings/SettingsIndex.vue",
+        "resources/views/app/pdf/reports/sales-customers.blade.php"
+      ],
+      "name": "customer"
+    },
+    {
+      "across": [
+        [
+          "database/migrations",
+          17
+        ],
+        [
+          "resources/scripts/admin/components/estimate-invoice-common",
+          10
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Invoice",
+          6
+        ],
+        [
+          "app/Http/Resources",
+          6
+        ],
+        [
+          "resources/scripts/admin/views/settings/customization/invoices",
+          5
+        ],
+        [
+          "app/Http/Requests",
+          4
+        ],
+        [
+          "resources/scripts/admin/stub",
+          4
+        ],
+        [
+          "app/Models",
+          3
+        ],
+        [
+          "database/factories",
+          3
+        ],
+        [
+          "resources/scripts/admin/views/recurring-invoices/partials",
+          3
+        ],
+        [
+          "resources/views/app/pdf/invoice",
+          3
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/RecurringInvoice",
+          2
+        ],
+        [
+          "app/Http/Controllers/V1/PDF",
+          2
+        ],
+        [
+          "app/Mail",
+          2
+        ],
+        [
+          "app/Policies",
+          2
+        ],
+        [
+          "resources/scripts/admin/components/dropdowns",
+          2
+        ],
+        [
+          "resources/scripts/admin/stores",
+          2
+        ],
+        [
+          "resources/scripts/admin/views/invoices",
+          2
+        ],
+        [
+          "resources/scripts/admin/views/invoices/create",
+          2
+        ],
+        [
+          "resources/scripts/admin/views/recurring-invoices",
+          2
+        ],
+        [
+          "resources/scripts/admin/views/recurring-invoices/create",
+          2
+        ],
+        [
+          "resources/scripts/components",
+          2
+        ],
+        [
+          "resources/scripts/components/base",
+          2
+        ],
+        [
+          "app/Console/Commands",
+          1
+        ],
+        [
+          "app/Jobs",
+          1
+        ],
+        [
+          "resources/scripts/admin/components/modal-components",
+          1
+        ],
+        [
+          "resources/scripts/components/icons/dashboard",
+          1
+        ],
+        [
+          "resources/views/app/pdf/invoice/partials",
+          1
+        ],
+        [
+          "resources/views/emails/send",
+          1
+        ],
+        [
+          "resources/views/emails/viewed",
+          1
+        ]
+      ],
+      "files": [
+        "app/Console/Commands/CheckInvoiceStatus.php",
+        "app/Http/Controllers/V1/Admin/Invoice/ChangeInvoiceStatusController.php",
+        "app/Http/Controllers/V1/Admin/Invoice/CloneInvoiceController.php",
+        "app/Http/Controllers/V1/Admin/Invoice/InvoiceTemplatesController.php",
+        "app/Http/Controllers/V1/Admin/Invoice/InvoicesController.php",
+        "app/Http/Controllers/V1/Admin/Invoice/SendInvoiceController.php",
+        "app/Http/Controllers/V1/Admin/Invoice/SendInvoicePreviewController.php",
+        "app/Http/Controllers/V1/Admin/RecurringInvoice/RecurringInvoiceController.php",
+        "app/Http/Controllers/V1/Admin/RecurringInvoice/RecurringInvoiceFrequencyController.php",
+        "app/Http/Controllers/V1/PDF/DownloadInvoicePdfController.php",
+        "app/Http/Controllers/V1/PDF/InvoicePdfController.php",
+        "app/Http/Requests/DeleteInvoiceRequest.php",
+        "app/Http/Requests/InvoicesRequest.php",
+        "app/Http/Requests/RecurringInvoiceRequest.php",
+        "app/Http/Requests/SendInvoiceRequest.php",
+        "app/Http/Resources/InvoiceCollection.php",
+        "app/Http/Resources/InvoiceItemCollection.php",
+        "app/Http/Resources/InvoiceItemResource.php",
+        "app/Http/Resources/InvoiceResource.php",
+        "app/Http/Resources/RecurringInvoiceCollection.php",
+        "app/Http/Resources/RecurringInvoiceResource.php",
+        "app/Jobs/GenerateInvoicePdfJob.php",
+        "app/Mail/InvoiceViewedMail.php",
+        "app/Mail/SendInvoiceMail.php",
+        "app/Models/Invoice.php",
+        "app/Models/InvoiceItem.php",
+        "app/Models/RecurringInvoice.php",
+        "app/Policies/InvoicePolicy.php",
+        "app/Policies/RecurringInvoicePolicy.php",
+        "database/factories/InvoiceFactory.php",
+        "database/factories/InvoiceItemFactory.php",
+        "database/factories/RecurringInvoiceFactory.php",
+        "database/migrations/2017_04_12_090759_create_invoices_table.php",
+        "database/migrations/2017_04_12_091015_create_invoice_items_table.php",
+        "database/migrations/2020_11_23_050206_add_creator_in_invoices_table.php",
+        "database/migrations/2020_12_14_044717_add_template_name_to_invoices_table.php",
+        "database/migrations/2020_12_14_051450_remove_template_id_from_invoices_and_estimates_table.php",
+        "database/migrations/2021_07_09_063502_create_recurring_invoices_table.php",
+        "database/migrations/2021_07_09_063712_add_recurring_invoice_id_to_invoices_table.php",
+        "database/migrations/2021_07_09_063755_add_recurring_invoice_id_to_invoice_items_table.php",
+        "database/migrations/2021_07_15_054753_make_due_date_optional_in_invoices_table.php",
+        "database/migrations/2021_07_16_072458_add_base_columns_into_invoices_table.php",
+        "database/migrations/2021_07_16_072925_add_base_columns_into_invoice_items_table.php",
+        "database/migrations/2021_07_16_080253_add_currency_id_into_invoices_table.php",
+        "database/migrations/2021_10_06_100539_add_recurring_invoice_id_to_taxes_table.php",
+        "database/migrations/2022_01_05_101841_add_sales_tax_fields_to_invoices_table.php",
+        "database/migrations/2022_01_05_103607_add_sales_tax_fields_to_recurring_invoices_table.php",
+        "database/migrations/2022_03_02_120210_add_overdue_to_invoices_table.php",
+        "database/migrations/2022_03_04_051438_calculate_base_values_for_invoice_items.php",
+        "resources/scripts/admin/components/dropdowns/InvoiceIndexDropdown.vue",
+        "resources/scripts/admin/components/dropdowns/RecurringInvoiceIndexDropdown.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/CreateItemRow.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/CreateItemRowTax.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/CreateItems.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/CreateNotesField.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/CreateTotal.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/CreateTotalTaxes.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/ExchangeRateConverter.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/SalesTax.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/SelectTaxPopup.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/SelectTemplateButton.vue",
+        "resources/scripts/admin/components/modal-components/SendInvoiceModal.vue",
+        "resources/scripts/admin/stores/invoice.js",
+        "resources/scripts/admin/stores/recurring-invoice.js",
+        "resources/scripts/admin/stub/invoice-item.js",
+        "resources/scripts/admin/stub/invoice.js",
+        "resources/scripts/admin/stub/recurring-invoice-item.js",
+        "resources/scripts/admin/stub/recurring-invoice.js",
+        "resources/scripts/admin/views/invoices/Index.vue",
+        "resources/scripts/admin/views/invoices/View.vue",
+        "resources/scripts/admin/views/invoices/create/InvoiceCreate.vue",
+        "resources/scripts/admin/views/invoices/create/InvoiceCreateBasicFields.vue",
+        "resources/scripts/admin/views/recurring-invoices/Index.vue",
+        "resources/scripts/admin/views/recurring-invoices/View.vue",
+        "resources/scripts/admin/views/recurring-invoices/create/RecurringInvoiceCreate.vue",
+        "resources/scripts/admin/views/recurring-invoices/create/RecurringInvoiceCreateBasicFields.vue",
+        "resources/scripts/admin/views/recurring-invoices/partials/Invoices.vue",
+        "resources/scripts/admin/views/recurring-invoices/partials/RecurringInvoiceInfo.vue",
+        "resources/scripts/admin/views/recurring-invoices/partials/RecurringInvoiceViewSidebar.vue",
+        "resources/scripts/admin/views/settings/customization/invoices/InvoicesTab.vue",
+        "resources/scripts/admin/views/settings/customization/invoices/InvoicesTabDefaultFormats.vue",
+        "resources/scripts/admin/views/settings/customization/invoices/InvoicesTabDueDate.vue",
+        "resources/scripts/admin/views/settings/customization/invoices/InvoicesTabInvoiceNumber.vue",
+        "resources/scripts/admin/views/settings/customization/invoices/InvoicesTabRetrospective.vue",
+        "resources/scripts/components/InvoiceInformationCard.vue",
+        "resources/scripts/components/InvoicePublicPage.vue",
+        "resources/scripts/components/base/BaseInvoiceStatusBadge.vue",
+        "resources/scripts/components/base/BaseRecurringInvoiceStatusBadge.vue",
+        "resources/scripts/components/icons/dashboard/InvoiceIcon.vue",
+        "resources/views/app/pdf/invoice/invoice1.blade.php",
+        "resources/views/app/pdf/invoice/invoice2.blade.php",
+        "resources/views/app/pdf/invoice/invoice3.blade.php",
+        "resources/views/app/pdf/invoice/partials/table.blade.php",
+        "resources/views/emails/send/invoice.blade.php",
+        "resources/views/emails/viewed/invoice.blade.php"
+      ],
+      "name": "invoice"
+    },
+    {
+      "across": [
+        [
+          "database/migrations",
+          9
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Estimate",
+          6
+        ],
+        [
+          "resources/scripts/admin/views/settings/customization/estimates",
+          5
+        ],
+        [
+          "app/Http/Resources",
+          4
+        ],
+        [
+          "app/Http/Requests",
+          3
+        ],
+        [
+          "resources/views/app/pdf/estimate",
+          3
+        ],
+        [
+          "app/Mail",
+          2
+        ],
+        [
+          "app/Models",
+          2
+        ],
+        [
+          "database/factories",
+          2
+        ],
+        [
+          "resources/scripts/admin/stub",
+          2
+        ],
+        [
+          "resources/scripts/admin/views/estimates",
+          2
+        ],
+        [
+          "resources/scripts/admin/views/estimates/create",
+          2
+        ],
+        [
+          "app/Console/Commands",
+          1
+        ],
+        [
+          "app/Http/Controllers/V1/PDF",
+          1
+        ],
+        [
+          "app/Jobs",
+          1
+        ],
+        [
+          "app/Policies",
+          1
+        ],
+        [
+          "resources/scripts/admin/components/dropdowns",
+          1
+        ],
+        [
+          "resources/scripts/admin/components/modal-components",
+          1
+        ],
+        [
+          "resources/scripts/admin/stores",
+          1
+        ],
+        [
+          "resources/scripts/components/base",
+          1
+        ],
+        [
+          "resources/scripts/components/icons/dashboard",
+          1
+        ],
+        [
+          "resources/views/app/pdf/estimate/partials",
+          1
+        ],
+        [
+          "resources/views/emails/send",
+          1
+        ],
+        [
+          "resources/views/emails/viewed",
+          1
+        ]
+      ],
+      "files": [
+        "app/Console/Commands/CheckEstimateStatus.php",
+        "app/Http/Controllers/V1/Admin/Estimate/ChangeEstimateStatusController.php",
+        "app/Http/Controllers/V1/Admin/Estimate/ConvertEstimateController.php",
+        "app/Http/Controllers/V1/Admin/Estimate/EstimateTemplatesController.php",
+        "app/Http/Controllers/V1/Admin/Estimate/EstimatesController.php",
+        "app/Http/Controllers/V1/Admin/Estimate/SendEstimateController.php",
+        "app/Http/Controllers/V1/Admin/Estimate/SendEstimatePreviewController.php",
+        "app/Http/Controllers/V1/PDF/EstimatePdfController.php",
+        "app/Http/Requests/DeleteEstimatesRequest.php",
+        "app/Http/Requests/EstimatesRequest.php",
+        "app/Http/Requests/SendEstimatesRequest.php",
+        "app/Http/Resources/EstimateCollection.php",
+        "app/Http/Resources/EstimateItemCollection.php",
+        "app/Http/Resources/EstimateItemResource.php",
+        "app/Http/Resources/EstimateResource.php",
+        "app/Jobs/GenerateEstimatePdfJob.php",
+        "app/Mail/EstimateViewedMail.php",
+        "app/Mail/SendEstimateMail.php",
+        "app/Models/Estimate.php",
+        "app/Models/EstimateItem.php",
+        "app/Policies/EstimatePolicy.php",
+        "database/factories/EstimateFactory.php",
+        "database/factories/EstimateItemFactory.php",
+        "database/migrations/2017_05_05_055609_create_estimates_table.php",
+        "database/migrations/2017_10_02_123501_create_estimate_items_table.php",
+        "database/migrations/2020_11_23_050252_add_creator_in_estimates_table.php",
+        "database/migrations/2020_12_14_045310_add_template_name_to_estimates_table.php",
+        "database/migrations/2021_07_15_054929_make_expiry_date_optional_estimates_table.php",
+        "database/migrations/2021_07_16_073040_add_base_columns_into_estimates_table.php",
+        "database/migrations/2021_07_16_073441_add_base_columns_into_estimate_items_table.php",
+        "database/migrations/2021_07_16_112429_add_currency_id_into_estimates_table.php",
+        "database/migrations/2022_01_05_102538_add_sales_tax_fields_to_estimates_table.php",
+        "resources/scripts/admin/components/dropdowns/EstimateIndexDropdown.vue",
+        "resources/scripts/admin/components/modal-components/SendEstimateModal.vue",
+        "resources/scripts/admin/stores/estimate.js",
+        "resources/scripts/admin/stub/estimate-item.js",
+        "resources/scripts/admin/stub/estimate.js",
+        "resources/scripts/admin/views/estimates/Index.vue",
+        "resources/scripts/admin/views/estimates/View.vue",
+        "resources/scripts/admin/views/estimates/create/EstimateCreate.vue",
+        "resources/scripts/admin/views/estimates/create/EstimateCreateBasicFields.vue",
+        "resources/scripts/admin/views/settings/customization/estimates/EstimatesTab.vue",
+        "resources/scripts/admin/views/settings/customization/estimates/EstimatesTabConvertEstimate.vue",
+        "resources/scripts/admin/views/settings/customization/estimates/EstimatesTabDefaultFormats.vue",
+        "resources/scripts/admin/views/settings/customization/estimates/EstimatesTabEstimateNumber.vue",
+        "resources/scripts/admin/views/settings/customization/estimates/EstimatesTabExpiryDate.vue",
+        "resources/scripts/components/base/BaseEstimateStatusBadge.vue",
+        "resources/scripts/components/icons/dashboard/EstimateIcon.vue",
+        "resources/views/app/pdf/estimate/estimate1.blade.php",
+        "resources/views/app/pdf/estimate/estimate2.blade.php",
+        "resources/views/app/pdf/estimate/estimate3.blade.php",
+        "resources/views/app/pdf/estimate/partials/table.blade.php",
+        "resources/views/emails/send/estimate.blade.php",
+        "resources/views/emails/viewed/estimate.blade.php"
+      ],
+      "name": "estimate"
+    },
+    {
+      "across": [
+        [
+          "database/migrations",
+          7
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Payment",
+          4
+        ],
+        [
+          "app/Http/Requests",
+          4
+        ],
+        [
+          "app/Http/Resources",
+          4
+        ],
+        [
+          "resources/scripts/admin/views/settings/customization/payments",
+          3
+        ],
+        [
+          "app/Http/Controllers/V1/PDF",
+          2
+        ],
+        [
+          "app/Models",
+          2
+        ],
+        [
+          "app/Policies",
+          2
+        ],
+        [
+          "database/factories",
+          2
+        ],
+        [
+          "resources/scripts/admin/components/dropdowns",
+          2
+        ],
+        [
+          "resources/scripts/admin/components/modal-components",
+          2
+        ],
+        [
+          "resources/scripts/admin/views/payments",
+          2
+        ],
+        [
+          "app/Jobs",
+          1
+        ],
+        [
+          "app/Mail",
+          1
+        ],
+        [
+          "resources/scripts/admin/stores",
+          1
+        ],
+        [
+          "resources/scripts/admin/stub",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/settings",
+          1
+        ],
+        [
+          "resources/scripts/components/icons/dashboard",
+          1
+        ],
+        [
+          "resources/views/app/pdf/payment",
+          1
+        ],
+        [
+          "resources/views/emails/send",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Admin/Payment/PaymentMethodsController.php",
+        "app/Http/Controllers/V1/Admin/Payment/PaymentsController.php",
+        "app/Http/Controllers/V1/Admin/Payment/SendPaymentController.php",
+        "app/Http/Controllers/V1/Admin/Payment/SendPaymentPreviewController.php",
+        "app/Http/Controllers/V1/PDF/DownloadPaymentPdfController.php",
+        "app/Http/Controllers/V1/PDF/PaymentPdfController.php",
+        "app/Http/Requests/DeletePaymentsRequest.php",
+        "app/Http/Requests/PaymentMethodRequest.php",
+        "app/Http/Requests/PaymentRequest.php",
+        "app/Http/Requests/SendPaymentRequest.php",
+        "app/Http/Resources/PaymentCollection.php",
+        "app/Http/Resources/PaymentMethodCollection.php",
+        "app/Http/Resources/PaymentMethodResource.php",
+        "app/Http/Resources/PaymentResource.php",
+        "app/Jobs/GeneratePaymentPdfJob.php",
+        "app/Mail/SendPaymentMail.php",
+        "app/Models/Payment.php",
+        "app/Models/PaymentMethod.php",
+        "app/Policies/PaymentMethodPolicy.php",
+        "app/Policies/PaymentPolicy.php",
+        "database/factories/PaymentFactory.php",
+        "database/factories/PaymentMethodFactory.php",
+        "database/migrations/2020_11_23_050316_add_creator_in_payments_table.php",
+        "database/migrations/2021_07_16_074810_add_base_column_into_payments_table.php",
+        "database/migrations/2021_07_16_080508_add_currency_id_into_payments_table.php",
+        "database/migrations/2021_11_13_051127_add_payment_method_to_expense_table.php",
+        "database/migrations/2021_12_04_123315_add_transaction_id_to_payments_table.php",
+        "database/migrations/2021_12_04_123415_add_type_to_payment_methods_table.php",
+        "database/migrations/2021_12_13_055813_calculate_base_amount_of_payments_table.php",
+        "resources/scripts/admin/components/dropdowns/PaymentIndexDropdown.vue",
+        "resources/scripts/admin/components/dropdowns/PaymentModeIndexDropdown.vue",
+        "resources/scripts/admin/components/modal-components/PaymentModeModal.vue",
+        "resources/scripts/admin/components/modal-components/SendPaymentModal.vue",
+        "resources/scripts/admin/stores/payment.js",
+        "resources/scripts/admin/stub/payment.js",
+        "resources/scripts/admin/views/payments/Index.vue",
+        "resources/scripts/admin/views/payments/View.vue",
+        "resources/scripts/admin/views/settings/PaymentsModeSetting.vue",
+        "resources/scripts/admin/views/settings/customization/payments/PaymentsTab.vue",
+        "resources/scripts/admin/views/settings/customization/payments/PaymentsTabDefaultFormats.vue",
+        "resources/scripts/admin/views/settings/customization/payments/PaymentsTabPaymentNumber.vue",
+        "resources/scripts/components/icons/dashboard/PaymentIcon.vue",
+        "resources/views/app/pdf/payment/payment.blade.php",
+        "resources/views/emails/send/payment.blade.php"
+      ],
+      "name": "payment"
+    },
+    {
+      "across": [
+        [
+          "database/migrations",
+          31
+        ],
+        [
+          "resources/scripts/admin/components/custom-fields",
+          2
+        ],
+        [
+          "app/Console/Commands",
+          1
+        ],
+        [
+          "app/Jobs",
+          1
+        ],
+        [
+          "resources/scripts/admin/components/modal-components/custom-fields",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/expenses",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/items",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/payments",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/users",
+          1
+        ]
+      ],
+      "files": [
+        "app/Console/Commands/CreateTemplateCommand.php",
+        "app/Jobs/CreateBackupJob.php",
+        "database/migrations/2014_10_11_071840_create_companies_table.php",
+        "database/migrations/2014_10_11_125754_create_currencies_table.php",
+        "database/migrations/2014_10_12_000000_create_users_table.php",
+        "database/migrations/2014_10_12_100000_create_password_resets_table.php",
+        "database/migrations/2016_05_13_060834_create_settings_table.php",
+        "database/migrations/2017_04_11_064308_create_units_table.php",
+        "database/migrations/2017_04_11_081227_create_items_table.php",
+        "database/migrations/2017_05_05_073927_create_notifications_table.php",
+        "database/migrations/2017_05_06_173745_create_countries_table.php",
+        "database/migrations/2018_11_02_133825_create_ expense_categories_table.php",
+        "database/migrations/2018_11_02_133956_create_expenses_table.php",
+        "database/migrations/2019_08_30_072639_create_addresses_table.php",
+        "database/migrations/2019_09_02_053155_create_payment_methods_table.php",
+        "database/migrations/2019_09_03_135234_create_payments_table.php",
+        "database/migrations/2019_09_14_120124_create_media_table.php",
+        "database/migrations/2019_09_21_052540_create_tax_types_table.php",
+        "database/migrations/2019_09_21_052548_create_taxes_table.php",
+        "database/migrations/2019_09_26_145012_create_company_settings_table.php",
+        "database/migrations/2019_12_14_000001_create_personal_access_tokens_table.php",
+        "database/migrations/2020_02_01_063235_create_custom_fields_table.php",
+        "database/migrations/2020_02_01_063509_create_custom_field_values_table.php",
+        "database/migrations/2020_09_07_103054_create_file_disks_table.php",
+        "database/migrations/2020_09_26_100951_create_user_settings_table.php",
+        "database/migrations/2020_10_17_074745_create_notes_table.php",
+        "database/migrations/2020_11_23_074154_create_email_logs_table.php",
+        "database/migrations/2021_06_28_105334_create_bouncer_tables.php",
+        "database/migrations/2021_07_01_060700_create_user_company_table.php",
+        "database/migrations/2021_08_05_103535_create_exchange_rate_logs_table.php",
+        "database/migrations/2021_09_28_081543_create_exchange_rate_providers_table.php",
+        "database/migrations/2021_12_04_122255_create_transactions_table.php",
+        "database/migrations/2021_12_15_053223_create_modules_table.php",
+        "resources/scripts/admin/components/custom-fields/CreateCustomFields.vue",
+        "resources/scripts/admin/components/custom-fields/CreateCustomFieldsSingle.vue",
+        "resources/scripts/admin/components/modal-components/custom-fields/OptionsCreate.vue",
+        "resources/scripts/admin/views/expenses/Create.vue",
+        "resources/scripts/admin/views/items/Create.vue",
+        "resources/scripts/admin/views/payments/Create.vue",
+        "resources/scripts/admin/views/users/Create.vue"
+      ],
+      "name": "create"
+    },
+    {
+      "across": [
+        [
+          "database/migrations",
+          7
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Settings",
+          5
+        ],
+        [
+          "app/Http/Requests",
+          4
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Company",
+          2
+        ],
+        [
+          "app/Http/Resources",
+          2
+        ],
+        [
+          "app/Models",
+          2
+        ],
+        [
+          "database/factories",
+          2
+        ],
+        [
+          "resources/scripts/admin/components/modal-components",
+          2
+        ],
+        [
+          "resources/scripts/admin/views/installation",
+          2
+        ],
+        [
+          "app/Http/Middleware",
+          1
+        ],
+        [
+          "app/Policies",
+          1
+        ],
+        [
+          "resources/scripts/admin/stores",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/settings",
+          1
+        ],
+        [
+          "resources/scripts/components",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Admin/Company/CompaniesController.php",
+        "app/Http/Controllers/V1/Admin/Company/CompanyController.php",
+        "app/Http/Controllers/V1/Admin/Settings/CompanyController.php",
+        "app/Http/Controllers/V1/Admin/Settings/CompanyCurrencyCheckTransactionsController.php",
+        "app/Http/Controllers/V1/Admin/Settings/GetCompanyMailConfigurationController.php",
+        "app/Http/Controllers/V1/Admin/Settings/GetCompanySettingsController.php",
+        "app/Http/Controllers/V1/Admin/Settings/UpdateCompanySettingsController.php",
+        "app/Http/Middleware/CompanyMiddleware.php",
+        "app/Http/Requests/CompaniesRequest.php",
+        "app/Http/Requests/CompanyLogoRequest.php",
+        "app/Http/Requests/CompanyRequest.php",
+        "app/Http/Requests/CompanySettingRequest.php",
+        "app/Http/Resources/CompanyCollection.php",
+        "app/Http/Resources/CompanyResource.php",
+        "app/Models/Company.php",
+        "app/Models/CompanySetting.php",
+        "app/Policies/CompanyPolicy.php",
+        "database/factories/CompanyFactory.php",
+        "database/factories/CompanySettingFactory.php",
+        "database/migrations/2020_10_01_102913_add_company_to_addresses_table.php",
+        "database/migrations/2020_10_24_091934_change_value_column_to_text_on_company_settings_table.php",
+        "database/migrations/2021_07_05_100256_change_relationship_of_company.php",
+        "database/migrations/2021_07_06_070204_add_owner_id_to_companies_table.php",
+        "database/migrations/2021_07_08_110940_add_company_to_notes_table.php",
+        "database/migrations/2021_11_23_092111_add_new_company_settings.php",
+        "database/migrations/2022_01_06_103536_add_slug_to_companies.php",
+        "resources/scripts/admin/components/modal-components/CompanyModal.vue",
+        "resources/scripts/admin/components/modal-components/DeleteCompanyModal.vue",
+        "resources/scripts/admin/stores/company.js",
+        "resources/scripts/admin/views/installation/Step7CompanyInfo.vue",
+        "resources/scripts/admin/views/installation/Step8CompanyPreferences.vue",
+        "resources/scripts/admin/views/settings/CompanyInfoSettings.vue",
+        "resources/scripts/components/CompanySwitcher.vue"
+      ],
+      "name": "company"
+    },
+    {
+      "across": [
+        [
+          "app/Http/Controllers/V1/Admin/Expense",
+          4
+        ],
+        [
+          "app/Http/Requests",
+          4
+        ],
+        [
+          "app/Http/Resources",
+          4
+        ],
+        [
+          "database/migrations",
+          4
+        ],
+        [
+          "app/Models",
+          2
+        ],
+        [
+          "app/Policies",
+          2
+        ],
+        [
+          "database/factories",
+          2
+        ],
+        [
+          "resources/scripts/admin/components/dropdowns",
+          2
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Report",
+          1
+        ],
+        [
+          "resources/scripts/admin/stores",
+          1
+        ],
+        [
+          "resources/scripts/admin/stub",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/expenses",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/reports",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/settings",
+          1
+        ],
+        [
+          "resources/views/app/pdf/reports",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Admin/Expense/ExpenseCategoriesController.php",
+        "app/Http/Controllers/V1/Admin/Expense/ExpensesController.php",
+        "app/Http/Controllers/V1/Admin/Expense/ShowReceiptController.php",
+        "app/Http/Controllers/V1/Admin/Expense/UploadReceiptController.php",
+        "app/Http/Controllers/V1/Admin/Report/ExpensesReportController.php",
+        "app/Http/Requests/DeleteExpensesRequest.php",
+        "app/Http/Requests/ExpenseCategoryRequest.php",
+        "app/Http/Requests/ExpenseRequest.php",
+        "app/Http/Requests/UploadExpenseReceiptRequest.php",
+        "app/Http/Resources/ExpenseCategoryCollection.php",
+        "app/Http/Resources/ExpenseCategoryResource.php",
+        "app/Http/Resources/ExpenseCollection.php",
+        "app/Http/Resources/ExpenseResource.php",
+        "app/Models/Expense.php",
+        "app/Models/ExpenseCategory.php",
+        "app/Policies/ExpenseCategoryPolicy.php",
+        "app/Policies/ExpensePolicy.php",
+        "database/factories/ExpenseCategoryFactory.php",
+        "database/factories/ExpenseFactory.php",
+        "database/migrations/2020_05_12_154129_add_user_id_to_expenses_table.php",
+        "database/migrations/2020_11_23_050333_add_creator_in_expenses_table.php",
+        "database/migrations/2021_08_19_063244_add_base_columns_to_expense_table.php",
+        "database/migrations/2021_12_09_054033_calculate_base_values_for_expenses.php",
+        "resources/scripts/admin/components/dropdowns/ExpenseCategoryIndexDropdown.vue",
+        "resources/scripts/admin/components/dropdowns/ExpenseIndexDropdown.vue",
+        "resources/scripts/admin/stores/expense.js",
+        "resources/scripts/admin/stub/expense.js",
+        "resources/scripts/admin/views/expenses/Index.vue",
+        "resources/scripts/admin/views/reports/ExpensesReport.vue",
+        "resources/scripts/admin/views/settings/ExpenseCategorySetting.vue",
+        "resources/views/app/pdf/reports/expenses.blade.php"
+      ],
+      "name": "expense"
+    },
+    {
+      "across": [
+        [
+          "resources/scripts/components/base",
+          4
+        ],
+        [
+          "database/migrations",
+          3
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Item",
+          2
+        ],
+        [
+          "app/Http/Requests",
+          2
+        ],
+        [
+          "app/Http/Resources",
+          2
+        ],
+        [
+          "resources/scripts/admin/components/modal-components",
+          2
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Report",
+          1
+        ],
+        [
+          "app/Models",
+          1
+        ],
+        [
+          "app/Policies",
+          1
+        ],
+        [
+          "database/factories",
+          1
+        ],
+        [
+          "resources/scripts/admin/components/dropdowns",
+          1
+        ],
+        [
+          "resources/scripts/admin/stores",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/dashboard",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/items",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/settings/customization/items",
+          1
+        ],
+        [
+          "resources/scripts/components/list",
+          1
+        ],
+        [
+          "resources/scripts/components/notifications",
+          1
+        ],
+        [
+          "resources/views/app/pdf/reports",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Admin/Item/ItemsController.php",
+        "app/Http/Controllers/V1/Admin/Item/UnitsController.php",
+        "app/Http/Controllers/V1/Admin/Report/ItemSalesReportController.php",
+        "app/Http/Requests/DeleteItemsRequest.php",
+        "app/Http/Requests/ItemsRequest.php",
+        "app/Http/Resources/ItemCollection.php",
+        "app/Http/Resources/ItemResource.php",
+        "app/Models/Item.php",
+        "app/Policies/ItemPolicy.php",
+        "database/factories/ItemFactory.php",
+        "database/migrations/2020_11_23_050406_add_creator_in_items_table.php",
+        "database/migrations/2021_07_16_080611_add_currency_id_into_items_table.php",
+        "database/migrations/2021_08_16_091413_add_tax_per_item_into_items_table.php",
+        "resources/scripts/admin/components/dropdowns/ItemIndexDropdown.vue",
+        "resources/scripts/admin/components/modal-components/ItemModal.vue",
+        "resources/scripts/admin/components/modal-components/ItemUnitModal.vue",
+        "resources/scripts/admin/stores/item.js",
+        "resources/scripts/admin/views/dashboard/DashboardStatsItem.vue",
+        "resources/scripts/admin/views/items/Index.vue",
+        "resources/scripts/admin/views/settings/customization/items/ItemsTab.vue",
+        "resources/scripts/components/base/BaseBreadcrumbItem.vue",
+        "resources/scripts/components/base/BaseDescriptionListItem.vue",
+        "resources/scripts/components/base/BaseDropdownItem.vue",
+        "resources/scripts/components/base/BaseItemSelect.vue",
+        "resources/scripts/components/list/BaseListItem.vue",
+        "resources/scripts/components/notifications/NotificationItem.vue",
+        "resources/views/app/pdf/reports/sales-items.blade.php"
+      ],
+      "name": "item"
+    },
+    {
+      "across": [
+        [
+          "app/Http/Controllers/V1/Admin/ExchangeRate",
+          5
+        ],
+        [
+          "app/Http/Resources",
+          4
+        ],
+        [
+          "app/Http/Requests",
+          3
+        ],
+        [
+          "app/Models",
+          2
+        ],
+        [
+          "database/factories",
+          2
+        ],
+        [
+          "resources/scripts/admin/components/modal-components",
+          2
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/General",
+          1
+        ],
+        [
+          "app/Policies",
+          1
+        ],
+        [
+          "app/Traits",
+          1
+        ],
+        [
+          "resources/scripts/admin/components/currency-exchange-rate",
+          1
+        ],
+        [
+          "resources/scripts/admin/stores",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/settings",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Admin/ExchangeRate/ExchangeRateProviderController.php",
+        "app/Http/Controllers/V1/Admin/ExchangeRate/GetActiveProviderController.php",
+        "app/Http/Controllers/V1/Admin/ExchangeRate/GetExchangeRateController.php",
+        "app/Http/Controllers/V1/Admin/ExchangeRate/GetSupportedCurrenciesController.php",
+        "app/Http/Controllers/V1/Admin/ExchangeRate/GetUsedCurrenciesController.php",
+        "app/Http/Controllers/V1/Admin/General/BulkExchangeRateController.php",
+        "app/Http/Requests/BulkExchangeRateRequest.php",
+        "app/Http/Requests/ExchangeRateLogRequest.php",
+        "app/Http/Requests/ExchangeRateProviderRequest.php",
+        "app/Http/Resources/ExchangeRateLogCollection.php",
+        "app/Http/Resources/ExchangeRateLogResource.php",
+        "app/Http/Resources/ExchangeRateProviderCollection.php",
+        "app/Http/Resources/ExchangeRateProviderResource.php",
+        "app/Models/ExchangeRateLog.php",
+        "app/Models/ExchangeRateProvider.php",
+        "app/Policies/ExchangeRateProviderPolicy.php",
+        "app/Traits/ExchangeRateProvidersTrait.php",
+        "database/factories/ExchangeRateLogFactory.php",
+        "database/factories/ExchangeRateProviderFactory.php",
+        "resources/scripts/admin/components/currency-exchange-rate/ExchangeRateBulkUpdate.vue",
+        "resources/scripts/admin/components/modal-components/ExchangeRateBulkUpdateModal.vue",
+        "resources/scripts/admin/components/modal-components/ExchangeRateProviderModal.vue",
+        "resources/scripts/admin/stores/exchange-rate.js",
+        "resources/scripts/admin/views/settings/ExchangeRateProviderSetting.vue"
+      ],
+      "name": "rate"
+    },
+    {
+      "across": [
+        [
+          "app/Http/Resources",
+          4
+        ],
+        [
+          "database/migrations",
+          3
+        ],
+        [
+          "app/Models",
+          2
+        ],
+        [
+          "database/factories",
+          2
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Report",
+          1
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Settings",
+          1
+        ],
+        [
+          "app/Http/Requests",
+          1
+        ],
+        [
+          "app/Policies",
+          1
+        ],
+        [
+          "resources/scripts/admin/components/dropdowns",
+          1
+        ],
+        [
+          "resources/scripts/admin/components/modal-components",
+          1
+        ],
+        [
+          "resources/scripts/admin/stores",
+          1
+        ],
+        [
+          "resources/scripts/admin/stub",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/reports",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/settings",
+          1
+        ],
+        [
+          "resources/views/app/pdf/reports",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Admin/Report/TaxSummaryReportController.php",
+        "app/Http/Controllers/V1/Admin/Settings/TaxTypesController.php",
+        "app/Http/Requests/TaxTypeRequest.php",
+        "app/Http/Resources/TaxCollection.php",
+        "app/Http/Resources/TaxResource.php",
+        "app/Http/Resources/TaxTypeCollection.php",
+        "app/Http/Resources/TaxTypeResource.php",
+        "app/Models/Tax.php",
+        "app/Models/TaxType.php",
+        "app/Policies/TaxTypePolicy.php",
+        "database/factories/TaxFactory.php",
+        "database/factories/TaxTypeFactory.php",
+        "database/migrations/2021_07_16_075100_add_base_values_into_taxes_table.php",
+        "database/migrations/2021_07_16_080702_add_currency_id_into_taxes_table.php",
+        "database/migrations/2021_12_31_042453_add_type_to_tax_types_table.php",
+        "resources/scripts/admin/components/dropdowns/TaxTypeIndexDropdown.vue",
+        "resources/scripts/admin/components/modal-components/TaxTypeModal.vue",
+        "resources/scripts/admin/stores/tax-type.js",
+        "resources/scripts/admin/stub/tax.js",
+        "resources/scripts/admin/views/reports/TaxReport.vue",
+        "resources/scripts/admin/views/settings/TaxTypesSetting.vue",
+        "resources/views/app/pdf/reports/tax-summary.blade.php"
+      ],
+      "name": "tax"
+    },
+    {
+      "across": [
+        [
+          "resources/scripts/admin/views/installation/mail-driver",
+          4
+        ],
+        [
+          "resources/scripts/admin/views/settings/mail-driver",
+          4
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Settings",
+          1
+        ],
+        [
+          "app/Http/Requests",
+          1
+        ],
+        [
+          "app/Mail",
+          1
+        ],
+        [
+          "app/Notifications",
+          1
+        ],
+        [
+          "config",
+          1
+        ],
+        [
+          "resources/scripts/admin/components/modal-components",
+          1
+        ],
+        [
+          "resources/scripts/admin/stores",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/settings",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Admin/Settings/MailConfigurationController.php",
+        "app/Http/Requests/MailEnvironmentRequest.php",
+        "app/Mail/TestMail.php",
+        "app/Notifications/MailResetPasswordNotification.php",
+        "config/mail.php",
+        "resources/scripts/admin/components/modal-components/MailTestModal.vue",
+        "resources/scripts/admin/stores/mail-driver.js",
+        "resources/scripts/admin/views/installation/mail-driver/BasicMailDriver.vue",
+        "resources/scripts/admin/views/installation/mail-driver/MailgunMailDriver.vue",
+        "resources/scripts/admin/views/installation/mail-driver/SesMailDriver.vue",
+        "resources/scripts/admin/views/installation/mail-driver/SmtpMailDriver.vue",
+        "resources/scripts/admin/views/settings/MailConfigSetting.vue",
+        "resources/scripts/admin/views/settings/mail-driver/BasicMailDriver.vue",
+        "resources/scripts/admin/views/settings/mail-driver/MailgunMailDriver.vue",
+        "resources/scripts/admin/views/settings/mail-driver/SesMailDriver.vue",
+        "resources/scripts/admin/views/settings/mail-driver/SmtpMailDriver.vue"
+      ],
+      "name": "mail"
+    },
+    {
+      "across": [
+        [
+          "app/Http/Resources",
+          2
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/General",
+          1
+        ],
+        [
+          "app/Http/Requests",
+          1
+        ],
+        [
+          "app/Models",
+          1
+        ],
+        [
+          "database/factories",
+          1
+        ],
+        [
+          "database/migrations",
+          1
+        ],
+        [
+          "resources/scripts/admin/components",
+          1
+        ],
+        [
+          "resources/scripts/admin/components/dropdowns",
+          1
+        ],
+        [
+          "resources/scripts/admin/components/modal-components",
+          1
+        ],
+        [
+          "resources/scripts/admin/stores",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/settings",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Admin/General/NotesController.php",
+        "app/Http/Requests/NotesRequest.php",
+        "app/Http/Resources/NoteCollection.php",
+        "app/Http/Resources/NoteResource.php",
+        "app/Models/Note.php",
+        "database/factories/NoteFactory.php",
+        "database/migrations/2020_12_08_065715_change_description_and_notes_column_type.php",
+        "resources/scripts/admin/components/SelectNotePopup.vue",
+        "resources/scripts/admin/components/dropdowns/NoteIndexDropdown.vue",
+        "resources/scripts/admin/components/modal-components/NoteModal.vue",
+        "resources/scripts/admin/stores/note.js",
+        "resources/scripts/admin/views/settings/NotesSetting.vue"
+      ],
+      "name": "note"
+    },
+    {
+      "across": [
+        [
+          "resources/scripts/admin/views/dashboard",
+          7
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Dashboard",
+          1
+        ],
+        [
+          "app/Policies",
+          1
+        ],
+        [
+          "resources/scripts/admin/stores",
+          1
+        ],
+        [
+          "resources/scripts/components/icons/dashboard",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Admin/Dashboard/DashboardController.php",
+        "app/Policies/DashboardPolicy.php",
+        "resources/scripts/admin/stores/dashboard.js",
+        "resources/scripts/admin/views/dashboard/Dashboard.vue",
+        "resources/scripts/admin/views/dashboard/DashboardChart.vue",
+        "resources/scripts/admin/views/dashboard/DashboardChartPlaceholder.vue",
+        "resources/scripts/admin/views/dashboard/DashboardStats.vue",
+        "resources/scripts/admin/views/dashboard/DashboardStatsPlaceholder.vue",
+        "resources/scripts/admin/views/dashboard/DashboardStatsSmPlaceholder.vue",
+        "resources/scripts/admin/views/dashboard/DashboardTable.vue",
+        "resources/scripts/components/icons/dashboard/DollarIcon.vue"
+      ],
+      "name": "dashboard"
+    },
+    {
+      "across": [
+        [
+          "resources/scripts/components/svg",
+          4
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Auth",
+          1
+        ],
+        [
+          "app/Http/Controllers/V1/Installation",
+          1
+        ],
+        [
+          "app/Http/Requests",
+          1
+        ],
+        [
+          "resources/scripts/admin/layouts",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/auth",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Admin/Auth/LoginController.php",
+        "app/Http/Controllers/V1/Installation/LoginController.php",
+        "app/Http/Requests/LoginRequest.php",
+        "resources/scripts/admin/layouts/LayoutLogin.vue",
+        "resources/scripts/admin/views/auth/Login.vue",
+        "resources/scripts/components/svg/LoginBackground.vue",
+        "resources/scripts/components/svg/LoginBackgroundOverlay.vue",
+        "resources/scripts/components/svg/LoginBottomVector.vue",
+        "resources/scripts/components/svg/LoginPlanetCrater.vue"
+      ],
+      "name": "login"
+    },
+    {
+      "across": [
+        [
+          "app/Policies",
+          9
+        ]
+      ],
+      "files": [
+        "app/Policies/CustomFieldPolicy.php",
+        "app/Policies/ModulesPolicy.php",
+        "app/Policies/NotePolicy.php",
+        "app/Policies/OwnerPolicy.php",
+        "app/Policies/ReportPolicy.php",
+        "app/Policies/RolePolicy.php",
+        "app/Policies/SettingsPolicy.php",
+        "app/Policies/UnitPolicy.php",
+        "app/Policies/UserPolicy.php"
+      ],
+      "name": "policy"
+    },
+    {
+      "across": [
+        [
+          "app/Http/Controllers/V1/Admin/Role",
+          2
+        ],
+        [
+          "app/Http/Resources",
+          2
+        ],
+        [
+          "app/Http/Requests",
+          1
+        ],
+        [
+          "resources/scripts/admin/components/dropdowns",
+          1
+        ],
+        [
+          "resources/scripts/admin/components/modal-components",
+          1
+        ],
+        [
+          "resources/scripts/admin/stores",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/settings",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Admin/Role/AbilitiesController.php",
+        "app/Http/Controllers/V1/Admin/Role/RolesController.php",
+        "app/Http/Requests/RoleRequest.php",
+        "app/Http/Resources/RoleCollection.php",
+        "app/Http/Resources/RoleResource.php",
+        "resources/scripts/admin/components/dropdowns/RoleIndexDropdown.vue",
+        "resources/scripts/admin/components/modal-components/RolesModal.vue",
+        "resources/scripts/admin/stores/role.js",
+        "resources/scripts/admin/views/settings/RolesSettings.vue"
+      ],
+      "name": "role"
+    },
+    {
+      "across": [
+        [
+          "app/Http/Resources",
+          2
+        ],
+        [
+          "app/Models",
+          1
+        ],
+        [
+          "database/factories",
+          1
+        ],
+        [
+          "resources/scripts/admin/components/modal-components",
+          1
+        ],
+        [
+          "resources/scripts/admin/stub",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Resources/AddressCollection.php",
+        "app/Http/Resources/AddressResource.php",
+        "app/Models/Address.php",
+        "database/factories/AddressFactory.php",
+        "resources/scripts/admin/components/modal-components/TaxationAddressModal.vue",
+        "resources/scripts/admin/stub/address.js"
+      ],
+      "name": "address"
+    },
+    {
+      "across": [
+        [
+          "app/Http/Controllers/V1/Admin/General",
+          2
+        ],
+        [
+          "app/Http/Resources",
+          2
+        ],
+        [
+          "app/Models",
+          1
+        ],
+        [
+          "database/seeders",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Admin/General/CurrenciesController.php",
+        "app/Http/Controllers/V1/Admin/General/GetAllUsedCurrenciesController.php",
+        "app/Http/Resources/CurrencyCollection.php",
+        "app/Http/Resources/CurrencyResource.php",
+        "app/Models/Currency.php",
+        "database/seeders/CurrenciesTableSeeder.php"
+      ],
+      "name": "currency"
+    },
+    {
+      "across": [
+        [
+          "app/Http/Resources",
+          2
+        ],
+        [
+          "app/Http/Requests",
+          1
+        ],
+        [
+          "app/Models",
+          1
+        ],
+        [
+          "database/factories",
+          1
+        ],
+        [
+          "database/migrations",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Requests/UnitRequest.php",
+        "app/Http/Resources/UnitCollection.php",
+        "app/Http/Resources/UnitResource.php",
+        "app/Models/Unit.php",
+        "database/factories/UnitFactory.php",
+        "database/migrations/2021_03_03_155223_add_unit_name_to_pdf.php"
+      ],
+      "name": "unit"
+    },
+    {
+      "across": [
+        [
+          "resources/scripts/admin/views/modules/partials",
+          3
+        ],
+        [
+          "resources/scripts/components/base",
+          2
+        ]
+      ],
+      "files": [
+        "resources/scripts/admin/views/modules/partials/ModuleCard.vue",
+        "resources/scripts/admin/views/modules/partials/ModuleCardPlaceholder.vue",
+        "resources/scripts/admin/views/modules/partials/RecentModuleCard.vue",
+        "resources/scripts/components/base/BaseCard.vue",
+        "resources/scripts/components/base/BaseSettingCard.vue"
+      ],
+      "name": "card"
+    },
+    {
+      "across": [
+        [
+          "app/Http/Resources",
+          2
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/General",
+          1
+        ],
+        [
+          "app/Models",
+          1
+        ],
+        [
+          "database/seeders",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Admin/General/CountriesController.php",
+        "app/Http/Resources/CountryCollection.php",
+        "app/Http/Resources/CountryResource.php",
+        "app/Models/Country.php",
+        "database/seeders/CountriesTableSeeder.php"
+      ],
+      "name": "country"
+    },
+    {
+      "across": [
+        [
+          "app/Events",
+          4
+        ],
+        [
+          "app/Providers",
+          1
+        ]
+      ],
+      "files": [
+        "app/Events/ModuleDisabledEvent.php",
+        "app/Events/ModuleEnabledEvent.php",
+        "app/Events/ModuleInstalledEvent.php",
+        "app/Events/UpdateFinished.php",
+        "app/Providers/EventServiceProvider.php"
+      ],
+      "name": "event"
+    },
+    {
+      "across": [
+        [
+          "resources/scripts/admin/views/reports",
+          2
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Report",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/reports/layout",
+          1
+        ],
+        [
+          "resources/views/app/pdf/reports",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Admin/Report/ProfitLossReportController.php",
+        "resources/scripts/admin/views/reports/ProfitLossReport.vue",
+        "resources/scripts/admin/views/reports/SalesReports.vue",
+        "resources/scripts/admin/views/reports/layout/Index.vue",
+        "resources/views/app/pdf/reports/profit-loss.blade.php"
+      ],
+      "name": "report"
+    },
+    {
+      "across": [
+        [
+          "app/Rules/Backup",
+          3
+        ],
+        [
+          "app/Rules",
+          2
+        ]
+      ],
+      "files": [
+        "app/Rules/Backup/BackupDisk.php",
+        "app/Rules/Backup/FilesystemDisks.php",
+        "app/Rules/Backup/PathToZip.php",
+        "app/Rules/Base64Mime.php",
+        "app/Rules/RelationNotExist.php"
+      ],
+      "name": "rule"
+    },
+    {
+      "across": [
+        [
+          "app/Http/Controllers/V1/Admin/Backup",
+          1
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Modules",
+          1
+        ],
+        [
+          "app/Http/Controllers/V1/Admin/Update",
+          1
+        ],
+        [
+          "app/Http/Controllers/V1/PDF",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Admin/Backup/DownloadBackupController.php",
+        "app/Http/Controllers/V1/Admin/Modules/DownloadModuleController.php",
+        "app/Http/Controllers/V1/Admin/Update/DownloadUpdateController.php",
+        "app/Http/Controllers/V1/PDF/DownloadReceiptController.php"
+      ],
+      "name": "download"
+    },
+    {
+      "across": [
+        [
+          "resources/scripts/components/base",
+          3
+        ]
+      ],
+      "files": [
+        "resources/scripts/components/base/BaseBadge.vue",
+        "resources/scripts/components/base/BaseNewBadge.vue",
+        "resources/scripts/components/base/BasePaidStatusBadge.vue"
+      ],
+      "name": "badge"
+    },
+    {
+      "across": [
+        [
+          "resources/scripts/admin/views/settings",
+          1
+        ],
+        [
+          "resources/scripts/components/notifications",
+          1
+        ],
+        [
+          "resources/scripts/stores",
+          1
+        ]
+      ],
+      "files": [
+        "resources/scripts/admin/views/settings/NotificationsSetting.vue",
+        "resources/scripts/components/notifications/NotificationRoot.vue",
+        "resources/scripts/stores/notification.js"
+      ],
+      "name": "notification"
+    },
+    {
+      "across": [
+        [
+          "app/Http/Controllers/V1/Installation",
+          1
+        ],
+        [
+          "app/Space",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/installation",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Installation/FilePermissionsController.php",
+        "app/Space/FilePermissionChecker.php",
+        "resources/scripts/admin/views/installation/Step2PermissionCheck.vue"
+      ],
+      "name": "permission"
+    },
+    {
+      "across": [
+        [
+          "app/Http/Controllers/V1/Installation",
+          1
+        ],
+        [
+          "app/Space",
+          1
+        ],
+        [
+          "resources/scripts/admin/views/installation",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Controllers/V1/Installation/RequirementsController.php",
+        "app/Space/RequirementsChecker.php",
+        "resources/scripts/admin/views/installation/Step1RequirementsCheck.vue"
+      ],
+      "name": "requirement"
+    },
+    {
+      "across": [
+        [
+          "resources/scripts/admin/layouts/partials",
+          2
+        ],
+        [
+          "app/Space",
+          1
+        ]
+      ],
+      "files": [
+        "app/Space/SiteApi.php",
+        "resources/scripts/admin/layouts/partials/TheSiteHeader.vue",
+        "resources/scripts/admin/layouts/partials/TheSiteSidebar.vue"
+      ],
+      "name": "site"
+    },
+    {
+      "across": [
+        [
+          "app/Http/Resources",
+          2
+        ],
+        [
+          "app/Models",
+          1
+        ]
+      ],
+      "files": [
+        "app/Http/Resources/TransactionCollection.php",
+        "app/Http/Resources/TransactionResource.php",
+        "app/Models/Transaction.php"
+      ],
+      "name": "transaction"
+    }
+  ],
+  "claims": [
+    {
+      "action": "app/Space/ takes only `DatabaseEnvironmentRequest`, `DiskEnvironmentRequest`, `DomainEnvironmentRequest`, `MailEnvironmentRequest`, `ModuleResource` from app/Http/. Hand those in from outside, or give them a place below both.",
+      "exhibits": [
+        {
+          "line": 5,
+          "path": "app/Space/EnvironmentManager.php",
+          "text": "uses `DatabaseEnvironmentRequest` of app/Http/Requests/DatabaseEnvironmentRequest.php"
+        },
+        {
+          "line": 6,
+          "path": "app/Space/EnvironmentManager.php",
+          "text": "uses `DiskEnvironmentRequest` of app/Http/Requests/DiskEnvironmentRequest.php"
+        },
+        {
+          "line": 7,
+          "path": "app/Space/EnvironmentManager.php",
+          "text": "uses `DomainEnvironmentRequest` of app/Http/Requests/DomainEnvironmentRequest.php"
+        }
+      ],
+      "hunch": false,
+      "kind": "entangled",
+      "says": "use each other: 22 links from app/Http/ to app/Space/, at least 5 back",
+      "subject": "app/Http/ and app/Space/",
+      "weight": 5.0
+    },
+    {
+      "action": "Consider app/Traits/GeneratesPdfTrait.php for app/Models/: 1 link from app/Traits/ to app/Models/ would be left. Tried on the links only.",
+      "exhibits": [
+        {
+          "line": 6,
+          "path": "app/Traits/GeneratesPdfTrait.php",
+          "text": "uses `Address` of app/Models/Address.php"
+        },
+        {
+          "line": 7,
+          "path": "app/Traits/GeneratesPdfTrait.php",
+          "text": "uses `CompanySetting` of app/Models/CompanySetting.php"
+        },
+        {
+          "line": 5,
+          "path": "app/Traits/HasCustomFieldsTrait.php",
+          "text": "uses `CustomField` of app/Models/CustomField.php"
+        }
+      ],
+      "hunch": false,
+      "kind": "entangled",
+      "says": "use each other: 12 links from app/Models/ to app/Traits/, at least 4 back",
+      "subject": "app/Models/ and app/Traits/",
+      "weight": 4.0
+    },
+    {
+      "action": "Move app/Http/Requests/ExchangeRateProviderRequest.php, app/Http/Requests/RecurringInvoiceRequest.php, app/Http/Requests/UserRequest.php out of app/Http/: what is taken needs nothing else in there.",
+      "exhibits": [
+        {
+          "line": 5,
+          "path": "app/Models/ExchangeRateProvider.php",
+          "text": "uses `ExchangeRateProviderRequest` of app/Http/Requests/ExchangeRateProviderRequest.php"
+        },
+        {
+          "line": 6,
+          "path": "app/Models/RecurringInvoice.php",
+          "text": "uses `RecurringInvoiceRequest` of app/Http/Requests/RecurringInvoiceRequest.php"
+        },
+        {
+          "line": 6,
+          "path": "app/Models/User.php",
+          "text": "uses `UserRequest` of app/Http/Requests/UserRequest.php"
+        }
+      ],
+      "hunch": false,
+      "kind": "against-the-grain",
+      "says": "is used by app/Http/ (125 links), but reaches back into it in at least 3 places",
+      "subject": "app/Models/",
+      "weight": 41.66999816894531
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/InvoiceResource.php",
+          "text": "`$request`, `$this`, `CompanyResource`, `CurrencyResource`, `CustomFieldValueResource`, `CustomerResource` and 50 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/InvoiceResource.php",
+          "text": "has also `UserResource`, `allow_edit`, `creator`, `creator_id` and 4 more, lacks `formattedNotes`, `getNotes`"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "InvoiceResource",
+      "weight": 56.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/RecurringInvoiceResource.php",
+          "text": "`$request`, `$this`, `CompanyResource`, `CurrencyResource`, `CustomFieldValueResource`, `CustomerResource` and 42 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/RecurringInvoiceResource.php",
+          "text": "has also `UserResource`, `creator`, `creator_id`, `sales_tax_address_type` and 1 more"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "RecurringInvoiceResource",
+      "weight": 48.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/EstimateResource.php",
+          "text": "`$request`, `$this`, `CompanyResource`, `CurrencyResource`, `CustomFieldValueResource`, `CustomerResource` and 40 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/EstimateResource.php",
+          "text": "has also `UserResource`, `creator`, `creator_id`, `getNotes` and 3 more, lacks `notes`"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "EstimateResource",
+      "weight": 46.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/PaymentResource.php",
+          "text": "`$request`, `$this`, `CompanyResource`, `CurrencyResource`, `CustomFieldValueResource`, `CustomerResource` and 32 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/PaymentResource.php",
+          "text": "has also `creator_id`, `getNotes`, `sequence_number`, lacks `notes`"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "PaymentResource",
+      "weight": 38.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/ExpenseResource.php",
+          "text": "`$request`, `$this`, `CompanyResource`, `CurrencyResource`, `CustomFieldValueResource`, `CustomerResource` and 29 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/ExpenseResource.php",
+          "text": "has also `UserResource`, `creator`, `creator_id`"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "ExpenseResource",
+      "weight": 35.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/CustomerResource.php",
+          "text": "`$request`, `$this`, `AddressResource`, `CompanyResource`, `CurrencyResource`, `CustomFieldValueResource` and 26 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/CustomerResource.php",
+          "text": "has also `base_due_amount`, `created_at`, `due_amount`, `password` and 1 more"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "CustomerResource",
+      "weight": 32.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 8,
+          "path": "app/Http/Resources/CustomFieldValueResource.php",
+          "text": "`$answer`, `$key`, `$request`, `$this`, `CompanyResource`, `CompanySetting` and 25 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/CustomFieldValueResource.php",
+          "text": "lacks `$answer`, `$key`, `CompanySetting`, `dateTimeFormat` and 4 more"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "CustomFieldValueResource",
+      "weight": 31.0
+    },
+    {
+      "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/InvoiceItemResource.php",
+          "text": "`$request`, `$this`, `CustomFieldValueResource`, `JsonResource`, `TaxResource`, `base_discount_val` and 25 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/InvoiceItemResource.php",
+          "text": "the same names"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, with the same names inside",
+      "subject": "InvoiceItemResource",
+      "weight": 31.0
+    },
+    {
+      "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/EstimateItemResource.php",
+          "text": "`$request`, `$this`, `CustomFieldValueResource`, `JsonResource`, `TaxResource`, `base_discount_val` and 24 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/EstimateItemResource.php",
+          "text": "the same names"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, with the same names inside",
+      "subject": "EstimateItemResource",
+      "weight": 30.0
+    },
+    {
+      "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/UserResource.php",
+          "text": "`$request`, `$this`, `CompanyResource`, `CurrencyResource`, `JsonResource`, `avatar` and 24 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/UserResource.php",
+          "text": "the same names"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, with the same names inside",
+      "subject": "UserResource",
+      "weight": 30.0
+    },
+    {
+      "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/CustomFieldResource.php",
+          "text": "`$request`, `$this`, `CompanyResource`, `JsonResource`, `boolean_answer`, `company` and 21 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/CustomFieldResource.php",
+          "text": "the same names"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, with the same names inside",
+      "subject": "CustomFieldResource",
+      "weight": 27.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/TaxResource.php",
+          "text": "`$request`, `$this`, `CurrencyResource`, `JsonResource`, `TaxTypeResource`, `amount` and 19 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/TaxResource.php",
+          "text": "has also `type`"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "TaxResource",
+      "weight": 25.0
+    },
+    {
+      "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/AddressResource.php",
+          "text": "`$request`, `$this`, `CountryResource`, `JsonResource`, `UserResource`, `address_street_1` and 18 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/AddressResource.php",
+          "text": "the same names"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, with the same names inside",
+      "subject": "AddressResource",
+      "weight": 24.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 12,
+          "path": "app/Http/Controllers/V1/Admin/Auth/ResetPasswordController.php",
+          "text": "`$password`, `$redirectTo`, `$request`, `$response`, `$user`, `Controller` and 16 more"
+        },
+        {
+          "line": 13,
+          "path": "app/Http/Controllers/V1/Customer/Auth/ResetPasswordController.php",
+          "text": "has also `CUSTOMER_HOME`, `Password`, `broker`, lacks `HOME`"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "ResetPasswordController",
+      "weight": 22.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/CompanyResource.php",
+          "text": "`$request`, `$this`, `AddressResource`, `JsonResource`, `RoleResource`, `address` and 12 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/CompanyResource.php",
+          "text": "lacks `RoleResource`, `collection`, `roles`"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "CompanyResource",
+      "weight": 18.0
+    },
+    {
+      "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/TransactionResource.php",
+          "text": "`$request`, `$this`, `CompanyResource`, `InvoiceResource`, `JsonResource`, `company` and 10 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/TransactionResource.php",
+          "text": "the same names"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, with the same names inside",
+      "subject": "TransactionResource",
+      "weight": 16.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/TaxTypeResource.php",
+          "text": "`$request`, `$this`, `CompanyResource`, `JsonResource`, `collective_tax`, `company` and 9 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/TaxTypeResource.php",
+          "text": "has also `type`"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "TaxTypeResource",
+      "weight": 15.0
+    },
+    {
+      "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/ExpenseCategoryResource.php",
+          "text": "`$request`, `$this`, `CompanyResource`, `JsonResource`, `amount`, `company` and 8 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/ExpenseCategoryResource.php",
+          "text": "the same names"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, with the same names inside",
+      "subject": "ExpenseCategoryResource",
+      "weight": 14.0
+    },
+    {
+      "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/CurrencyResource.php",
+          "text": "`$request`, `$this`, `JsonResource`, `code`, `decimal_separator`, `exchange_rate` and 7 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/CurrencyResource.php",
+          "text": "the same names"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, with the same names inside",
+      "subject": "CurrencyResource",
+      "weight": 13.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/Http/Resources/Customer/PaymentMethodResource.php",
+          "text": "`$request`, `$this`, `CompanyResource`, `JsonResource`, `company`, `company_id` and 5 more"
+        },
+        {
+          "line": 7,
+          "path": "app/Http/Resources/PaymentMethodResource.php",
+          "text": "has also `type`"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "PaymentMethodResource",
+      "weight": 11.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 9,
+          "path": "app/Http/Controllers/V1/Admin/Auth/ForgotPasswordController.php",
+          "text": "`$request`, `$response`, `Controller`, `Request`, `SendsPasswordResetEmails`, `json` and 3 more"
+        },
+        {
+          "line": 10,
+          "path": "app/Http/Controllers/V1/Customer/Auth/ForgotPasswordController.php",
+          "text": "has also `Password`, `broker`"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "ForgotPasswordController",
+      "weight": 9.0
+    },
+    {
+      "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest.",
+      "exhibits": [
+        {
+          "line": 13,
+          "path": "_ide_helper.php",
+          "text": "business: `Facades`, `Illuminate`, `isDownForMaintenance`, `$message`, `provideFacades` and 77 more"
+        },
+        {
+          "line": 149,
+          "path": "_ide_helper.php",
+          "text": "storage: `databasePath`, `useDatabasePath`, `storagePath`, `useStoragePath`, `getCachedServicesPath` and 45 more"
+        },
+        {
+          "line": 1574,
+          "path": "_ide_helper.php",
+          "text": "security: `$credentials`, `loginUsingId`, `login`, `logout`, `authenticate` and 14 more"
+        },
+        {
+          "line": 554,
+          "path": "_ide_helper.php",
+          "text": "the network: `routesAreCached`, `getCachedRoutesPath`, `$headers`, `getCookieJar`, `$cookie` and 77 more"
+        },
+        {
+          "line": 5443,
+          "path": "_ide_helper.php",
+          "text": "the cloud: `$glue`, `cloud`, `createS3Driver`, `getDefaultCloudDriver`"
+        },
+        {
+          "line": 94,
+          "path": "_ide_helper.php",
+          "text": "files and processes: `$basePath`, `setBasePath`, `path`, `basePath`, `bootstrapPath` and 58 more"
+        }
+      ],
+      "hunch": true,
+      "kind": "many-concerns",
+      "says": "13267 lines, used by at least 0 files: speaks of the business and of storage, security, the network, the cloud, files and processes",
+      "subject": "_ide_helper.php",
+      "weight": 82.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "request",
+        "json",
+        "response",
+        "php",
+        "authorize"
+      ],
+      "across": [],
+      "files": [
+        "app/Http/Controllers/AppVersionController.php",
+        "app/Http/Controllers/Controller.php",
+        "app/Http/Controllers/V1/Admin/Auth/ConfirmPasswordController.php",
+        "app/Http/Controllers/V1/Admin/Auth/ForgotPasswordController.php",
+        "app/Http/Controllers/V1/Admin/Auth/LoginController.php",
+        "app/Http/Controllers/V1/Admin/Auth/RegisterController.php",
+        "app/Http/Controllers/V1/Admin/Auth/ResetPasswordController.php",
+        "app/Http/Controllers/V1/Admin/Auth/VerificationController.php",
+        "app/Http/Controllers/V1/Admin/Backup/ApiController.php",
+        "app/Http/Controllers/V1/Admin/Backup/BackupsController.php",
+        "app/Http/Controllers/V1/Admin/Backup/DownloadBackupController.php",
+        "app/Http/Controllers/V1/Admin/Company/CompaniesController.php",
+        "app/Http/Controllers/V1/Admin/Company/CompanyController.php",
+        "app/Http/Controllers/V1/Admin/Config/FiscalYearsController.php",
+        "app/Http/Controllers/V1/Admin/Config/LanguagesController.php",
+        "app/Http/Controllers/V1/Admin/Config/RetrospectiveEditsController.php",
+        "app/Http/Controllers/V1/Admin/CustomField/CustomFieldsController.php",
+        "app/Http/Controllers/V1/Admin/Customer/CustomerStatsController.php",
+        "app/Http/Controllers/V1/Admin/Customer/CustomersController.php",
+        "app/Http/Controllers/V1/Admin/Dashboard/DashboardController.php",
+        "app/Http/Controllers/V1/Admin/Estimate/ChangeEstimateStatusController.php",
+        "app/Http/Controllers/V1/Admin/Estimate/ConvertEstimateController.php",
+        "app/Http/Controllers/V1/Admin/Estimate/EstimateTemplatesController.php",
+        "app/Http/Controllers/V1/Admin/Estimate/EstimatesController.php",
+        "app/Http/Controllers/V1/Admin/Estimate/SendEstimateController.php",
+        "app/Http/Controllers/V1/Admin/Estimate/SendEstimatePreviewController.php",
+        "app/Http/Controllers/V1/Admin/ExchangeRate/ExchangeRateProviderController.php",
+        "app/Http/Controllers/V1/Admin/ExchangeRate/GetActiveProviderController.php",
+        "app/Http/Controllers/V1/Admin/ExchangeRate/GetExchangeRateController.php",
+        "app/Http/Controllers/V1/Admin/ExchangeRate/GetSupportedCurrenciesController.php",
+        "app/Http/Controllers/V1/Admin/ExchangeRate/GetUsedCurrenciesController.php",
+        "app/Http/Controllers/V1/Admin/Expense/ExpenseCategoriesController.php",
+        "app/Http/Controllers/V1/Admin/Expense/ExpensesController.php",
+        "app/Http/Controllers/V1/Admin/Expense/ShowReceiptController.php",
+        "app/Http/Controllers/V1/Admin/Expense/UploadReceiptController.php",
+        "app/Http/Controllers/V1/Admin/General/BootstrapController.php",
+        "app/Http/Controllers/V1/Admin/General/BulkExchangeRateController.php",
+        "app/Http/Controllers/V1/Admin/General/ConfigController.php",
+        "app/Http/Controllers/V1/Admin/General/CountriesController.php",
+        "app/Http/Controllers/V1/Admin/General/CurrenciesController.php",
+        "app/Http/Controllers/V1/Admin/General/DateFormatsController.php",
+        "app/Http/Controllers/V1/Admin/General/GetAllUsedCurrenciesController.php",
+        "app/Http/Controllers/V1/Admin/General/NextNumberController.php",
+        "app/Http/Controllers/V1/Admin/General/NotesController.php",
+        "app/Http/Controllers/V1/Admin/General/NumberPlaceholdersController.php",
+        "app/Http/Controllers/V1/Admin/General/SearchController.php",
+        "app/Http/Controllers/V1/Admin/General/SearchUsersController.php",
+        "app/Http/Controllers/V1/Admin/General/TimezonesController.php",
+        "app/Http/Controllers/V1/Admin/Invoice/ChangeInvoiceStatusController.php",
+        "app/Http/Controllers/V1/Admin/Invoice/CloneInvoiceController.php",
+        "app/Http/Controllers/V1/Admin/Invoice/InvoiceTemplatesController.php",
+        "app/Http/Controllers/V1/Admin/Invoice/InvoicesController.php",
+        "app/Http/Controllers/V1/Admin/Invoice/SendInvoiceController.php",
+        "app/Http/Controllers/V1/Admin/Invoice/SendInvoicePreviewController.php",
+        "app/Http/Controllers/V1/Admin/Item/ItemsController.php",
+        "app/Http/Controllers/V1/Admin/Item/UnitsController.php",
+        "app/Http/Controllers/V1/Admin/Mobile/AuthController.php",
+        "app/Http/Controllers/V1/Admin/Modules/ApiTokenController.php",
+        "app/Http/Controllers/V1/Admin/Modules/CompleteModuleInstallationController.php",
+        "app/Http/Controllers/V1/Admin/Modules/CopyModuleController.php",
+        "app/Http/Controllers/V1/Admin/Modules/DisableModuleController.php",
+        "app/Http/Controllers/V1/Admin/Modules/DownloadModuleController.php",
+        "app/Http/Controllers/V1/Admin/Modules/EnableModuleController.php",
+        "app/Http/Controllers/V1/Admin/Modules/ModuleController.php",
+        "app/Http/Controllers/V1/Admin/Modules/ModulesController.php",
+        "app/Http/Controllers/V1/Admin/Modules/UnzipModuleController.php",
+        "app/Http/Controllers/V1/Admin/Modules/UploadModuleController.php",
+        "app/Http/Controllers/V1/Admin/Payment/PaymentMethodsController.php",
+        "app/Http/Controllers/V1/Admin/Payment/PaymentsController.php",
+        "app/Http/Controllers/V1/Admin/Payment/SendPaymentController.php",
+        "app/Http/Controllers/V1/Admin/Payment/SendPaymentPreviewController.php",
+        "app/Http/Controllers/V1/Admin/RecurringInvoice/RecurringInvoiceController.php",
+        "app/Http/Controllers/V1/Admin/RecurringInvoice/RecurringInvoiceFrequencyController.php",
+        "app/Http/Controllers/V1/Admin/Report/CustomerSalesReportController.php",
+        "app/Http/Controllers/V1/Admin/Report/ExpensesReportController.php",
+        "app/Http/Controllers/V1/Admin/Report/ItemSalesReportController.php",
+        "app/Http/Controllers/V1/Admin/Report/ProfitLossReportController.php",
+        "app/Http/Controllers/V1/Admin/Report/TaxSummaryReportController.php",
+        "app/Http/Controllers/V1/Admin/Role/AbilitiesController.php",
+        "app/Http/Controllers/V1/Admin/Role/RolesController.php",
+        "app/Http/Controllers/V1/Admin/Settings/CompanyController.php",
+        "app/Http/Controllers/V1/Admin/Settings/CompanyCurrencyCheckTransactionsController.php",
+        "app/Http/Controllers/V1/Admin/Settings/DiskController.php",
+        "app/Http/Controllers/V1/Admin/Settings/GetCompanyMailConfigurationController.php",
+        "app/Http/Controllers/V1/Admin/Settings/GetCompanySettingsController.php",
+        "app/Http/Controllers/V1/Admin/Settings/GetSettingsController.php",
+        "app/Http/Controllers/V1/Admin/Settings/GetUserSettingsController.php",
+        "app/Http/Controllers/V1/Admin/Settings/MailConfigurationController.php",
+        "app/Http/Controllers/V1/Admin/Settings/TaxTypesController.php",
+        "app/Http/Controllers/V1/Admin/Settings/UpdateCompanySettingsController.php",
+        "app/Http/Controllers/V1/Admin/Settings/UpdateSettingsController.php",
+        "app/Http/Controllers/V1/Admin/Settings/UpdateUserSettingsController.php",
+        "app/Http/Controllers/V1/Admin/Update/CheckVersionController.php",
+        "app/Http/Controllers/V1/Admin/Update/CopyFilesController.php",
+        "app/Http/Controllers/V1/Admin/Update/DeleteFilesController.php",
+        "app/Http/Controllers/V1/Admin/Update/DownloadUpdateController.php",
+        "app/Http/Controllers/V1/Admin/Update/FinishUpdateController.php",
+        "app/Http/Controllers/V1/Admin/Update/MigrateUpdateController.php",
+        "app/Http/Controllers/V1/Admin/Update/UnzipUpdateController.php",
+        "app/Http/Controllers/V1/Admin/Update/UpdateController.php",
+        "app/Http/Controllers/V1/Admin/Users/UsersController.php",
+        "app/Http/Controllers/V1/Customer/Auth/ForgotPasswordController.php",
+        "app/Http/Controllers/V1/Customer/Auth/LoginController.php",
+        "app/Http/Controllers/V1/Customer/Auth/ResetPasswordController.php",
+        "app/Http/Controllers/V1/Customer/Estimate/AcceptEstimateController.php",
+        "app/Http/Controllers/V1/Customer/Estimate/EstimatesController.php",
+        "app/Http/Controllers/V1/Customer/EstimatePdfController.php",
+        "app/Http/Controllers/V1/Customer/Expense/ExpensesController.php",
+        "app/Http/Controllers/V1/Customer/General/BootstrapController.php",
+        "app/Http/Controllers/V1/Customer/General/DashboardController.php",
+        "app/Http/Controllers/V1/Customer/General/ProfileController.php",
+        "app/Http/Controllers/V1/Customer/Invoice/InvoicesController.php",
+        "app/Http/Controllers/V1/Customer/InvoicePdfController.php",
+        "app/Http/Controllers/V1/Customer/Payment/PaymentMethodController.php",
+        "app/Http/Controllers/V1/Customer/Payment/PaymentsController.php",
+        "app/Http/Controllers/V1/Customer/PaymentPdfController.php",
+        "app/Http/Controllers/V1/Installation/AppDomainController.php",
+        "app/Http/Controllers/V1/Installation/DatabaseConfigurationController.php",
+        "app/Http/Controllers/V1/Installation/FilePermissionsController.php",
+        "app/Http/Controllers/V1/Installation/FinishController.php",
+        "app/Http/Controllers/V1/Installation/LoginController.php",
+        "app/Http/Controllers/V1/Installation/OnboardingWizardController.php",
+        "app/Http/Controllers/V1/Installation/RequirementsController.php",
+        "app/Http/Controllers/V1/Modules/ScriptController.php",
+        "app/Http/Controllers/V1/Modules/StyleController.php",
+        "app/Http/Controllers/V1/PDF/DownloadInvoicePdfController.php",
+        "app/Http/Controllers/V1/PDF/DownloadPaymentPdfController.php",
+        "app/Http/Controllers/V1/PDF/DownloadReceiptController.php",
+        "app/Http/Controllers/V1/PDF/EstimatePdfController.php",
+        "app/Http/Controllers/V1/PDF/InvoicePdfController.php",
+        "app/Http/Controllers/V1/PDF/PaymentPdfController.php",
+        "app/Http/Controllers/V1/Webhook/CronJobController.php"
+      ],
+      "flat": false,
+      "inside": 0.2800000011920929,
+      "path": "app/Http/Controllers",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Models"
+          },
+          "links": 121
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http/Requests"
+          },
+          "links": 49
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http/Resources"
+          },
+          "links": 27
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Space"
+          },
+          "links": 23
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Providers"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Mail"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Jobs"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Traits"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Rules"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Events"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "php",
+        "foreign",
+        "invoice",
+        "estimate",
+        "expense"
+      ],
+      "across": [],
+      "files": [
+        "database/migrations/2014_10_11_071840_create_companies_table.php",
+        "database/migrations/2014_10_11_125754_create_currencies_table.php",
+        "database/migrations/2014_10_12_000000_create_users_table.php",
+        "database/migrations/2014_10_12_100000_create_password_resets_table.php",
+        "database/migrations/2016_05_13_060834_create_settings_table.php",
+        "database/migrations/2017_04_11_064308_create_units_table.php",
+        "database/migrations/2017_04_11_081227_create_items_table.php",
+        "database/migrations/2017_04_12_090759_create_invoices_table.php",
+        "database/migrations/2017_04_12_091015_create_invoice_items_table.php",
+        "database/migrations/2017_05_05_055609_create_estimates_table.php",
+        "database/migrations/2017_05_05_073927_create_notifications_table.php",
+        "database/migrations/2017_05_06_173745_create_countries_table.php",
+        "database/migrations/2017_10_02_123501_create_estimate_items_table.php",
+        "database/migrations/2018_11_02_133825_create_ expense_categories_table.php",
+        "database/migrations/2018_11_02_133956_create_expenses_table.php",
+        "database/migrations/2019_08_30_072639_create_addresses_table.php",
+        "database/migrations/2019_09_02_053155_create_payment_methods_table.php",
+        "database/migrations/2019_09_03_135234_create_payments_table.php",
+        "database/migrations/2019_09_14_120124_create_media_table.php",
+        "database/migrations/2019_09_21_052540_create_tax_types_table.php",
+        "database/migrations/2019_09_21_052548_create_taxes_table.php",
+        "database/migrations/2019_09_26_145012_create_company_settings_table.php",
+        "database/migrations/2019_12_14_000001_create_personal_access_tokens_table.php",
+        "database/migrations/2020_02_01_063235_create_custom_fields_table.php",
+        "database/migrations/2020_02_01_063509_create_custom_field_values_table.php",
+        "database/migrations/2020_05_12_154129_add_user_id_to_expenses_table.php",
+        "database/migrations/2020_09_07_103054_create_file_disks_table.php",
+        "database/migrations/2020_09_22_153617_add_columns_to_media_table.php",
+        "database/migrations/2020_09_26_100951_create_user_settings_table.php",
+        "database/migrations/2020_10_01_102913_add_company_to_addresses_table.php",
+        "database/migrations/2020_10_17_074745_create_notes_table.php",
+        "database/migrations/2020_10_24_091934_change_value_column_to_text_on_company_settings_table.php",
+        "database/migrations/2020_11_23_050206_add_creator_in_invoices_table.php",
+        "database/migrations/2020_11_23_050252_add_creator_in_estimates_table.php",
+        "database/migrations/2020_11_23_050316_add_creator_in_payments_table.php",
+        "database/migrations/2020_11_23_050333_add_creator_in_expenses_table.php",
+        "database/migrations/2020_11_23_050406_add_creator_in_items_table.php",
+        "database/migrations/2020_11_23_065815_add_creator_in_users_table.php",
+        "database/migrations/2020_11_23_074154_create_email_logs_table.php",
+        "database/migrations/2020_12_02_064933_update_crater_version_320.php",
+        "database/migrations/2020_12_02_090527_update_crater_version_400.php",
+        "database/migrations/2020_12_08_065715_change_description_and_notes_column_type.php",
+        "database/migrations/2020_12_08_133131_update_crater_version_401.php",
+        "database/migrations/2020_12_14_044717_add_template_name_to_invoices_table.php",
+        "database/migrations/2020_12_14_045310_add_template_name_to_estimates_table.php",
+        "database/migrations/2020_12_14_051450_remove_template_id_from_invoices_and_estimates_table.php",
+        "database/migrations/2020_12_23_061302_update_crater_version_402.php",
+        "database/migrations/2020_12_31_100816_update_crater_version_403.php",
+        "database/migrations/2021_01_22_085644_update_crater_version_404.php",
+        "database/migrations/2021_03_03_155223_add_unit_name_to_pdf.php",
+        "database/migrations/2021_03_23_145012_add_number_length_setting.php",
+        "database/migrations/2021_05_05_063533_update_crater_version_410.php",
+        "database/migrations/2021_06_19_121939_update_crater_version_420.php",
+        "database/migrations/2021_06_28_105334_create_bouncer_tables.php",
+        "database/migrations/2021_06_28_111647_create_customers_table.php",
+        "database/migrations/2021_06_28_120010_add_customer_id_to_estimates_table.php",
+        "database/migrations/2021_06_28_120133_add_customer_id_to_expenses_table.php",
+        "database/migrations/2021_06_28_120208_add_customer_id_to_invoices_table.php",
+        "database/migrations/2021_06_28_120231_add_customer_id_to_payments_table.php",
+        "database/migrations/2021_06_29_052745_add_customer_id_to_addresses_table.php",
+        "database/migrations/2021_06_30_062411_update_customer_id_in_all_tables.php",
+        "database/migrations/2021_07_01_060700_create_user_company_table.php",
+        "database/migrations/2021_07_05_100256_change_relationship_of_company.php",
+        "database/migrations/2021_07_06_070204_add_owner_id_to_companies_table.php",
+        "database/migrations/2021_07_08_110940_add_company_to_notes_table.php",
+        "database/migrations/2021_07_09_063502_create_recurring_invoices_table.php",
+        "database/migrations/2021_07_09_063712_add_recurring_invoice_id_to_invoices_table.php",
+        "database/migrations/2021_07_09_063755_add_recurring_invoice_id_to_invoice_items_table.php",
+        "database/migrations/2021_07_15_054753_make_due_date_optional_in_invoices_table.php",
+        "database/migrations/2021_07_15_054929_make_expiry_date_optional_estimates_table.php",
+        "database/migrations/2021_07_16_072458_add_base_columns_into_invoices_table.php",
+        "database/migrations/2021_07_16_072925_add_base_columns_into_invoice_items_table.php",
+        "database/migrations/2021_07_16_073040_add_base_columns_into_estimates_table.php",
+        "database/migrations/2021_07_16_073441_add_base_columns_into_estimate_items_table.php",
+        "database/migrations/2021_07_16_074810_add_base_column_into_payments_table.php",
+        "database/migrations/2021_07_16_075100_add_base_values_into_taxes_table.php",
+        "database/migrations/2021_07_16_080253_add_currency_id_into_invoices_table.php",
+        "database/migrations/2021_07_16_080508_add_currency_id_into_payments_table.php",
+        "database/migrations/2021_07_16_080611_add_currency_id_into_items_table.php",
+        "database/migrations/2021_07_16_080702_add_currency_id_into_taxes_table.php",
+        "database/migrations/2021_07_16_112429_add_currency_id_into_estimates_table.php",
+        "database/migrations/2021_08_05_103535_create_exchange_rate_logs_table.php",
+        "database/migrations/2021_08_16_091413_add_tax_per_item_into_items_table.php",
+        "database/migrations/2021_08_19_063244_add_base_columns_to_expense_table.php",
+        "database/migrations/2021_09_28_081543_create_exchange_rate_providers_table.php",
+        "database/migrations/2021_09_28_130822_add_sequence_column.php",
+        "database/migrations/2021_10_06_100539_add_recurring_invoice_id_to_taxes_table.php",
+        "database/migrations/2021_11_13_051127_add_payment_method_to_expense_table.php",
+        "database/migrations/2021_11_13_114808_calculate_base_values_for_existing_data.php",
+        "database/migrations/2021_11_23_092111_add_new_company_settings.php",
+        "database/migrations/2021_11_23_093811_update_crater_version_500.php",
+        "database/migrations/2021_12_01_120956_update_crater_version_501.php",
+        "database/migrations/2021_12_02_063005_calculate_base_due_amount.php",
+        "database/migrations/2021_12_02_074516_migrate_templates_from_version_4.php",
+        "database/migrations/2021_12_02_123007_update_crater_version_502.php",
+        "database/migrations/2021_12_03_154423_update_crater_version_503.php",
+        "database/migrations/2021_12_04_122255_create_transactions_table.php",
+        "database/migrations/2021_12_04_123315_add_transaction_id_to_payments_table.php",
+        "database/migrations/2021_12_04_123415_add_type_to_payment_methods_table.php",
+        "database/migrations/2021_12_06_131201_update_crater_version_504.php",
+        "database/migrations/2021_12_09_054033_calculate_base_values_for_expenses.php",
+        "database/migrations/2021_12_09_062434_update_crater_version_505.php",
+        "database/migrations/2021_12_09_065718_drop_unique_email_on_customers_table.php",
+        "database/migrations/2021_12_10_121739_update_creater_version_506.php",
+        "database/migrations/2021_12_13_055813_calculate_base_amount_of_payments_table.php",
+        "database/migrations/2021_12_13_093701_add_fields_to_email_logs_table.php",
+        "database/migrations/2021_12_15_053223_create_modules_table.php",
+        "database/migrations/2021_12_21_102521_change_enable_portal_field_of_customers_table.php",
+        "database/migrations/2021_12_31_042453_add_type_to_tax_types_table.php",
+        "database/migrations/2022_01_05_101841_add_sales_tax_fields_to_invoices_table.php",
+        "database/migrations/2022_01_05_102538_add_sales_tax_fields_to_estimates_table.php",
+        "database/migrations/2022_01_05_103607_add_sales_tax_fields_to_recurring_invoices_table.php",
+        "database/migrations/2022_01_05_115423_update_crater_version_600.php",
+        "database/migrations/2022_01_06_103536_add_slug_to_companies.php",
+        "database/migrations/2022_01_12_132859_update_crater_version_601.php",
+        "database/migrations/2022_01_13_123829_update_crater_version_602.php",
+        "database/migrations/2022_02_15_113648_update_crater_version_603.php",
+        "database/migrations/2022_02_17_081723_update_crater_version_604.php",
+        "database/migrations/2022_02_23_130108_update_value_column_to_nullable_on_settings_table.php",
+        "database/migrations/2022_03_02_120210_add_overdue_to_invoices_table.php",
+        "database/migrations/2022_03_03_060121_crater_version_605.php",
+        "database/migrations/2022_03_03_063237_change_over_due_status_to_sent.php",
+        "database/migrations/2022_03_04_051438_calculate_base_values_for_invoice_items.php",
+        "database/migrations/2022_03_06_070829_update_crater_version_606.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "database/migrations",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Models"
+          },
+          "links": 73
+        }
+      ]
+    },
+    {
+      "about": [
+        "request",
+        "php",
+        "company",
+        "tax",
+        "discount"
+      ],
+      "across": [],
+      "files": [
+        "app/Http/Resources/AbilityCollection.php",
+        "app/Http/Resources/AbilityResource.php",
+        "app/Http/Resources/AddressCollection.php",
+        "app/Http/Resources/AddressResource.php",
+        "app/Http/Resources/CompanyCollection.php",
+        "app/Http/Resources/CompanyResource.php",
+        "app/Http/Resources/CountryCollection.php",
+        "app/Http/Resources/CountryResource.php",
+        "app/Http/Resources/CurrencyCollection.php",
+        "app/Http/Resources/CurrencyResource.php",
+        "app/Http/Resources/CustomFieldCollection.php",
+        "app/Http/Resources/CustomFieldResource.php",
+        "app/Http/Resources/CustomFieldValueCollection.php",
+        "app/Http/Resources/CustomFieldValueResource.php",
+        "app/Http/Resources/Customer/AddressCollection.php",
+        "app/Http/Resources/Customer/AddressResource.php",
+        "app/Http/Resources/Customer/CompanyResource.php",
+        "app/Http/Resources/Customer/CountryCollection.php",
+        "app/Http/Resources/Customer/CountryResource.php",
+        "app/Http/Resources/Customer/CurrencyCollection.php",
+        "app/Http/Resources/Customer/CurrencyResource.php",
+        "app/Http/Resources/Customer/CustomFieldCollection.php",
+        "app/Http/Resources/Customer/CustomFieldResource.php",
+        "app/Http/Resources/Customer/CustomFieldValueCollection.php",
+        "app/Http/Resources/Customer/CustomFieldValueResource.php",
+        "app/Http/Resources/Customer/CustomerCollection.php",
+        "app/Http/Resources/Customer/CustomerResource.php",
+        "app/Http/Resources/Customer/EstimateCollection.php",
+        "app/Http/Resources/Customer/EstimateItemCollection.php",
+        "app/Http/Resources/Customer/EstimateItemResource.php",
+        "app/Http/Resources/Customer/EstimateResource.php",
+        "app/Http/Resources/Customer/ExpenseCategoryCollection.php",
+        "app/Http/Resources/Customer/ExpenseCategoryResource.php",
+        "app/Http/Resources/Customer/ExpenseCollection.php",
+        "app/Http/Resources/Customer/ExpenseResource.php",
+        "app/Http/Resources/Customer/InvoiceCollection.php",
+        "app/Http/Resources/Customer/InvoiceItemCollection.php",
+        "app/Http/Resources/Customer/InvoiceItemResource.php",
+        "app/Http/Resources/Customer/InvoiceResource.php",
+        "app/Http/Resources/Customer/ItemCollection.php",
+        "app/Http/Resources/Customer/PaymentCollection.php",
+        "app/Http/Resources/Customer/PaymentMethodCollection.php",
+        "app/Http/Resources/Customer/PaymentMethodResource.php",
+        "app/Http/Resources/Customer/PaymentResource.php",
+        "app/Http/Resources/Customer/RecurringInvoiceCollection.php",
+        "app/Http/Resources/Customer/RecurringInvoiceResource.php",
+        "app/Http/Resources/Customer/TaxCollection.php",
+        "app/Http/Resources/Customer/TaxResource.php",
+        "app/Http/Resources/Customer/TaxTypeCollection.php",
+        "app/Http/Resources/Customer/TaxTypeResource.php",
+        "app/Http/Resources/Customer/TransactionCollection.php",
+        "app/Http/Resources/Customer/TransactionResource.php",
+        "app/Http/Resources/Customer/UserCollection.php",
+        "app/Http/Resources/Customer/UserResource.php",
+        "app/Http/Resources/CustomerCollection.php",
+        "app/Http/Resources/CustomerResource.php",
+        "app/Http/Resources/EstimateCollection.php",
+        "app/Http/Resources/EstimateItemCollection.php",
+        "app/Http/Resources/EstimateItemResource.php",
+        "app/Http/Resources/EstimateResource.php",
+        "app/Http/Resources/ExchangeRateLogCollection.php",
+        "app/Http/Resources/ExchangeRateLogResource.php",
+        "app/Http/Resources/ExchangeRateProviderCollection.php",
+        "app/Http/Resources/ExchangeRateProviderResource.php",
+        "app/Http/Resources/ExpenseCategoryCollection.php",
+        "app/Http/Resources/ExpenseCategoryResource.php",
+        "app/Http/Resources/ExpenseCollection.php",
+        "app/Http/Resources/ExpenseResource.php",
+        "app/Http/Resources/FileDiskCollection.php",
+        "app/Http/Resources/FileDiskResource.php",
+        "app/Http/Resources/InvoiceCollection.php",
+        "app/Http/Resources/InvoiceItemCollection.php",
+        "app/Http/Resources/InvoiceItemResource.php",
+        "app/Http/Resources/InvoiceResource.php",
+        "app/Http/Resources/ItemCollection.php",
+        "app/Http/Resources/ItemResource.php",
+        "app/Http/Resources/ModuleCollection.php",
+        "app/Http/Resources/ModuleResource.php",
+        "app/Http/Resources/NoteCollection.php",
+        "app/Http/Resources/NoteResource.php",
+        "app/Http/Resources/PaymentCollection.php",
+        "app/Http/Resources/PaymentMethodCollection.php",
+        "app/Http/Resources/PaymentMethodResource.php",
+        "app/Http/Resources/PaymentResource.php",
+        "app/Http/Resources/RecurringInvoiceCollection.php",
+        "app/Http/Resources/RecurringInvoiceResource.php",
+        "app/Http/Resources/RoleCollection.php",
+        "app/Http/Resources/RoleResource.php",
+        "app/Http/Resources/TaxCollection.php",
+        "app/Http/Resources/TaxResource.php",
+        "app/Http/Resources/TaxTypeCollection.php",
+        "app/Http/Resources/TaxTypeResource.php",
+        "app/Http/Resources/TransactionCollection.php",
+        "app/Http/Resources/TransactionResource.php",
+        "app/Http/Resources/UnitCollection.php",
+        "app/Http/Resources/UnitResource.php",
+        "app/Http/Resources/UserCollection.php",
+        "app/Http/Resources/UserResource.php"
+      ],
+      "flat": false,
+      "inside": 0.800000011920929,
+      "path": "app/Http/Resources",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Models"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "rounded",
+        "transition",
+        "gray",
+        "color",
+        "switch"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/components/base/BaseBadge.vue",
+        "resources/scripts/components/base/BaseBreadcrumb.vue",
+        "resources/scripts/components/base/BaseBreadcrumbItem.vue",
+        "resources/scripts/components/base/BaseButton.vue",
+        "resources/scripts/components/base/BaseCard.vue",
+        "resources/scripts/components/base/BaseCheckbox.vue",
+        "resources/scripts/components/base/BaseContentPlaceholders.vue",
+        "resources/scripts/components/base/BaseContentPlaceholdersBox.vue",
+        "resources/scripts/components/base/BaseContentPlaceholdersHeading.vue",
+        "resources/scripts/components/base/BaseContentPlaceholdersText.vue",
+        "resources/scripts/components/base/BaseCustomInput.vue",
+        "resources/scripts/components/base/BaseCustomTag.vue",
+        "resources/scripts/components/base/BaseCustomerAddressDisplay.vue",
+        "resources/scripts/components/base/BaseCustomerSelectInput.vue",
+        "resources/scripts/components/base/BaseCustomerSelectPopup.vue",
+        "resources/scripts/components/base/BaseDatePicker.vue",
+        "resources/scripts/components/base/BaseDescriptionList.vue",
+        "resources/scripts/components/base/BaseDescriptionListItem.vue",
+        "resources/scripts/components/base/BaseDialog.vue",
+        "resources/scripts/components/base/BaseDivider.vue",
+        "resources/scripts/components/base/BaseDropdown.vue",
+        "resources/scripts/components/base/BaseDropdownItem.vue",
+        "resources/scripts/components/base/BaseEmptyPlaceholder.vue",
+        "resources/scripts/components/base/BaseErrorAlert.vue",
+        "resources/scripts/components/base/BaseEstimateStatusBadge.vue",
+        "resources/scripts/components/base/BaseFileUploader.vue",
+        "resources/scripts/components/base/BaseFilterWrapper.vue",
+        "resources/scripts/components/base/BaseFormatMoney.vue",
+        "resources/scripts/components/base/BaseGlobalLoader.vue",
+        "resources/scripts/components/base/BaseHeading.vue",
+        "resources/scripts/components/base/BaseIcon.vue",
+        "resources/scripts/components/base/BaseInfoAlert.vue",
+        "resources/scripts/components/base/BaseInput.vue",
+        "resources/scripts/components/base/BaseInputGrid.vue",
+        "resources/scripts/components/base/BaseInputGroup.vue",
+        "resources/scripts/components/base/BaseInvoiceStatusBadge.vue",
+        "resources/scripts/components/base/BaseItemSelect.vue",
+        "resources/scripts/components/base/BaseLabel.vue",
+        "resources/scripts/components/base/BaseModal.vue",
+        "resources/scripts/components/base/BaseMoney.vue",
+        "resources/scripts/components/base/BaseNewBadge.vue",
+        "resources/scripts/components/base/BasePage.vue",
+        "resources/scripts/components/base/BasePageHeader.vue",
+        "resources/scripts/components/base/BasePaidStatusBadge.vue",
+        "resources/scripts/components/base/BaseRadio.vue",
+        "resources/scripts/components/base/BaseRating.vue",
+        "resources/scripts/components/base/BaseRecurringInvoiceStatusBadge.vue",
+        "resources/scripts/components/base/BaseScrollPane.vue",
+        "resources/scripts/components/base/BaseSelectAction.vue",
+        "resources/scripts/components/base/BaseSelectInput.vue",
+        "resources/scripts/components/base/BaseSettingCard.vue",
+        "resources/scripts/components/base/BaseSpinner.vue",
+        "resources/scripts/components/base/BaseSwitch.vue",
+        "resources/scripts/components/base/BaseSwitchSection.vue",
+        "resources/scripts/components/base/BaseTab.vue",
+        "resources/scripts/components/base/BaseTabGroup.vue",
+        "resources/scripts/components/base/BaseText.vue",
+        "resources/scripts/components/base/BaseTextarea.vue",
+        "resources/scripts/components/base/BaseTimePicker.vue",
+        "resources/scripts/components/base/BaseWizard.vue",
+        "resources/scripts/components/base/BaseWizardNavigation.vue",
+        "resources/scripts/components/base/BaseWizardStep.vue"
+      ],
+      "flat": true,
+      "inside": 0.07999999821186066,
+      "path": "resources/scripts/components/base",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/helpers"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "authorize",
+        "request",
+        "php",
+        "header",
+        "expense"
+      ],
+      "across": [],
+      "files": [
+        "app/Http/Requests/AvatarRequest.php",
+        "app/Http/Requests/BulkExchangeRateRequest.php",
+        "app/Http/Requests/CompaniesRequest.php",
+        "app/Http/Requests/CompanyLogoRequest.php",
+        "app/Http/Requests/CompanyRequest.php",
+        "app/Http/Requests/CompanySettingRequest.php",
+        "app/Http/Requests/CustomFieldRequest.php",
+        "app/Http/Requests/Customer/CustomerLoginRequest.php",
+        "app/Http/Requests/Customer/CustomerProfileRequest.php",
+        "app/Http/Requests/CustomerEstimateStatusRequest.php",
+        "app/Http/Requests/CustomerRequest.php",
+        "app/Http/Requests/DatabaseEnvironmentRequest.php",
+        "app/Http/Requests/DeleteCustomersRequest.php",
+        "app/Http/Requests/DeleteEstimatesRequest.php",
+        "app/Http/Requests/DeleteExpensesRequest.php",
+        "app/Http/Requests/DeleteInvoiceRequest.php",
+        "app/Http/Requests/DeleteItemsRequest.php",
+        "app/Http/Requests/DeletePaymentsRequest.php",
+        "app/Http/Requests/DeleteUserRequest.php",
+        "app/Http/Requests/DiskEnvironmentRequest.php",
+        "app/Http/Requests/DomainEnvironmentRequest.php",
+        "app/Http/Requests/EstimatesRequest.php",
+        "app/Http/Requests/ExchangeRateLogRequest.php",
+        "app/Http/Requests/ExchangeRateProviderRequest.php",
+        "app/Http/Requests/ExpenseCategoryRequest.php",
+        "app/Http/Requests/ExpenseRequest.php",
+        "app/Http/Requests/GetSettingRequest.php",
+        "app/Http/Requests/GetSettingsRequest.php",
+        "app/Http/Requests/InvoicesRequest.php",
+        "app/Http/Requests/ItemsRequest.php",
+        "app/Http/Requests/LoginRequest.php",
+        "app/Http/Requests/MailEnvironmentRequest.php",
+        "app/Http/Requests/NotesRequest.php",
+        "app/Http/Requests/PaymentMethodRequest.php",
+        "app/Http/Requests/PaymentRequest.php",
+        "app/Http/Requests/ProfileRequest.php",
+        "app/Http/Requests/RecurringInvoiceRequest.php",
+        "app/Http/Requests/Request.php",
+        "app/Http/Requests/RoleRequest.php",
+        "app/Http/Requests/SendEstimatesRequest.php",
+        "app/Http/Requests/SendInvoiceRequest.php",
+        "app/Http/Requests/SendPaymentRequest.php",
+        "app/Http/Requests/SettingKeyRequest.php",
+        "app/Http/Requests/SettingRequest.php",
+        "app/Http/Requests/TaxTypeRequest.php",
+        "app/Http/Requests/UnitRequest.php",
+        "app/Http/Requests/UnzipUpdateRequest.php",
+        "app/Http/Requests/UpdateSettingsRequest.php",
+        "app/Http/Requests/UploadExpenseReceiptRequest.php",
+        "app/Http/Requests/UploadModuleRequest.php",
+        "app/Http/Requests/UserRequest.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app/Http/Requests",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Models"
+          },
+          "links": 19
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Rules"
+          },
+          "links": 5
+        }
+      ]
+    },
+    {
+      "about": [
+        "pinia",
+        "window",
+        "response",
+        "post",
+        "message"
+      ],
+      "across": [
+        "resources/scripts/admin/stores",
+        "resources/scripts/customer/stores",
+        "resources/scripts/stores"
+      ],
+      "files": [
+        "resources/scripts/admin/stores/auth.js",
+        "resources/scripts/admin/stores/backup.js",
+        "resources/scripts/admin/stores/category.js",
+        "resources/scripts/admin/stores/company.js",
+        "resources/scripts/admin/stores/custom-field.js",
+        "resources/scripts/admin/stores/customer.js",
+        "resources/scripts/admin/stores/dashboard.js",
+        "resources/scripts/admin/stores/disk.js",
+        "resources/scripts/admin/stores/estimate.js",
+        "resources/scripts/admin/stores/exchange-rate.js",
+        "resources/scripts/admin/stores/expense.js",
+        "resources/scripts/admin/stores/global.js",
+        "resources/scripts/admin/stores/installation.js",
+        "resources/scripts/admin/stores/invoice.js",
+        "resources/scripts/admin/stores/item.js",
+        "resources/scripts/admin/stores/mail-driver.js",
+        "resources/scripts/admin/stores/module.js",
+        "resources/scripts/admin/stores/note.js",
+        "resources/scripts/admin/stores/payment.js",
+        "resources/scripts/admin/stores/recurring-invoice.js",
+        "resources/scripts/admin/stores/reset.js",
+        "resources/scripts/admin/stores/role.js",
+        "resources/scripts/admin/stores/tax-type.js",
+        "resources/scripts/admin/stores/user.js",
+        "resources/scripts/admin/stores/users.js",
+        "resources/scripts/customer/stores/auth.js",
+        "resources/scripts/customer/stores/customer.js",
+        "resources/scripts/customer/stores/dashboard.js",
+        "resources/scripts/customer/stores/estimate.js",
+        "resources/scripts/customer/stores/global.js",
+        "resources/scripts/customer/stores/invoice.js",
+        "resources/scripts/customer/stores/payment.js",
+        "resources/scripts/customer/stores/user.js",
+        "resources/scripts/stores/dialog.js",
+        "resources/scripts/stores/modal.js",
+        "resources/scripts/stores/notification.js"
+      ],
+      "flat": false,
+      "inside": 0.18000000715255737,
+      "path": "resources/scripts/admin/stores",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stub"
+          },
+          "links": 8
+        }
+      ]
+    },
+    {
+      "about": [
+        "php",
+        "company",
+        "request",
+        "paginate",
+        "header"
+      ],
+      "across": [],
+      "files": [
+        "app/Models/Address.php",
+        "app/Models/Company.php",
+        "app/Models/CompanySetting.php",
+        "app/Models/Country.php",
+        "app/Models/Currency.php",
+        "app/Models/CustomField.php",
+        "app/Models/CustomFieldValue.php",
+        "app/Models/Customer.php",
+        "app/Models/EmailLog.php",
+        "app/Models/Estimate.php",
+        "app/Models/EstimateItem.php",
+        "app/Models/ExchangeRateLog.php",
+        "app/Models/ExchangeRateProvider.php",
+        "app/Models/Expense.php",
+        "app/Models/ExpenseCategory.php",
+        "app/Models/FileDisk.php",
+        "app/Models/Invoice.php",
+        "app/Models/InvoiceItem.php",
+        "app/Models/Item.php",
+        "app/Models/Module.php",
+        "app/Models/Note.php",
+        "app/Models/Payment.php",
+        "app/Models/PaymentMethod.php",
+        "app/Models/RecurringInvoice.php",
+        "app/Models/Setting.php",
+        "app/Models/Tax.php",
+        "app/Models/TaxType.php",
+        "app/Models/Transaction.php",
+        "app/Models/Unit.php",
+        "app/Models/User.php",
+        "app/Models/UserSetting.php"
+      ],
+      "flat": false,
+      "inside": 0.23999999463558197,
+      "path": "app/Models",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Traits"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http/Requests"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Mail"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Jobs"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "php",
+        "path",
+        "storage",
+        "http",
+        "spatie"
+      ],
+      "across": [],
+      "files": [
+        "config/abilities.php",
+        "config/app.php",
+        "config/auth.php",
+        "config/backup.php",
+        "config/broadcasting.php",
+        "config/cache.php",
+        "config/compile.php",
+        "config/cors.php",
+        "config/crater.php",
+        "config/database.php",
+        "config/dompdf.php",
+        "config/filesystems.php",
+        "config/hashids.php",
+        "config/hashing.php",
+        "config/image.php",
+        "config/installer.php",
+        "config/logging.php",
+        "config/mail.php",
+        "config/media-library.php",
+        "config/modules.php",
+        "config/queue.php",
+        "config/sanctum.php",
+        "config/services.php",
+        "config/session.php",
+        "config/trustedproxy.php",
+        "config/view.php",
+        "config/vite.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "config",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Models"
+          },
+          "links": 28
+        }
+      ]
+    },
+    {
+      "about": [
+        "modal",
+        "form",
+        "touch",
+        "grid",
+        "click"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/admin/components/modal-components/BackupModal.vue",
+        "resources/scripts/admin/components/modal-components/CategoryModal.vue",
+        "resources/scripts/admin/components/modal-components/CompanyModal.vue",
+        "resources/scripts/admin/components/modal-components/CustomerModal.vue",
+        "resources/scripts/admin/components/modal-components/DeleteCompanyModal.vue",
+        "resources/scripts/admin/components/modal-components/ExchangeRateBulkUpdateModal.vue",
+        "resources/scripts/admin/components/modal-components/ExchangeRateProviderModal.vue",
+        "resources/scripts/admin/components/modal-components/FileDiskModal.vue",
+        "resources/scripts/admin/components/modal-components/ItemModal.vue",
+        "resources/scripts/admin/components/modal-components/ItemUnitModal.vue",
+        "resources/scripts/admin/components/modal-components/MailTestModal.vue",
+        "resources/scripts/admin/components/modal-components/NoteModal.vue",
+        "resources/scripts/admin/components/modal-components/PaymentModeModal.vue",
+        "resources/scripts/admin/components/modal-components/RolesModal.vue",
+        "resources/scripts/admin/components/modal-components/SelectTemplateModal.vue",
+        "resources/scripts/admin/components/modal-components/SendEstimateModal.vue",
+        "resources/scripts/admin/components/modal-components/SendInvoiceModal.vue",
+        "resources/scripts/admin/components/modal-components/SendPaymentModal.vue",
+        "resources/scripts/admin/components/modal-components/TaxTypeModal.vue",
+        "resources/scripts/admin/components/modal-components/TaxationAddressModal.vue",
+        "resources/scripts/admin/components/modal-components/custom-fields/CustomFieldModal.vue",
+        "resources/scripts/admin/components/modal-components/custom-fields/OptionsCreate.vue",
+        "resources/scripts/admin/components/modal-components/disks/DoSpacesDisk.vue",
+        "resources/scripts/admin/components/modal-components/disks/DropboxDisk.vue",
+        "resources/scripts/admin/components/modal-components/disks/LocalDisk.vue",
+        "resources/scripts/admin/components/modal-components/disks/S3Disk.vue"
+      ],
+      "flat": false,
+      "inside": 0.019999999552965164,
+      "path": "resources/scripts/admin/components/modal-components",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 62
+        }
+      ]
+    },
+    {
+      "about": [
+        "faker",
+        "company",
+        "php",
+        "price",
+        "email"
+      ],
+      "across": [],
+      "files": [
+        "database/factories/AddressFactory.php",
+        "database/factories/CompanyFactory.php",
+        "database/factories/CompanySettingFactory.php",
+        "database/factories/CustomFieldFactory.php",
+        "database/factories/CustomFieldValueFactory.php",
+        "database/factories/CustomerFactory.php",
+        "database/factories/EmailLogFactory.php",
+        "database/factories/EstimateFactory.php",
+        "database/factories/EstimateItemFactory.php",
+        "database/factories/ExchangeRateLogFactory.php",
+        "database/factories/ExchangeRateProviderFactory.php",
+        "database/factories/ExpenseCategoryFactory.php",
+        "database/factories/ExpenseFactory.php",
+        "database/factories/FileDiskFactory.php",
+        "database/factories/InvoiceFactory.php",
+        "database/factories/InvoiceItemFactory.php",
+        "database/factories/ItemFactory.php",
+        "database/factories/NoteFactory.php",
+        "database/factories/PaymentFactory.php",
+        "database/factories/PaymentMethodFactory.php",
+        "database/factories/RecurringInvoiceFactory.php",
+        "database/factories/TaxFactory.php",
+        "database/factories/TaxTypeFactory.php",
+        "database/factories/UnitFactory.php",
+        "database/factories/UserFactory.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "database/factories",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Models"
+          },
+          "links": 74
+        }
+      ]
+    },
+    {
+      "about": [
+        "policy",
+        "user",
+        "php",
+        "company",
+        "update"
+      ],
+      "across": [],
+      "files": [
+        "app/Policies/CompanyPolicy.php",
+        "app/Policies/CustomFieldPolicy.php",
+        "app/Policies/CustomerPolicy.php",
+        "app/Policies/DashboardPolicy.php",
+        "app/Policies/EstimatePolicy.php",
+        "app/Policies/ExchangeRateProviderPolicy.php",
+        "app/Policies/ExpenseCategoryPolicy.php",
+        "app/Policies/ExpensePolicy.php",
+        "app/Policies/InvoicePolicy.php",
+        "app/Policies/ItemPolicy.php",
+        "app/Policies/ModulesPolicy.php",
+        "app/Policies/NotePolicy.php",
+        "app/Policies/OwnerPolicy.php",
+        "app/Policies/PaymentMethodPolicy.php",
+        "app/Policies/PaymentPolicy.php",
+        "app/Policies/RecurringInvoicePolicy.php",
+        "app/Policies/ReportPolicy.php",
+        "app/Policies/RolePolicy.php",
+        "app/Policies/SettingsPolicy.php",
+        "app/Policies/TaxTypePolicy.php",
+        "app/Policies/UnitPolicy.php",
+        "app/Policies/UserPolicy.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app/Policies",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Models"
+          },
+          "links": 43
+        }
+      ]
+    },
+    {
+      "about": [
+        "style",
+        "header",
+        "width",
+        "heading",
+        "div"
+      ],
+      "across": [],
+      "files": [
+        "resources/views/app.blade.php",
+        "resources/views/app/pdf/estimate/estimate1.blade.php",
+        "resources/views/app/pdf/estimate/estimate2.blade.php",
+        "resources/views/app/pdf/estimate/estimate3.blade.php",
+        "resources/views/app/pdf/estimate/partials/table.blade.php",
+        "resources/views/app/pdf/invoice/invoice1.blade.php",
+        "resources/views/app/pdf/invoice/invoice2.blade.php",
+        "resources/views/app/pdf/invoice/invoice3.blade.php",
+        "resources/views/app/pdf/invoice/partials/table.blade.php",
+        "resources/views/app/pdf/locale/th.blade.php",
+        "resources/views/app/pdf/payment/payment.blade.php",
+        "resources/views/app/pdf/reports/expenses.blade.php",
+        "resources/views/app/pdf/reports/profit-loss.blade.php",
+        "resources/views/app/pdf/reports/sales-customers.blade.php",
+        "resources/views/app/pdf/reports/sales-items.blade.php",
+        "resources/views/app/pdf/reports/tax-summary.blade.php",
+        "resources/views/emails/send/estimate.blade.php",
+        "resources/views/emails/send/invoice.blade.php",
+        "resources/views/emails/send/payment.blade.php",
+        "resources/views/emails/test.blade.php",
+        "resources/views/emails/viewed/estimate.blade.php",
+        "resources/views/emails/viewed/invoice.blade.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "resources/views",
+      "uses": []
+    },
+    {
+      "about": [
+        "dep",
+        "select",
+        "searchable",
+        "blur",
+        "multiselect"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/components/base-select/BaseMultiselect.d.ts",
+        "resources/scripts/components/base-select/BaseMultiselect.vue",
+        "resources/scripts/components/base-select/composables/useClasses.js",
+        "resources/scripts/components/base-select/composables/useData.js",
+        "resources/scripts/components/base-select/composables/useDropdown.js",
+        "resources/scripts/components/base-select/composables/useKeyboard.js",
+        "resources/scripts/components/base-select/composables/useMultiselect.js",
+        "resources/scripts/components/base-select/composables/useOptions.js",
+        "resources/scripts/components/base-select/composables/usePointer.js",
+        "resources/scripts/components/base-select/composables/usePointerAction.js",
+        "resources/scripts/components/base-select/composables/useSearch.js",
+        "resources/scripts/components/base-select/composables/useValue.js",
+        "resources/scripts/components/base-select/index.d.ts",
+        "resources/scripts/components/base-select/utils/arraysEqual.js",
+        "resources/scripts/components/base-select/utils/isNullish.js",
+        "resources/scripts/components/base-select/utils/isObject.js",
+        "resources/scripts/components/base-select/utils/normalize.js"
+      ],
+      "flat": false,
+      "inside": 0.9399999976158142,
+      "path": "resources/scripts/components/base-select",
+      "uses": []
+    },
+    {
+      "about": [
+        "request",
+        "php",
+        "redirect",
+        "storage",
+        "json"
+      ],
+      "across": [],
+      "files": [
+        "app/Http/Middleware/AdminMiddleware.php",
+        "app/Http/Middleware/Authenticate.php",
+        "app/Http/Middleware/CompanyMiddleware.php",
+        "app/Http/Middleware/ConfigMiddleware.php",
+        "app/Http/Middleware/CronJobMiddleware.php",
+        "app/Http/Middleware/CustomerPortalMiddleware.php",
+        "app/Http/Middleware/EncryptCookies.php",
+        "app/Http/Middleware/InstallationMiddleware.php",
+        "app/Http/Middleware/PdfMiddleware.php",
+        "app/Http/Middleware/RedirectIfAuthenticated.php",
+        "app/Http/Middleware/RedirectIfInstalled.php",
+        "app/Http/Middleware/RedirectIfUnauthorized.php",
+        "app/Http/Middleware/ScopeBouncer.php",
+        "app/Http/Middleware/TrimStrings.php",
+        "app/Http/Middleware/TrustProxies.php",
+        "app/Http/Middleware/VerifyCsrfToken.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app/Http/Middleware",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Models"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Providers"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "change",
+        "message",
+        "form",
+        "touch",
+        "button"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/admin/views/installation/Installation.vue",
+        "resources/scripts/admin/views/installation/Step1RequirementsCheck.vue",
+        "resources/scripts/admin/views/installation/Step2PermissionCheck.vue",
+        "resources/scripts/admin/views/installation/Step3DatabaseConfig.vue",
+        "resources/scripts/admin/views/installation/Step4VerifyDomain.vue",
+        "resources/scripts/admin/views/installation/Step5EmailConfig.vue",
+        "resources/scripts/admin/views/installation/Step6AccountSettings.vue",
+        "resources/scripts/admin/views/installation/Step7CompanyInfo.vue",
+        "resources/scripts/admin/views/installation/Step8CompanyPreferences.vue",
+        "resources/scripts/admin/views/installation/database/MysqlDatabase.vue",
+        "resources/scripts/admin/views/installation/database/PgsqlDatabase.vue",
+        "resources/scripts/admin/views/installation/database/SqliteDatabase.vue",
+        "resources/scripts/admin/views/installation/mail-driver/BasicMailDriver.vue",
+        "resources/scripts/admin/views/installation/mail-driver/MailgunMailDriver.vue",
+        "resources/scripts/admin/views/installation/mail-driver/SesMailDriver.vue",
+        "resources/scripts/admin/views/installation/mail-driver/SmtpMailDriver.vue"
+      ],
+      "flat": false,
+      "inside": 0.41999998688697815,
+      "path": "resources/scripts/admin/views/installation",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 21
+        }
+      ]
+    },
+    {
+      "about": [
+        "card",
+        "button",
+        "icon",
+        "modal",
+        "click"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/admin/views/settings/AccountSetting.vue",
+        "resources/scripts/admin/views/settings/BackupSetting.vue",
+        "resources/scripts/admin/views/settings/CompanyInfoSettings.vue",
+        "resources/scripts/admin/views/settings/CustomFieldsSetting.vue",
+        "resources/scripts/admin/views/settings/ExchangeRateProviderSetting.vue",
+        "resources/scripts/admin/views/settings/ExpenseCategorySetting.vue",
+        "resources/scripts/admin/views/settings/FileDiskSetting.vue",
+        "resources/scripts/admin/views/settings/MailConfigSetting.vue",
+        "resources/scripts/admin/views/settings/NotesSetting.vue",
+        "resources/scripts/admin/views/settings/NotificationsSetting.vue",
+        "resources/scripts/admin/views/settings/PaymentsModeSetting.vue",
+        "resources/scripts/admin/views/settings/PreferencesSetting.vue",
+        "resources/scripts/admin/views/settings/RolesSettings.vue",
+        "resources/scripts/admin/views/settings/SettingsIndex.vue",
+        "resources/scripts/admin/views/settings/TaxTypesSetting.vue",
+        "resources/scripts/admin/views/settings/UpdateAppSetting.vue"
+      ],
+      "flat": true,
+      "inside": 0.0,
+      "path": "resources/scripts/admin/views/settings",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 41
+        }
+      ]
+    },
+    {
+      "about": [
+        "selected",
+        "message",
+        "update",
+        "company",
+        "form"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/admin/views/settings/customization/CustomizationSetting.vue",
+        "resources/scripts/admin/views/settings/customization/NumberCustomizer.vue",
+        "resources/scripts/admin/views/settings/customization/estimates/EstimatesTab.vue",
+        "resources/scripts/admin/views/settings/customization/estimates/EstimatesTabConvertEstimate.vue",
+        "resources/scripts/admin/views/settings/customization/estimates/EstimatesTabDefaultFormats.vue",
+        "resources/scripts/admin/views/settings/customization/estimates/EstimatesTabEstimateNumber.vue",
+        "resources/scripts/admin/views/settings/customization/estimates/EstimatesTabExpiryDate.vue",
+        "resources/scripts/admin/views/settings/customization/invoices/InvoicesTab.vue",
+        "resources/scripts/admin/views/settings/customization/invoices/InvoicesTabDefaultFormats.vue",
+        "resources/scripts/admin/views/settings/customization/invoices/InvoicesTabDueDate.vue",
+        "resources/scripts/admin/views/settings/customization/invoices/InvoicesTabInvoiceNumber.vue",
+        "resources/scripts/admin/views/settings/customization/invoices/InvoicesTabRetrospective.vue",
+        "resources/scripts/admin/views/settings/customization/items/ItemsTab.vue",
+        "resources/scripts/admin/views/settings/customization/payments/PaymentsTab.vue",
+        "resources/scripts/admin/views/settings/customization/payments/PaymentsTabDefaultFormats.vue",
+        "resources/scripts/admin/views/settings/customization/payments/PaymentsTabPaymentNumber.vue"
+      ],
+      "flat": false,
+      "inside": 0.47999998927116394,
+      "path": "resources/scripts/admin/views/settings/customization",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 14
+        }
+      ]
+    },
+    {
+      "about": [
+        "svg",
+        "width",
+        "path",
+        "height",
+        "color"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/components/icons/DragIcon.vue",
+        "resources/scripts/components/icons/LoadingIcon.vue",
+        "resources/scripts/components/icons/MainLogo.vue",
+        "resources/scripts/components/icons/SaveIcon.vue",
+        "resources/scripts/components/icons/SpinnerIcon.vue",
+        "resources/scripts/components/icons/dashboard/CustomerIcon.vue",
+        "resources/scripts/components/icons/dashboard/DollarIcon.vue",
+        "resources/scripts/components/icons/dashboard/EstimateIcon.vue",
+        "resources/scripts/components/icons/dashboard/InvoiceIcon.vue",
+        "resources/scripts/components/icons/dashboard/PaymentIcon.vue",
+        "resources/scripts/components/icons/empty/AstronautIcon.vue",
+        "resources/scripts/components/icons/empty/CapsuleIcon.vue",
+        "resources/scripts/components/icons/empty/MoonwalkerIcon.vue",
+        "resources/scripts/components/icons/empty/ObservatoryIcon.vue",
+        "resources/scripts/components/icons/empty/SatelliteIcon.vue",
+        "resources/scripts/components/icons/empty/UFOIcon.vue"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "resources/scripts/components/icons",
+      "uses": []
+    },
+    {
+      "about": [
+        "svg",
+        "path",
+        "alignment",
+        "monospace",
+        "prose"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/components/base/base-editor/BaseEditor.vue",
+        "resources/scripts/components/base/base-editor/icons/BoldIcon.vue",
+        "resources/scripts/components/base/base-editor/icons/CodeBlockIcon.vue",
+        "resources/scripts/components/base/base-editor/icons/CodingIcon.vue",
+        "resources/scripts/components/base/base-editor/icons/ItalicIcon.vue",
+        "resources/scripts/components/base/base-editor/icons/ListIcon.vue",
+        "resources/scripts/components/base/base-editor/icons/ListUlIcon.vue",
+        "resources/scripts/components/base/base-editor/icons/MenuCenterIcon.vue",
+        "resources/scripts/components/base/base-editor/icons/ParagraphIcon.vue",
+        "resources/scripts/components/base/base-editor/icons/QuoteIcon.vue",
+        "resources/scripts/components/base/base-editor/icons/RedoIcon.vue",
+        "resources/scripts/components/base/base-editor/icons/StrikethroughIcon.vue",
+        "resources/scripts/components/base/base-editor/icons/UnderlineIcon.vue",
+        "resources/scripts/components/base/base-editor/icons/UndoIcon.vue",
+        "resources/scripts/components/base/base-editor/icons/index.js"
+      ],
+      "flat": false,
+      "inside": 0.9599999785423279,
+      "path": "resources/scripts/components/base/base-editor",
+      "uses": []
+    },
+    {
+      "about": [
+        "dialog",
+        "dropdown",
+        "activator",
+        "route",
+        "user"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/admin/components/dropdowns/CustomFieldIndexDropdown.vue",
+        "resources/scripts/admin/components/dropdowns/CustomerIndexDropdown.vue",
+        "resources/scripts/admin/components/dropdowns/EstimateIndexDropdown.vue",
+        "resources/scripts/admin/components/dropdowns/ExpenseCategoryIndexDropdown.vue",
+        "resources/scripts/admin/components/dropdowns/ExpenseIndexDropdown.vue",
+        "resources/scripts/admin/components/dropdowns/InvoiceIndexDropdown.vue",
+        "resources/scripts/admin/components/dropdowns/ItemIndexDropdown.vue",
+        "resources/scripts/admin/components/dropdowns/NoteIndexDropdown.vue",
+        "resources/scripts/admin/components/dropdowns/PaymentIndexDropdown.vue",
+        "resources/scripts/admin/components/dropdowns/PaymentModeIndexDropdown.vue",
+        "resources/scripts/admin/components/dropdowns/RecurringInvoiceIndexDropdown.vue",
+        "resources/scripts/admin/components/dropdowns/RoleIndexDropdown.vue",
+        "resources/scripts/admin/components/dropdowns/TaxTypeIndexDropdown.vue",
+        "resources/scripts/admin/components/dropdowns/UserIndexDropdown.vue"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "resources/scripts/admin/components/dropdowns",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 48
+        }
+      ]
+    },
+    {
+      "about": [
+        "tax",
+        "discount",
+        "note",
+        "address",
+        "invoice"
+      ],
+      "across": [
+        "resources/scripts/admin/stub",
+        "resources/scripts/customer/stubs"
+      ],
+      "files": [
+        "resources/scripts/admin/stub/abilities.js",
+        "resources/scripts/admin/stub/address.js",
+        "resources/scripts/admin/stub/custom-field.js",
+        "resources/scripts/admin/stub/customer.js",
+        "resources/scripts/admin/stub/estimate-item.js",
+        "resources/scripts/admin/stub/estimate.js",
+        "resources/scripts/admin/stub/expense.js",
+        "resources/scripts/admin/stub/invoice-item.js",
+        "resources/scripts/admin/stub/invoice.js",
+        "resources/scripts/admin/stub/payment.js",
+        "resources/scripts/admin/stub/recurring-invoice-item.js",
+        "resources/scripts/admin/stub/recurring-invoice.js",
+        "resources/scripts/admin/stub/tax.js",
+        "resources/scripts/customer/stubs/address.js"
+      ],
+      "flat": false,
+      "inside": 0.4300000071525574,
+      "path": "resources/scripts/admin/stub",
+      "uses": []
+    },
+    {
+      "about": [
+        "div",
+        "rounded",
+        "dashboard",
+        "money",
+        "amount"
+      ],
+      "across": [
+        "resources/scripts/admin/views/dashboard",
+        "resources/scripts/customer/views/dashboard"
+      ],
+      "files": [
+        "resources/scripts/admin/views/dashboard/Dashboard.vue",
+        "resources/scripts/admin/views/dashboard/DashboardChart.vue",
+        "resources/scripts/admin/views/dashboard/DashboardChartPlaceholder.vue",
+        "resources/scripts/admin/views/dashboard/DashboardStats.vue",
+        "resources/scripts/admin/views/dashboard/DashboardStatsItem.vue",
+        "resources/scripts/admin/views/dashboard/DashboardStatsPlaceholder.vue",
+        "resources/scripts/admin/views/dashboard/DashboardStatsSmPlaceholder.vue",
+        "resources/scripts/admin/views/dashboard/DashboardTable.vue",
+        "resources/scripts/customer/views/dashboard/Dashboard.vue",
+        "resources/scripts/customer/views/dashboard/DashboardStats.vue",
+        "resources/scripts/customer/views/dashboard/DashboardStatsItem.vue",
+        "resources/scripts/customer/views/dashboard/DashboardStatsPlaceholder.vue",
+        "resources/scripts/customer/views/dashboard/DashboardStatsSmPlaceholder.vue",
+        "resources/scripts/customer/views/dashboard/DashboardTable.vue"
+      ],
+      "flat": false,
+      "inside": 0.8299999833106995,
+      "path": "resources/scripts/admin/views/dashboard",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "picker",
+        "textarea",
+        "switch"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/admin/components/custom-fields/types/DateTimeType.vue",
+        "resources/scripts/admin/components/custom-fields/types/DateType.vue",
+        "resources/scripts/admin/components/custom-fields/types/DropdownType.vue",
+        "resources/scripts/admin/components/custom-fields/types/InputType.vue",
+        "resources/scripts/admin/components/custom-fields/types/NumberType.vue",
+        "resources/scripts/admin/components/custom-fields/types/PhoneType.vue",
+        "resources/scripts/admin/components/custom-fields/types/SwitchType.vue",
+        "resources/scripts/admin/components/custom-fields/types/TextAreaType.vue",
+        "resources/scripts/admin/components/custom-fields/types/TimeType.vue",
+        "resources/scripts/admin/components/custom-fields/types/UrlType.vue"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "resources/scripts/admin/components/custom-fields/types",
+      "uses": []
+    },
+    {
+      "about": [
+        "icon",
+        "tax",
+        "click",
+        "selected",
+        "modal"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/admin/components/estimate-invoice-common/CreateItemRow.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/CreateItemRowTax.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/CreateItems.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/CreateNotesField.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/CreateTotal.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/CreateTotalTaxes.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/ExchangeRateConverter.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/SalesTax.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/SelectTaxPopup.vue",
+        "resources/scripts/admin/components/estimate-invoice-common/SelectTemplateButton.vue"
+      ],
+      "flat": false,
+      "inside": 0.23999999463558197,
+      "path": "resources/scripts/admin/components/estimate-invoice-common",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 12
+        }
+      ]
+    },
+    {
+      "about": [
+        "php",
+        "migration",
+        "foreign",
+        "database",
+        "file"
+      ],
+      "across": [],
+      "files": [
+        "app/Listeners/Updates/Listener.php",
+        "app/Listeners/Updates/v1/Version110.php",
+        "app/Listeners/Updates/v2/Version200.php",
+        "app/Listeners/Updates/v2/Version201.php",
+        "app/Listeners/Updates/v2/Version202.php",
+        "app/Listeners/Updates/v2/Version210.php",
+        "app/Listeners/Updates/v3/Version300.php",
+        "app/Listeners/Updates/v3/Version310.php",
+        "app/Listeners/Updates/v3/Version311.php"
+      ],
+      "flat": false,
+      "inside": 0.20000000298023224,
+      "path": "app/Listeners",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Models"
+          },
+          "links": 17
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Events"
+          },
+          "links": 7
+        }
+      ]
+    },
+    {
+      "about": [
+        "php",
+        "url",
+        "path",
+        "file",
+        "storage"
+      ],
+      "across": [],
+      "files": [
+        "app/Space/DateFormatter.php",
+        "app/Space/EnvironmentManager.php",
+        "app/Space/FilePermissionChecker.php",
+        "app/Space/ModuleInstaller.php",
+        "app/Space/RequirementsChecker.php",
+        "app/Space/SiteApi.php",
+        "app/Space/TimeZones.php",
+        "app/Space/Updater.php",
+        "app/Space/helpers.php"
+      ],
+      "flat": false,
+      "inside": 0.07000000029802322,
+      "path": "app/Space",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Models"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http/Requests"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Events"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http/Resources"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "uri",
+        "server",
+        "file",
+        "path",
+        "http"
+      ],
+      "across": [],
+      "files": [
+        "_ide_helper.php",
+        "crowdin.yml",
+        "docker-compose.yml",
+        "postcss.config.js",
+        "server.php",
+        "tailwind.config.js",
+        "vite.config.ts"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "",
+      "uses": []
+    },
+    {
+      "about": [
+        "php",
+        "path",
+        "disk",
+        "module",
+        "file"
+      ],
+      "across": [],
+      "files": [
+        "app/Console/Commands/CheckEstimateStatus.php",
+        "app/Console/Commands/CheckInvoiceStatus.php",
+        "app/Console/Commands/CreateTemplateCommand.php",
+        "app/Console/Commands/InstallModuleCommand.php",
+        "app/Console/Commands/ResetApp.php",
+        "app/Console/Commands/UpdateCommand.php",
+        "app/Console/Kernel.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app/Console",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Models"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Space"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "php",
+        "storage",
+        "disk",
+        "silber",
+        "broadcast"
+      ],
+      "across": [],
+      "files": [
+        "app/Providers/AppServiceProvider.php",
+        "app/Providers/AuthServiceProvider.php",
+        "app/Providers/BroadcastServiceProvider.php",
+        "app/Providers/DropboxServiceProvider.php",
+        "app/Providers/EventServiceProvider.php",
+        "app/Providers/RouteServiceProvider.php",
+        "app/Providers/ViewServiceProvider.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app/Providers",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Policies"
+          },
+          "links": 15
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Listeners"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Events"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "customer",
+        "icon",
+        "page",
+        "selected",
+        "response"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/admin/views/customers/Create.vue",
+        "resources/scripts/admin/views/customers/Index.vue",
+        "resources/scripts/admin/views/customers/View.vue",
+        "resources/scripts/admin/views/customers/partials/CustomerChart.vue",
+        "resources/scripts/admin/views/customers/partials/CustomerChartPlaceholder.vue",
+        "resources/scripts/admin/views/customers/partials/CustomerInfo.vue",
+        "resources/scripts/admin/views/customers/partials/CustomerViewSidebar.vue"
+      ],
+      "flat": false,
+      "inside": 0.4000000059604645,
+      "path": "resources/scripts/admin/views/customers",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 6
+        }
+      ]
+    },
+    {
+      "about": [
+        "recurring",
+        "invoice",
+        "router",
+        "frequency",
+        "update"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/admin/views/recurring-invoices/Index.vue",
+        "resources/scripts/admin/views/recurring-invoices/View.vue",
+        "resources/scripts/admin/views/recurring-invoices/create/RecurringInvoiceCreate.vue",
+        "resources/scripts/admin/views/recurring-invoices/create/RecurringInvoiceCreateBasicFields.vue",
+        "resources/scripts/admin/views/recurring-invoices/partials/Invoices.vue",
+        "resources/scripts/admin/views/recurring-invoices/partials/RecurringInvoiceInfo.vue",
+        "resources/scripts/admin/views/recurring-invoices/partials/RecurringInvoiceViewSidebar.vue"
+      ],
+      "flat": false,
+      "inside": 0.11999999731779099,
+      "path": "resources/scripts/admin/views/recurring-invoices",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 15
+        }
+      ]
+    },
+    {
+      "about": [
+        "mail",
+        "subject",
+        "php",
+        "log",
+        "connection"
+      ],
+      "across": [],
+      "files": [
+        "app/Mail/EstimateViewedMail.php",
+        "app/Mail/InvoiceViewedMail.php",
+        "app/Mail/SendEstimateMail.php",
+        "app/Mail/SendInvoiceMail.php",
+        "app/Mail/SendPaymentMail.php",
+        "app/Mail/TestMail.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app/Mail",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Models"
+          },
+          "links": 6
+        }
+      ]
+    },
+    {
+      "about": [
+        "touch",
+        "form",
+        "router",
+        "password",
+        "button"
+      ],
+      "across": [
+        "resources/scripts/admin/views/auth",
+        "resources/scripts/customer/views/auth"
+      ],
+      "files": [
+        "resources/scripts/admin/views/auth/ForgotPassword.vue",
+        "resources/scripts/admin/views/auth/Login.vue",
+        "resources/scripts/admin/views/auth/ResetPassword.vue",
+        "resources/scripts/customer/views/auth/ForgotPassword.vue",
+        "resources/scripts/customer/views/auth/Login.vue",
+        "resources/scripts/customer/views/auth/ResetPassword.vue"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "resources/scripts/admin/views/auth",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "rounded",
+        "gray",
+        "flex",
+        "price",
+        "opacity"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/admin/views/modules/Index.vue",
+        "resources/scripts/admin/views/modules/View.vue",
+        "resources/scripts/admin/views/modules/partials/ModuleCard.vue",
+        "resources/scripts/admin/views/modules/partials/ModuleCardPlaceholder.vue",
+        "resources/scripts/admin/views/modules/partials/ModulePlaceholder.vue",
+        "resources/scripts/admin/views/modules/partials/RecentModuleCard.vue"
+      ],
+      "flat": false,
+      "inside": 0.5,
+      "path": "resources/scripts/admin/views/modules",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 4
+        }
+      ]
+    },
+    {
+      "about": [
+        "message",
+        "php",
+        "disk",
+        "fileinfo",
+        "finfo"
+      ],
+      "across": [],
+      "files": [
+        "app/Rules/Backup/BackupDisk.php",
+        "app/Rules/Backup/FilesystemDisks.php",
+        "app/Rules/Backup/PathToZip.php",
+        "app/Rules/Base64Mime.php",
+        "app/Rules/RelationNotExist.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app/Rules",
+      "uses": []
+    },
+    {
+      "about": [
+        "seeder",
+        "php",
+        "user",
+        "country",
+        "connection"
+      ],
+      "across": [],
+      "files": [
+        "database/seeders/CountriesTableSeeder.php",
+        "database/seeders/CurrenciesTableSeeder.php",
+        "database/seeders/DatabaseSeeder.php",
+        "database/seeders/DemoSeeder.php",
+        "database/seeders/UsersTableSeeder.php"
+      ],
+      "flat": false,
+      "inside": 0.30000001192092896,
+      "path": "database/seeders",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Models"
+          },
+          "links": 7
+        }
+      ]
+    },
+    {
+      "about": [
+        "pinia",
+        "window",
+        "router",
+        "vuelidate",
+        "editor"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/App.vue",
+        "resources/scripts/Crater.js",
+        "resources/scripts/global-components.js",
+        "resources/scripts/main.js",
+        "resources/scripts/shims-vue.d.ts"
+      ],
+      "flat": true,
+      "inside": 0.28999999165534973,
+      "path": "resources/scripts",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/components/base-select"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/components/base/base-editor"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/components/base/base-table"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "payment",
+        "amount",
+        "page",
+        "header",
+        "response"
+      ],
+      "across": [
+        "resources/scripts/admin/views/payments",
+        "resources/scripts/customer/views/payments"
+      ],
+      "files": [
+        "resources/scripts/admin/views/payments/Create.vue",
+        "resources/scripts/admin/views/payments/Index.vue",
+        "resources/scripts/admin/views/payments/View.vue",
+        "resources/scripts/customer/views/payments/Index.vue",
+        "resources/scripts/customer/views/payments/View.vue"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "resources/scripts/admin/views/payments",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 9
+        }
+      ]
+    },
+    {
+      "about": [
+        "download",
+        "click",
+        "nowrap",
+        "screen",
+        "button"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/admin/views/reports/ExpensesReport.vue",
+        "resources/scripts/admin/views/reports/ProfitLossReport.vue",
+        "resources/scripts/admin/views/reports/SalesReports.vue",
+        "resources/scripts/admin/views/reports/TaxReport.vue",
+        "resources/scripts/admin/views/reports/layout/Index.vue"
+      ],
+      "flat": false,
+      "inside": 0.5,
+      "path": "resources/scripts/admin/views/reports",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 4
+        }
+      ]
+    },
+    {
+      "about": [
+        "sortable",
+        "pagination",
+        "order",
+        "rounded",
+        "white"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/components/base/base-table/BaseTable.vue",
+        "resources/scripts/components/base/base-table/BaseTablePagination.vue",
+        "resources/scripts/components/base/base-table/Column.js",
+        "resources/scripts/components/base/base-table/Row.js",
+        "resources/scripts/components/base/base-table/helpers.js"
+      ],
+      "flat": false,
+      "inside": 0.8299999833106995,
+      "path": "resources/scripts/components/base/base-table",
+      "uses": []
+    },
+    {
+      "about": [
+        "gray",
+        "flex",
+        "router",
+        "logo",
+        "white"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/customer/layouts/LayoutBasic.vue",
+        "resources/scripts/customer/layouts/LayoutLogin.vue",
+        "resources/scripts/customer/layouts/partials/TheSiteFooter.vue",
+        "resources/scripts/customer/layouts/partials/TheSiteHeader.vue",
+        "resources/scripts/customer/layouts/partials/TheSiteSidebar.vue"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "resources/scripts/customer/layouts",
+      "uses": []
+    },
+    {
+      "about": [
+        "module",
+        "php",
+        "update"
+      ],
+      "across": [],
+      "files": [
+        "app/Events/ModuleDisabledEvent.php",
+        "app/Events/ModuleEnabledEvent.php",
+        "app/Events/ModuleInstalledEvent.php",
+        "app/Events/UpdateFinished.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app/Events",
+      "uses": []
+    },
+    {
+      "about": [
+        "file",
+        "php",
+        "filename",
+        "filesystem",
+        "backup"
+      ],
+      "across": [],
+      "files": [
+        "app/Jobs/CreateBackupJob.php",
+        "app/Jobs/GenerateEstimatePdfJob.php",
+        "app/Jobs/GenerateInvoicePdfJob.php",
+        "app/Jobs/GeneratePaymentPdfJob.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app/Jobs",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Models"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "php",
+        "answer",
+        "slug",
+        "driver",
+        "url"
+      ],
+      "across": [],
+      "files": [
+        "app/Traits/ExchangeRateProvidersTrait.php",
+        "app/Traits/GeneratesMenuTrait.php",
+        "app/Traits/GeneratesPdfTrait.php",
+        "app/Traits/HasCustomFieldsTrait.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app/Traits",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Models"
+          },
+          "links": 4
+        }
+      ]
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "resources/lang/en/auth.php",
+        "resources/lang/en/pagination.php",
+        "resources/lang/en/passwords.php",
+        "resources/lang/en/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "resources/lang",
+      "uses": []
+    },
+    {
+      "about": [
+        "popup",
+        "customer",
+        "button",
+        "icon",
+        "message"
+      ],
+      "across": [
+        "resources/scripts/admin/views/estimates/create",
+        "resources/scripts/admin/views/invoices/create"
+      ],
+      "files": [
+        "resources/scripts/admin/views/estimates/create/EstimateCreate.vue",
+        "resources/scripts/admin/views/estimates/create/EstimateCreateBasicFields.vue",
+        "resources/scripts/admin/views/invoices/create/InvoiceCreate.vue",
+        "resources/scripts/admin/views/invoices/create/InvoiceCreateBasicFields.vue"
+      ],
+      "flat": false,
+      "inside": 0.25,
+      "path": "resources/scripts/admin/views/estimates/create",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 6
+        }
+      ]
+    },
+    {
+      "about": [
+        "deselect",
+        "mail",
+        "driver",
+        "email",
+        "grid"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/admin/views/settings/mail-driver/BasicMailDriver.vue",
+        "resources/scripts/admin/views/settings/mail-driver/MailgunMailDriver.vue",
+        "resources/scripts/admin/views/settings/mail-driver/SesMailDriver.vue",
+        "resources/scripts/admin/views/settings/mail-driver/SmtpMailDriver.vue"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "resources/scripts/admin/views/settings/mail-driver",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 4
+        }
+      ]
+    },
+    {
+      "about": [
+        "flex",
+        "router",
+        "route",
+        "customer",
+        "thumb"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/components/CompanySwitcher.vue",
+        "resources/scripts/components/GlobalSearchBar.vue",
+        "resources/scripts/components/InvoiceInformationCard.vue",
+        "resources/scripts/components/InvoicePublicPage.vue"
+      ],
+      "flat": true,
+      "inside": 0.25,
+      "path": "resources/scripts/components",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "svg",
+        "path",
+        "opacity",
+        "unit",
+        "height"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/components/svg/LoginBackground.vue",
+        "resources/scripts/components/svg/LoginBackgroundOverlay.vue",
+        "resources/scripts/components/svg/LoginBottomVector.vue",
+        "resources/scripts/components/svg/LoginPlanetCrater.vue"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "resources/scripts/components/svg",
+      "uses": []
+    },
+    {
+      "about": [
+        "stringify",
+        "toaster",
+        "logout",
+        "window",
+        "response"
+      ],
+      "across": [
+        "resources/scripts/customer/helpers",
+        "resources/scripts/helpers"
+      ],
+      "files": [
+        "resources/scripts/customer/helpers/error-handling.js",
+        "resources/scripts/helpers/error-handling.js",
+        "resources/scripts/helpers/use-popper.js",
+        "resources/scripts/helpers/utilities.js"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "resources/scripts/helpers",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "php",
+        "company",
+        "post",
+        "estimate",
+        "payment"
+      ],
+      "across": [],
+      "files": [
+        "routes/api.php",
+        "routes/channels.php",
+        "routes/console.php",
+        "routes/web.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "routes",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http/Controllers"
+          },
+          "links": 95
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Models"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "router",
+        "owner",
+        "heading",
+        "bootstrap",
+        "login"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/admin/layouts/LayoutBasic.vue",
+        "resources/scripts/admin/layouts/LayoutInstallation.vue",
+        "resources/scripts/admin/layouts/LayoutLogin.vue"
+      ],
+      "flat": true,
+      "inside": 0.0,
+      "path": "resources/scripts/admin/layouts",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/scripts/admin/stores"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "route",
+        "icon",
+        "card",
+        "style",
+        "form"
+      ],
+      "across": [],
+      "files": [
+        "resources/scripts/customer/views/settings/AddressInformation.vue",
+        "resources/scripts/customer/views/settings/CustomerSettings.vue",
+        "resources/scripts/customer/views/settings/SettingsIndex.vue"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "resources/scripts/customer/views/settings",
+      "uses": []
+    }
+  ],
+  "files": 1031,
+  "layers": [
+    {
+      "apart": [
+        "resources"
+      ],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "illuminate",
+              "spatie",
+              "path"
+            ],
+            "altitude": 23,
+            "files": 27,
+            "inside": 0.0,
+            "path": "config"
+          },
+          {
+            "about": [
+              "migration",
+              "database",
+              "blueprint"
+            ],
+            "altitude": 27,
+            "files": 154,
+            "inside": 0.019999999552965164,
+            "path": "database"
+          },
+          {
+            "about": [
+              "route",
+              "admin",
+              "post"
+            ],
+            "altitude": 36,
+            "files": 4,
+            "inside": 0.0,
+            "path": "routes"
+          }
+        ],
+        [
+          {
+            "about": [
+              "request",
+              "company",
+              "json"
+            ],
+            "altitude": 39,
+            "files": 413,
+            "inside": 0.75,
+            "path": "app"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "app",
+      "rows": [
+        [
+          {
+            "about": [
+              "console",
+              "schedule",
+              "kernel"
+            ],
+            "altitude": 29,
+            "files": 7,
+            "inside": 0.0,
+            "path": "app/Console"
+          },
+          {
+            "about": [
+              "path",
+              "media",
+              "folder"
+            ],
+            "altitude": 30,
+            "files": 1,
+            "inside": 0.0,
+            "path": "app/Generators"
+          },
+          {
+            "about": [
+              "http",
+              "request",
+              "authorize"
+            ],
+            "altitude": 39,
+            "files": 298,
+            "inside": 0.5199999809265137,
+            "path": "app/Http"
+          }
+        ],
+        [
+          {
+            "about": [
+              "file",
+              "payment",
+              "estimate"
+            ],
+            "altitude": 21,
+            "files": 4,
+            "inside": 0.0,
+            "path": "app/Jobs"
+          },
+          {
+            "about": [
+              "log",
+              "send",
+              "mailable"
+            ],
+            "altitude": 25,
+            "files": 6,
+            "inside": 0.0,
+            "path": "app/Mail"
+          },
+          {
+            "about": [
+              "policy",
+              "menu",
+              "dropbox"
+            ],
+            "altitude": 36,
+            "files": 7,
+            "inside": 0.0,
+            "path": "app/Providers"
+          },
+          {
+            "about": [
+              "disk",
+              "base64",
+              "mime"
+            ],
+            "altitude": 20,
+            "files": 5,
+            "inside": 0.0,
+            "path": "app/Rules"
+          },
+          {
+            "about": [
+              "directory",
+              "database",
+              "sqlite"
+            ],
+            "altitude": 22,
+            "files": 9,
+            "inside": 0.07000000029802322,
+            "path": "app/Space"
+          }
+        ],
+        [
+          {
+            "about": [
+              "blueprint",
+              "update",
+              "change"
+            ],
+            "altitude": 32,
+            "files": 9,
+            "inside": 0.20000000298023224,
+            "path": "app/Listeners"
+          },
+          {
+            "about": [
+              "user",
+              "bouncer",
+              "company"
+            ],
+            "altitude": 54,
+            "files": 22,
+            "inside": 0.0,
+            "path": "app/Policies"
+          }
+        ],
+        [
+          {
+            "about": [
+              "module",
+              "socket",
+              "dispatchable"
+            ],
+            "altitude": 28,
+            "files": 4,
+            "inside": 0.0,
+            "path": "app/Events"
+          },
+          {
+            "about": [
+              "invoice",
+              "tax",
+              "order"
+            ],
+            "altitude": 45,
+            "files": 31,
+            "inside": 0.23999999463558197,
+            "path": "app/Models"
+          }
+        ],
+        [
+          {
+            "about": [
+              "password",
+              "notifiable",
+              "link"
+            ],
+            "altitude": 25,
+            "files": 2,
+            "inside": 0.0,
+            "path": "app/Notifications"
+          },
+          {
+            "about": [
+              "serial",
+              "customer",
+              "style"
+            ],
+            "altitude": 34,
+            "files": 3,
+            "inside": 0.0,
+            "path": "app/Services"
+          },
+          {
+            "about": [
+              "address",
+              "url",
+              "response"
+            ],
+            "altitude": 28,
+            "files": 4,
+            "inside": 0.0,
+            "path": "app/Traits"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "resources/scripts",
+      "rows": [
+        [
+          {
+            "about": [
+              "path",
+              "flex",
+              "animation"
+            ],
+            "altitude": 16,
+            "files": 127,
+            "inside": 0.7300000190734863,
+            "path": "resources/scripts/components"
+          },
+          {
+            "about": [
+              "estimate",
+              "dashboard",
+              "payment"
+            ],
+            "altitude": 26,
+            "files": 36,
+            "inside": 0.36000001430511475,
+            "path": "resources/scripts/customer"
+          }
+        ],
+        [
+          {
+            "about": [
+              "tax",
+              "mail",
+              "disk"
+            ],
+            "altitude": 26,
+            "files": 217,
+            "inside": 0.6100000143051147,
+            "path": "resources/scripts/admin"
+          },
+          {
+            "about": [
+              "toaster",
+              "color",
+              "popper"
+            ],
+            "altitude": 18,
+            "files": 3,
+            "inside": 0.0,
+            "path": "resources/scripts/helpers"
+          },
+          {
+            "about": [
+              "route",
+              "router",
+              "user"
+            ],
+            "altitude": 31,
+            "files": 1,
+            "inside": 0.0,
+            "path": "resources/scripts/router"
+          }
+        ],
+        [
+          {
+            "about": [
+              "axios",
+              "header",
+              "company"
+            ],
+            "altitude": 24,
+            "files": 2,
+            "inside": 0.0,
+            "path": "resources/scripts/plugins"
+          },
+          {
+            "about": [
+              "dialog",
+              "modal",
+              "pinia"
+            ],
+            "altitude": 19,
+            "files": 3,
+            "inside": 0.0,
+            "path": "resources/scripts/stores"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "app/Http/Middleware"
+      ],
+      "path": "app/Http",
+      "rows": [
+        [
+          {
+            "about": [
+              "admin",
+              "response",
+              "invoice"
+            ],
+            "altitude": 36,
+            "files": 132,
+            "inside": 0.2800000011920929,
+            "path": "app/Http/Controllers"
+          }
+        ],
+        [
+          {
+            "about": [
+              "request",
+              "authorize",
+              "form"
+            ],
+            "altitude": 40,
+            "files": 51,
+            "inside": 0.0,
+            "path": "app/Http/Requests"
+          },
+          {
+            "about": [
+              "json",
+              "tax",
+              "customer"
+            ],
+            "altitude": 49,
+            "files": 98,
+            "inside": 0.800000011920929,
+            "path": "app/Http/Resources"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "resources/scripts/admin",
+      "rows": [
+        [
+          {
+            "about": [
+              "modal",
+              "disk",
+              "click"
+            ],
+            "altitude": 22,
+            "files": 66,
+            "inside": 0.05000000074505806,
+            "path": "resources/scripts/admin/components"
+          },
+          {
+            "about": [
+              "router",
+              "login",
+              "url"
+            ],
+            "altitude": 23,
+            "files": 5,
+            "inside": 0.0,
+            "path": "resources/scripts/admin/layouts"
+          },
+          {
+            "about": [
+              "tab",
+              "mail",
+              "scroll"
+            ],
+            "altitude": 25,
+            "files": 107,
+            "inside": 0.23999999463558197,
+            "path": "resources/scripts/admin/views"
+          }
+        ],
+        [
+          {
+            "about": [
+              "response",
+              "axios",
+              "message"
+            ],
+            "altitude": 38,
+            "files": 25,
+            "inside": 0.18000000715255737,
+            "path": "resources/scripts/admin/stores"
+          }
+        ],
+        [
+          {
+            "about": [
+              "stub",
+              "tax",
+              "discount"
+            ],
+            "altitude": 66,
+            "files": 13,
+            "inside": 0.4300000071525574,
+            "path": "resources/scripts/admin/stub"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 1633,
+  "name": "crater",
+  "schema": "lexis.audit/1"
+}

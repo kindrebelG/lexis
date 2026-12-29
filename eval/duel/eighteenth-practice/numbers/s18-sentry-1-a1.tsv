@@ -1,0 +1,106 @@
+1	reversed	src/sentry/db/pending_deletion.py
+2	reversed	src/sentry/models/group.py
+3	reversed	src/sentry/api/endpoints/chunk.py
+4	reversed	src/sentry/apidocs/examples/issue_examples.py
+5	reversed	src/sentry/utils/audit.py
+6	reversed	src/sentry/utils/email/message_builder.py
+7	reversed	src/sentry/organizations/services/organization/impl.py
+8	reversed	src/sentry/workflow_engine/models/detector.py
+9	reversed	src/sentry/shared_integrations/client/proxy.py
+10	reversed	src/sentry/utils/email/message_builder.py
+11	reversed	static/app/views/explore/queryParams/crossEvent.ts
+12	reversed	src/sentry/integrations/slack/webhooks/action.py
+13	reversed	src/sentry/models/project.py
+14	reversed	src/sentry/types/cell.py
+15	tangle	static/app/	static/gsApp/	static/app/index.tsx	static/app/views/navigation/useResetActiveNavigationGroup.tsx
+16	tangle	static/app/types/	static/app/views/	static/app/types/integrations.tsx	static/app/types/organization.tsx	static/app/types/overrides.tsx
+17	tangle	src/sentry/models/	src/sentry/api/	src/sentry/models/organizationavatarreplica.py	src/sentry/models/orgauthtoken.py	src/sentry/models/projectcodeowners.py
+18	tangle	src/sentry/utils/	src/sentry/integrations/	src/sentry/utils/github.py	src/sentry/utils/mockdata/core.py	src/sentry/utils/sentry_apps/webhooks.py
+19	tangle	src/sentry/models/	src/sentry/deletions/	src/sentry/models/authprovider.py	src/sentry/models/project.py
+20	tangle	static/gsApp/utils/	static/gsApp/views/	static/gsApp/utils/billing.tsx	static/gsApp/utils/trackGetsentryAnalytics.tsx
+21	tangle	static/app/utils/	static/app/views/	static/app/utils/analytics/alertsAnalyticsEvents.tsx	static/app/utils/analytics/conversationsAnalyticsEvents.tsx	static/app/utils/analytics/discoverAnalyticsEvents.tsx
+22	tangle	static/app/types/	static/app/components/	static/app/types/alerts.tsx	static/app/types/auth.tsx	static/app/types/event.tsx
+23	tangle	static/app/types/	static/app/utils/	static/app/types/group.tsx	static/app/types/organization.tsx	static/app/types/overrides.tsx
+24	tangle	src/sentry/auth/	src/sentry/api/	src/sentry/auth/access.py	src/sentry/auth/helper.py	src/sentry/auth/principal.py
+25	tangle	src/sentry/integrations/	src/sentry/middleware/	src/sentry/integrations/jira/views/base.py	src/sentry/integrations/middleware/hybrid_cloud/parser.py	src/sentry/integrations/slack/views/link_identity.py
+26	tangle	static/app/views/detectors/utils/	static/app/views/detectors/components/	static/app/views/detectors/utils/detectorLLMContext.tsx	static/app/views/detectors/utils/detectorTypeConfig.tsx
+27	tangle	src/sentry/utils/	src/sentry/api/	src/sentry/utils/committers.py	src/sentry/utils/pagination_factory.py	src/sentry/utils/setup_wizard.py
+28	tangle	src/sentry/seer/autofix/	src/sentry/seer/endpoints/	src/sentry/seer/autofix/coding_agent_handoffs.py	src/sentry/seer/autofix/pr_iteration/manual_trigger.py
+29	tangle	src/sentry/models/	src/sentry/receivers/	src/sentry/models/apitoken.py
+30	tangle	src/sentry/users/models/	src/sentry/users/api/	src/sentry/users/models/user.py
+31	tangle	static/app/views/dashboards/widgets/	static/app/views/dashboards/widgetCard/	static/app/views/dashboards/widgets/bigNumberWidget/bigNumberWidgetVisualization.tsx
+32	tangle	src/sentry/users/	src/sentry/integrations/	src/sentry/users/api/endpoints/user_identity_config.py
+33	tangle	src/sentry/utils/	src/sentry/auth/	src/sentry/utils/audit.py
+34	tangle	src/sentry/utils/	src/sentry/issues/	src/sentry/utils/action_log/activity_translator.py
+35	tangle	src/sentry/seer/models/	src/sentry/seer/autofix/	src/sentry/seer/models/run.py
+36	tangle	src/sentry/backup/	src/sentry/models/	src/sentry/backup/dependencies.py
+37	tangle	static/app/utils/	static/app/components/	static/app/utils/analytics/featureFlagAnalyticsEvents.tsx
+38	tangle	static/app/components/	static/app/views/	static/app/components/actions/resolve.tsx
+39	tangle	src/sentry/models/	src/sentry/runner/	src/sentry/models/group.py
+40	tangle	src/sentry/auth/	src/sentry/integrations/	src/sentry/auth/providers/github/provider.py
+41	leak	bin/send_metrics.py
+42	leak	static/app/icons/pluginIcon.tsx
+43	leak	src/sentry/buffer/base.py
+44	leak	src/sentry/event_manager.py
+45	leak	src/sentry/onboarding/agentic_progress/service.py
+46	leak	src/sentry/post_process_forwarder/post_process_forwarder.py
+47	leak	src/sentry/remote_subscriptions/consumers/result_consumer.py
+48	leak	src/sentry/usage_accountant/accountant.py
+49	leak	src/sentry/api/urls.py
+50	leak	src/sentry/workflow_engine/buffer/__init__.py
+51	leak	src/sentry/preprod/eap/write.py
+52	leak	src/sentry/api/endpoints/project_transaction_names.py
+53	leak	src/sentry/api/endpoints/system_options.py
+54	leak	src/sentry/search/snuba/executors.py
+55	leak	src/sentry/auth/idpmigration.py
+56	leak	src/sentry/web/urls.py
+57	leak	src/sentry/replays/consumers/recording.py
+58	leak	static/packages/scraps/src/pictureInPicture/pictureInPicturePortal.tsx
+59	leak	src/sentry/notifications/services/impl.py
+60	leak	src/sentry/api/authentication.py
+61	leak	src/sentry/api/conditional_get.py
+62	leak	src/sentry/api/paginator.py
+63	leak	src/sentry/workflow_engine/defaults/detectors.py
+64	leak	src/sentry/workflow_engine/defaults/workflows.py
+65	leak	src/sentry/auth/helper.py
+66	leak	src/sentry/seer/agent_token.py
+67	leak	src/sentry/runner/commands/backup.py
+68	leak	src/sentry/integrations/api/serializers/rest_framework/data_forwarder.py
+69	leak	src/sentry/replays/data_export.py
+70	leak	src/sentry/organizations/services/organization/impl.py
+71	leak	src/sentry/spans/consumers/process_segments/tasks.py
+72	leak	src/sentry/issues/derived/processing.py
+73	leak	src/sentry/issues/derived/promote.py
+74	many-concerns	src/sentry/integrations/aws/client.py
+75	copied-directory	static/app/gettingStartedDocs/javascript	static/app/gettingStartedDocs/javascript-angular	static/app/gettingStartedDocs/javascript-ember	static/app/gettingStartedDocs/javascript-gatsby
+76	copied-directory	static/app/gettingStartedDocs/javascript-astro	static/app/gettingStartedDocs/javascript-nextjs	static/app/gettingStartedDocs/javascript-nuxt	static/app/gettingStartedDocs/javascript-react-router
+77	copied-directory	static/app/gettingStartedDocs/node-azurefunctions	static/app/gettingStartedDocs/node-express	static/app/gettingStartedDocs/node-fastify	static/app/gettingStartedDocs/node-gcpfunctions
+78	copied-directory	static/app/gettingStartedDocs/android	static/app/gettingStartedDocs/apple-ios	static/app/gettingStartedDocs/apple-macos	static/app/gettingStartedDocs/react-native
+79	copied-directory	static/app/gettingStartedDocs/bun	static/app/gettingStartedDocs/deno
+80	copied-directory	static/app/gettingStartedDocs/java-log4j2	static/app/gettingStartedDocs/java-logback	static/app/gettingStartedDocs/java-spring-boot
+81	copied-directory	static/app/components/codeSources	static/app/components/repositories
+82	copied-directory	static/app/gettingStartedDocs/dotnet-winforms	static/app/gettingStartedDocs/dotnet-wpf
+83	copied-directory	static/app/gettingStartedDocs/python-django	static/app/gettingStartedDocs/python-flask
+84	copied-type	src/sentry/investigations/correlation/correlator.py	src/sentry/investigations/correlation/correlator.py	src/sentry/investigations/correlation/call_graph.py	src/sentry/investigations/correlation/correlator.py	src/sentry/investigations/correlation/correlator.py	src/sentry/investigations/correlation/correlator.py	src/sentry/investigations/correlation/correlator.py	src/sentry/investigations/correlation/shared_dependencies.py	src/sentry/investigations/correlation/footprint.py	src/sentry/investigations/correlation/linking.py
+85	copied-type	src/sentry/integrations/jira_server/integration.py	src/sentry/integrations/jira_server/integration.py	src/sentry/integrations/jira_server/integration.py
+86	copied-type	src/sentry/profiles/utils.py	src/sentry/utils/snuba.py
+87	copied-type	static/app/views/detectors/components/forms/uptime/detect/uptimeHeadersField.tsx	static/app/views/detectors/components/uptime/uptimeHeadersField.tsx
+88	copied-type	src/sentry/api/serializers/rest_framework/groupsearchview.py	src/sentry/issues/endpoints/organization_group_search_view_details.py
+89	copied-type	static/app/views/explore/profiling/landingAggregateFlamegraph.tsx	static/app/views/performance/transactionSummary/transactionProfiles/content.tsx
+90	copied-type	src/sentry/constants.py	src/sentry/data_export/base.py
+91	copied-type	src/sentry/search/eap/spans/aggregates.py	src/sentry/search/eap/trace_metrics/aggregates.py
+92	copied-type	src/sentry/integrations/github/webhook.py	src/sentry/integrations/gitlab/webhooks.py
+93	unrelated	static/gsApp/utils/billing.tsx	static/gsApp/utils/billing.tsx	static/gsApp/utils/billing.tsx	static/gsApp/utils/billing.tsx	static/gsApp/utils/billing.tsx
+94	unrelated	src/sentry/seer/autofix/utils.py	src/sentry/seer/autofix/utils.py	src/sentry/seer/autofix/utils.py	src/sentry/seer/autofix/utils.py	src/sentry/seer/autofix/utils.py
+95	unrelated	src/sentry/utils/auth.py	src/sentry/utils/auth.py	src/sentry/utils/auth.py	src/sentry/utils/auth.py	src/sentry/utils/auth.py
+96	unrelated	static/app/types/group.tsx	static/app/types/group.tsx	static/app/types/group.tsx	static/app/types/group.tsx	static/app/types/group.tsx
+97	copied-type	src/sentry/anomaly_detection/correlation/correlator.py	src/sentry/investigations/correlation/correlator.py
+98	copied-type	src/sentry/anomaly_detection/correlation/correlator.py	src/sentry/investigations/correlation/correlator.py
+99	copied-type	src/sentry/anomaly_detection/correlation/correlator.py	src/sentry/investigations/correlation/correlator.py
+100	copied-type	src/sentry/anomaly_detection/correlation/correlator.py	src/sentry/investigations/correlation/correlator.py
+101	copied-type	src/sentry/models/project.py	src/sentry/projects/services/project/model.py
+102	copied-type	src/sentry/anomaly_detection/correlation/footprint.py	src/sentry/investigations/correlation/footprint.py
+103	copied-type	src/sentry/anomaly_detection/correlation/call_graph.py	src/sentry/investigations/correlation/call_graph.py
+104	copied-type	src/sentry/preprod/api/models/public/size_analysis.py	src/sentry/preprod/size_analysis/insight_models.py
+105	copied-type	src/sentry/anomaly_detection/correlation/shared_dependencies.py	src/sentry/investigations/correlation/shared_dependencies.py
+106	copied-type	src/sentry/anomaly_detection/correlation/correlator.py	src/sentry/investigations/correlation/correlator.py

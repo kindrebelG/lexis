@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>lexis</title>
+<style>
+/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="brand">lexis</div>
+  <nav id="crumbs" aria-label="Location"></nav>
+  <div id="lens" class="pick" role="group" aria-label="Colours"></div>
+  <div class="search">
+    <input id="q" type="search" placeholder="Search  /" aria-label="Search names" autocomplete="off" spellcheck="false">
+    <ul id="hits" role="listbox" hidden></ul>
+  </div>
+  <div id="meta"></div>
+</header>
+<main>
+  <nav id="as" aria-label="Views"></nav>
+  <div id="stage">
+    <canvas id="map" tabindex="0" aria-label="Map. Arrows select, Enter opens, Escape goes back."></canvas>
+    <svg id="tree" hidden></svg>
+    <div id="drawing" hidden></div>
+    <svg id="river" role="group" aria-label="Folder sizes over time" hidden></svg>
+    <div id="tip" hidden></div>
+    <div id="live" class="sr" aria-live="polite"></div>
+  </div>
+  <aside id="side">
+    <section id="session" hidden></section>
+    <section id="detail" hidden></section>
+    <section id="lean" hidden></section>
+    <section id="shape" hidden></section>
+    <section id="places" hidden></section>
+    <section id="notes"></section>
+    <section id="concepts"></section>
+    <section id="time" hidden><h2>History</h2><div></div></section>
+    <details id="legend"><summary>Legend</summary><ul></ul></details>
+    <details id="about"><summary>About this map</summary>
+      <p>Experimental. A picture, not a grade.</p>
+      <p>Links are read from source code.</p>
+      <p>Not seen: names a build generates, calls through strings or injection.</p>
+      <p>Also not seen: templates, queries and settings.</p>
+      <p>No finding means nothing was found, not that all is well.</p>
+      <p>I/O is recognised from library names.</p>
+      <p>Verilog: what a chip's pins reach is not seen.</p>
+    </details>
+  </aside>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+"use strict";
+/*SCRIPT*/</script>
+</body>
+</html>

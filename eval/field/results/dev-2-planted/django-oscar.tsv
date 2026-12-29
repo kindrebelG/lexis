@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+django-oscar	reversed	0	no-site	
+django-oscar	reversed	1	found	src/oscar/models | src/oscar/models/fields/__init__.py :: src/oscar/models/fields/__init__.py
+django-oscar	reversed	2	found	src/oscar/models | src/oscar/models/fields/__init__.py :: src/oscar/models/fields/__init__.py
+django-oscar	reversed	3	found	src/oscar/models | src/oscar/models/fields/__init__.py :: src/oscar/models/fields/__init__.py
+django-oscar	reversed	4	no-site	
+django-oscar	reversed	5	found	src/oscar/models | src/oscar/models/fields/__init__.py :: src/oscar/models/fields/__init__.py
+django-oscar	tangle	0	no-site	
+django-oscar	tangle	1	no-site	
+django-oscar	tangle	2	no-site	
+django-oscar	tangle	3	no-site	
+django-oscar	tangle	4	no-site	
+django-oscar	tangle	5	no-site	
+django-oscar	leak	0	found	src/oscar/apps/shipping/admin.py :: src/oscar/apps/shipping/admin.py
+django-oscar	leak	1	found	src/oscar/apps/checkout/session.py :: src/oscar/apps/checkout/session.py
+django-oscar	leak	2	found	src/oscar/apps/voucher/reports.py :: src/oscar/apps/voucher/reports.py
+django-oscar	leak	3	found	src/oscar/apps/checkout/applicator.py :: src/oscar/apps/checkout/applicator.py
+django-oscar	leak	4	missed	src/oscar/apps/dashboard/communications/apps.py :: src/oscar/apps/dashboard/communications/apps.py
+django-oscar	leak	5	missed	src/oscar/apps/dashboard/reports/utils.py :: src/oscar/apps/dashboard/reports/utils.py
+django-oscar	copied-type	0	found	PasswordResetView :: src/oscar/apps/order/views.py
+django-oscar	copied-type	1	found	OfferReportHTMLFormatter :: src/oscar/apps/customer/reports.py
+django-oscar	copied-type	2	found	ProductRecommendationInline :: src/oscar/management/admin.py
+django-oscar	copied-type	3	found	AbstractVote :: src/oscar/apps/dashboard/partners/abstract_models.py
+django-oscar	copied-type	4	found	CategoryTable :: src/oscar/apps/communication/tables.py
+django-oscar	copied-type	5	found	RangeProductForm :: src/oscar/core/logging/forms.py
+django-oscar	copied-directory	0	found	src/oscar/apps/analytics_v2 :: src/oscar/apps/analytics_v2/__init__.py, src/oscar/apps/analytics_v2/abstract_models.py, src/oscar/apps/analytics_v2/admin.py, src/oscar/apps/analytics_v2/apps.py, src/oscar/apps/analytics_v2/models.py, src/oscar/apps/analytics_v2/receivers.py, src/oscar/apps/analytics_v2/reports.py, src/oscar/apps/analytics_v2/scores.py
+django-oscar	copied-directory	1	found	src/oscar/core_v2 :: src/oscar/core_v2/__init__.py, src/oscar/core_v2/ajax.py, src/oscar/core_v2/application.py, src/oscar/core_v2/compat.py, src/oscar/core_v2/context_processors.py, src/oscar/core_v2/customisation.py, src/oscar/core_v2/decorators.py, src/oscar/core_v2/exceptions.py, src/oscar/core_v2/loading.py, src/oscar/core_v2/prices.py, src/oscar/core_v2/thumbnails.py, src/oscar/core_v2/utils
+django-oscar	copied-directory	2	found	src/oscar/apps/checkout_v2 :: src/oscar/apps/checkout_v2/__init__.py, src/oscar/apps/checkout_v2/applicator.py, src/oscar/apps/checkout_v2/apps.py, src/oscar/apps/checkout_v2/calculators.py, src/oscar/apps/checkout_v2/context_processors.py, src/oscar/apps/checkout_v2/exceptions.py, src/oscar/apps/checkout_v2/forms.py, src/oscar/apps/checkout_v2/mixins.py, src/oscar/apps/checkout_v2/models.py, src/
+django-oscar	copied-directory	3	found	src/oscar/apps/dashboard/offers_v2 :: src/oscar/apps/dashboard/offers_v2/__init__.py, src/oscar/apps/dashboard/offers_v2/apps.py, src/oscar/apps/dashboard/offers_v2/forms.py, src/oscar/apps/dashboard/offers_v2/models.py, src/oscar/apps/dashboard/offers_v2/reports.py, src/oscar/apps/dashboard/offers_v2/views.py, src/oscar/apps/dashboard/offers_v2/wizard_views.py
+django-oscar	copied-directory	4	found	src/oscar/apps/dashboard/offers_v2 :: src/oscar/apps/dashboard/offers_v2/__init__.py, src/oscar/apps/dashboard/offers_v2/apps.py, src/oscar/apps/dashboard/offers_v2/forms.py, src/oscar/apps/dashboard/offers_v2/models.py, src/oscar/apps/dashboard/offers_v2/reports.py, src/oscar/apps/dashboard/offers_v2/views.py, src/oscar/apps/dashboard/offers_v2/wizard_views.py
+django-oscar	copied-directory	5	found	src/oscar/apps/catalogue/reviews_v2 :: src/oscar/apps/catalogue/reviews_v2/__init__.py, src/oscar/apps/catalogue/reviews_v2/abstract_models.py, src/oscar/apps/catalogue/reviews_v2/admin.py, src/oscar/apps/catalogue/reviews_v2/apps.py, src/oscar/apps/catalogue/reviews_v2/forms.py, src/oscar/apps/catalogue/reviews_v2/managers.py, src/oscar/apps/catalogue/reviews_v2/models.py, src/oscar/apps/catalogu
+django-oscar	harmless	0	same	

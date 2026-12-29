@@ -1,0 +1,62 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillAuth0Realm.java:96 is an external identity-provider adapter, so HTTP, JWT and a key cache are its job."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "payment/src/main/java/org/killbill/billing/payment/dispatcher/PluginDispatcher.java:58 takes its executor from core and dao/DefaultPaymentDao uses core/sm's PaymentStateMachineHelper, so core is entangled with its neighbours."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "util/src/main/java/org/killbill/billing/util/dao/NonEntityDao.java:30 is shared persistence infrastructure that cache loaders and call-context naturally use."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "jaxrs/src/main/java/org/killbill/billing/jaxrs/json/AccountTimelineJson.java:100 calls the static helper JaxRsResourceBase.getInvoiceId, making a DTO depend on the resource layer."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "jaxrs/src/main/java/org/killbill/billing/jaxrs/util/JaxrsUriBuilder.java:52 builds URIs from resource classes and Context.java:63 reads a header constant, ordinary JAX-RS wiring."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "util/src/main/java/org/killbill/billing/util/config/DefaultConfigKillbillService.java:41 only takes a Guice binding-name constant from ConfigModule."
+ },
+ {
+  "id": 6,
+  "label": "true-useful",
+  "note": "util/src/main/java/org/killbill/billing/util/entity/dao/DefaultPaginationHelper.java:101 throws a generic exception that lives in customfield/ and has no other user."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "subscription/src/main/java/org/killbill/billing/subscription/events/bcd/BCDEventData.java:57 makes an event data class depend on the api layer's concrete DefaultSubscriptionBase."
+ },
+ {
+  "id": 8,
+  "label": "true-useful",
+  "note": "invoice/src/main/java/org/killbill/billing/invoice/model/RecurringInvoiceItemDataWithNextBillingCycleDate.java:31 holds the generator's BillingIntervalDetail, a misplaced type making model and generator cyclic."
+ },
+ {
+  "id": 10,
+  "label": "true-idle",
+  "note": "util/src/main/java/org/killbill/billing/util/config/tenant/CacheConfig.java:43 is the per-tenant config cache accessor, so its use of the cache package is by design."
+ },
+ {
+  "id": 11,
+  "label": "true-useful",
+  "note": "overdue/src/main/java/org/killbill/billing/overdue/config/DefaultDuration.java:39 duplicates the catalog Duration implementation and has diverged in errors, validation and serialization."
+ },
+ {
+  "id": 12,
+  "label": "true-idle",
+  "note": "usage/src/main/java/org/killbill/billing/usage/api/user/DefaultRolledUpUnit.java:24 is a two-field value class differing from the invoice copy only by toString."
+ }
+]

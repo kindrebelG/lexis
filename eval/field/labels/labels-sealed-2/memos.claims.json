@@ -1,0 +1,281 @@
+[
+ {
+  "id": 0,
+  "kind": "many-concerns",
+  "subject": "core/instancesetting/convert.go",
+  "says": "471 lines, used by at least 6 files: speaks of the business and of storage, the network, the cloud",
+  "exhibits": [
+   {
+    "line": 38,
+    "path": "core/instancesetting/convert.go",
+    "text": "business: `InstanceSettingKey_TAGS`, `GetTagsSetting`, `InstanceSetting_TagsSetting`, `TagsSetting`, `InstanceSetting_TagsSetting_` and 33 more"
+   },
+   {
+    "line": 34,
+    "path": "core/instancesetting/convert.go",
+    "text": "storage: `InstanceSettingKey_STORAGE`, `GetStorageSetting`, `InstanceSetting_StorageSetting`, `StorageSetting`, `InstanceSetting_StorageSetting_` and 21 more"
+   },
+   {
+    "line": 100,
+    "path": "core/instancesetting/convert.go",
+    "text": "the network: `UploadBytes`, `Endpoint`, `InsecureSkipTlsVerify`, `Email`, `InstanceSetting_NotificationSetting_EmailSetting` and 11 more"
+   },
+   {
+    "line": 220,
+    "path": "core/instancesetting/convert.go",
+    "text": "the cloud: `InstanceSetting_StorageSetting_S3Config`, `Bucket`, `StorageS3Config`, `GetS3Config`, `s3Config` and 4 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 1,
+  "kind": "hub",
+  "subject": "web/src/router/",
+  "says": "goes both ways with 6 directories beside it: 36 links in, 17 out",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "web/src/router/routes.ts",
+    "text": "`ROUTES` is taken by 6 of them"
+   },
+   {
+    "line": 49,
+    "path": "web/src/router/routes.ts",
+    "text": "`resolveCollectionRoute` is taken by 4 of them"
+   },
+   {
+    "line": 73,
+    "path": "web/src/router/routes.ts",
+    "text": "`collectionPathForLocation` is taken by 2 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "web/src/layouts/ reaches at least `MAP` through `routes`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "web/src/contexts/ reaches at least `EXPLORE`, `HOME` through `routes`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "web/src/pages/ reaches at least `AUTH`, `AUTH_SIGNUP`, `EXPLORE`, `HOME` through `routes`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "web/src/utils/ reaches at least `ABOUT`, `AUTH`, `AUTH_CALLBACK`, `EXPLORE` through `routes`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "web/src/lib/ reaches at least `ARCHIVED`, `CALENDAR`, `EXPLORE`, `HOME`, `MAP` through `routes`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `ROUTES`, and have web/src/router/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "web/src/hooks/",
+  "says": "is used by web/src/components/ (119 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "web/src/hooks/useAttachmentLibrary.ts",
+    "text": "uses `getAttachmentMetadata`, `isAudioAttachment`, `isImageAttachment` and 1 more of web/src/components/MemoMetadata/Attachment/attachmentHelpers.ts"
+   },
+   {
+    "line": 2,
+    "path": "web/src/hooks/useDateFilterNavigation.ts",
+    "text": "uses `useLocation` of web/src/components/MemoEditor/edit/hooks/useLocation.ts"
+   }
+  ],
+  "action": "Hand these to web/src/hooks/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "web/src/contexts/",
+  "says": "is used by web/src/components/ (68 links), but reaches back into it in at least 10 places",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "web/src/contexts/AppSidebarContext.tsx",
+    "text": "uses `useLocation` of web/src/components/MemoEditor/edit/hooks/useLocation.ts"
+   },
+   {
+    "line": 3,
+    "path": "web/src/contexts/AppSidebarContext.tsx",
+    "text": "uses `MemoParentStatus` of web/src/components/MemoParentPlaceholder.tsx"
+   },
+   {
+    "line": 4,
+    "path": "web/src/contexts/GlobalMemoEditorContext.tsx",
+    "text": "uses `getSidebarRouteKind` of web/src/components/AppSidebar/routes.ts"
+   },
+   {
+    "line": 5,
+    "path": "web/src/contexts/GlobalMemoEditorContext.tsx",
+    "text": "uses `MemoEditor`, `preloadMemoEditing` of web/src/components/MemoEditor/MemoEditor.tsx"
+   },
+   {
+    "line": 6,
+    "path": "web/src/contexts/GlobalMemoEditorContext.tsx",
+    "text": "uses `stopHandledEscape` of web/src/components/MemoEditor/dialog.ts"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "5 more"
+   }
+  ],
+  "action": "Hand these to web/src/contexts/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "web/src/components/MemoMetadata/",
+  "says": "is used by web/src/components/MemoView/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "web/src/components/MemoMetadata/Relation/RelationRow.tsx",
+    "text": "uses `createMemoNavigationState` of web/src/components/MemoView/navigation.ts"
+   }
+  ],
+  "action": "Move web/src/components/MemoView/navigation.ts out of web/src/components/MemoView/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 5,
+  "kind": "entangled",
+  "subject": "web/src/contexts/ and web/src/hooks/",
+  "says": "use each other: 14 links from web/src/contexts/ to web/src/hooks/, at least 14 back",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "web/src/hooks/useCurrentUser.ts",
+    "text": "uses `useAuth` of web/src/contexts/AuthContext.tsx, as do 6 other files of web/src/hooks/"
+   },
+   {
+    "line": 3,
+    "path": "web/src/hooks/useDateFilterNavigation.ts",
+    "text": "uses `replaceFiltersByFactor`, `stringifyFilters`, `useMemoFilterContext` of web/src/contexts/MemoFilterContext.tsx, as do 2 other files of web/src/hooks/"
+   },
+   {
+    "line": 4,
+    "path": "web/src/hooks/useFilteredMemoStats.ts",
+    "text": "uses `MemoTimeBasis`, `useView` of web/src/contexts/ViewContext.tsx, as do 2 other files of web/src/hooks/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 6,
+  "kind": "entangled",
+  "subject": "web/src/lib/ and web/src/utils/",
+  "says": "use each other: 6 links from web/src/lib/ to web/src/utils/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "web/src/utils/managed-attachment.ts",
+    "text": "uses `parseMemoAst`, `visitWithSource` of web/src/lib/memo-ast.ts, as do 2 other files of web/src/utils/"
+   },
+   {
+    "line": 1,
+    "path": "web/src/utils/sso.ts",
+    "text": "uses `absolutifyLink` of web/src/lib/browser.ts"
+   },
+   {
+    "line": 1,
+    "path": "web/src/utils/attachment.ts",
+    "text": "uses `getPendingFileUrl` of web/src/lib/offline/pending-files.ts"
+   }
+  ],
+  "action": "web/src/utils/ takes only `absolutifyLink`, `clearReadingCopy`, `getPendingFileUrl`, `parseMemoAst`, `visitWithSource` from web/src/lib/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 7,
+  "kind": "two-in-one",
+  "subject": "web/src/components/MemoEditor/edit/types/components.ts",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 147,
+    "path": "web/src/components/MemoEditor/edit/types/components.ts",
+    "text": "only web/src/components/MemoEditor/edit/Toolbar/ uses `AudienceMenuProps`, `EditorToolbarProps`, `InsertMenuProps`"
+   },
+   {
+    "line": 117,
+    "path": "web/src/components/MemoEditor/edit/types/components.ts",
+    "text": "only web/src/components/MemoEditor/edit/components/ uses `AudioRecorderPanelProps`, `EditorContentProps`, `EditorMetadataProps`, `FocusModeExitButtonProps`"
+   }
+  ],
+  "action": "Give each place its part: nothing would be left."
+ },
+ {
+  "id": 8,
+  "kind": "two-in-one",
+  "subject": "web/src/lib/offline/reading-copy.ts",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 75,
+    "path": "web/src/lib/offline/reading-copy.ts",
+    "text": "only web/src/components/Settings/ uses `canKeepReadingCopy`, `measureReadingCopy`, `subscribeReadingCopy`"
+   },
+   {
+    "line": 255,
+    "path": "web/src/lib/offline/reading-copy.ts",
+    "text": "only web/src/contexts/ uses `loadSnapshot`, `saveSnapshot`, `setReadingCopyUser`, `updateSnapshotTags`"
+   }
+  ],
+  "action": "Give each place its part. 2 other names are used in several places and can stay."
+ },
+ {
+  "id": 9,
+  "kind": "written-twice",
+  "subject": "store/db/mysql/, store/db/postgres/, store/db/sqlite/",
+  "says": "declare 3 of the same concepts, each for itself; all have the same names inside",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "store/db/postgres/executor.go",
+    "text": "`dbExecutor`: the same names"
+   },
+   {
+    "line": 16,
+    "path": "store/db/postgres/user_delete.go",
+    "text": "`deleteUserTargetSet`: the same names"
+   },
+   {
+    "line": 188,
+    "path": "store/db/postgres/memo_attachment.go",
+    "text": "`memoUpdateExecer`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 10,
+  "kind": "written-twice",
+  "subject": "rowQuerier",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 15,
+    "path": "store/db/postgres/user_identity.go",
+    "text": "`Context`, `QueryRowContext`, `Row`, `any`, `args`, `context` and 3 more"
+   },
+   {
+    "line": 15,
+    "path": "store/db/sqlite/user_identity.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ }
+]

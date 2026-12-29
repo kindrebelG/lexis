@@ -1,0 +1,255 @@
+[
+ {
+  "id": 0,
+  "kind": "many-concerns",
+  "subject": "netbox/netbox/settings.py",
+  "says": "1088 lines, used by at least 6 files: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 82,
+    "path": "netbox/netbox/settings.py",
+    "text": "business: `ADMINS`, `API_TOKEN_PEPPERS`, `CHANGELOG_SKIP_EMPTY_CHANGES`, `CENSUS_REPORTING_ENABLED`, `DEFAULT_DASHBOARD` and 46 more"
+   },
+   {
+    "line": 113,
+    "path": "netbox/netbox/settings.py",
+    "text": "storage: `DATABASE`, `DATABASE_ROUTERS`, `DATABASES`, `GRAPHQL_DEFAULT_VERSION`, `GRAPHQL_MAX_ALIASES` and 40 more"
+   },
+   {
+    "line": 85,
+    "path": "netbox/netbox/settings.py",
+    "text": "security: `AUTH_PASSWORD_VALIDATORS`, `DEFAULT_PERMISSIONS`, `EXEMPT_VIEW_PERMISSIONS`, `LOGIN_PERSISTENCE`, `LOGIN_REQUIRED` and 14 more"
+   },
+   {
+    "line": 83,
+    "path": "netbox/netbox/settings.py",
+    "text": "the network: `ALLOWED_HOSTS`, `API_TOKEN_PEPPERS`, `CSRF_COOKIE_NAME`, `CSRF_COOKIE_PATH`, `CSRF_COOKIE_HTTPONLY` and 48 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 1,
+  "kind": "leak",
+  "subject": "netbox/utilities/rqworker.py",
+  "says": "deals with storage itself; 2 of the 62 other business files in netbox/utilities/ do",
+  "exhibits": [
+   {
+    "line": 66,
+    "path": "netbox/utilities/rqworker.py",
+    "text": "business: `register_birth`, `demoted_master`"
+   },
+   {
+    "line": 77,
+    "path": "netbox/utilities/rqworker.py",
+    "text": "storage: `_set_connection`, `connection`, `RedisRetry`, `RedisConnectionError`, `_SentinelConnection` and 5 more"
+   }
+  ],
+  "action": "Move what deals with storage out of netbox/utilities/, and hand this file the result."
+ },
+ {
+  "id": 2,
+  "kind": "leak",
+  "subject": "netbox/utilities/ltree.py",
+  "says": "deals with storage itself; 2 of the 62 other business files in netbox/utilities/ do",
+  "exhibits": [
+   {
+    "line": 141,
+    "path": "netbox/utilities/ltree.py",
+    "text": "business: `_CASCADE_PATH_ONLY_FN`, `_CASCADE_PATH_AND_SORT_FN`, `reversible`, `schema_editor`, `ReinstallLtreeTriggers`"
+   },
+   {
+    "line": 64,
+    "path": "netbox/utilities/ltree.py",
+    "text": "storage: `_LOCK_TREE_ROOTS_SQL`, `ltree_trigger_sql`, `function_sql`, `trigger_sql`, `database_forwards` and 2 more"
+   }
+  ],
+  "action": "Move what deals with storage out of netbox/utilities/, and hand this file the result."
+ },
+ {
+  "id": 3,
+  "kind": "hub",
+  "subject": "netbox/netbox/",
+  "says": "goes both ways with 12 directories beside it: 748 links in, 239 out",
+  "exhibits": [
+   {
+    "line": 377,
+    "path": "netbox/netbox/views/generic/object_views.py",
+    "text": "`ObjectDeleteView` is taken by 11 of them"
+   },
+   {
+    "line": 183,
+    "path": "netbox/netbox/views/generic/object_views.py",
+    "text": "`ObjectEditView` is taken by 11 of them"
+   },
+   {
+    "line": 92,
+    "path": "netbox/netbox/views/generic/bulk_views.py",
+    "text": "`ObjectListView` is taken by 11 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `ObjectDeleteView`, and have netbox/netbox/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 4,
+  "kind": "hub",
+  "subject": "netbox/dcim/",
+  "says": "goes both ways with 8 directories beside it: 119 links in, 261 out",
+  "exhibits": [
+   {
+    "line": 701,
+    "path": "netbox/dcim/graphql/types.py",
+    "text": "`LocationType` is taken by 6 of them"
+   },
+   {
+    "line": 1181,
+    "path": "netbox/dcim/graphql/types.py",
+    "text": "`SiteType` is taken by 6 of them"
+   },
+   {
+    "line": 342,
+    "path": "netbox/dcim/graphql/types.py",
+    "text": "`DeviceType` is taken by 5 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `LocationType`, and have netbox/dcim/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "netbox/utilities/",
+  "says": "is used by netbox/core/ (32 links), but reaches back into it in 3 places",
+  "exhibits": [
+   {
+    "line": 69,
+    "path": "netbox/utilities/jinja2.py",
+    "text": "uses `DataFile` of netbox/core/models/data.py"
+   },
+   {
+    "line": 102,
+    "path": "netbox/utilities/permissions.py",
+    "text": "uses `ObjectType` of netbox/core/models/object_types.py"
+   },
+   {
+    "line": 6,
+    "path": "netbox/utilities/tables.py",
+    "text": "uses `ObjectType` of netbox/core/models/object_types.py"
+   }
+  ],
+  "action": "Hand these to netbox/utilities/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "netbox/utilities/",
+  "says": "is used by netbox/users/ (12 links), but reaches back into it in 2 places",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "netbox/utilities/permissions.py",
+    "text": "uses `CONSTRAINT_TOKEN_USER`, `RESERVED_ACTIONS` of netbox/users/constants.py"
+   },
+   {
+    "line": 7,
+    "path": "netbox/utilities/querysets.py",
+    "text": "uses `CONSTRAINT_TOKEN_USER` of netbox/users/constants.py"
+   }
+  ],
+  "action": "Move netbox/users/constants.py out of netbox/users/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 10,
+  "kind": "written-twice",
+  "subject": "NetContainsOrEquals",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 123,
+    "path": "netbox/extras/lookups.py",
+    "text": "`Lookup`, `as_sql`, `connection`, `f`, `lhs`, `lhs_params` and 7 more"
+   },
+   {
+    "line": 50,
+    "path": "netbox/ipam/lookups.py",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 11,
+  "kind": "written-twice",
+  "subject": "NetHost",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 110,
+    "path": "netbox/extras/lookups.py",
+    "text": "`Lookup`, `as_sql`, `connection`, `f`, `lhs`, `lhs_params` and 7 more"
+   },
+   {
+    "line": 90,
+    "path": "netbox/ipam/lookups.py",
+    "text": "has also `split`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 12,
+  "kind": "written-twice",
+  "subject": "BulkAddComponents",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "netbox/dcim/object_actions.py",
+    "text": "`ObjectAction`, `_`, `classmethod`, `context`, `get`, `get_context` and 5 more"
+   },
+   {
+    "line": 10,
+    "path": "netbox/virtualization/object_actions.py",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 13,
+  "kind": "written-twice",
+  "subject": "ComponentType",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 171,
+    "path": "netbox/dcim/graphql/types.py",
+    "text": "`Annotated`, `NetBoxObjectType`, `OwnerMixin`, `device`, `lazy`, `strawberry`"
+   },
+   {
+    "line": 45,
+    "path": "netbox/virtualization/graphql/types.py",
+    "text": "has also `virtual_machine`, lacks `device`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 14,
+  "kind": "same-name-only",
+  "subject": "ModuleBayType",
+  "says": "means something else in each of 2 places",
+  "exhibits": [
+   {
+    "line": 779,
+    "path": "netbox/dcim/graphql/types.py",
+    "text": "has `Annotated`, `Info`, `LtreeNodeMixin`, `ModularComponentType`, `_module_bay_parent_resolver`, `children` and 12 more"
+   },
+   {
+    "line": 37,
+    "path": "netbox/dcim/models/modules.py",
+    "text": "has `CharField`, `ColorField`, `ForeignKey`, `Meta`, `PROTECT`, `PrimaryModel` and 25 more"
+   }
+  ],
+  "action": "Fine while they stay apart. Where they meet, say which one is meant."
+ }
+]

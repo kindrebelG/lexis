@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 1,
+  "mixes": false,
+  "why": "Encodes, verifies and revokes JWT auth tokens with cache keys (line 13), with little about the community product beyond user sign-in state."
+ },
+ {
+  "id": 1,
+  "level": 2,
+  "mixes": true,
+  "why": "upsert_config (lines 19-34) sanitizes AI function selections and thresholds inside a database transaction with parameter handling around it."
+ },
+ {
+  "id": 2,
+  "level": 3,
+  "mixes": true,
+  "why": "Credit add and remove rules (lines 21-61) are carried out with bulk inserts, deletes and counter caches in the same methods."
+ },
+ {
+  "id": 3,
+  "level": 4,
+  "mixes": false,
+  "why": "ReactionCategory defines reaction slugs, scores, privilege and visibility (lines 12-30)."
+ },
+ {
+  "id": 4,
+  "level": 1,
+  "mixes": false,
+  "why": "ApiClient is thin HTTP transport with timeouts and error classes for MLH (line 25)."
+ },
+ {
+  "id": 5,
+  "level": 2,
+  "mixes": true,
+  "why": "call (lines 15-18) decides whether a Medium feed item is a comment by parsing hosts and matching title text in the same class."
+ },
+ {
+  "id": 6,
+  "level": 3,
+  "mixes": true,
+  "why": "update and apply_page_management_update (lines 6-42) enforce domain-verification rules alongside HTTP rendering and row locking."
+ },
+ {
+  "id": 7,
+  "level": 3,
+  "mixes": true,
+  "why": "create_credits and cost_per_credit (lines 91-130) apply pricing tiers while bulk inserting rows and charging through the gateway."
+ },
+ {
+  "id": 8,
+  "level": 3,
+  "mixes": true,
+  "why": "apply_status_filter (lines 106-148) expresses capped, paced and throttled campaign rules directly in SQL."
+ },
+ {
+  "id": 9,
+  "level": 3,
+  "mixes": true,
+  "why": "call (lines 13-53) verifies an organization linkback by fetching over HTTP, parsing HTML and updating verification state."
+ },
+ {
+  "id": 10,
+  "level": 2,
+  "mixes": true,
+  "why": "FlareTag picks an article's flare tag (line 81) intertwined with multi-level caching and native matching (lines 37-59)."
+ },
+ {
+  "id": 11,
+  "level": 3,
+  "mixes": true,
+  "why": "call (lines 29-66) aggregates reaction notifications while running queries and raw upsert SQL."
+ },
+ {
+  "id": 12,
+  "level": 2,
+  "mixes": false,
+  "why": "A list of reserved usernames and routes (line 2), partly generic web paths and partly product words such as listings and reactions."
+ },
+ {
+  "id": 13,
+  "level": 2,
+  "mixes": false,
+  "why": "GistTag validates a gist link and renders an embed for posts (lines 26-61), mostly URL parsing for a content feature."
+ },
+ {
+  "id": 14,
+  "level": 1,
+  "mixes": false,
+  "why": "Admin base controller is authorization plumbing with a table of help links about product areas (line 8)."
+ },
+ {
+  "id": 15,
+  "level": 2,
+  "mixes": true,
+  "why": "create and tags (lines 5-56) perform follows through workers and SQL plus native JSON serialization in the controller."
+ },
+ {
+  "id": 16,
+  "level": 3,
+  "mixes": true,
+  "why": "get_homepage_sidebar_billboards and audience options (lines 29-112) apply billboard targeting rules alongside HTML helpers and queries."
+ },
+ {
+  "id": 17,
+  "level": 3,
+  "mixes": true,
+  "why": "search and articles (lines 88-140) rank concepts and articles with vector SQL, HTTP parameters and access rules in the same methods."
+ },
+ {
+  "id": 18,
+  "level": 3,
+  "mixes": true,
+  "why": "AboutPageGenerator writes a community About page, combining LLM retries, the prompt and page persistence (lines 22-49, 127-147)."
+ },
+ {
+  "id": 19,
+  "level": 2,
+  "mixes": true,
+  "why": "add_impression_seconds and conversion validations (lines 50-78, 169-180) mix billboard event rules with hand-built SQL and commit tuning."
+ }
+]

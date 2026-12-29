@@ -1,0 +1,4449 @@
+{
+  "claims": [
+    {
+      "action": "Consider server/events/events.go, server/events/sse.go for core/: 1 link from core/ to server/ would be left. Tried on the links only.",
+      "exhibits": [
+        {
+          "line": 47,
+          "path": "core/artwork/worker.go",
+          "text": "uses `Broker` of server/events/sse.go, as do 4 other files of core/"
+        },
+        {
+          "line": 228,
+          "path": "core/artwork/worker.go",
+          "text": "uses `RefreshResource` of server/events/events.go, as do 3 other files of core/"
+        },
+        {
+          "line": 37,
+          "path": "core/external/provider.go",
+          "text": "uses `SimilarSongs` of server/subsonic/responses/responses.go"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 35 links from server/ to core/, at least 10 back",
+      "subject": "core/ and server/",
+      "weight": 10.0
+    },
+    {
+      "action": "Hand these to utils/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 16,
+          "path": "utils/files.go",
+          "text": "uses `NewRandom` of model/id/id.go"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by model/ (17 links), but reaches back into it in at least 1 place",
+      "subject": "utils/",
+      "weight": 17.0
+    },
+    {
+      "action": "Hand these to core/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 420,
+          "path": "core/metrics/insights.go",
+          "text": "uses `GetManager` of plugins/manager.go"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by plugins/ (10 links), but reaches back into it in at least 1 place",
+      "subject": "core/",
+      "weight": 10.0
+    },
+    {
+      "action": "Hand these to log/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 53,
+          "path": "log/formatters.go",
+          "text": "uses `Map` of utils/slice/slice.go"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by utils/ (8 links), but reaches back into it in at least 1 place",
+      "subject": "log/",
+      "weight": 8.0
+    },
+    {
+      "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same.",
+      "exhibits": [
+        {
+          "line": 37,
+          "path": "adapters/deezer/client.go",
+          "text": "`Do`, `Request`, `Response`, `http`, `req`"
+        },
+        {
+          "line": 41,
+          "path": "adapters/lastfm/client.go",
+          "text": "the same names"
+        },
+        {
+          "line": 44,
+          "path": "adapters/listenbrainz/client.go",
+          "text": "the same names"
+        },
+        {
+          "line": 22,
+          "path": "utils/cache/cached_http_client.go",
+          "text": "the same names"
+        }
+      ],
+      "kind": "written-twice",
+      "says": "is written down in 4 places, with the same names inside",
+      "subject": "httpDoer",
+      "weight": 15.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 51,
+          "path": "server/events/events.go",
+          "text": "`Count`, `Duration`, `ElapsedTime`, `Error`, `FolderCount`, `ScanType` and 3 more"
+        },
+        {
+          "line": 505,
+          "path": "server/subsonic/responses/responses.go",
+          "text": "has also `LastScan`, `Time`, lacks `Duration`, `baseEvent`"
+        }
+      ],
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "ScanStatus",
+      "weight": 9.0
+    },
+    {
+      "action": "Fine while they stay apart. Where they meet, say which one is meant.",
+      "exhibits": [
+        {
+          "line": 10,
+          "path": "model/user.go",
+          "text": "has `AutogenPassword`, `CreatedAt`, `CurrentPassword`, `Email`, `ID`, `IsAdmin` and 12 more"
+        },
+        {
+          "line": 379,
+          "path": "server/subsonic/responses/responses.go",
+          "text": "has `AdminRole`, `CommentRole`, `CoverArtRole`, `DownloadRole`, `Email`, `Folder` and 11 more"
+        }
+      ],
+      "kind": "same-name-only",
+      "says": "means something else in each of 2 places",
+      "subject": "User",
+      "weight": 17.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "theme",
+        "width",
+        "style",
+        "color",
+        "click"
+      ],
+      "across": [],
+      "files": [
+        "ui/src/App.jsx",
+        "ui/src/actions/albumView.js",
+        "ui/src/actions/dialogs.js",
+        "ui/src/actions/index.js",
+        "ui/src/actions/library.js",
+        "ui/src/actions/player.js",
+        "ui/src/actions/replayGain.js",
+        "ui/src/actions/serverEvents.js",
+        "ui/src/actions/settings.js",
+        "ui/src/actions/themes.js",
+        "ui/src/album/AlbumActions.jsx",
+        "ui/src/album/AlbumDatesField.jsx",
+        "ui/src/album/AlbumDetails.jsx",
+        "ui/src/album/AlbumExternalLinks.jsx",
+        "ui/src/album/AlbumGridView.jsx",
+        "ui/src/album/AlbumInfo.jsx",
+        "ui/src/album/AlbumList.jsx",
+        "ui/src/album/AlbumListActions.jsx",
+        "ui/src/album/AlbumShow.jsx",
+        "ui/src/album/AlbumSongs.jsx",
+        "ui/src/album/AlbumTableView.jsx",
+        "ui/src/album/albumLists.jsx",
+        "ui/src/album/index.jsx",
+        "ui/src/album/useRollChanged.jsx",
+        "ui/src/album/utils.js",
+        "ui/src/artist/ArtistActions.jsx",
+        "ui/src/artist/ArtistExternalLink.jsx",
+        "ui/src/artist/ArtistList.jsx",
+        "ui/src/artist/ArtistListActions.jsx",
+        "ui/src/artist/ArtistShow.jsx",
+        "ui/src/artist/ArtistSimpleList.jsx",
+        "ui/src/artist/DesktopArtistDetails.jsx",
+        "ui/src/artist/MobileArtistDetails.jsx",
+        "ui/src/artist/actions.js",
+        "ui/src/artist/index.jsx",
+        "ui/src/audioplayer/AudioTitle.jsx",
+        "ui/src/audioplayer/Player.jsx",
+        "ui/src/audioplayer/PlayerToolbar.jsx",
+        "ui/src/audioplayer/index.js",
+        "ui/src/audioplayer/keyHandlers.jsx",
+        "ui/src/audioplayer/locale.js",
+        "ui/src/audioplayer/styles.js",
+        "ui/src/authProvider.js",
+        "ui/src/common/AddToPlaylistButton.jsx",
+        "ui/src/common/ArtistLinkField.jsx",
+        "ui/src/common/Artwork.jsx",
+        "ui/src/common/ArtworkAvatar.jsx",
+        "ui/src/common/BatchPlayButton.jsx",
+        "ui/src/common/BatchShareButton.jsx",
+        "ui/src/common/BitrateField.jsx",
+        "ui/src/common/CollapsibleComment.jsx",
+        "ui/src/common/ContextMenus.jsx",
+        "ui/src/common/DateField.jsx",
+        "ui/src/common/DocLink.jsx",
+        "ui/src/common/DurationField.jsx",
+        "ui/src/common/ImageUploadOverlay.jsx",
+        "ui/src/common/InfoTable.jsx",
+        "ui/src/common/LibrarySelector.jsx",
+        "ui/src/common/Linkify.jsx",
+        "ui/src/common/List.jsx",
+        "ui/src/common/LoveButton.jsx",
+        "ui/src/common/MultiLineTextField.jsx",
+        "ui/src/common/OverflowTooltip.jsx",
+        "ui/src/common/Pagination.jsx",
+        "ui/src/common/ParticipantsInfo.jsx",
+        "ui/src/common/PathField.jsx",
+        "ui/src/common/PlayButton.jsx",
+        "ui/src/common/QualityInfo.jsx",
+        "ui/src/common/QuickFilter.jsx",
+        "ui/src/common/RangeField.jsx",
+        "ui/src/common/RatingField.jsx",
+        "ui/src/common/ReadOnlyFields.jsx",
+        "ui/src/common/RefreshMetadataButton.jsx",
+        "ui/src/common/SafeHTML.jsx",
+        "ui/src/common/SelectLibraryInput.jsx",
+        "ui/src/common/ShuffleAllButton.jsx",
+        "ui/src/common/SimpleList.jsx",
+        "ui/src/common/SizeField.jsx",
+        "ui/src/common/SongBulkActions.jsx",
+        "ui/src/common/SongContextMenu.jsx",
+        "ui/src/common/SongDatagrid.jsx",
+        "ui/src/common/SongInfo.jsx",
+        "ui/src/common/SongSimpleList.jsx",
+        "ui/src/common/SongTitleField.jsx",
+        "ui/src/common/ThumbHashCanvas.jsx",
+        "ui/src/common/Title.jsx",
+        "ui/src/common/ToggleFieldsMenu.jsx",
+        "ui/src/common/Writable.jsx",
+        "ui/src/common/artist.js",
+        "ui/src/common/formatRange.js",
+        "ui/src/common/index.js",
+        "ui/src/common/perPageStore.js",
+        "ui/src/common/playbackActions.js",
+        "ui/src/common/playlistUtils.js",
+        "ui/src/common/sanitizeFieldRestProps.jsx",
+        "ui/src/common/useAlbumsPerPage.jsx",
+        "ui/src/common/useGetHandleArtistClick.jsx",
+        "ui/src/common/useImageLoadingState.js",
+        "ui/src/common/useImageUrl.js",
+        "ui/src/common/useInterval.jsx",
+        "ui/src/common/useLibrarySelection.js",
+        "ui/src/common/useRating.jsx",
+        "ui/src/common/useRefreshMetadata.js",
+        "ui/src/common/useRefreshOnEvents.jsx",
+        "ui/src/common/useResourceRefresh.jsx",
+        "ui/src/common/useScrollRestoration.jsx",
+        "ui/src/common/useSearchRefocus.js",
+        "ui/src/common/useSelectedFields.jsx",
+        "ui/src/common/useToggleLove.jsx",
+        "ui/src/common/useTraceUpdate.jsx",
+        "ui/src/config.js",
+        "ui/src/consts.js",
+        "ui/src/dataProvider/httpClient.js",
+        "ui/src/dataProvider/index.js",
+        "ui/src/dataProvider/useDirectDataProvider.js",
+        "ui/src/dataProvider/wrapperDataProvider.js",
+        "ui/src/dialogs/AboutDialog.jsx",
+        "ui/src/dialogs/AddToPlaylistDialog.jsx",
+        "ui/src/dialogs/DialogContent.jsx",
+        "ui/src/dialogs/DialogTitle.jsx",
+        "ui/src/dialogs/Dialogs.jsx",
+        "ui/src/dialogs/DownloadMenuDialog.jsx",
+        "ui/src/dialogs/DuplicateSongDialog.jsx",
+        "ui/src/dialogs/ExpandInfoDialog.jsx",
+        "ui/src/dialogs/HelpDialog.jsx",
+        "ui/src/dialogs/ListenBrainzTokenDialog.jsx",
+        "ui/src/dialogs/QuickConnectDialog.jsx",
+        "ui/src/dialogs/SaveQueueDialog.jsx",
+        "ui/src/dialogs/SelectPlaylistInput.jsx",
+        "ui/src/dialogs/ShareDialog.jsx",
+        "ui/src/dialogs/aboutUtils.js",
+        "ui/src/dialogs/index.js",
+        "ui/src/dialogs/useDialog.jsx",
+        "ui/src/dialogs/useTranscodingOptions.jsx",
+        "ui/src/eventStream.js",
+        "ui/src/hotkeys.js",
+        "ui/src/i18n/index.js",
+        "ui/src/i18n/provider.js",
+        "ui/src/i18n/useDateLocale.js",
+        "ui/src/i18n/useGetLanguageChoices.jsx",
+        "ui/src/icons/MusicBrainz.jsx",
+        "ui/src/icons/Playlist.jsx",
+        "ui/src/icons/SmartPlaylist.jsx",
+        "ui/src/index.jsx",
+        "ui/src/layout/ActivityPanel.jsx",
+        "ui/src/layout/AppBar.jsx",
+        "ui/src/layout/DynamicMenuIcon.jsx",
+        "ui/src/layout/Layout.jsx",
+        "ui/src/layout/Login.jsx",
+        "ui/src/layout/Logout.jsx",
+        "ui/src/layout/Menu.jsx",
+        "ui/src/layout/Notification.jsx",
+        "ui/src/layout/NowPlayingPanel.jsx",
+        "ui/src/layout/PersonalMenu.jsx",
+        "ui/src/layout/PlaylistsSubMenu.jsx",
+        "ui/src/layout/SubMenu.jsx",
+        "ui/src/layout/UserMenu.jsx",
+        "ui/src/layout/index.js",
+        "ui/src/layout/useInitialScanStatus.jsx",
+        "ui/src/layout/useScanElapsedTime.jsx",
+        "ui/src/library/DeleteLibraryButton.jsx",
+        "ui/src/library/LibraryCreate.jsx",
+        "ui/src/library/LibraryEdit.jsx",
+        "ui/src/library/LibraryList.jsx",
+        "ui/src/library/LibraryListActions.jsx",
+        "ui/src/library/LibraryListBulkActions.jsx",
+        "ui/src/library/LibraryScanButton.jsx",
+        "ui/src/library/PIDInput.jsx",
+        "ui/src/library/index.js",
+        "ui/src/library/pidPresets.js",
+        "ui/src/loginReturnPath.js",
+        "ui/src/missing/DeleteMissingFilesButton.jsx",
+        "ui/src/missing/MissingFilesList.jsx",
+        "ui/src/missing/MissingListActions.jsx",
+        "ui/src/missing/index.js",
+        "ui/src/personal/HelpMsg.jsx",
+        "ui/src/personal/LastfmScrobbleToggle.jsx",
+        "ui/src/personal/ListenBrainzScrobbleToggle.jsx",
+        "ui/src/personal/NotificationsToggle.jsx",
+        "ui/src/personal/Personal.jsx",
+        "ui/src/personal/ReplayGainToggle.jsx",
+        "ui/src/personal/SelectDateFormat.jsx",
+        "ui/src/personal/SelectDefaultView.jsx",
+        "ui/src/personal/SelectLanguage.jsx",
+        "ui/src/personal/SelectTheme.jsx",
+        "ui/src/personal/defaultViews.js",
+        "ui/src/player/ApiKeyInput.jsx",
+        "ui/src/player/PlayerCreate.jsx",
+        "ui/src/player/PlayerEdit.jsx",
+        "ui/src/player/PlayerList.jsx",
+        "ui/src/player/apiKey.js",
+        "ui/src/player/index.js",
+        "ui/src/player/playerInputs.jsx",
+        "ui/src/playlist/ChangePublicStatusButton.jsx",
+        "ui/src/playlist/PlaylistActions.jsx",
+        "ui/src/playlist/PlaylistCreate.jsx",
+        "ui/src/playlist/PlaylistDetails.jsx",
+        "ui/src/playlist/PlaylistEdit.jsx",
+        "ui/src/playlist/PlaylistList.jsx",
+        "ui/src/playlist/PlaylistListActions.jsx",
+        "ui/src/playlist/PlaylistShow.jsx",
+        "ui/src/playlist/PlaylistSongBulkActions.jsx",
+        "ui/src/playlist/PlaylistSongs.jsx",
+        "ui/src/playlist/index.jsx",
+        "ui/src/playlist/styles.js",
+        "ui/src/plugin/ArrayRenderers.jsx",
+        "ui/src/plugin/AuthPermissionCard.jsx",
+        "ui/src/plugin/ConfigCard.jsx",
+        "ui/src/plugin/ErrorSection.jsx",
+        "ui/src/plugin/InfoCard.jsx",
+        "ui/src/plugin/LibraryPermissionCard.jsx",
+        "ui/src/plugin/ManifestSection.jsx",
+        "ui/src/plugin/NetworkPermissionCard.jsx",
+        "ui/src/plugin/OutlinedRenderers.jsx",
+        "ui/src/plugin/PluginList.jsx",
+        "ui/src/plugin/PluginShow.jsx",
+        "ui/src/plugin/SQLitePermissionCard.jsx",
+        "ui/src/plugin/SchemaConfigEditor.jsx",
+        "ui/src/plugin/StatusCard.jsx",
+        "ui/src/plugin/ToggleEnabledSwitch.jsx",
+        "ui/src/plugin/UsersPermissionCard.jsx",
+        "ui/src/plugin/index.js",
+        "ui/src/plugin/jsonValidation.js",
+        "ui/src/plugin/styles.js",
+        "ui/src/radio/RadioCreate.jsx",
+        "ui/src/radio/RadioEdit.jsx",
+        "ui/src/radio/RadioList.jsx",
+        "ui/src/radio/StreamField.jsx",
+        "ui/src/radio/helper.jsx",
+        "ui/src/radio/index.jsx",
+        "ui/src/reducers/activityReducer.js",
+        "ui/src/reducers/albumView.js",
+        "ui/src/reducers/dialogReducer.js",
+        "ui/src/reducers/index.js",
+        "ui/src/reducers/libraryReducer.js",
+        "ui/src/reducers/playerReducer.js",
+        "ui/src/reducers/replayGainReducer.js",
+        "ui/src/reducers/settingsReducer.js",
+        "ui/src/reducers/themeReducer.js",
+        "ui/src/reducers/transcodingReducer.js",
+        "ui/src/routes.jsx",
+        "ui/src/setupTests.js",
+        "ui/src/share/ShareEdit.jsx",
+        "ui/src/share/ShareList.jsx",
+        "ui/src/share/SharePlayer.jsx",
+        "ui/src/share/VolumeControl.jsx",
+        "ui/src/share/index.jsx",
+        "ui/src/song/AlbumLinkField.jsx",
+        "ui/src/song/SongList.jsx",
+        "ui/src/song/SongListActions.jsx",
+        "ui/src/song/index.jsx",
+        "ui/src/store/createAdminStore.js",
+        "ui/src/store/persistState.js",
+        "ui/src/subsonic/index.js",
+        "ui/src/sw.js",
+        "ui/src/swNavigation.js",
+        "ui/src/themes/SquiddiesGlass.css.js",
+        "ui/src/themes/SquiddiesGlass.js",
+        "ui/src/themes/amusic.css.js",
+        "ui/src/themes/amusic.js",
+        "ui/src/themes/catppuccinFrappe.css.js",
+        "ui/src/themes/catppuccinFrappe.js",
+        "ui/src/themes/catppuccinLatte.css.js",
+        "ui/src/themes/catppuccinLatte.js",
+        "ui/src/themes/catppuccinMacchiato.css.js",
+        "ui/src/themes/catppuccinMacchiato.js",
+        "ui/src/themes/catppuccinMocha.css.js",
+        "ui/src/themes/catppuccinMocha.js",
+        "ui/src/themes/cave.css.js",
+        "ui/src/themes/cave.js",
+        "ui/src/themes/dark.css.js",
+        "ui/src/themes/dark.js",
+        "ui/src/themes/dracula.css.js",
+        "ui/src/themes/dracula.js",
+        "ui/src/themes/electricPurple.css.js",
+        "ui/src/themes/electricPurple.js",
+        "ui/src/themes/extradark.js",
+        "ui/src/themes/green.js",
+        "ui/src/themes/gruvboxDark.css.js",
+        "ui/src/themes/gruvboxDark.js",
+        "ui/src/themes/index.js",
+        "ui/src/themes/ligera.js",
+        "ui/src/themes/light.css.js",
+        "ui/src/themes/light.js",
+        "ui/src/themes/monokai.css.js",
+        "ui/src/themes/monokai.js",
+        "ui/src/themes/moonbaseAlpha.css.js",
+        "ui/src/themes/moonbaseAlpha.js",
+        "ui/src/themes/moonbaseBravo.css.js",
+        "ui/src/themes/moonbaseBravo.js",
+        "ui/src/themes/nautiline.js",
+        "ui/src/themes/nord.css.js",
+        "ui/src/themes/nord.js",
+        "ui/src/themes/nuclear.css.js",
+        "ui/src/themes/nuclear.js",
+        "ui/src/themes/nutball.css.js",
+        "ui/src/themes/nutball.js",
+        "ui/src/themes/rosePine.css.js",
+        "ui/src/themes/rosePine.js",
+        "ui/src/themes/rosePineDawn.css.js",
+        "ui/src/themes/rosePineDawn.js",
+        "ui/src/themes/rosePineMoon.css.js",
+        "ui/src/themes/rosePineMoon.js",
+        "ui/src/themes/solarizedDark.css.js",
+        "ui/src/themes/solarizedDark.js",
+        "ui/src/themes/solarizedLight.css.js",
+        "ui/src/themes/solarizedLight.js",
+        "ui/src/themes/spotify.js",
+        "ui/src/themes/tokyoNight.css.js",
+        "ui/src/themes/tokyoNight.js",
+        "ui/src/themes/tokyoNightLight.css.js",
+        "ui/src/themes/tokyoNightLight.js",
+        "ui/src/themes/useCurrentTheme.js",
+        "ui/src/transcode/browserProfile.js",
+        "ui/src/transcode/decisionService.js",
+        "ui/src/transcode/index.js",
+        "ui/src/transcoding/TranscodingCreate.jsx",
+        "ui/src/transcoding/TranscodingEdit.jsx",
+        "ui/src/transcoding/TranscodingList.jsx",
+        "ui/src/transcoding/TranscodingNote.jsx",
+        "ui/src/transcoding/TranscodingShow.jsx",
+        "ui/src/transcoding/index.js",
+        "ui/src/useChangeThemeColor.jsx",
+        "ui/src/user/DeleteUserButton.jsx",
+        "ui/src/user/LibrarySelectionField.jsx",
+        "ui/src/user/UserCreate.jsx",
+        "ui/src/user/UserEdit.jsx",
+        "ui/src/user/UserList.jsx",
+        "ui/src/user/index.js",
+        "ui/src/user/userValidation.js",
+        "ui/src/utils/calculateReplayGain.js",
+        "ui/src/utils/formatters.js",
+        "ui/src/utils/index.js",
+        "ui/src/utils/intersperse.js",
+        "ui/src/utils/notifications.js",
+        "ui/src/utils/openInNewTab.js",
+        "ui/src/utils/thumbhash.js",
+        "ui/src/utils/urls.js",
+        "ui/src/utils/validations.js",
+        "ui/src/vite-env.d.ts"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "ui/src",
+      "uses": []
+    },
+    {
+      "about": [
+        "migration",
+        "goose",
+        "sql",
+        "rescan",
+        "varchar"
+      ],
+      "across": [],
+      "files": [
+        "db/migrations/20200130083147_create_schema.go",
+        "db/migrations/20200131183653_standardize_item_type.go",
+        "db/migrations/20200208222418_add_defaults_to_annotations.go",
+        "db/migrations/20200220143731_change_duration_to_float.go",
+        "db/migrations/20200310171621_enable_search_by_albumartist.go",
+        "db/migrations/20200310181627_add_transcoding_and_player_tables.go",
+        "db/migrations/20200319211049_merge_search_into_main_tables.go",
+        "db/migrations/20200325185135_add_album_artist_id.go",
+        "db/migrations/20200326090707_fix_album_artists_importing.go",
+        "db/migrations/20200327193744_add_year_range_to_album.go",
+        "db/migrations/20200404214704_add_indexes.go",
+        "db/migrations/20200409002249_enable_search_by_tracks_artists.go",
+        "db/migrations/20200411164603_add_created_and_updated_fields_to_playlists.go",
+        "db/migrations/20200418110522_reindex_to_fix_album_years.go",
+        "db/migrations/20200419222708_reindex_to_change_full_text_search.go",
+        "db/migrations/20200423204116_add_sort_fields.go",
+        "db/migrations/20200508093059_add_artist_song_count.go",
+        "db/migrations/20200512104202_add_disc_subtitle.go",
+        "db/migrations/20200516140647_add_playlist_tracks_table.go",
+        "db/migrations/20200608153717_referential_integrity.go",
+        "db/migrations/20200706231659_add_default_transcodings.go",
+        "db/migrations/20200710211442_add_playlist_path.go",
+        "db/migrations/20200731095603_create_play_queues_table.go",
+        "db/migrations/20200801101355_create_bookmark_table.go",
+        "db/migrations/20200819111809_drop_email_unique_constraint.go",
+        "db/migrations/20201003111749_add_starred_at_index.go",
+        "db/migrations/20201010162350_add_album_size.go",
+        "db/migrations/20201012210022_add_artist_playlist_size.go",
+        "db/migrations/20201021085410_add_mbids.go",
+        "db/migrations/20201021093209_add_media_file_indexes.go",
+        "db/migrations/20201021135455_add_media_file_artist_index.go",
+        "db/migrations/20201030162009_add_artist_info_table.go",
+        "db/migrations/20201110205344_add_comments_and_lyrics.go",
+        "db/migrations/20201128100726_add_real-path_option.go",
+        "db/migrations/20201213124814_add_all_artist_ids_to_album.go",
+        "db/migrations/20210322132848_add_timestamp_indexes.go",
+        "db/migrations/20210418232815_fix_album_comments.go",
+        "db/migrations/20210430212322_add_bpm_metadata.go",
+        "db/migrations/20210530121921_create_shares_table.go",
+        "db/migrations/20210601231734_update_share_fieldnames.go",
+        "db/migrations/20210616150710_encrypt_all_passwords.go",
+        "db/migrations/20210619231716_drop_player_name_unique_constraint.go",
+        "db/migrations/20210623155401_add_user_prefs_player_scrobbler_enabled.go",
+        "db/migrations/20210625223901_add_referential_integrity_to_user_props.go",
+        "db/migrations/20210626213026_add_scrobble_buffer.go",
+        "db/migrations/20210715151153_add_genre_tables.go",
+        "db/migrations/20210821212604_add_mediafile_channels.go",
+        "db/migrations/20211008205505_add_smart_playlist.go",
+        "db/migrations/20211023184825_add_order_title_to_media_file.go",
+        "db/migrations/20211026191915_unescape_lyrics_and_comments.go",
+        "db/migrations/20211029213200_add_userid_to_playlist.go",
+        "db/migrations/20211102215414_add_alphabetical_by_artist_index.go",
+        "db/migrations/20211105162746_remove_invalid_artist_ids.go",
+        "db/migrations/20220724231849_add_musicbrainz_release_track_id.go",
+        "db/migrations/20221219112733_add_album_image_paths.go",
+        "db/migrations/20221219140528_remove_cover_art_id.go",
+        "db/migrations/20230112111457_add_album_paths.go",
+        "db/migrations/20230114121537_touch_playlists.go",
+        "db/migrations/20230115103212_create_internet_radio.go",
+        "db/migrations/20230117155559_add_replaygain_metadata.go",
+        "db/migrations/20230117180400_add_album_info.go",
+        "db/migrations/20230119152657_recreate_share_table.go",
+        "db/migrations/20230202143713_change_path_list_separator.go",
+        "db/migrations/20230209181414_change_image_files_list_separator.go",
+        "db/migrations/20230310222612_add_download_to_share.go",
+        "db/migrations/20230404104309_empty_sql_migration.sql",
+        "db/migrations/20230515184510_add_release_date.go",
+        "db/migrations/20230616214944_rename_musicbrainz_recording_id.go",
+        "db/migrations/20231208182311_add_discs_to_album.go",
+        "db/migrations/20231209211223_alter_lyric_column.go",
+        "db/migrations/20240122223340_add_default_values_to_null_columns.go.go",
+        "db/migrations/20240426202913_add_id_to_scrobble_buffer.go",
+        "db/migrations/20240511210036_add_sample_rate.go",
+        "db/migrations/20240511220020_add_library_table.go",
+        "db/migrations/20240629152843_remove_annotation_id.go",
+        "db/migrations/20240802044339_player_use_user_id_over_username.go",
+        "db/migrations/20241020003138_add_sort_tags_index.sql",
+        "db/migrations/20241024125533_fix_sort_tags_collation_and_index.sql",
+        "db/migrations/20241026183640_support_new_scanner.go",
+        "db/migrations/20250522013904_share_user_id_on_delete.sql",
+        "db/migrations/20250611010101_playqueue_current_to_index.go",
+        "db/migrations/20250701010101_add_folder_hash.go",
+        "db/migrations/20250701010102_add_annotation_user_foreign_key.sql",
+        "db/migrations/20250701010103_add_library_stats.go",
+        "db/migrations/20250701010104_make_replaygain_fields_nullable.go",
+        "db/migrations/20250701010105_remove_dangling_items.sql",
+        "db/migrations/20250701010106_add_participant_stats_to_all_artists.sql",
+        "db/migrations/20250701010107_add_mbid_indexes.sql",
+        "db/migrations/20250701010108_add_multi_library_support.go",
+        "db/migrations/20250823142158_make_playqueue_position_int.sql",
+        "db/migrations/20251109010105_add_annotation_rating_date.sql",
+        "db/migrations/20251206013022_create_scrobbles_table.sql",
+        "db/migrations/20260104203627_playlist_case_insensitive_name.sql",
+        "db/migrations/20260106000620_create_plugin_table.sql",
+        "db/migrations/20260117201522_add_avg_rating_column.sql",
+        "db/migrations/20260220173400_add_fts5_search.go",
+        "db/migrations/20260228020813_add_plugin_allow_write_access.sql",
+        "db/migrations/20260228172956_add_playlist_image_file.go",
+        "db/migrations/20260302021413_rename_playlist_image_fields.go",
+        "db/migrations/20260307175815_add_codec_and_update_transcodings.go",
+        "db/migrations/20260309120007_fix_probe_data_null.go",
+        "db/migrations/20260309203355_ensure_default_transcodings.go",
+        "db/migrations/20260310113858_fix_aac_transcode_command.go",
+        "db/migrations/20260315233131_add_artist_uploaded_image.go",
+        "db/migrations/20260316000000_normalize_timestamps.sql",
+        "db/migrations/20260318182414_add_radio_uploaded_image.go",
+        "db/migrations/20260405124200_fix_schema_inconsistencies.sql",
+        "db/migrations/20260410201914_fix_zero_album_created_at.sql",
+        "db/migrations/20260513173954_move_ss_before_input.go",
+        "db/migrations/20260520211813_add_media_file_artists_composite_index.sql",
+        "db/migrations/20260612171826_add_media_file_missing_library_id_index.sql",
+        "db/migrations/20260612222838_make_bpm_bitdepth_nullable.sql",
+        "db/migrations/20260618120509_add_metadata_to_default_transcodings.go",
+        "db/migrations/20260629123100_recently_added_plain_indexes.sql",
+        "db/migrations/20260702152457_backfill_artist_search_normalized.go",
+        "db/migrations/20260703013908_optimize_media_file_sort_indexes.sql",
+        "db/migrations/20260712211040_add_primary_key_and_update_index_for_scrobbles.sql",
+        "db/migrations/20260714120000_add_playlist_average_rating.sql",
+        "db/migrations/20260714123822_add_media_file_title_sort_covering_index.sql",
+        "db/migrations/20260719005427_add_album_replaygain.go",
+        "db/migrations/20260720015443_uniform_canonical_ids.go",
+        "db/migrations/20260722023032_add_artwork_tables.sql",
+        "db/migrations/20260810143445_reorder_album_artists_unique_constraint.sql",
+        "db/migrations/20260811023338_add_item_genre_tag_indexes.sql",
+        "db/migrations/20260815015320_add_user_scrobble_filter.sql",
+        "db/migrations/20260816180040_renormalize_album_created_at.sql",
+        "db/migrations/20260818002312_add_playlist_imported_hash.sql",
+        "db/migrations/20260819204637_add_artwork_trace_columns.sql",
+        "db/migrations/20260822062750_add_user_token_epoch.sql",
+        "db/migrations/20260901225726_normalize_artwork_last_failure.sql",
+        "db/migrations/20260922230428_clamp_media_file_int32_tag_numbers.sql",
+        "db/migrations/20260924010054_add_player_api_key_hash.sql",
+        "db/migrations/20260929221042_add_library_pid_columns.sql",
+        "db/migrations/20261110010105_create_api_grant.sql",
+        "db/migrations/20261124120000_add_folder_lyrics_files.sql",
+        "db/migrations/20261126010159_recently_added_by_scan_time.sql",
+        "db/migrations/20261127164354_keep_old_default_album_pid.sql",
+        "db/migrations/20261206020535_tune_indexes.sql",
+        "db/migrations/20261210195531_store_timestamps_as_unix_millis.go",
+        "db/migrations/20261212190240_cover_list_queries.sql",
+        "db/migrations/20261213182555_cache_artist_release_counts.sql",
+        "db/migrations/20261213233529_maintain_browsable_tags.sql",
+        "db/migrations/20261216145905_lowercase_and_fill_codec.go",
+        "db/migrations/20261218171141_add_plugin_auth.sql",
+        "db/migrations/20261219163759_add_plugin_allowed_hosts.sql",
+        "db/migrations/20261220235030_cover_artist_stats_size.sql",
+        "db/migrations/20261221051956_add_plugin_sqlite_max_size.sql",
+        "db/migrations/migration.go"
+      ],
+      "flat": false,
+      "inside": 0.4699999988079071,
+      "path": "db/migrations",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "yaml",
+        "item",
+        "bucket",
+        "tag",
+        "page"
+      ],
+      "across": [],
+      "files": [
+        "api/bundled/openapi.yaml",
+        "api/embed.go",
+        "api/openapi/components/headers/CacheControlNoStore.yaml",
+        "api/openapi/components/headers/ETag.yaml",
+        "api/openapi/components/headers/WWWAuthenticate.yaml",
+        "api/openapi/components/parameters/artistFilter.yaml",
+        "api/openapi/components/parameters/artistInclude.yaml",
+        "api/openapi/components/parameters/artistSort.yaml",
+        "api/openapi/components/parameters/facetField.yaml",
+        "api/openapi/components/parameters/facetInclude.yaml",
+        "api/openapi/components/parameters/facetLimit.yaml",
+        "api/openapi/components/parameters/facetMode.yaml",
+        "api/openapi/components/parameters/facetQ.yaml",
+        "api/openapi/components/parameters/facetSort.yaml",
+        "api/openapi/components/parameters/facetValueMode.yaml",
+        "api/openapi/components/parameters/facets.yaml",
+        "api/openapi/components/parameters/filter.yaml",
+        "api/openapi/components/parameters/granularity.yaml",
+        "api/openapi/components/parameters/ids.yaml",
+        "api/openapi/components/parameters/include.yaml",
+        "api/openapi/components/parameters/index.yaml",
+        "api/openapi/components/parameters/limit.yaml",
+        "api/openapi/components/parameters/listFilter.yaml",
+        "api/openapi/components/parameters/listIds.yaml",
+        "api/openapi/components/parameters/listLimit.yaml",
+        "api/openapi/components/parameters/listQ.yaml",
+        "api/openapi/components/parameters/listSort.yaml",
+        "api/openapi/components/parameters/offset.yaml",
+        "api/openapi/components/parameters/q.yaml",
+        "api/openapi/components/parameters/releaseFilter.yaml",
+        "api/openapi/components/parameters/releaseInclude.yaml",
+        "api/openapi/components/parameters/releaseSort.yaml",
+        "api/openapi/components/parameters/sections.yaml",
+        "api/openapi/components/parameters/seed.yaml",
+        "api/openapi/components/parameters/sort.yaml",
+        "api/openapi/components/parameters/stats.yaml",
+        "api/openapi/components/parameters/total.yaml",
+        "api/openapi/components/responses/BadRequest.yaml",
+        "api/openapi/components/responses/Conflict.yaml",
+        "api/openapi/components/responses/Forbidden.yaml",
+        "api/openapi/components/responses/InternalError.yaml",
+        "api/openapi/components/responses/NotFound.yaml",
+        "api/openapi/components/responses/NotModified.yaml",
+        "api/openapi/components/responses/PayloadTooLarge.yaml",
+        "api/openapi/components/responses/TooManyRequests.yaml",
+        "api/openapi/components/responses/Unauthorized.yaml",
+        "api/openapi/components/schemas/Aggregate.yaml",
+        "api/openapi/components/schemas/Artist.yaml",
+        "api/openapi/components/schemas/ArtistList.yaml",
+        "api/openapi/components/schemas/ArtistResponse.yaml",
+        "api/openapi/components/schemas/ArtistRole.yaml",
+        "api/openapi/components/schemas/AuthUser.yaml",
+        "api/openapi/components/schemas/Bucket.yaml",
+        "api/openapi/components/schemas/BucketIndex.yaml",
+        "api/openapi/components/schemas/Capabilities.yaml",
+        "api/openapi/components/schemas/CoreCapability.yaml",
+        "api/openapi/components/schemas/CredentialsRequest.yaml",
+        "api/openapi/components/schemas/EntityRef.yaml",
+        "api/openapi/components/schemas/Facet.yaml",
+        "api/openapi/components/schemas/FacetMode.yaml",
+        "api/openapi/components/schemas/FacetValue.yaml",
+        "api/openapi/components/schemas/FacetValueList.yaml",
+        "api/openapi/components/schemas/Field.yaml",
+        "api/openapi/components/schemas/FieldList.yaml",
+        "api/openapi/components/schemas/FieldStats.yaml",
+        "api/openapi/components/schemas/FieldType.yaml",
+        "api/openapi/components/schemas/FilterOperator.yaml",
+        "api/openapi/components/schemas/Filters.yaml",
+        "api/openapi/components/schemas/GenreList.yaml",
+        "api/openapi/components/schemas/Grant.yaml",
+        "api/openapi/components/schemas/GrantCreated.yaml",
+        "api/openapi/components/schemas/GrantList.yaml",
+        "api/openapi/components/schemas/GrantsCapability.yaml",
+        "api/openapi/components/schemas/Granularity.yaml",
+        "api/openapi/components/schemas/GroupingCapability.yaml",
+        "api/openapi/components/schemas/ListMeta.yaml",
+        "api/openapi/components/schemas/LoginMethods.yaml",
+        "api/openapi/components/schemas/LogoutResponse.yaml",
+        "api/openapi/components/schemas/Participant.yaml",
+        "api/openapi/components/schemas/PasswordCapability.yaml",
+        "api/openapi/components/schemas/PasswordChangeRequest.yaml",
+        "api/openapi/components/schemas/PasswordLoginMethod.yaml",
+        "api/openapi/components/schemas/Problem.yaml",
+        "api/openapi/components/schemas/Release.yaml",
+        "api/openapi/components/schemas/ReleaseDates.yaml",
+        "api/openapi/components/schemas/ReleaseLibrary.yaml",
+        "api/openapi/components/schemas/ReleaseList.yaml",
+        "api/openapi/components/schemas/ReleaseMusicBrainz.yaml",
+        "api/openapi/components/schemas/ReleaseReplayGain.yaml",
+        "api/openapi/components/schemas/ReleaseResponse.yaml",
+        "api/openapi/components/schemas/Scope.yaml",
+        "api/openapi/components/schemas/ScopeRequest.yaml",
+        "api/openapi/components/schemas/Section.yaml",
+        "api/openapi/components/schemas/ServerInfo.yaml",
+        "api/openapi/components/schemas/TagValueList.yaml",
+        "api/openapi/components/schemas/TagsCapability.yaml",
+        "api/openapi/components/schemas/Track.yaml",
+        "api/openapi/components/schemas/TrackAudio.yaml",
+        "api/openapi/components/schemas/TrackDates.yaml",
+        "api/openapi/components/schemas/TrackFile.yaml",
+        "api/openapi/components/schemas/TrackLibrary.yaml",
+        "api/openapi/components/schemas/TrackList.yaml",
+        "api/openapi/components/schemas/TrackMusicBrainz.yaml",
+        "api/openapi/components/schemas/TrackReplayGain.yaml",
+        "api/openapi/components/schemas/TrackResponse.yaml",
+        "api/openapi/components/schemas/ValidationError.yaml",
+        "api/openapi/openapi.yaml",
+        "api/openapi/paths/artists.yaml",
+        "api/openapi/paths/auth.yaml",
+        "api/openapi/paths/capabilities.yaml",
+        "api/openapi/paths/fields.yaml",
+        "api/openapi/paths/genres.yaml",
+        "api/openapi/paths/openapi.yaml",
+        "api/openapi/paths/releases.yaml",
+        "api/openapi/paths/server.yaml",
+        "api/openapi/paths/tags.yaml",
+        "api/openapi/paths/tracks.yaml"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "api",
+      "uses": []
+    },
+    {
+      "about": [
+        "json",
+        "host",
+        "pdk",
+        "extism",
+        "permission"
+      ],
+      "across": [],
+      "files": [
+        "plugins/auth_adapter.go",
+        "plugins/capabilities.go",
+        "plugins/capabilities/auth.go",
+        "plugins/capabilities/auth.yaml",
+        "plugins/capabilities/doc.go",
+        "plugins/capabilities/lifecycle.go",
+        "plugins/capabilities/lifecycle.yaml",
+        "plugins/capabilities/lyrics.go",
+        "plugins/capabilities/lyrics.yaml",
+        "plugins/capabilities/metadata_agent.go",
+        "plugins/capabilities/metadata_agent.yaml",
+        "plugins/capabilities/scheduler_callback.go",
+        "plugins/capabilities/scheduler_callback.yaml",
+        "plugins/capabilities/scrobbler.go",
+        "plugins/capabilities/scrobbler.yaml",
+        "plugins/capabilities/sonic_similarity.go",
+        "plugins/capabilities/sonic_similarity.yaml",
+        "plugins/capabilities/taskworker.go",
+        "plugins/capabilities/taskworker.yaml",
+        "plugins/capabilities/websocket_callback.go",
+        "plugins/capabilities/websocket_callback.yaml",
+        "plugins/capability_lifecycle.go",
+        "plugins/cmd/ndpgen/internal/generator.go",
+        "plugins/cmd/ndpgen/internal/parser.go",
+        "plugins/cmd/ndpgen/internal/pdk_parser.go",
+        "plugins/cmd/ndpgen/internal/types.go",
+        "plugins/cmd/ndpgen/internal/xtp_schema.go",
+        "plugins/cmd/ndpgen/internal/xtp_schema_validate.go",
+        "plugins/cmd/ndpgen/main.go",
+        "plugins/cmd/ndpgen/tools.go",
+        "plugins/config_validation.go",
+        "plugins/examples/coverartarchive-py/plugin/__init__.py",
+        "plugins/examples/crypto-ticker/main.go",
+        "plugins/examples/discord-rich-presence-rs/Cargo.toml",
+        "plugins/examples/discord-rich-presence-rs/src/lib.rs",
+        "plugins/examples/discord-rich-presence-rs/src/rpc.rs",
+        "plugins/examples/library-inspector-rs/Cargo.toml",
+        "plugins/examples/library-inspector-rs/src/lib.rs",
+        "plugins/examples/minimal/main.go",
+        "plugins/examples/nowplaying-py/plugin/__init__.py",
+        "plugins/examples/webhook-rs/Cargo.toml",
+        "plugins/examples/webhook-rs/src/lib.rs",
+        "plugins/examples/wikimedia/main.go",
+        "plugins/examples/wikimedia/prepare.sh",
+        "plugins/examples/wikimedia/xtp.toml",
+        "plugins/host/artwork.go",
+        "plugins/host/cache.go",
+        "plugins/host/config.go",
+        "plugins/host/doc.go",
+        "plugins/host/http.go",
+        "plugins/host/kvstore.go",
+        "plugins/host/library.go",
+        "plugins/host/matcher.go",
+        "plugins/host/scheduler.go",
+        "plugins/host/scrobble_retriever.go",
+        "plugins/host/sqlite.go",
+        "plugins/host/storage.go",
+        "plugins/host/subsonicapi.go",
+        "plugins/host/task.go",
+        "plugins/host/users.go",
+        "plugins/host/websocket.go",
+        "plugins/host_artwork.go",
+        "plugins/host_cache.go",
+        "plugins/host_config.go",
+        "plugins/host_httpclient.go",
+        "plugins/host_kvstore.go",
+        "plugins/host_library.go",
+        "plugins/host_matcher.go",
+        "plugins/host_netguard.go",
+        "plugins/host_scheduler.go",
+        "plugins/host_scrobbleretriever.go",
+        "plugins/host_sqlite.go",
+        "plugins/host_storage.go",
+        "plugins/host_subsonicapi.go",
+        "plugins/host_taskqueue.go",
+        "plugins/host_users.go",
+        "plugins/host_websocket.go",
+        "plugins/internal/streamtest/generate.sh",
+        "plugins/internal/streamtest/streamtest.go",
+        "plugins/lyrics_adapter.go",
+        "plugins/manager.go",
+        "plugins/manager_cache.go",
+        "plugins/manager_call.go",
+        "plugins/manager_loader.go",
+        "plugins/manager_plugin.go",
+        "plugins/manager_sync.go",
+        "plugins/manager_watcher.go",
+        "plugins/manifest.go",
+        "plugins/metadata_agent.go",
+        "plugins/migrate.go",
+        "plugins/package.go",
+        "plugins/pdk/go/host/sqlite_rows.go",
+        "plugins/pdk/go/stream/handles.go",
+        "plugins/pdk/go/stream/stream.go",
+        "plugins/pdk/go/stream/stream_stub.go",
+        "plugins/pdk/rust/nd-pdk-capabilities/Cargo.toml",
+        "plugins/pdk/rust/nd-pdk-host/Cargo.toml",
+        "plugins/pdk/rust/nd-pdk-host/src/nd_host_sqlite_ext.rs",
+        "plugins/pdk/rust/nd-pdk-types/Cargo.toml",
+        "plugins/pdk/rust/nd-pdk-types/src/hostcall.rs",
+        "plugins/pdk/rust/nd-pdk-types/src/stream.rs",
+        "plugins/pdk/rust/nd-pdk/Cargo.toml",
+        "plugins/pdk/rust/nd-pdk/src/lib.rs",
+        "plugins/sandbox_fs.go",
+        "plugins/scrobbler_adapter.go",
+        "plugins/sonic_similarity_adapter.go",
+        "plugins/stream_hostfuncs.go",
+        "plugins/stream_table.go",
+        "plugins/streams/streams.go",
+        "plugins/types/track.go",
+        "plugins/types/types.go"
+      ],
+      "flat": false,
+      "inside": 0.6200000047683716,
+      "path": "plugins",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 30
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 18
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "db/sqlb"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/scrobbler"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/agents"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "scheduler"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/pluginauth"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "rest",
+        "artist",
+        "lyric",
+        "role",
+        "album"
+      ],
+      "across": [],
+      "files": [
+        "model/album.go",
+        "model/annotation.go",
+        "model/artist.go",
+        "model/artist_info.go",
+        "model/artwork.go",
+        "model/artwork_id.go",
+        "model/bookmark.go",
+        "model/criteria/criteria.go",
+        "model/criteria/fields.go",
+        "model/criteria/group.go",
+        "model/criteria/json.go",
+        "model/criteria/operators.go",
+        "model/criteria/sort.go",
+        "model/criteria/stats.go",
+        "model/criteria/walk.go",
+        "model/datastore.go",
+        "model/errors.go",
+        "model/file_types.go",
+        "model/folder.go",
+        "model/genre.go",
+        "model/get_entity.go",
+        "model/grant.go",
+        "model/id/id.go",
+        "model/image.go",
+        "model/library.go",
+        "model/library_matcher.go",
+        "model/lyrics.go",
+        "model/lyrics_lrc.go",
+        "model/lyrics_lyricsfile.go",
+        "model/lyrics_normalize.go",
+        "model/lyrics_parse.go",
+        "model/lyrics_srt.go",
+        "model/lyrics_ttml.go",
+        "model/mediafile.go",
+        "model/metadata/legacy_ids.go",
+        "model/metadata/map_mediafile.go",
+        "model/metadata/map_participants.go",
+        "model/metadata/metadata.go",
+        "model/metadata/persistent_ids.go",
+        "model/participants.go",
+        "model/player.go",
+        "model/playlist.go",
+        "model/playqueue.go",
+        "model/plugin.go",
+        "model/properties.go",
+        "model/radio.go",
+        "model/request/request.go",
+        "model/scanner.go",
+        "model/scrobble.go",
+        "model/scrobble_buffer.go",
+        "model/searchable.go",
+        "model/share.go",
+        "model/tag.go",
+        "model/tag_mappings.go",
+        "model/transcoding.go",
+        "model/user.go",
+        "model/user_identity.go",
+        "model/user_props.go"
+      ],
+      "flat": false,
+      "inside": 0.18000000715255737,
+      "path": "model",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 19
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "db/sqlb"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "resources"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "sql",
+        "select",
+        "dbtx",
+        "order",
+        "sqlizer"
+      ],
+      "across": [],
+      "files": [
+        "persistence/album_repository.go",
+        "persistence/artist_query.go",
+        "persistence/artist_repository.go",
+        "persistence/artwork_hydration.go",
+        "persistence/artwork_queue_repository.go",
+        "persistence/artwork_repository.go",
+        "persistence/criteria_group_fields.go",
+        "persistence/criteria_groups.go",
+        "persistence/criteria_index.go",
+        "persistence/criteria_positions.go",
+        "persistence/criteria_sql.go",
+        "persistence/criteria_stats.go",
+        "persistence/folder_repository.go",
+        "persistence/genre_repository.go",
+        "persistence/grant_repository.go",
+        "persistence/helpers.go",
+        "persistence/item_filters.go",
+        "persistence/library_repository.go",
+        "persistence/mediafile_repository.go",
+        "persistence/persistence.go",
+        "persistence/persistencetest/overlay.go",
+        "persistence/persistencetest/persistencetest.go",
+        "persistence/persistencetest/seed.go",
+        "persistence/player_repository.go",
+        "persistence/playlist_repository.go",
+        "persistence/playlist_track_repository.go",
+        "persistence/playqueue_repository.go",
+        "persistence/plugin_cleanup.go",
+        "persistence/plugin_repository.go",
+        "persistence/property_repository.go",
+        "persistence/radio_repository.go",
+        "persistence/scrobble_buffer_repository.go",
+        "persistence/scrobble_repository.go",
+        "persistence/share_repository.go",
+        "persistence/smart_playlist_repository.go",
+        "persistence/sql_annotations.go",
+        "persistence/sql_base_repository.go",
+        "persistence/sql_bookmarks.go",
+        "persistence/sql_ownership.go",
+        "persistence/sql_participations.go",
+        "persistence/sql_restful.go",
+        "persistence/sql_search.go",
+        "persistence/sql_search_fts.go",
+        "persistence/sql_search_like.go",
+        "persistence/sql_tags.go",
+        "persistence/tag_repository.go",
+        "persistence/transcoding_repository.go",
+        "persistence/user_identity_repository.go",
+        "persistence/user_props_repository.go",
+        "persistence/user_repository.go"
+      ],
+      "flat": false,
+      "inside": 0.3700000047683716,
+      "path": "persistence",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 160
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "db/sqlb"
+          },
+          "links": 46
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 26
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 22
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "db"
+          },
+          "links": 4
+        }
+      ]
+    },
+    {
+      "about": [
+        "byte",
+        "utf8",
+        "compile",
+        "fscache",
+        "humanize"
+      ],
+      "across": [],
+      "files": [
+        "utils/cache/cached_http_client.go",
+        "utils/cache/file_caches.go",
+        "utils/cache/file_haunter.go",
+        "utils/cache/simple_cache.go",
+        "utils/cache/spread_fs.go",
+        "utils/cache/spread_fs_unix.go",
+        "utils/cache/spread_fs_windows.go",
+        "utils/chrono/meter.go",
+        "utils/context.go",
+        "utils/encrypt.go",
+        "utils/files.go",
+        "utils/gg/gg.go",
+        "utils/gravatar/gravatar.go",
+        "utils/hasher/hasher.go",
+        "utils/httpclient/httpclient.go",
+        "utils/index_group_parser.go",
+        "utils/ioutils/ioutils.go",
+        "utils/jsoncommentstrip/jsoncommentstrip.go",
+        "utils/limiter.go",
+        "utils/merge/merge_fs.go",
+        "utils/nanoid/nanoid.go",
+        "utils/natural/natural.go",
+        "utils/netguard/netguard.go",
+        "utils/number/number.go",
+        "utils/pl/pipelines.go",
+        "utils/random/number.go",
+        "utils/random/weighted_random_chooser.go",
+        "utils/req/req.go",
+        "utils/run/run.go",
+        "utils/shellquote/shellquote.go",
+        "utils/singleton/singleton.go",
+        "utils/slice/slice.go",
+        "utils/str/content_disposition.go",
+        "utils/str/normalize_fts.go",
+        "utils/str/sanitize_strings.go",
+        "utils/str/similarity.go",
+        "utils/str/str.go",
+        "utils/time.go"
+      ],
+      "flat": false,
+      "inside": 0.029999999329447746,
+      "path": "utils",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "json",
+        "response",
+        "request",
+        "req",
+        "router"
+      ],
+      "across": [],
+      "files": [
+        "server/apiv1/api.go",
+        "server/apiv1/artists_handlers.go",
+        "server/apiv1/auth_handlers.go",
+        "server/apiv1/buckets.go",
+        "server/apiv1/dto.go",
+        "server/apiv1/entity_fields.go",
+        "server/apiv1/facets.go",
+        "server/apiv1/facets_handlers.go",
+        "server/apiv1/fields_handlers.go",
+        "server/apiv1/filters.go",
+        "server/apiv1/gate.go",
+        "server/apiv1/genres_handlers.go",
+        "server/apiv1/grouping.go",
+        "server/apiv1/json_codec.go",
+        "server/apiv1/lists.go",
+        "server/apiv1/oapi-codegen-overlay.yaml",
+        "server/apiv1/oapi-codegen.yaml",
+        "server/apiv1/problem.go",
+        "server/apiv1/reference.go",
+        "server/apiv1/releases_handlers.go",
+        "server/apiv1/server_handlers.go",
+        "server/apiv1/spec.go",
+        "server/apiv1/stats.go",
+        "server/apiv1/tags_handlers.go",
+        "server/apiv1/tracks_handlers.go"
+      ],
+      "flat": false,
+      "inside": 0.4099999964237213,
+      "path": "server/apiv1",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 41
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/apiauth"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/browse"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "server"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/auth"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "api",
+        "response",
+        "router",
+        "http",
+        "item"
+      ],
+      "across": [],
+      "files": [
+        "server/jellyfin/annotations.go",
+        "server/jellyfin/api.go",
+        "server/jellyfin/audiomuse.go",
+        "server/jellyfin/auth.go",
+        "server/jellyfin/browsing.go",
+        "server/jellyfin/discovery.go",
+        "server/jellyfin/dto/dto.go",
+        "server/jellyfin/dto/fields.go",
+        "server/jellyfin/dto/ids.go",
+        "server/jellyfin/dto/mappers.go",
+        "server/jellyfin/images.go",
+        "server/jellyfin/items.go",
+        "server/jellyfin/library.go",
+        "server/jellyfin/livetv.go",
+        "server/jellyfin/lyrics.go",
+        "server/jellyfin/middlewares.go",
+        "server/jellyfin/playlists.go",
+        "server/jellyfin/quickconnect.go",
+        "server/jellyfin/response.go",
+        "server/jellyfin/sessions.go",
+        "server/jellyfin/similar.go",
+        "server/jellyfin/socket.go",
+        "server/jellyfin/stream.go",
+        "server/jellyfin/system.go",
+        "server/jellyfin/users.go"
+      ],
+      "flat": false,
+      "inside": 0.3400000035762787,
+      "path": "server/jellyfin",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 54
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 16
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "server"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "db/sqlb"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/stream"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/artwork"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/playlists"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/scrobbler"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/auth"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "core"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "image",
+        "img",
+        "artwork",
+        "log",
+        "byte"
+      ],
+      "across": [],
+      "files": [
+        "core/artwork/agent_images.go",
+        "core/artwork/animation.go",
+        "core/artwork/artwork.go",
+        "core/artwork/blurhash/blurhash.go",
+        "core/artwork/disc.go",
+        "core/artwork/dominant/dominant.go",
+        "core/artwork/folders_album.go",
+        "core/artwork/folders_artist.go",
+        "core/artwork/gate.go",
+        "core/artwork/housekeeping.go",
+        "core/artwork/image_cache.go",
+        "core/artwork/image_store.go",
+        "core/artwork/library_fs.go",
+        "core/artwork/playlist_cover.go",
+        "core/artwork/processor.go",
+        "core/artwork/prune.go",
+        "core/artwork/resize.go",
+        "core/artwork/resolve.go",
+        "core/artwork/sources.go",
+        "core/artwork/thumbhash/thumbhash.go",
+        "core/artwork/trace.go",
+        "core/artwork/uploader.go",
+        "core/artwork/wire_providers.go",
+        "core/artwork/worker.go"
+      ],
+      "flat": false,
+      "inside": 0.30000001192092896,
+      "path": "core/artwork",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 37
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 19
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 17
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/ffmpeg"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/agents"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "db/sqlb"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/storage"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "persistence"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "resources"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/auth"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "subsonic",
+        "api",
+        "response",
+        "http",
+        "router"
+      ],
+      "across": [],
+      "files": [
+        "server/subsonic/album_lists.go",
+        "server/subsonic/api.go",
+        "server/subsonic/auth_limiter.go",
+        "server/subsonic/bookmarks.go",
+        "server/subsonic/browsing.go",
+        "server/subsonic/helpers.go",
+        "server/subsonic/jukebox.go",
+        "server/subsonic/library_scanning.go",
+        "server/subsonic/lyrics.go",
+        "server/subsonic/media_annotation.go",
+        "server/subsonic/media_retrieval.go",
+        "server/subsonic/middlewares.go",
+        "server/subsonic/opensubsonic.go",
+        "server/subsonic/playlists.go",
+        "server/subsonic/radio.go",
+        "server/subsonic/responses/errors.go",
+        "server/subsonic/responses/responses.go",
+        "server/subsonic/searching.go",
+        "server/subsonic/sharing.go",
+        "server/subsonic/sonic_similarity.go",
+        "server/subsonic/stream.go",
+        "server/subsonic/system.go",
+        "server/subsonic/transcode.go",
+        "server/subsonic/users.go"
+      ],
+      "flat": false,
+      "inside": 0.2199999988079071,
+      "path": "server/subsonic",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 57
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 32
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/stream"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "core"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "server"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/scrobbler"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/metrics"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/playback"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/playlists"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/artwork"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/ffmpeg"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "resources"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/auth"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "cobra",
+        "fatal",
+        "log",
+        "path",
+        "admin"
+      ],
+      "across": [],
+      "files": [
+        "cmd/artwork.go",
+        "cmd/backup.go",
+        "cmd/doctor.go",
+        "cmd/inspect.go",
+        "cmd/missing.go",
+        "cmd/pls.go",
+        "cmd/plugin.go",
+        "cmd/root.go",
+        "cmd/scan.go",
+        "cmd/search.go",
+        "cmd/signaller_nounix.go",
+        "cmd/signaller_unix.go",
+        "cmd/svc.go",
+        "cmd/user.go",
+        "cmd/utils.go",
+        "cmd/wire_injectors.go"
+      ],
+      "flat": false,
+      "inside": 0.10999999940395355,
+      "path": "cmd",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 23
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "db"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/artwork"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "core"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "plugins"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "scanner"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "db/sqlb"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/playlists"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "persistence"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/metrics"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/agents"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/jellyfin"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "adapters"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/nativeapi"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "server"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/playback"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "resources"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/auth"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "scheduler"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "client",
+        "response",
+        "url",
+        "http",
+        "artist"
+      ],
+      "across": [],
+      "files": [
+        "adapters/deezer/client.go",
+        "adapters/deezer/client_auth.go",
+        "adapters/deezer/deezer.go",
+        "adapters/deezer/responses.go",
+        "adapters/gotaglib/gotaglib.go",
+        "adapters/lastfm/agent.go",
+        "adapters/lastfm/auth_router.go",
+        "adapters/lastfm/client.go",
+        "adapters/lastfm/link_token.go",
+        "adapters/lastfm/responses.go",
+        "adapters/lastfm/token_received.html",
+        "adapters/listenbrainz/agent.go",
+        "adapters/listenbrainz/auth_router.go",
+        "adapters/listenbrainz/client.go"
+      ],
+      "flat": false,
+      "inside": 0.1599999964237213,
+      "path": "adapters",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/agents"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/scrobbler"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "server"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/storage"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/auth"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "http",
+        "server",
+        "response",
+        "header",
+        "chi"
+      ],
+      "across": [],
+      "files": [
+        "server/nativeapi/artists.go",
+        "server/nativeapi/config.go",
+        "server/nativeapi/image_upload.go",
+        "server/nativeapi/inspect.go",
+        "server/nativeapi/library.go",
+        "server/nativeapi/metadata.go",
+        "server/nativeapi/missing.go",
+        "server/nativeapi/native_api.go",
+        "server/nativeapi/playlists.go",
+        "server/nativeapi/plugin.go",
+        "server/nativeapi/queue.go",
+        "server/nativeapi/quickconnect.go",
+        "server/nativeapi/radios.go",
+        "server/nativeapi/translations.go"
+      ],
+      "flat": false,
+      "inside": 0.17000000178813934,
+      "path": "server/nativeapi",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 16
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "server"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "core"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/playlists"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/artwork"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/metrics"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "resources"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "storage",
+        "event",
+        "device",
+        "music",
+        "file"
+      ],
+      "across": [],
+      "files": [
+        "core/storage/interface.go",
+        "core/storage/local/deviceid_unix.go",
+        "core/storage/local/deviceid_windows.go",
+        "core/storage/local/extractors.go",
+        "core/storage/local/local.go",
+        "core/storage/local/watch_events_darwin.go",
+        "core/storage/local/watch_events_default.go",
+        "core/storage/local/watch_events_linux.go",
+        "core/storage/local/watch_events_windows.go",
+        "core/storage/local/watcher.go",
+        "core/storage/storage.go",
+        "core/storage/storagetest/fake_storage.go"
+      ],
+      "flat": false,
+      "inside": 0.15000000596046448,
+      "path": "core/storage",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "sql",
+        "sqlizer",
+        "select",
+        "ssql",
+        "valuer"
+      ],
+      "across": [],
+      "files": [
+        "db/sqlb/delete.go",
+        "db/sqlb/exec.go",
+        "db/sqlb/expr.go",
+        "db/sqlb/insert.go",
+        "db/sqlb/logging.go",
+        "db/sqlb/scan.go",
+        "db/sqlb/select.go",
+        "db/sqlb/sqlb.go",
+        "db/sqlb/time.go",
+        "db/sqlb/tx.go",
+        "db/sqlb/update.go",
+        "db/sqlb/values.go"
+      ],
+      "flat": false,
+      "inside": 0.17000000178813934,
+      "path": "db/sqlb",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "folder",
+        "file",
+        "library",
+        "path",
+        "log"
+      ],
+      "across": [],
+      "files": [
+        "scanner/controller.go",
+        "scanner/external.go",
+        "scanner/folder_entry.go",
+        "scanner/ignore_checker.go",
+        "scanner/image_changes.go",
+        "scanner/phase_1_folders.go",
+        "scanner/phase_2_missing_tracks.go",
+        "scanner/phase_3_refresh_albums.go",
+        "scanner/phase_4_playlists.go",
+        "scanner/scanner.go",
+        "scanner/walk_dir_tree.go",
+        "scanner/watcher.go"
+      ],
+      "flat": false,
+      "inside": 0.1899999976158142,
+      "path": "scanner",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 44
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/storage"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/playlists"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "db/sqlb"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/artwork"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/metrics"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "db"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/auth"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "user",
+        "request",
+        "sqlb",
+        "path",
+        "filepath"
+      ],
+      "across": [],
+      "files": [
+        "core/archiver.go",
+        "core/common.go",
+        "core/inspect.go",
+        "core/library.go",
+        "core/maintenance.go",
+        "core/players.go",
+        "core/share.go",
+        "core/user.go",
+        "core/wire_providers.go"
+      ],
+      "flat": true,
+      "inside": 0.09000000357627869,
+      "path": "core",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 29
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "db/sqlb"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/stream"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/storage"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/artwork"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/playback"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/playlists"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/scrobbler"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/agents"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "depth",
+        "sample",
+        "channel",
+        "transcode",
+        "bitrate"
+      ],
+      "across": [],
+      "files": [
+        "core/stream/aliases.go",
+        "core/stream/codec.go",
+        "core/stream/decider.go",
+        "core/stream/legacy_client.go",
+        "core/stream/limitations.go",
+        "core/stream/limiter.go",
+        "core/stream/media_streamer.go",
+        "core/stream/token.go",
+        "core/stream/types.go"
+      ],
+      "flat": false,
+      "inside": 0.25,
+      "path": "core/stream",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/ffmpeg"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/auth"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "fatal",
+        "snapshot",
+        "casing",
+        "fuzzy",
+        "httpgut"
+      ],
+      "across": [],
+      "files": [
+        "conf/buildtags/doc.go",
+        "conf/buildtags/netgo.go",
+        "conf/buildtags/sqlite_fts5.go",
+        "conf/configtest/configtest.go",
+        "conf/configuration.go",
+        "conf/dir.go",
+        "conf/mime/mime_types.go",
+        "conf/server.go"
+      ],
+      "flat": false,
+      "inside": 0.029999999329447746,
+      "path": "conf",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "resources"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "scheduler"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "postinstall",
+        "arm",
+        "msi",
+        "toml",
+        "goarch"
+      ],
+      "across": [],
+      "files": [
+        "release/build-tags.sh",
+        "release/goreleaser.yml",
+        "release/linux/navidrome.toml",
+        "release/linux/postinstall.sh",
+        "release/linux/preinstall.sh",
+        "release/linux/preremove.sh",
+        "release/verify-binary.sh",
+        "release/wix/build_msi.sh"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "release",
+      "uses": []
+    },
+    {
+      "about": [
+        "response",
+        "url",
+        "http",
+        "header",
+        "server"
+      ],
+      "across": [],
+      "files": [
+        "server/auth.go",
+        "server/compress.go",
+        "server/initial_setup.go",
+        "server/middlewares.go",
+        "server/plugin_auth.go",
+        "server/serve_index.go",
+        "server/server.go",
+        "server/throttle_backlog.go"
+      ],
+      "flat": true,
+      "inside": 0.11999999731779099,
+      "path": "server",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/auth"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/pluginauth"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "db/sqlb"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/metrics"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/ffmpeg"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "ui"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "filesystem",
+        "distro",
+        "prometheus",
+        "containerized",
+        "cpu"
+      ],
+      "across": [],
+      "files": [
+        "core/metrics/insights.go",
+        "core/metrics/insights/data.go",
+        "core/metrics/insights_darwin.go",
+        "core/metrics/insights_default.go",
+        "core/metrics/insights_linux.go",
+        "core/metrics/insights_windows.go",
+        "core/metrics/prometheus.go"
+      ],
+      "flat": false,
+      "inside": 0.03999999910593033,
+      "path": "core/metrics",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "plugins"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "db/sqlb"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/ffmpeg"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "db"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/auth"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "socket",
+        "device",
+        "log",
+        "mpv",
+        "file"
+      ],
+      "across": [],
+      "files": [
+        "core/playback/device.go",
+        "core/playback/mpv/mpv.go",
+        "core/playback/mpv/sockets.go",
+        "core/playback/mpv/sockets_win.go",
+        "core/playback/mpv/track.go",
+        "core/playback/playbackserver.go",
+        "core/playback/queue.go"
+      ],
+      "flat": false,
+      "inside": 0.20000000298023224,
+      "path": "core/playback",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "password",
+        "entitled",
+        "principal",
+        "grant",
+        "credential"
+      ],
+      "across": [],
+      "files": [
+        "core/apiauth/context.go",
+        "core/apiauth/credentials.go",
+        "core/apiauth/scopes.go",
+        "core/apiauth/secret.go",
+        "core/apiauth/service.go"
+      ],
+      "flat": false,
+      "inside": 0.12999999523162842,
+      "path": "core/apiauth",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/auth"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "sample",
+        "header",
+        "patcher",
+        "muxer",
+        "piped"
+      ],
+      "across": [],
+      "files": [
+        "core/ffmpeg/encoders.go",
+        "core/ffmpeg/ffmpeg.go",
+        "core/ffmpeg/flac_streaminfo.go",
+        "core/ffmpeg/mp3_xing.go",
+        "core/ffmpeg/piped_header.go"
+      ],
+      "flat": false,
+      "inside": 0.1899999976158142,
+      "path": "core/ffmpeg",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "pls",
+        "playlist",
+        "owner",
+        "comment",
+        "filepath"
+      ],
+      "across": [],
+      "files": [
+        "core/playlists/import.go",
+        "core/playlists/parse_m3u.go",
+        "core/playlists/parse_nsp.go",
+        "core/playlists/playlists.go",
+        "core/playlists/rest_adapter.go"
+      ],
+      "flat": false,
+      "inside": 0.05999999865889549,
+      "path": "core/playlists",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 22
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "db/sqlb"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "scrobbler",
+        "authorized",
+        "media",
+        "playing",
+        "playback"
+      ],
+      "across": [],
+      "files": [
+        "core/scrobbler/buffered_scrobbler.go",
+        "core/scrobbler/interfaces.go",
+        "core/scrobbler/nowplaying_worker.go",
+        "core/scrobbler/play_tracker.go",
+        "core/scrobbler/playbackreport_worker.go"
+      ],
+      "flat": false,
+      "inside": 0.11999999731779099,
+      "path": "core/scrobbler",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/agents"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "router",
+        "http",
+        "request",
+        "header",
+        "req"
+      ],
+      "across": [],
+      "files": [
+        "server/public/handle_downloads.go",
+        "server/public/handle_images.go",
+        "server/public/handle_shares.go",
+        "server/public/handle_streams.go",
+        "server/public/public.go"
+      ],
+      "flat": false,
+      "inside": 0.05999999865889549,
+      "path": "server/public",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/auth"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/stream"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "server"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core/artwork"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "core"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "ui"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "mbid",
+        "song",
+        "artist",
+        "retriever",
+        "biography"
+      ],
+      "across": [],
+      "files": [
+        "core/agents/agents.go",
+        "core/agents/interfaces.go",
+        "core/agents/local_agent.go",
+        "core/agents/session_keys.go"
+      ],
+      "flat": false,
+      "inside": 0.05000000074505806,
+      "path": "core/agents",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "db/sqlb"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "bucket",
+        "granularity",
+        "page",
+        "req",
+        "grouper"
+      ],
+      "across": [],
+      "files": [
+        "core/browse/buckets.go",
+        "core/browse/facets.go",
+        "core/browse/grouping.go",
+        "core/browse/list.go"
+      ],
+      "flat": false,
+      "inside": 0.2199999988079071,
+      "path": "core/browse",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "sqlb",
+        "sql",
+        "errorf",
+        "database",
+        "driver"
+      ],
+      "across": [],
+      "files": [
+        "db/backup.go",
+        "db/db.go",
+        "db/optimize.go",
+        "db/repair.go"
+      ],
+      "flat": true,
+      "inside": 0.10000000149011612,
+      "path": "db",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "db/sqlb"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "logrus",
+        "redaction",
+        "stringer",
+        "dur",
+        "journal"
+      ],
+      "across": [],
+      "files": [
+        "log/formatters.go",
+        "log/journal.go",
+        "log/log.go",
+        "log/redactrus.go"
+      ],
+      "flat": false,
+      "inside": 0.009999999776482582,
+      "path": "log",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "embed",
+        "aart",
+        "aif",
+        "alac",
+        "alb"
+      ],
+      "across": [],
+      "files": [
+        "resources/banner.go",
+        "resources/embed.go",
+        "resources/mappings.yaml",
+        "resources/mime_types.yaml"
+      ],
+      "flat": false,
+      "inside": 0.10999999940395355,
+      "path": "resources",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "analyzer",
+        "insp",
+        "linter",
+        "reportf",
+        "typeutil"
+      ],
+      "across": [],
+      "files": [
+        "tools/ctxvariant/ctxvariant.go",
+        "tools/ctxvariant/plugin.go",
+        "tools/sqltext/plugin.go",
+        "tools/sqltext/sqltext.go"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "tools",
+      "uses": []
+    },
+    {
+      "about": [
+        "color",
+        "coverage",
+        "java",
+        "noscript",
+        "reporter"
+      ],
+      "across": [],
+      "files": [
+        "ui/embed.go",
+        "ui/index.html",
+        "ui/prettier.config.js",
+        "ui/vite.config.js"
+      ],
+      "flat": true,
+      "inside": 0.0,
+      "path": "ui",
+      "uses": []
+    },
+    {
+      "about": [
+        "port",
+        "image",
+        "loglevel",
+        "sessiontimeout",
+        "traefik"
+      ],
+      "across": [],
+      "files": [
+        "contrib/docker-compose/docker-compose-caddy.yml",
+        "contrib/docker-compose/docker-compose-traefik.yml",
+        "contrib/k8s/manifest.yml"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "contrib",
+      "uses": []
+    },
+    {
+      "about": [
+        "admin",
+        "user",
+        "audience",
+        "issuer",
+        "epoch"
+      ],
+      "across": [],
+      "files": [
+        "core/auth/auth.go",
+        "core/auth/claims.go",
+        "core/auth/first_admin.go"
+      ],
+      "flat": false,
+      "inside": 0.029999999329447746,
+      "path": "core/auth",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "utils"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "subject",
+        "login",
+        "user",
+        "redirect",
+        "email"
+      ],
+      "across": [],
+      "files": [
+        "core/pluginauth/pluginauth.go",
+        "core/pluginauth/provider.go",
+        "core/pluginauth/users.go"
+      ],
+      "flat": false,
+      "inside": 0.12999999523162842,
+      "path": "core/pluginauth",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "model"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "conf"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "cron",
+        "crontab",
+        "schedule",
+        "logger",
+        "descriptor"
+      ],
+      "across": [],
+      "files": [
+        "scheduler/crontab_schedule.go",
+        "scheduler/log_adapter.go",
+        "scheduler/scheduler.go"
+      ],
+      "flat": false,
+      "inside": 0.17000000178813934,
+      "path": "scheduler",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "log"
+          },
+          "links": 1
+        }
+      ]
+    }
+  ],
+  "files": 1181,
+  "layers": [
+    {
+      "apart": [
+        "contrib",
+        "release",
+        "tools"
+      ],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "artwork",
+              "cobra",
+              "user"
+            ],
+            "altitude": 37,
+            "files": 16,
+            "inside": 0.10999999940395355,
+            "path": "cmd"
+          }
+        ],
+        [
+          {
+            "about": [
+              "artist",
+              "client",
+              "response"
+            ],
+            "altitude": 31,
+            "files": 14,
+            "inside": 0.1599999964237213,
+            "path": "adapters"
+          },
+          {
+            "about": [
+              "host",
+              "pdk",
+              "stream"
+            ],
+            "altitude": 24,
+            "files": 111,
+            "inside": 0.6200000047683716,
+            "path": "plugins"
+          },
+          {
+            "about": [
+              "folder",
+              "library",
+              "path"
+            ],
+            "altitude": 31,
+            "files": 12,
+            "inside": 0.1899999976158142,
+            "path": "scanner"
+          }
+        ],
+        [
+          {
+            "about": [
+              "api",
+              "http",
+              "server"
+            ],
+            "altitude": 37,
+            "files": 106,
+            "inside": 0.3100000023841858,
+            "path": "server"
+          }
+        ],
+        [
+          {
+            "about": [
+              "yaml",
+              "openapi",
+              "granularity"
+            ],
+            "altitude": 50,
+            "files": 117,
+            "inside": 0.0,
+            "path": "api"
+          },
+          {
+            "about": [
+              "image",
+              "ffmpeg",
+              "sample"
+            ],
+            "altitude": 34,
+            "files": 111,
+            "inside": 0.23000000417232513,
+            "path": "core"
+          },
+          {
+            "about": [
+              "color",
+              "theme",
+              "button"
+            ],
+            "altitude": 27,
+            "files": 346,
+            "inside": 1.0,
+            "path": "ui"
+          }
+        ],
+        [
+          {
+            "about": [
+              "select",
+              "playlist",
+              "persistence"
+            ],
+            "altitude": 45,
+            "files": 50,
+            "inside": 0.3700000047683716,
+            "path": "persistence"
+          }
+        ],
+        [
+          {
+            "about": [
+              "transaction",
+              "migration",
+              "database"
+            ],
+            "altitude": 31,
+            "files": 164,
+            "inside": 0.2800000011920929,
+            "path": "db"
+          }
+        ],
+        [
+          {
+            "about": [
+              "tag",
+              "ttml",
+              "role"
+            ],
+            "altitude": 57,
+            "files": 58,
+            "inside": 0.18000000715255737,
+            "path": "model"
+          }
+        ],
+        [
+          {
+            "about": [
+              "viper",
+              "set",
+              "mime"
+            ],
+            "altitude": 47,
+            "files": 8,
+            "inside": 0.029999999329447746,
+            "path": "conf"
+          },
+          {
+            "about": [
+              "musicbrainz",
+              "apple",
+              "itune"
+            ],
+            "altitude": 19,
+            "files": 4,
+            "inside": 0.10999999940395355,
+            "path": "resources"
+          },
+          {
+            "about": [
+              "cache",
+              "sfs",
+              "address"
+            ],
+            "altitude": 18,
+            "files": 38,
+            "inside": 0.029999999329447746,
+            "path": "utils"
+          }
+        ],
+        [
+          {
+            "about": [
+              "git",
+              "ui",
+              "url"
+            ],
+            "altitude": 29,
+            "files": 2,
+            "inside": 0.17000000178813934,
+            "path": "consts"
+          },
+          {
+            "about": [
+              "cron",
+              "crontab",
+              "errorf"
+            ],
+            "altitude": 19,
+            "files": 3,
+            "inside": 0.17000000178813934,
+            "path": "scheduler"
+          }
+        ],
+        [
+          {
+            "about": [
+              "logger",
+              "logrus",
+              "log"
+            ],
+            "altitude": 23,
+            "files": 4,
+            "inside": 0.009999999776482582,
+            "path": "log"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "ui/src/store"
+      ],
+      "path": "ui/src",
+      "rows": [
+        [
+          {
+            "about": [
+              "artist",
+              "biography",
+              "lightbox"
+            ],
+            "altitude": 34,
+            "files": 10,
+            "inside": 0.15000000596046448,
+            "path": "ui/src/artist"
+          },
+          {
+            "about": [
+              "audio",
+              "audioplayer",
+              "heartbeat"
+            ],
+            "altitude": 40,
+            "files": 7,
+            "inside": 0.25999999046325684,
+            "path": "ui/src/audioplayer"
+          },
+          {
+            "about": [
+              "pid",
+              "folder",
+              "spaced"
+            ],
+            "altitude": 30,
+            "files": 10,
+            "inside": 0.5,
+            "path": "ui/src/library"
+          },
+          {
+            "about": [
+              "file",
+              "button",
+              "csv"
+            ],
+            "altitude": 15,
+            "files": 4,
+            "inside": 0.36000001430511475,
+            "path": "ui/src/missing"
+          },
+          {
+            "about": [
+              "personal",
+              "linked",
+              "tab"
+            ],
+            "altitude": 30,
+            "files": 11,
+            "inside": 0.33000001311302185,
+            "path": "ui/src/personal"
+          },
+          {
+            "about": [
+              "api",
+              "player",
+              "toolbar"
+            ],
+            "altitude": 35,
+            "files": 7,
+            "inside": 0.4699999988079071,
+            "path": "ui/src/player"
+          },
+          {
+            "about": [
+              "refetch",
+              "lock",
+              "reorder"
+            ],
+            "altitude": 34,
+            "files": 12,
+            "inside": 0.1599999964237213,
+            "path": "ui/src/playlist"
+          },
+          {
+            "about": [
+              "manifest",
+              "host",
+              "permission"
+            ],
+            "altitude": 29,
+            "files": 19,
+            "inside": 0.6899999976158142,
+            "path": "ui/src/plugin"
+          },
+          {
+            "about": [
+              "radio",
+              "image",
+              "style"
+            ],
+            "altitude": 13,
+            "files": 6,
+            "inside": 0.20000000298023224,
+            "path": "ui/src/radio"
+          },
+          {
+            "about": [
+              "lyric",
+              "item"
+            ],
+            "altitude": 53,
+            "files": 10,
+            "inside": 0.25999999046325684,
+            "path": "ui/src/reducers"
+          },
+          {
+            "about": [
+              "downloading",
+              "mute",
+              "adjustable"
+            ],
+            "altitude": 27,
+            "files": 5,
+            "inside": 0.1899999976158142,
+            "path": "ui/src/share"
+          },
+          {
+            "about": [
+              "transcoding",
+              "bitrate",
+              "note"
+            ],
+            "altitude": 10,
+            "files": 6,
+            "inside": 0.33000001311302185,
+            "path": "ui/src/transcoding"
+          },
+          {
+            "about": [
+              "form",
+              "user",
+              "password"
+            ],
+            "altitude": 36,
+            "files": 7,
+            "inside": 0.4399999976158142,
+            "path": "ui/src/user"
+          }
+        ],
+        [
+          {
+            "about": [
+              "album",
+              "genre",
+              "roll"
+            ],
+            "altitude": 39,
+            "files": 15,
+            "inside": 0.15000000596046448,
+            "path": "ui/src/album"
+          },
+          {
+            "about": [
+              "song",
+              "order",
+              "favorite"
+            ],
+            "altitude": 47,
+            "files": 4,
+            "inside": 0.10000000149011612,
+            "path": "ui/src/song"
+          },
+          {
+            "about": [
+              "profile",
+              "transcode",
+              "mime"
+            ],
+            "altitude": 34,
+            "files": 3,
+            "inside": 0.17000000178813934,
+            "path": "ui/src/transcode"
+          }
+        ],
+        [
+          {
+            "about": [
+              "icon",
+              "svg",
+              "music"
+            ],
+            "altitude": 21,
+            "files": 3,
+            "inside": 0.0,
+            "path": "ui/src/icons"
+          },
+          {
+            "about": [
+              "login",
+              "panel",
+              "anchor"
+            ],
+            "altitude": 24,
+            "files": 16,
+            "inside": 0.25999999046325684,
+            "path": "ui/src/layout"
+          }
+        ],
+        [
+          {
+            "about": [
+              "dialog",
+              "toml",
+              "align"
+            ],
+            "altitude": 24,
+            "files": 18,
+            "inside": 0.550000011920929,
+            "path": "ui/src/dialogs"
+          },
+          {
+            "about": [
+              "color",
+              "background",
+              "mui"
+            ],
+            "altitude": 13,
+            "files": 57,
+            "inside": 0.8799999952316284,
+            "path": "ui/src/themes"
+          }
+        ],
+        [
+          {
+            "about": [
+              "frame",
+              "remixer",
+              "canvas"
+            ],
+            "altitude": 34,
+            "files": 67,
+            "inside": 0.27000001072883606,
+            "path": "ui/src/common"
+          }
+        ],
+        [
+          {
+            "about": [
+              "set",
+              "event",
+              "listenbrainz"
+            ],
+            "altitude": 59,
+            "files": 9,
+            "inside": 0.12999999523162842,
+            "path": "ui/src/actions"
+          },
+          {
+            "about": [
+              "language",
+              "storage"
+            ],
+            "altitude": 60,
+            "files": 4,
+            "inside": 0.17000000178813934,
+            "path": "ui/src/i18n"
+          },
+          {
+            "about": [
+              "url",
+              "http",
+              "client"
+            ],
+            "altitude": 27,
+            "files": 1,
+            "inside": 0.0,
+            "path": "ui/src/subsonic"
+          }
+        ],
+        [
+          {
+            "about": [
+              "response",
+              "library",
+              "authorization"
+            ],
+            "altitude": 43,
+            "files": 4,
+            "inside": 0.23999999463558197,
+            "path": "ui/src/dataProvider"
+          }
+        ],
+        [
+          {
+            "about": [
+              "byte",
+              "alpha",
+              "height"
+            ],
+            "altitude": 10,
+            "files": 9,
+            "inside": 0.09000000357627869,
+            "path": "ui/src/utils"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "core/browse",
+        "core/playback",
+        "core/playlists",
+        "core/pluginauth"
+      ],
+      "path": "core",
+      "rows": [
+        [
+          {
+            "about": [
+              "grant",
+              "credential",
+              "password"
+            ],
+            "altitude": 41,
+            "files": 5,
+            "inside": 0.12999999523162842,
+            "path": "core/apiauth"
+          },
+          {
+            "about": [
+              "item",
+              "artwork",
+              "image"
+            ],
+            "altitude": 29,
+            "files": 24,
+            "inside": 0.30000001192092896,
+            "path": "core/artwork"
+          },
+          {
+            "about": [
+              "artist",
+              "album",
+              "weighted"
+            ],
+            "altitude": 65,
+            "files": 2,
+            "inside": 0.029999999329447746,
+            "path": "core/external"
+          },
+          {
+            "about": [
+              "lyric",
+              "fsy",
+              "sidecar"
+            ],
+            "altitude": 39,
+            "files": 2,
+            "inside": 0.09000000357627869,
+            "path": "core/lyrics"
+          },
+          {
+            "about": [
+              "metric",
+              "prometheus",
+              "insight"
+            ],
+            "altitude": 23,
+            "files": 7,
+            "inside": 0.03999999910593033,
+            "path": "core/metrics"
+          },
+          {
+            "about": [
+              "url",
+              "host",
+              "publicurl"
+            ],
+            "altitude": 3,
+            "files": 1,
+            "inside": 0.0,
+            "path": "core/publicurl"
+          },
+          {
+            "about": [
+              "scrobbler",
+              "playback",
+              "playing"
+            ],
+            "altitude": 43,
+            "files": 5,
+            "inside": 0.11999999731779099,
+            "path": "core/scrobbler"
+          },
+          {
+            "about": [
+              "sonic",
+              "similarity",
+              "errorf"
+            ],
+            "altitude": 63,
+            "files": 1,
+            "inside": 0.0,
+            "path": "core/sonic"
+          },
+          {
+            "about": [
+              "profile",
+              "bitrate",
+              "request"
+            ],
+            "altitude": 24,
+            "files": 9,
+            "inside": 0.25,
+            "path": "core/stream"
+          }
+        ],
+        [
+          {
+            "about": [
+              "claim",
+              "audience",
+              "jwt"
+            ],
+            "altitude": 52,
+            "files": 3,
+            "inside": 0.029999999329447746,
+            "path": "core/auth"
+          },
+          {
+            "about": [
+              "probe",
+              "ffmpeg",
+              "buffer"
+            ],
+            "altitude": 7,
+            "files": 5,
+            "inside": 0.1899999976158142,
+            "path": "core/ffmpeg"
+          },
+          {
+            "about": [
+              "mbid",
+              "isrc",
+              "score"
+            ],
+            "altitude": 58,
+            "files": 2,
+            "inside": 0.0,
+            "path": "core/matcher"
+          },
+          {
+            "about": [
+              "fs",
+              "ffs",
+              "storage"
+            ],
+            "altitude": 13,
+            "files": 12,
+            "inside": 0.15000000596046448,
+            "path": "core/storage"
+          }
+        ],
+        [
+          {
+            "about": [
+              "retriever",
+              "cooldown",
+              "biography"
+            ],
+            "altitude": 67,
+            "files": 4,
+            "inside": 0.05000000074505806,
+            "path": "core/agents"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "server/apiv1",
+        "server/nativeapi"
+      ],
+      "path": "server",
+      "rows": [
+        [
+          {
+            "about": [
+              "item",
+              "api",
+              "jellyfin"
+            ],
+            "altitude": 39,
+            "files": 25,
+            "inside": 0.3400000035762787,
+            "path": "server/jellyfin"
+          },
+          {
+            "about": [
+              "http",
+              "server",
+              "artwork"
+            ],
+            "altitude": 14,
+            "files": 5,
+            "inside": 0.05999999865889549,
+            "path": "server/public"
+          },
+          {
+            "about": [
+              "response",
+              "subsonic",
+              "player"
+            ],
+            "altitude": 43,
+            "files": 24,
+            "inside": 0.2199999988079071,
+            "path": "server/subsonic"
+          }
+        ],
+        [
+          {
+            "about": [
+              "event",
+              "message",
+              "broker"
+            ],
+            "altitude": 63,
+            "files": 2,
+            "inside": 0.03999999910593033,
+            "path": "server/events"
+          },
+          {
+            "about": [
+              "album",
+              "genre",
+              "artist"
+            ],
+            "altitude": 85,
+            "files": 1,
+            "inside": 0.0,
+            "path": "server/filter"
+          },
+          {
+            "about": [
+              "image",
+              "header",
+              "etag"
+            ],
+            "altitude": 11,
+            "files": 1,
+            "inside": 0.0,
+            "path": "server/imghttp"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "plugins/cmd",
+        "plugins/internal",
+        "plugins/pdk"
+      ],
+      "path": "plugins",
+      "rows": [
+        [
+          {
+            "about": [
+              "pdk",
+              "log",
+              "url"
+            ],
+            "altitude": 20,
+            "files": 14,
+            "inside": 0.20000000298023224,
+            "path": "plugins/examples"
+          }
+        ],
+        [
+          {
+            "about": [
+              "login",
+              "lyric",
+              "authentication"
+            ],
+            "altitude": 52,
+            "files": 19,
+            "inside": 0.07999999821186066,
+            "path": "plugins/capabilities"
+          },
+          {
+            "about": [
+              "host",
+              "scrobble",
+              "http"
+            ],
+            "altitude": 35,
+            "files": 16,
+            "inside": 0.0,
+            "path": "plugins/host"
+          }
+        ],
+        [
+          {
+            "about": [
+              "album",
+              "mbz",
+              "mbid"
+            ],
+            "altitude": 71,
+            "files": 2,
+            "inside": 0.10000000149011612,
+            "path": "plugins/types"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "utils/cache",
+        "utils/str"
+      ],
+      "path": "utils",
+      "rows": [
+        [
+          {
+            "about": [
+              "reseed",
+              "set",
+              "lock"
+            ],
+            "altitude": 52,
+            "files": 1,
+            "inside": 0.0,
+            "path": "utils/hasher"
+          },
+          {
+            "about": [
+              "http",
+              "request",
+              "httpclient"
+            ],
+            "altitude": 21,
+            "files": 1,
+            "inside": 0.0,
+            "path": "utils/httpclient"
+          }
+        ],
+        [
+          {
+            "about": [
+              "netip",
+              "address",
+              "ip"
+            ],
+            "altitude": 5,
+            "files": 1,
+            "inside": 0.0,
+            "path": "utils/netguard"
+          },
+          {
+            "about": [
+              "weighted",
+              "chooser",
+              "rnd"
+            ],
+            "altitude": 78,
+            "files": 2,
+            "inside": 0.10999999940395355,
+            "path": "utils/random"
+          }
+        ],
+        [
+          {
+            "about": [],
+            "altitude": 25,
+            "files": 1,
+            "inside": 0.0,
+            "path": "utils/number"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 3427,
+  "name": "navidrome",
+  "schema": "lexis.audit/1"
+}

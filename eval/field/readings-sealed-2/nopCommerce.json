@@ -1,0 +1,412 @@
+{
+ "repo": "nopCommerce",
+ "summary": "nopCommerce is an ASP.NET Core e-commerce platform with a plugin system. Project references run one way: Nop.Core (entities and infrastructure) <- Nop.Data (repositories, data providers) <- Nop.Services (business logic) <- Nop.Web.Framework <- Nop.Web (storefront plus Admin area), with plugins on top. Inside each library the code is grouped by business area (Catalog, Orders, Customers and so on), mirrored between Core/Domain and Services. The areas are folders only, in one assembly, and services call each other freely, including some two-way pairs. The main debt is very large services and controllers, a few web-framework concerns inside the service layer, and duplicated form-handling code in presentation.",
+ "layers": [
+  [
+   "src/Plugins/"
+  ],
+  [
+   "src/Presentation/Nop.Web/"
+  ],
+  [
+   "src/Presentation/Nop.Web.Framework/"
+  ],
+  [
+   "src/Libraries/Nop.Services/"
+  ],
+  [
+   "src/Libraries/Nop.Data/"
+  ],
+  [
+   "src/Libraries/Nop.Core/"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "catalog",
+   "paths": [
+    "src/Libraries/Nop.Services/Catalog/",
+    "src/Libraries/Nop.Core/Domain/Catalog/",
+    "src/Libraries/Nop.Services/PriceLists/",
+    "src/Libraries/Nop.Core/Domain/PriceLists/",
+    "src/Libraries/Nop.Services/Attributes/",
+    "src/Libraries/Nop.Core/Domain/Attributes/",
+    "src/Libraries/Nop.Services/FilterLevels/",
+    "src/Libraries/Nop.Core/Domain/FilterLevels/",
+    "src/Libraries/Nop.Services/Seo/",
+    "src/Libraries/Nop.Core/Domain/Seo/"
+   ],
+   "about": "products, categories, attributes, price lists, URL slugs",
+   "basis": "directory"
+  },
+  {
+   "name": "orders and checkout",
+   "paths": [
+    "src/Libraries/Nop.Services/Orders/",
+    "src/Libraries/Nop.Core/Domain/Orders/"
+   ],
+   "about": "cart, checkout, order placement, returns, gift cards, reward points",
+   "basis": "directory"
+  },
+  {
+   "name": "payments",
+   "paths": [
+    "src/Libraries/Nop.Services/Payments/",
+    "src/Libraries/Nop.Core/Domain/Payments/"
+   ],
+   "about": "payment method contract and dispatch",
+   "basis": "directory"
+  },
+  {
+   "name": "shipping",
+   "paths": [
+    "src/Libraries/Nop.Services/Shipping/",
+    "src/Libraries/Nop.Core/Domain/Shipping/"
+   ],
+   "about": "shipping rates, pickup, warehouses",
+   "basis": "directory"
+  },
+  {
+   "name": "tax",
+   "paths": [
+    "src/Libraries/Nop.Services/Tax/",
+    "src/Libraries/Nop.Core/Domain/Tax/"
+   ],
+   "about": "tax calculation and VAT checks",
+   "basis": "directory"
+  },
+  {
+   "name": "discounts",
+   "paths": [
+    "src/Libraries/Nop.Services/Discounts/",
+    "src/Libraries/Nop.Core/Domain/Discounts/"
+   ],
+   "about": "discount rules and limits",
+   "basis": "directory"
+  },
+  {
+   "name": "customers and identity",
+   "paths": [
+    "src/Libraries/Nop.Services/Customers/",
+    "src/Libraries/Nop.Core/Domain/Customers/",
+    "src/Libraries/Nop.Services/Authentication/",
+    "src/Libraries/Nop.Services/Security/",
+    "src/Libraries/Nop.Core/Domain/Security/",
+    "src/Libraries/Nop.Services/Gdpr/",
+    "src/Libraries/Nop.Core/Domain/Gdpr/"
+   ],
+   "about": "accounts, login, permissions, ACL, privacy",
+   "basis": "directory"
+  },
+  {
+   "name": "vendors and affiliates",
+   "paths": [
+    "src/Libraries/Nop.Services/Vendors/",
+    "src/Libraries/Nop.Core/Domain/Vendors/",
+    "src/Libraries/Nop.Services/Affiliates/",
+    "src/Libraries/Nop.Core/Domain/Affiliates/"
+   ],
+   "about": "marketplace parties",
+   "basis": "directory"
+  },
+  {
+   "name": "messaging",
+   "paths": [
+    "src/Libraries/Nop.Services/Messages/",
+    "src/Libraries/Nop.Core/Domain/Messages/",
+    "src/Libraries/Nop.Services/Reminders/",
+    "src/Libraries/Nop.Core/Domain/Reminders/"
+   ],
+   "about": "email/SMS templates, queue, newsletters, reminders",
+   "basis": "directory"
+  },
+  {
+   "name": "content",
+   "paths": [
+    "src/Libraries/Nop.Services/Blogs/",
+    "src/Libraries/Nop.Core/Domain/Blogs/",
+    "src/Libraries/Nop.Services/Topics/",
+    "src/Libraries/Nop.Core/Domain/Topics/",
+    "src/Libraries/Nop.Services/Menus/",
+    "src/Libraries/Nop.Core/Domain/Menus/",
+    "src/Libraries/Nop.Services/Cms/",
+    "src/Libraries/Nop.Core/Domain/Cms/",
+    "src/Libraries/Nop.Services/Themes/"
+   ],
+   "about": "blog, topics, menus, widgets, themes",
+   "basis": "directory"
+  },
+  {
+   "name": "store and localization",
+   "paths": [
+    "src/Libraries/Nop.Services/Stores/",
+    "src/Libraries/Nop.Core/Domain/Stores/",
+    "src/Libraries/Nop.Services/Localization/",
+    "src/Libraries/Nop.Core/Domain/Localization/",
+    "src/Libraries/Nop.Services/Directory/",
+    "src/Libraries/Nop.Core/Domain/Directory/",
+    "src/Libraries/Nop.Core/Domain/Translation/"
+   ],
+   "about": "multi-store, languages, currencies, countries",
+   "basis": "directory"
+  },
+  {
+   "name": "media",
+   "paths": [
+    "src/Libraries/Nop.Services/Media/",
+    "src/Libraries/Nop.Core/Domain/Media/"
+   ],
+   "about": "pictures, downloads, video",
+   "basis": "directory"
+  },
+  {
+   "name": "import and export",
+   "paths": [
+    "src/Libraries/Nop.Services/ExportImport/"
+   ],
+   "about": "Excel/XML import and export",
+   "basis": "directory"
+  },
+  {
+   "name": "installation",
+   "paths": [
+    "src/Libraries/Nop.Services/Installation/"
+   ],
+   "about": "database seeding and sample data",
+   "basis": "directory"
+  },
+  {
+   "name": "storefront web",
+   "paths": [
+    "src/Presentation/Nop.Web/Controllers/",
+    "src/Presentation/Nop.Web/Factories/",
+    "src/Presentation/Nop.Web/Models/",
+    "src/Presentation/Nop.Web/Components/",
+    "src/Presentation/Nop.Web/Validators/"
+   ],
+   "about": "public store MVC: controllers and view-model factories",
+   "basis": "directory"
+  },
+  {
+   "name": "admin web",
+   "paths": [
+    "src/Presentation/Nop.Web/Areas/Admin/"
+   ],
+   "about": "back office MVC area",
+   "basis": "directory"
+  },
+  {
+   "name": "plugins",
+   "paths": [
+    "src/Plugins/"
+   ],
+   "about": "independently deployable integrations and optional features",
+   "basis": "documented"
+  }
+ ],
+ "shared": [
+  "src/Libraries/Nop.Core/Caching/",
+  "src/Libraries/Nop.Core/Configuration/",
+  "src/Libraries/Nop.Core/Events/",
+  "src/Libraries/Nop.Core/Http/",
+  "src/Libraries/Nop.Core/Infrastructure/",
+  "src/Libraries/Nop.Core/ComponentModel/",
+  "src/Libraries/Nop.Core/Rss/",
+  "src/Libraries/Nop.Core/Security/",
+  "src/Libraries/Nop.Data/",
+  "src/Presentation/Nop.Web.Framework/",
+  "src/Presentation/Nop.Web/Infrastructure/",
+  "src/Presentation/Nop.Web/Extensions/",
+  "src/Presentation/Nop.Web/Program.cs",
+  "src/Libraries/Nop.Services/Caching/",
+  "src/Libraries/Nop.Services/Common/",
+  "src/Libraries/Nop.Services/Configuration/",
+  "src/Libraries/Nop.Services/Events/",
+  "src/Libraries/Nop.Services/Helpers/",
+  "src/Libraries/Nop.Services/Html/",
+  "src/Libraries/Nop.Services/Logging/",
+  "src/Libraries/Nop.Services/Plugins/",
+  "src/Libraries/Nop.Services/ScheduleTasks/",
+  "src/Libraries/Nop.Services/ArtificialIntelligence/",
+  "src/Libraries/Nop.Core/Domain/Configuration/",
+  "src/Libraries/Nop.Core/Domain/ScheduleTasks/",
+  "src/Libraries/Nop.Core/Domain/Common/",
+  "src/Libraries/Nop.Core/Domain/Logging/",
+  "src/Libraries/Nop.Core/Domain/ArtificialIntelligence/"
+ ],
+ "findings": [
+  {
+   "kind": "two-in-one",
+   "where": [
+    "src/Libraries/Nop.Services/Orders/OrderProcessingService.cs"
+   ],
+   "says": "A 3,600-line service covers order placement, recurring payments, shipment transitions, payment capture/refund/void, reward points, gift cards and notifications. Placement, post-order payment operations and fulfilment are separate modules.",
+   "evidence": [
+    "src/Libraries/Nop.Services/Orders/OrderProcessingService.cs:1657 PlaceOrderAsync",
+    "src/Libraries/Nop.Services/Orders/OrderProcessingService.cs:1962 ProcessNextRecurringPaymentAsync",
+    "src/Libraries/Nop.Services/Orders/OrderProcessingService.cs:2307 ShipAsync",
+    "src/Libraries/Nop.Services/Orders/OrderProcessingService.cs:2716 RefundAsync",
+    "src/Libraries/Nop.Services/Orders/OrderProcessingService.cs:972 SetActivatedValueForPurchasedGiftCardsAsync",
+    "src/Libraries/Nop.Services/Orders/OrderProcessingService.cs:828 SendNotificationsAndSaveNotesAsync"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/Libraries/Nop.Services/Authentication/External/ExternalAuthenticationService.cs",
+    "src/Libraries/Nop.Services/Customers/CustomerRegistrationService.cs",
+    "src/Libraries/Nop.Services/Messages/NotificationService.cs"
+   ],
+   "says": "The service layer returns MVC action results with storefront route names and writes to TempData, so business services decide web navigation.",
+   "evidence": [
+    "src/Libraries/Nop.Services/Customers/CustomerRegistrationService.cs:456 Task<IActionResult> SignInCustomerAsync",
+    "src/Libraries/Nop.Services/Customers/CustomerRegistrationService.cs:487 new RedirectToRouteResult(HOMEPAGE)",
+    "src/Libraries/Nop.Services/Authentication/External/ExternalAuthenticationService.cs:209 redirect to REGISTER_RESULT",
+    "src/Libraries/Nop.Services/Messages/NotificationService.cs:50 ITempDataDictionaryFactory.GetTempData"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "src/Libraries/Nop.Services/ExportImport/ImportManager.cs",
+    "src/Libraries/Nop.Services/ExportImport/ExportManager.cs"
+   ],
+   "says": "One import and one export class (about 4,000 and 3,200 lines) serve products, categories, manufacturers, customers, orders, states and reports, pulling in nearly every area. Split per entity next to its area.",
+   "evidence": [
+    "src/Libraries/Nop.Services/ExportImport/ImportManager.cs:1953 ImportCustomersFromXlsxAsync",
+    "src/Libraries/Nop.Services/ExportImport/ImportManager.cs:2220 ImportProductsFromXlsxAsync",
+    "src/Libraries/Nop.Services/ExportImport/ImportManager.cs:3367 ImportOrdersFromXlsxAsync",
+    "src/Libraries/Nop.Services/ExportImport/ExportManager.cs:1005 ExportManufacturersToXmlAsync",
+    "src/Libraries/Nop.Services/ExportImport/ExportManager.cs:2829 ExportCustomerGdprInfoToXlsxAsync"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "src/Presentation/Nop.Web/Areas/Admin/Controllers/ProductController.cs"
+   ],
+   "says": "The 4,400-line admin controller parses bulk-edit form data, generates attribute combinations with stock rules and saves mappings and inventory itself; this is application logic that belongs in services.",
+   "evidence": [
+    "src/Presentation/Nop.Web/Areas/Admin/Controllers/ProductController.cs:314 SaveCategoryMappingsAsync",
+    "src/Presentation/Nop.Web/Areas/Admin/Controllers/ProductController.cs:556 SaveProductWarehouseInventoryAsync",
+    "src/Presentation/Nop.Web/Areas/Admin/Controllers/ProductController.cs:747 GenerateAttributeCombinationsAsync",
+    "src/Presentation/Nop.Web/Areas/Admin/Controllers/ProductController.cs:847 ParseBulkEditDataAsync"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "src/Presentation/Nop.Web/Controllers/CustomerController.cs",
+    "src/Presentation/Nop.Web/Areas/Admin/Controllers/CustomerController.cs"
+   ],
+   "says": "Turning posted form fields into attribute XML is re-implemented per controller; the customer-attribute version is near identical in storefront and admin.",
+   "evidence": [
+    "src/Presentation/Nop.Web/Controllers/CustomerController.cs:258 ParseCustomCustomerAttributesAsync",
+    "src/Presentation/Nop.Web/Areas/Admin/Controllers/CustomerController.cs:181 ParseCustomCustomerAttributesAsync",
+    "src/Presentation/Nop.Web/Controllers/VendorController.cs:100 ParseVendorAttributesAsync",
+    "src/Presentation/Nop.Web/Controllers/CommonController.cs:110 ParseCustomContactFormAttributesAsync"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "src/Libraries/Nop.Services/Catalog/ProductService.cs",
+    "src/Libraries/Nop.Services/Customers/CustomerService.cs"
+   ],
+   "says": "ProductService also owns inventory, tier prices, pictures, videos, warehouses, stock history and discount mappings; CustomerService also owns roles, passwords, addresses and private messages.",
+   "evidence": [
+    "src/Libraries/Nop.Services/Catalog/ProductService.cs:1777 #region Inventory management",
+    "src/Libraries/Nop.Services/Catalog/ProductService.cs:2135 #region Tier prices",
+    "src/Libraries/Nop.Services/Catalog/ProductService.cs:2236 #region Product pictures",
+    "src/Libraries/Nop.Services/Customers/CustomerService.cs:1400 #region Customer passwords",
+    "src/Libraries/Nop.Services/Customers/CustomerService.cs:1684 #region Private messages"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "hub",
+   "where": [
+    "src/Libraries/Nop.Services/Messages/WorkflowMessageService.cs",
+    "src/Libraries/Nop.Services/Messages/MessageTokenProvider.cs"
+   ],
+   "says": "Messaging knows every domain: one class has a Send method per event of customers, orders, vendors, blogs, returns and stock, and another builds tokens for all their entities, while those areas call back into it.",
+   "evidence": [
+    "src/Libraries/Nop.Services/Messages/WorkflowMessageService.cs:455 SendOrderPlacedStoreOwnerNotificationAsync",
+    "src/Libraries/Nop.Services/Messages/WorkflowMessageService.cs:2535 SendBlogCommentStoreOwnerNotificationMessageAsync",
+    "src/Libraries/Nop.Services/Messages/MessageTokenProvider.cs:1076 AddOrderTokensAsync",
+    "src/Libraries/Nop.Services/Messages/MessageTokenProvider.cs:1477 AddProductTokensAsync",
+    "src/Libraries/Nop.Services/Orders/OrderProcessingService.cs:836 calls workflow message service"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-abstraction",
+   "where": [
+    "src/Libraries/Nop.Core/Nop.Core.csproj"
+   ],
+   "says": "The innermost project, which holds the domain entities, also carries Autofac, Azure Identity, Redis, SQL Server cache and MVC packages, so the domain is not isolated from infrastructure.",
+   "evidence": [
+    "src/Libraries/Nop.Core/Nop.Core.csproj:17 Azure.Identity (comment on line 16 says an IThumbService implementation needs it)",
+    "src/Libraries/Nop.Core/Nop.Core.csproj:20 Mvc.Razor.RuntimeCompilation",
+    "src/Libraries/Nop.Core/Nop.Core.csproj:21 StackExchangeRedis",
+    "src/Libraries/Nop.Core/Nop.Core.csproj:22 Caching.SqlServer"
+   ],
+   "worth": "low",
+   "confidence": "medium"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "src/Libraries/Nop.Services/Catalog/ProductAttributeParser.cs",
+    "src/Libraries/Nop.Services/Attributes/AttributeParser.cs"
+   ],
+   "says": "Product attributes have their own XML parser and formatter alongside the generic AttributeParser<TAttribute,TValue> used for other attribute kinds, so the attribute-XML format is handled in more than one place.",
+   "evidence": [
+    "src/Libraries/Nop.Services/Catalog/ProductAttributeParser.cs:105 SelectNodes //Attributes/ProductAttribute",
+    "src/Libraries/Nop.Services/Attributes/AttributeParser.cs:15 generic AttributeParser",
+    "src/Libraries/Nop.Services/Catalog/ProductAttributeFormatter.cs:20 separate formatter",
+    "src/Libraries/Nop.Services/Orders/CheckoutAttributeFormatter.cs:21 another formatter"
+   ],
+   "worth": "low",
+   "confidence": "medium"
+  }
+ ],
+ "fine": [
+  {
+   "where": "src/Presentation/Nop.Web/Areas/Admin/Factories/",
+   "why": "Same class names (ProductModelFactory, OrderModelFactory) but they build different view models for shoppers and administrators."
+  },
+  {
+   "where": "src/Libraries/Nop.Services/Gdpr/GdprService.cs",
+   "why": "It calls into many areas (line 258 onward), which is inherent in permanently deleting a customer's data."
+  },
+  {
+   "where": "src/Libraries/Nop.Services/Payments/",
+   "why": "Mutual references with Orders are request/result contracts around a plugin interface; gateway code lives in payment plugins."
+  },
+  {
+   "where": "src/Libraries/Nop.Core/Domain/",
+   "why": "Entities for each area sit apart from their services by design, a consistent layer split mirrored by folder names."
+  },
+  {
+   "where": "src/Libraries/Nop.Services/Installation/InstallRequiredData.cs",
+   "why": "Very large and touching every area, but it is declarative first-run seed data."
+  },
+  {
+   "where": "src/Presentation/Nop.Web/Areas/Admin/Controllers/CommonController.cs",
+   "why": "Calls the data provider for backup, reindex and shrink (lines 255-360); these are maintenance operations behind the INopDataProvider abstraction, not business queries."
+  }
+ ]
+}

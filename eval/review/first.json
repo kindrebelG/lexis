@@ -1,0 +1,1120 @@
+[
+ {
+  "repo": "cortex",
+  "commit": "19336a529fc7f4a18040cc4cef38422284716d01",
+  "code": 1,
+  "subject": "perf(ingester): cut postings cache memory with a single-object LRU entry (#7944)",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "ea55b376898cbad97bef046d2ea4fc264dc66689",
+  "code": 1,
+  "subject": "fix(queryeviction): account evictions before cancelling the victim query (#7616)",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "60dbda1e96898328c2854a6e2646f015a96882eb",
+  "code": 1,
+  "subject": "add histogram for query range length in seconds per tenant (#7938)",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "28e0ce6b3237be5aab7ca1ee00218971adee81e4",
+  "code": 1,
+  "subject": "Ruler: do not log an error when the notifier discovery manager stops (#8013)",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "6f80f307707ed338d9e20252b8584206e97d86a7",
+  "code": 1,
+  "subject": "Querier: distinguish explicit start=0 from omitted start in metadata APIs (#8019) (#8019)",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "46b9fc88974e688025f8a13dafdb7a5db6fa839d",
+  "code": 1,
+  "subject": "Enable native histograms by default (#7968)",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "7366a131924c7ec6b15c30c843787106d845cabb",
+  "code": 1,
+  "subject": "Util: reject NaN, Inf and overflowing numeric timestamps in ParseTime (#8032)",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "5e8a307156a2fed844746420b343b02989c32ba9",
+  "code": 4,
+  "subject": "Server: add native histogram buckets to the message size histograms and to test-exporter (",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "f7768ec0238b55b91233f59e9d5de7e272f8dba2",
+  "code": 2,
+  "subject": "fix(scheduler, frontend): create subservicesWatcher (#8024)",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "029834f459927981b0366358a9484060a509ef54",
+  "code": 1,
+  "subject": "Ingester client: release the gRPC connection when stream setup fails (#7969)",
+  "findings": []
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "d88541597fd81cd491ef17d6eeb27c125337c488",
+  "code": 42,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": [
+   {
+    "line": 60,
+    "matter": "machine",
+    "path": "app/models/hooks/web_hook_log.rb",
+    "says": "now speaks of `sql`, as no file beside it does (5 there)"
+   },
+   {
+    "line": 3,
+    "matter": "type",
+    "path": "db/post_migrate/20261019103938_validate_web_hooks_organization_id_fk.rb",
+    "says": "the new type `ValidateWebHooksOrganizationIdFk` is much like `ValidateTagGpgSignaturesProjectIdFk` at db/post_migrate/20260821095513_validate_tag_gpg_signatures_project_id_fk.rb:3: 8 of its 11 names are there too (`Database`, `down`, `Gitlab`, `Migration`, `milestone`, `name` and 2 more)"
+   },
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "db/post_migrate/20261018232642_finalize_hk_backfill_duo_workflows_checkpoint_headers_and_blobs.rb",
+    "says": "a new file, 66% the same as db/post_migrate/20261018232949_finalize_hk_nullify_personal_namespace_id_on_group_wiki_events.rb"
+   }
+  ]
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "f7587f52ed03056b8fec04d738f6ba7e80dabceb",
+  "code": 32,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": [
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "gems/gitlab-banzai/lib/banzai/filter/",
+    "says": "3 new files in gems/gitlab-banzai/lib/banzai/filter/ are 100% the same as files in lib/banzai/filter/ (gems/gitlab-banzai/lib/banzai/filter/base_sanitization_filter.rb and lib/banzai/filter/base_sanitization_filter.rb)"
+   },
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "config/feature_flags/beta/vue3_migrate_dashboard_home.yml",
+    "says": "a new file, 70% the same as config/feature_flags/beta/vue3_migrate_dashboard.yml"
+   }
+  ]
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "2fd116140e20223393ebc1e4f56b553a63309f90",
+  "code": 31,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": [
+   {
+    "line": 3,
+    "matter": "type",
+    "path": "db/migrate/20261013200235_add_reject_unverified_commits_to_push_rules.rb",
+    "says": "the new type `AddRejectUnverifiedCommitsToPushRules` is much like `AddMcpServerEnabledToNamespaceSettings` at db/migrate/20260326045800_add_mcp_server_enabled_to_namespace_settings.rb:3: 7 of its 9 names are there too (`add_column`, `boolean`, `change`, `Database`, `Gitlab`, `Migration` and 1 more)"
+   },
+   {
+    "line": 3,
+    "matter": "type",
+    "path": "db/migrate/20261013200240_add_reject_unverified_commits_to_group_push_rules.rb",
+    "says": "the new type `AddRejectUnverifiedCommitsToGroupPushRules` is much like `AddMcpServerEnabledToNamespaceSettings` at db/migrate/20260326045800_add_mcp_server_enabled_to_namespace_settings.rb:3: 7 of its 9 names are there too (`add_column`, `boolean`, `change`, `Database`, `Gitlab`, `Migration` and 1 more)"
+   },
+   {
+    "line": 3,
+    "matter": "type",
+    "path": "db/migrate/20261013200242_add_reject_unverified_commits_to_organization_push_rules.rb",
+    "says": "the new type `AddRejectUnverifiedCommitsToOrganizationPushRules` is much like `AddMcpServerEnabledToNamespaceSettings` at db/migrate/20260326045800_add_mcp_server_enabled_to_namespace_settings.rb:3: 7 of its 9 names are there too (`add_column`, `boolean`, `change`, `Database`, `Gitlab`, `Migration` and 1 more)"
+   }
+  ]
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "bb14d80893fce5fd9b393951d97dec8b3731db97",
+  "code": 50,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": [
+   {
+    "line": 3,
+    "matter": "type",
+    "path": "db/migrate/20261017142714_reinstate_project_fk_on_duo_code_review_findings.rb",
+    "says": "the new type `ReinstateProjectFkOnDuoCodeReviewFindings` is much like `AddProjectFkToObservabilityProjectO11ySettings` at db/migrate/20260831223241_add_project_fk_to_observability_project_o11y_settings.rb:3: 15 of its 16 names are there too (`add_concurrent_foreign_key`, `cascade`, `column`, `Database`, `disable_ddl_transaction`, `down` and 9 more)"
+   },
+   {
+    "line": 3,
+    "matter": "type",
+    "path": "db/migrate/20261017142715_reinstate_merge_request_fk_on_duo_code_review_findings.rb",
+    "says": "the new type `ReinstateMergeRequestFkOnDuoCodeReviewFindings` is much like `AddFkDuoWorkflowsWorkflowMergeRequestsToMergeRequests` at db/migrate/20260604100401_add_fk_duo_workflows_workflow_merge_requests_to_merge_requests.rb:3: 15 of its 16 names are there too (`add_concurrent_foreign_key`, `cascade`, `column`, `Database`, `disable_ddl_transaction`, `down` and 9 more)"
+   },
+   {
+    "line": 3,
+    "matter": "type",
+    "path": "db/migrate/20261017142717_reinstate_note_fk_on_duo_code_review_findings.rb",
+    "says": "the new type `ReinstateNoteFkOnDuoCodeReviewFindings` is much like `AddFkDuoWorkflowsWorkflowNotesToNotes` at db/migrate/20260604100431_add_fk_duo_workflows_workflow_notes_to_notes.rb:3: 15 of its 18 names are there too (`add_concurrent_foreign_key`, `cascade`, `column`, `Database`, `disable_ddl_transaction`, `down` and 9 more)"
+   },
+   {
+    "line": 3,
+    "matter": "type",
+    "path": "db/migrate/20261017142713_reinstate_duo_code_review_findings.rb",
+    "says": "the new type `ReinstateDuoCodeReviewFindings` is much like `CreateDependencyFirewallPreventedPackages` at db/migrate/20260907130001_create_dependency_firewall_prevented_packages.rb:3: 22 of its 34 names are there too (`bigint`, `check_constraint`, `create_table`, `Database`, `datetime_with_timezone`, `down` and 16 more)"
+   },
+   {
+    "line": 3,
+    "matter": "type",
+    "path": "db/migrate/20261013110247_widen_import_sync_external_objects_kind_constraint.rb",
+    "says": "the new type `WidenImportSyncExternalObjectsKindConstraint` is much like `RemoveBurnedProjectRoutesPathLengthCheck` at db/migrate/20260622060000_remove_burned_project_routes_path_length_check.rb:18: 10 of its 14 names are there too (`add_check_constraint`, `Database`, `disable_ddl_transaction`, `down`, `Gitlab`, `Migration` and 4 more)"
+   },
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "db/post_migrate/",
+    "says": "3 new files in db/post_migrate/ are 64% the same as files in db/post_migrate/ (db/post_migrate/20261015233511_finalize_hk_delete_duplicate_scan_result_policy_violations.rb and db/post_migrate/20260415235125_finalize_hk_backfill_missing_project_push_rules.rb)"
+   },
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "db/docs/data_retention/duo_code_review_findings.yml",
+    "says": "a new file, 100% the same as db/docs/data_retention/issue_metrics.yml"
+   },
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "app/assets/javascripts/ide/lib/themes/dracula.js",
+    "says": "a new file, 84% the same as app/assets/javascripts/ide/lib/themes/dark.js"
+   },
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "db/migrate/20261017142716_reinstate_workflow_fk_on_duo_code_review_findings.rb",
+    "says": "a new file, 61% the same as db/migrate/20261012090653_add_workflow_foreign_key_to_duo_workflows_session_files.rb"
+   }
+  ]
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "85caa934b5bb930c96a0280b314ec4e86a046c30",
+  "code": 1,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": []
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "22796654cc6f62a952444bb6feff1c4b24543fdf",
+  "code": 41,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": [
+   {
+    "line": 73,
+    "matter": "machine",
+    "path": "app/models/authz/project_grant_sources.rb",
+    "says": "now speaks of `cache`, `sanitize_sql_array`, as no file beside it does (7 there)"
+   },
+   {
+    "line": 3,
+    "matter": "type",
+    "path": "db/click_house/migrate/main/20261013233003_add_versions_to_siphon_ai_governance_sessions.rb",
+    "says": "the new type `AddVersionsToSiphonAiGovernanceSessions` is much like `AddAgentIdentityIdToSiphonAiGovernanceSessions` at db/click_house/migrate/main/20260928100000_add_agent_identity_id_to_siphon_ai_governance_sessions.rb:3: 16 of its 19 names are there too (`ADD`, `ALTER`, `ClickHouse`, `COLUMN`, `down`, `DROP` and 10 more)"
+   },
+   {
+    "line": 3,
+    "matter": "type",
+    "path": "db/migrate/20261013233001_add_versions_to_ai_governance_sessions.rb",
+    "says": "the new type `AddVersionsToAiGovernanceSessions` is much like `AddSidekiqTimezoneOverrideToApplicationSettings` at db/migrate/20260710145120_add_sidekiq_timezone_override_to_application_settings.rb:3: 14 of its 17 names are there too (`add_column`, `add_text_limit`, `Database`, `disable_ddl_transaction`, `down`, `Gitlab` and 8 more)"
+   },
+   {
+    "line": 3,
+    "matter": "type",
+    "path": "db/migrate/20261013233002_add_last_synced_at_to_ai_agent_identities.rb",
+    "says": "the new type `AddLastSyncedAtToAiAgentIdentities` is much like `AddUpdatedAtToMergeRequestReviewers` at db/migrate/20260701082546_add_updated_at_to_merge_request_reviewers.rb:3: 7 of its 9 names are there too (`add_column`, `change`, `Database`, `datetime_with_timezone`, `Gitlab`, `Migration` and 1 more)"
+   },
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "gems/gitlab-banzai/lib/banzai/filter/",
+    "says": "11 new files in gems/gitlab-banzai/lib/banzai/filter/ are 100% the same as files in lib/banzai/filter/ (gems/gitlab-banzai/lib/banzai/filter/ascii_doc_post_processing_filter.rb and lib/banzai/filter/ascii_doc_post_processing_filter.rb)"
+   },
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "gems/gitlab-banzai/lib/banzai/filter/concerns/",
+    "says": "2 new files in gems/gitlab-banzai/lib/banzai/filter/concerns/ are 70% the same as files in lib/banzai/filter/concerns/ (gems/gitlab-banzai/lib/banzai/filter/concerns/pipeline_timing_check.rb and lib/banzai/filter/concerns/pipeline_timing_check.rb)"
+   },
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "gems/gitlab-banzai/lib/banzai/pipeline_base.rb",
+    "says": "a new file, 100% the same as lib/banzai/pipeline_base.rb"
+   },
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "app/assets/javascripts/vue_shared/access_tokens/components/granular_namespace_selector.vue",
+    "says": "a new file, 61% the same as app/assets/javascripts/personal_access_tokens/components/create_granular_token/personal_access_token_namespace_selector.vue"
+   }
+  ]
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "00a1b7d7f3595e2eb668c11576e0c45630354aec",
+  "code": 26,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": [
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "config/feature_flags/beta/vue3_migrate_ci_cd_settings.yml",
+    "says": "a new file, 69% the same as config/feature_flags/beta/vue3_migrate_admin_ci_settings.yml"
+   },
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "qa/caproni/caproni.istanbul.yaml",
+    "says": "a new file, 65% the same as qa/caproni/caproni.coverband.yaml"
+   }
+  ]
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "21cacf5a78e640fdcb83a8c583b788a9d8a88e59",
+  "code": 42,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": [
+   {
+    "line": 10,
+    "matter": "direction",
+    "path": "scripts/frontend/extract_gettext_all.js",
+    "says": "now uses `compat_config` of app/assets/javascripts/lib/utils/vue3compat/compat_config.js. Until now app/ used scripts/ 26 times, and the other way 1 times"
+   },
+   {
+    "line": 6,
+    "matter": "type",
+    "path": "app/graphql/mutations/merge_requests/csv/export.rb",
+    "says": "the new type `Export` is much like `Export` at app/graphql/mutations/work_items/csv/export.rb:6: 36 of its 43 names are there too (`_`, `args`, `argument`, `authorize`, `authorize_granular_token`, `authorized_find` and 30 more)"
+   }
+  ]
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "10f15c82a372b7dc4215fba7add133b6ea3e82d8",
+  "code": 2,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": []
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "0a8a2ddd0997853d544bf407f8e4a8759a664dc2",
+  "code": 3,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": []
+ },
+ {
+  "repo": "hatchet",
+  "commit": "02342f5214b95db5f9cf84dfdc8464b37528a71c",
+  "code": 22,
+  "subject": "fix(engine): remove a bunch of `uuid.MustParse` (#5839)",
+  "findings": []
+ },
+ {
+  "repo": "hatchet",
+  "commit": "253fd49c4f9d461699c984eff10092e82723fb55",
+  "code": 1,
+  "subject": "fix: send 499 instead of 5xx if the caller hangs up (#5841)",
+  "findings": []
+ },
+ {
+  "repo": "hatchet",
+  "commit": "da4a9378fe93be854acfc6eb75b141e6f91d4b13",
+  "code": 4,
+  "subject": "Merge pull request #5847 from hatchet-dev/gr/shard-stream-grpc",
+  "findings": []
+ },
+ {
+  "repo": "hatchet",
+  "commit": "baf0bc4855fe631b55a40b4cd98db37389078458",
+  "code": 34,
+  "subject": "docs: dynamic dag cookbook, beta tag on docs page (#5846)",
+  "findings": [
+   {
+    "line": 26,
+    "matter": "type",
+    "path": "examples/python/dag_builder/builder.py",
+    "says": "the new type `SkipIf` is much like `ContextVarToCopyStr` at sdks/python/hatchet_sdk/worker/runner/utils/capture_logs.py:43: 3 of its 6 names are there too (`BaseModel`, `Literal`, `value`)"
+   },
+   {
+    "line": 26,
+    "matter": "type",
+    "path": "sdks/python/examples/dag_builder/builder.py",
+    "says": "the new type `SkipIf` is much like `ContextVarToCopyStr` at sdks/python/hatchet_sdk/worker/runner/utils/capture_logs.py:43: 3 of its 6 names are there too (`BaseModel`, `Literal`, `value`)"
+   }
+  ]
+ },
+ {
+  "repo": "hatchet",
+  "commit": "d70059404d83c484cee54c7e01176f16ea38e3df",
+  "code": 7,
+  "subject": "fix: dynamic dag check if parent exists (#5900)",
+  "findings": []
+ },
+ {
+  "repo": "hatchet",
+  "commit": "453f15b6f6518008c5d052deb5cc9a93f08543e1",
+  "code": 6,
+  "subject": "feat(frontend): resizable runs filter sidebar (#5848)",
+  "findings": []
+ },
+ {
+  "repo": "hatchet",
+  "commit": "dc9ea09e2d49071404a754690d4cdc34cf750472",
+  "code": 3,
+  "subject": "fix(engine): durable evict loop on multiple retries in short succession (#5834)",
+  "findings": []
+ },
+ {
+  "repo": "hatchet",
+  "commit": "79f085ddeb8e2475b9c43db234e7e29fa704984b",
+  "code": 1,
+  "subject": "fix(engine): scheduler bug causing flaky tests + flaky load tests (#5851)",
+  "findings": []
+ },
+ {
+  "repo": "hatchet",
+  "commit": "3dfd86b7453348e2c9efba43ecf20471a2722f68",
+  "code": 8,
+  "subject": "feat: add the shard dial-out stream and its credential (#5788)",
+  "findings": [
+   {
+    "line": 50,
+    "matter": "type",
+    "path": "pkg/shardstream/stream.go",
+    "says": "the new type `Handler` is much like `PubSubMessage` at pkg/repository/mq.go:22: 3 of its 6 names are there too (`json`, `payload`, `RawMessage`)"
+   },
+   {
+    "line": 72,
+    "matter": "type",
+    "path": "pkg/shardstream/stream.go",
+    "says": "the new type `message` is much like `PubSubMessage` at pkg/repository/mq.go:22: 3 of its 7 names are there too (`json`, `Payload`, `RawMessage`)"
+   }
+  ]
+ },
+ {
+  "repo": "hatchet",
+  "commit": "c36912bf003e990f4c50c6f8cfee2e4bdb7ffc30",
+  "code": 3,
+  "subject": "fix(python): log forwarding bug, timeouts on sync result getter (#5875)",
+  "findings": []
+ },
+ {
+  "repo": "influxdb",
+  "commit": "1f683340e4ad78c957d5f13350c05e5f10db76f2",
+  "code": 39,
+  "subject": "chore(sync): influxdb_pro 2026-06-17 (#27507)",
+  "findings": []
+ },
+ {
+  "repo": "influxdb",
+  "commit": "2f9ca27b36111b89d161f83c3aa3a9371485b6a2",
+  "code": 1,
+  "subject": "fix(write-buffer): use explicit capacity instead of defaults (#27099)",
+  "findings": []
+ },
+ {
+  "repo": "influxdb",
+  "commit": "329222cbc8e2e99e664d4c1b79c79eb3a45ebb72",
+  "code": 2,
+  "subject": "fix: TableIndexCache concurrency bug during initialization (#2293) (#27167)",
+  "findings": []
+ },
+ {
+  "repo": "influxdb",
+  "commit": "9fe5b77c382ab9fe5228559689032e907fa5f35f",
+  "code": 1,
+  "subject": "chore(deps): bump bytes from 1.11.0 to 1.11.1 (#27180)",
+  "findings": []
+ },
+ {
+  "repo": "influxdb",
+  "commit": "9ce7a4416c28f2b28497e82d56263bd5a3b825a2",
+  "code": 38,
+  "subject": "chore(sync): influxdb_pro 2026-03-27 (#27310)",
+  "findings": [
+   {
+    "line": 51,
+    "matter": "type",
+    "path": "influxdb3_types/src/database_name.rs",
+    "says": "the new type `DatabaseNameError` is much like `NamespaceNameError` at core/data_types/src/namespace_name.rs:33: 7 of its 8 names are there too (`BadChars`, `bad_char_offset`, `end`, `error`, `LengthConstraint`, `name` and 1 more)"
+   }
+  ]
+ },
+ {
+  "repo": "influxdb",
+  "commit": "410beed1755cdf5ffd0ecb2c8bed18321befb838",
+  "code": 2,
+  "subject": "chore: backport path traversal fix for plugin files API (#27133)",
+  "findings": []
+ },
+ {
+  "repo": "influxdb",
+  "commit": "5ac929588d3d29d51a7fd5d2a0449d4cd56ceb66",
+  "code": 26,
+  "subject": "chore(sync): influxdb_pro 2026-05-01 (#27399)",
+  "findings": [
+   {
+    "line": 84,
+    "matter": "machine",
+    "path": "core/iox_v1_query_api/src/handler.rs",
+    "says": "now speaks of `requested_database`, as no file beside it does (5 there)"
+   }
+  ]
+ },
+ {
+  "repo": "influxdb",
+  "commit": "b5b522411a87a8f08e44017e0e799a2d9b768623",
+  "code": 12,
+  "subject": "chore(sync): influxdb_pro 2026-03-24 (#27298)",
+  "findings": []
+ },
+ {
+  "repo": "influxdb",
+  "commit": "26d26f56dd16274262e4e653d4b9f3f9d2644d8e",
+  "code": 18,
+  "subject": "feat: introduce snapshot checkpoints (#27153)",
+  "findings": [
+   {
+    "line": 356,
+    "matter": "machine",
+    "path": "influxdb3_write/src/persister.rs",
+    "says": "now speaks of `build_and_persist_checkpoints_from_snapshots`, `checkpoint_to_persist`, `persist_checkpoint`, `persist_previous_month_checkpoint_async` and 1 more, as no file beside it does (8 there)"
+   },
+   {
+    "line": 376,
+    "matter": "machine",
+    "path": "influxdb3_write/src/write_buffer/mod.rs",
+    "says": "now speaks of `build_and_persist_checkpoints_from_snapshots`, as no file beside it does (5 there)"
+   },
+   {
+    "line": 503,
+    "matter": "type",
+    "path": "influxdb3_write/src/lib.rs",
+    "says": "the new type `PersistedSnapshotCheckpoint` is much like `PersistedSnapshot` at influxdb3_write/src/lib.rs:201: 16 of its 19 names are there too (`catalog_sequence_number`, `databases`, `DatabaseTables`, `DbId`, `default`, `max_time` and 10 more)"
+   },
+   {
+    "line": 468,
+    "matter": "type",
+    "path": "influxdb3_write/src/lib.rs",
+    "says": "the new type `PersistedSnapshotCheckpointVersion` is much like `PersistedSnapshotVersion` at influxdb3_write/src/lib.rs:174: 3 of its 4 names are there too (`rename`, `serde`, `V1`)"
+   }
+  ]
+ },
+ {
+  "repo": "influxdb",
+  "commit": "e30c17eb5c3a2808bcf47abff2105ea88365c0c3",
+  "code": 1,
+  "subject": "fix: ignore cargo audit for unmaintained crate bincode (#27101)",
+  "findings": []
+ },
+ {
+  "repo": "insomnia",
+  "commit": "0830cb73b7b30c2f7a642cc142a542ec57bf4e19",
+  "code": 2,
+  "subject": "fix(environment-picker): restore the name filter on the project environments list (#10572)",
+  "findings": []
+ },
+ {
+  "repo": "insomnia",
+  "commit": "a2f17c1e950d964d830e81bdbed5eb2ead7f61d7",
+  "code": 10,
+  "subject": "feat: send X-Insomnia-Lane to insomnia-api when INSOMNIA_API_LANE is set (#10844)",
+  "findings": []
+ },
+ {
+  "repo": "insomnia",
+  "commit": "65412ce651e1d204a22618d5286a7ff291a9d581",
+  "code": 12,
+  "subject": "feat(examples): try an example in place (#10865)",
+  "findings": [
+   {
+    "line": 12,
+    "matter": "direction",
+    "path": "packages/insomnia/src/ui/hooks/use-example-try-it.ts",
+    "says": "now uses `showError` of packages/insomnia/src/ui/components/modals/index.ts. Until now packages/insomnia/src/ui/components/ used packages/insomnia/src/ui/hooks/ 214 times, and the other way 11 times"
+   },
+   {
+    "line": 17,
+    "matter": "direction",
+    "path": "packages/insomnia/src/network/execute-http-request.ts",
+    "says": "now uses `TimingStep` of packages/insomnia/src/main/network/request-timing.ts. Until now packages/insomnia/src/main/ used packages/insomnia/src/network/ 20 times, and the other way 2 times"
+   },
+   {
+    "line": 132,
+    "matter": "machine",
+    "path": "packages/insomnia/src/routes/organization.$organizationId.project.$projectId.workspace.$workspaceId.debug.request.$requestId.send.tsx",
+    "says": "now speaks of `persistError`, as no file beside it does (153 there)"
+   },
+   {
+    "line": 32,
+    "matter": "type",
+    "path": "packages/insomnia/src/network/execute-http-request.ts",
+    "says": "the new type `RunnerContextForRequest` is much like `RunnerLiveItem` at packages/insomnia/src/common/runner-feedback.ts:17: 7 of its 10 names are there too (`requestId`, `requestName`, `RequestTestResult`, `requestUrl`, `results`, `statusCode` and 1 more)"
+   }
+  ]
+ },
+ {
+  "repo": "insomnia",
+  "commit": "87e95d0e3d4d5ec7d9730ca15a3799265bace4a3",
+  "code": 2,
+  "subject": "test: add data-testid to legacy git modals (#10854)",
+  "findings": []
+ },
+ {
+  "repo": "insomnia",
+  "commit": "9a0f4802f019f34fe6eafc117478aeb0c762362d",
+  "code": 6,
+  "subject": "feat(konnect): show ACL access restrictions in the response plugins pane (#10852)",
+  "findings": []
+ },
+ {
+  "repo": "insomnia",
+  "commit": "21804d3a167b49f14dc4bfc85b60e8441ff50e67",
+  "code": 6,
+  "subject": "feat(examples): support visual diff for examples (#10707)",
+  "findings": []
+ },
+ {
+  "repo": "insomnia",
+  "commit": "98382d8c2307bdf1db769033e64288fbce5a1e19",
+  "code": 3,
+  "subject": "fix: stop refetching account data on every editor mount - [INS-4508] (#10873)",
+  "findings": []
+ },
+ {
+  "repo": "insomnia",
+  "commit": "d02bc193e34b94d9e58fc6cd8d465ebcfee360ca",
+  "code": 9,
+  "subject": "refactor: break render-network and import-v5 circular imports by extracting neutral module",
+  "findings": [
+   {
+    "line": 42,
+    "matter": "direction",
+    "path": "packages/insomnia/src/common/render.ts",
+    "says": "now uses `getOrInheritAuthentication`, `getOrInheritHeaders`, `shouldSuppressUserAgent` of packages/insomnia/src/network/inheritance.ts. Until now packages/insomnia/src/network/ used packages/insomnia/src/common/ 21 times, and the other way 2 times"
+   }
+  ]
+ },
+ {
+  "repo": "insomnia",
+  "commit": "d1bbd9e6ca04e35a2c89c24bffcd286b95fc0f58",
+  "code": 17,
+  "subject": "feat(mcp): add calls view, HTTP headers and copy as cURL for MCP events  (#10886)",
+  "findings": [
+   {
+    "line": 75,
+    "matter": "type",
+    "path": "packages/insomnia/src/main/mcp/common.ts",
+    "says": "the new type `HttpResponseInfo` is much like `ExampleResponse` at packages/insomnia/src/main/importers/entities.ts:58: 4 of its 5 names are there too (`name`, `statusCode`, `statusMessage`, `value`)"
+   },
+   {
+    "line": 1123,
+    "matter": "type",
+    "path": "packages/insomnia/src/common/insomnia-v5.ts",
+    "says": "the new type `McpClientYamlInput` is much like `ConnectActionParams` at packages/insomnia/src/routes/organization.$organizationId.project.$projectId.workspace.$workspaceId.debug.request.$requestId.connect.tsx:23: 4 of its 7 names are there too (`env`, `headers`, `transportType`, `url`)"
+   }
+  ]
+ },
+ {
+  "repo": "insomnia",
+  "commit": "c72bc8f97c5d8e8fb78218f46ce0f0839880a9ce",
+  "code": 15,
+  "subject": "feat(examples): show examples in the sidebar and tabs (#10826)",
+  "findings": [
+   {
+    "line": 79,
+    "matter": "type",
+    "path": "packages/insomnia/src/ui/components/sidebar/project-navigation-sidebar/types.ts",
+    "says": "the new type `ExampleFlatItem` is much like `CollectionChildFlatItem` at packages/insomnia/src/ui/components/sidebar/project-navigation-sidebar/types.ts:57: 6 of its 7 names are there too (`BaseFlatItem`, `kind`, `level`, `project`, `ProjectWithGitRepository`, `workspace`)"
+   }
+  ]
+ },
+ {
+  "repo": "kestra",
+  "commit": "b1f25ac534eb72f52d95e66396da431eded6464f",
+  "code": 2,
+  "subject": "fix(triggers): unchanged flow re-import and duplicate TriggerCreated handling (#23736)",
+  "findings": []
+ },
+ {
+  "repo": "kestra",
+  "commit": "892a9fb228f5a3f282953c50e38cf8161d43b5f1",
+  "code": 4,
+  "subject": "fix(core): make the variables read-only in expressions",
+  "findings": []
+ },
+ {
+  "repo": "kestra",
+  "commit": "59a3e84f43c845e1e42b03f522dcb49a0901819a",
+  "code": 2,
+  "subject": "fix(plugins): expose asset exporters in the plugin documentation model (#24149)",
+  "findings": []
+ },
+ {
+  "repo": "kestra",
+  "commit": "8878cd945043e05cc57bf612e815dd4d991d37be",
+  "code": 2,
+  "subject": "feat(assets): build a Database id from its address, shared by every tool that writes one",
+  "findings": []
+ },
+ {
+  "repo": "kestra",
+  "commit": "2149347a081bf0e91fe22a65a388c7d2616e5f46",
+  "code": 1,
+  "subject": "feat(tasks): allow expressions for Approval assignment users and groups",
+  "findings": []
+ },
+ {
+  "repo": "kestra",
+  "commit": "f1e97657b2e4b8f93c710e0b44e0ab7208750008",
+  "code": 3,
+  "subject": "feat(design-system): grow a diff editor to its content and fold its unchanged lines",
+  "findings": []
+ },
+ {
+  "repo": "kestra",
+  "commit": "c61bac4ba4a06a018864bb92c3943810c9492fbc",
+  "code": 6,
+  "subject": "fix(storages): read namespace files through their metadata",
+  "findings": [
+   {
+    "line": 131,
+    "matter": "machine",
+    "path": "core/src/main/java/io/kestra/core/runners/pebble/functions/AbstractFileFunction.java",
+    "says": "now speaks of `getFileContentFromStorageUri`, as no file beside it does (43 there)"
+   },
+   {
+    "line": 1370,
+    "matter": "machine",
+    "path": "webserver/src/main/java/io/kestra/webserver/controllers/api/ExecutionController.java",
+    "says": "now speaks of `getFileContentFromStorageUri`, as no file beside it does (33 there)"
+   }
+  ]
+ },
+ {
+  "repo": "kestra",
+  "commit": "ba630134fa380adfd5ec3c7c1bde29672fa702e5",
+  "code": 4,
+  "subject": "fix(storages): refuse to list namespace file and K/V folders, match them in any case",
+  "findings": []
+ },
+ {
+  "repo": "kestra",
+  "commit": "e556e02cd0c47644355839c7cf7a41516aa8a717",
+  "code": 18,
+  "subject": "refactor(ui): remove every inline suppression from feature code (#23794)",
+  "findings": []
+ },
+ {
+  "repo": "kestra",
+  "commit": "926af0d1a74b23b49f63b9b9c128286988208eda",
+  "code": 17,
+  "subject": "feat(executions): review an approval in a panel next to the execution (#23940)",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "0a7d8954d89431bf65e5e0b8e8da0b8640dac6f1",
+  "code": 3,
+  "subject": "fix(indexshipper): Surface index sync failures to queries (#27048)",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "4ba32619c6a641163b456d74761a88c46769fcaf",
+  "code": 6,
+  "subject": "chore(dataobj): Add a time ranges row predicate to the logs section reader (#27248)",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "9ea6df2e5e4bde64dd69d387caa5c15a18c29c21",
+  "code": 1,
+  "subject": "fix(scheduler): Warn and enforce fixed ring params instead of rejecting (#22292)",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "e633b48f1bfc425232ff4557c786f3ca47fe57d6",
+  "code": 2,
+  "subject": "fix(dataobj): Let the deletion sweep store old objects that no ToC reaches (#27229)",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "712d30a2012c1848802b8809cf5ca89e1b33d823",
+  "code": 15,
+  "subject": "feat(dataobj): Add bloom filter effectiveness stats to metastore gateway queries (#27247)",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "a217fcb3d5ec3b3a16261ff9b0d84b9bfbcd5ddf",
+  "code": 36,
+  "subject": "refactor(dataobj): Pass the rangeio config explicitly instead of through the context (#271",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "7c3d953c5b710d87a6365421c3f73d2421515223",
+  "code": 6,
+  "subject": "test(logqltest): Add a per-eval limits directive (#27008)",
+  "findings": [
+   {
+    "line": 216,
+    "matter": "type",
+    "path": "pkg/logql/internal/logqltest/exec.go",
+    "says": "the new type `evalRegistry` is much like `wrappedError` at pkg/bloomgateway/multiplexing.go:21: 3 of its 6 names are there too (`mu`, `Mutex`, `sync`)"
+   },
+   {
+    "line": 461,
+    "matter": "type",
+    "path": "pkg/logql/internal/logqltest/exec_query_frontend.go",
+    "says": "the new type `queryFrontendTenantLimits` is much like `runningEvalLimits` at pkg/logql/internal/logqltest/exec.go:185: 3 of its 6 names are there too (`atomic`, `Limits`, `Pointer`)"
+   }
+  ]
+ },
+ {
+  "repo": "loki",
+  "commit": "0b3e8b328f40912cfb48afd10b6caf7f6b6e5fc8",
+  "code": 1,
+  "subject": "fix(chunkenc): Return an error instead of panicking on a corrupt chunk trailer (#27167)",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "23f36ba68896b039d048de0b853b2bdaa641d46a",
+  "code": 4,
+  "subject": "fix(logql): Match series by labels when merging sharded first/last_over_time (#27288)",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "5fac82f86813c19eb5c4df9e8ce293e3bc3f5f0d",
+  "code": 6,
+  "subject": "fix(dataobj): Do not read data objects older than the tenant retention period (#27238)",
+  "findings": []
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "04d61f5c8a34c35552fa14c53521f63d77bdfe0f",
+  "code": 1,
+  "subject": "Merge pull request #27996 from metasfresh/merge/flaming_merlin_release-to-new_dawn_uat_gh3",
+  "findings": []
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "bca04369ed9d238c66571246c2b0be0573ded77e",
+  "code": 11,
+  "subject": "Merge pull request #27888 from metasfresh/merge/intensive_care_release-to-new_dawn_uat",
+  "findings": [
+   {
+    "line": 21,
+    "matter": "type",
+    "path": "backend/de.metas.frontend-testing/src/main/java/de/metas/frontend_testing/hutransform/JsonTUToExistingLURequest.java",
+    "says": "the new type `JsonTUToExistingLURequest` is much like `JsonGetHUQRCodeRequest` at backend/de.metas.frontend-testing/src/main/java/de/metas/frontend_testing/huQRCode/JsonGetHUQRCodeRequest.java:16: 7 of its 9 names are there too (`context`, `Identifier`, `JsonCreateMasterdataResponse`, `masterdata`, `NonNull`, `Nullable` and 1 more)"
+   }
+  ]
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "00ce282d8cd50bc169c2131501b7f7d0521af391",
+  "code": 3,
+  "subject": "Merge pull request #27733 from metasfresh/merge/soft_panda_release-to-new_dawn_uat-gh32544",
+  "findings": []
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "da3ca17ac295f1512dd3cd4ee357f9ec20ecf928",
+  "code": 18,
+  "subject": "Merge pull request #27801 from metasfresh/merge/flaming_merlin_release-to-new_dawn_uat",
+  "findings": [
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "backend/de.metas.fresh/de.metas.fresh.base/src/main/sql/postgresql/system/70-de.metas.fresh/",
+    "says": "2 new files in backend/de.metas.fresh/de.metas.fresh.base/src/main/sql/postgresql/system/70-de.metas.fresh/ are 90% the same as files in backend/de.metas.fresh/de.metas.fresh.base/src/main/sql/postgresql/ddl/functions/ (backend/de.metas.fresh/de.metas.fresh.base/src/main/sql/postgresql/system/70-de.metas.fresh/5837950_sys_gh34003_Customer_Product_Statistics_Year_Comparison_Aggregate.sql and backend/de.metas.fresh/de.metas.fresh.base/src/main/sql/postgresql/ddl/functions/Customer_Product_Statistics_Year_Comparison_Aggregate.sql)"
+   },
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "backend/de.metas.fresh/de.metas.fresh.base/src/main/sql/postgresql/system/70-de.metas.fresh/5838390_sys_revenue_reports_one_row_per_partner.sql",
+    "says": "a new file, 94% the same as backend/de.metas.fresh/de.metas.fresh.base/src/main/sql/postgresql/system/70-de.metas.fresh/5788970_sys_gh28121_merge_delivery_bp_into_name.sql"
+   }
+  ]
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "059d263f078429864f05fa30aa75e66f633b835b",
+  "code": 5,
+  "subject": "Merge pull request #27709 from metasfresh/merge/music_violin_release-to-new_dawn_uat",
+  "findings": []
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "d1cb96b61651ba6a3711e83a786ecb5c77799623",
+  "code": 1,
+  "subject": "Merge pull request #27914 from metasfresh/merge/vampire_textbook_release-to-new_dawn_uat",
+  "findings": []
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "fc750257e870f8877f8bf2074bb5a70fbefc1785",
+  "code": 15,
+  "subject": "Merge pull request #27972 from metasfresh/merge/intensive_care_release-to-new_dawn_uat",
+  "findings": []
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "8ec55299d799706326f56fa54fef63ac3b5e84cc",
+  "code": 6,
+  "subject": "Merge pull request #28189 from metasfresh/merge/flaming_merlin_release-to-new_dawn_uat-gh3",
+  "findings": []
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "cfd33d3f282b09ecfa4f2b52f5d4838f115689cc",
+  "code": 31,
+  "subject": "Merge pull request #28259 from metasfresh/merge/intensive_care_release-to-new_dawn_uat",
+  "findings": [
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "backend/de.metas.manufacturing/src/main/sql/postgresql/system/30-de.metas.adempiere.libero/",
+    "says": "2 new files in backend/de.metas.manufacturing/src/main/sql/postgresql/system/30-de.metas.adempiere.libero/ are 100% the same as files in backend/de.metas.adempiere.adempiere/migration/src/main/sql/postgresql/system/10-de.metas.adempiere/ (backend/de.metas.manufacturing/src/main/sql/postgresql/system/30-de.metas.adempiere.libero/5842190_sys_IssueMethod_IssueOnlyForReceived_German_name.sql and backend/de.metas.adempiere.adempiere/migration/src/main/sql/postgresql/system/10-de.metas.adempiere/5824290_sys_gh31789_DeliveredState_reflist_base_language_names.sql)"
+   }
+  ]
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "6ae286438c19b7764ef6cb718f6a9811991edfb0",
+  "code": 10,
+  "subject": "Merge pull request #27875 from metasfresh/merge/task_force_release-to-new_dawn_uat_34410",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "3eefa6aa6292a99e788d3d471e0b5529995816c7",
+  "code": 6,
+  "subject": "fix: validate function endpoints before attaching configured credentials (#55927)",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "7d441ec9a8b336c8cfb949b60be41a767032afff",
+  "code": 1,
+  "subject": "fix: Stop WAL tests when opener setup fails (#57523)",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "d0dc9f47660597263a0b494506b561f4b1b1a46e",
+  "code": 6,
+  "subject": "fix: redact external restore errors and preserve CreatesCollection (#56217)",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "9c15fc71f7f77eda10be821eace376a986192242",
+  "code": 8,
+  "subject": "build(deps): upgrade Go to 1.26.12 and refresh server dependencies for security fixes (#57",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "08a91922b5b76a556598b162eadf008545658945",
+  "code": 1,
+  "subject": "enhance: make multiScalarIndex.enable a manual switch (#57559)",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "685c147e246a05eaeeff0ecdd6c28f6983ec1d46",
+  "code": 14,
+  "subject": "enhance: decouple milvus.pb.h from core C++ headers (#57487)",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "bdb0c42975b3099690c6982370a2aa89c572eec7",
+  "code": 1,
+  "subject": "fix: stop the WAL test framework when opener setup fails (#57512)",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "0f3d0b262f2a54fbf1dd2e3fc74c71f8d66552b4",
+  "code": 5,
+  "subject": "feat: [Requery3] Keep Search row locations through batch and stream reduction (#56684)",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "20a71080898ebaa70a4d7a8d8853bdcae54eda15",
+  "code": 4,
+  "subject": "fix: return segment infos from GetSegmentsByStates to avoid a lookup race (#56389)",
+  "findings": [
+   {
+    "line": 23,
+    "matter": "machine",
+    "path": "internal/util/segmentutil/utils.go",
+    "says": "now speaks of `StorageVersion`, as no file beside it does (1 there)"
+   }
+  ]
+ },
+ {
+  "repo": "milvus",
+  "commit": "f97bb5e04b4ca23da21234d984c3395c67c504c0",
+  "code": 17,
+  "subject": "fix: resolve BARRIER DataView pin and ForcePromote cross-shard deadlock (#57281)",
+  "findings": [
+   {
+    "line": 138,
+    "matter": "type",
+    "path": "internal/streamingnode/server/wal/recovery/broadcast_ack_module.go",
+    "says": "the new type `pendingObservation` is much like `insertRowsReader` at pkg/streaming/util/message/messageutil/upsert.go:39: 3 of its 5 names are there too (`ImmutableMessage`, `message`, `msg`)"
+   }
+  ]
+ },
+ {
+  "repo": "traefik",
+  "commit": "8fcaa7cda47c139b76e02ab3d115c168d093ac04",
+  "code": 11,
+  "subject": "Add open connections metrics for TCP routers",
+  "findings": [
+   {
+    "line": 512,
+    "matter": "type",
+    "path": "pkg/observability/metrics/otel.go",
+    "says": "the new type `otelUpDownCounter` is much like `otelCounter` at pkg/observability/metrics/otel.go:366: 4 of its 5 names are there too (`ip`, `labelNamesValues`, `metric`, `otelLabelNamesValues`)"
+   }
+  ]
+ },
+ {
+  "repo": "traefik",
+  "commit": "ee3b69d184037a7eaf3ef7212c8cadd347a75696",
+  "code": 38,
+  "subject": "Merge branch v3.7 into master",
+  "findings": []
+ },
+ {
+  "repo": "traefik",
+  "commit": "bb4bdd60cf3131f7066af94e0e3133edfd0f3326",
+  "code": 6,
+  "subject": "Merge branch v3.7 into master",
+  "findings": []
+ },
+ {
+  "repo": "traefik",
+  "commit": "6f79f8c03bf3ab14442c433f194caadd26aed05c",
+  "code": 30,
+  "subject": "Merge branch v3.8 into master",
+  "findings": [
+   {
+    "line": 35,
+    "matter": "type",
+    "path": "pkg/provider/kubernetes/ingress-nginx/client.go",
+    "says": "the new type `Client` is much like `clientWrapper` at pkg/provider/kubernetes/ingress/client.go:48: 11 of its 13 names are there too (`clientset`, `clusterScopeFactory`, `factoriesIngress`, `factoriesKube`, `factoriesSecret`, `Interface` and 5 more)"
+   }
+  ]
+ },
+ {
+  "repo": "traefik",
+  "commit": "903e8a965795db5e750004ff74932983e269b85f",
+  "code": 4,
+  "subject": "Isolate the Kubernetes Gateway API listeners",
+  "findings": [
+   {
+    "line": 686,
+    "matter": "type",
+    "path": "pkg/provider/kubernetes/gateway/kubernetes.go",
+    "says": "the new type `uniqListener` is much like `gatewayListener` at pkg/provider/kubernetes/gateway/kubernetes.go:127: 4 of its 4 names are there too (`epName`, `gatev1`, `protocol`, `ProtocolType`)"
+   }
+  ]
+ },
+ {
+  "repo": "traefik",
+  "commit": "074d02c09fae5a89463caf478013455f108316a2",
+  "code": 6,
+  "subject": "Support ClusterTrustBundle CA certificate references",
+  "findings": []
+ },
+ {
+  "repo": "traefik",
+  "commit": "f08964179357f5170d1bc515213b16e120d02e6d",
+  "code": 2,
+  "subject": "Report the GRPCRoute and TLSRoute BackendTLSPolicy ancestors in the namespace of their Gat",
+  "findings": []
+ },
+ {
+  "repo": "traefik",
+  "commit": "2bcd3a8cc325721c3d581f46bd3c7e7897ece5bd",
+  "code": 27,
+  "subject": "Merge branch v3.8 into master",
+  "findings": [
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "integration/gateway-api-conformance-reports/v1.7.0/",
+    "says": "2 new files in integration/gateway-api-conformance-reports/v1.7.0/ are 99% the same as files in integration/gateway-api-conformance-reports/v1.7.0-rc.3/ (integration/gateway-api-conformance-reports/v1.7.0/experimental-v3.8-default-report.yaml and integration/gateway-api-conformance-reports/v1.7.0-rc.3/experimental-v3.8-default-report.yaml)"
+   }
+  ]
+ },
+ {
+  "repo": "traefik",
+  "commit": "34ea85d945c38c90fd923dfd72048990b00bb9e5",
+  "code": 7,
+  "subject": "Merge branch v3.7 into master",
+  "findings": [
+   {
+    "line": 120,
+    "matter": "type",
+    "path": "pkg/provider/kubernetes/gateway/grpcroute.go",
+    "says": "the new type `grpcRouteRouter` is much like `httpRouteRouter` at pkg/provider/kubernetes/gateway/httproute.go:124: 4 of its 4 names are there too (`Conf`, `Configuration`, `dynamic`, `Name`)"
+   },
+   {
+    "line": 124,
+    "matter": "type",
+    "path": "pkg/provider/kubernetes/gateway/httproute.go",
+    "says": "the new type `httpRouteRouter` is much like `grpcRouteRouter` at pkg/provider/kubernetes/gateway/grpcroute.go:120: 4 of its 4 names are there too (`Conf`, `Configuration`, `dynamic`, `Name`)"
+   },
+   {
+    "line": 118,
+    "matter": "type",
+    "path": "pkg/provider/kubernetes/gateway/tcproute.go",
+    "says": "the new type `tcpRouteRouter` is much like `grpcRouteRouter` at pkg/provider/kubernetes/gateway/grpcroute.go:120: 4 of its 4 names are there too (`Conf`, `Configuration`, `dynamic`, `Name`)"
+   },
+   {
+    "line": 134,
+    "matter": "type",
+    "path": "pkg/provider/kubernetes/gateway/tlsroute.go",
+    "says": "the new type `tlsRouteRouter` is much like `grpcRouteRouter` at pkg/provider/kubernetes/gateway/grpcroute.go:120: 4 of its 4 names are there too (`Conf`, `Configuration`, `dynamic`, `Name`)"
+   }
+  ]
+ },
+ {
+  "repo": "traefik",
+  "commit": "01c9b155cb1466530ff182cf025d0eb038e35175",
+  "code": 2,
+  "subject": "Support ML-DSA certificate key types in ACME resolvers",
+  "findings": []
+ }
+]

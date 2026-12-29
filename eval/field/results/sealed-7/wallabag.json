@@ -1,0 +1,2140 @@
+{
+  "areas": [
+    {
+      "across": [
+        [
+          "translations",
+          40
+        ],
+        [
+          "src/MailImport",
+          2
+        ]
+      ],
+      "files": [
+        "src/MailImport/MailMessage.php",
+        "src/MailImport/MessageParser.php",
+        "translations/messages.an.yml",
+        "translations/messages.ar.yml",
+        "translations/messages.be.yml",
+        "translations/messages.be_Latn.yml",
+        "translations/messages.ca.yml",
+        "translations/messages.cs.yml",
+        "translations/messages.da.yml",
+        "translations/messages.de.yml",
+        "translations/messages.el.yml",
+        "translations/messages.en.yml",
+        "translations/messages.es.yml",
+        "translations/messages.eu.yml",
+        "translations/messages.fa.yml",
+        "translations/messages.fr.yml",
+        "translations/messages.gl.yml",
+        "translations/messages.hi.yml",
+        "translations/messages.hr.yml",
+        "translations/messages.hu.yml",
+        "translations/messages.id.yml",
+        "translations/messages.it.yml",
+        "translations/messages.ja.yml",
+        "translations/messages.kab.yml",
+        "translations/messages.ko.yml",
+        "translations/messages.lt.yml",
+        "translations/messages.lv.yml",
+        "translations/messages.ml.yml",
+        "translations/messages.nb.yml",
+        "translations/messages.nl.yml",
+        "translations/messages.oc.yml",
+        "translations/messages.pl.yml",
+        "translations/messages.pt.yml",
+        "translations/messages.ro.yml",
+        "translations/messages.ru.yml",
+        "translations/messages.sv.yml",
+        "translations/messages.ta.yml",
+        "translations/messages.th.yml",
+        "translations/messages.tr.yml",
+        "translations/messages.uk.yml",
+        "translations/messages.zh.yml",
+        "translations/messages.zh_Hant.yml"
+      ],
+      "name": "message"
+    },
+    {
+      "across": [
+        [
+          "assets/controllers",
+          20
+        ],
+        [
+          "assets/controllers/materialize",
+          10
+        ],
+        [
+          "assets",
+          3
+        ]
+      ],
+      "files": [
+        "assets/bootstrap.js",
+        "assets/controllers/add_tag_controller.js",
+        "assets/controllers/annotations_controller.js",
+        "assets/controllers/batch_edit_controller.js",
+        "assets/controllers/clipboard_controller.js",
+        "assets/controllers/config_controller.js",
+        "assets/controllers/dark_theme_controller.js",
+        "assets/controllers/entries_navigation_controller.js",
+        "assets/controllers/fake_radio_controller.js",
+        "assets/controllers/highlight_controller.js",
+        "assets/controllers/leftbar_controller.js",
+        "assets/controllers/materialize/collapsible_controller.js",
+        "assets/controllers/materialize/dropdown_controller.js",
+        "assets/controllers/materialize/fab_controller.js",
+        "assets/controllers/materialize/form_select_controller.js",
+        "assets/controllers/materialize/range_controller.js",
+        "assets/controllers/materialize/sidenav_controller.js",
+        "assets/controllers/materialize/tabs_controller.js",
+        "assets/controllers/materialize/toast_controller.js",
+        "assets/controllers/materialize/tooltip_controller.js",
+        "assets/controllers/materialize/waves_controller.js",
+        "assets/controllers/mathjax_controller.js",
+        "assets/controllers/print_controller.js",
+        "assets/controllers/qrcode_controller.js",
+        "assets/controllers/scroll_indicator_controller.js",
+        "assets/controllers/scroll_storage_controller.js",
+        "assets/controllers/shortcuts_controller.js",
+        "assets/controllers/sticky_nav_controller.js",
+        "assets/controllers/tag_autocomplete_controller.js",
+        "assets/controllers/tag_controller.js",
+        "assets/controllers/topbar_controller.js",
+        "assets/index.js",
+        "assets/share.js"
+      ],
+      "name": "asset"
+    },
+    {
+      "across": [
+        [
+          "src/Entity",
+          14
+        ],
+        [
+          "src/Entity/Api",
+          5
+        ],
+        [
+          "src/Helper",
+          1
+        ]
+      ],
+      "files": [
+        "src/Entity/Annotation.php",
+        "src/Entity/Api/AccessToken.php",
+        "src/Entity/Api/ApplicationInfo.php",
+        "src/Entity/Api/AuthCode.php",
+        "src/Entity/Api/Client.php",
+        "src/Entity/Api/RefreshToken.php",
+        "src/Entity/Config.php",
+        "src/Entity/Entry.php",
+        "src/Entity/FeedItem.php",
+        "src/Entity/FeedUrl.php",
+        "src/Entity/IgnoreOriginInstanceRule.php",
+        "src/Entity/IgnoreOriginRuleInterface.php",
+        "src/Entity/IgnoreOriginUserRule.php",
+        "src/Entity/InternalSetting.php",
+        "src/Entity/RuleInterface.php",
+        "src/Entity/SiteCredential.php",
+        "src/Entity/Tag.php",
+        "src/Entity/TaggingRule.php",
+        "src/Entity/User.php",
+        "src/Helper/EntityTimestampsTrait.php"
+      ],
+      "name": "entity"
+    },
+    {
+      "across": [
+        [
+          "src/Event/Subscriber",
+          8
+        ],
+        [
+          "src/Event/Listener",
+          6
+        ],
+        [
+          "src/Event",
+          3
+        ]
+      ],
+      "files": [
+        "src/Event/ConfigUpdatedEvent.php",
+        "src/Event/EntryDeletedEvent.php",
+        "src/Event/EntrySavedEvent.php",
+        "src/Event/Listener/AuthenticationFailureListener.php",
+        "src/Event/Listener/CreateConfigListener.php",
+        "src/Event/Listener/LocaleListener.php",
+        "src/Event/Listener/PasswordResettingListener.php",
+        "src/Event/Listener/RegistrationListener.php",
+        "src/Event/Listener/UserLocaleListener.php",
+        "src/Event/Subscriber/AccessDeniedToNotFoundSubscriber.php",
+        "src/Event/Subscriber/CustomDoctrineORMSubscriber.php",
+        "src/Event/Subscriber/DisabledImporterSubscriber.php",
+        "src/Event/Subscriber/DownloadImagesSubscriber.php",
+        "src/Event/Subscriber/GenerateCustomCSSSubscriber.php",
+        "src/Event/Subscriber/SQLiteCascadeDeleteSubscriber.php",
+        "src/Event/Subscriber/SchemaAdapterSubscriber.php",
+        "src/Event/Subscriber/TablePrefixSubscriber.php"
+      ],
+      "name": "event"
+    },
+    {
+      "across": [
+        [
+          "src/Controller",
+          3
+        ],
+        [
+          "src/Helper",
+          3
+        ],
+        [
+          "src/Form/Type",
+          2
+        ],
+        [
+          "src/Repository",
+          2
+        ],
+        [
+          "src/Security/Voter",
+          2
+        ],
+        [
+          "src/Import",
+          1
+        ],
+        [
+          "src/ParamConverter",
+          1
+        ]
+      ],
+      "files": [
+        "src/Controller/FeedController.php",
+        "src/Controller/FeedItemController.php",
+        "src/Controller/FeedSubscriptionController.php",
+        "src/Form/Type/FeedType.php",
+        "src/Form/Type/FeedUrlType.php",
+        "src/Helper/FeedFetcher.php",
+        "src/Helper/FeedReader.php",
+        "src/Helper/FeedUrlValidator.php",
+        "src/Import/FeedsImport.php",
+        "src/ParamConverter/UsernameFeedTokenConverter.php",
+        "src/Repository/FeedItemRepository.php",
+        "src/Repository/FeedUrlRepository.php",
+        "src/Security/Voter/FeedItemVoter.php",
+        "src/Security/Voter/FeedSubscriptionVoter.php"
+      ],
+      "name": "feed"
+    },
+    {
+      "across": [
+        [
+          "src/Form/Type",
+          4
+        ],
+        [
+          "src/Repository",
+          3
+        ],
+        [
+          "src/Security/Voter",
+          3
+        ],
+        [
+          "src/Helper",
+          2
+        ],
+        [
+          "src/Controller",
+          1
+        ],
+        [
+          "src/Controller/Api",
+          1
+        ]
+      ],
+      "files": [
+        "src/Controller/Api/TaggingRuleRestController.php",
+        "src/Controller/IgnoreOriginInstanceRuleController.php",
+        "src/Form/Type/IgnoreOriginInstanceRuleType.php",
+        "src/Form/Type/IgnoreOriginUserRuleType.php",
+        "src/Form/Type/TaggingRuleImportType.php",
+        "src/Form/Type/TaggingRuleType.php",
+        "src/Helper/RuleBasedIgnoreOriginProcessor.php",
+        "src/Helper/RuleBasedTagger.php",
+        "src/Repository/IgnoreOriginInstanceRuleRepository.php",
+        "src/Repository/IgnoreOriginUserRuleRepository.php",
+        "src/Repository/TaggingRuleRepository.php",
+        "src/Security/Voter/IgnoreOriginInstanceRuleVoter.php",
+        "src/Security/Voter/IgnoreOriginUserRuleVoter.php",
+        "src/Security/Voter/TaggingRuleVoter.php"
+      ],
+      "name": "rule"
+    },
+    {
+      "across": [
+        [
+          "src/SiteConfig",
+          5
+        ],
+        [
+          "src/Controller",
+          1
+        ],
+        [
+          "src/Form/Type",
+          1
+        ],
+        [
+          "src/Repository",
+          1
+        ]
+      ],
+      "files": [
+        "src/Controller/SiteCredentialController.php",
+        "src/Form/Type/SiteCredentialType.php",
+        "src/Repository/SiteCredentialRepository.php",
+        "src/SiteConfig/ArraySiteConfigBuilder.php",
+        "src/SiteConfig/GrabySiteConfigBuilder.php",
+        "src/SiteConfig/LoginFormAuthenticator.php",
+        "src/SiteConfig/SiteConfig.php",
+        "src/SiteConfig/SiteConfigBuilder.php"
+      ],
+      "name": "site"
+    },
+    {
+      "across": [
+        [
+          "src/Form/Type",
+          2
+        ],
+        [
+          "src/Command",
+          1
+        ],
+        [
+          "src/Controller",
+          1
+        ],
+        [
+          "src/Controller/Api",
+          1
+        ],
+        [
+          "src/Helper",
+          1
+        ],
+        [
+          "src/Repository",
+          1
+        ]
+      ],
+      "files": [
+        "src/Command/TagAllCommand.php",
+        "src/Controller/Api/TagRestController.php",
+        "src/Controller/TagController.php",
+        "src/Form/Type/NewTagType.php",
+        "src/Form/Type/RenameTagType.php",
+        "src/Helper/TagsAssigner.php",
+        "src/Repository/TagRepository.php"
+      ],
+      "name": "tag"
+    },
+    {
+      "across": [
+        [
+          "src/Security/Voter",
+          7
+        ]
+      ],
+      "files": [
+        "src/Security/Voter/AdminVoter.php",
+        "src/Security/Voter/AnnotationVoter.php",
+        "src/Security/Voter/EntryVoter.php",
+        "src/Security/Voter/MainVoter.php",
+        "src/Security/Voter/SiteCredentialVoter.php",
+        "src/Security/Voter/TagVoter.php",
+        "src/Security/Voter/UserVoter.php"
+      ],
+      "name": "voter"
+    },
+    {
+      "across": [
+        [
+          "src/Doctrine",
+          4
+        ]
+      ],
+      "files": [
+        "src/Doctrine/JsonArrayType.php",
+        "src/Doctrine/MigrationFactoryDecorator.php",
+        "src/Doctrine/SQLiteSynchronousMiddleware.php",
+        "src/Doctrine/WallabagMigration.php"
+      ],
+      "name": "doctrine"
+    },
+    {
+      "across": [
+        [
+          "src/Controller/Import",
+          2
+        ],
+        [
+          "src/Import",
+          2
+        ]
+      ],
+      "files": [
+        "src/Controller/Import/PocketCsvController.php",
+        "src/Controller/Import/PocketHtmlController.php",
+        "src/Import/PocketCsvImport.php",
+        "src/Import/PocketHtmlImport.php"
+      ],
+      "name": "pocket"
+    },
+    {
+      "across": [
+        [
+          "src/MailImport",
+          2
+        ],
+        [
+          "src/Command/Import",
+          1
+        ]
+      ],
+      "files": [
+        "src/Command/Import/MailCommand.php",
+        "src/MailImport/MailImportSettings.php",
+        "src/MailImport/Mailbox.php"
+      ],
+      "name": "mail"
+    },
+    {
+      "across": [
+        [
+          "src/Operator/PHP",
+          3
+        ]
+      ],
+      "files": [
+        "src/Operator/PHP/Matches.php",
+        "src/Operator/PHP/NotMatches.php",
+        "src/Operator/PHP/PatternMatches.php"
+      ],
+      "name": "match"
+    }
+  ],
+  "claims": [
+    {
+      "action": "No small change settles this. Treat them as one module, or give what both need a place of its own.",
+      "exhibits": [
+        {
+          "line": 13,
+          "path": "src/Entity/Annotation.php",
+          "text": "uses `AnnotationRepository` of src/Repository/AnnotationRepository.php"
+        },
+        {
+          "line": 12,
+          "path": "src/Entity/Api/Client.php",
+          "text": "uses `ClientRepository` of src/Repository/Api/ClientRepository.php"
+        },
+        {
+          "line": 10,
+          "path": "src/Entity/Config.php",
+          "text": "uses `ConfigRepository` of src/Repository/ConfigRepository.php"
+        }
+      ],
+      "hunch": false,
+      "kind": "entangled",
+      "says": "use each other: 18 links from src/Repository/ to src/Entity/, at least 12 back",
+      "subject": "src/Entity/ and src/Repository/",
+      "weight": 12.0
+    },
+    {
+      "action": "Consider src/Helper/EntityTimestampsTrait.php for src/Entity/: 1 link from src/Entity/ to src/Helper/ would be left. Tried on the links only.",
+      "exhibits": [
+        {
+          "line": 12,
+          "path": "src/Entity/Annotation.php",
+          "text": "uses `EntityTimestampsTrait` of src/Helper/EntityTimestampsTrait.php, as do 3 other files of src/Entity/"
+        },
+        {
+          "line": 16,
+          "path": "src/Entity/Entry.php",
+          "text": "uses `UrlHasher` of src/Helper/UrlHasher.php"
+        }
+      ],
+      "hunch": false,
+      "kind": "entangled",
+      "says": "use each other: 15 links from src/Helper/ to src/Entity/, at least 5 back",
+      "subject": "src/Entity/ and src/Helper/",
+      "weight": 5.0
+    },
+    {
+      "action": "Hand these to src/Import/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 10,
+          "path": "src/Import/ImportCompilerPass.php",
+          "text": "uses `ImportController` of src/Controller/Import/ImportController.php"
+        }
+      ],
+      "hunch": true,
+      "kind": "against-the-grain",
+      "says": "is used by src/Controller/ (19 links), but reaches back into it in at least 1 place",
+      "subject": "src/Import/",
+      "weight": 19.0
+    },
+    {
+      "action": "Move src/Helper/UrlHasher.php out of src/Helper/: what is taken needs nothing else in there.",
+      "exhibits": [
+        {
+          "line": 16,
+          "path": "src/Entity/Entry.php",
+          "text": "uses `UrlHasher` of src/Helper/UrlHasher.php"
+        }
+      ],
+      "hunch": true,
+      "kind": "against-the-grain",
+      "says": "is used by src/Helper/ (15 links), but reaches back into it in at least 1 place",
+      "subject": "src/Entity/",
+      "weight": 15.0
+    },
+    {
+      "action": "Hand these to src/Helper/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "src/Helper/EntriesList.php",
+          "text": "uses `EntryController` of src/Controller/EntryController.php"
+        }
+      ],
+      "hunch": true,
+      "kind": "against-the-grain",
+      "says": "is used by src/Controller/ (7 links), but reaches back into it in at least 1 place",
+      "subject": "src/Helper/",
+      "weight": 7.0
+    },
+    {
+      "action": "Hand these to src/Helper/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 10,
+          "path": "src/Helper/FeedFetcher.php",
+          "text": "uses `FeedsImport` of src/Import/FeedsImport.php"
+        }
+      ],
+      "hunch": true,
+      "kind": "against-the-grain",
+      "says": "is used by src/Import/ (5 links), but reaches back into it in at least 1 place",
+      "subject": "src/Helper/",
+      "weight": 5.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "article",
+        "page",
+        "password",
+        "download",
+        "csv"
+      ],
+      "across": [],
+      "files": [
+        "translations/CraueConfigBundle.an.yml",
+        "translations/CraueConfigBundle.ar.yml",
+        "translations/CraueConfigBundle.be.yml",
+        "translations/CraueConfigBundle.be_Latn.yml",
+        "translations/CraueConfigBundle.ca.yml",
+        "translations/CraueConfigBundle.cs.yml",
+        "translations/CraueConfigBundle.da.yml",
+        "translations/CraueConfigBundle.de.yml",
+        "translations/CraueConfigBundle.el.yml",
+        "translations/CraueConfigBundle.en.yml",
+        "translations/CraueConfigBundle.es.yml",
+        "translations/CraueConfigBundle.eu.yml",
+        "translations/CraueConfigBundle.fa.yml",
+        "translations/CraueConfigBundle.fr.yml",
+        "translations/CraueConfigBundle.gl.yml",
+        "translations/CraueConfigBundle.hi.yml",
+        "translations/CraueConfigBundle.hr.yml",
+        "translations/CraueConfigBundle.hu.yml",
+        "translations/CraueConfigBundle.id.yml",
+        "translations/CraueConfigBundle.it.yml",
+        "translations/CraueConfigBundle.ja.yml",
+        "translations/CraueConfigBundle.kab.yml",
+        "translations/CraueConfigBundle.ko.yml",
+        "translations/CraueConfigBundle.lt.yml",
+        "translations/CraueConfigBundle.lv.yml",
+        "translations/CraueConfigBundle.ml.yml",
+        "translations/CraueConfigBundle.nb.yml",
+        "translations/CraueConfigBundle.nl.yml",
+        "translations/CraueConfigBundle.oc.yml",
+        "translations/CraueConfigBundle.pl.yml",
+        "translations/CraueConfigBundle.pt.yml",
+        "translations/CraueConfigBundle.ro.yml",
+        "translations/CraueConfigBundle.ru.yml",
+        "translations/CraueConfigBundle.sv.yml",
+        "translations/CraueConfigBundle.ta.yml",
+        "translations/CraueConfigBundle.th.yml",
+        "translations/CraueConfigBundle.tr.yml",
+        "translations/CraueConfigBundle.uk.yml",
+        "translations/CraueConfigBundle.zh.yml",
+        "translations/CraueConfigBundle.zh_Hant.yml",
+        "translations/messages.an.yml",
+        "translations/messages.ar.yml",
+        "translations/messages.be.yml",
+        "translations/messages.be_Latn.yml",
+        "translations/messages.ca.yml",
+        "translations/messages.cs.yml",
+        "translations/messages.da.yml",
+        "translations/messages.de.yml",
+        "translations/messages.el.yml",
+        "translations/messages.en.yml",
+        "translations/messages.es.yml",
+        "translations/messages.eu.yml",
+        "translations/messages.fa.yml",
+        "translations/messages.fr.yml",
+        "translations/messages.gl.yml",
+        "translations/messages.hi.yml",
+        "translations/messages.hr.yml",
+        "translations/messages.hu.yml",
+        "translations/messages.id.yml",
+        "translations/messages.it.yml",
+        "translations/messages.ja.yml",
+        "translations/messages.kab.yml",
+        "translations/messages.ko.yml",
+        "translations/messages.lt.yml",
+        "translations/messages.lv.yml",
+        "translations/messages.ml.yml",
+        "translations/messages.nb.yml",
+        "translations/messages.nl.yml",
+        "translations/messages.oc.yml",
+        "translations/messages.pl.yml",
+        "translations/messages.pt.yml",
+        "translations/messages.ro.yml",
+        "translations/messages.ru.yml",
+        "translations/messages.sv.yml",
+        "translations/messages.ta.yml",
+        "translations/messages.th.yml",
+        "translations/messages.tr.yml",
+        "translations/messages.uk.yml",
+        "translations/messages.zh.yml",
+        "translations/messages.zh_Hant.yml",
+        "translations/security.en.yml",
+        "translations/security.fr.yml",
+        "translations/validators.an.yml",
+        "translations/validators.ar.yml",
+        "translations/validators.be.yml",
+        "translations/validators.be_Latn.yml",
+        "translations/validators.ca.yml",
+        "translations/validators.cs.yml",
+        "translations/validators.da.yml",
+        "translations/validators.de.yml",
+        "translations/validators.el.yml",
+        "translations/validators.en.yml",
+        "translations/validators.es.yml",
+        "translations/validators.eu.yml",
+        "translations/validators.fa.yml",
+        "translations/validators.fr.yml",
+        "translations/validators.gl.yml",
+        "translations/validators.hi.yml",
+        "translations/validators.hr.yml",
+        "translations/validators.hu.yml",
+        "translations/validators.id.yml",
+        "translations/validators.it.yml",
+        "translations/validators.ja.yml",
+        "translations/validators.kab.yml",
+        "translations/validators.ko.yml",
+        "translations/validators.lt.yml",
+        "translations/validators.lv.yml",
+        "translations/validators.ml.yml",
+        "translations/validators.nb.yml",
+        "translations/validators.nl.yml",
+        "translations/validators.oc.yml",
+        "translations/validators.pl.yml",
+        "translations/validators.pt.yml",
+        "translations/validators.ro.yml",
+        "translations/validators.ru.yml",
+        "translations/validators.sv.yml",
+        "translations/validators.ta.yml",
+        "translations/validators.th.yml",
+        "translations/validators.tr.yml",
+        "translations/validators.uk.yml",
+        "translations/validators.zh.yml",
+        "translations/validators.zh_Hant.yml",
+        "translations/wallabag_user.an.yml",
+        "translations/wallabag_user.ar.yml",
+        "translations/wallabag_user.be.yml",
+        "translations/wallabag_user.be_Latn.yml",
+        "translations/wallabag_user.ca.yml",
+        "translations/wallabag_user.cs.yml",
+        "translations/wallabag_user.da.yml",
+        "translations/wallabag_user.de.yml",
+        "translations/wallabag_user.el.yml",
+        "translations/wallabag_user.en.yml",
+        "translations/wallabag_user.es.yml",
+        "translations/wallabag_user.eu.yml",
+        "translations/wallabag_user.fa.yml",
+        "translations/wallabag_user.fr.yml",
+        "translations/wallabag_user.gl.yml",
+        "translations/wallabag_user.hi.yml",
+        "translations/wallabag_user.hr.yml",
+        "translations/wallabag_user.hu.yml",
+        "translations/wallabag_user.id.yml",
+        "translations/wallabag_user.it.yml",
+        "translations/wallabag_user.ja.yml",
+        "translations/wallabag_user.kab.yml",
+        "translations/wallabag_user.ko.yml",
+        "translations/wallabag_user.lt.yml",
+        "translations/wallabag_user.lv.yml",
+        "translations/wallabag_user.ml.yml",
+        "translations/wallabag_user.nb.yml",
+        "translations/wallabag_user.nl.yml",
+        "translations/wallabag_user.oc.yml",
+        "translations/wallabag_user.pl.yml",
+        "translations/wallabag_user.pt.yml",
+        "translations/wallabag_user.ro.yml",
+        "translations/wallabag_user.ru.yml",
+        "translations/wallabag_user.sv.yml",
+        "translations/wallabag_user.ta.yml",
+        "translations/wallabag_user.th.yml",
+        "translations/wallabag_user.tr.yml",
+        "translations/wallabag_user.uk.yml",
+        "translations/wallabag_user.zh.yml",
+        "translations/wallabag_user.zh_Hant.yml"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "translations",
+      "uses": []
+    },
+    {
+      "about": [
+        "sql",
+        "connection",
+        "database",
+        "php",
+        "foreign"
+      ],
+      "across": [],
+      "files": [
+        "migrations/Version20160401000000.php",
+        "migrations/Version20160410190541.php",
+        "migrations/Version20160812120952.php",
+        "migrations/Version20160911214952.php",
+        "migrations/Version20160916201049.php",
+        "migrations/Version20161001072726.php",
+        "migrations/Version20161022134138.php",
+        "migrations/Version20161024212538.php",
+        "migrations/Version20161031132655.php",
+        "migrations/Version20161104073720.php",
+        "migrations/Version20161106113822.php",
+        "migrations/Version20161117071626.php",
+        "migrations/Version20161118134328.php",
+        "migrations/Version20161122144743.php",
+        "migrations/Version20161122203647.php",
+        "migrations/Version20161128084725.php",
+        "migrations/Version20161128131503.php",
+        "migrations/Version20161214094402.php",
+        "migrations/Version20161214094403.php",
+        "migrations/Version20170127093841.php",
+        "migrations/Version20170327194233.php",
+        "migrations/Version20170405182620.php",
+        "migrations/Version20170407200919.php",
+        "migrations/Version20170420134133.php",
+        "migrations/Version20170501115751.php",
+        "migrations/Version20170510082609.php",
+        "migrations/Version20170511115400.php",
+        "migrations/Version20170511211659.php",
+        "migrations/Version20170602075214.php",
+        "migrations/Version20170606155640.php",
+        "migrations/Version20170719231144.php",
+        "migrations/Version20170824113337.php",
+        "migrations/Version20171008195606.php",
+        "migrations/Version20171105202000.php",
+        "migrations/Version20171120163128.php",
+        "migrations/Version20171125164500.php",
+        "migrations/Version20180405182455.php",
+        "migrations/Version20181128203230.php",
+        "migrations/Version20181202073750.php",
+        "migrations/Version20190117131816.php",
+        "migrations/Version20190129120000.php",
+        "migrations/Version20190401105353.php",
+        "migrations/Version20190425115043.php",
+        "migrations/Version20190510141130.php",
+        "migrations/Version20190511165128.php",
+        "migrations/Version20190601125843.php",
+        "migrations/Version20190619093534.php",
+        "migrations/Version20190708122957.php",
+        "migrations/Version20190806130304.php",
+        "migrations/Version20190808124957.php",
+        "migrations/Version20190826204730.php",
+        "migrations/Version20200414120227.php",
+        "migrations/Version20200428072628.php",
+        "migrations/Version20221123132612.php",
+        "migrations/Version20221221092957.php",
+        "migrations/Version20230613121354.php",
+        "migrations/Version20230728085538.php",
+        "migrations/Version20230728091417.php",
+        "migrations/Version20230728093912.php",
+        "migrations/Version20230729093853.php",
+        "migrations/Version20240310150000.php",
+        "migrations/Version20240521152037.php",
+        "migrations/Version20241112193044.php",
+        "migrations/Version20250413133131.php",
+        "migrations/Version20260331213851.php",
+        "migrations/Version20261102170000.php",
+        "migrations/Version20261103120000.php",
+        "migrations/Version20261106070218.php",
+        "migrations/Version20261112090000.php",
+        "migrations/Version20261112100000.php",
+        "migrations/Version20261112110000.php",
+        "migrations/Version20261119205711.php",
+        "migrations/Version20261119210315.php",
+        "migrations/Version20261119211251.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "migrations",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Doctrine"
+          },
+          "links": 74
+        }
+      ]
+    },
+    {
+      "about": [
+        "filepath",
+        "file",
+        "craue",
+        "rabbit",
+        "redis"
+      ],
+      "across": [
+        "src/Controller/Import",
+        "src/Import"
+      ],
+      "files": [
+        "src/Controller/Import/BrowserController.php",
+        "src/Controller/Import/ChromeController.php",
+        "src/Controller/Import/DeliciousController.php",
+        "src/Controller/Import/ElcuratorController.php",
+        "src/Controller/Import/FirefoxController.php",
+        "src/Controller/Import/HtmlController.php",
+        "src/Controller/Import/ImportController.php",
+        "src/Controller/Import/InstapaperController.php",
+        "src/Controller/Import/OmnivoreController.php",
+        "src/Controller/Import/PinboardController.php",
+        "src/Controller/Import/PocketCsvController.php",
+        "src/Controller/Import/PocketHtmlController.php",
+        "src/Controller/Import/ReadabilityController.php",
+        "src/Controller/Import/ShaarliController.php",
+        "src/Controller/Import/UrlListController.php",
+        "src/Controller/Import/WallabagController.php",
+        "src/Controller/Import/WallabagV1Controller.php",
+        "src/Controller/Import/WallabagV2Controller.php",
+        "src/Import/AbstractFileImport.php",
+        "src/Import/AbstractImport.php",
+        "src/Import/BrowserImport.php",
+        "src/Import/ChromeImport.php",
+        "src/Import/DeliciousImport.php",
+        "src/Import/ElcuratorImport.php",
+        "src/Import/FeedsImport.php",
+        "src/Import/FirefoxImport.php",
+        "src/Import/HtmlImport.php",
+        "src/Import/ImportChain.php",
+        "src/Import/ImportCompilerPass.php",
+        "src/Import/ImportInterface.php",
+        "src/Import/InstapaperImport.php",
+        "src/Import/OmnivoreImport.php",
+        "src/Import/PinboardImport.php",
+        "src/Import/PocketCsvImport.php",
+        "src/Import/PocketHtmlImport.php",
+        "src/Import/ReadabilityImport.php",
+        "src/Import/ShaarliImport.php",
+        "src/Import/UrlListImport.php",
+        "src/Import/WallabagImport.php",
+        "src/Import/WallabagV1Import.php",
+        "src/Import/WallabagV2Import.php"
+      ],
+      "flat": false,
+      "inside": 0.47999998927116394,
+      "path": "src/Import",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 15
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/Controller"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Helper"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Consumer"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "window",
+        "height",
+        "width",
+        "document",
+        "focus"
+      ],
+      "across": [],
+      "files": [
+        "assets/controllers/add_tag_controller.js",
+        "assets/controllers/annotations_controller.js",
+        "assets/controllers/batch_edit_controller.js",
+        "assets/controllers/clipboard_controller.js",
+        "assets/controllers/config_controller.js",
+        "assets/controllers/dark_theme_controller.js",
+        "assets/controllers/entries_navigation_controller.js",
+        "assets/controllers/fake_radio_controller.js",
+        "assets/controllers/highlight_controller.js",
+        "assets/controllers/leftbar_controller.js",
+        "assets/controllers/materialize/collapsible_controller.js",
+        "assets/controllers/materialize/dropdown_controller.js",
+        "assets/controllers/materialize/fab_controller.js",
+        "assets/controllers/materialize/form_select_controller.js",
+        "assets/controllers/materialize/range_controller.js",
+        "assets/controllers/materialize/sidenav_controller.js",
+        "assets/controllers/materialize/tabs_controller.js",
+        "assets/controllers/materialize/toast_controller.js",
+        "assets/controllers/materialize/tooltip_controller.js",
+        "assets/controllers/materialize/waves_controller.js",
+        "assets/controllers/mathjax_controller.js",
+        "assets/controllers/print_controller.js",
+        "assets/controllers/qrcode_controller.js",
+        "assets/controllers/scroll_indicator_controller.js",
+        "assets/controllers/scroll_storage_controller.js",
+        "assets/controllers/shortcuts_controller.js",
+        "assets/controllers/sticky_nav_controller.js",
+        "assets/controllers/tag_autocomplete_controller.js",
+        "assets/controllers/tag_controller.js",
+        "assets/controllers/topbar_controller.js"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "assets/controllers",
+      "uses": []
+    },
+    {
+      "about": [
+        "form",
+        "php",
+        "transformer",
+        "reverse",
+        "compromised"
+      ],
+      "across": [],
+      "files": [
+        "src/Form/DataTransformer/StringToListTransformer.php",
+        "src/Form/Type/Api/ClientType.php",
+        "src/Form/Type/ChangePasswordType.php",
+        "src/Form/Type/CompromisedPasswordExtension.php",
+        "src/Form/Type/ConfigType.php",
+        "src/Form/Type/EditAnnotationType.php",
+        "src/Form/Type/EditEntryType.php",
+        "src/Form/Type/EntryFilterType.php",
+        "src/Form/Type/FeedType.php",
+        "src/Form/Type/FeedUrlType.php",
+        "src/Form/Type/IgnoreOriginInstanceRuleType.php",
+        "src/Form/Type/IgnoreOriginUserRuleType.php",
+        "src/Form/Type/NewAnnotationType.php",
+        "src/Form/Type/NewEntryType.php",
+        "src/Form/Type/NewTagType.php",
+        "src/Form/Type/NewUserType.php",
+        "src/Form/Type/RangeType.php",
+        "src/Form/Type/RegistrationFormType.php",
+        "src/Form/Type/RenameTagType.php",
+        "src/Form/Type/SearchEntryType.php",
+        "src/Form/Type/SearchUserType.php",
+        "src/Form/Type/SiteCredentialType.php",
+        "src/Form/Type/TaggingRuleImportType.php",
+        "src/Form/Type/TaggingRuleType.php",
+        "src/Form/Type/UploadImportType.php",
+        "src/Form/Type/UserInformationType.php",
+        "src/Form/Type/UserType.php"
+      ],
+      "flat": false,
+      "inside": 0.07999999821186066,
+      "path": "src/Form",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 17
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "user",
+        "php",
+        "client",
+        "feed",
+        "secret"
+      ],
+      "across": [],
+      "files": [
+        "src/Entity/Annotation.php",
+        "src/Entity/Api/AccessToken.php",
+        "src/Entity/Api/ApplicationInfo.php",
+        "src/Entity/Api/AuthCode.php",
+        "src/Entity/Api/Client.php",
+        "src/Entity/Api/RefreshToken.php",
+        "src/Entity/Config.php",
+        "src/Entity/Entry.php",
+        "src/Entity/FeedItem.php",
+        "src/Entity/FeedUrl.php",
+        "src/Entity/IgnoreOriginInstanceRule.php",
+        "src/Entity/IgnoreOriginRuleInterface.php",
+        "src/Entity/IgnoreOriginUserRule.php",
+        "src/Entity/InternalSetting.php",
+        "src/Entity/RuleInterface.php",
+        "src/Entity/SiteCredential.php",
+        "src/Entity/Tag.php",
+        "src/Entity/TaggingRule.php",
+        "src/Entity/User.php"
+      ],
+      "flat": false,
+      "inside": 0.12999999523162842,
+      "path": "src/Entity",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Helper"
+          },
+          "links": 5
+        }
+      ]
+    },
+    {
+      "about": [
+        "url",
+        "path",
+        "image",
+        "entry",
+        "logger"
+      ],
+      "across": [],
+      "files": [
+        "src/Helper/ContentProxy.php",
+        "src/Helper/CryptoProxy.php",
+        "src/Helper/DownloadImages.php",
+        "src/Helper/EntityTimestampsTrait.php",
+        "src/Helper/EntriesExport.php",
+        "src/Helper/EntriesList.php",
+        "src/Helper/EpubContentCleaner.php",
+        "src/Helper/FeedFetcher.php",
+        "src/Helper/FeedReader.php",
+        "src/Helper/FeedUrlValidator.php",
+        "src/Helper/InstanceImageLocator.php",
+        "src/Helper/PreparePagerForEntries.php",
+        "src/Helper/Redirect.php",
+        "src/Helper/RuleBasedIgnoreOriginProcessor.php",
+        "src/Helper/RuleBasedTagger.php",
+        "src/Helper/TagsAssigner.php",
+        "src/Helper/UpdateChecker.php",
+        "src/Helper/UrlHasher.php"
+      ],
+      "flat": false,
+      "inside": 0.14000000059604645,
+      "path": "src/Helper",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 15
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Import"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/Controller"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "path",
+        "yml",
+        "feed",
+        "dsn",
+        "cache"
+      ],
+      "across": [],
+      "files": [
+        "app/AppCache.php",
+        "app/AppKernel.php",
+        "app/config/config.yml",
+        "app/config/config_dev.yml",
+        "app/config/config_prod.yml",
+        "app/config/config_test.yml",
+        "app/config/parameters_addons.yml",
+        "app/config/routing.yml",
+        "app/config/routing_dev.yml",
+        "app/config/security.yml",
+        "app/config/services.yml",
+        "app/config/services_dev.yml",
+        "app/config/services_rabbit.yml",
+        "app/config/services_redis.yml",
+        "app/config/services_test.yml",
+        "app/config/wallabag.yml",
+        "app/router.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Import"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "user",
+        "role",
+        "persist",
+        "entry",
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "src/Command/CleanDownloadedImagesCommand.php",
+        "src/Command/CleanDuplicatesCommand.php",
+        "src/Command/CreateApiClientCommand.php",
+        "src/Command/DeleteUserCommand.php",
+        "src/Command/ExportCommand.php",
+        "src/Command/FetchRssCommand.php",
+        "src/Command/GenerateUrlHashesCommand.php",
+        "src/Command/Import/ImportCommand.php",
+        "src/Command/Import/MailCommand.php",
+        "src/Command/Import/RedisWorkerCommand.php",
+        "src/Command/Import/UrlCommand.php",
+        "src/Command/InstallCommand.php",
+        "src/Command/ListUserCommand.php",
+        "src/Command/ReloadEntryCommand.php",
+        "src/Command/ShowUserCommand.php",
+        "src/Command/TagAllCommand.php",
+        "src/Command/UpdatePicturesPathCommand.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "src/Command",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 20
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Helper"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/MailImport"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Import"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "subscriber",
+        "php",
+        "request",
+        "kernel",
+        "persist"
+      ],
+      "across": [],
+      "files": [
+        "src/Event/ConfigUpdatedEvent.php",
+        "src/Event/EntryDeletedEvent.php",
+        "src/Event/EntrySavedEvent.php",
+        "src/Event/Listener/AuthenticationFailureListener.php",
+        "src/Event/Listener/CreateConfigListener.php",
+        "src/Event/Listener/LocaleListener.php",
+        "src/Event/Listener/PasswordResettingListener.php",
+        "src/Event/Listener/RegistrationListener.php",
+        "src/Event/Listener/UserLocaleListener.php",
+        "src/Event/Subscriber/AccessDeniedToNotFoundSubscriber.php",
+        "src/Event/Subscriber/CustomDoctrineORMSubscriber.php",
+        "src/Event/Subscriber/DisabledImporterSubscriber.php",
+        "src/Event/Subscriber/DownloadImagesSubscriber.php",
+        "src/Event/Subscriber/GenerateCustomCSSSubscriber.php",
+        "src/Event/Subscriber/SQLiteCascadeDeleteSubscriber.php",
+        "src/Event/Subscriber/SchemaAdapterSubscriber.php",
+        "src/Event/Subscriber/TablePrefixSubscriber.php"
+      ],
+      "flat": false,
+      "inside": 0.10999999940395355,
+      "path": "src/Event",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Helper"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "request",
+        "redirect",
+        "url",
+        "form",
+        "route"
+      ],
+      "across": [],
+      "files": [
+        "src/Controller/AbstractController.php",
+        "src/Controller/AnnotationController.php",
+        "src/Controller/ConfigController.php",
+        "src/Controller/EntryController.php",
+        "src/Controller/ExportController.php",
+        "src/Controller/FeedController.php",
+        "src/Controller/FeedItemController.php",
+        "src/Controller/FeedSubscriptionController.php",
+        "src/Controller/IgnoreOriginInstanceRuleController.php",
+        "src/Controller/OpdsController.php",
+        "src/Controller/SiteCredentialController.php",
+        "src/Controller/StaticController.php",
+        "src/Controller/TagController.php",
+        "src/Controller/UserController.php"
+      ],
+      "flat": true,
+      "inside": 0.11999999731779099,
+      "path": "src/Controller",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 22
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 21
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 21
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Helper"
+          },
+          "links": 16
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Import"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/MailImport"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "menu",
+        "authorization",
+        "entry",
+        "tab",
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "src/Menu/AboutTabsMenuBuilder.php",
+        "src/Menu/AccountMenuBuilder.php",
+        "src/Menu/AdministrationMenuBuilder.php",
+        "src/Menu/ConfigTabsMenuBuilder.php",
+        "src/Menu/EntryActionsMenuBuilder.php",
+        "src/Menu/EntryMenuBuilder.php",
+        "src/Menu/EntryShareMenuBuilder.php",
+        "src/Menu/ExportMenuBuilder.php",
+        "src/Menu/FabMenuBuilder.php",
+        "src/Menu/HowtoTabsMenuBuilder.php",
+        "src/Menu/InternalSettingsTabsMenuBuilder.php",
+        "src/Menu/MainMenuBuilder.php",
+        "src/Menu/MobileTopBarMenuBuilder.php",
+        "src/Menu/ThemeMenuBuilder.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "src/Menu",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Helper"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/MailImport"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "order",
+        "select",
+        "user",
+        "php",
+        "feed"
+      ],
+      "across": [],
+      "files": [
+        "src/Repository/AnnotationRepository.php",
+        "src/Repository/Api/ClientRepository.php",
+        "src/Repository/ConfigRepository.php",
+        "src/Repository/EntryRepository.php",
+        "src/Repository/FeedItemRepository.php",
+        "src/Repository/FeedUrlRepository.php",
+        "src/Repository/IgnoreOriginInstanceRuleRepository.php",
+        "src/Repository/IgnoreOriginUserRuleRepository.php",
+        "src/Repository/SiteCredentialRepository.php",
+        "src/Repository/TagRepository.php",
+        "src/Repository/TaggingRuleRepository.php",
+        "src/Repository/UserRepository.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "src/Repository",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 18
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Helper"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "vote",
+        "voter",
+        "subject",
+        "user",
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "src/Security/Voter/AdminVoter.php",
+        "src/Security/Voter/AnnotationVoter.php",
+        "src/Security/Voter/EntryVoter.php",
+        "src/Security/Voter/FeedItemVoter.php",
+        "src/Security/Voter/FeedSubscriptionVoter.php",
+        "src/Security/Voter/IgnoreOriginInstanceRuleVoter.php",
+        "src/Security/Voter/IgnoreOriginUserRuleVoter.php",
+        "src/Security/Voter/MainVoter.php",
+        "src/Security/Voter/SiteCredentialVoter.php",
+        "src/Security/Voter/TagVoter.php",
+        "src/Security/Voter/TaggingRuleVoter.php",
+        "src/Security/Voter/UserVoter.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "src/Security",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 19
+        }
+      ]
+    },
+    {
+      "about": [
+        "rest",
+        "user",
+        "request",
+        "authentication",
+        "json"
+      ],
+      "across": [],
+      "files": [
+        "src/Controller/Api/AnnotationRestController.php",
+        "src/Controller/Api/ConfigRestController.php",
+        "src/Controller/Api/DeveloperController.php",
+        "src/Controller/Api/EntryRestController.php",
+        "src/Controller/Api/SearchRestController.php",
+        "src/Controller/Api/TagRestController.php",
+        "src/Controller/Api/TaggingRuleRestController.php",
+        "src/Controller/Api/UserRestController.php",
+        "src/Controller/Api/WallabagRestController.php"
+      ],
+      "flat": false,
+      "inside": 0.20999999344348907,
+      "path": "src/Controller/Api",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Helper"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/Controller"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "path",
+        "file",
+        "codecov",
+        "coverage",
+        "alpine"
+      ],
+      "across": [],
+      "files": [
+        "codecov.yml",
+        "compose.yaml",
+        "composer-dependency-analyser.php",
+        "postcss.config.js",
+        "rector.php",
+        "stylelint.config.mjs",
+        "webpack.config.js"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "",
+      "uses": []
+    },
+    {
+      "about": [
+        "response",
+        "stream",
+        "logger",
+        "header",
+        "hostname"
+      ],
+      "across": [],
+      "files": [
+        "src/HttpClient/Authenticator.php",
+        "src/HttpClient/HostnameDenyList.php",
+        "src/HttpClient/HostnameDenyListHttpClient.php",
+        "src/HttpClient/PrivateNetworkClientAdapter.php",
+        "src/HttpClient/PrivateNetworkResponse.php",
+        "src/HttpClient/WallabagClient.php"
+      ],
+      "flat": false,
+      "inside": 0.5699999928474426,
+      "path": "src/HttpClient",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/SiteConfig"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "site",
+        "host",
+        "config",
+        "xpath",
+        "logged"
+      ],
+      "across": [],
+      "files": [
+        "src/SiteConfig/ArraySiteConfigBuilder.php",
+        "src/SiteConfig/GrabySiteConfigBuilder.php",
+        "src/SiteConfig/LoginFormAuthenticator.php",
+        "src/SiteConfig/SiteConfig.php",
+        "src/SiteConfig/SiteConfigBuilder.php"
+      ],
+      "flat": false,
+      "inside": 0.550000011920929,
+      "path": "src/SiteConfig",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "git",
+        "composer",
+        "console",
+        "checkout",
+        "file"
+      ],
+      "across": [],
+      "files": [
+        "scripts/install.sh",
+        "scripts/release.sh",
+        "scripts/require.sh",
+        "scripts/update.sh"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "scripts",
+      "uses": []
+    },
+    {
+      "about": [
+        "message",
+        "entry",
+        "amqp",
+        "channel",
+        "role"
+      ],
+      "across": [],
+      "files": [
+        "src/Consumer/AMQPEntryConsumer.php",
+        "src/Consumer/AbstractConsumer.php",
+        "src/Consumer/RabbitMQConsumerTotalProxy.php",
+        "src/Consumer/RedisEntryConsumer.php"
+      ],
+      "flat": false,
+      "inside": 0.25,
+      "path": "src/Consumer",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Import"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "migration",
+        "connection",
+        "message",
+        "dechex",
+        "strtoupper"
+      ],
+      "across": [],
+      "files": [
+        "src/Doctrine/JsonArrayType.php",
+        "src/Doctrine/MigrationFactoryDecorator.php",
+        "src/Doctrine/SQLiteSynchronousMiddleware.php",
+        "src/Doctrine/WallabagMigration.php"
+      ],
+      "flat": false,
+      "inside": 0.009999999776482582,
+      "path": "src/Doctrine",
+      "uses": []
+    },
+    {
+      "about": [
+        "recipient",
+        "address",
+        "mail",
+        "header",
+        "message"
+      ],
+      "across": [],
+      "files": [
+        "src/MailImport/MailImportSettings.php",
+        "src/MailImport/MailMessage.php",
+        "src/MailImport/Mailbox.php",
+        "src/MailImport/MessageParser.php"
+      ],
+      "flat": false,
+      "inside": 0.25,
+      "path": "src/MailImport",
+      "uses": []
+    },
+    {
+      "about": [],
+      "across": [],
+      "files": [
+        "assets/bootstrap.js",
+        "assets/index.js",
+        "assets/share.js"
+      ],
+      "flat": true,
+      "inside": 1.0,
+      "path": "assets",
+      "uses": []
+    },
+    {
+      "about": [
+        "subject",
+        "stripo",
+        "preg",
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "src/Operator/PHP/Matches.php",
+        "src/Operator/PHP/NotMatches.php",
+        "src/Operator/PHP/PatternMatches.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "src/Operator",
+      "uses": []
+    },
+    {
+      "about": [
+        "server",
+        "sapi",
+        "user",
+        "kernel",
+        "file"
+      ],
+      "across": [],
+      "files": [
+        "web/app.php",
+        "web/app_dev.php",
+        "web/index.php"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "web",
+      "uses": []
+    }
+  ],
+  "files": 542,
+  "layers": [
+    {
+      "apart": [
+        "assets",
+        "doc",
+        "scripts",
+        "translations",
+        "web"
+      ],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "bundle",
+              "redis",
+              "path"
+            ],
+            "altitude": 21,
+            "files": 17,
+            "inside": 0.0,
+            "path": "app"
+          },
+          {
+            "about": [
+              "sql",
+              "migration",
+              "foreign"
+            ],
+            "altitude": 14,
+            "files": 74,
+            "inside": 0.0,
+            "path": "migrations"
+          }
+        ],
+        [
+          {
+            "about": [
+              "entry",
+              "user",
+              "request"
+            ],
+            "altitude": 25,
+            "files": 238,
+            "inside": 0.8600000143051147,
+            "path": "src"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src/DependencyInjection",
+        "src/Doctrine",
+        "src/Operator"
+      ],
+      "path": "src",
+      "rows": [
+        [
+          {
+            "about": [
+              "io",
+              "console",
+              "style"
+            ],
+            "altitude": 22,
+            "files": 17,
+            "inside": 0.0,
+            "path": "src/Command"
+          },
+          {
+            "about": [
+              "rest",
+              "json",
+              "craue"
+            ],
+            "altitude": 27,
+            "files": 41,
+            "inside": 0.2199999988079071,
+            "path": "src/Controller"
+          },
+          {
+            "about": [
+              "response",
+              "hostname",
+              "stream"
+            ],
+            "altitude": 12,
+            "files": 6,
+            "inside": 0.5699999928474426,
+            "path": "src/HttpClient"
+          },
+          {
+            "about": [
+              "mailer",
+              "authentication",
+              "email"
+            ],
+            "altitude": 32,
+            "files": 1,
+            "inside": 0.0,
+            "path": "src/Mailer"
+          },
+          {
+            "about": [
+              "menu",
+              "knp",
+              "authorization"
+            ],
+            "altitude": 22,
+            "files": 14,
+            "inside": 0.0,
+            "path": "src/Menu"
+          },
+          {
+            "about": [
+              "em",
+              "feed",
+              "bundle"
+            ],
+            "altitude": 24,
+            "files": 1,
+            "inside": 0.0,
+            "path": "src/ParamConverter"
+          },
+          {
+            "about": [
+              "voter",
+              "vote",
+              "subject"
+            ],
+            "altitude": 34,
+            "files": 12,
+            "inside": 0.0,
+            "path": "src/Security"
+          }
+        ],
+        [
+          {
+            "about": [
+              "amqp",
+              "rabbit",
+              "redis"
+            ],
+            "altitude": 22,
+            "files": 4,
+            "inside": 0.25,
+            "path": "src/Consumer"
+          },
+          {
+            "about": [
+              "form",
+              "transformer",
+              "checkbox"
+            ],
+            "altitude": 16,
+            "files": 27,
+            "inside": 0.07999999821186066,
+            "path": "src/Form"
+          },
+          {
+            "about": [
+              "entry",
+              "filepath",
+              "assigner"
+            ],
+            "altitude": 30,
+            "files": 23,
+            "inside": 0.3100000023841858,
+            "path": "src/Import"
+          },
+          {
+            "about": [
+              "folder",
+              "mail",
+              "dsn"
+            ],
+            "altitude": 20,
+            "files": 4,
+            "inside": 0.25,
+            "path": "src/MailImport"
+          },
+          {
+            "about": [
+              "config",
+              "site",
+              "host"
+            ],
+            "altitude": 23,
+            "files": 5,
+            "inside": 0.550000011920929,
+            "path": "src/SiteConfig"
+          },
+          {
+            "about": [
+              "twig",
+              "article",
+              "theme"
+            ],
+            "altitude": 19,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src/Twig"
+          }
+        ],
+        [
+          {
+            "about": [
+              "subscriber",
+              "download",
+              "kernel"
+            ],
+            "altitude": 28,
+            "files": 17,
+            "inside": 0.10999999940395355,
+            "path": "src/Event"
+          },
+          {
+            "about": [
+              "crawler",
+              "xpath",
+              "language"
+            ],
+            "altitude": 11,
+            "files": 1,
+            "inside": 0.0,
+            "path": "src/ExpressionLanguage"
+          }
+        ],
+        [
+          {
+            "about": [
+              "unread",
+              "route",
+              "homepage"
+            ],
+            "altitude": 33,
+            "files": 1,
+            "inside": 0.0,
+            "path": "src/Enum"
+          }
+        ],
+        [
+          {
+            "about": [
+              "image",
+              "path",
+              "xml"
+            ],
+            "altitude": 22,
+            "files": 18,
+            "inside": 0.14000000059604645,
+            "path": "src/Helper"
+          }
+        ],
+        [
+          {
+            "about": [
+              "user",
+              "select",
+              "order"
+            ],
+            "altitude": 28,
+            "files": 12,
+            "inside": 0.0,
+            "path": "src/Repository"
+          }
+        ],
+        [
+          {
+            "about": [
+              "google",
+              "backup",
+              "jms"
+            ],
+            "altitude": 32,
+            "files": 19,
+            "inside": 0.12999999523162842,
+            "path": "src/Entity"
+          }
+        ],
+        [
+          {
+            "about": [],
+            "altitude": 13,
+            "files": 1,
+            "inside": 0.0,
+            "path": "src/Tools"
+          },
+          {
+            "about": [
+              "credential",
+              "constraint",
+              "url"
+            ],
+            "altitude": 15,
+            "files": 2,
+            "inside": 0.33000001311302185,
+            "path": "src/Validator"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 564,
+  "name": "wallabag",
+  "schema": "lexis.audit/1"
+}

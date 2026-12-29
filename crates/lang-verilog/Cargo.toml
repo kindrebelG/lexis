@@ -1,0 +1,14 @@
+[package]
+name = "lexis-lang-verilog"
+version = "0.1.0"
+edition = "2024"
+description = "Verilog and SystemVerilog for lexis."
+license = "MIT"
+
+[dependencies]
+lexis-tree = { path = "../tree" }
+lexis-sitter = { path = "../sitter" }
+tree-sitter-systemverilog = "0.5"
+
+[dev-dependencies]
+lexis-model = { path = "../model" }

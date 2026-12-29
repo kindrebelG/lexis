@@ -1,0 +1,4656 @@
+{
+  "claims": [
+    {
+      "action": "Consider src/Doctrine/SecurityNotificationSubscriber.php, src/Doctrine/UserSecuritySignatureSubscriber.php for src/Entity/: 1 link from src/Doctrine/ to src/Entity/ would be left. Tried on the links only.",
+      "exhibits": [
+        {
+          "line": 13,
+          "path": "src/Doctrine/SecurityNotificationSubscriber.php",
+          "text": "uses `User` of src/Entity/User.php, as does 1 other file of src/Doctrine/"
+        },
+        {
+          "line": 12,
+          "path": "src/Doctrine/SecurityNotificationSubscriber.php",
+          "text": "uses `AccessToken` of src/Entity/AccessToken.php"
+        },
+        {
+          "line": 12,
+          "path": "src/Doctrine/TimesheetSubscriber.php",
+          "text": "uses `Timesheet` of src/Entity/Timesheet.php"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 8 links from src/Entity/ to src/Doctrine/, at least 5 back",
+      "subject": "src/Doctrine/ and src/Entity/",
+      "weight": 5.0
+    },
+    {
+      "action": "Consider src/Event/InvoicePostRenderEvent.php, src/Event/InvoicePreRenderEvent.php for src/Invoice/: 1 link from src/Event/ to src/Invoice/ would be left. Tried on the links only.",
+      "exhibits": [
+        {
+          "line": 13,
+          "path": "src/Event/InvoiceCreatedEvent.php",
+          "text": "uses `InvoiceModel` of src/Invoice/InvoiceModel.php, as do 2 other files of src/Event/"
+        },
+        {
+          "line": 13,
+          "path": "src/Event/InvoicePostRenderEvent.php",
+          "text": "uses `RendererInterface` of src/Invoice/RendererInterface.php, as does 1 other file of src/Event/"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 8 links from src/Invoice/ to src/Event/, at least 5 back",
+      "subject": "src/Event/ and src/Invoice/",
+      "weight": 5.0
+    },
+    {
+      "action": "Move only `YesNoType` below both: the rest of src/Form/Type/YesNoType.php is used where it is.",
+      "exhibits": [
+        {
+          "line": 12,
+          "path": "src/Entity/MetaTableTypeTrait.php",
+          "text": "uses `YesNoType` of src/Form/Type/YesNoType.php"
+        },
+        {
+          "line": 12,
+          "path": "src/Entity/UserPreference.php",
+          "text": "uses `YesNoType` of src/Form/Type/YesNoType.php"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by src/Form/ (78 links), but reaches back into it in at least 2 places",
+      "subject": "src/Entity/",
+      "weight": 39.0
+    },
+    {
+      "action": "Hand these to src/Entity/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 13,
+          "path": "src/Entity/Invoice.php",
+          "text": "uses `InvoiceModel` of src/Invoice/InvoiceModel.php"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by src/Invoice/ (27 links), but reaches back into it in at least 1 place",
+      "subject": "src/Entity/",
+      "weight": 27.0
+    },
+    {
+      "action": "Hand these to src/Form/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 14,
+          "path": "src/Form/WeekByUserForm.php",
+          "text": "uses `WeekByUser` of src/Reporting/WeekByUser/WeekByUser.php"
+        },
+        {
+          "line": 14,
+          "path": "src/Form/YearByUserForm.php",
+          "text": "uses `YearByUser` of src/Reporting/YearByUser/YearByUser.php"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by src/Reporting/ (29 links), but reaches back into it in at least 2 places",
+      "subject": "src/Form/",
+      "weight": 14.5
+    },
+    {
+      "action": "Move src/Form/MultiUpdate/MultiUpdateTableDTO.php out of src/Form/: what is taken needs nothing else in there.",
+      "exhibits": [
+        {
+          "line": 12,
+          "path": "src/Utils/DataTable.php",
+          "text": "uses `MultiUpdateTableDTO` of src/Form/MultiUpdate/MultiUpdateTableDTO.php"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by src/Form/ (12 links), but reaches back into it in at least 1 place",
+      "subject": "src/Utils/",
+      "weight": 12.0
+    },
+    {
+      "action": "Move src/Form/Model/DateRange.php out of src/Form/: what is taken needs nothing else in there.",
+      "exhibits": [
+        {
+          "line": 15,
+          "path": "src/Repository/Query/BaseQuery.php",
+          "text": "uses `DateRange` of src/Form/Model/DateRange.php"
+        },
+        {
+          "line": 12,
+          "path": "src/Repository/Query/DateRangeInterface.php",
+          "text": "uses `DateRange` of src/Form/Model/DateRange.php"
+        },
+        {
+          "line": 12,
+          "path": "src/Repository/Query/DateRangeTrait.php",
+          "text": "uses `DateRange` of src/Form/Model/DateRange.php"
+        },
+        {
+          "line": 14,
+          "path": "src/Repository/Query/InvoiceArchiveQuery.php",
+          "text": "uses `DateRange` of src/Form/Model/DateRange.php"
+        },
+        {
+          "line": 15,
+          "path": "src/Repository/Query/TimesheetQuery.php",
+          "text": "uses `DateRange` of src/Form/Model/DateRange.php"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by src/Form/ (53 links), but reaches back into it in at least 5 places",
+      "subject": "src/Repository/",
+      "weight": 10.600000381469727
+    },
+    {
+      "action": "Move src/Validator/Constraints/ExportRenderer.php out of src/Validator/: what is taken needs nothing else in there.",
+      "exhibits": [
+        {
+          "line": 13,
+          "path": "src/Entity/ExportTemplate.php",
+          "text": "uses `ExportRenderer` of src/Validator/Constraints/ExportRenderer.php"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by src/Validator/ (10 links), but reaches back into it in at least 1 place",
+      "subject": "src/Entity/",
+      "weight": 10.0
+    },
+    {
+      "action": "Hand these to src/Entity/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 12,
+          "path": "src/Entity/AccessToken.php",
+          "text": "uses `AccessTokenRepository` of src/Repository/AccessTokenRepository.php"
+        },
+        {
+          "line": 15,
+          "path": "src/Entity/Activity.php",
+          "text": "uses `ActivityRepository` of src/Repository/ActivityRepository.php"
+        },
+        {
+          "line": 12,
+          "path": "src/Entity/ActivityRate.php",
+          "text": "uses `ActivityRateRepository` of src/Repository/ActivityRateRepository.php"
+        },
+        {
+          "line": 12,
+          "path": "src/Entity/Bookmark.php",
+          "text": "uses `BookmarkRepository` of src/Repository/BookmarkRepository.php"
+        },
+        {
+          "line": 12,
+          "path": "src/Entity/Configuration.php",
+          "text": "uses `ConfigurationRepository` of src/Repository/ConfigurationRepository.php"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "14 more"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by src/Repository/ (116 links), but reaches back into it in at least 19 places",
+      "subject": "src/Entity/",
+      "weight": 6.110000133514404
+    },
+    {
+      "action": "Hand these to src/Utils/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 13,
+          "path": "src/Utils/DataTable.php",
+          "text": "uses `BaseQuery` of src/Repository/Query/BaseQuery.php"
+        },
+        {
+          "line": 12,
+          "path": "src/Utils/Pagination.php",
+          "text": "uses `BaseQuery` of src/Repository/Query/BaseQuery.php"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by src/Repository/ (11 links), but reaches back into it in at least 2 places",
+      "subject": "src/Utils/",
+      "weight": 5.5
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 19,
+          "path": "src/Form/WeekByUserForm.php",
+          "text": "`$builder`, `$options`, `$resolver`, `AbstractType`, `FormBuilderInterface`, `OptionsResolver` and 9 more"
+        },
+        {
+          "line": 22,
+          "path": "src/Reporting/WeekByUser/WeekByUserForm.php",
+          "text": "has also `ReportSumType`"
+        }
+      ],
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "WeekByUserForm",
+      "weight": 15.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 19,
+          "path": "src/Form/YearByUserForm.php",
+          "text": "`$builder`, `$options`, `$resolver`, `AbstractType`, `FormBuilderInterface`, `OptionsResolver` and 9 more"
+        },
+        {
+          "line": 22,
+          "path": "src/Reporting/YearByUser/YearByUserForm.php",
+          "text": "has also `ReportSumType`"
+        }
+      ],
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "YearByUserForm",
+      "weight": 15.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "default",
+        "form",
+        "transformer",
+        "toolbar",
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "src/Form/API/ActivityApiEditForm.php",
+        "src/Form/API/ActivityRateApiForm.php",
+        "src/Form/API/ApiFormInterface.php",
+        "src/Form/API/CommentApiForm.php",
+        "src/Form/API/CustomerApiEditForm.php",
+        "src/Form/API/CustomerRateApiForm.php",
+        "src/Form/API/DateApiType.php",
+        "src/Form/API/DateTimeApiType.php",
+        "src/Form/API/InvoiceApiEditForm.php",
+        "src/Form/API/ProjectApiEditForm.php",
+        "src/Form/API/ProjectRateApiForm.php",
+        "src/Form/API/TagApiEditForm.php",
+        "src/Form/API/TeamApiEditForm.php",
+        "src/Form/API/TimesheetApiEditForm.php",
+        "src/Form/API/UserApiCreateForm.php",
+        "src/Form/API/UserApiEditForm.php",
+        "src/Form/AbstractRateForm.php",
+        "src/Form/AccessTokenForm.php",
+        "src/Form/ActivityEditForm.php",
+        "src/Form/ActivityRateForm.php",
+        "src/Form/ActivityTeamPermissionForm.php",
+        "src/Form/ColorTrait.php",
+        "src/Form/ContractByUserForm.php",
+        "src/Form/CustomerCommentForm.php",
+        "src/Form/CustomerEditForm.php",
+        "src/Form/CustomerRateForm.php",
+        "src/Form/CustomerTeamPermissionForm.php",
+        "src/Form/DataTransformer/DurationStringToSecondsTransformer.php",
+        "src/Form/DataTransformer/EntityByIdTransformer.php",
+        "src/Form/DataTransformer/SearchTermTransformer.php",
+        "src/Form/DataTransformer/StringToArrayTransformer.php",
+        "src/Form/DataTransformer/TagArrayToStringTransformer.php",
+        "src/Form/EntityFormTrait.php",
+        "src/Form/ExportTemplateSpreadsheetForm.php",
+        "src/Form/Extension/ApiFormExtension.php",
+        "src/Form/Extension/ApiFormExtensionDecorator.php",
+        "src/Form/Extension/DocumentationLinkExtension.php",
+        "src/Form/Extension/EnhancedChoiceTypeExtension.php",
+        "src/Form/Extension/HelpTranslationDomainExtension.php",
+        "src/Form/Extension/IconExtension.php",
+        "src/Form/Extension/SelectWithApiDataExtension.php",
+        "src/Form/Extension/ToolbarFormExtension.php",
+        "src/Form/Extension/UserExtension.php",
+        "src/Form/FormTrait.php",
+        "src/Form/Helper/ActivityHelper.php",
+        "src/Form/Helper/CustomerHelper.php",
+        "src/Form/Helper/ProjectHelper.php",
+        "src/Form/Helper/ToolbarHelper.php",
+        "src/Form/InvoiceDocumentUploadForm.php",
+        "src/Form/InvoiceEditForm.php",
+        "src/Form/InvoiceTemplateForm.php",
+        "src/Form/Model/Configuration.php",
+        "src/Form/Model/DateRange.php",
+        "src/Form/Model/MultiUserTimesheet.php",
+        "src/Form/Model/SystemConfiguration.php",
+        "src/Form/Model/TotpActivation.php",
+        "src/Form/Model/UserContractModel.php",
+        "src/Form/MultiUpdate/MultiUpdateTable.php",
+        "src/Form/MultiUpdate/MultiUpdateTableDTO.php",
+        "src/Form/MultiUpdate/TimesheetMultiUpdate.php",
+        "src/Form/MultiUpdate/TimesheetMultiUpdateDTO.php",
+        "src/Form/ProjectCommentForm.php",
+        "src/Form/ProjectEditForm.php",
+        "src/Form/ProjectRateForm.php",
+        "src/Form/ProjectTeamPermissionForm.php",
+        "src/Form/QuickEntryForm.php",
+        "src/Form/RoleType.php",
+        "src/Form/SelfRegistrationForm.php",
+        "src/Form/SystemConfigurationForm.php",
+        "src/Form/TagEditForm.php",
+        "src/Form/TeamEditForm.php",
+        "src/Form/TimesheetAdminEditForm.php",
+        "src/Form/TimesheetEditForm.php",
+        "src/Form/TimesheetMultiUserEditForm.php",
+        "src/Form/TimesheetPreCreateForm.php",
+        "src/Form/Toolbar/AbstractToolbarForm.php",
+        "src/Form/Toolbar/ActivityToolbarForm.php",
+        "src/Form/Toolbar/CalendarToolbarForm.php",
+        "src/Form/Toolbar/CustomerToolbarForm.php",
+        "src/Form/Toolbar/ExportToolbarForm.php",
+        "src/Form/Toolbar/InvoiceArchiveToolbarForm.php",
+        "src/Form/Toolbar/InvoiceToolbarForm.php",
+        "src/Form/Toolbar/ProjectToolbarForm.php",
+        "src/Form/Toolbar/TagToolbarForm.php",
+        "src/Form/Toolbar/TeamToolbarForm.php",
+        "src/Form/Toolbar/TimesheetToolbarForm.php",
+        "src/Form/Toolbar/ToolbarFormTrait.php",
+        "src/Form/Toolbar/UserToolbarForm.php",
+        "src/Form/Type/ActivityByIdType.php",
+        "src/Form/Type/ActivityType.php",
+        "src/Form/Type/ActivityTypePatternType.php",
+        "src/Form/Type/ArrayToCommaStringType.php",
+        "src/Form/Type/AvatarType.php",
+        "src/Form/Type/BillableSearchType.php",
+        "src/Form/Type/BillableType.php",
+        "src/Form/Type/BudgetType.php",
+        "src/Form/Type/CalendarTitlePatternType.php",
+        "src/Form/Type/CalendarViewType.php",
+        "src/Form/Type/ChoiceOrderedType.php",
+        "src/Form/Type/ColorChoiceType.php",
+        "src/Form/Type/ColorPickerType.php",
+        "src/Form/Type/CustomerByIdType.php",
+        "src/Form/Type/CustomerType.php",
+        "src/Form/Type/CustomerTypePatternType.php",
+        "src/Form/Type/DatePickerType.php",
+        "src/Form/Type/DateRangeType.php",
+        "src/Form/Type/DateTimePickerType.php",
+        "src/Form/Type/DateTimeTextType.php",
+        "src/Form/Type/DayPickerType.php",
+        "src/Form/Type/DayTimeType.php",
+        "src/Form/Type/DescriptionType.php",
+        "src/Form/Type/DurationType.php",
+        "src/Form/Type/EntityMetaDefinitionType.php",
+        "src/Form/Type/ExportColumnsType.php",
+        "src/Form/Type/ExportRendererType.php",
+        "src/Form/Type/ExportSummaryColumnsType.php",
+        "src/Form/Type/FavoriteMenuType.php",
+        "src/Form/Type/FirstWeekDayType.php",
+        "src/Form/Type/FixedRateType.php",
+        "src/Form/Type/HourlyRateType.php",
+        "src/Form/Type/InitialViewType.php",
+        "src/Form/Type/InternalRateType.php",
+        "src/Form/Type/InvoiceCalculatorType.php",
+        "src/Form/Type/InvoiceLabelType.php",
+        "src/Form/Type/InvoiceNumberGeneratorType.php",
+        "src/Form/Type/InvoiceRendererType.php",
+        "src/Form/Type/InvoiceStatusType.php",
+        "src/Form/Type/InvoiceTemplateType.php",
+        "src/Form/Type/LanguageType.php",
+        "src/Form/Type/MailType.php",
+        "src/Form/Type/MenuChoiceType.php",
+        "src/Form/Type/MetaFieldsCollectionType.php",
+        "src/Form/Type/MinuteIncrementType.php",
+        "src/Form/Type/MonthPickerType.php",
+        "src/Form/Type/PageSizeType.php",
+        "src/Form/Type/PdfFontType.php",
+        "src/Form/Type/ProjectByIdType.php",
+        "src/Form/Type/ProjectType.php",
+        "src/Form/Type/ProjectTypePatternType.php",
+        "src/Form/Type/QuickEntryTimesheetType.php",
+        "src/Form/Type/QuickEntryWeekType.php",
+        "src/Form/Type/ReportSumType.php",
+        "src/Form/Type/RoundingModeType.php",
+        "src/Form/Type/SearchTermType.php",
+        "src/Form/Type/SkinType.php",
+        "src/Form/Type/SystemConfigurationType.php",
+        "src/Form/Type/TagsInputType.php",
+        "src/Form/Type/TagsSelectType.php",
+        "src/Form/Type/TagsType.php",
+        "src/Form/Type/TeamByIdType.php",
+        "src/Form/Type/TeamMemberType.php",
+        "src/Form/Type/TeamType.php",
+        "src/Form/Type/TimePickerType.php",
+        "src/Form/Type/TimesheetBillableType.php",
+        "src/Form/Type/TimezoneType.php",
+        "src/Form/Type/TrackingModeType.php",
+        "src/Form/Type/UserByIdType.php",
+        "src/Form/Type/UserLanguageType.php",
+        "src/Form/Type/UserLocaleType.php",
+        "src/Form/Type/UserPreferenceType.php",
+        "src/Form/Type/UserPreferencesCollectionType.php",
+        "src/Form/Type/UserRoleType.php",
+        "src/Form/Type/UserType.php",
+        "src/Form/Type/VisibilityType.php",
+        "src/Form/Type/WeekDaysType.php",
+        "src/Form/Type/WeekPickerType.php",
+        "src/Form/Type/YearPickerType.php",
+        "src/Form/Type/YesNoType.php",
+        "src/Form/UserApiPasswordType.php",
+        "src/Form/UserContractType.php",
+        "src/Form/UserCreateType.php",
+        "src/Form/UserEditType.php",
+        "src/Form/UserPasswordType.php",
+        "src/Form/UserPreferencesForm.php",
+        "src/Form/UserRolesType.php",
+        "src/Form/UserTeamsType.php",
+        "src/Form/UserTwoFactorType.php",
+        "src/Form/WeekByUserForm.php",
+        "src/Form/YearByUserForm.php"
+      ],
+      "flat": false,
+      "inside": 0.4000000059604645,
+      "path": "src/Form",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 79
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 57
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Configuration"
+          },
+          "links": 17
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Reporting"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Timesheet"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Validator"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Invoice"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/API"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/WorkingTime"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Security"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/User"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Model"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "post",
+        "php",
+        "location",
+        "timesheet",
+        "invoice"
+      ],
+      "across": [],
+      "files": [
+        "src/Event/AbstractActivityEvent.php",
+        "src/Event/AbstractCustomerEvent.php",
+        "src/Event/AbstractInvoiceEvent.php",
+        "src/Event/AbstractMetaDisplayEvent.php",
+        "src/Event/AbstractProjectEvent.php",
+        "src/Event/AbstractTeamEvent.php",
+        "src/Event/AbstractThemeEvent.php",
+        "src/Event/AbstractTimesheetEvent.php",
+        "src/Event/AbstractTimesheetMultipleEvent.php",
+        "src/Event/AbstractUserEvent.php",
+        "src/Event/ActivityBudgetStatisticEvent.php",
+        "src/Event/ActivityCreateEvent.php",
+        "src/Event/ActivityCreatePostEvent.php",
+        "src/Event/ActivityCreatePreEvent.php",
+        "src/Event/ActivityDeleteEvent.php",
+        "src/Event/ActivityDetailControllerEvent.php",
+        "src/Event/ActivityMetaDefinitionEvent.php",
+        "src/Event/ActivityMetaDisplayEvent.php",
+        "src/Event/ActivityStatisticEvent.php",
+        "src/Event/ActivityUpdatePostEvent.php",
+        "src/Event/ActivityUpdatePreEvent.php",
+        "src/Event/CalendarConfigurationEvent.php",
+        "src/Event/CalendarDragAndDropSourceEvent.php",
+        "src/Event/CalendarGoogleSourceEvent.php",
+        "src/Event/CalendarSourceEvent.php",
+        "src/Event/ConfigureMainMenuEvent.php",
+        "src/Event/CustomerCreateEvent.php",
+        "src/Event/CustomerCreatePostEvent.php",
+        "src/Event/CustomerCreatePreEvent.php",
+        "src/Event/CustomerDeleteEvent.php",
+        "src/Event/CustomerDetailControllerEvent.php",
+        "src/Event/CustomerMetaDefinitionEvent.php",
+        "src/Event/CustomerMetaDisplayEvent.php",
+        "src/Event/CustomerStatisticEvent.php",
+        "src/Event/CustomerUpdatePostEvent.php",
+        "src/Event/CustomerUpdatePreEvent.php",
+        "src/Event/DashboardEvent.php",
+        "src/Event/EmailEvent.php",
+        "src/Event/EmailPasswordResetEvent.php",
+        "src/Event/EmailSelfRegistrationEvent.php",
+        "src/Event/ExportItemsQueryEvent.php",
+        "src/Event/InvoiceCreatedEvent.php",
+        "src/Event/InvoiceDeleteEvent.php",
+        "src/Event/InvoiceDocumentsEvent.php",
+        "src/Event/InvoiceMetaDefinitionEvent.php",
+        "src/Event/InvoiceMetaDisplayEvent.php",
+        "src/Event/InvoicePostRenderEvent.php",
+        "src/Event/InvoicePreRenderEvent.php",
+        "src/Event/InvoiceStatusChangedEvent.php",
+        "src/Event/InvoiceTemplateMetaDefinitionEvent.php",
+        "src/Event/InvoiceUpdatePostEvent.php",
+        "src/Event/InvoiceUpdatePreEvent.php",
+        "src/Event/MetaDisplayEventInterface.php",
+        "src/Event/PageActionsEvent.php",
+        "src/Event/PermissionSectionsEvent.php",
+        "src/Event/PermissionsEvent.php",
+        "src/Event/PrepareUserEvent.php",
+        "src/Event/ProjectBudgetStatisticEvent.php",
+        "src/Event/ProjectCreateEvent.php",
+        "src/Event/ProjectCreatePostEvent.php",
+        "src/Event/ProjectCreatePreEvent.php",
+        "src/Event/ProjectDeleteEvent.php",
+        "src/Event/ProjectDetailControllerEvent.php",
+        "src/Event/ProjectMetaDefinitionEvent.php",
+        "src/Event/ProjectMetaDisplayEvent.php",
+        "src/Event/ProjectStatisticEvent.php",
+        "src/Event/ProjectUpdatePostEvent.php",
+        "src/Event/ProjectUpdatePreEvent.php",
+        "src/Event/QuickEntryMetaDisplayEvent.php",
+        "src/Event/RecentActivityEvent.php",
+        "src/Event/ReportingEvent.php",
+        "src/Event/RevenueStatisticEvent.php",
+        "src/Event/SystemConfigurationEvent.php",
+        "src/Event/TeamCreateEvent.php",
+        "src/Event/TeamCreatePostEvent.php",
+        "src/Event/TeamCreatePreEvent.php",
+        "src/Event/TeamDeleteEvent.php",
+        "src/Event/TeamUpdatePostEvent.php",
+        "src/Event/TeamUpdatePreEvent.php",
+        "src/Event/ThemeEvent.php",
+        "src/Event/ThemeEventMenuEnd.php",
+        "src/Event/ThemeEventMenuStart.php",
+        "src/Event/ThemeJavascriptTranslationsEvent.php",
+        "src/Event/TimesheetCreatePostEvent.php",
+        "src/Event/TimesheetCreatePreEvent.php",
+        "src/Event/TimesheetDeleteMultiplePreEvent.php",
+        "src/Event/TimesheetDeletePreEvent.php",
+        "src/Event/TimesheetDuplicatePostEvent.php",
+        "src/Event/TimesheetDuplicatePreEvent.php",
+        "src/Event/TimesheetMetaDefinitionEvent.php",
+        "src/Event/TimesheetMetaDisplayEvent.php",
+        "src/Event/TimesheetRestartPostEvent.php",
+        "src/Event/TimesheetRestartPreEvent.php",
+        "src/Event/TimesheetStatisticsQueryEvent.php",
+        "src/Event/TimesheetStopPostEvent.php",
+        "src/Event/TimesheetStopPreEvent.php",
+        "src/Event/TimesheetUpdateMultiplePostEvent.php",
+        "src/Event/TimesheetUpdateMultiplePreEvent.php",
+        "src/Event/TimesheetUpdatePostEvent.php",
+        "src/Event/TimesheetUpdatePreEvent.php",
+        "src/Event/UserCreateEvent.php",
+        "src/Event/UserCreatePostEvent.php",
+        "src/Event/UserCreatePreEvent.php",
+        "src/Event/UserDeleteEvent.php",
+        "src/Event/UserDeletePostEvent.php",
+        "src/Event/UserDeletePreEvent.php",
+        "src/Event/UserEmailEvent.php",
+        "src/Event/UserInteractiveLoginEvent.php",
+        "src/Event/UserPasswordChangedEvent.php",
+        "src/Event/UserPreferenceDisplayEvent.php",
+        "src/Event/UserPreferenceEvent.php",
+        "src/Event/UserRevenueStatisticEvent.php",
+        "src/Event/UserUpdatePostEvent.php",
+        "src/Event/UserUpdatePreEvent.php",
+        "src/Event/WizardEvent.php",
+        "src/Event/WorkContractDetailControllerEvent.php",
+        "src/Event/WorkingTimeApproveMonthEvent.php",
+        "src/Event/WorkingTimeQueryStatsEvent.php",
+        "src/Event/WorkingTimeQueryUsersStatsEvent.php",
+        "src/Event/WorkingTimeUnlockMonthEvent.php",
+        "src/Event/WorkingTimeYearEvent.php",
+        "src/Event/WorkingTimeYearSummaryEvent.php",
+        "src/Event/WorkingTimeYearsEvent.php"
+      ],
+      "flat": false,
+      "inside": 0.1899999976158142,
+      "path": "src/Event",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 51
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Model"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Invoice"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Calendar"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/WorkingTime"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Reporting"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "sql",
+        "foreign",
+        "constraint",
+        "migration",
+        "transactional"
+      ],
+      "across": [],
+      "files": [
+        "migrations/Version20180701120000.php",
+        "migrations/Version20180715160326.php",
+        "migrations/Version20180730044139.php",
+        "migrations/Version20180805183527.php",
+        "migrations/Version20180903202256.php",
+        "migrations/Version20180905190737.php",
+        "migrations/Version20180924111853.php",
+        "migrations/Version20181031220003.php",
+        "migrations/Version20190124004014.php",
+        "migrations/Version20190201150324.php",
+        "migrations/Version20190219200020.php",
+        "migrations/Version20190305152308.php",
+        "migrations/Version20190321181243.php",
+        "migrations/Version20190502161758.php",
+        "migrations/Version20190510205245.php",
+        "migrations/Version20190605171157.php",
+        "migrations/Version20190617100845.php",
+        "migrations/Version20190706224211.php",
+        "migrations/Version20190706224219.php",
+        "migrations/Version20190729162655.php",
+        "migrations/Version20190730123324.php",
+        "migrations/Version20190813162649.php",
+        "migrations/Version20191024100951.php",
+        "migrations/Version20191108151534.php",
+        "migrations/Version20191113132640.php",
+        "migrations/Version20191116110124.php",
+        "migrations/Version20191204120823.php",
+        "migrations/Version20200109102138.php",
+        "migrations/Version20200125123942.php",
+        "migrations/Version20200204124425.php",
+        "migrations/Version20200205115243.php",
+        "migrations/Version20200205115244.php",
+        "migrations/Version20200308171950.php",
+        "migrations/Version20200323163038.php",
+        "migrations/Version20200323163039.php",
+        "migrations/Version20200413133226.php",
+        "migrations/Version20200524142042.php",
+        "migrations/Version20200705152310.php",
+        "migrations/Version20200725213424.php",
+        "migrations/Version20210316224358.php",
+        "migrations/Version20210320162820.php",
+        "migrations/Version20210405105611.php",
+        "migrations/Version20210605154245.php",
+        "migrations/Version20210704111542.php",
+        "migrations/Version20210717211144.php",
+        "migrations/Version20210719123928.php",
+        "migrations/Version20210727104955.php",
+        "migrations/Version20210802152259.php",
+        "migrations/Version20210802152814.php",
+        "migrations/Version20210802160837.php",
+        "migrations/Version20210802174318.php",
+        "migrations/Version20210802174319.php",
+        "migrations/Version20210802174320.php",
+        "migrations/Version20211008092010.php",
+        "migrations/Version20211230163612.php",
+        "migrations/Version20220101204501.php",
+        "migrations/Version20220315224645.php",
+        "migrations/Version20220404150236.php",
+        "migrations/Version20220531145920.php",
+        "migrations/Version20220722125847.php",
+        "migrations/Version20230126002049.php",
+        "migrations/Version20230126002050.php",
+        "migrations/Version20230327143628.php",
+        "migrations/Version20230606125948.php",
+        "migrations/Version20230819090536.php",
+        "migrations/Version20231130000719.php",
+        "migrations/Version20240214061246.php",
+        "migrations/Version20240326125247.php",
+        "migrations/Version20240920105524.php",
+        "migrations/Version20240926111739.php",
+        "migrations/Version20250608143244.php",
+        "migrations/Version20251031142000.php",
+        "migrations/Version20251031143000.php",
+        "migrations/Version20251214160001.php",
+        "migrations/Version20260530080724.php",
+        "migrations/Version20260802144517.php",
+        "migrations/Version20260802173206.php",
+        "migrations/Version20260802183206.php",
+        "migrations/Version20260804090000.php",
+        "migrations/Version20260917080000.php",
+        "migrations/Version20261025120000.php",
+        "migrations/Version20261122120000.php",
+        "migrations/Version20261221120000.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "migrations",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Doctrine"
+          },
+          "links": 83
+        }
+      ]
+    },
+    {
+      "about": [
+        "constraint",
+        "message",
+        "timesheet",
+        "entity",
+        "path"
+      ],
+      "across": [],
+      "files": [
+        "src/Validator/Constraints/Activity.php",
+        "src/Validator/Constraints/ActivityValidator.php",
+        "src/Validator/Constraints/ColorChoices.php",
+        "src/Validator/Constraints/ColorChoicesValidator.php",
+        "src/Validator/Constraints/Customer.php",
+        "src/Validator/Constraints/CustomerValidator.php",
+        "src/Validator/Constraints/DateTimeFormat.php",
+        "src/Validator/Constraints/DateTimeFormatValidator.php",
+        "src/Validator/Constraints/Duration.php",
+        "src/Validator/Constraints/DurationValidator.php",
+        "src/Validator/Constraints/ExportRenderer.php",
+        "src/Validator/Constraints/ExportRendererValidator.php",
+        "src/Validator/Constraints/HexColor.php",
+        "src/Validator/Constraints/HexColorValidator.php",
+        "src/Validator/Constraints/MaxDuration.php",
+        "src/Validator/Constraints/MaxDurationValidator.php",
+        "src/Validator/Constraints/NoSpecialCharacters.php",
+        "src/Validator/Constraints/NoSpecialCharactersValidator.php",
+        "src/Validator/Constraints/NotCurrentPassword.php",
+        "src/Validator/Constraints/NotCurrentPasswordValidator.php",
+        "src/Validator/Constraints/PasswordPolicy.php",
+        "src/Validator/Constraints/PasswordPolicyValidator.php",
+        "src/Validator/Constraints/Project.php",
+        "src/Validator/Constraints/ProjectConstraint.php",
+        "src/Validator/Constraints/ProjectValidator.php",
+        "src/Validator/Constraints/QuickEntryModel.php",
+        "src/Validator/Constraints/QuickEntryModelValidator.php",
+        "src/Validator/Constraints/QuickEntryTimesheet.php",
+        "src/Validator/Constraints/QuickEntryTimesheetValidator.php",
+        "src/Validator/Constraints/Role.php",
+        "src/Validator/Constraints/RoleName.php",
+        "src/Validator/Constraints/RoleNameValidator.php",
+        "src/Validator/Constraints/RoleValidator.php",
+        "src/Validator/Constraints/Team.php",
+        "src/Validator/Constraints/TeamValidator.php",
+        "src/Validator/Constraints/TimeFormat.php",
+        "src/Validator/Constraints/TimeFormatValidator.php",
+        "src/Validator/Constraints/Timesheet.php",
+        "src/Validator/Constraints/TimesheetBasic.php",
+        "src/Validator/Constraints/TimesheetBasicValidator.php",
+        "src/Validator/Constraints/TimesheetBudgetUsed.php",
+        "src/Validator/Constraints/TimesheetBudgetUsedValidator.php",
+        "src/Validator/Constraints/TimesheetConstraint.php",
+        "src/Validator/Constraints/TimesheetDeactivated.php",
+        "src/Validator/Constraints/TimesheetDeactivatedValidator.php",
+        "src/Validator/Constraints/TimesheetExported.php",
+        "src/Validator/Constraints/TimesheetExportedValidator.php",
+        "src/Validator/Constraints/TimesheetFutureTimes.php",
+        "src/Validator/Constraints/TimesheetFutureTimesValidator.php",
+        "src/Validator/Constraints/TimesheetLockdown.php",
+        "src/Validator/Constraints/TimesheetLockdownValidator.php",
+        "src/Validator/Constraints/TimesheetLongRunning.php",
+        "src/Validator/Constraints/TimesheetLongRunningValidator.php",
+        "src/Validator/Constraints/TimesheetMultiUpdate.php",
+        "src/Validator/Constraints/TimesheetMultiUpdateValidator.php",
+        "src/Validator/Constraints/TimesheetMultiUser.php",
+        "src/Validator/Constraints/TimesheetMultiUserValidator.php",
+        "src/Validator/Constraints/TimesheetNegativeDuration.php",
+        "src/Validator/Constraints/TimesheetNegativeDurationValidator.php",
+        "src/Validator/Constraints/TimesheetOverlapping.php",
+        "src/Validator/Constraints/TimesheetOverlappingValidator.php",
+        "src/Validator/Constraints/TimesheetProjectLocked.php",
+        "src/Validator/Constraints/TimesheetProjectLockedValidator.php",
+        "src/Validator/Constraints/TimesheetRestart.php",
+        "src/Validator/Constraints/TimesheetRestartValidator.php",
+        "src/Validator/Constraints/TimesheetTeamAccess.php",
+        "src/Validator/Constraints/TimesheetTeamAccessValidator.php",
+        "src/Validator/Constraints/TimesheetValidator.php",
+        "src/Validator/Constraints/TimesheetZeroDuration.php",
+        "src/Validator/Constraints/TimesheetZeroDurationValidator.php",
+        "src/Validator/Constraints/User.php",
+        "src/Validator/Constraints/UserValidator.php",
+        "src/Validator/MetaFieldValidator.php",
+        "src/Validator/ValidationException.php",
+        "src/Validator/ValidationFailedException.php"
+      ],
+      "flat": false,
+      "inside": 0.49000000953674316,
+      "path": "src/Validator",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Configuration"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Security"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Timesheet"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Model"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/User"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Project"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "export",
+        "spreadsheet",
+        "filename",
+        "exportable",
+        "extractor"
+      ],
+      "across": [],
+      "files": [
+        "src/Export/Annotation/Expose.php",
+        "src/Export/Annotation/Order.php",
+        "src/Export/Base/AbstractSpreadsheetRenderer.php",
+        "src/Export/Base/CsvRenderer.php",
+        "src/Export/Base/DispositionInlineInterface.php",
+        "src/Export/Base/HtmlRenderer.php",
+        "src/Export/Base/PDFRenderer.php",
+        "src/Export/Base/PdfTemplateRenderer.php",
+        "src/Export/Base/RendererTrait.php",
+        "src/Export/Base/XlsxRenderer.php",
+        "src/Export/ColumnConverter.php",
+        "src/Export/DefaultTemplate.php",
+        "src/Export/ExportFilename.php",
+        "src/Export/ExportRendererInterface.php",
+        "src/Export/ExportRepositoryInterface.php",
+        "src/Export/ExportableArrayResult.php",
+        "src/Export/ExportablePreviewResult.php",
+        "src/Export/ExportableRepositoryInterface.php",
+        "src/Export/ExportableResult.php",
+        "src/Export/ExportableResultInterface.php",
+        "src/Export/ExportableResultStatistic.php",
+        "src/Export/ExportableResultStatisticInterface.php",
+        "src/Export/Package/CellFormatter/ArrayFormatter.php",
+        "src/Export/Package/CellFormatter/BooleanFormatter.php",
+        "src/Export/Package/CellFormatter/CellFormatterInterface.php",
+        "src/Export/Package/CellFormatter/CellWithFormatInterface.php",
+        "src/Export/Package/CellFormatter/DateFormatter.php",
+        "src/Export/Package/CellFormatter/DateStringFormatter.php",
+        "src/Export/Package/CellFormatter/DefaultFormatter.php",
+        "src/Export/Package/CellFormatter/DurationDecimalFormatter.php",
+        "src/Export/Package/CellFormatter/DurationFormatter.php",
+        "src/Export/Package/CellFormatter/DurationPlainFormatter.php",
+        "src/Export/Package/CellFormatter/RateFormatter.php",
+        "src/Export/Package/CellFormatter/TextFormatter.php",
+        "src/Export/Package/CellFormatter/TimeFormatter.php",
+        "src/Export/Package/Column.php",
+        "src/Export/Package/ColumnWidth.php",
+        "src/Export/Package/PhpOfficeSpreadsheet.php",
+        "src/Export/Package/SpoutSpreadsheet.php",
+        "src/Export/Package/SpreadsheetPackage.php",
+        "src/Export/Renderer/CsvRendererFactory.php",
+        "src/Export/Renderer/HtmlRendererFactory.php",
+        "src/Export/Renderer/PdfRendererFactory.php",
+        "src/Export/Renderer/XlsxRendererFactory.php",
+        "src/Export/RendererInterface.php",
+        "src/Export/ServiceExport.php",
+        "src/Export/Spreadsheet/AnnotatedObjectExporter.php",
+        "src/Export/Spreadsheet/CellFormatter/ArrayFormatter.php",
+        "src/Export/Spreadsheet/CellFormatter/BooleanFormatter.php",
+        "src/Export/Spreadsheet/CellFormatter/CellFormatterInterface.php",
+        "src/Export/Spreadsheet/CellFormatter/DateFormatter.php",
+        "src/Export/Spreadsheet/CellFormatter/DateTimeFormatter.php",
+        "src/Export/Spreadsheet/CellFormatter/DurationFormatter.php",
+        "src/Export/Spreadsheet/CellFormatter/StringFormatter.php",
+        "src/Export/Spreadsheet/CellFormatter/TimeFormatter.php",
+        "src/Export/Spreadsheet/ColumnDefinition.php",
+        "src/Export/Spreadsheet/EntityWithMetaFieldsExporter.php",
+        "src/Export/Spreadsheet/Extractor/AnnotationExtractor.php",
+        "src/Export/Spreadsheet/Extractor/ExtractorException.php",
+        "src/Export/Spreadsheet/Extractor/ExtractorInterface.php",
+        "src/Export/Spreadsheet/Extractor/MetaFieldExtractor.php",
+        "src/Export/Spreadsheet/Extractor/UserPreferenceExtractor.php",
+        "src/Export/Spreadsheet/SpreadsheetExporter.php",
+        "src/Export/Spreadsheet/UserExporter.php",
+        "src/Export/Spreadsheet/Writer/BinaryFileResponseWriter.php",
+        "src/Export/Spreadsheet/Writer/WriterInterface.php",
+        "src/Export/Spreadsheet/Writer/XlsxWriter.php",
+        "src/Export/Template.php",
+        "src/Export/TemplateInterface.php",
+        "src/Export/TimesheetExportInterface.php",
+        "src/Export/TimesheetExportRepository.php",
+        "src/Export/TooManyItemsExportException.php"
+      ],
+      "flat": false,
+      "inside": 0.44999998807907104,
+      "path": "src/Export",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 33
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 30
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 23
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Pdf"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Project"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Twig"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Model"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "entity",
+        "select",
+        "persist",
+        "customer",
+        "order"
+      ],
+      "across": [],
+      "files": [
+        "src/Repository/AccessTokenRepository.php",
+        "src/Repository/ActivityRateRepository.php",
+        "src/Repository/ActivityRepository.php",
+        "src/Repository/ApiUserRepository.php",
+        "src/Repository/BookmarkRepository.php",
+        "src/Repository/ConfigurationRepository.php",
+        "src/Repository/CustomerRateRepository.php",
+        "src/Repository/CustomerRepository.php",
+        "src/Repository/ExportTemplateRepository.php",
+        "src/Repository/InvoiceDocumentRepository.php",
+        "src/Repository/InvoiceRepository.php",
+        "src/Repository/InvoiceTemplateRepository.php",
+        "src/Repository/Loader/ActivityLoader.php",
+        "src/Repository/Loader/CustomerLoader.php",
+        "src/Repository/Loader/DefaultLoader.php",
+        "src/Repository/Loader/LoaderInterface.php",
+        "src/Repository/Loader/ProjectLoader.php",
+        "src/Repository/Loader/TeamLoader.php",
+        "src/Repository/Loader/TimesheetLoader.php",
+        "src/Repository/Loader/UserLoader.php",
+        "src/Repository/Paginator/LoaderPaginator.php",
+        "src/Repository/Paginator/LoaderQueryPaginator.php",
+        "src/Repository/Paginator/PaginatorInterface.php",
+        "src/Repository/Paginator/QueryBuilderPaginator.php",
+        "src/Repository/Paginator/QueryPaginator.php",
+        "src/Repository/ProjectRateRepository.php",
+        "src/Repository/ProjectRepository.php",
+        "src/Repository/Query/ActivityFormTypeQuery.php",
+        "src/Repository/Query/ActivityQuery.php",
+        "src/Repository/Query/ActivityQueryHydrate.php",
+        "src/Repository/Query/BaseFormTypeQuery.php",
+        "src/Repository/Query/BaseQuery.php",
+        "src/Repository/Query/BillableInterface.php",
+        "src/Repository/Query/BillableTrait.php",
+        "src/Repository/Query/CustomerFormTypeQuery.php",
+        "src/Repository/Query/CustomerQuery.php",
+        "src/Repository/Query/CustomerQueryHydrate.php",
+        "src/Repository/Query/CustomerTrait.php",
+        "src/Repository/Query/DateRangeInterface.php",
+        "src/Repository/Query/DateRangeTrait.php",
+        "src/Repository/Query/ExportQuery.php",
+        "src/Repository/Query/InvoiceArchiveQuery.php",
+        "src/Repository/Query/InvoiceQuery.php",
+        "src/Repository/Query/ProjectFormTypeQuery.php",
+        "src/Repository/Query/ProjectQuery.php",
+        "src/Repository/Query/ProjectQueryHydrate.php",
+        "src/Repository/Query/TagFormTypeQuery.php",
+        "src/Repository/Query/TagQuery.php",
+        "src/Repository/Query/TeamQuery.php",
+        "src/Repository/Query/TimesheetQuery.php",
+        "src/Repository/Query/TimesheetQueryHint.php",
+        "src/Repository/Query/TimesheetStatisticQuery.php",
+        "src/Repository/Query/UserFormTypeQuery.php",
+        "src/Repository/Query/UserQuery.php",
+        "src/Repository/Query/UsersTrait.php",
+        "src/Repository/Query/VisibilityInterface.php",
+        "src/Repository/Query/VisibilityTrait.php",
+        "src/Repository/RepositoryException.php",
+        "src/Repository/RepositorySearchTrait.php",
+        "src/Repository/Result/TimesheetResult.php",
+        "src/Repository/Result/TimesheetResultStatistic.php",
+        "src/Repository/RolePermissionRepository.php",
+        "src/Repository/RoleRepository.php",
+        "src/Repository/Search/SearchConfiguration.php",
+        "src/Repository/Search/SearchConfigurationInterface.php",
+        "src/Repository/Search/SearchHelper.php",
+        "src/Repository/TagRepository.php",
+        "src/Repository/TeamRepository.php",
+        "src/Repository/TimesheetInvoiceItemRepository.php",
+        "src/Repository/TimesheetRepository.php",
+        "src/Repository/UserRepository.php",
+        "src/Repository/WorkingTimeRepository.php"
+      ],
+      "flat": false,
+      "inside": 0.2199999988079071,
+      "path": "src/Repository",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 117
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Model"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Invoice"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "document",
+        "plugin",
+        "dataset",
+        "form",
+        "window"
+      ],
+      "across": [],
+      "files": [
+        "assets/app-rtl.js",
+        "assets/app.js",
+        "assets/calendar.js",
+        "assets/chart.js",
+        "assets/dashboard.js",
+        "assets/export-pdf.js",
+        "assets/highlight.js",
+        "assets/invoice-pdf.js",
+        "assets/invoice.js",
+        "assets/js/KimaiConfiguration.js",
+        "assets/js/KimaiContainer.js",
+        "assets/js/KimaiLoader.js",
+        "assets/js/KimaiPlugin.js",
+        "assets/js/KimaiTranslation.js",
+        "assets/js/KimaiWebLoader.js",
+        "assets/js/forms/KimaiAutocomplete.js",
+        "assets/js/forms/KimaiAutocompleteTags.js",
+        "assets/js/forms/KimaiCopyDataForm.js",
+        "assets/js/forms/KimaiDateNowForm.js",
+        "assets/js/forms/KimaiDatePicker.js",
+        "assets/js/forms/KimaiDateRangePicker.js",
+        "assets/js/forms/KimaiDurationForm.js",
+        "assets/js/forms/KimaiFormPlugin.js",
+        "assets/js/forms/KimaiFormSelect.js",
+        "assets/js/forms/KimaiFormTomselectPlugin.js",
+        "assets/js/forms/KimaiTeamForm.js",
+        "assets/js/forms/KimaiTimesheetForm.js",
+        "assets/js/plugins/KimaiAPI.js",
+        "assets/js/plugins/KimaiAPILink.js",
+        "assets/js/plugins/KimaiActiveRecords.js",
+        "assets/js/plugins/KimaiAjaxModalForm.js",
+        "assets/js/plugins/KimaiAlert.js",
+        "assets/js/plugins/KimaiAlternativeLinks.js",
+        "assets/js/plugins/KimaiConfirmationLink.js",
+        "assets/js/plugins/KimaiDatatable.js",
+        "assets/js/plugins/KimaiDatatableColumnView.js",
+        "assets/js/plugins/KimaiDateUtils.js",
+        "assets/js/plugins/KimaiEscape.js",
+        "assets/js/plugins/KimaiEvent.js",
+        "assets/js/plugins/KimaiFetch.js",
+        "assets/js/plugins/KimaiForm.js",
+        "assets/js/plugins/KimaiHotkeys.js",
+        "assets/js/plugins/KimaiMultiUpdateTable.js",
+        "assets/js/plugins/KimaiNotification.js",
+        "assets/js/plugins/KimaiReducedClickHandler.js",
+        "assets/js/plugins/KimaiRemoteModal.js",
+        "assets/js/plugins/KimaiThemeInitializer.js",
+        "assets/js/plugins/KimaiToolbar.js",
+        "assets/js/plugins/KimaiUser.js",
+        "assets/js/widgets/KimaiCalendar.js",
+        "assets/js/widgets/KimaiColor.js",
+        "assets/js/widgets/KimaiContextMenu.js",
+        "assets/js/widgets/KimaiPaginatedBoxWidget.js",
+        "assets/js/widgets/KimaiReloadPageWidget.js",
+        "assets/js/widgets/KimaiStorage.js"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "assets",
+      "uses": []
+    },
+    {
+      "about": [
+        "invoice",
+        "calculator",
+        "hydrator",
+        "hydrate",
+        "filename"
+      ],
+      "across": [],
+      "files": [
+        "src/Invoice/Calculator/AbstractCalculator.php",
+        "src/Invoice/Calculator/AbstractMergedCalculator.php",
+        "src/Invoice/Calculator/AbstractSumInvoiceCalculator.php",
+        "src/Invoice/Calculator/ActivityInvoiceCalculator.php",
+        "src/Invoice/Calculator/ActivityUserInvoiceCalculator.php",
+        "src/Invoice/Calculator/DateInvoiceCalculator.php",
+        "src/Invoice/Calculator/DateUserInvoiceCalculator.php",
+        "src/Invoice/Calculator/DefaultCalculator.php",
+        "src/Invoice/Calculator/PriceInvoiceCalculator.php",
+        "src/Invoice/Calculator/ProjectActivityInvoiceCalculator.php",
+        "src/Invoice/Calculator/ProjectInvoiceCalculator.php",
+        "src/Invoice/Calculator/ProjectUserInvoiceCalculator.php",
+        "src/Invoice/Calculator/ShortInvoiceCalculator.php",
+        "src/Invoice/Calculator/UserInvoiceCalculator.php",
+        "src/Invoice/Calculator/WeeklyInvoiceCalculator.php",
+        "src/Invoice/CalculatorInterface.php",
+        "src/Invoice/DefaultInvoiceFormatter.php",
+        "src/Invoice/DuplicateInvoiceNumberException.php",
+        "src/Invoice/Hydrator/BudgetHydratorTrait.php",
+        "src/Invoice/Hydrator/InvoiceItemDefaultHydrator.php",
+        "src/Invoice/Hydrator/InvoiceModelActivityHydrator.php",
+        "src/Invoice/Hydrator/InvoiceModelCustomerHydrator.php",
+        "src/Invoice/Hydrator/InvoiceModelDefaultHydrator.php",
+        "src/Invoice/Hydrator/InvoiceModelIssuerHydrator.php",
+        "src/Invoice/Hydrator/InvoiceModelProjectHydrator.php",
+        "src/Invoice/Hydrator/InvoiceModelUserHydrator.php",
+        "src/Invoice/InvoiceFilename.php",
+        "src/Invoice/InvoiceFormatter.php",
+        "src/Invoice/InvoiceItem.php",
+        "src/Invoice/InvoiceItemHydrator.php",
+        "src/Invoice/InvoiceItemRepositoryInterface.php",
+        "src/Invoice/InvoiceModel.php",
+        "src/Invoice/InvoiceModelFactory.php",
+        "src/Invoice/InvoiceModelHydrator.php",
+        "src/Invoice/InvoicePeriod.php",
+        "src/Invoice/InvoiceService.php",
+        "src/Invoice/NumberGenerator/ConfigurableNumberGenerator.php",
+        "src/Invoice/NumberGenerator/DateNumberGenerator.php",
+        "src/Invoice/NumberGeneratorInterface.php",
+        "src/Invoice/Renderer/AbstractRenderer.php",
+        "src/Invoice/Renderer/AbstractSpreadsheetRenderer.php",
+        "src/Invoice/Renderer/AbstractTwigRenderer.php",
+        "src/Invoice/Renderer/AdvancedValueBinder.php",
+        "src/Invoice/Renderer/DocxRenderer.php",
+        "src/Invoice/Renderer/OdsRenderer.php",
+        "src/Invoice/Renderer/PdfRenderer.php",
+        "src/Invoice/Renderer/TwigRenderer.php",
+        "src/Invoice/Renderer/XlsxRenderer.php",
+        "src/Invoice/RendererInterface.php",
+        "src/Invoice/ServiceInvoice.php",
+        "src/Invoice/TaxRow.php"
+      ],
+      "flat": false,
+      "inside": 0.5400000214576721,
+      "path": "src/Invoice",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 27
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Model"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Twig"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Configuration"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Pdf"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Export"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Timesheet"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Project"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "color",
+        "permission",
+        "widget",
+        "message",
+        "user"
+      ],
+      "across": [],
+      "files": [
+        "src/Widget/DashboardService.php",
+        "src/Widget/Type/AbstractActiveUsers.php",
+        "src/Widget/Type/AbstractAmountPeriod.php",
+        "src/Widget/Type/AbstractCounterDuration.php",
+        "src/Widget/Type/AbstractCounterYear.php",
+        "src/Widget/Type/AbstractUserRevenuePeriod.php",
+        "src/Widget/Type/AbstractWidget.php",
+        "src/Widget/Type/AbstractWidgetType.php",
+        "src/Widget/Type/ActiveTimesheets.php",
+        "src/Widget/Type/ActiveUsersMonth.php",
+        "src/Widget/Type/ActiveUsersToday.php",
+        "src/Widget/Type/ActiveUsersTotal.php",
+        "src/Widget/Type/ActiveUsersWeek.php",
+        "src/Widget/Type/ActiveUsersYear.php",
+        "src/Widget/Type/AmountMonth.php",
+        "src/Widget/Type/AmountToday.php",
+        "src/Widget/Type/AmountTotal.php",
+        "src/Widget/Type/AmountWeek.php",
+        "src/Widget/Type/AmountYear.php",
+        "src/Widget/Type/DailyWorkingTimeChart.php",
+        "src/Widget/Type/DurationMonth.php",
+        "src/Widget/Type/DurationToday.php",
+        "src/Widget/Type/DurationTotal.php",
+        "src/Widget/Type/DurationWeek.php",
+        "src/Widget/Type/DurationYear.php",
+        "src/Widget/Type/PaginatedWorkingTimeChart.php",
+        "src/Widget/Type/TotalsActivity.php",
+        "src/Widget/Type/TotalsCustomer.php",
+        "src/Widget/Type/TotalsProject.php",
+        "src/Widget/Type/TotalsUser.php",
+        "src/Widget/Type/UserAmountMonth.php",
+        "src/Widget/Type/UserAmountToday.php",
+        "src/Widget/Type/UserAmountTotal.php",
+        "src/Widget/Type/UserAmountWeek.php",
+        "src/Widget/Type/UserAmountYear.php",
+        "src/Widget/Type/UserDurationMonth.php",
+        "src/Widget/Type/UserDurationToday.php",
+        "src/Widget/Type/UserDurationTotal.php",
+        "src/Widget/Type/UserDurationWeek.php",
+        "src/Widget/Type/UserDurationYear.php",
+        "src/Widget/Type/UserTeamProjects.php",
+        "src/Widget/Type/UserTeams.php",
+        "src/Widget/WidgetException.php",
+        "src/Widget/WidgetInterface.php",
+        "src/Widget/WidgetService.php"
+      ],
+      "flat": false,
+      "inside": 0.6200000047683716,
+      "path": "src/Widget",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 33
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Model"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Timesheet"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Project"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "user",
+        "project",
+        "form",
+        "export",
+        "file"
+      ],
+      "across": [
+        "src/Controller/Reporting",
+        "src/Reporting"
+      ],
+      "files": [
+        "src/Controller/Reporting/AbstractUserReportController.php",
+        "src/Controller/Reporting/CustomerMonthlyProjectsController.php",
+        "src/Controller/Reporting/ProjectDateRangeController.php",
+        "src/Controller/Reporting/ProjectDetailsController.php",
+        "src/Controller/Reporting/ProjectInactiveController.php",
+        "src/Controller/Reporting/ProjectViewController.php",
+        "src/Controller/Reporting/ReportUsersMonthController.php",
+        "src/Controller/Reporting/ReportUsersWeekController.php",
+        "src/Controller/Reporting/ReportUsersYearController.php",
+        "src/Controller/Reporting/UserMonthController.php",
+        "src/Controller/Reporting/UserWeekController.php",
+        "src/Controller/Reporting/UserYearController.php",
+        "src/Reporting/AbstractUserList.php",
+        "src/Reporting/CustomerMonthlyProjects/CustomerMonthlyProjects.php",
+        "src/Reporting/CustomerMonthlyProjects/CustomerMonthlyProjectsExporter.php",
+        "src/Reporting/CustomerMonthlyProjects/CustomerMonthlyProjectsForm.php",
+        "src/Reporting/CustomerMonthlyProjects/CustomerMonthlyProjectsRepository.php",
+        "src/Reporting/DateByUser.php",
+        "src/Reporting/MonthByUser/MonthByUser.php",
+        "src/Reporting/MonthByUser/MonthByUserForm.php",
+        "src/Reporting/MonthlyUserList/MonthlyUserList.php",
+        "src/Reporting/MonthlyUserList/MonthlyUserListForm.php",
+        "src/Reporting/ProjectDateRange/ProjectDateRangeExporter.php",
+        "src/Reporting/ProjectDateRange/ProjectDateRangeForm.php",
+        "src/Reporting/ProjectDateRange/ProjectDateRangeQuery.php",
+        "src/Reporting/ProjectDetails/ProjectDetailsForm.php",
+        "src/Reporting/ProjectDetails/ProjectDetailsModel.php",
+        "src/Reporting/ProjectDetails/ProjectDetailsQuery.php",
+        "src/Reporting/ProjectInactive/ProjectInactiveForm.php",
+        "src/Reporting/ProjectInactive/ProjectInactiveQuery.php",
+        "src/Reporting/ProjectView/ProjectViewForm.php",
+        "src/Reporting/ProjectView/ProjectViewModel.php",
+        "src/Reporting/ProjectView/ProjectViewQuery.php",
+        "src/Reporting/Report.php",
+        "src/Reporting/ReportInterface.php",
+        "src/Reporting/ReportingService.php",
+        "src/Reporting/WeekByUser/WeekByUser.php",
+        "src/Reporting/WeekByUser/WeekByUserForm.php",
+        "src/Reporting/WeeklyUserList/WeeklyUserList.php",
+        "src/Reporting/WeeklyUserList/WeeklyUserListForm.php",
+        "src/Reporting/YearByUser/YearByUser.php",
+        "src/Reporting/YearByUser/YearByUserForm.php",
+        "src/Reporting/YearlyUserList/YearlyUserList.php",
+        "src/Reporting/YearlyUserList/YearlyUserListForm.php"
+      ],
+      "flat": false,
+      "inside": 0.25999999046325684,
+      "path": "src/Reporting",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 30
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 24
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 20
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Model"
+          },
+          "links": 18
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Export"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/Controller"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Timesheet"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Project"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "entity",
+        "strtolower",
+        "comment",
+        "rate",
+        "score"
+      ],
+      "across": [],
+      "files": [
+        "src/Entity/AccessToken.php",
+        "src/Entity/Activity.php",
+        "src/Entity/ActivityMeta.php",
+        "src/Entity/ActivityRate.php",
+        "src/Entity/Bookmark.php",
+        "src/Entity/BudgetTrait.php",
+        "src/Entity/ColorTrait.php",
+        "src/Entity/CommentInterface.php",
+        "src/Entity/CommentTableTypeTrait.php",
+        "src/Entity/Configuration.php",
+        "src/Entity/Customer.php",
+        "src/Entity/CustomerComment.php",
+        "src/Entity/CustomerMeta.php",
+        "src/Entity/CustomerRate.php",
+        "src/Entity/EntityWithBudget.php",
+        "src/Entity/EntityWithMetaFields.php",
+        "src/Entity/ExportTemplate.php",
+        "src/Entity/ExportableItem.php",
+        "src/Entity/Invoice.php",
+        "src/Entity/InvoiceMeta.php",
+        "src/Entity/InvoiceTemplate.php",
+        "src/Entity/InvoiceTemplateMeta.php",
+        "src/Entity/MetaTableTypeInterface.php",
+        "src/Entity/MetaTableTypeTrait.php",
+        "src/Entity/Project.php",
+        "src/Entity/ProjectComment.php",
+        "src/Entity/ProjectMeta.php",
+        "src/Entity/ProjectRate.php",
+        "src/Entity/Rate.php",
+        "src/Entity/RateInterface.php",
+        "src/Entity/Role.php",
+        "src/Entity/RolePermission.php",
+        "src/Entity/Tag.php",
+        "src/Entity/Tax.php",
+        "src/Entity/TaxType.php",
+        "src/Entity/Team.php",
+        "src/Entity/TeamMember.php",
+        "src/Entity/Timesheet.php",
+        "src/Entity/TimesheetMeta.php",
+        "src/Entity/User.php",
+        "src/Entity/UserPreference.php",
+        "src/Entity/WorkingTime.php"
+      ],
+      "flat": false,
+      "inside": 0.15000000596046448,
+      "path": "src/Entity",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 19
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Doctrine"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/WorkingTime"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Validator"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Invoice"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "api",
+        "request",
+        "http",
+        "fetcher",
+        "entity"
+      ],
+      "across": [],
+      "files": [
+        "src/API/ActionsController.php",
+        "src/API/ActivityController.php",
+        "src/API/Authentication/AccessTokenHandler.php",
+        "src/API/Authentication/AccessTokenSuccessHandler.php",
+        "src/API/Authentication/ApiRequestMatcher.php",
+        "src/API/Authentication/ApiTokenMigratingListener.php",
+        "src/API/Authentication/ApiTokenUpgradeBadge.php",
+        "src/API/Authentication/SessionCsrfProtectionSubscriber.php",
+        "src/API/Authentication/TokenAuthenticator.php",
+        "src/API/BaseApiController.php",
+        "src/API/ConfigurationController.php",
+        "src/API/CustomerController.php",
+        "src/API/DashboardController.php",
+        "src/API/ExportController.php",
+        "src/API/FavoritesController.php",
+        "src/API/InvoiceController.php",
+        "src/API/Model/CalendarEvent.php",
+        "src/API/Model/PageAction.php",
+        "src/API/Model/Plugin.php",
+        "src/API/Model/TimesheetConfig.php",
+        "src/API/Model/Version.php",
+        "src/API/NotFoundException.php",
+        "src/API/ProjectController.php",
+        "src/API/Serializer/BudgetExclusionStrategy.php",
+        "src/API/Serializer/RateExclusionStrategy.php",
+        "src/API/Serializer/UserEntityExclusionStrategy.php",
+        "src/API/Serializer/ValidationFailedExceptionErrorHandler.php",
+        "src/API/StatusController.php",
+        "src/API/TagController.php",
+        "src/API/TeamController.php",
+        "src/API/TimesheetController.php",
+        "src/API/UserController.php",
+        "src/API/ViewHandler.php"
+      ],
+      "flat": false,
+      "inside": 0.17000000178813934,
+      "path": "src/API",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 38
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 36
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Validator"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Timesheet"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/User"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Project"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Invoice"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Widget"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Plugin"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "billable",
+        "rate",
+        "timesheet",
+        "budget",
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "src/Model/ActivityBudgetStatisticModel.php",
+        "src/Model/ActivityStatistic.php",
+        "src/Model/AppConnectPayload.php",
+        "src/Model/BudgetStatisticModel.php",
+        "src/Model/BudgetStatisticModelInterface.php",
+        "src/Model/CustomerBudgetStatisticModel.php",
+        "src/Model/CustomerStatistic.php",
+        "src/Model/DailyStatistic.php",
+        "src/Model/DateStatisticInterface.php",
+        "src/Model/Day.php",
+        "src/Model/FavoriteTimesheet.php",
+        "src/Model/InvoiceDocument.php",
+        "src/Model/Month.php",
+        "src/Model/MonthlyStatistic.php",
+        "src/Model/PermissionSection.php",
+        "src/Model/PermissionSectionInterface.php",
+        "src/Model/ProjectBudgetStatisticModel.php",
+        "src/Model/ProjectStatistic.php",
+        "src/Model/QuickEntryModel.php",
+        "src/Model/QuickEntryWeek.php",
+        "src/Model/Revenue.php",
+        "src/Model/Statistic/BudgetStatistic.php",
+        "src/Model/Statistic/DateRange.php",
+        "src/Model/Statistic/Day.php",
+        "src/Model/Statistic/Month.php",
+        "src/Model/Statistic/StatisticDate.php",
+        "src/Model/Statistic/Timesheet.php",
+        "src/Model/Statistic/UserYear.php",
+        "src/Model/Statistic/Year.php",
+        "src/Model/TimesheetCountedStatistic.php",
+        "src/Model/TimesheetStatistic.php",
+        "src/Model/UserStatistic.php",
+        "src/Model/Year.php"
+      ],
+      "flat": false,
+      "inside": 0.25999999046325684,
+      "path": "src/Model",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 18
+        }
+      ]
+    },
+    {
+      "about": [
+        "timesheet",
+        "rate",
+        "calculator",
+        "changeset",
+        "request"
+      ],
+      "across": [],
+      "files": [
+        "src/Timesheet/Calculator/BillableCalculator.php",
+        "src/Timesheet/Calculator/DurationCalculator.php",
+        "src/Timesheet/Calculator/RateCalculator.php",
+        "src/Timesheet/Calculator/RateResetCalculator.php",
+        "src/Timesheet/CalculatorInterface.php",
+        "src/Timesheet/DateTimeFactory.php",
+        "src/Timesheet/FavoriteRecordService.php",
+        "src/Timesheet/LockdownService.php",
+        "src/Timesheet/Rate.php",
+        "src/Timesheet/RateCalculator/ClassicRateCalculator.php",
+        "src/Timesheet/RateCalculator/DecimalRateCalculator.php",
+        "src/Timesheet/RateCalculator/RateCalculatorFactory.php",
+        "src/Timesheet/RateCalculator/RateCalculatorMode.php",
+        "src/Timesheet/RateService.php",
+        "src/Timesheet/RateServiceInterface.php",
+        "src/Timesheet/Rounding/CeilRounding.php",
+        "src/Timesheet/Rounding/ClosestRounding.php",
+        "src/Timesheet/Rounding/DefaultRounding.php",
+        "src/Timesheet/Rounding/FloorRounding.php",
+        "src/Timesheet/Rounding/RoundingInterface.php",
+        "src/Timesheet/RoundingService.php",
+        "src/Timesheet/TimesheetService.php",
+        "src/Timesheet/TimesheetStatisticService.php",
+        "src/Timesheet/TrackingMode/AbstractTrackingMode.php",
+        "src/Timesheet/TrackingMode/DefaultMode.php",
+        "src/Timesheet/TrackingMode/DurationFixedBeginMode.php",
+        "src/Timesheet/TrackingMode/PunchInOutMode.php",
+        "src/Timesheet/TrackingMode/TrackingModeInterface.php",
+        "src/Timesheet/TrackingMode/TrackingModeTrait.php",
+        "src/Timesheet/TrackingModeService.php",
+        "src/Timesheet/Util.php"
+      ],
+      "flat": false,
+      "inside": 0.25999999046325684,
+      "path": "src/Timesheet",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 23
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Configuration"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Model"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Validator"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Security"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "request",
+        "page",
+        "redirect",
+        "form",
+        "route"
+      ],
+      "across": [],
+      "files": [
+        "src/Controller/AboutController.php",
+        "src/Controller/AbstractController.php",
+        "src/Controller/ActivityController.php",
+        "src/Controller/BookmarkController.php",
+        "src/Controller/CalendarController.php",
+        "src/Controller/ContractController.php",
+        "src/Controller/CustomerController.php",
+        "src/Controller/DashboardController.php",
+        "src/Controller/DoctorController.php",
+        "src/Controller/ExportController.php",
+        "src/Controller/FavoriteController.php",
+        "src/Controller/HelpController.php",
+        "src/Controller/HomepageController.php",
+        "src/Controller/InvoiceController.php",
+        "src/Controller/PermissionController.php",
+        "src/Controller/PluginController.php",
+        "src/Controller/ProfileController.php",
+        "src/Controller/ProjectController.php",
+        "src/Controller/QuickEntryController.php",
+        "src/Controller/ReportingController.php",
+        "src/Controller/SystemConfigurationController.php",
+        "src/Controller/TagController.php",
+        "src/Controller/TeamController.php",
+        "src/Controller/TimesheetAbstractController.php",
+        "src/Controller/TimesheetController.php",
+        "src/Controller/TimesheetTeamController.php",
+        "src/Controller/UserController.php",
+        "src/Controller/WidgetController.php",
+        "src/Controller/WizardController.php"
+      ],
+      "flat": true,
+      "inside": 0.07000000029802322,
+      "path": "src/Controller",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 89
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 61
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 43
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 37
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 24
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Export"
+          },
+          "links": 22
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Configuration"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Timesheet"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/User"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Validator"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Reporting"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Model"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/WorkingTime"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Widget"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Security"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Calendar"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Project"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Invoice"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Twig"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Plugin"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "subscriber",
+        "path",
+        "submenu",
+        "divider",
+        "export"
+      ],
+      "across": [],
+      "files": [
+        "src/EventSubscriber/Actions/AbstractActionsSubscriber.php",
+        "src/EventSubscriber/Actions/AbstractTimesheetSubscriber.php",
+        "src/EventSubscriber/Actions/ActivitiesSubscriber.php",
+        "src/EventSubscriber/Actions/ActivitySubscriber.php",
+        "src/EventSubscriber/Actions/CustomerSubscriber.php",
+        "src/EventSubscriber/Actions/CustomersSubscriber.php",
+        "src/EventSubscriber/Actions/DashboardSubscriber.php",
+        "src/EventSubscriber/Actions/InvoiceArchiveSubscriber.php",
+        "src/EventSubscriber/Actions/InvoiceDocumentSubscriber.php",
+        "src/EventSubscriber/Actions/InvoiceSubscriber.php",
+        "src/EventSubscriber/Actions/InvoiceTemplateSubscriber.php",
+        "src/EventSubscriber/Actions/InvoiceTemplatesSubscriber.php",
+        "src/EventSubscriber/Actions/PermissionsSubscriber.php",
+        "src/EventSubscriber/Actions/PluginSubscriber.php",
+        "src/EventSubscriber/Actions/ProjectSubscriber.php",
+        "src/EventSubscriber/Actions/ProjectsSubscriber.php",
+        "src/EventSubscriber/Actions/QuickEntryLinksSubscriber.php",
+        "src/EventSubscriber/Actions/TagSubscriber.php",
+        "src/EventSubscriber/Actions/TagsSubscriber.php",
+        "src/EventSubscriber/Actions/TeamSubscriber.php",
+        "src/EventSubscriber/Actions/TeamsSubscriber.php",
+        "src/EventSubscriber/Actions/TimesheetSubscriber.php",
+        "src/EventSubscriber/Actions/TimesheetTeamSubscriber.php",
+        "src/EventSubscriber/Actions/TimesheetsSubscriber.php",
+        "src/EventSubscriber/Actions/TimesheetsTeamSubscriber.php",
+        "src/EventSubscriber/Actions/UserFormsSubscriber.php",
+        "src/EventSubscriber/Actions/UserSubscriber.php",
+        "src/EventSubscriber/Actions/UsersSubscriber.php"
+      ],
+      "flat": false,
+      "inside": 0.3700000047683716,
+      "path": "src/EventSubscriber/Actions",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 28
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Export"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Widget"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Model"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Plugin"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "path",
+        "test",
+        "default",
+        "api",
+        "doctrine"
+      ],
+      "across": [],
+      "files": [
+        "config/bundles.php",
+        "config/locales.php",
+        "config/packages/assets.yaml",
+        "config/packages/cache.yaml",
+        "config/packages/doctrine.yaml",
+        "config/packages/doctrine_migrations.yaml",
+        "config/packages/fos_rest.yaml",
+        "config/packages/framework.yaml",
+        "config/packages/jms_serializer.yaml",
+        "config/packages/monolog.yaml",
+        "config/packages/nelmio_api_doc.yaml",
+        "config/packages/nelmio_cors.yaml",
+        "config/packages/rate_limiter.yaml",
+        "config/packages/routing.yaml",
+        "config/packages/scheb_2fa.yaml",
+        "config/packages/security.yaml",
+        "config/packages/tabler.yaml",
+        "config/packages/translation.yaml",
+        "config/packages/twig.yaml",
+        "config/packages/web_profiler.yaml",
+        "config/packages/webpack_encore.yaml",
+        "config/preload.php",
+        "config/routes.yaml",
+        "config/routes/dev/twig.yaml",
+        "config/routes/dev/web_profiler.yaml",
+        "config/services.yaml",
+        "config/services_test.yaml"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "config",
+      "uses": []
+    },
+    {
+      "about": [
+        "preg",
+        "pagination",
+        "strlen",
+        "parsedown",
+        "strtoupper"
+      ],
+      "across": [],
+      "files": [
+        "src/Utils/Color.php",
+        "src/Utils/Context.php",
+        "src/Utils/DataTable.php",
+        "src/Utils/Duration.php",
+        "src/Utils/EquatableInterface.php",
+        "src/Utils/FileHelper.php",
+        "src/Utils/FormFormatConverter.php",
+        "src/Utils/JavascriptFormatConverter.php",
+        "src/Utils/LocaleFormatter.php",
+        "src/Utils/Markdown.php",
+        "src/Utils/MenuItemModel.php",
+        "src/Utils/MenuService.php",
+        "src/Utils/MoneyRounding.php",
+        "src/Utils/NumberGenerator.php",
+        "src/Utils/PageSetup.php",
+        "src/Utils/Pagination.php",
+        "src/Utils/PaginationTemplate.php",
+        "src/Utils/PaginationView.php",
+        "src/Utils/Parsedown.php",
+        "src/Utils/ParsedownExtension.php",
+        "src/Utils/ProfileManager.php",
+        "src/Utils/ReleaseVersion.php",
+        "src/Utils/SearchTerm.php",
+        "src/Utils/SearchTermPart.php",
+        "src/Utils/StringHelper.php"
+      ],
+      "flat": false,
+      "inside": 0.05999999865889549,
+      "path": "src/Utils",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Configuration"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "kernel",
+        "directory",
+        "message",
+        "eot",
+        "user"
+      ],
+      "across": [],
+      "files": [
+        "src/Command/AbstractBundleInstallerCommand.php",
+        "src/Command/AbstractResetCommand.php",
+        "src/Command/AbstractRoleCommand.php",
+        "src/Command/AbstractUserCommand.php",
+        "src/Command/ActivateUserCommand.php",
+        "src/Command/ChangePasswordCommand.php",
+        "src/Command/CreateUserCommand.php",
+        "src/Command/DeactivateUserCommand.php",
+        "src/Command/DemoteUserCommand.php",
+        "src/Command/ExportCreateCommand.php",
+        "src/Command/InstallCommand.php",
+        "src/Command/InvoiceCreateCommand.php",
+        "src/Command/ListUserCommand.php",
+        "src/Command/MailTestCommand.php",
+        "src/Command/PluginCommand.php",
+        "src/Command/PromoteUserCommand.php",
+        "src/Command/RegenerateLocalesCommand.php",
+        "src/Command/ReloadCommand.php",
+        "src/Command/ResetDevelopmentCommand.php",
+        "src/Command/ResetTestCommand.php",
+        "src/Command/TimesheetStopAllCommand.php",
+        "src/Command/TranslationCommand.php",
+        "src/Command/UserLoginLinkCommand.php",
+        "src/Command/VersionCommand.php"
+      ],
+      "flat": false,
+      "inside": 0.09000000357627869,
+      "path": "src/Command",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 17
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/User"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Plugin"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Validator"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Timesheet"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Configuration"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Export"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Invoice"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/DataFixtures"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "policy",
+        "user",
+        "explode",
+        "color",
+        "test"
+      ],
+      "across": [],
+      "files": [
+        "src/Twig/Configuration.php",
+        "src/Twig/Context.php",
+        "src/Twig/ContractExtensions.php",
+        "src/Twig/DatatableExtensions.php",
+        "src/Twig/Extensions.php",
+        "src/Twig/LocaleFormatExtensions.php",
+        "src/Twig/PaginationExtension.php",
+        "src/Twig/Runtime/EncoreExtension.php",
+        "src/Twig/Runtime/MarkdownExtension.php",
+        "src/Twig/Runtime/MenuExtension.php",
+        "src/Twig/Runtime/QrCodeExtension.php",
+        "src/Twig/Runtime/ReportingExtension.php",
+        "src/Twig/Runtime/ThemeExtension.php",
+        "src/Twig/Runtime/TimesheetExtension.php",
+        "src/Twig/Runtime/WidgetExtension.php",
+        "src/Twig/RuntimeExtensions.php",
+        "src/Twig/SecurityPolicy/ClosureGuardExtension.php",
+        "src/Twig/SecurityPolicy/DefaultPolicy.php",
+        "src/Twig/SecurityPolicy/ExportPolicy.php",
+        "src/Twig/SecurityPolicy/InvoicePolicy.php",
+        "src/Twig/SecurityPolicy/StrictPolicy.php",
+        "src/Twig/TemplateSandbox.php"
+      ],
+      "flat": false,
+      "inside": 0.15000000596046448,
+      "path": "src/Twig",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Configuration"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Widget"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Reporting"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/WorkingTime"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Model"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Timesheet"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/DependencyInjection/Compiler"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Pdf"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "subscriber",
+        "request",
+        "user",
+        "storage",
+        "route"
+      ],
+      "across": [],
+      "files": [
+        "src/EventSubscriber/AjaxAuthenticationSubscriber.php",
+        "src/EventSubscriber/EmailSubscriber.php",
+        "src/EventSubscriber/ExternalUserPasswordLoginSubscriber.php",
+        "src/EventSubscriber/LastLoginSubscriber.php",
+        "src/EventSubscriber/LocaleNotFoundSubscriber.php",
+        "src/EventSubscriber/LogoutSubscriber.php",
+        "src/EventSubscriber/MenuBuilderSubscriber.php",
+        "src/EventSubscriber/MenuSubscriber.php",
+        "src/EventSubscriber/NotificationsSubscriber.php",
+        "src/EventSubscriber/PagerfantaExceptionSubscriber.php",
+        "src/EventSubscriber/PasswordResetSubscriber.php",
+        "src/EventSubscriber/ProfileSubscriber.php",
+        "src/EventSubscriber/RedirectToLocaleSubscriber.php",
+        "src/EventSubscriber/ThemeOptionsSubscriber.php",
+        "src/EventSubscriber/UserDetailsSubscriber.php",
+        "src/EventSubscriber/UserEnvironmentSubscriber.php",
+        "src/EventSubscriber/UserPreferenceSubscriber.php",
+        "src/EventSubscriber/UserProfileSubscriber.php",
+        "src/EventSubscriber/WizardSubscriber.php",
+        "src/EventSubscriber/WorkContractPreferenceSubscriber.php"
+      ],
+      "flat": true,
+      "inside": 0.019999999552965164,
+      "path": "src/EventSubscriber",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 15
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Configuration"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/WorkingTime"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/Controller"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Twig"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Security"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Ldap"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "sql",
+        "uow",
+        "unit",
+        "subscriber",
+        "database"
+      ],
+      "across": [],
+      "files": [
+        "src/Doctrine/AbstractMigration.php",
+        "src/Doctrine/Behavior/CreatedAt.php",
+        "src/Doctrine/Behavior/CreatedTrait.php",
+        "src/Doctrine/Behavior/ModifiedAt.php",
+        "src/Doctrine/Behavior/ModifiedTrait.php",
+        "src/Doctrine/DataSubscriberInterface.php",
+        "src/Doctrine/DsnParserFactory.php",
+        "src/Doctrine/Extensions/Date.php",
+        "src/Doctrine/Extensions/Day.php",
+        "src/Doctrine/Extensions/Month.php",
+        "src/Doctrine/Extensions/Year.php",
+        "src/Doctrine/ModifiedSubscriber.php",
+        "src/Doctrine/SecurityNotificationSubscriber.php",
+        "src/Doctrine/TimesheetSubscriber.php",
+        "src/Doctrine/UTCDateTimeImmutableType.php",
+        "src/Doctrine/UTCDateTimeType.php",
+        "src/Doctrine/UserSecuritySignatureSubscriber.php"
+      ],
+      "flat": false,
+      "inside": 0.03999999910593033,
+      "path": "src/Doctrine",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Timesheet"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "calculator",
+        "user",
+        "approved",
+        "locked",
+        "order"
+      ],
+      "across": [],
+      "files": [
+        "src/WorkingTime/Calculator/WorkingTimeCalculator.php",
+        "src/WorkingTime/Calculator/WorkingTimeCalculatorDay.php",
+        "src/WorkingTime/Calculator/WorkingTimeCalculatorNone.php",
+        "src/WorkingTime/Mode/WorkingTimeMode.php",
+        "src/WorkingTime/Mode/WorkingTimeModeDay.php",
+        "src/WorkingTime/Mode/WorkingTimeModeFactory.php",
+        "src/WorkingTime/Mode/WorkingTimeModeNone.php",
+        "src/WorkingTime/Model/BoxConfiguration.php",
+        "src/WorkingTime/Model/Day.php",
+        "src/WorkingTime/Model/DayAddon.php",
+        "src/WorkingTime/Model/Month.php",
+        "src/WorkingTime/Model/MonthSummary.php",
+        "src/WorkingTime/Model/Year.php",
+        "src/WorkingTime/Model/YearPerUserSummary.php",
+        "src/WorkingTime/Model/YearSummary.php",
+        "src/WorkingTime/WorkingTimeService.php"
+      ],
+      "flat": false,
+      "inside": 0.36000001430511475,
+      "path": "src/WorkingTime",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Validator"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Timesheet"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "login",
+        "user",
+        "request",
+        "authentication",
+        "password"
+      ],
+      "across": [
+        "src/Controller/Security",
+        "src/Security"
+      ],
+      "files": [
+        "src/Controller/Security/LoginLinkController.php",
+        "src/Controller/Security/PasswordResetController.php",
+        "src/Controller/Security/SecurityController.php",
+        "src/Controller/Security/SelfRegistrationController.php",
+        "src/Security/AccessDeniedException.php",
+        "src/Security/AclDecisionManager.php",
+        "src/Security/KimaiUserProvider.php",
+        "src/Security/LoginLinkSuccessHandler.php",
+        "src/Security/RolePermissionManager.php",
+        "src/Security/RoleService.php",
+        "src/Security/SessionHandler.php",
+        "src/Security/TotpReplayProtection.php",
+        "src/Security/TwoFactorCondition.php",
+        "src/Security/UserChecker.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "src/Security",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Configuration"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/Controller"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/User"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Ldap"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "vote",
+        "voter",
+        "subject",
+        "permission",
+        "role"
+      ],
+      "across": [],
+      "files": [
+        "src/Voter/ActivityVoter.php",
+        "src/Voter/ApiVoter.php",
+        "src/Voter/CustomerVoter.php",
+        "src/Voter/EntityMultiRoleVoter.php",
+        "src/Voter/EnvironmentVoter.php",
+        "src/Voter/InvoiceVoter.php",
+        "src/Voter/ProjectVoter.php",
+        "src/Voter/QuickEntryVoter.php",
+        "src/Voter/ReportingVoter.php",
+        "src/Voter/RolePermissionVoter.php",
+        "src/Voter/TeamVoter.php",
+        "src/Voter/TimesheetVoter.php",
+        "src/Voter/UserVoter.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "src/Voter",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 25
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Security"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Timesheet"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "drag",
+        "color",
+        "google",
+        "activity",
+        "timesheet"
+      ],
+      "across": [],
+      "files": [
+        "src/Calendar/CalendarQuery.php",
+        "src/Calendar/CalendarService.php",
+        "src/Calendar/CalendarSource.php",
+        "src/Calendar/CalendarSourceType.php",
+        "src/Calendar/DragAndDropEntry.php",
+        "src/Calendar/DragAndDropSource.php",
+        "src/Calendar/Google.php",
+        "src/Calendar/GoogleSource.php",
+        "src/Calendar/RecentActivitiesSource.php",
+        "src/Calendar/TimesheetEntry.php"
+      ],
+      "flat": false,
+      "inside": 0.3199999928474426,
+      "path": "src/Calendar",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Form"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Configuration"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "connection",
+        "role",
+        "explode",
+        "saml",
+        "login"
+      ],
+      "across": [],
+      "files": [
+        "src/Configuration/ConfigLoaderInterface.php",
+        "src/Configuration/ConfigurationService.php",
+        "src/Configuration/LdapConfiguration.php",
+        "src/Configuration/LocaleService.php",
+        "src/Configuration/MailConfiguration.php",
+        "src/Configuration/SamlConfiguration.php",
+        "src/Configuration/SamlConfigurationInterface.php",
+        "src/Configuration/SystemConfiguration.php",
+        "src/Configuration/TrustedHostsEnvVarProcessor.php"
+      ],
+      "flat": false,
+      "inside": 0.07000000029802322,
+      "path": "src/Configuration",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "ldap",
+        "driver",
+        "logger",
+        "message",
+        "authenticator"
+      ],
+      "across": [],
+      "files": [
+        "src/Ldap/FormLoginLdapFactory.php",
+        "src/Ldap/LdapAuthenticator.php",
+        "src/Ldap/LdapBadge.php",
+        "src/Ldap/LdapCredentialsSubscriber.php",
+        "src/Ldap/LdapDriver.php",
+        "src/Ldap/LdapDriverException.php",
+        "src/Ldap/LdapManager.php",
+        "src/Ldap/LdapUserProvider.php",
+        "src/Ldap/SanitizingException.php"
+      ],
+      "flat": false,
+      "inside": 0.44999998807907104,
+      "path": "src/Ldap",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Configuration"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/User"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Validator"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Security"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "saml",
+        "login",
+        "authentication",
+        "request",
+        "logger"
+      ],
+      "across": [],
+      "files": [
+        "src/Saml/SamlAuthFactory.php",
+        "src/Saml/SamlAuthenticator.php",
+        "src/Saml/SamlBadge.php",
+        "src/Saml/SamlLoginAttributes.php",
+        "src/Saml/SamlLogoutSubscriber.php",
+        "src/Saml/SamlProvider.php",
+        "src/Saml/SamlToken.php",
+        "src/Saml/Security/SamlAuthenticationFailureHandler.php",
+        "src/Saml/Security/SamlAuthenticationSuccessHandler.php"
+      ],
+      "flat": false,
+      "inside": 0.5799999833106995,
+      "path": "src/Saml",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Configuration"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/User"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Validator"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "plugin",
+        "css",
+        "bundle",
+        "path",
+        "babel"
+      ],
+      "across": [],
+      "files": [
+        "eslint.config.mjs",
+        "kimai.sh",
+        "php-cs-fixer.sh",
+        "phpstan.sh",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
+        "webpack.config.js"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "",
+      "uses": []
+    },
+    {
+      "about": [
+        "fixture",
+        "faker",
+        "persist",
+        "amount",
+        "customer"
+      ],
+      "across": [],
+      "files": [
+        "src/DataFixtures/AllFixtures.php",
+        "src/DataFixtures/CustomerFixtures.php",
+        "src/DataFixtures/InvoiceFixtures.php",
+        "src/DataFixtures/TagFixtures.php",
+        "src/DataFixtures/TeamFixtures.php",
+        "src/DataFixtures/TimesheetFixtures.php",
+        "src/DataFixtures/UserFixtures.php"
+      ],
+      "flat": false,
+      "inside": 0.25,
+      "path": "src/DataFixtures",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 18
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Timesheet"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "plugin",
+        "path",
+        "bundle",
+        "file",
+        "composer"
+      ],
+      "across": [],
+      "files": [
+        "src/Plugin/AbstractPluginExtension.php",
+        "src/Plugin/Package.php",
+        "src/Plugin/PackageManager.php",
+        "src/Plugin/Plugin.php",
+        "src/Plugin/PluginInterface.php",
+        "src/Plugin/PluginManager.php",
+        "src/Plugin/PluginMetadata.php"
+      ],
+      "flat": false,
+      "inside": 0.33000001311302185,
+      "path": "src/Plugin",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "compiler",
+        "tag",
+        "twig",
+        "directory",
+        "export"
+      ],
+      "across": [],
+      "files": [
+        "src/DependencyInjection/Compiler/ExportServiceCompilerPass.php",
+        "src/DependencyInjection/Compiler/InvoiceServiceCompilerPass.php",
+        "src/DependencyInjection/Compiler/TwigContextCompilerPass.php",
+        "src/DependencyInjection/Compiler/TwigSandboxCompilerPass.php",
+        "src/DependencyInjection/Compiler/WidgetCompilerPass.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "src/DependencyInjection/Compiler",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Invoice"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Export"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Widget"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Twig"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "client",
+        "header",
+        "http",
+        "response",
+        "mpdf"
+      ],
+      "across": [],
+      "files": [
+        "src/Pdf/HtmlToPdfConverter.php",
+        "src/Pdf/MPdfConverter.php",
+        "src/Pdf/PdfContext.php",
+        "src/Pdf/PdfRendererTrait.php",
+        "src/Pdf/SafeRemoteContentClient.php"
+      ],
+      "flat": false,
+      "inside": 0.12999999523162842,
+      "path": "src/Pdf",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "cache",
+        "role",
+        "strlen",
+        "email",
+        "user"
+      ],
+      "across": [],
+      "files": [
+        "src/User/ExternalUserSanitizer.php",
+        "src/User/LoginManager.php",
+        "src/User/PermissionService.php",
+        "src/User/TeamService.php",
+        "src/User/UserService.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "src/User",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 15
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Validator"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Security"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Configuration"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "kernel",
+        "console",
+        "authenticator",
+        "link",
+        "log"
+      ],
+      "across": [],
+      "files": [
+        "src/ConsoleApplication.php",
+        "src/Constants.php",
+        "src/Kernel.php"
+      ],
+      "flat": true,
+      "inside": 0.05999999865889549,
+      "path": "src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/DependencyInjection/Compiler"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Plugin"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Ldap"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "project",
+        "rate",
+        "team",
+        "activity",
+        "customer"
+      ],
+      "across": [],
+      "files": [
+        "src/Project/ProjectDuplicationService.php",
+        "src/Project/ProjectService.php",
+        "src/Project/ProjectStatisticService.php"
+      ],
+      "flat": false,
+      "inside": 0.019999999552965164,
+      "path": "src/Project",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Repository"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Event"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Reporting"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Entity"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Model"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Utils"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Validator"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Timesheet"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Security"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Configuration"
+          },
+          "links": 1
+        }
+      ]
+    }
+  ],
+  "files": 1268,
+  "layers": [
+    {
+      "apart": [
+        "assets",
+        "config"
+      ],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "migration",
+              "doctrine",
+              "sql"
+            ],
+            "altitude": 44,
+            "files": 83,
+            "inside": 0.0,
+            "path": "migrations"
+          },
+          {
+            "about": [],
+            "altitude": 0,
+            "files": 1,
+            "inside": 0.0,
+            "path": "public"
+          }
+        ],
+        [
+          {
+            "about": [
+              "user",
+              "form",
+              "symfony"
+            ],
+            "altitude": 50,
+            "files": 1095,
+            "inside": 0.9700000286102295,
+            "path": "src"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src/Audit"
+      ],
+      "path": "src",
+      "rows": [
+        [
+          {
+            "about": [
+              "api",
+              "fetcher",
+              "rest"
+            ],
+            "altitude": 46,
+            "files": 33,
+            "inside": 0.17000000178813934,
+            "path": "src/API"
+          },
+          {
+            "about": [
+              "io",
+              "console",
+              "xml"
+            ],
+            "altitude": 36,
+            "files": 24,
+            "inside": 0.09000000357627869,
+            "path": "src/Command"
+          },
+          {
+            "about": [
+              "default",
+              "compiler",
+              "dependency"
+            ],
+            "altitude": 57,
+            "files": 7,
+            "inside": 0.029999999329447746,
+            "path": "src/DependencyInjection"
+          },
+          {
+            "about": [
+              "subscriber",
+              "menu",
+              "kernel"
+            ],
+            "altitude": 48,
+            "files": 48,
+            "inside": 0.2199999988079071,
+            "path": "src/EventSubscriber"
+          },
+          {
+            "about": [
+              "voter",
+              "permission",
+              "subject"
+            ],
+            "altitude": 66,
+            "files": 13,
+            "inside": 0.0,
+            "path": "src/Voter"
+          }
+        ],
+        [
+          {
+            "about": [
+              "request",
+              "page",
+              "redirect"
+            ],
+            "altitude": 38,
+            "files": 46,
+            "inside": 0.09000000357627869,
+            "path": "src/Controller"
+          },
+          {
+            "about": [
+              "fixture",
+              "faker",
+              "tag"
+            ],
+            "altitude": 66,
+            "files": 7,
+            "inside": 0.25,
+            "path": "src/DataFixtures"
+          },
+          {
+            "about": [
+              "ldap",
+              "driver",
+              "authenticator"
+            ],
+            "altitude": 43,
+            "files": 9,
+            "inside": 0.44999998807907104,
+            "path": "src/Ldap"
+          }
+        ],
+        [
+          {
+            "about": [
+              "google",
+              "drag",
+              "color"
+            ],
+            "altitude": 27,
+            "files": 10,
+            "inside": 0.3199999928474426,
+            "path": "src/Calendar"
+          },
+          {
+            "about": [
+              "plugin",
+              "path",
+              "json"
+            ],
+            "altitude": 35,
+            "files": 7,
+            "inside": 0.33000001311302185,
+            "path": "src/Plugin"
+          },
+          {
+            "about": [
+              "saml",
+              "authentication",
+              "login"
+            ],
+            "altitude": 29,
+            "files": 9,
+            "inside": 0.5799999833106995,
+            "path": "src/Saml"
+          },
+          {
+            "about": [
+              "wizard",
+              "unseen"
+            ],
+            "altitude": 89,
+            "files": 2,
+            "inside": 0.17000000178813934,
+            "path": "src/Wizard"
+          }
+        ],
+        [
+          {
+            "about": [
+              "customer"
+            ],
+            "altitude": 91,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src/Customer"
+          }
+        ],
+        [
+          {
+            "about": [
+              "email",
+              "mailer",
+              "url"
+            ],
+            "altitude": 37,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src/Mail"
+          }
+        ],
+        [
+          {
+            "about": [
+              "export",
+              "exportable",
+              "spreadsheet"
+            ],
+            "altitude": 56,
+            "files": 72,
+            "inside": 0.44999998807907104,
+            "path": "src/Export"
+          }
+        ],
+        [
+          {
+            "about": [
+              "activity"
+            ],
+            "altitude": 22,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src/Activity"
+          }
+        ],
+        [
+          {
+            "about": [
+              "project",
+              "select",
+              "duplication"
+            ],
+            "altitude": 74,
+            "files": 3,
+            "inside": 0.019999999552965164,
+            "path": "src/Project"
+          }
+        ],
+        [
+          {
+            "about": [
+              "style",
+              "cost",
+              "border"
+            ],
+            "altitude": 62,
+            "files": 32,
+            "inside": 0.18000000715255737,
+            "path": "src/Reporting"
+          }
+        ],
+        [
+          {
+            "about": [
+              "form",
+              "transformer",
+              "toolbar"
+            ],
+            "altitude": 35,
+            "files": 179,
+            "inside": 0.4000000059604645,
+            "path": "src/Form"
+          }
+        ],
+        [
+          {
+            "about": [
+              "invoice",
+              "hydrator",
+              "calculator"
+            ],
+            "altitude": 77,
+            "files": 51,
+            "inside": 0.5400000214576721,
+            "path": "src/Invoice"
+          },
+          {
+            "about": [
+              "user",
+              "team",
+              "cache"
+            ],
+            "altitude": 66,
+            "files": 5,
+            "inside": 0.0,
+            "path": "src/User"
+          }
+        ],
+        [
+          {
+            "about": [
+              "twig",
+              "policy",
+              "sandbox"
+            ],
+            "altitude": 55,
+            "files": 22,
+            "inside": 0.15000000596046448,
+            "path": "src/Twig"
+          }
+        ],
+        [
+          {
+            "about": [
+              "mpdf",
+              "font",
+              "client"
+            ],
+            "altitude": 9,
+            "files": 5,
+            "inside": 0.12999999523162842,
+            "path": "src/Pdf"
+          },
+          {
+            "about": [
+              "widget",
+              "height",
+              "revenue"
+            ],
+            "altitude": 40,
+            "files": 45,
+            "inside": 0.6200000047683716,
+            "path": "src/Widget"
+          },
+          {
+            "about": [
+              "approval",
+              "addon",
+              "approved"
+            ],
+            "altitude": 70,
+            "files": 16,
+            "inside": 0.36000001430511475,
+            "path": "src/WorkingTime"
+          }
+        ],
+        [
+          {
+            "about": [
+              "constraint",
+              "deactivated",
+              "hex"
+            ],
+            "altitude": 33,
+            "files": 75,
+            "inside": 0.49000000953674316,
+            "path": "src/Validator"
+          }
+        ],
+        [
+          {
+            "about": [
+              "limiter",
+              "acl",
+              "authenticated"
+            ],
+            "altitude": 52,
+            "files": 10,
+            "inside": 0.0,
+            "path": "src/Security"
+          }
+        ],
+        [
+          {
+            "about": [
+              "timesheet",
+              "favorite",
+              "grace"
+            ],
+            "altitude": 50,
+            "files": 31,
+            "inside": 0.25999999046325684,
+            "path": "src/Timesheet"
+          }
+        ],
+        [
+          {
+            "about": [
+              "subdomain",
+              "overbooking",
+              "connection"
+            ],
+            "altitude": 42,
+            "files": 9,
+            "inside": 0.07000000029802322,
+            "path": "src/Configuration"
+          }
+        ],
+        [
+          {
+            "about": [
+              "post",
+              "contract",
+              "location"
+            ],
+            "altitude": 53,
+            "files": 123,
+            "inside": 0.1899999976158142,
+            "path": "src/Event"
+          }
+        ],
+        [
+          {
+            "about": [
+              "paginator",
+              "order",
+              "em"
+            ],
+            "altitude": 66,
+            "files": 72,
+            "inside": 0.2199999988079071,
+            "path": "src/Repository"
+          },
+          {
+            "about": [
+              "webhook"
+            ],
+            "altitude": 0,
+            "files": 1,
+            "inside": 0.0,
+            "path": "src/Webhook"
+          }
+        ],
+        [
+          {
+            "about": [
+              "billable",
+              "rate",
+              "budget"
+            ],
+            "altitude": 76,
+            "files": 33,
+            "inside": 0.25999999046325684,
+            "path": "src/Model"
+          },
+          {
+            "about": [
+              "pagination",
+              "profile",
+              "parsedown"
+            ],
+            "altitude": 35,
+            "files": 25,
+            "inside": 0.05999999865889549,
+            "path": "src/Utils"
+          }
+        ],
+        [
+          {
+            "about": [
+              "holiday",
+              "member",
+              "vat"
+            ],
+            "altitude": 68,
+            "files": 42,
+            "inside": 0.15000000596046448,
+            "path": "src/Entity"
+          }
+        ],
+        [
+          {
+            "about": [
+              "doctrine",
+              "sql",
+              "uow"
+            ],
+            "altitude": 52,
+            "files": 17,
+            "inside": 0.03999999910593033,
+            "path": "src/Doctrine"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "src/Form",
+      "rows": [
+        [
+          {
+            "about": [
+              "guesser",
+              "document",
+              "icon"
+            ],
+            "altitude": 15,
+            "files": 9,
+            "inside": 0.07000000029802322,
+            "path": "src/Form/Extension"
+          },
+          {
+            "about": [
+              "rate",
+              "recalculate",
+              "timesheet"
+            ],
+            "altitude": 59,
+            "files": 4,
+            "inside": 0.09000000357627869,
+            "path": "src/Form/MultiUpdate"
+          }
+        ],
+        [
+          {
+            "about": [
+              "api",
+              "form",
+              "php"
+            ],
+            "altitude": 21,
+            "files": 16,
+            "inside": 0.30000001192092896,
+            "path": "src/Form/API"
+          },
+          {
+            "about": [
+              "toolbar",
+              "order",
+              "page"
+            ],
+            "altitude": 39,
+            "files": 13,
+            "inside": 0.1599999964237213,
+            "path": "src/Form/Toolbar"
+          }
+        ],
+        [
+          {
+            "about": [
+              "default",
+              "color",
+              "menu"
+            ],
+            "altitude": 33,
+            "files": 80,
+            "inside": 0.09000000357627869,
+            "path": "src/Form/Type"
+          }
+        ],
+        [
+          {
+            "about": [
+              "transformer",
+              "tag",
+              "reverse"
+            ],
+            "altitude": 30,
+            "files": 5,
+            "inside": 0.0,
+            "path": "src/Form/DataTransformer"
+          },
+          {
+            "about": [
+              "spacer",
+              "stripo",
+              "comment"
+            ],
+            "altitude": 63,
+            "files": 4,
+            "inside": 0.0,
+            "path": "src/Form/Helper"
+          },
+          {
+            "about": [
+              "user",
+              "totp",
+              "team"
+            ],
+            "altitude": 43,
+            "files": 6,
+            "inside": 0.03999999910593033,
+            "path": "src/Form/Model"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "src/Export",
+      "rows": [
+        [
+          {
+            "about": [
+              "csv",
+              "xlsx",
+              "default"
+            ],
+            "altitude": 65,
+            "files": 4,
+            "inside": 0.0,
+            "path": "src/Export/Renderer"
+          },
+          {
+            "about": [
+              "spreadsheet",
+              "extractor",
+              "exporter"
+            ],
+            "altitude": 42,
+            "files": 21,
+            "inside": 0.4300000071525574,
+            "path": "src/Export/Spreadsheet"
+          }
+        ],
+        [
+          {
+            "about": [
+              "order",
+              "export"
+            ],
+            "altitude": 80,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src/Export/Annotation"
+          },
+          {
+            "about": [
+              "activity",
+              "budget",
+              "customer"
+            ],
+            "altitude": 56,
+            "files": 8,
+            "inside": 0.09000000357627869,
+            "path": "src/Export/Base"
+          }
+        ],
+        [
+          {
+            "about": [
+              "style",
+              "width",
+              "border"
+            ],
+            "altitude": 34,
+            "files": 18,
+            "inside": 0.5299999713897705,
+            "path": "src/Export/Package"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "src/Repository",
+      "rows": [
+        [
+          {
+            "about": [
+              "timesheet",
+              "cache",
+              "pagination"
+            ],
+            "altitude": 18,
+            "files": 2,
+            "inside": 0.14000000059604645,
+            "path": "src/Repository/Result"
+          },
+          {
+            "about": [
+              "searchable",
+              "subquery"
+            ],
+            "altitude": 64,
+            "files": 3,
+            "inside": 0.10000000149011612,
+            "path": "src/Repository/Search"
+          }
+        ],
+        [
+          {
+            "about": [
+              "paginator",
+              "php",
+              "doctrine"
+            ],
+            "altitude": 10,
+            "files": 5,
+            "inside": 0.17000000178813934,
+            "path": "src/Repository/Paginator"
+          }
+        ],
+        [
+          {
+            "about": [
+              "team",
+              "em",
+              "select"
+            ],
+            "altitude": 64,
+            "files": 8,
+            "inside": 0.18000000715255737,
+            "path": "src/Repository/Loader"
+          }
+        ],
+        [
+          {
+            "about": [
+              "order",
+              "customer",
+              "user"
+            ],
+            "altitude": 73,
+            "files": 30,
+            "inside": 0.17000000178813934,
+            "path": "src/Repository/Query"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "assets/js",
+      "rows": [
+        [
+          {
+            "about": [
+              "modal",
+              "message",
+              "plugin"
+            ],
+            "altitude": 21,
+            "files": 22,
+            "inside": 0.03999999910593033,
+            "path": "assets/js/plugins"
+          }
+        ],
+        [
+          {
+            "about": [
+              "select",
+              "form",
+              "dataset"
+            ],
+            "altitude": 16,
+            "files": 12,
+            "inside": 0.46000000834465027,
+            "path": "assets/js/forms"
+          }
+        ],
+        [
+          {
+            "about": [
+              "popover",
+              "url",
+              "color"
+            ],
+            "altitude": 16,
+            "files": 6,
+            "inside": 0.30000001192092896,
+            "path": "assets/js/widgets"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 3387,
+  "name": "kimai",
+  "schema": "lexis.audit/1"
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "corporate/lib reaches into views for URL reversal and a constant (corporate/lib/activity.py:119,128; decorator.py:159-160)."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "The cited JsonableError, cache_delete and send_email (zerver/lib/exceptions.py:75) are foundational library utilities meant to be imported widely."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "UserProfile and Realm (zerver/models/users.py:471) are core models every app is expected to use, and handing them in would improve nothing."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "web/src/util.ts mixes unrelated domain helpers such as edit-event topics (:259), search synonyms (:273) and custom time input (:479)."
+ },
+ {
+  "id": 5,
+  "label": "true-useful",
+  "note": "web/src/compose_ui.ts holds separable concerns such as reverse linkification (:775) and thumbnail polling (:1578) alongside compose box controls."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "zerver/openapi/openapi.py is a cohesive set of independent accessors and validators over one OpenAPI spec (:76, :207)."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "zerver/middleware.py is the conventional Django home for independent middleware classes (:295-:758)."
+ },
+ {
+  "id": 11,
+  "label": "true-useful",
+  "note": "zerver/lib/export.py mixes table export configuration with S3 and local file transfer (:2041-:2440)."
+ },
+ {
+  "id": 12,
+  "label": "true-useful",
+  "note": "zilencer/views.py holds domain logic such as do_register_remote_push_device (:595) and analytics ingestion alongside HTTP views."
+ },
+ {
+  "id": 13,
+  "label": "true-idle",
+  "note": "zerver/lib/upload/s3.py is the S3 upload backend, so cloud, network and storage are exactly its job (:54)."
+ },
+ {
+  "id": 14,
+  "label": "true-idle",
+  "note": "The raw SQL in zerver/actions/presence.py:219 is a deliberate, commented optimisation to shorten a row lock."
+ },
+ {
+  "id": 15,
+  "label": "true-idle",
+  "note": "zerver/models/lookups.py:12 defines Django custom lookups, whose whole purpose is emitting SQL."
+ }
+]

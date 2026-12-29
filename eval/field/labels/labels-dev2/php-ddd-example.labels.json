@@ -1,0 +1,12 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "Shared middleware imports Backoffice command and exceptions (src/Shared/Infrastructure/Symfony/BasicHttpAuthMiddleware.php:7-9), a real inversion."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "Identical but a ten-line controller per separately deployed app (apps/mooc/backend/src/Controller/Metrics/MetricsController.php:12)."
+ }
+]

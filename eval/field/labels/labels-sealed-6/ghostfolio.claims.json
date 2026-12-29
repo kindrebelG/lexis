@@ -1,0 +1,132 @@
+[
+ {
+  "id": 0,
+  "kind": "grab-bag",
+  "subject": "libs/common/src/lib/helper.ts",
+  "says": "905 lines, used by at least 120 files: 67 functions and classes in 46 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 99,
+    "path": "libs/common/src/lib/helper.ts",
+    "text": "asset: `applyAssetProfileOverrides`, `canDeleteAssetProfile`, `canMergeAssetProfile`, `canUseCustomAssetProfileSymbol` and 3 more"
+   },
+   {
+    "line": 99,
+    "path": "libs/common/src/lib/helper.ts",
+    "text": "profile: `applyAssetProfileOverrides`, `canDeleteAssetProfile`, `canMergeAssetProfile`, `canUseCustomAssetProfileSymbol` and 3 more"
+   },
+   {
+    "line": 629,
+    "path": "libs/common/src/lib/helper.ts",
+    "text": "account: `isAccountBalanceInFuture`, `isAccountExcluded`, `isValidAccountBalanceDate`"
+   },
+   {
+    "line": 377,
+    "path": "libs/common/src/lib/helper.ts",
+    "text": "color: `getBackgroundColor`, `getTextColor`, `isDarkColorScheme`"
+   },
+   {
+    "line": 211,
+    "path": "libs/common/src/lib/helper.ts",
+    "text": "user: `canDeleteUser`, `isUserSettingOfAuthenticatedUser`, `resolveUserSettings`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "apps/api/src/decorators/ and apps/api/src/guards/",
+  "says": "use each other: 5 links from apps/api/src/decorators/ to apps/api/src/guards/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "apps/api/src/guards/impersonation-write.guard.ts",
+    "text": "uses `REQUIRES_SCOPE_KEY` of apps/api/src/decorators/requires-scope.decorator.ts, as does 1 other file of apps/api/src/guards/"
+   },
+   {
+    "line": 1,
+    "path": "apps/api/src/guards/impersonation-write.guard.ts",
+    "text": "uses `ALLOW_DURING_IMPERSONATION_KEY` of apps/api/src/decorators/allow-during-impersonation.decorator.ts"
+   },
+   {
+    "line": 1,
+    "path": "apps/api/src/guards/has-permission.guard.ts",
+    "text": "uses `HAS_PERMISSION_KEY` of apps/api/src/decorators/has-permission.decorator.ts"
+   }
+  ],
+  "action": "Consider apps/api/src/decorators/requires-scope-of-access.decorator.ts, apps/api/src/decorators/requires-scope.decorator.ts for apps/api/src/guards/: nothing in apps/api/src/decorators/ would use apps/api/src/guards/ any more. Tried on the links only."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "libs/common/src/lib/types/",
+  "says": "is used by libs/common/src/lib/interfaces/ (19 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "libs/common/src/lib/types/impersonation-context.type.ts",
+    "text": "uses `UserSettings` of libs/common/src/lib/interfaces/user-settings.interface.ts"
+   },
+   {
+    "line": 2,
+    "path": "libs/common/src/lib/types/user-with-settings.type.ts",
+    "text": "uses `SubscriptionOffer` of libs/common/src/lib/interfaces/subscription-offer.interface.ts"
+   },
+   {
+    "line": 2,
+    "path": "libs/common/src/lib/types/user-with-settings.type.ts",
+    "text": "uses `UserSettings` of libs/common/src/lib/interfaces/user-settings.interface.ts"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "only types are taken: nothing breaks when it runs, but neither side can be read or moved alone"
+   }
+  ],
+  "action": "Hand these to libs/common/src/lib/types/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 3,
+  "kind": "hub",
+  "subject": "apps/api/src/services/",
+  "says": "goes both ways with 5 directories beside it: 381 links in, 43 out",
+  "exhibits": [
+   {
+    "line": 42,
+    "path": "apps/api/src/services/configuration/configuration.service.ts",
+    "text": "`ConfigurationService` is taken by 4 of them"
+   },
+   {
+    "line": 9,
+    "path": "apps/api/src/services/configuration/configuration.module.ts",
+    "text": "`ConfigurationModule` is taken by 3 of them"
+   },
+   {
+    "line": 35,
+    "path": "apps/api/src/services/exchange-rate-data/exchange-rate-data.service.ts",
+    "text": "`ExchangeRateDataService` is taken by 3 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `ConfigurationService`, and have apps/api/src/services/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 4,
+  "kind": "written-twice",
+  "subject": "GetLookupDto",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "apps/api/src/app/endpoints/data-providers/ghostfolio/get-lookup.dto.ts",
+    "text": "`IsBoolean`, `IsString`, `MaxLength`, `SEARCH_QUERY_MAXIMUM_LENGTH`, `Transform`, `TransformFnParams` and 3 more"
+   },
+   {
+    "line": 6,
+    "path": "apps/api/src/app/endpoints/symbols/get-lookup.dto.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ }
+]

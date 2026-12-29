@@ -1,0 +1,82 @@
+[
+ {
+  "id": 0,
+  "path": "core/db_retry.go"
+ },
+ {
+  "id": 1,
+  "path": "tools/auth/patreon.go"
+ },
+ {
+  "id": 2,
+  "path": "tools/cron/job.go"
+ },
+ {
+  "id": 3,
+  "path": "tools/hook/tagged.go"
+ },
+ {
+  "id": 4,
+  "path": "tools/osutils/cmd.go"
+ },
+ {
+  "id": 5,
+  "path": "core/backup_restore.go"
+ },
+ {
+  "id": 6,
+  "path": "plugins/migratecmd/automigrate.go"
+ },
+ {
+  "id": 7,
+  "path": "apis/api_error_aliases.go"
+ },
+ {
+  "id": 8,
+  "path": "tools/router/group.go"
+ },
+ {
+  "id": 9,
+  "path": "core/field_select.go"
+ },
+ {
+  "id": 10,
+  "path": "tools/filesystem/internal/s3blob/s3/head_object.go"
+ },
+ {
+  "id": 11,
+  "path": "cmd/serve.go"
+ },
+ {
+  "id": 12,
+  "path": "core/log_model.go"
+ },
+ {
+  "id": 13,
+  "path": "tools/filesystem/internal/s3blob/s3/uploader.go"
+ },
+ {
+  "id": 14,
+  "path": "tools/types/json_array.go"
+ },
+ {
+  "id": 15,
+  "path": "modernc_versions_check.go"
+ },
+ {
+  "id": 16,
+  "path": "apis/backup_create.go"
+ },
+ {
+  "id": 17,
+  "path": "tools/search/sort.go"
+ },
+ {
+  "id": 18,
+  "path": "core/auth_origin_query.go"
+ },
+ {
+  "id": 19,
+  "path": "tools/mailer/smtp.go"
+ }
+]

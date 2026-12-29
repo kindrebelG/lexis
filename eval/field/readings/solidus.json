@@ -1,0 +1,434 @@
+{
+ "repo": "solidus",
+ "summary": "Solidus is a Rails e-commerce platform shipped as several gems: solidus_core (domain models, state machines, mailers, configuration), solidus_api, solidus_backend (legacy admin), solidus_admin (new admin), solidus_promotions and solidus_legacy_promotions, plus sample data and a storefront template. The gem boundaries are the documented modules; api and the admin gems depend on core, and promotion gems plug into core through Spree::Config and prepended patches. Inside core there is one flat namespace of Active Record models covering catalogue, pricing, orders, payments, stock, shipping, tax, returns and store credit, with no enforced sub-boundaries. Many collaborators are swappable through class names in app_configuration.rb. Spree::Order is the centre that nearly everything touches. The main costs are two near-identical order recalculators, two promotion systems, two admin UIs that are still entangled, and a very broad Order class.",
+ "layers": [
+  [
+   "admin",
+   "backend",
+   "api",
+   "core"
+  ],
+  [
+   "promotions",
+   "legacy_promotions",
+   "core"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "catalogue",
+   "paths": [
+    "core/app/models/spree/product.rb",
+    "core/app/models/spree/product",
+    "core/app/models/spree/variant.rb",
+    "core/app/models/spree/variant",
+    "core/app/models/spree/option_type.rb",
+    "core/app/models/spree/option_value.rb",
+    "core/app/models/spree/option_values_variant.rb",
+    "core/app/models/spree/product_option_type.rb",
+    "core/app/models/spree/property.rb",
+    "core/app/models/spree/product_property.rb",
+    "core/app/models/spree/variant_property_rule.rb",
+    "core/app/models/spree/variant_property_rule_condition.rb",
+    "core/app/models/spree/variant_property_rule_value.rb",
+    "core/app/models/spree/taxon.rb",
+    "core/app/models/spree/taxon",
+    "core/app/models/spree/taxonomy.rb",
+    "core/app/models/spree/taxon_brand_selector.rb",
+    "core/app/models/spree/classification.rb",
+    "core/app/models/spree/image.rb",
+    "core/app/models/spree/image",
+    "core/app/models/spree/gallery",
+    "core/app/models/spree/asset.rb"
+   ],
+   "about": "products, variants, options, properties, taxonomy, images",
+   "basis": "my own reading"
+  },
+  {
+   "name": "pricing",
+   "paths": [
+    "core/app/models/spree/price.rb",
+    "core/app/models/spree/money.rb"
+   ],
+   "about": "prices and price selection",
+   "basis": "my own reading"
+  },
+  {
+   "name": "ordering",
+   "paths": [
+    "core/app/models/spree/order.rb",
+    "core/app/models/spree/order",
+    "core/app/models/spree/line_item.rb",
+    "core/app/models/spree/simple_order_contents.rb",
+    "core/app/models/spree/order_merger.rb",
+    "core/app/models/spree/order_updater.rb",
+    "core/app/models/spree/in_memory_order_updater.rb",
+    "core/app/models/spree/order_update_attributes.rb",
+    "core/app/models/spree/order_mutex.rb",
+    "core/app/models/spree/mergeable_orders_finder.rb",
+    "core/app/models/spree/adjustment.rb",
+    "core/app/models/spree/adjustment_reason.rb",
+    "core/app/models/spree/item_total.rb",
+    "core/app/models/spree/distributed_amounts_handler.rb",
+    "core/app/models/spree/order_cancellations.rb",
+    "core/app/models/spree/unit_cancel.rb",
+    "core/app/models/spree/core",
+    "core/app/models/spree/state_change.rb",
+    "core/app/models/spree/state_change_tracker.rb"
+   ],
+   "about": "cart, checkout, totals, adjustments, state machines",
+   "basis": "my own reading"
+  },
+  {
+   "name": "payments",
+   "paths": [
+    "core/app/models/spree/payment.rb",
+    "core/app/models/spree/payment",
+    "core/app/models/spree/payment_method.rb",
+    "core/app/models/spree/payment_method",
+    "core/app/models/spree/payment_source.rb",
+    "core/app/models/spree/credit_card.rb",
+    "core/app/models/spree/payment_capture_event.rb",
+    "core/app/models/spree/payment_create.rb",
+    "core/app/models/spree/refund.rb",
+    "core/app/models/spree/refund_reason.rb",
+    "core/app/models/spree/wallet.rb",
+    "core/app/models/spree/wallet",
+    "core/app/models/spree/wallet_payment_source.rb",
+    "core/app/models/spree/billing_integration.rb",
+    "core/app/models/spree/store_payment_method.rb"
+   ],
+   "about": "payments, gateways, sources, wallet, refunds",
+   "basis": "my own reading"
+  },
+  {
+   "name": "store credit",
+   "paths": [
+    "core/app/models/spree/store_credit.rb",
+    "core/app/models/spree/store_credit_category.rb",
+    "core/app/models/spree/store_credit_event.rb",
+    "core/app/models/spree/store_credit_prioritizer.rb",
+    "core/app/models/spree/store_credit_reason.rb",
+    "core/app/models/spree/store_credit_type.rb"
+   ],
+   "about": "store credit ledger",
+   "basis": "my own reading"
+  },
+  {
+   "name": "fulfilment and stock",
+   "paths": [
+    "core/app/models/spree/stock",
+    "core/app/models/spree/stock_item.rb",
+    "core/app/models/spree/stock_location.rb",
+    "core/app/models/spree/stock_movement.rb",
+    "core/app/models/spree/stock_quantities.rb",
+    "core/app/models/spree/inventory_unit.rb",
+    "core/app/models/spree/order_inventory.rb",
+    "core/app/models/spree/shipment.rb",
+    "core/app/models/spree/carton.rb",
+    "core/app/models/spree/order_shipping.rb",
+    "core/app/models/spree/fulfilment_changer.rb",
+    "core/app/models/spree/shipping_manifest.rb",
+    "core/app/models/spree/user_stock_location.rb"
+   ],
+   "about": "inventory, packing, shipments, cartons",
+   "basis": "my own reading"
+  },
+  {
+   "name": "shipping configuration",
+   "paths": [
+    "core/app/models/spree/shipping_method.rb",
+    "core/app/models/spree/shipping_category.rb",
+    "core/app/models/spree/shipping_calculator.rb",
+    "core/app/models/spree/shipping_method_category.rb",
+    "core/app/models/spree/shipping_method_stock_location.rb",
+    "core/app/models/spree/shipping_method_zone.rb",
+    "core/app/models/spree/shipping_rate.rb",
+    "core/app/models/spree/shipping_rate_tax.rb",
+    "core/app/models/spree/store_shipping_method.rb"
+   ],
+   "about": "shipping methods and rates",
+   "basis": "my own reading"
+  },
+  {
+   "name": "tax and geography",
+   "paths": [
+    "core/app/models/spree/tax",
+    "core/app/models/spree/tax_calculator",
+    "core/app/models/spree/tax_rate.rb",
+    "core/app/models/spree/tax_category.rb",
+    "core/app/models/spree/tax_rate_tax_category.rb",
+    "core/app/models/spree/order_taxation.rb",
+    "core/app/models/spree/zone.rb",
+    "core/app/models/spree/zone_member.rb",
+    "core/app/models/spree/country.rb",
+    "core/app/models/spree/state.rb",
+    "core/app/models/spree/address.rb",
+    "core/app/models/spree/address"
+   ],
+   "about": "tax calculation, zones, addresses",
+   "basis": "my own reading"
+  },
+  {
+   "name": "returns and reimbursements",
+   "paths": [
+    "core/app/models/spree/return_authorization.rb",
+    "core/app/models/spree/return_item.rb",
+    "core/app/models/spree/return_item",
+    "core/app/models/spree/return_reason.rb",
+    "core/app/models/spree/returns_calculator.rb",
+    "core/app/models/spree/customer_return.rb",
+    "core/app/models/spree/reimbursement.rb",
+    "core/app/models/spree/reimbursement",
+    "core/app/models/spree/reimbursement_type.rb",
+    "core/app/models/spree/reimbursement_type",
+    "core/app/models/spree/reimbursement_performer.rb",
+    "core/app/models/spree/reimbursement_tax_calculator.rb",
+    "core/app/models/spree/exchange.rb"
+   ],
+   "about": "RMA, returns, refunds, exchanges",
+   "basis": "my own reading"
+  },
+  {
+   "name": "users and permissions",
+   "paths": [
+    "core/app/models/spree/ability.rb",
+    "core/app/models/spree/permission_sets",
+    "core/app/models/spree/permission_set.rb",
+    "core/app/models/spree/role.rb",
+    "core/app/models/spree/role_user.rb",
+    "core/app/models/spree/role_permission.rb",
+    "core/app/models/spree/user_address.rb",
+    "core/app/models/spree/legacy_user.rb",
+    "core/app/models/spree/user_last_url_storer",
+    "core/app/models/spree/user_last_url_storer.rb",
+    "core/app/models/spree/unauthorized_redirect_handler.rb",
+    "core/app/models/concerns/spree/user_address_book.rb",
+    "core/app/models/concerns/spree/user_methods.rb"
+   ],
+   "about": "roles, abilities, user behaviour",
+   "basis": "my own reading"
+  },
+  {
+   "name": "stores",
+   "paths": [
+    "core/app/models/spree/store.rb",
+    "core/app/models/spree/store_selector"
+   ],
+   "about": "multi-store selection",
+   "basis": "my own reading"
+  },
+  {
+   "name": "promotions",
+   "paths": [
+    "promotions/"
+   ],
+   "about": "current promotion system",
+   "basis": "documented"
+  },
+  {
+   "name": "legacy promotions",
+   "paths": [
+    "legacy_promotions/",
+    "core/app/models/spree/product_promotion_rule.rb"
+   ],
+   "about": "previous promotion system",
+   "basis": "documented"
+  },
+  {
+   "name": "REST API",
+   "paths": [
+    "api/"
+   ],
+   "about": "HTTP API",
+   "basis": "documented"
+  },
+  {
+   "name": "legacy admin",
+   "paths": [
+    "backend/"
+   ],
+   "about": "server-rendered admin",
+   "basis": "documented"
+  },
+  {
+   "name": "new admin",
+   "paths": [
+    "admin/"
+   ],
+   "about": "ViewComponent admin",
+   "basis": "documented"
+  },
+  {
+   "name": "storefront template",
+   "paths": [
+    "storefront/"
+   ],
+   "about": "installable storefront",
+   "basis": "documented"
+  },
+  {
+   "name": "sample data",
+   "paths": [
+    "sample/"
+   ],
+   "about": "seed data",
+   "basis": "documented"
+  }
+ ],
+ "shared": [
+  "core/lib/",
+  "core/app/models/concerns/",
+  "core/app/models/spree/base.rb",
+  "core/app/models/spree/preference.rb",
+  "core/app/models/spree/calculator.rb",
+  "core/app/models/spree/calculator/",
+  "core/app/helpers/",
+  "core/app/subscribers/",
+  "core/app/mailers/",
+  "core/app/jobs/",
+  "lib/",
+  "core/app/models/spree/deprecated_configurable_class.rb",
+  "core/app/models/spree/log_entry.rb",
+  "core/app/models/spree/null_promotion_adjuster.rb",
+  "core/app/models/spree/null_promotion_advertiser.rb",
+  "core/app/models/spree/null_promotion_finder.rb",
+  "core/app/models/spree/null_promotion_handler.rb",
+  "core/app/models/spree/null_promotion_usage_limiter.rb",
+  "core/app/models/spree/validations"
+ ],
+ "findings": [
+  {
+   "kind": "copied",
+   "where": [
+    "core/app/models/spree/order_updater.rb",
+    "core/app/models/spree/in_memory_order_updater.rb",
+    "legacy_promotions/app/patches/models/solidus_legacy_promotions/"
+   ],
+   "says": "Two order recalculators repeat the state, totals and item-total logic with small drift, and every promotion gem must patch both. One updater with a persist flag would remove a whole class of divergence.",
+   "evidence": [
+    "core/app/models/spree/order_updater.rb:80 determine_payment_state (same body in in_memory_order_updater.rb)",
+    "core/app/models/spree/order_updater.rb:175 update_adjustment_total rejects marked_for_destruction items",
+    "core/app/models/spree/in_memory_order_updater.rb:178 all_items = line_items + shipments, without that reject (drift)",
+    "core/app/models/spree/order_updater.rb:157 refunds.sum(&:amount) vs in_memory_order_updater.rb refunds.sum(:amount)",
+    "legacy_promotions/app/patches/models/solidus_legacy_promotions/spree_order_updater_patch.rb:5 patch",
+    "legacy_promotions/app/patches/models/solidus_legacy_promotions/spree_in_memory_order_updater_patch.rb:5 the same patch again"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "core/app/models/spree/order.rb"
+   ],
+   "says": "Spree::Order holds addresses, user association, contents, shipments, store-credit allocation, wallet defaults, payment validation and processing, promotion usage and finalisation. Store-credit allocation and checkout payment handling are the clearest extractions.",
+   "evidence": [
+    "core/app/models/spree/order.rb:588 add_store_credit_payments, a 55-line allocation algorithm",
+    "core/app/models/spree/order.rb:704 add_payment_sources_to_wallet",
+    "core/app/models/spree/order.rb:752 balance_checkout_payment_amount",
+    "core/app/models/spree/order.rb:800 finalize",
+    "core/app/models/spree/order.rb:850 claim_promotion_usage"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "promotions/app/models/solidus_promotions/",
+    "legacy_promotions/app/models/spree/"
+   ],
+   "says": "Two complete promotion systems coexist, with code batches, the batch builder, categories and advertisers written twice. This is a migration in progress, so the remedy is retiring legacy rather than sharing code.",
+   "evidence": [
+    "promotions/app/models/solidus_promotions/promotion_code/batch_builder.rb:5 SolidusPromotions batch builder",
+    "legacy_promotions/app/models/spree/promotion_code/batch_builder.rb:3 near-identical Spree builder",
+    "promotions/app/models/solidus_promotions/promotion_code.rb:3 second PromotionCode",
+    "legacy_promotions/app/models/spree/promotion_code.rb:3 first PromotionCode"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "admin/lib/solidus_admin.rb",
+    "admin/lib/solidus_admin/configuration.rb",
+    "admin/app/controllers/solidus_admin/authentication_adapters/backend.rb",
+    "admin/solidus_admin.gemspec"
+   ],
+   "says": "The new admin hard-depends on the legacy backend gem and reads its configuration for menu items, a redirect handler and a reverse-charge setting, so the old admin cannot be dropped. Shared admin settings belong in core or in the new admin.",
+   "evidence": [
+    "admin/lib/solidus_admin.rb:4 require 'solidus_backend'",
+    "admin/solidus_admin.gemspec:35 add_dependency solidus_backend",
+    "admin/lib/solidus_admin/configuration.rb:167 Spree::Backend::Config.menu_items",
+    "admin/app/components/solidus_admin/ui/forms/address/fields/reverse_charge_fields/component.rb:10 Spree::Backend::Config.show_reverse_charge_fields",
+    "admin/app/controllers/solidus_admin/authentication_adapters/backend.rb:18 Spree::Backend::Config.unauthorized_redirect_handler_class"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "core/app/models/spree/product_promotion_rule.rb"
+   ],
+   "says": "Core still defines the join model for a legacy-promotions rule; only the legacy gem uses it. It should move to that gem.",
+   "evidence": [
+    "core/app/models/spree/product_promotion_rule.rb:6 belongs_to :promotion_rule, a class core does not define",
+    "legacy_promotions/app/patches/models/solidus_legacy_promotions/spree_product_patch.rb:6 has_many :product_promotion_rules",
+    "legacy_promotions/app/models/spree/promotion/rules/product.rb:13 the only other user"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "core/lib/spree/core/importer/order.rb",
+    "api/app/controllers/spree/api/orders_controller.rb",
+    "backend/app/controllers/spree/admin/orders_controller.rb"
+   ],
+   "says": "A second order-construction path under lib parses API-shaped parameters, resolves names to records, forces completion state and overwrites shipment costs, bypassing the checkout state machine. Even the admin 'new order' action goes through it.",
+   "evidence": [
+    "core/lib/spree/core/importer/order.rb:7 Importer::Order.import",
+    "core/lib/spree/core/importer/order.rb:38 sets state = 'complete' directly",
+    "core/lib/spree/core/importer/order.rb:46 update_columns on shipment cost",
+    "api/app/controllers/spree/api/orders_controller.rb:41 caller",
+    "backend/app/controllers/spree/admin/orders_controller.rb:69 admin new order caller"
+   ],
+   "worth": "low",
+   "confidence": "medium"
+  }
+ ],
+ "fine": [
+  {
+   "where": "core/lib/spree/app_configuration.rb",
+   "why": "It names classes from every area, but it is the deliberate dependency-injection registry that keeps implementations swappable."
+  },
+  {
+   "where": "core/app/models/spree/null_promotion_*.rb and core/lib/spree/core/null_promotion_configuration.rb",
+   "why": "Core calls promotions only through this interface; the null objects make the promotion gems optional and keep the direction right."
+  },
+  {
+   "where": "core/lib/spree/permission_sets/",
+   "why": "Looks like a full copy of app/models/spree/permission_sets but each file is a deprecation shim for old require paths."
+  },
+  {
+   "where": "legacy_promotions/app/models/spree/order_contents.rb",
+   "why": "It subclasses core's SimpleOrderContents and only adds promotion activation, not a copy."
+  },
+  {
+   "where": "core/app/models/spree/store_credit.rb with core/app/models/spree/payment_method/store_credit.rb",
+   "why": "One is the ledger and payment source, the other adapts it to the gateway interface."
+  },
+  {
+   "where": "core/app/models/spree/payment/processing.rb",
+   "why": "Gateway calls sit beside state transitions, but all external I/O goes through the payment_method abstraction."
+  },
+  {
+   "where": "core/app/models/spree/stock/",
+   "why": "A real sub-module (coordinator, allocator, splitters, filters, sorters) with configurable parts; the many small files are cohesive."
+  }
+ ]
+}

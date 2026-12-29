@@ -1,0 +1,62 @@
+[
+ {
+  "id": 3,
+  "label": "false",
+  "note": "Siblings plainly do storage too (saleor/shipping/tasks.py queries and updates Checkout/Order; shipping/utils.py queries ShippingZone), so 'none of the other files does' is wrong for this ORM models file."
+ },
+ {
+  "id": 8,
+  "label": "true-useful",
+  "note": "Plugin manager and domain packages depend on each other (saleor/plugins/manager.py:89 imports domain models and is imported back); the AuthenticationError exhibit is not used outside plugins."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "GraphQL domain types expose translation fields while translations reference those types (saleor/graphql/translations/fields.py:8), normal schema wiring."
+ },
+ {
+  "id": 10,
+  "label": "true-idle",
+  "note": "Domains import webhook event types and lookup (saleor/webhook/event_types.py:24) while payloads read domain models, the intended event system."
+ },
+ {
+  "id": 13,
+  "label": "true-useful",
+  "note": "Generic pagination code depends on channel-specific default resolution (saleor/graphql/core/connection.py:19)."
+ },
+ {
+  "id": 14,
+  "label": "true-idle",
+  "note": "core mutations takes one tiny shared input type (saleor/graphql/core/mutations.py:40, meta/inputs.py)."
+ },
+ {
+  "id": 15,
+  "label": "false",
+  "note": "The cited lines are keyword arguments or parameters named deprecation_reason (saleor/graphql/core/schema.py:16, mutations.py:73), not the function at webhook/enums.py:293."
+ },
+ {
+  "id": 19,
+  "label": "true-idle",
+  "note": "A dataloader chaining to the checkout loader is ordinary GraphQL wiring (saleor/graphql/channel/dataloaders/by_checkout.py:4)."
+ },
+ {
+  "id": 21,
+  "label": "true-useful",
+  "note": "Product and discount models and tasks genuinely depend on each other (saleor/product/models.py:32 and :432; discount/utils/promotion.py:33)."
+ },
+ {
+  "id": 22,
+  "label": "true-idle",
+  "note": "App and account types reference each other and share permission helpers (saleor/graphql/app/mutations/app_delete.py:9, account/types.py:33), inherent to the graph."
+ },
+ {
+  "id": 23,
+  "label": "true-useful",
+  "note": "saleor/webhook/transport/utils.py mixes HTTP/SQS/PubSub senders (:209-:346), delivery persistence (:440-:680) and payment-app id helpers (:691-:715)."
+ },
+ {
+  "id": 24,
+  "label": "false",
+  "note": "The two WithAvailableQuantity TypedDicts are identical (saleor/graphql/warehouse/dataloaders.py:38, warehouse/models.py:28); the 'differences' are neighbouring declarations."
+ }
+]

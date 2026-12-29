@@ -1,0 +1,2051 @@
+{
+  "areas": [
+    {
+      "across": [
+        [
+          "crates/docs/src",
+          9
+        ],
+        [
+          "crates/db/src",
+          2
+        ],
+        [
+          "crates/kellnr/src/routes",
+          2
+        ],
+        [
+          "ui/src/components",
+          2
+        ],
+        [
+          "ui/src/types",
+          2
+        ],
+        [
+          "ui/src/views",
+          2
+        ],
+        [
+          "crates/db/migration/src",
+          1
+        ],
+        [
+          "crates/db/src/database",
+          1
+        ],
+        [
+          "crates/docgen/src",
+          1
+        ],
+        [
+          "crates/docs",
+          1
+        ],
+        [
+          "crates/settings/src",
+          1
+        ],
+        [
+          "crates/storage/src",
+          1
+        ]
+      ],
+      "files": [
+        "crates/db/migration/src/m20261117_000001_doc_build.rs",
+        "crates/db/src/database/docs.rs",
+        "crates/db/src/doc_build.rs",
+        "crates/db/src/doc_queue_entry.rs",
+        "crates/docgen/src/doc_queue.rs",
+        "crates/docs/Cargo.toml",
+        "crates/docs/src/api.rs",
+        "crates/docs/src/doc_archive.rs",
+        "crates/docs/src/doc_build_response.rs",
+        "crates/docs/src/doc_queue_response.rs",
+        "crates/docs/src/docs_error.rs",
+        "crates/docs/src/lib.rs",
+        "crates/docs/src/unpack.rs",
+        "crates/docs/src/upload.rs",
+        "crates/docs/src/upload_response.rs",
+        "crates/kellnr/src/routes/docs_routes.rs",
+        "crates/kellnr/src/routes/docs_static.rs",
+        "crates/settings/src/docs.rs",
+        "crates/storage/src/docs_storage.rs",
+        "ui/src/components/DocBuildItemCard.vue",
+        "ui/src/components/DocQueueItemCard.vue",
+        "ui/src/types/doc_build.ts",
+        "ui/src/types/doc_queue_item.ts",
+        "ui/src/views/DocQueue.vue",
+        "ui/src/views/PublishDocs.vue"
+      ],
+      "name": "doc"
+    },
+    {
+      "across": [
+        [
+          "",
+          1
+        ],
+        [
+          "crates/common",
+          1
+        ],
+        [
+          "crates/cratesio-sync",
+          1
+        ],
+        [
+          "crates/db",
+          1
+        ],
+        [
+          "crates/db/db-testcontainer",
+          1
+        ],
+        [
+          "crates/db/entity",
+          1
+        ],
+        [
+          "crates/db/migration",
+          1
+        ],
+        [
+          "crates/db/test-db",
+          1
+        ],
+        [
+          "crates/docgen",
+          1
+        ],
+        [
+          "crates/embedded-resources",
+          1
+        ],
+        [
+          "crates/filter",
+          1
+        ],
+        [
+          "crates/http",
+          1
+        ],
+        [
+          "crates/index",
+          1
+        ],
+        [
+          "crates/kellnr",
+          1
+        ],
+        [
+          "crates/oauth2",
+          1
+        ],
+        [
+          "crates/registry",
+          1
+        ],
+        [
+          "crates/settings",
+          1
+        ],
+        [
+          "crates/storage",
+          1
+        ],
+        [
+          "crates/storage/fakegcs-testcontainer",
+          1
+        ],
+        [
+          "crates/storage/rustfs-testcontainer",
+          1
+        ],
+        [
+          "crates/toolchain",
+          1
+        ],
+        [
+          "crates/web-ui",
+          1
+        ],
+        [
+          "crates/webhooks",
+          1
+        ]
+      ],
+      "files": [
+        "Cargo.toml",
+        "crates/common/Cargo.toml",
+        "crates/cratesio-sync/Cargo.toml",
+        "crates/db/Cargo.toml",
+        "crates/db/db-testcontainer/Cargo.toml",
+        "crates/db/entity/Cargo.toml",
+        "crates/db/migration/Cargo.toml",
+        "crates/db/test-db/Cargo.toml",
+        "crates/docgen/Cargo.toml",
+        "crates/embedded-resources/Cargo.toml",
+        "crates/filter/Cargo.toml",
+        "crates/http/Cargo.toml",
+        "crates/index/Cargo.toml",
+        "crates/kellnr/Cargo.toml",
+        "crates/oauth2/Cargo.toml",
+        "crates/registry/Cargo.toml",
+        "crates/settings/Cargo.toml",
+        "crates/storage/Cargo.toml",
+        "crates/storage/fakegcs-testcontainer/Cargo.toml",
+        "crates/storage/rustfs-testcontainer/Cargo.toml",
+        "crates/toolchain/Cargo.toml",
+        "crates/web-ui/Cargo.toml",
+        "crates/webhooks/Cargo.toml"
+      ],
+      "name": "cargo"
+    },
+    {
+      "across": [
+        [
+          "crates/db/entity/src",
+          3
+        ],
+        [
+          "ui/src/components/toolchain",
+          3
+        ],
+        [
+          "crates/db/migration/src",
+          2
+        ],
+        [
+          "crates/db/src",
+          1
+        ],
+        [
+          "crates/db/src/database",
+          1
+        ],
+        [
+          "crates/kellnr/src/routes",
+          1
+        ],
+        [
+          "crates/settings/src",
+          1
+        ],
+        [
+          "crates/storage/src",
+          1
+        ],
+        [
+          "crates/toolchain/src",
+          1
+        ],
+        [
+          "ui/src/components",
+          1
+        ],
+        [
+          "ui/src/services",
+          1
+        ],
+        [
+          "ui/src/types",
+          1
+        ]
+      ],
+      "files": [
+        "crates/db/entity/src/toolchain.rs",
+        "crates/db/entity/src/toolchain_component.rs",
+        "crates/db/entity/src/toolchain_target.rs",
+        "crates/db/migration/src/m20260130_000001_toolchain.rs",
+        "crates/db/migration/src/m20260406_000001_toolchain_component.rs",
+        "crates/db/src/database/toolchains.rs",
+        "crates/db/src/toolchain_target_status.rs",
+        "crates/kellnr/src/routes/toolchain_api_routes.rs",
+        "crates/settings/src/toolchain.rs",
+        "crates/storage/src/toolchain_storage.rs",
+        "crates/toolchain/src/lib.rs",
+        "ui/src/components/ToolchainMgmt.vue",
+        "ui/src/components/toolchain/ToolchainList.vue",
+        "ui/src/components/toolchain/ToolchainUploadForm.vue",
+        "ui/src/components/toolchain/index.ts",
+        "ui/src/services/toolchainService.ts",
+        "ui/src/types/toolchain.ts"
+      ],
+      "name": "toolchain"
+    },
+    {
+      "across": [
+        [
+          "crates/db/src",
+          1
+        ],
+        [
+          "crates/db/src/database",
+          1
+        ],
+        [
+          "crates/kellnr/src/routes",
+          1
+        ],
+        [
+          "crates/registry/src",
+          1
+        ],
+        [
+          "crates/web-ui/src",
+          1
+        ],
+        [
+          "ui/src/components",
+          1
+        ],
+        [
+          "ui/src/services",
+          1
+        ],
+        [
+          "ui/src/types",
+          1
+        ]
+      ],
+      "files": [
+        "crates/db/src/database/groups.rs",
+        "crates/db/src/group.rs",
+        "crates/kellnr/src/routes/group_routes.rs",
+        "crates/registry/src/crate_group.rs",
+        "crates/web-ui/src/group.rs",
+        "ui/src/components/GroupMgmt.vue",
+        "ui/src/services/groupService.ts",
+        "ui/src/types/group.ts"
+      ],
+      "name": "group"
+    },
+    {
+      "across": [
+        [
+          "ui/src/common",
+          2
+        ],
+        [
+          "crates/http/src",
+          1
+        ],
+        [
+          "ui/src/components",
+          1
+        ],
+        [
+          "ui/src/views",
+          1
+        ]
+      ],
+      "files": [
+        "crates/http/src/login_throttle.rs",
+        "ui/src/common/loginForm.ts",
+        "ui/src/common/ssoLogin.ts",
+        "ui/src/components/LoginButton.vue",
+        "ui/src/views/Login.vue"
+      ],
+      "name": "login"
+    },
+    {
+      "across": [
+        [
+          "crates/filter/src",
+          2
+        ],
+        [
+          "crates/common/src",
+          1
+        ],
+        [
+          "crates/db/migration/src",
+          1
+        ]
+      ],
+      "files": [
+        "crates/common/src/license.rs",
+        "crates/db/migration/src/m20261028_000001_cratesio_meta_license.rs",
+        "crates/filter/src/known_licenses.rs",
+        "crates/filter/src/license.rs"
+      ],
+      "name": "license"
+    },
+    {
+      "across": [
+        [
+          "ui/src/components",
+          3
+        ]
+      ],
+      "files": [
+        "ui/src/components/CrateCard.vue",
+        "ui/src/components/CrateListCard.vue",
+        "ui/src/components/HeroStatCard.vue"
+      ],
+      "name": "card"
+    },
+    {
+      "across": [
+        [
+          "crates/registry/src",
+          2
+        ],
+        [
+          "crates/web-ui/src",
+          1
+        ]
+      ],
+      "files": [
+        "crates/registry/src/yank.rs",
+        "crates/registry/src/yank_success.rs",
+        "crates/web-ui/src/yank.rs"
+      ],
+      "name": "yank"
+    }
+  ],
+  "claims": [
+    {
+      "action": "Split it by what its parts are about; the lines above are a start.",
+      "exhibits": [
+        {
+          "line": 203,
+          "path": "crates/db/src/database/operations.rs",
+          "text": "crate: `ensure_no_similar_crate`, `add_crate_index`, `add_crate_metadata`, `update_crate_categories` and 4 more"
+        },
+        {
+          "line": 319,
+          "path": "crates/db/src/database/operations.rs",
+          "text": "index: `add_crate_index`, `crate_indices`, `index_metadata_to_bytes`, `crate_index_model_to_index_metadata` and 1 more"
+        },
+        {
+          "line": 34,
+          "path": "crates/db/src/database/operations.rs",
+          "text": "dep: `DepInfo`, `dep_lookup_name`, `get_dep_info`"
+        },
+        {
+          "line": 148,
+          "path": "crates/db/src/database/operations.rs",
+          "text": "admin: `insert_admin_credentials`, `ensure_owner_or_admin`"
+        },
+        {
+          "line": 558,
+          "path": "crates/db/src/database/operations.rs",
+          "text": "etag: `compute_etag`, `update_etag`"
+        }
+      ],
+      "hunch": false,
+      "kind": "grab-bag",
+      "says": "694 lines, used by at least 3 files: 25 functions and classes in 13 groups that do not use each other",
+      "subject": "crates/db/src/database/operations.rs",
+      "weight": 13.0
+    },
+    {
+      "action": "Split it by what its parts are about; the lines above are a start.",
+      "exhibits": [
+        {
+          "line": 63,
+          "path": "crates/db/src/provider.rs",
+          "text": "crate: `CrateVisibility`, `CrateSort`, `CrateTagFilter`"
+        },
+        {
+          "line": 119,
+          "path": "crates/db/src/provider.rs",
+          "text": "toolchain: `ToolchainComponentInfo`, `ToolchainTargetInfo`, `ToolchainWithTargets`"
+        },
+        {
+          "line": 44,
+          "path": "crates/db/src/provider.rs",
+          "text": "cratesio: `CratesioVersionMeta`, `CachedCratesioVersion`"
+        }
+      ],
+      "hunch": false,
+      "kind": "grab-bag",
+      "says": "606 lines, used by at least 46 files: 12 functions and classes in 10 groups that do not use each other",
+      "subject": "crates/db/src/provider.rs",
+      "weight": 10.0
+    },
+    {
+      "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest.",
+      "exhibits": [
+        {
+          "line": 89,
+          "path": "crates/db/src/database/mod.rs",
+          "text": "business: `no_user_exists`, `insert_admin_credentials`, `get_user_model`, `UserNotFound`, `get_group_model` and 67 more"
+        },
+        {
+          "line": 76,
+          "path": "crates/db/src/database/mod.rs",
+          "text": "storage: `Database`, `in_transaction`, `commit`, `get_database_backend`, `sea_orm` and 8 more"
+        },
+        {
+          "line": 90,
+          "path": "crates/db/src/database/mod.rs",
+          "text": "security: `insert_admin_credentials`, `authenticate_user`, `get_user_by_oauth2_identity`, `has_oauth2_admin`, `create_oauth2_user` and 4 more"
+        },
+        {
+          "line": 216,
+          "path": "crates/db/src/database/mod.rs",
+          "text": "the network: `get_total_cached_downloads`, `increase_download_counter`, `increase_cached_download_counter`, `increase_download_counter_by`, `increase_cached_download_counter_by` and 14 more"
+        }
+      ],
+      "hunch": true,
+      "kind": "many-concerns",
+      "says": "947 lines, used by at least 20 files: speaks of the business and of storage, security, the network",
+      "subject": "crates/db/src/database/mod.rs",
+      "weight": 41.0
+    },
+    {
+      "action": "Move what deals with storage out of crates/kellnr/src/routes/, and hand this file the result.",
+      "exhibits": [
+        {
+          "line": 12,
+          "path": "crates/kellnr/src/routes/metrics_routes.rs",
+          "text": "business: `required_token`, `UNAUTHORIZED`, `token_cache`, `is_bearer_token`, `token` and 5 more"
+        },
+        {
+          "line": 32,
+          "path": "crates/kellnr/src/routes/metrics_routes.rs",
+          "text": "storage: `cache_counts`, `crate_storage`, `memory_cache_kellnr`, `cratesio_storage`, `memory_cache_cratesio` and 2 more"
+        }
+      ],
+      "hunch": true,
+      "kind": "leak",
+      "says": "deals with storage itself; names that say so were found in none of the 8 other business files in crates/kellnr/src/routes/",
+      "subject": "crates/kellnr/src/routes/metrics_routes.rs",
+      "weight": 7.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "color",
+        "theme",
+        "icon",
+        "rgb",
+        "surface"
+      ],
+      "across": [],
+      "files": [
+        "ui/eslint.config.js",
+        "ui/index.html",
+        "ui/src/App.vue",
+        "ui/src/common/apiError.ts",
+        "ui/src/common/auth.ts",
+        "ui/src/common/banner.ts",
+        "ui/src/common/crate.ts",
+        "ui/src/common/crateListQuery.ts",
+        "ui/src/common/debounce.ts",
+        "ui/src/common/dependents.ts",
+        "ui/src/common/format.ts",
+        "ui/src/common/loginForm.ts",
+        "ui/src/common/pageTitle.ts",
+        "ui/src/common/readme.ts",
+        "ui/src/common/registry.ts",
+        "ui/src/common/sanitize.ts",
+        "ui/src/common/settingsSections.ts",
+        "ui/src/common/ssoLogin.ts",
+        "ui/src/common/tokenSetup.ts",
+        "ui/src/common/url.ts",
+        "ui/src/common/userRole.ts",
+        "ui/src/components/About.vue",
+        "ui/src/components/AuthToken.vue",
+        "ui/src/components/Banner.vue",
+        "ui/src/components/ChangePassword.vue",
+        "ui/src/components/ConfigRef.vue",
+        "ui/src/components/ConfigRow.vue",
+        "ui/src/components/ConfigToolbar.vue",
+        "ui/src/components/CrateCard.vue",
+        "ui/src/components/CrateListCard.vue",
+        "ui/src/components/CrateSidebar.vue",
+        "ui/src/components/Dependency.vue",
+        "ui/src/components/DocBuildItemCard.vue",
+        "ui/src/components/DocQueueItemCard.vue",
+        "ui/src/components/Footer.vue",
+        "ui/src/components/GroupMgmt.vue",
+        "ui/src/components/Header.vue",
+        "ui/src/components/HeroStatCard.vue",
+        "ui/src/components/LoginButton.vue",
+        "ui/src/components/Readme.vue",
+        "ui/src/components/StartupConfig.vue",
+        "ui/src/components/ThemeToggle.vue",
+        "ui/src/components/ToolchainMgmt.vue",
+        "ui/src/components/UserMgmt.vue",
+        "ui/src/components/Version.vue",
+        "ui/src/components/common/CodeBlock.vue",
+        "ui/src/components/common/ConfirmDialog.vue",
+        "ui/src/components/common/EmptyState.vue",
+        "ui/src/components/common/FormSection.vue",
+        "ui/src/components/common/ListItem.vue",
+        "ui/src/components/common/NotificationSnackbar.vue",
+        "ui/src/components/common/PageHeader.vue",
+        "ui/src/components/common/SectionHeader.vue",
+        "ui/src/components/common/SubsectionHeader.vue",
+        "ui/src/components/common/index.ts",
+        "ui/src/components/crate/CrateAccessBadge.vue",
+        "ui/src/components/crate/CrateAdminTab.vue",
+        "ui/src/components/crate/CrateDependentsTab.vue",
+        "ui/src/components/crate/CrateInstall.vue",
+        "ui/src/components/crate/CrateSettingsTab.vue",
+        "ui/src/components/crate/CrateVersionsTab.vue",
+        "ui/src/components/toolchain/ToolchainList.vue",
+        "ui/src/components/toolchain/ToolchainUploadForm.vue",
+        "ui/src/components/toolchain/index.ts",
+        "ui/src/composables/index.ts",
+        "ui/src/composables/useApiRequest.ts",
+        "ui/src/composables/useConfirmDialog.ts",
+        "ui/src/composables/useCrudManager.ts",
+        "ui/src/composables/useNotification.ts",
+        "ui/src/composables/useRelativeTime.ts",
+        "ui/src/composables/useSearchShortcut.ts",
+        "ui/src/composables/useStatusMessage.ts",
+        "ui/src/main.ts",
+        "ui/src/remote-routes.ts",
+        "ui/src/router/index.ts",
+        "ui/src/services/api.ts",
+        "ui/src/services/crateService.ts",
+        "ui/src/services/groupService.ts",
+        "ui/src/services/index.ts",
+        "ui/src/services/settingsService.ts",
+        "ui/src/services/tokenService.ts",
+        "ui/src/services/toolchainService.ts",
+        "ui/src/services/userService.ts",
+        "ui/src/shims-vue.d.ts",
+        "ui/src/store/state.ts",
+        "ui/src/store/store.ts",
+        "ui/src/types/api.ts",
+        "ui/src/types/crate_data.ts",
+        "ui/src/types/crate_overview.ts",
+        "ui/src/types/doc_build.ts",
+        "ui/src/types/doc_queue_item.ts",
+        "ui/src/types/group.ts",
+        "ui/src/types/index.d.ts",
+        "ui/src/types/index.ts",
+        "ui/src/types/oauth2.ts",
+        "ui/src/types/owner.ts",
+        "ui/src/types/settings.ts",
+        "ui/src/types/statistics.ts",
+        "ui/src/types/token.ts",
+        "ui/src/types/toolchain.ts",
+        "ui/src/types/user.ts",
+        "ui/src/types/version_info.ts",
+        "ui/src/views/Crate.vue",
+        "ui/src/views/Crates.vue",
+        "ui/src/views/DocQueue.vue",
+        "ui/src/views/Landing.vue",
+        "ui/src/views/Login.vue",
+        "ui/src/views/PublishDocs.vue",
+        "ui/src/views/Settings.vue",
+        "ui/src/vite-env.d.ts",
+        "ui/vite.config.ts"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "ui",
+      "uses": []
+    },
+    {
+      "about": [
+        "user",
+        "order",
+        "transaction",
+        "download",
+        "admin"
+      ],
+      "across": [],
+      "files": [
+        "crates/db/src/auth_token.rs",
+        "crates/db/src/con_string.rs",
+        "crates/db/src/crate_meta.rs",
+        "crates/db/src/database/acl.rs",
+        "crates/db/src/database/auth_tokens.rs",
+        "crates/db/src/database/crates.rs",
+        "crates/db/src/database/cratesio_cache.rs",
+        "crates/db/src/database/docs.rs",
+        "crates/db/src/database/groups.rs",
+        "crates/db/src/database/metrics.rs",
+        "crates/db/src/database/mod.rs",
+        "crates/db/src/database/oauth2.rs",
+        "crates/db/src/database/operations.rs",
+        "crates/db/src/database/search.rs",
+        "crates/db/src/database/sessions.rs",
+        "crates/db/src/database/stats.rs",
+        "crates/db/src/database/toolchains.rs",
+        "crates/db/src/database/users.rs",
+        "crates/db/src/database/webhooks.rs",
+        "crates/db/src/doc_build.rs",
+        "crates/db/src/doc_queue_entry.rs",
+        "crates/db/src/download_counter.rs",
+        "crates/db/src/error.rs",
+        "crates/db/src/group.rs",
+        "crates/db/src/id.rs",
+        "crates/db/src/krate.rs",
+        "crates/db/src/lib.rs",
+        "crates/db/src/metrics_snapshot.rs",
+        "crates/db/src/password.rs",
+        "crates/db/src/provider.rs",
+        "crates/db/src/tables.rs",
+        "crates/db/src/toolchain_target_status.rs",
+        "crates/db/src/user.rs"
+      ],
+      "flat": false,
+      "inside": 0.3400000035762787,
+      "path": "crates/db/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/common/src"
+          },
+          "links": 56
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/db/migration/src"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/settings/src"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/db/entity/src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "clap",
+        "serde",
+        "toml",
+        "comptime",
+        "prov"
+      ],
+      "across": [],
+      "files": [
+        "crates/settings/src/banner.rs",
+        "crates/settings/src/cli.rs",
+        "crates/settings/src/compile_time_config.rs",
+        "crates/settings/src/config_source.rs",
+        "crates/settings/src/constants.rs",
+        "crates/settings/src/docs.rs",
+        "crates/settings/src/filter.rs",
+        "crates/settings/src/gcs.rs",
+        "crates/settings/src/leaf_labels.rs",
+        "crates/settings/src/lib.rs",
+        "crates/settings/src/local.rs",
+        "crates/settings/src/log.rs",
+        "crates/settings/src/metrics.rs",
+        "crates/settings/src/oauth2.rs",
+        "crates/settings/src/origin.rs",
+        "crates/settings/src/postgresql.rs",
+        "crates/settings/src/protocol.rs",
+        "crates/settings/src/proxy.rs",
+        "crates/settings/src/registry.rs",
+        "crates/settings/src/s3.rs",
+        "crates/settings/src/settings.rs",
+        "crates/settings/src/setup.rs",
+        "crates/settings/src/toolchain.rs",
+        "crates/settings/src/webhooks.rs"
+      ],
+      "flat": false,
+      "inside": 0.47999998927116394,
+      "path": "crates/settings/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/common/src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "category",
+        "serde",
+        "deserializer",
+        "homepage",
+        "author"
+      ],
+      "across": [],
+      "files": [
+        "crates/common/src/account_name.rs",
+        "crates/common/src/background_tasks.rs",
+        "crates/common/src/base_url.rs",
+        "crates/common/src/binary_body.rs",
+        "crates/common/src/cache_stats.rs",
+        "crates/common/src/canonical_name.rs",
+        "crates/common/src/crate_data.rs",
+        "crates/common/src/crate_dependents.rs",
+        "crates/common/src/crate_overview.rs",
+        "crates/common/src/cratesio_prefetch_msg.rs",
+        "crates/common/src/index_metadata.rs",
+        "crates/common/src/lib.rs",
+        "crates/common/src/license.rs",
+        "crates/common/src/name_or_description.rs",
+        "crates/common/src/original_name.rs",
+        "crates/common/src/plain_token.rs",
+        "crates/common/src/prefetch.rs",
+        "crates/common/src/publish_metadata.rs",
+        "crates/common/src/search_result.rs",
+        "crates/common/src/util.rs",
+        "crates/common/src/version.rs",
+        "crates/common/src/webhook.rs"
+      ],
+      "flat": false,
+      "inside": 0.05999999865889549,
+      "path": "crates/common/src",
+      "uses": []
+    },
+    {
+      "about": [
+        "migration",
+        "index",
+        "cascade",
+        "foreign",
+        "connection"
+      ],
+      "across": [],
+      "files": [
+        "crates/db/migration/src/iden.rs",
+        "crates/db/migration/src/lib.rs",
+        "crates/db/migration/src/m20260126_000001_v6_baseline.rs",
+        "crates/db/migration/src/m20260126_000002_v6_upgrade.rs",
+        "crates/db/migration/src/m20260128_000001_oauth2_identity.rs",
+        "crates/db/migration/src/m20260129_000001_database_improvements.rs",
+        "crates/db/migration/src/m20260130_000001_toolchain.rs",
+        "crates/db/migration/src/m20260406_000001_toolchain_component.rs",
+        "crates/db/migration/src/m20260903_000001_index_rust_version.rs",
+        "crates/db/migration/src/m20261024_000001_webhook_secret.rs",
+        "crates/db/migration/src/m20261024_000002_hash_session_tokens.rs",
+        "crates/db/migration/src/m20261025_000001_auth_token_dates.rs",
+        "crates/db/migration/src/m20261025_000002_crate_meta_size.rs",
+        "crates/db/migration/src/m20261025_000003_crate_meta_publisher.rs",
+        "crates/db/migration/src/m20261027_000001_crate_dependency.rs",
+        "crates/db/migration/src/m20261028_000001_cratesio_meta_license.rs",
+        "crates/db/migration/src/m20261030_000001_cratesio_last_updated.rs",
+        "crates/db/migration/src/m20261030_000002_unique_crate_tags.rs",
+        "crates/db/migration/src/m20261031_000001_canonical_crate_names.rs",
+        "crates/db/migration/src/m20261117_000001_doc_build.rs",
+        "crates/db/migration/src/main.rs"
+      ],
+      "flat": false,
+      "inside": 0.5600000023841858,
+      "path": "crates/db/migration/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/common/src"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/settings/src"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/storage"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "route",
+        "router",
+        "byte",
+        "download",
+        "health"
+      ],
+      "across": [],
+      "files": [
+        "crates/kellnr/src/config_printer.rs",
+        "crates/kellnr/src/main.rs",
+        "crates/kellnr/src/openapi.rs",
+        "crates/kellnr/src/routes/auth_routes.rs",
+        "crates/kellnr/src/routes/crate_access_routes.rs",
+        "crates/kellnr/src/routes/cratesio_api_routes.rs",
+        "crates/kellnr/src/routes/docs_routes.rs",
+        "crates/kellnr/src/routes/docs_static.rs",
+        "crates/kellnr/src/routes/group_routes.rs",
+        "crates/kellnr/src/routes/health_routes.rs",
+        "crates/kellnr/src/routes/kellnr_api_routes.rs",
+        "crates/kellnr/src/routes/metrics_routes.rs",
+        "crates/kellnr/src/routes/mod.rs",
+        "crates/kellnr/src/routes/oauth2_routes.rs",
+        "crates/kellnr/src/routes/toolchain_api_routes.rs",
+        "crates/kellnr/src/routes/ui_routes.rs",
+        "crates/kellnr/src/routes/user_routes.rs",
+        "crates/kellnr/src/routes/webhook_routes.rs"
+      ],
+      "flat": false,
+      "inside": 0.05000000074505806,
+      "path": "crates/kellnr/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/http/src"
+          },
+          "links": 34
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/common/src"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/storage"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/settings/src"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/db/src"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/index/src"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/registry/src"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/web-ui/src"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/filter/src"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/cratesio-sync/src"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/docs/src"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/webhooks/src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "storage",
+        "folder",
+        "stream",
+        "gcs",
+        "lint"
+      ],
+      "across": [],
+      "files": [
+        "crates/storage/Cargo.toml",
+        "crates/storage/fakegcs-testcontainer/Cargo.toml",
+        "crates/storage/fakegcs-testcontainer/src/lib.rs",
+        "crates/storage/rustfs-testcontainer/Cargo.toml",
+        "crates/storage/rustfs-testcontainer/src/lib.rs",
+        "crates/storage/src/cached_crate_storage.rs",
+        "crates/storage/src/cratesio_crate_storage.rs",
+        "crates/storage/src/docs_storage.rs",
+        "crates/storage/src/fs_storage.rs",
+        "crates/storage/src/gcs_storage.rs",
+        "crates/storage/src/kellnr_crate_storage.rs",
+        "crates/storage/src/lib.rs",
+        "crates/storage/src/object_storage.rs",
+        "crates/storage/src/s3_storage.rs",
+        "crates/storage/src/storage.rs",
+        "crates/storage/src/storage_error.rs",
+        "crates/storage/src/storage_key.rs",
+        "crates/storage/src/toolchain_storage.rs"
+      ],
+      "flat": false,
+      "inside": 0.30000001192092896,
+      "path": "crates/storage",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/common/src"
+          },
+          "links": 8
+        }
+      ]
+    },
+    {
+      "about": [
+        "token",
+        "user",
+        "tokio",
+        "throttle",
+        "unauthorized"
+      ],
+      "across": [],
+      "files": [
+        "crates/http/src/authz.rs",
+        "crates/http/src/error.rs",
+        "crates/http/src/identity.rs",
+        "crates/http/src/lib.rs",
+        "crates/http/src/login_throttle.rs",
+        "crates/http/src/metrics.rs",
+        "crates/http/src/middleware.rs",
+        "crates/http/src/password.rs",
+        "crates/http/src/state.rs",
+        "crates/http/src/token.rs",
+        "crates/http/src/token_cache.rs",
+        "crates/http/src/update_check.rs"
+      ],
+      "flat": false,
+      "inside": 0.12999999523162842,
+      "path": "crates/http/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/db/src"
+          },
+          "links": 16
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/common/src"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/storage"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/settings/src"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/filter/src"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/cratesio-sync/src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "crate",
+        "request",
+        "yank",
+        "page",
+        "yanked"
+      ],
+      "across": [],
+      "files": [
+        "crates/registry/src/crate_group.rs",
+        "crates/registry/src/crate_user.rs",
+        "crates/registry/src/crate_version.rs",
+        "crates/registry/src/cratesio_api.rs",
+        "crates/registry/src/kellnr_api.rs",
+        "crates/registry/src/lib.rs",
+        "crates/registry/src/pub_data.rs",
+        "crates/registry/src/pub_success.rs",
+        "crates/registry/src/registry_error.rs",
+        "crates/registry/src/search_params.rs",
+        "crates/registry/src/yank.rs",
+        "crates/registry/src/yank_success.rs"
+      ],
+      "flat": false,
+      "inside": 0.11999999731779099,
+      "path": "crates/registry/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/common/src"
+          },
+          "links": 20
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/storage"
+          },
+          "links": 15
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/http/src"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/db/src"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/settings/src"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/filter/src"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/cratesio-sync/src"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "path",
+        "tempdir",
+        "tempfile",
+        "file",
+        "response"
+      ],
+      "across": [],
+      "files": [
+        "crates/docs/src/api.rs",
+        "crates/docs/src/doc_archive.rs",
+        "crates/docs/src/doc_build_response.rs",
+        "crates/docs/src/doc_queue_response.rs",
+        "crates/docs/src/docs_error.rs",
+        "crates/docs/src/lib.rs",
+        "crates/docs/src/unpack.rs",
+        "crates/docs/src/upload.rs",
+        "crates/docs/src/upload_response.rs"
+      ],
+      "flat": false,
+      "inside": 0.2199999988079071,
+      "path": "crates/docs/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/common/src"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/storage"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/db/src"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/http/src"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/settings/src"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "utoipa",
+        "tokio",
+        "cookie",
+        "request",
+        "response"
+      ],
+      "across": [],
+      "files": [
+        "crates/web-ui/src/crate_access.rs",
+        "crates/web-ui/src/group.rs",
+        "crates/web-ui/src/lib.rs",
+        "crates/web-ui/src/oauth2.rs",
+        "crates/web-ui/src/pagination.rs",
+        "crates/web-ui/src/session.rs",
+        "crates/web-ui/src/ui.rs",
+        "crates/web-ui/src/user.rs",
+        "crates/web-ui/src/yank.rs"
+      ],
+      "flat": false,
+      "inside": 0.05000000074505806,
+      "path": "crates/web-ui/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/common/src"
+          },
+          "links": 20
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/http/src"
+          },
+          "links": 16
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/db/src"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/settings/src"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/storage"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/registry/src"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/docs/src"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/filter/src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "webhook",
+        "secret",
+        "url",
+        "response",
+        "delivery"
+      ],
+      "across": [],
+      "files": [
+        "crates/webhooks/src/client.rs",
+        "crates/webhooks/src/endpoints.rs",
+        "crates/webhooks/src/lib.rs",
+        "crates/webhooks/src/service.rs",
+        "crates/webhooks/src/signature.rs",
+        "crates/webhooks/src/target.rs",
+        "crates/webhooks/src/tests.rs",
+        "crates/webhooks/src/types.rs"
+      ],
+      "flat": false,
+      "inside": 0.36000001430511475,
+      "path": "crates/webhooks/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/common/src"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/db/src"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/http/src"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "exempt",
+        "pubtime",
+        "krate",
+        "hms",
+        "ymd"
+      ],
+      "across": [],
+      "files": [
+        "crates/filter/src/index.rs",
+        "crates/filter/src/known_licenses.rs",
+        "crates/filter/src/known_pubtimes.rs",
+        "crates/filter/src/lib.rs",
+        "crates/filter/src/license.rs",
+        "crates/filter/src/release_age.rs"
+      ],
+      "flat": false,
+      "inside": 0.14000000059604645,
+      "path": "crates/filter/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/common/src"
+          },
+          "links": 16
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/settings/src"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "orm",
+        "sea",
+        "toolchain",
+        "nonce",
+        "pkce"
+      ],
+      "across": [],
+      "files": [
+        "crates/db/entity/src/oauth2_identity.rs",
+        "crates/db/entity/src/oauth2_state.rs",
+        "crates/db/entity/src/toolchain.rs",
+        "crates/db/entity/src/toolchain_component.rs",
+        "crates/db/entity/src/toolchain_target.rs"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "crates/db/entity/src",
+      "uses": []
+    },
+    {
+      "about": [
+        "hostname",
+        "port",
+        "etag",
+        "prefetch",
+        "cookie"
+      ],
+      "across": [],
+      "files": [
+        "crates/index/src/config_json.rs",
+        "crates/index/src/cratesio_prefetch_api.rs",
+        "crates/index/src/kellnr_prefetch_api.rs",
+        "crates/index/src/lib.rs",
+        "crates/index/src/prefetch_response.rs"
+      ],
+      "flat": false,
+      "inside": 0.10999999940395355,
+      "path": "crates/index/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/common/src"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/db/src"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/http/src"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/settings/src"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/storage"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/filter/src"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/cratesio-sync/src"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "test",
+        "embedded",
+        "dependency",
+        "cargo",
+        "clippy"
+      ],
+      "across": [],
+      "files": [
+        "Cargo.toml",
+        "clippy.toml",
+        "flake.nix"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "",
+      "uses": []
+    },
+    {
+      "about": [
+        "lock",
+        "client",
+        "server",
+        "header",
+        "request"
+      ],
+      "across": [],
+      "files": [
+        "crates/cratesio-sync/src/cratesio_downloader.rs",
+        "crates/cratesio-sync/src/lib.rs",
+        "crates/cratesio-sync/src/tests.rs"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "crates/cratesio-sync/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/common/src"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/db/src"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/storage"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/filter/src"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/settings/src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "cargo",
+        "sleep",
+        "tempdir",
+        "tempfile",
+        "file"
+      ],
+      "across": [],
+      "files": [
+        "crates/docgen/src/build_process.rs",
+        "crates/docgen/src/doc_queue.rs",
+        "crates/docgen/src/lib.rs"
+      ],
+      "flat": false,
+      "inside": 0.05000000074505806,
+      "path": "crates/docgen/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/storage"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/docs/src"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/common/src"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/db/src"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/settings/src"
+          },
+          "links": 2
+        }
+      ]
+    }
+  ],
+  "files": 351,
+  "layers": [
+    {
+      "apart": [],
+      "path": "crates",
+      "rows": [
+        [
+          {
+            "about": [
+              "history",
+              "pid",
+              "os"
+            ],
+            "altitude": 16,
+            "files": 4,
+            "inside": 0.05000000074505806,
+            "path": "crates/docgen"
+          },
+          {
+            "about": [
+              "route",
+              "router",
+              "openapi"
+            ],
+            "altitude": 19,
+            "files": 19,
+            "inside": 0.05000000074505806,
+            "path": "crates/kellnr"
+          },
+          {
+            "about": [
+              "toolchain",
+              "manifest",
+              "channel"
+            ],
+            "altitude": 17,
+            "files": 2,
+            "inside": 0.0,
+            "path": "crates/toolchain"
+          }
+        ],
+        [
+          {
+            "about": [
+              "embedded",
+              "workspace",
+              "path"
+            ],
+            "altitude": 15,
+            "files": 2,
+            "inside": 0.0,
+            "path": "crates/embedded-resources"
+          },
+          {
+            "about": [
+              "prefetch",
+              "message",
+              "sender"
+            ],
+            "altitude": 17,
+            "files": 6,
+            "inside": 0.10999999940395355,
+            "path": "crates/index"
+          },
+          {
+            "about": [
+              "cookie",
+              "admin",
+              "sqlite"
+            ],
+            "altitude": 21,
+            "files": 10,
+            "inside": 0.05000000074505806,
+            "path": "crates/web-ui"
+          },
+          {
+            "about": [
+              "webhook",
+              "ip",
+              "secret"
+            ],
+            "altitude": 16,
+            "files": 9,
+            "inside": 0.36000001430511475,
+            "path": "crates/webhooks"
+          }
+        ],
+        [
+          {
+            "about": [
+              "document",
+              "upload",
+              "budget"
+            ],
+            "altitude": 17,
+            "files": 10,
+            "inside": 0.2199999988079071,
+            "path": "crates/docs"
+          },
+          {
+            "about": [
+              "claim",
+              "authentication",
+              "issuer"
+            ],
+            "altitude": 17,
+            "files": 3,
+            "inside": 0.17000000178813934,
+            "path": "crates/oauth2"
+          },
+          {
+            "about": [
+              "owner",
+              "download",
+              "cratedata"
+            ],
+            "altitude": 20,
+            "files": 13,
+            "inside": 0.11999999731779099,
+            "path": "crates/registry"
+          }
+        ],
+        [
+          {
+            "about": [
+              "token",
+              "throttle",
+              "user"
+            ],
+            "altitude": 21,
+            "files": 13,
+            "inside": 0.12999999523162842,
+            "path": "crates/http"
+          }
+        ],
+        [
+          {
+            "about": [
+              "fake",
+              "reqwest",
+              "retryable"
+            ],
+            "altitude": 17,
+            "files": 4,
+            "inside": 0.0,
+            "path": "crates/cratesio-sync"
+          }
+        ],
+        [
+          {
+            "about": [
+              "iden",
+              "crate",
+              "fk"
+            ],
+            "altitude": 21,
+            "files": 67,
+            "inside": 0.4000000059604645,
+            "path": "crates/db"
+          },
+          {
+            "about": [
+              "pubtime",
+              "exempt",
+              "verdict"
+            ],
+            "altitude": 27,
+            "files": 7,
+            "inside": 0.14000000059604645,
+            "path": "crates/filter"
+          }
+        ],
+        [
+          {
+            "about": [
+              "toml",
+              "prov",
+              "log"
+            ],
+            "altitude": 14,
+            "files": 25,
+            "inside": 0.47999998927116394,
+            "path": "crates/settings"
+          },
+          {
+            "about": [
+              "storage",
+              "cached",
+              "s3"
+            ],
+            "altitude": 15,
+            "files": 18,
+            "inside": 0.30000001192092896,
+            "path": "crates/storage"
+          }
+        ],
+        [
+          {
+            "about": [
+              "dep",
+              "outdated",
+              "account"
+            ],
+            "altitude": 16,
+            "files": 23,
+            "inside": 0.05999999865889549,
+            "path": "crates/common"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "ui/src",
+      "rows": [
+        [
+          {
+            "about": [
+              "path",
+              "authentication",
+              "router"
+            ],
+            "altitude": 21,
+            "files": 1,
+            "inside": 0.0,
+            "path": "ui/src/router"
+          }
+        ],
+        [
+          {
+            "about": [
+              "tab",
+              "card",
+              "nav"
+            ],
+            "altitude": 19,
+            "files": 7,
+            "inside": 0.0,
+            "path": "ui/src/views"
+          }
+        ],
+        [
+          {
+            "about": [
+              "icon",
+              "font",
+              "flex"
+            ],
+            "altitude": 20,
+            "files": 43,
+            "inside": 0.25,
+            "path": "ui/src/components"
+          }
+        ],
+        [
+          {
+            "about": [
+              "message",
+              "dialog",
+              "composable"
+            ],
+            "altitude": 19,
+            "files": 8,
+            "inside": 0.23999999463558197,
+            "path": "ui/src/composables"
+          },
+          {
+            "about": [
+              "logged",
+              "user",
+              "admin"
+            ],
+            "altitude": 36,
+            "files": 2,
+            "inside": 0.0,
+            "path": "ui/src/store"
+          }
+        ],
+        [
+          {
+            "about": [
+              "banner",
+              "url",
+              "dismissed"
+            ],
+            "altitude": 24,
+            "files": 18,
+            "inside": 0.019999999552965164,
+            "path": "ui/src/common"
+          },
+          {
+            "about": [
+              "api",
+              "group",
+              "axios"
+            ],
+            "altitude": 28,
+            "files": 8,
+            "inside": 0.11999999731779099,
+            "path": "ui/src/services"
+          }
+        ],
+        [
+          {
+            "about": [
+              "bucket",
+              "download",
+              "cratesio"
+            ],
+            "altitude": 30,
+            "files": 16,
+            "inside": 0.1899999976158142,
+            "path": "ui/src/types"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "crates/db/db-testcontainer"
+      ],
+      "path": "crates/db",
+      "rows": [
+        [
+          {
+            "about": [
+              "sqlite",
+              "admin",
+              "directory"
+            ],
+            "altitude": 16,
+            "files": 3,
+            "inside": 0.0,
+            "path": "crates/db/test-db"
+          }
+        ],
+        [
+          {
+            "about": [
+              "user",
+              "krate",
+              "cratesio"
+            ],
+            "altitude": 23,
+            "files": 33,
+            "inside": 0.3400000035762787,
+            "path": "crates/db/src"
+          }
+        ],
+        [
+          {
+            "about": [
+              "orm",
+              "sea",
+              "toolchain"
+            ],
+            "altitude": 22,
+            "files": 6,
+            "inside": 0.0,
+            "path": "crates/db/entity"
+          },
+          {
+            "about": [
+              "iden",
+              "migration",
+              "index"
+            ],
+            "altitude": 14,
+            "files": 22,
+            "inside": 0.5600000023841858,
+            "path": "crates/db/migration"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "ui/src/components",
+      "rows": [
+        [
+          {
+            "about": [
+              "crate",
+              "group",
+              "user"
+            ],
+            "altitude": 21,
+            "files": 6,
+            "inside": 0.0,
+            "path": "ui/src/components/crate"
+          },
+          {
+            "about": [
+              "toolchain",
+              "upload",
+              "form"
+            ],
+            "altitude": 18,
+            "files": 3,
+            "inside": 0.15000000596046448,
+            "path": "ui/src/components/toolchain"
+          }
+        ],
+        [
+          {
+            "about": [
+              "header",
+              "ui",
+              "theme"
+            ],
+            "altitude": 16,
+            "files": 10,
+            "inside": 0.1899999976158142,
+            "path": "ui/src/components/common"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 1115,
+  "name": "kellnr",
+  "schema": "lexis.audit/1"
+}

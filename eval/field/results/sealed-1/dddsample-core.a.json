@@ -1,0 +1,624 @@
+{
+  "claims": [
+    {
+      "action": "Consider src/main/java/se/citerus/dddsample/domain/model/handling/HandlingEvent.java, src/main/java/se/citerus/dddsample/domain/model/handling/HandlingHistory.java for src/main/java/se/citerus/dddsample/domain/model/cargo/: nothing in src/main/java/se/citerus/dddsample/domain/model/cargo/ would use src/main/java/se/citerus/dddsample/domain/model/handling/ any more. Tried on the links only.",
+      "exhibits": [
+        {
+          "line": 6,
+          "path": "src/main/java/se/citerus/dddsample/domain/model/cargo/Delivery.java",
+          "text": "uses `HandlingEvent`, `Type` of src/main/java/se/citerus/dddsample/domain/model/handling/HandlingEvent.java, as do 2 other files of src/main/java/se/citerus/dddsample/domain/model/cargo/"
+        },
+        {
+          "line": 4,
+          "path": "src/main/java/se/citerus/dddsample/domain/model/cargo/Cargo.java",
+          "text": "uses `HandlingHistory` of src/main/java/se/citerus/dddsample/domain/model/handling/HandlingHistory.java, as does 1 other file of src/main/java/se/citerus/dddsample/domain/model/cargo/"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 7 links from src/main/java/se/citerus/dddsample/domain/model/handling/ to src/main/java/se/citerus/dddsample/domain/model/cargo/, 5 back",
+      "subject": "src/main/java/se/citerus/dddsample/domain/model/cargo/ and src/main/java/se/citerus/dddsample/domain/model/handling/",
+      "weight": 5.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "location",
+        "carrier",
+        "departure",
+        "enumerated",
+        "voyage"
+      ],
+      "files": [
+        "src/main/java/se/citerus/dddsample/domain/model/cargo/Cargo.java",
+        "src/main/java/se/citerus/dddsample/domain/model/cargo/CargoFactory.java",
+        "src/main/java/se/citerus/dddsample/domain/model/cargo/CargoRepository.java",
+        "src/main/java/se/citerus/dddsample/domain/model/cargo/Delivery.java",
+        "src/main/java/se/citerus/dddsample/domain/model/cargo/HandlingActivity.java",
+        "src/main/java/se/citerus/dddsample/domain/model/cargo/Itinerary.java",
+        "src/main/java/se/citerus/dddsample/domain/model/cargo/Leg.java",
+        "src/main/java/se/citerus/dddsample/domain/model/cargo/RouteSpecification.java",
+        "src/main/java/se/citerus/dddsample/domain/model/cargo/RoutingStatus.java",
+        "src/main/java/se/citerus/dddsample/domain/model/cargo/TrackingId.java",
+        "src/main/java/se/citerus/dddsample/domain/model/cargo/TransportStatus.java",
+        "src/main/java/se/citerus/dddsample/domain/model/cargo/package.html",
+        "src/main/java/se/citerus/dddsample/domain/model/handling/CannotCreateHandlingEventException.java",
+        "src/main/java/se/citerus/dddsample/domain/model/handling/HandlingEvent.java",
+        "src/main/java/se/citerus/dddsample/domain/model/handling/HandlingEventFactory.java",
+        "src/main/java/se/citerus/dddsample/domain/model/handling/HandlingEventRepository.java",
+        "src/main/java/se/citerus/dddsample/domain/model/handling/HandlingHistory.java",
+        "src/main/java/se/citerus/dddsample/domain/model/handling/UnknownCargoException.java",
+        "src/main/java/se/citerus/dddsample/domain/model/handling/UnknownLocationException.java",
+        "src/main/java/se/citerus/dddsample/domain/model/handling/UnknownVoyageException.java",
+        "src/main/java/se/citerus/dddsample/domain/model/handling/package.html",
+        "src/main/java/se/citerus/dddsample/domain/model/location/Location.java",
+        "src/main/java/se/citerus/dddsample/domain/model/location/LocationRepository.java",
+        "src/main/java/se/citerus/dddsample/domain/model/location/UnLocode.java",
+        "src/main/java/se/citerus/dddsample/domain/model/location/package.html",
+        "src/main/java/se/citerus/dddsample/domain/model/package.html",
+        "src/main/java/se/citerus/dddsample/domain/model/voyage/CarrierMovement.java",
+        "src/main/java/se/citerus/dddsample/domain/model/voyage/Schedule.java",
+        "src/main/java/se/citerus/dddsample/domain/model/voyage/Voyage.java",
+        "src/main/java/se/citerus/dddsample/domain/model/voyage/VoyageNumber.java",
+        "src/main/java/se/citerus/dddsample/domain/model/voyage/VoyageRepository.java",
+        "src/main/java/se/citerus/dddsample/domain/model/voyage/package.html"
+      ],
+      "flat": false,
+      "inside": 0.3400000035762787,
+      "path": "src/main/java/se/citerus/dddsample/domain/model",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/main/java/se/citerus/dddsample/domain/shared"
+          },
+          "links": 19
+        }
+      ]
+    },
+    {
+      "about": [
+        "leg",
+        "assembler",
+        "route",
+        "routing",
+        "facade"
+      ],
+      "files": [
+        "src/main/java/se/citerus/dddsample/interfaces/booking/facade/BookingServiceFacade.java",
+        "src/main/java/se/citerus/dddsample/interfaces/booking/facade/dto/CargoRoutingDTO.java",
+        "src/main/java/se/citerus/dddsample/interfaces/booking/facade/dto/LegDTO.java",
+        "src/main/java/se/citerus/dddsample/interfaces/booking/facade/dto/LocationDTO.java",
+        "src/main/java/se/citerus/dddsample/interfaces/booking/facade/dto/RouteCandidateDTO.java",
+        "src/main/java/se/citerus/dddsample/interfaces/booking/facade/dto/package.html",
+        "src/main/java/se/citerus/dddsample/interfaces/booking/facade/internal/BookingServiceFacadeImpl.java",
+        "src/main/java/se/citerus/dddsample/interfaces/booking/facade/internal/assembler/CargoRoutingDTOAssembler.java",
+        "src/main/java/se/citerus/dddsample/interfaces/booking/facade/internal/assembler/ItineraryCandidateDTOAssembler.java",
+        "src/main/java/se/citerus/dddsample/interfaces/booking/facade/internal/assembler/LocationDTOAssembler.java",
+        "src/main/java/se/citerus/dddsample/interfaces/booking/facade/internal/assembler/package.html",
+        "src/main/java/se/citerus/dddsample/interfaces/booking/facade/internal/package.html",
+        "src/main/java/se/citerus/dddsample/interfaces/booking/facade/package.html",
+        "src/main/java/se/citerus/dddsample/interfaces/booking/web/CargoAdminController.java",
+        "src/main/java/se/citerus/dddsample/interfaces/booking/web/RegistrationCommand.java",
+        "src/main/java/se/citerus/dddsample/interfaces/booking/web/RouteAssignmentCommand.java",
+        "src/main/java/se/citerus/dddsample/interfaces/booking/web/package.html"
+      ],
+      "flat": false,
+      "inside": 0.5,
+      "path": "src/main/java/se/citerus/dddsample/interfaces/booking",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/main/java/se/citerus/dddsample/domain/model"
+          },
+          "links": 20
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/main/java/se/citerus/dddsample/application"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "cargo",
+        "arrived",
+        "locode",
+        "inspection",
+        "booking"
+      ],
+      "files": [
+        "src/main/java/se/citerus/dddsample/application/ApplicationEvents.java",
+        "src/main/java/se/citerus/dddsample/application/BookingService.java",
+        "src/main/java/se/citerus/dddsample/application/CargoInspectionService.java",
+        "src/main/java/se/citerus/dddsample/application/HandlingEventService.java",
+        "src/main/java/se/citerus/dddsample/application/impl/BookingServiceImpl.java",
+        "src/main/java/se/citerus/dddsample/application/impl/CargoInspectionServiceImpl.java",
+        "src/main/java/se/citerus/dddsample/application/impl/HandlingEventServiceImpl.java",
+        "src/main/java/se/citerus/dddsample/application/impl/package.html",
+        "src/main/java/se/citerus/dddsample/application/package.html",
+        "src/main/java/se/citerus/dddsample/application/util/DateUtils.java",
+        "src/main/java/se/citerus/dddsample/application/util/package.html"
+      ],
+      "flat": false,
+      "inside": 0.10000000149011612,
+      "path": "src/main/java/se/citerus/dddsample/application",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/main/java/se/citerus/dddsample/domain/model"
+          },
+          "links": 26
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/main/java/se/citerus/dddsample/interfaces/handling"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "administration",
+        "caption",
+        "tbody",
+        "cargo",
+        "document"
+      ],
+      "files": [
+        "src/main/resources/application.yml",
+        "src/main/resources/static/index.html",
+        "src/main/resources/static/js/bootstrap-datepicker.js",
+        "src/main/resources/static/js/jquery-2.1.4.js",
+        "src/main/resources/templates/admin/list.html",
+        "src/main/resources/templates/admin/pickNewDestination.html",
+        "src/main/resources/templates/admin/registrationForm.html",
+        "src/main/resources/templates/admin/selectItinerary.html",
+        "src/main/resources/templates/admin/show.html",
+        "src/main/resources/templates/adminDecorator.html",
+        "src/main/resources/templates/track.html"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "src/main/resources",
+      "uses": []
+    },
+    {
+      "about": [
+        "transit",
+        "pathfinder",
+        "path",
+        "shortest",
+        "api"
+      ],
+      "files": [
+        "src/main/java/com/pathfinder/api/GraphTraversalService.java",
+        "src/main/java/com/pathfinder/api/TransitEdge.java",
+        "src/main/java/com/pathfinder/api/TransitPath.java",
+        "src/main/java/com/pathfinder/api/package.html",
+        "src/main/java/com/pathfinder/config/PathfinderApplicationContext.java",
+        "src/main/java/com/pathfinder/internal/GraphDAO.java",
+        "src/main/java/com/pathfinder/internal/GraphDAOStub.java",
+        "src/main/java/com/pathfinder/internal/GraphTraversalServiceImpl.java",
+        "src/main/java/com/pathfinder/internal/package.html",
+        "src/main/java/com/pathfinder/package.html"
+      ],
+      "flat": false,
+      "inside": 0.6899999976158142,
+      "path": "src/main/java/com",
+      "uses": []
+    },
+    {
+      "about": [],
+      "files": [
+        "src/main/java/se/citerus/dddsample/domain/shared/AbstractSpecification.java",
+        "src/main/java/se/citerus/dddsample/domain/shared/AndSpecification.java",
+        "src/main/java/se/citerus/dddsample/domain/shared/DomainEntity.java",
+        "src/main/java/se/citerus/dddsample/domain/shared/DomainEvent.java",
+        "src/main/java/se/citerus/dddsample/domain/shared/NotSpecification.java",
+        "src/main/java/se/citerus/dddsample/domain/shared/OrSpecification.java",
+        "src/main/java/se/citerus/dddsample/domain/shared/Specification.java",
+        "src/main/java/se/citerus/dddsample/domain/shared/ValueObject.java",
+        "src/main/java/se/citerus/dddsample/domain/shared/package.html"
+      ],
+      "flat": false,
+      "inside": 0.3400000035762787,
+      "path": "src/main/java/se/citerus/dddsample/domain/shared",
+      "uses": []
+    },
+    {
+      "about": [
+        "completion",
+        "locode",
+        "file",
+        "upload",
+        "voyage"
+      ],
+      "files": [
+        "src/main/java/se/citerus/dddsample/interfaces/handling/HandlingEventRegistrationAttempt.java",
+        "src/main/java/se/citerus/dddsample/interfaces/handling/HandlingReportParser.java",
+        "src/main/java/se/citerus/dddsample/interfaces/handling/file/UploadDirectoryScanner.java",
+        "src/main/java/se/citerus/dddsample/interfaces/handling/file/package.html",
+        "src/main/java/se/citerus/dddsample/interfaces/handling/package.html",
+        "src/main/java/se/citerus/dddsample/interfaces/handling/ws/HandlingReport.java",
+        "src/main/java/se/citerus/dddsample/interfaces/handling/ws/HandlingReportService.java",
+        "src/main/java/se/citerus/dddsample/interfaces/handling/ws/HandlingReportServiceImpl.java",
+        "src/main/java/se/citerus/dddsample/interfaces/handling/ws/package.html"
+      ],
+      "flat": false,
+      "inside": 0.3100000023841858,
+      "path": "src/main/java/se/citerus/dddsample/interfaces/handling",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/main/java/se/citerus/dddsample/domain/model"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/main/java/se/citerus/dddsample/application"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "completion",
+        "message",
+        "activity",
+        "misdirected",
+        "location"
+      ],
+      "files": [
+        "src/main/java/se/citerus/dddsample/interfaces/tracking/CargoTrackingController.java",
+        "src/main/java/se/citerus/dddsample/interfaces/tracking/CargoTrackingViewAdapter.java",
+        "src/main/java/se/citerus/dddsample/interfaces/tracking/TrackCommand.java",
+        "src/main/java/se/citerus/dddsample/interfaces/tracking/TrackCommandValidator.java",
+        "src/main/java/se/citerus/dddsample/interfaces/tracking/package.html",
+        "src/main/java/se/citerus/dddsample/interfaces/tracking/ws/CargoTrackingDTO.java",
+        "src/main/java/se/citerus/dddsample/interfaces/tracking/ws/CargoTrackingDTOConverter.java",
+        "src/main/java/se/citerus/dddsample/interfaces/tracking/ws/CargoTrackingRestService.java",
+        "src/main/java/se/citerus/dddsample/interfaces/tracking/ws/HandlingEventDTO.java"
+      ],
+      "flat": false,
+      "inside": 0.27000001072883606,
+      "path": "src/main/java/se/citerus/dddsample/interfaces/tracking",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/main/java/se/citerus/dddsample/domain/model"
+          },
+          "links": 20
+        }
+      ]
+    },
+    {
+      "about": [
+        "message",
+        "logger",
+        "jms",
+        "messaging",
+        "inspection"
+      ],
+      "files": [
+        "src/main/java/se/citerus/dddsample/infrastructure/messaging/jms/CargoHandledConsumer.java",
+        "src/main/java/se/citerus/dddsample/infrastructure/messaging/jms/HandlingEventRegistrationAttemptConsumer.java",
+        "src/main/java/se/citerus/dddsample/infrastructure/messaging/jms/InfrastructureMessagingJmsConfig.java",
+        "src/main/java/se/citerus/dddsample/infrastructure/messaging/jms/JmsApplicationEventsImpl.java",
+        "src/main/java/se/citerus/dddsample/infrastructure/messaging/jms/SimpleLoggingConsumer.java",
+        "src/main/java/se/citerus/dddsample/infrastructure/messaging/jms/package.html"
+      ],
+      "flat": false,
+      "inside": 0.25,
+      "path": "src/main/java/se/citerus/dddsample/infrastructure/messaging",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/main/java/se/citerus/dddsample/application"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/main/java/se/citerus/dddsample/domain/model"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/main/java/se/citerus/dddsample/interfaces/handling"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "jpa",
+        "spliterator",
+        "stream",
+        "hibernate",
+        "infrastructure"
+      ],
+      "files": [
+        "src/main/java/se/citerus/dddsample/infrastructure/persistence/jpa/CargoRepositoryJPA.java",
+        "src/main/java/se/citerus/dddsample/infrastructure/persistence/jpa/HandlingEventRepositoryJPA.java",
+        "src/main/java/se/citerus/dddsample/infrastructure/persistence/jpa/LocationRepositoryJPA.java",
+        "src/main/java/se/citerus/dddsample/infrastructure/persistence/jpa/VoyageRepositoryJPA.java",
+        "src/main/java/se/citerus/dddsample/infrastructure/persistence/jpa/package.html"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "src/main/java/se/citerus/dddsample/infrastructure/persistence",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/main/java/se/citerus/dddsample/domain/model"
+          },
+          "links": 13
+        }
+      ]
+    },
+    {
+      "about": [
+        "dalla",
+        "hangzhou",
+        "helsinki",
+        "hongkong",
+        "newyork"
+      ],
+      "files": [
+        "src/main/java/se/citerus/dddsample/infrastructure/sampledata/SampleDataGenerator.java",
+        "src/main/java/se/citerus/dddsample/infrastructure/sampledata/SampleLocations.java",
+        "src/main/java/se/citerus/dddsample/infrastructure/sampledata/SampleVoyages.java"
+      ],
+      "flat": false,
+      "inside": 0.20999999344348907,
+      "path": "src/main/java/se/citerus/dddsample/infrastructure/sampledata",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/main/java/se/citerus/dddsample/domain/model"
+          },
+          "links": 10
+        }
+      ]
+    }
+  ],
+  "files": 131,
+  "layers": [
+    {
+      "apart": [],
+      "path": "src/main/java/se/citerus/dddsample",
+      "rows": [
+        [
+          {
+            "about": [
+              "autowired",
+              "bean",
+              "routing"
+            ],
+            "altitude": 24,
+            "files": 1,
+            "inside": 0.0,
+            "path": "src/main/java/se/citerus/dddsample/config"
+          }
+        ],
+        [
+          {
+            "about": [
+              "jms",
+              "jpa",
+              "connection"
+            ],
+            "altitude": 24,
+            "files": 16,
+            "inside": 0.12999999523162842,
+            "path": "src/main/java/se/citerus/dddsample/infrastructure"
+          }
+        ],
+        [
+          {
+            "about": [
+              "facade",
+              "request",
+              "file"
+            ],
+            "altitude": 32,
+            "files": 36,
+            "inside": 0.4000000059604645,
+            "path": "src/main/java/se/citerus/dddsample/interfaces"
+          }
+        ],
+        [
+          {
+            "about": [
+              "cargo",
+              "transactional",
+              "logger"
+            ],
+            "altitude": 17,
+            "files": 11,
+            "inside": 0.10000000149011612,
+            "path": "src/main/java/se/citerus/dddsample/application"
+          }
+        ],
+        [
+          {
+            "about": [
+              "location",
+              "itinerary",
+              "carrier"
+            ],
+            "altitude": 37,
+            "files": 44,
+            "inside": 0.46000000834465027,
+            "path": "src/main/java/se/citerus/dddsample/domain"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "src/main/java/se/citerus/dddsample/domain",
+      "rows": [
+        [
+          {
+            "about": [
+              "routing",
+              "route",
+              "citerus"
+            ],
+            "altitude": 11,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src/main/java/se/citerus/dddsample/domain/service"
+          }
+        ],
+        [
+          {
+            "about": [
+              "location",
+              "voyage",
+              "leg"
+            ],
+            "altitude": 38,
+            "files": 32,
+            "inside": 0.3400000035762787,
+            "path": "src/main/java/se/citerus/dddsample/domain/model"
+          }
+        ],
+        [
+          {
+            "about": [],
+            "altitude": 0,
+            "files": 9,
+            "inside": 0.3400000035762787,
+            "path": "src/main/java/se/citerus/dddsample/domain/shared"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "src/main/java/se/citerus/dddsample/domain/model",
+      "rows": [
+        [
+          {
+            "about": [
+              "completion",
+              "cargo",
+              "history"
+            ],
+            "altitude": 27,
+            "files": 9,
+            "inside": 0.18000000715255737,
+            "path": "src/main/java/se/citerus/dddsample/domain/model/handling"
+          }
+        ],
+        [
+          {
+            "about": [
+              "leg",
+              "itinerary",
+              "route"
+            ],
+            "altitude": 38,
+            "files": 12,
+            "inside": 0.18000000715255737,
+            "path": "src/main/java/se/citerus/dddsample/domain/model/cargo"
+          }
+        ],
+        [
+          {
+            "about": [
+              "carrier",
+              "voyage",
+              "departure"
+            ],
+            "altitude": 66,
+            "files": 6,
+            "inside": 0.14000000059604645,
+            "path": "src/main/java/se/citerus/dddsample/domain/model/voyage"
+          }
+        ],
+        [
+          {
+            "about": [
+              "location",
+              "locode",
+              "unlocode"
+            ],
+            "altitude": 4,
+            "files": 4,
+            "inside": 0.05999999865889549,
+            "path": "src/main/java/se/citerus/dddsample/domain/model/location"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "src/main/java/com/pathfinder",
+      "rows": [
+        [
+          {
+            "about": [
+              "pathfinder"
+            ],
+            "altitude": 67,
+            "files": 1,
+            "inside": 0.0,
+            "path": "src/main/java/com/pathfinder/config"
+          }
+        ],
+        [
+          {
+            "about": [
+              "vertex",
+              "chrono",
+              "unit"
+            ],
+            "altitude": 40,
+            "files": 4,
+            "inside": 0.25,
+            "path": "src/main/java/com/pathfinder/internal"
+          }
+        ],
+        [
+          {
+            "about": [
+              "transit",
+              "api",
+              "java"
+            ],
+            "altitude": 47,
+            "files": 4,
+            "inside": 0.20000000298023224,
+            "path": "src/main/java/com/pathfinder/api"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 328,
+  "name": "dddsample-core",
+  "schema": "lexis.audit/1"
+}

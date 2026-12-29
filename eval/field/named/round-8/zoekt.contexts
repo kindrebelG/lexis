@@ -1,0 +1,7 @@
+query language: Parsing, representing, simplifying and serialising search queries.
+index building: Turning documents into shards: symbol extraction, file categories, the shard format writer, delta state, merging and tombstones.
+search and ranking: Loading shards, evaluating queries against them, ranking and truncating results, and scheduling searches across many shards.
+repository ingestion: Reading git repositories, directories and archives and feeding their files to the index builder.
+code host mirroring and index server: Discovering and cloning repositories from code hosts and periodically reindexing them.
+Sourcegraph index server: The Sourcegraph-driven indexing service: job queue, per-repository locking, cleanup, merging and ownership.
+web and API serving: The web UI, JSON and gRPC search endpoints and their process.

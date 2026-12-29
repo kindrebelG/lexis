@@ -1,0 +1,96 @@
+1	reversed	src/config/mod.rs
+2	reversed	src/http/transport_tests/streaming.rs
+3	reversed	vdev/src/utils/deprecation.rs
+4	reversed	src/internal_events/lua.rs
+5	reversed	lib/vector-core/src/event/array.rs
+6	reversed	lib/vector-core/src/config/mod.rs
+7	tangle	lib/	src/	lib/loki-logproto/src/lib.rs	lib/vector-buffers/src/variants/disk_v2/backed_archive.rs	lib/vector-buffers/src/variants/disk_v2/ser.rs	lib/vector-core/src/event/log_event.rs	lib/vector-core/src/fanout.rs	lib/vector-http/src/connector.rs	lib/vector-http/src/lib.rs	lib/vector-lib/src/lib.rs
+8	tangle	src/internal_events/	src/sinks/	src/internal_events/file.rs	src/internal_events/splunk_hec.rs
+9	tangle	src/config/	src/sinks/	src/config/sink.rs	src/config/sink_validated.rs	src/config/unit_test/unit_test_components.rs
+10	tangle	src/template/	src/sinks/	src/template/configurable.rs	src/template/confinement.rs	src/template/unconfined.rs
+11	tangle	src/aws/	src/sinks/	src/aws/http_client.rs	src/aws/mod.rs	src/aws/region.rs
+12	tangle	src/internal_events/	src/sources/	src/internal_events/apache_metrics.rs	src/internal_events/aws_kinesis_firehose.rs	src/internal_events/aws_sqs.rs	src/internal_events/file.rs	src/internal_events/fluent.rs	src/internal_events/kubernetes_events.rs	src/internal_events/nginx_metrics.rs	src/internal_events/prometheus.rs	src/internal_events/splunk_hec.rs
+13	tangle	src/test_util/	src/sinks/	src/test_util/metrics.rs	src/test_util/mock/sinks/backpressure.rs	src/test_util/mock/sinks/basic.rs	src/test_util/mock/sinks/completion.rs	src/test_util/mock/sinks/error.rs	src/test_util/mock/sinks/oneshot.rs	src/test_util/mock/sinks/panic.rs
+14	tangle	src/config/	src/test_util/	src/config/compiler.rs	src/config/graph.rs	src/config/watcher.rs
+15	tangle	src/config/	src/topology/	src/config/mod.rs	src/config/unit_test/mod.rs
+16	tangle	src/config/	src/enrichment_tables/	src/config/builder.rs	src/config/enrichment_table.rs
+17	tangle	src/config/	src/providers/	src/config/builder.rs	src/config/provider.rs
+18	tangle	src/sinks/util/	src/sinks/vector/	src/sinks/util/socket_bytes_sink.rs	src/sinks/util/tcp.rs	src/sinks/util/unix.rs
+19	tangle	src/sinks/	src/sources/	src/sinks/prometheus/collector.rs	src/sinks/prometheus/remote_write/tests.rs	src/sinks/splunk_hec/common/acknowledgements.rs	src/sinks/statsd/encoder.rs	src/sinks/util/adaptive_concurrency/tests.rs
+20	tangle	src/config/	src/secrets/	src/config/builder.rs	src/config/loading/secret.rs	src/config/mod.rs
+21	tangle	lib/vector-buffers/src/topology/	lib/vector-buffers/src/variants/	lib/vector-buffers/src/topology/builder.rs	lib/vector-buffers/src/topology/channel/receiver.rs	lib/vector-buffers/src/topology/channel/sender.rs
+22	tangle	lib/vector-core/src/event/	lib/vector-core/src/schema/	lib/vector-core/src/event/metadata.rs	lib/vector-core/src/event/vrl_target.rs
+23	tangle	lib/vector-core/src/event/	lib/vector-core/src/metrics/	lib/vector-core/src/event/arbitrary_impl.rs	lib/vector-core/src/event/lua/metric.rs	lib/vector-core/src/event/metric/arbitrary.rs	lib/vector-core/src/event/metric/value.rs	lib/vector-core/src/event/proto.rs	lib/vector-core/src/event/vrl_target.rs
+24	tangle	src/transforms/	src/sinks/	src/transforms/exclusive_route/config.rs	src/transforms/incremental_to_absolute.rs	src/transforms/sample/transform.rs
+25	tangle	lib/vector-core/src/schema/	lib/vector-core/src/config/	lib/vector-core/src/schema/definition.rs	lib/vector-core/src/schema/requirement.rs
+26	leak	src/http.rs
+27	leak	src/kafka.rs
+28	leak	src/lib.rs
+29	leak	src/sinks/aws_s3/config.rs
+30	leak	src/sinks/mod.rs
+31	leak	src/sinks/postgres/config.rs
+32	leak	src/sinks/postgres/service.rs
+33	leak	src/sinks/util/http.rs
+34	leak	src/internal_events/aws_sqs.rs
+35	leak	src/internal_events/mod.rs
+36	leak	src/sources/aws_s3/mod.rs
+37	leak	src/sources/aws_s3/sqs.rs
+38	leak	src/sources/aws_sqs/source.rs
+39	leak	src/sources/kafka.rs
+40	leak	src/sources/mod.rs
+41	leak	src/sources/postgresql_metrics.rs
+42	leak	src/transforms/mod.rs
+43	leak	src/transforms/throttle/transform.rs
+44	leak	vdev/src/utils/features.rs
+45	leak	src/sinks/http/config.rs
+46	leak	src/sinks/aws/sns/config.rs
+47	leak	src/sinks/aws/sqs/config.rs
+48	leak	lib/file-source-common/src/checkpointer.rs
+49	leak	src/secrets/mod.rs
+50	leak	src/sinks/prometheus/remote_write/config.rs
+51	leak	src/common/s3.rs
+52	leak	src/common/sqs.rs
+53	leak	src/sinks/greptimedb/metrics/service.rs
+54	copied-directory	website/assets/client	website/assets/js
+55	copied-directory	src/sinks/object_storage	src/sinks/s3_common
+56	copied-type	src/sources/dnstap/tcp.rs	src/sources/socket/tcp.rs	src/sources/statsd/mod.rs
+57	copied-type	src/sinks/pulsar/config.rs	src/sources/pulsar.rs
+58	copied-type	src/sources/redis/channel.rs	src/sources/redis/list.rs
+59	copied-type	vdev/src/commands/check/fmt.rs	vdev/src/commands/fmt.rs
+60	unrelated	src/test_util/mod.rs	src/test_util/mod.rs	src/test_util/mod.rs	src/test_util/mod.rs	src/test_util/mod.rs
+61	unrelated	src/test_util/metrics.rs	src/test_util/metrics.rs	src/test_util/metrics.rs	src/test_util/metrics.rs
+62	copied-type	src/sinks/http/config.rs	src/sources/util/http/method.rs
+63	copied-type	src/sinks/gcs_common/config.rs	src/sinks/object_storage/config.rs
+64	copied-type	src/sources/dnstap/tcp.rs	src/sources/util/framestream.rs
+65	copied-type	lib/opentelemetry-proto/src/typed_trace/convert/decode.rs	lib/vector-core/src/event/typed_trace/datadog.rs
+66	copied-type	src/sinks/pulsar/config.rs	src/sources/pulsar.rs
+67	copied-type	lib/codecs/src/decoding/format/protobuf.rs	lib/codecs/src/encoding/format/protobuf.rs
+68	copied-type	lib/codecs/src/ready_frames.rs	src/topology/ready_arrays.rs
+69	copied-type	src/sinks/pulsar/config.rs	src/sources/pulsar.rs
+70	copied-type	lib/codecs/src/decoding/format/otlp.rs	src/sources/opentelemetry/config.rs
+71	copied-type	src/sinks/prometheus/remote_write/sink.rs	src/sinks/vector/sink.rs
+72	copied-type	lib/vector-core/src/event/array.rs	lib/vector-tap/src/controller.rs
+73	copied-type	src/sources/dnstap/mod.rs	src/sources/util/framestream.rs
+74	copied-type	src/sinks/gcp/cloud_storage.rs	src/sinks/gcs_common/service.rs
+75	copied-type	src/sinks/aws_kinesis/firehose/config.rs	src/sinks/aws_kinesis/streams/config.rs
+76	copied-type	src/sources/socket/mod.rs	src/sources/statsd/mod.rs
+77	copied-type	src/sinks/prometheus/remote_write/config.rs	src/sinks/util/http.rs
+78	copied-type	lib/codecs/src/decoding/framing/varint_length_delimited.rs	lib/codecs/src/encoding/framing/varint_length_delimited.rs
+79	copied-type	src/common/websocket.rs	src/sinks/util/tcp.rs
+80	copied-type	src/sinks/util/http.rs	src/sources/util/http_client.rs
+81	copied-type	src/sinks/gcp_chronicle_unstructured/unstructured.rs	src/sinks/loki/service.rs
+82	copied-type	lib/vector-config-common/src/constants.rs	vdev/src/utils/features.rs
+83	copied-type	src/sinks/datadog/traces/sink.rs	src/sources/datadog_agent/traces/handler.rs
+84	copied-type	src/sinks/pulsar/config.rs	src/sinks/util/buffer/compression.rs
+85	copied-type	src/sinks/elasticsearch/mod.rs	src/sinks/prometheus/mod.rs
+86	copied-type	src/sinks/greptimedb/logs/config.rs	src/sinks/greptimedb/metrics/config.rs
+87	copied-type	src/sinks/datadog/metrics/config.rs	src/sinks/datadog/traces/config.rs
+88	copied-type	lib/vector-config-common/src/attributes.rs	lib/vector-config-macros/src/ast/mod.rs
+89	copied-type	src/sinks/util/adaptive_concurrency/tests.rs	src/test_util/stats.rs
+90	copied-type	lib/codecs/src/decoding/framing/mod.rs	lib/codecs/src/encoding/framing/mod.rs
+91	copied-type	src/sinks/postgres/config.rs	src/sinks/vector/config.rs
+92	copied-type	src/sinks/axiom/config.rs	src/sinks/http/config.rs
+93	copied-type	src/sinks/aws/config.rs	src/sinks/aws_kinesis/config.rs
+94	copied-type	lib/vector-http/src/connector.rs	src/sources/util/grpc/mod.rs
+95	copied-type	lib/vector-config-common/src/schema/mod.rs	lib/vendored/datadog-agent-metrics-v3/src/interner.rs
+96	copied-type	src/sinks/databricks_zerobus/sink.rs	src/sinks/elasticsearch/config.rs

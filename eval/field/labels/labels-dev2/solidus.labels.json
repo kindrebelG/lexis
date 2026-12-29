@@ -1,0 +1,27 @@
+[
+ {
+  "id": 0,
+  "label": "false",
+  "note": "core/ does not really depend back on sample/ or storefront/ and only guards Backend/Api config loads (core/lib/spree/core.rb:51-52; install_generator.rb:228 is a rake string), so '81 links out, both ways with 4 directories' is not so, though others do use Order."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "A Rails engine's app/ and lib/ are meant to use each other; app takes utilities such as LocalizedNumber (core/app/models/spree/price.rb:46) and lib names app classes as configurable defaults (core/lib/spree/app_configuration.rb:423)."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "Ordinary engine layout: app uses MenuItem (admin/app/components/solidus_admin/layout/navigation/component.rb:11) while engine.rb:70 in lib reaches BaseComponent."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "Intentional replacement: legacy_promotions/README.md:13 says it is deprecated and removed in Solidus 5.0."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "Real fork (core/app/models/spree/distributed_amounts_handler.rb:4 vs promotions copy), but the core one serves only the deprecated legacy calculator (legacy_promotions/app/models/spree/calculator/distributed_amount.rb:17)."
+ }
+]

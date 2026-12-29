@@ -1,0 +1,329 @@
+{
+ "repo": "netbox",
+ "summary": "NetBox is a Django network source-of-truth (DCIM, IPAM, circuits, virtualization, VPN, wireless) with a web UI, REST and GraphQL APIs and a plugin system. Code is organised as Django apps, each split by technical role (models, filtersets, forms, tables, views, api, graphql). netbox/netbox is the framework (base models, generic views, filtersets, registry) and utilities is a helper library, with domain apps building on both. The dependency direction is not held: the framework and utilities import extras, core, users and tenancy, and those import the framework back. extras is a documented catch-all for cross-cutting features and also knows DCIM and virtualization. The most intricate domain logic is cable path tracing and the denormalised site/location caching inside dcim.",
+ "layers": [
+  [
+   "netbox/dcim/",
+   "netbox/ipam/",
+   "netbox/circuits/",
+   "netbox/virtualization/",
+   "netbox/vpn/",
+   "netbox/wireless/",
+   "netbox/tenancy/"
+  ],
+  [
+   "netbox/extras/",
+   "netbox/core/",
+   "netbox/users/",
+   "netbox/account/"
+  ],
+  [
+   "netbox/netbox/"
+  ],
+  [
+   "netbox/utilities/"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "dcim",
+   "paths": [
+    "netbox/dcim/"
+   ],
+   "about": "physical infrastructure: sites, racks, devices, components, modules, cabling, power",
+   "basis": "directory"
+  },
+  {
+   "name": "ipam",
+   "paths": [
+    "netbox/ipam/"
+   ],
+   "about": "prefixes, addresses, VLANs, VRFs, ASNs, services",
+   "basis": "directory"
+  },
+  {
+   "name": "circuits",
+   "paths": [
+    "netbox/circuits/"
+   ],
+   "about": "providers, circuits, virtual circuits",
+   "basis": "directory"
+  },
+  {
+   "name": "virtualization",
+   "paths": [
+    "netbox/virtualization/"
+   ],
+   "about": "clusters, virtual machines, VM interfaces and disks",
+   "basis": "directory"
+  },
+  {
+   "name": "vpn",
+   "paths": [
+    "netbox/vpn/"
+   ],
+   "about": "tunnels, IPsec/IKE, L2VPN",
+   "basis": "directory"
+  },
+  {
+   "name": "wireless",
+   "paths": [
+    "netbox/wireless/"
+   ],
+   "about": "wireless LANs and links",
+   "basis": "directory"
+  },
+  {
+   "name": "tenancy",
+   "paths": [
+    "netbox/tenancy/"
+   ],
+   "about": "tenants and contacts",
+   "basis": "directory"
+  },
+  {
+   "name": "extras",
+   "paths": [
+    "netbox/extras/"
+   ],
+   "about": "custom fields, tags, event rules, webhooks, scripts, config contexts and templates, notifications",
+   "basis": "directory"
+  },
+  {
+   "name": "core",
+   "paths": [
+    "netbox/core/"
+   ],
+   "about": "data sources and sync, jobs, change logging, object types, config revisions",
+   "basis": "directory"
+  },
+  {
+   "name": "users",
+   "paths": [
+    "netbox/users/"
+   ],
+   "about": "users, groups, permissions, tokens",
+   "basis": "directory"
+  },
+  {
+   "name": "account",
+   "paths": [
+    "netbox/account/"
+   ],
+   "about": "the signed-in user profile and preferences",
+   "basis": "directory"
+  }
+ ],
+ "shared": [
+  "netbox/netbox/",
+  "netbox/utilities/"
+ ],
+ "findings": [
+  {
+   "kind": "tangle",
+   "where": [
+    "netbox/netbox/models/features.py",
+    "netbox/netbox/views/generic/",
+    "netbox/extras/",
+    "netbox/core/"
+   ],
+   "says": "The framework package and the extras/core apps depend on each other heavily: model feature mixins, forms, filtersets and generic views import extras and core concretes, often through function-local imports, while those apps are built from the framework's bases. Feature implementations should register with the framework or move beneath it.",
+   "evidence": [
+    "netbox/netbox/models/features.py:14 imports core.choices, :16-19 extras",
+    "netbox/netbox/models/features.py:251 function-local import of extras.models.CustomField",
+    "netbox/netbox/filtersets.py:17 imports CustomField and SavedFilter",
+    "netbox/netbox/views/generic/bulk_views.py:23 imports core.models, after which extras.models follows at :26",
+    "netbox/netbox/forms/mixins.py:6 imports extras.models"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "netbox/netbox/views/generic/feature_views.py",
+    "netbox/netbox/models/features.py"
+   ],
+   "says": "Generic framework code reaches into the tenancy domain app for contacts views and querying; the contacts feature should live in tenancy and plug into the framework.",
+   "evidence": [
+    "netbox/netbox/views/generic/feature_views.py:16 from tenancy.filtersets",
+    "netbox/netbox/views/generic/feature_views.py:19 from tenancy.tables",
+    "netbox/netbox/views/generic/feature_views.py:279 class ObjectContactsView",
+    "netbox/netbox/models/features.py:443 from tenancy.models import ContactAssignment"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "netbox/utilities/",
+    "netbox/netbox/"
+   ],
+   "says": "utilities is meant as a shared library but imports the framework, and also core, extras, users and dcim, while the framework imports utilities everywhere. Request, view, template-tag and API helpers that know the application should move into netbox/netbox.",
+   "evidence": [
+    "netbox/utilities/views.py:16 imports netbox.api.authentication",
+    "netbox/utilities/api.py:25 imports netbox.api.exceptions, :24 extras.constants",
+    "netbox/utilities/templatetags/buttons.py:7 imports core.models, :8 extras.models",
+    "netbox/utilities/conversion.py:5 imports dcim.choices",
+    "netbox/utilities/forms/bulk_import.py:11 imports netbox.forms.mixins"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "netbox/dcim/models/cables.py",
+    "netbox/dcim/utils.py",
+    "netbox/dcim/signals.py"
+   ],
+   "says": "cables.py holds both the cable and termination models and the CablePath tracing engine, with the rest of the path logic spread over dcim/utils.py and signal handlers. A dedicated cabling/tracing module would give it a clear boundary.",
+   "evidence": [
+    "netbox/dcim/models/cables.py:96 class Cable",
+    "netbox/dcim/models/cables.py:846 class CablePath",
+    "netbox/dcim/models/cables.py:986 from_origin, a tracing routine of about 300 lines",
+    "netbox/dcim/utils.py:164 create_cablepaths, :364 rebuild_paths",
+    "netbox/dcim/signals.py:256 update_connected_endpoints drives retracing"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "netbox/dcim/views.py",
+    "netbox/dcim/filtersets.py",
+    "netbox/dcim/forms/",
+    "netbox/dcim/"
+   ],
+   "says": "dcim is several subdomains (sites and racks, device types, devices and components, modules, cabling, power, cooling). Models are already split that way, but views, filtersets and forms remain single multi-thousand-line files.",
+   "evidence": [
+    "netbox/dcim/views.py:80 DeviceComponentsView, in a 6044-line file",
+    "netbox/dcim/views.py:3821 CoolingIntakeView",
+    "netbox/dcim/views.py:5030 CableListView",
+    "netbox/dcim/filtersets.py:114 RegionFilterSet, in a 3500-line file with 64 classes"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "netbox/extras/"
+   ],
+   "says": "extras bundles unrelated subsystems: custom fields, event rules and webhooks, a script execution engine, config contexts and templates, notifications, dashboards, journaling and tags. It is documented as a catch-all, but scripts, events and config rendering are separable.",
+   "evidence": [
+    "AGENTS.md:137 'extras is a catch-all for cross-cutting features'",
+    "netbox/extras/models/models.py:66 EventRule, :210 Webhook, :969 JournalEntry",
+    "netbox/extras/jobs.py:48 RenderConfigContextJob, :207 CustomFieldDataJob, :263 ScriptJob",
+    "netbox/extras/models/configs.py:77 class ConfigContext"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "netbox/extras/models/configs.py",
+    "netbox/extras/signals.py",
+    "netbox/extras/querysets.py",
+    "netbox/extras/cache.py",
+    "netbox/extras/constants.py"
+   ],
+   "says": "Config context lives in the cross-cutting app yet hard-codes Device and VirtualMachine scoping across dcim, virtualization and tenancy, including which of their fields invalidate its cache. It is really a feature of the infrastructure domain, or needs those models to register their dimensions.",
+   "evidence": [
+    "netbox/extras/models/configs.py:109 FKs to dcim.Region and onwards to virtualization.Cluster",
+    "netbox/extras/models/configs.py:233 imports Device and VirtualMachine",
+    "netbox/extras/constants.py:220 CC_FIELDS_BY_MODEL",
+    "netbox/extras/signals.py:346 upstream handlers list Site, Location, Cluster, Tenant",
+    "netbox/extras/jobs.py:11 imports dcim.models.Device"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "netbox/core/signals.py"
+   ],
+   "says": "core/signals.py is one module doing change logging, event queueing, deletion protection rules, metrics, data-source auto-sync and config activation; change logging and event capture in particular are a core service that deserves its own module.",
+   "evidence": [
+    "netbox/core/signals.py:108 handle_changed_object",
+    "netbox/core/signals.py:192 handle_deleted_object also runs PROTECTION_RULES validators",
+    "netbox/core/signals.py:326 enqueue_sync_job",
+    "netbox/core/signals.py:408 update_config",
+    "netbox/core/signals.py:21 imports extras.events"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "netbox/core/signals.py",
+    "netbox/extras/events.py",
+    "netbox/extras/signals.py",
+    "netbox/netbox/event_rules.py",
+    "netbox/netbox/events.py",
+    "netbox/core/events.py",
+    "netbox/netbox/context_managers.py"
+   ],
+   "says": "The event pipeline is spread over three packages: constants in core, the type registry in netbox, capture in core/signals, queueing and rule processing in extras, job and notification triggers in extras/signals, and flushing from a netbox context manager.",
+   "evidence": [
+    "netbox/core/events.py:12 event name constants",
+    "netbox/netbox/events.py:42 class EventType",
+    "netbox/core/signals.py:21 calls extras.events.enqueue_event",
+    "netbox/extras/events.py:167 process_event_rules",
+    "netbox/extras/signals.py:438 process_job_start_event_rules",
+    "netbox/netbox/context_managers.py:4 imports flush_events from extras"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "netbox/dcim/models/mixins.py",
+    "netbox/dcim/signals.py",
+    "netbox/virtualization/signals.py",
+    "netbox/dcim/models/cables.py"
+   ],
+   "says": "Keeping denormalised region/site/location values correct is spread over model mixins, per-app signal handlers and database triggers, so a change to the location hierarchy has to be followed through several places.",
+   "evidence": [
+    "netbox/dcim/models/mixins.py:122 CachedScopeMixin.cache_related_objects",
+    "netbox/dcim/models/cables.py:811 CableTermination.cache_related_objects",
+    "netbox/dcim/signals.py:157 handle_location_site_change, whose docstring relies on database triggers",
+    "netbox/virtualization/signals.py:22 update_virtualmachine_site"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  }
+ ],
+ "fine": [
+  {
+   "where": "netbox/<app>/ filtersets, forms, tables, serializers and graphql types repeating each model's fields",
+   "why": "A deliberate, documented per-surface convention; each serves a different interface."
+  },
+  {
+   "where": "netbox/dcim/ and netbox/ipam/ mutual imports",
+   "why": "Interfaces carry VLANs, VRFs and addresses while IPAM objects scope to sites and assign to interfaces; the domain is bidirectional."
+  },
+  {
+   "where": "netbox/netbox/data_backends.py and netbox/core/data_backends.py",
+   "why": "Not a copy: the first is the abstract plugin-facing interface, the second the local, git and S3 implementations."
+  },
+  {
+   "where": "netbox/netbox/graphql/schema.py importing every app's schema",
+   "why": "It is the composition root."
+  },
+  {
+   "where": "netbox/netbox/event_rules.py and netbox/extras/event_rules.py",
+   "why": "A clean registry in the framework with concrete webhook, script and notification actions registered by extras."
+  },
+  {
+   "where": "netbox/virtualization/ reusing dcim BaseInterface",
+   "why": "VM and device interfaces share real behaviour through an abstract model; one-way reuse."
+  }
+ ]
+}

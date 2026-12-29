@@ -1,0 +1,67 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "app/Models/User.php:535 calls the action from a framework verification-email override, so the back edge is ordinary hook wiring."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "app/Enums/AccountImportSourceEnum.php:27-28 reads format-version constants out of two reader actions, so the enum depends on the action layer for data that belongs lower."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "app/Helpers/StructureWriter.php:122, PossessionTagNames.php:64 and TestimonialPhotoWriter.php:34 run write actions from 'helpers', a real two-way layering."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "app/Actions/ExportContactVCard.php:15 and ExportGroupVCard.php:15-16 import vCard builders from app/Http/Dav, so domain actions depend on the HTTP layer."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "app/Contracts/FilterCriterion.php:12-13 and HasEmailType.php:12 merely name enum types in interface signatures."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "app/Enums/CalendarSystemEnum.php:32-40 is a deliberate enum-to-implementation factory."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "Jobs running actions (app/Jobs/DeliverDueNotifications.php:53,75) while actions dispatch jobs is the intended design."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "Models calling utility classes (app/Models/Account.php:642, Contact.php:293) is ordinary use of a helpers directory."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "app/Models/User.php:547 is the standard Laravel sendPasswordResetNotification override."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "Enums map to model types and constants by design (app/Enums/TrashItemKindEnum.php:137-147, DefaultPageEnum.php:59)."
+ },
+ {
+  "id": 10,
+  "label": "true-idle",
+  "note": "Web and API controllers differ by design in response format over shared actions (app/Http/Controllers/Api/Admin/AgentFeedbackNoteController.php vs App/Admin)."
+ },
+ {
+  "id": 11,
+  "label": "true-idle",
+  "note": "Admin and user download actions are a few intentionally separate lines differing in lookup (App/Admin/SupportAttachmentController.php:21 vs App/Support/SupportAttachmentController.php:19)."
+ },
+ {
+  "id": 12,
+  "label": "true-idle",
+  "note": "The only difference is the admin-only linked_by field (app/Http/Resources/Admin/SupportIssueLinkResource.php), a deliberate audience split."
+ }
+]

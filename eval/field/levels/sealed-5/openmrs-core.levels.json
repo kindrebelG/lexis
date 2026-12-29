@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic event listener registry and dispatch (line 130)."
+ },
+ {
+  "id": 1,
+  "level": 0,
+  "mixes": false,
+  "why": "Interface for a localized message source (line 17)."
+ },
+ {
+  "id": 2,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic scheduled task interface (line 18)."
+ },
+ {
+  "id": 3,
+  "level": 0,
+  "mixes": false,
+  "why": "Module AOP advice point that instantiates classes (line 52)."
+ },
+ {
+  "id": 4,
+  "level": 3,
+  "mixes": true,
+  "why": "beforeCreateEncounter and loadVisitType (lines 60-144) assign visits while parsing a global property string and managing a cached map."
+ },
+ {
+  "id": 5,
+  "level": 0,
+  "mixes": false,
+  "why": "Authorization exception class (line 32)."
+ },
+ {
+  "id": 6,
+  "level": 0,
+  "mixes": false,
+  "why": "Spring type filter for profile annotations (line 32)."
+ },
+ {
+  "id": 7,
+  "level": 0,
+  "mixes": false,
+  "why": "Annotation that disables handlers on a collection field (line 38)."
+ },
+ {
+  "id": 8,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic Hibernate DAO base class (line 24)."
+ },
+ {
+  "id": 9,
+  "level": 3,
+  "mixes": false,
+  "why": "ConceptReferenceRange models age and criteria-based clinical ranges with priority (line 99), plus persistence annotations."
+ },
+ {
+  "id": 10,
+  "level": 0,
+  "mixes": false,
+  "why": "URL authorization rules and path expansion for servlets (line 125)."
+ },
+ {
+  "id": 11,
+  "level": 3,
+  "mixes": false,
+  "why": "validate (lines 68-105) checks patient gender and preferred identifier rules."
+ },
+ {
+  "id": 12,
+  "level": 0,
+  "mixes": false,
+  "why": "Bridges Spring Security authentication and the legacy user context (line 70)."
+ },
+ {
+  "id": 13,
+  "level": 1,
+  "mixes": false,
+  "why": "MessageServiceImpl sends and templates notification messages to users and roles (line 95), generic messaging."
+ },
+ {
+  "id": 14,
+  "level": 1,
+  "mixes": false,
+  "why": "Helpers that load, configure and save custom datatypes and handlers by class name (line 54)."
+ },
+ {
+  "id": 15,
+  "level": 3,
+  "mixes": false,
+  "why": "ProviderRole is the clinical provider role entity with JPA id mapping (line 32)."
+ },
+ {
+  "id": 16,
+  "level": 2,
+  "mixes": false,
+  "why": "OrderGroupAttributeType is an order-group extension type that is mostly JPA id boilerplate (line 32)."
+ },
+ {
+  "id": 17,
+  "level": 1,
+  "mixes": true,
+  "why": "restoreLocale and storeLocale (lines 51-227) handle admin and system locale with raw JDBC, mostly machine."
+ },
+ {
+  "id": 18,
+  "level": 0,
+  "mixes": false,
+  "why": "Loads message property bundles from the classpath (line 52)."
+ },
+ {
+  "id": 19,
+  "level": 3,
+  "mixes": false,
+  "why": "Validates that a concept state conversion has concept, workflow and state (line 53)."
+ }
+]

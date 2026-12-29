@@ -1,0 +1,437 @@
+{
+ "repo": "documenso",
+ "summary": "An open-source document signing platform: an npm/Turborepo monorepo with a React Router + Hono app (apps/remix), a tRPC API (packages/trpc, also the public v2 REST), a deprecated ts-rest v1 API (packages/api), core logic in packages/lib (server-only, client-only, universal), plus prisma, ui, email, auth, signing and a separately licensed packages/ee. The documented direction is app -> api/trpc -> lib -> prisma/email/signing. The real module boundaries are the feature folders repeated in lib/server-only and trpc/server (envelope, template, recipient/field, organisation, team, webhooks and so on). Lower packages reach upward in several places (lib into ui, trpc and remix), and lib and ee depend on each other. Business rules for sending, creating from templates and signing fields are repeated between sibling use cases and partly live in route handlers. The older editor and the v1 signing path still run beside the envelope-based ones.",
+ "layers": [
+  [
+   "apps/remix",
+   "packages/trpc",
+   "packages/lib/server-only",
+   "packages/prisma"
+  ],
+  [
+   "apps/remix",
+   "packages/api",
+   "packages/lib/server-only"
+  ],
+  [
+   "apps/remix",
+   "packages/ui",
+   "packages/lib/universal"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "envelopes and documents",
+   "paths": [
+    "packages/lib/server-only/document/",
+    "packages/lib/server-only/envelope/",
+    "packages/lib/server-only/envelope-item/",
+    "packages/lib/server-only/envelope-attachment/",
+    "packages/lib/server-only/envelope-content/",
+    "packages/lib/server-only/document-data/",
+    "packages/lib/server-only/document-meta/",
+    "packages/lib/server-only/folder/",
+    "packages/lib/server-only/share/",
+    "packages/trpc/server/document-router/",
+    "packages/trpc/server/envelope-router/",
+    "packages/trpc/server/folder-router/"
+   ],
+   "about": "Document/envelope lifecycle: create, edit, send, cancel, delete, folders, sharing",
+   "basis": "directory"
+  },
+  {
+   "name": "templates and direct links",
+   "paths": [
+    "packages/lib/server-only/template/",
+    "packages/trpc/server/template-router/"
+   ],
+   "about": "Templates, direct-template links, creating documents from them",
+   "basis": "directory"
+  },
+  {
+   "name": "recipients, fields and recipient signing",
+   "paths": [
+    "packages/lib/server-only/recipient/",
+    "packages/lib/server-only/field/",
+    "packages/lib/server-only/signature-level/",
+    "packages/lib/server-only/external-2fa/",
+    "packages/trpc/server/recipient-router/",
+    "packages/trpc/server/field-router/",
+    "packages/lib/advanced-fields-validation/"
+   ],
+   "about": "Recipients, field placement, validation, signing a field, signing order",
+   "basis": "my own reading"
+  },
+  {
+   "name": "PDF rendering and sealing",
+   "paths": [
+    "packages/lib/server-only/pdf/",
+    "packages/lib/server-only/htmltopdf/",
+    "packages/lib/server-only/konva/",
+    "packages/lib/server-only/cert/",
+    "packages/lib/server-only/document-conversion/",
+    "packages/signing/",
+    "packages/lib/universal/field-renderer/",
+    "packages/lib/universal/content-renderer/",
+    "packages/lib/universal/konva/",
+    "packages/lib/server-only/data-content/"
+   ],
+   "about": "Burning fields and content into PDFs, certificates, audit-log PDFs, cryptographic signing",
+   "basis": "my own reading"
+  },
+  {
+   "name": "remote (CSC/TSP) signing",
+   "paths": [
+    "packages/ee/server-only/signing/"
+   ],
+   "about": "Qualified signatures through a trust service provider",
+   "basis": "directory"
+  },
+  {
+   "name": "organisations and teams",
+   "paths": [
+    "packages/lib/server-only/organisation/",
+    "packages/lib/server-only/team/",
+    "packages/trpc/server/organisation-router/",
+    "packages/trpc/server/team-router/",
+    "packages/trpc/server/enterprise-router/",
+    "packages/ee/server-only/lib/"
+   ],
+   "about": "Organisations, teams, members, settings, analytics, email domains, SSO linking",
+   "basis": "my own reading"
+  },
+  {
+   "name": "identity and access",
+   "paths": [
+    "packages/auth/",
+    "packages/lib/server-only/auth/",
+    "packages/lib/server-only/user/",
+    "packages/lib/server-only/2fa/",
+    "packages/lib/server-only/profile/",
+    "packages/lib/server-only/captcha/",
+    "packages/trpc/server/auth-router/",
+    "packages/trpc/server/profile-router/"
+   ],
+   "about": "Login, passkeys, 2FA, user accounts and public profiles",
+   "basis": "my own reading"
+  },
+  {
+   "name": "billing and limits",
+   "paths": [
+    "packages/ee/server-only/stripe/",
+    "packages/ee/server-only/limits/",
+    "packages/lib/server-only/stripe/",
+    "packages/lib/server-only/subscription/",
+    "packages/lib/server-only/license/"
+   ],
+   "about": "Stripe subscriptions, claims, plan limits, instance licence",
+   "basis": "my own reading"
+  },
+  {
+   "name": "administration and moderation",
+   "paths": [
+    "packages/ee/server-only/admin-rules/",
+    "packages/lib/server-only/admin/",
+    "packages/lib/server-only/site-settings/",
+    "packages/lib/server-only/telemetry/",
+    "packages/trpc/server/admin-router/"
+   ],
+   "about": "Instance admin, admin rules, site settings",
+   "basis": "my own reading"
+  },
+  {
+   "name": "public API, tokens and webhooks",
+   "paths": [
+    "packages/api/",
+    "packages/lib/server-only/webhooks/",
+    "packages/lib/server-only/public-api/",
+    "packages/trpc/server/webhook-router/",
+    "packages/trpc/server/api-token-router/"
+   ],
+   "about": "v1 REST, API tokens, outgoing webhooks",
+   "basis": "directory"
+  },
+  {
+   "name": "embedding",
+   "paths": [
+    "packages/lib/server-only/embedding/",
+    "packages/lib/server-only/embedding-presign/",
+    "packages/trpc/server/embedding-router/",
+    "apps/remix/app/components/embed/",
+    "apps/remix/app/routes/embed+/"
+   ],
+   "about": "Embedded authoring and signing",
+   "basis": "directory"
+  },
+  {
+   "name": "email",
+   "paths": [
+    "packages/email/",
+    "packages/lib/jobs/definitions/emails/",
+    "packages/lib/server-only/email/",
+    "packages/lib/server-only/branding/"
+   ],
+   "about": "Templates, transports, notification jobs, branding",
+   "basis": "my own reading"
+  },
+  {
+   "name": "web application",
+   "paths": [
+    "apps/remix/app/components/general/",
+    "apps/remix/app/components/dialogs/",
+    "apps/remix/app/components/forms/",
+    "apps/remix/app/components/tables/",
+    "apps/remix/app/routes/_authenticated+/",
+    "apps/remix/app/routes/_recipient+/",
+    "apps/remix/app/routes/_unauthenticated+/",
+    "apps/remix/app/routes/_profile+/",
+    "apps/remix/server/"
+   ],
+   "about": "The React UI and the Hono server that mounts the APIs",
+   "basis": "documented"
+  },
+  {
+   "name": "public stats API",
+   "paths": [
+    "apps/openpage-api/"
+   ],
+   "about": "Public analytics endpoints",
+   "basis": "documented"
+  }
+ ],
+ "shared": [
+  "packages/prisma/",
+  "packages/ui/",
+  "packages/lib/utils/",
+  "packages/lib/types/",
+  "packages/lib/constants/",
+  "packages/lib/errors/",
+  "packages/lib/client-only/",
+  "packages/lib/universal/upload/",
+  "packages/lib/jobs/client/",
+  "packages/trpc/client/",
+  "packages/trpc/react/",
+  "packages/tailwind-config/",
+  "packages/tsconfig/"
+ ],
+ "findings": [
+  {
+   "kind": "scattered",
+   "where": [
+    "packages/lib/server-only/template/create-document-from-direct-template.ts",
+    "packages/lib/server-only/document/send-document.ts"
+   ],
+   "says": "The direct-template flow creates a document already PENDING, so it re-implements sendDocument's preconditions by hand ('mirrors the check' comments) and then calls sendDocument with errors swallowed. A new send rule must be added in both places or direct links bypass it; extract one send-eligibility policy.",
+   "evidence": [
+    "packages/lib/server-only/template/create-document-from-direct-template.ts:192 'Mirrors the check in sendDocument' (disabled user)",
+    "packages/lib/server-only/template/create-document-from-direct-template.ts:240 'Mirrors the checks in sendDocument' (content images and limits)",
+    "packages/lib/server-only/template/create-document-from-direct-template.ts:323 'mirrors the check in sendDocument' (recipient limit)",
+    "packages/lib/server-only/document/send-document.ts:184 the original recipient-limit check",
+    "packages/lib/server-only/template/create-document-from-direct-template.ts:1087 calls sendDocument afterwards"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "packages/trpc/server/envelope-router/sign-envelope-field.ts",
+    "packages/lib/server-only/field/sign-field-with-token.ts"
+   ],
+   "says": "Signing a field is two separate implementations, one per envelope version: the v2 one is a whole use case (lookups, state guards, auth, transaction, audit log) written inside the tRPC route, the v1 one lives in lib. Shared guards (deleted, pending, expired, already signed, audit entry) are maintained twice.",
+   "evidence": [
+    "packages/trpc/server/envelope-router/sign-envelope-field.ts:141 prisma.$transaction inside the route handler",
+    "packages/trpc/server/envelope-router/sign-envelope-field.ts:312 writes DOCUMENT_FIELD_PREFILLED/INSERTED audit log",
+    "packages/lib/server-only/field/sign-field-with-token.ts:86 internalVersion !== 1 guard",
+    "packages/lib/server-only/field/sign-field-with-token.ts:41 signFieldWithToken, the parallel v1 use case"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "packages/api/v1/implementation.ts"
+   ],
+   "says": "A 1,660-line file of all v1 handlers that does more than adapt HTTP: it validates field meta, locks envelopes, queries and updates Prisma and re-uploads PDFs, beside the lib functions the v2 API uses.",
+   "evidence": [
+    "packages/api/v1/implementation.ts:828 prisma.envelopeItem.update after prefilling and re-uploading the PDF",
+    "packages/api/v1/implementation.ts:840 prisma.envelope.update of formValues/authOptions",
+    "packages/api/v1/implementation.ts:1357 field-creation transaction in the handler although lib has create-envelope-fields.ts",
+    "packages/lib/server-only/field/create-envelope-fields.ts:69 createEnvelopeFields"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "packages/lib/server-only/document/send-document.ts",
+    "packages/lib/utils",
+    "packages/lib/advanced-fields-validation",
+    "packages/lib/universal/field-renderer",
+    "packages/ui/primitives/document-flow/field-items-advanced-settings/constants.ts",
+    "packages/ui/lib/recipient-colors.ts"
+   ],
+   "says": "Core and server code import domain constants from the UI component library: checkbox validation rules (used when sending and validating documents) and recipient colours live under packages/ui.",
+   "evidence": [
+    "packages/lib/server-only/document/send-document.ts:12 imports checkboxValidationSigns from @documenso/ui",
+    "packages/lib/server-only/template/create-document-from-template.ts:3 same",
+    "packages/lib/advanced-fields-validation/validate-checkbox.ts:1 same",
+    "packages/lib/utils/signing-items.ts:1 same",
+    "packages/lib/universal/field-renderer/render-field.ts:1 type from @documenso/ui/lib/recipient-colors"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "packages/lib/server-only/organisation",
+    "packages/lib/server-only/team",
+    "packages/lib/utils",
+    "packages/lib/client-only/providers/envelope-editor-provider.tsx",
+    "packages/trpc/server/"
+   ],
+   "says": "lib takes its use-case input/output types from trpc route folders, so the core's contracts are owned by the transport layer that calls it.",
+   "evidence": [
+    "packages/lib/server-only/organisation/get-organisation-analytics-overview.ts:5 imports from @documenso/trpc/server/organisation-router/get-organisation-analytics.types",
+    "packages/lib/utils/envelope-signing.ts:23 imports sign-envelope-field.types",
+    "packages/lib/utils/team-analytics-range.ts:4 imports get-team-analytics.types",
+    "packages/lib/client-only/providers/envelope-editor-provider.tsx:9 imports set-envelope-fields.types"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "packages/trpc/server/context.ts",
+    "packages/lib/universal/upload/put-file.ts",
+    "packages/lib/universal/upload/put-file.server.ts"
+   ],
+   "says": "Packages reach back into the app for types, and lib/universal (meant to be shareable) calls into lib/server-only.",
+   "evidence": [
+    "packages/trpc/server/context.ts:8 import type { HonoEnv } from @documenso/remix/server/router, under a 'This is a bit nasty' comment",
+    "packages/lib/universal/upload/put-file.ts:1 imports TUploadPdfResponse from @documenso/remix/server/api/files/files.types",
+    "packages/lib/universal/upload/put-file.server.ts:8 imports server-only createDocumentData",
+    "packages/lib/universal/upload/put-file.server.ts:9 imports server-only normalizePdf"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "packages/ee/server-only",
+    "packages/lib/server-only",
+    "packages/lib/jobs/definitions"
+   ],
+   "says": "The separately licensed ee package and lib import each other: core send, team and organisation flows and several jobs call admin rules, CSC signing and Stripe directly, while ee is built on lib. There is no seam for running or reasoning about core without ee.",
+   "evidence": [
+    "packages/lib/server-only/document/send-document.ts:1 AdminRuleEngine from ee",
+    "packages/lib/server-only/document/send-document.ts:6 materializeTspAnchorsForEnvelope from ee",
+    "packages/lib/server-only/organisation/create-organisation.ts:1 createCustomer from ee/stripe",
+    "packages/lib/jobs/definitions/internal/seal-document.handler.ts:3 finalizeTspEnvelopeCompletion from ee",
+    "packages/ee/server-only/admin-rules/admin-rule-engine.ts:2 imports lib/server-only/user/disable-user"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "packages/ui/primitives/document-flow",
+    "packages/ui/primitives/template-flow"
+   ],
+   "says": "The legacy editor exists twice, once for documents and once for templates, as parallel 500-1,000 line forms (fields, recipients, settings). Both are still routed, via the legacy_editor pages, next to the newer envelope editor.",
+   "evidence": [
+    "packages/ui/primitives/document-flow/add-fields.tsx:1 974 lines; counterpart template-flow/add-template-fields.tsx is 977",
+    "packages/ui/primitives/document-flow/add-signers.tsx:1 1,008 lines; counterpart template-flow/add-template-placeholder-recipients.tsx is 846",
+    "apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id.legacy_editor.tsx:128 renders DocumentEditForm",
+    "apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates.$id.legacy_editor.tsx:110 renders TemplateEditForm"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "packages/ui/primitives/document-flow/add-signers.tsx",
+    "packages/ui/primitives",
+    "packages/ui/components/document/document-share-button.tsx"
+   ],
+   "says": "The component library calls the tRPC API and enterprise limits, so ui is partly feature code and depends on the layers above a design system.",
+   "evidence": [
+    "packages/ui/primitives/document-flow/add-signers.tsx:1 imports useLimits from ee",
+    "packages/ui/primitives/document-flow/add-signers.tsx:108 trpc.recipient.suggestions.find.useQuery",
+    "packages/ui/components/document/document-share-button.tsx:58 trpc.document.share.useMutation"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-abstraction",
+   "where": [
+    "packages/lib/server-only/template/create-document-from-direct-template.ts",
+    "packages/lib/server-only/template/create-document-from-template.ts",
+    "packages/lib/server-only/envelope/create-envelope.ts"
+   ],
+   "says": "Three 800-1,200 line creation paths each assemble an envelope by hand: permission and limit policy, PDF copying/upload, a large Prisma transaction, audit logs and webhooks in one function. A shared envelope-assembly step would be the natural split.",
+   "evidence": [
+    "packages/lib/server-only/envelope/create-envelope.ts:427 prisma.$transaction after PDF upload at :267",
+    "packages/lib/server-only/template/create-document-from-template.ts:628 its own envelope transaction",
+    "packages/lib/server-only/template/create-document-from-direct-template.ts:673 a third one",
+    "packages/lib/server-only/template/create-document-from-direct-template.ts:1045 writes audit logs; :1110 triggers webhooks"
+   ],
+   "worth": "high",
+   "confidence": "medium"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "packages/lib/server-only/auth",
+    "packages/lib/jobs/definitions/emails",
+    "packages/email"
+   ],
+   "says": "Notification emails are composed and sent both synchronously from server-only use cases and from job handlers, so there is no single notification boundary.",
+   "evidence": [
+    "packages/lib/server-only/auth/send-forgot-password.ts:1 imports mailer and template directly",
+    "packages/lib/server-only/2fa/email/send-2fa-token-email.ts:1 renders a template directly",
+    "packages/lib/jobs/definitions/emails/send-account-disabled-email.handler.ts:1 job handler imports the mailer"
+   ],
+   "worth": "low",
+   "confidence": "medium"
+  }
+ ],
+ "fine": [
+  {
+   "where": "packages/lib/server-only/organisation and packages/lib/server-only/team analytics files",
+   "why": "get-organisation-analytics-* and get-team-analytics-* look like copies, but team scoping applies per-user document visibility (userEmail) that organisation scoping does not; only the aggregation skeleton repeats."
+  },
+  {
+   "where": "packages/lib/jobs",
+   "why": "lib/server-only triggers jobs and job handlers call back into server-only. The dependency goes through a named job client (jobs.triggerJob), an ordinary queue seam."
+  },
+  {
+   "where": "packages/prisma/seed",
+   "why": "prisma imports lib and trpc, but only from seed scripts that reuse real use cases to build data."
+  },
+  {
+   "where": "packages/trpc/server",
+   "why": "Parallel document, template and envelope routers look duplicated, but document/template are the public v2 resource API over the shared envelope model, with route and .types file pairs by convention."
+  },
+  {
+   "where": "packages/lib/server-only/pdf",
+   "why": "insert-field-in-pdf v1, v2 and legacy variants are kept on purpose: already-created documents are sealed according to internalVersion and useLegacyFieldInsertion."
+  },
+  {
+   "where": "packages/lib/types/document-audit-logs.ts",
+   "why": "960 lines, but one cohesive schema catalogue of audit-log event types."
+  },
+  {
+   "where": "packages/email/transports/build-transport.ts",
+   "why": "email imports a type from lib/server-only; it is type-only, a small leak rather than a real cycle worth work."
+  }
+ ]
+}

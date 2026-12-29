@@ -1,0 +1,22 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "Shared hooks and widgets import app-route providers and forms (src/components/hooks/context/useBoard.ts:2, src/components/input/FilterBar.tsx:3)."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "src/lib mixes low-level helpers with auth/entity logic that calls queries (src/lib/auth.ts:26-28, src/lib/entity.ts:2)."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "Only one access-check helper filed under lib/errors imports permissions (src/lib/errors/access.ts:5)."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "Parallel Next.js route files for event vs session data differ in query, schema and permission (event-data-pivot/array-series/route.ts:30-44)."
+ }
+]

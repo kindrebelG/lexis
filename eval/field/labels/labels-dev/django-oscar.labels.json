@@ -1,0 +1,12 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "src/oscar/apps/order/abstract_models.py:942 is the order-side snapshot of the basket line attribute (basket/abstract_models.py:1078), with type and SET_NULL deliberately added to preserve history."
+ },
+ {
+  "id": 1,
+  "label": "false",
+  "note": "src/oscar/apps/wishlists/admin.py:17, basket/admin.py:20 and order/admin.py:62 are admins for three different Line models, sharing only the conventional name."
+ }
+]

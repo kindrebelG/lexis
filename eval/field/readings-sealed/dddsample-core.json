@@ -1,0 +1,207 @@
+{
+ "repo": "dddsample-core",
+ "summary": "The classic Domain-Driven Design cargo shipping sample: book cargo, route it, register handling events and track delivery. Code is layered as interfaces, application, domain and infrastructure, with com.pathfinder standing in for another team's routing system behind an anti-corruption adapter. The domain is organised by aggregate (cargo, handling, location, voyage) with repository interfaces implemented in infrastructure. Dependencies mostly point inward; the clear exception is HandlingEventRegistrationAttempt, which lives in interfaces but is imported by application and infrastructure. Inside the domain, cargo and handling depend on each other, and the two tracking front ends duplicate presentation logic.",
+ "layers": [
+  [
+   "src/main/java/se/citerus/dddsample/Application.java",
+   "src/main/java/se/citerus/dddsample/config"
+  ],
+  [
+   "src/main/java/se/citerus/dddsample/interfaces",
+   "src/main/java/se/citerus/dddsample/infrastructure"
+  ],
+  [
+   "src/main/java/se/citerus/dddsample/application"
+  ],
+  [
+   "src/main/java/se/citerus/dddsample/domain"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "cargo",
+   "paths": [
+    "src/main/java/se/citerus/dddsample/domain/model/cargo/",
+    "src/main/java/se/citerus/dddsample/infrastructure/persistence/jpa/CargoRepositoryJPA.java"
+   ],
+   "about": "Cargo aggregate: route specification, itinerary, delivery status",
+   "basis": "directory"
+  },
+  {
+   "name": "handling",
+   "paths": [
+    "src/main/java/se/citerus/dddsample/domain/model/handling/",
+    "src/main/java/se/citerus/dddsample/application/HandlingEventService.java",
+    "src/main/java/se/citerus/dddsample/application/impl/HandlingEventServiceImpl.java",
+    "src/main/java/se/citerus/dddsample/interfaces/handling/",
+    "src/main/java/se/citerus/dddsample/infrastructure/persistence/jpa/HandlingEventRepositoryJPA.java"
+   ],
+   "about": "Receiving, parsing and registering handling events",
+   "basis": "directory"
+  },
+  {
+   "name": "location",
+   "paths": [
+    "src/main/java/se/citerus/dddsample/domain/model/location/",
+    "src/main/java/se/citerus/dddsample/infrastructure/persistence/jpa/LocationRepositoryJPA.java"
+   ],
+   "about": "Locations and UN locodes",
+   "basis": "directory"
+  },
+  {
+   "name": "voyage",
+   "paths": [
+    "src/main/java/se/citerus/dddsample/domain/model/voyage/",
+    "src/main/java/se/citerus/dddsample/infrastructure/persistence/jpa/VoyageRepositoryJPA.java"
+   ],
+   "about": "Voyages and carrier schedules",
+   "basis": "directory"
+  },
+  {
+   "name": "booking and routing",
+   "paths": [
+    "src/main/java/se/citerus/dddsample/application/BookingService.java",
+    "src/main/java/se/citerus/dddsample/application/impl/BookingServiceImpl.java",
+    "src/main/java/se/citerus/dddsample/interfaces/booking/",
+    "src/main/java/se/citerus/dddsample/domain/service/",
+    "src/main/java/se/citerus/dddsample/infrastructure/routing/"
+   ],
+   "about": "Booking cargo, choosing and assigning routes",
+   "basis": "my own reading"
+  },
+  {
+   "name": "tracking and inspection",
+   "paths": [
+    "src/main/java/se/citerus/dddsample/interfaces/tracking/",
+    "src/main/java/se/citerus/dddsample/application/CargoInspectionService.java",
+    "src/main/java/se/citerus/dddsample/application/impl/CargoInspectionServiceImpl.java"
+   ],
+   "about": "Public tracking views and post-handling cargo inspection",
+   "basis": "my own reading"
+  },
+  {
+   "name": "pathfinder (external routing)",
+   "paths": [
+    "src/main/java/com/pathfinder/"
+   ],
+   "about": "Another team's graph traversal service",
+   "basis": "directory"
+  }
+ ],
+ "shared": [
+  "src/main/java/se/citerus/dddsample/domain/shared/",
+  "src/main/java/se/citerus/dddsample/config/",
+  "src/main/java/se/citerus/dddsample/Application.java",
+  "src/main/java/se/citerus/dddsample/application/ApplicationEvents.java",
+  "src/main/java/se/citerus/dddsample/application/util/",
+  "src/main/java/se/citerus/dddsample/infrastructure/messaging/",
+  "src/main/java/se/citerus/dddsample/infrastructure/sampledata/",
+  "src/main/java/se/citerus/dddsample/interfaces/InterfacesApplicationContext.java"
+ ],
+ "findings": [
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/main/java/se/citerus/dddsample/application/ApplicationEvents.java",
+    "src/main/java/se/citerus/dddsample/interfaces/handling/HandlingEventRegistrationAttempt.java",
+    "src/main/java/se/citerus/dddsample/infrastructure/messaging/jms/"
+   ],
+   "says": "The application port ApplicationEvents takes a type defined in the interfaces layer, which drags infrastructure messaging up into interfaces too. The attempt object is an application-level message and belongs in application.",
+   "evidence": [
+    "src/main/java/se/citerus/dddsample/application/ApplicationEvents.java:5 imports interfaces.handling.HandlingEventRegistrationAttempt",
+    "src/main/java/se/citerus/dddsample/application/ApplicationEvents.java:42 receivedHandlingEventRegistrationAttempt(attempt)",
+    "src/main/java/se/citerus/dddsample/infrastructure/messaging/jms/JmsApplicationEventsImpl.java:10 imports the interfaces type",
+    "src/main/java/se/citerus/dddsample/infrastructure/messaging/jms/HandlingEventRegistrationAttemptConsumer.java:9 imports the interfaces type",
+    "src/main/java/se/citerus/dddsample/infrastructure/messaging/jms/InfrastructureMessagingJmsConfig.java:98 trusted package se.citerus.dddsample.interfaces.handling"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/main/java/se/citerus/dddsample/domain/model/cargo",
+    "src/main/java/se/citerus/dddsample/domain/model/handling"
+   ],
+   "says": "The cargo and handling aggregates import each other: Delivery, Itinerary, Cargo and HandlingActivity use HandlingEvent or HandlingHistory, while HandlingEvent holds a Cargo object and the factory uses CargoRepository. Referring to cargo by TrackingId from handling would break the cycle.",
+   "evidence": [
+    "src/main/java/se/citerus/dddsample/domain/model/handling/HandlingEvent.java:47-49 @ManyToOne Cargo cargo",
+    "src/main/java/se/citerus/dddsample/domain/model/handling/HandlingEventFactory.java:3-5 imports Cargo, CargoRepository, TrackingId",
+    "src/main/java/se/citerus/dddsample/domain/model/cargo/Cargo.java:4 imports HandlingHistory",
+    "src/main/java/se/citerus/dddsample/domain/model/cargo/Delivery.java:58-60 persists lastEvent as HandlingEvent",
+    "src/main/java/se/citerus/dddsample/domain/model/cargo/Itinerary.java:50 isExpected(HandlingEvent)"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "src/main/java/se/citerus/dddsample/interfaces/tracking/CargoTrackingViewAdapter.java",
+    "src/main/java/se/citerus/dddsample/interfaces/tracking/ws/CargoTrackingDTOConverter.java"
+   ],
+   "says": "Status text, next-expected-activity sentence and event description are implemented twice for the web and REST tracking views. They have already diverged: only the REST converter handles CUSTOMS events and formats event times.",
+   "evidence": [
+    "src/main/java/se/citerus/dddsample/interfaces/tracking/CargoTrackingViewAdapter.java:77-98 and tracking/ws/CargoTrackingDTOConverter.java:99-120 same status switch",
+    "src/main/java/se/citerus/dddsample/interfaces/tracking/CargoTrackingViewAdapter.java:128-147 and tracking/ws/CargoTrackingDTOConverter.java:131-150 same activity text",
+    "src/main/java/se/citerus/dddsample/interfaces/tracking/CargoTrackingViewAdapter.java:211-231 CUSTOMS falls to default with empty args",
+    "src/main/java/se/citerus/dddsample/interfaces/tracking/ws/CargoTrackingDTOConverter.java:56-63 CUSTOMS handled with location and time"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/main/java/se/citerus/dddsample/interfaces/handling/HandlingReportParser.java",
+    "src/main/java/se/citerus/dddsample/interfaces/handling/ws"
+   ],
+   "says": "The handling package and its ws subpackage depend on each other: the general parser accepts the web service's HandlingReport, and the web service calls the parser. Moving the HandlingReport mapping into ws would leave the parser format-neutral.",
+   "evidence": [
+    "src/main/java/se/citerus/dddsample/interfaces/handling/HandlingReportParser.java:8 imports ws.HandlingReport",
+    "src/main/java/se/citerus/dddsample/interfaces/handling/HandlingReportParser.java:83-92 parse(HandlingReport)",
+    "src/main/java/se/citerus/dddsample/interfaces/handling/ws/HandlingReportServiceImpl.java:19 static import of HandlingReportParser.parse"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "src/main/java/se/citerus/dddsample/infrastructure/sampledata/SampleDataGenerator.java",
+    "src/main/java/se/citerus/dddsample/application/util/DateUtils.java"
+   ],
+   "says": "Demo scenario data runs from production wiring inside infrastructure, driving aggregates and repositories and building its own HandlingEventFactory; it also relies on a date helper in application that says it is for tests. It would sit better in a dev-only module or profile.",
+   "evidence": [
+    "src/main/java/se/citerus/dddsample/infrastructure/sampledata/SampleDataGenerator.java:53-62 @PostConstruct builds its own factory",
+    "src/main/java/se/citerus/dddsample/infrastructure/sampledata/SampleDataGenerator.java:79-159 hand-written booking and handling scenarios",
+    "src/main/java/se/citerus/dddsample/config/DDDSampleApplicationContext.java:81-92 registered unconditionally",
+    "src/main/java/se/citerus/dddsample/application/util/DateUtils.java:7 'utils for working with Date in tests'"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "src/main/java/se/citerus/dddsample/domain/model/*/ (jakarta.persistence annotations)",
+   "why": "Entities carry JPA mappings. This is a deliberate compromise that keeps one model; splitting persistence models would add much code for a sample."
+  },
+  {
+   "where": "src/main/java/se/citerus/dddsample/interfaces/tracking/CargoTrackingController.java versus src/main/java/se/citerus/dddsample/interfaces/booking/",
+   "why": "Tracking reads domain repositories directly while booking goes through a facade and DTOs. The contrast is intentional and documented (CargoTrackingController.java:22-30, CargoAdminController.java:27-34)."
+  },
+  {
+   "where": "src/main/java/se/citerus/dddsample/infrastructure/routing/ExternalRoutingService.java and src/main/java/com/pathfinder/api",
+   "why": "The adapter imports both the domain and the other team's API, and TransitPath/TransitEdge resemble Itinerary/Leg. That is the anti-corruption layer doing its job."
+  },
+  {
+   "where": "src/main/java/se/citerus/dddsample/interfaces/booking/facade/internal/BookingServiceFacadeImpl.java",
+   "why": "It uses both the application service and repositories: commands go through BookingService, while reads and DTO assembly use repositories directly."
+  },
+  {
+   "where": "src/main/java/se/citerus/dddsample/domain/model/handling/HandlingEventFactory.java and src/main/java/se/citerus/dddsample/domain/model/cargo/CargoFactory.java",
+   "why": "Domain factories take repository interfaces to resolve references; no infrastructure type is involved."
+  }
+ ]
+}

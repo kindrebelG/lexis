@@ -1,0 +1,22 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "Real at directory level (store/repos.ts:5-7; compositions/useEvents.ts:1-2) but ordinary Vue composable/Pinia wiring with no need to move composables."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "Admin, org and repo registry/secret commands are near copies differing in target and client call (cli/org/registry/registry_add.go:77-82 vs cli/repo/registry/registry_add.go)."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "Gitea and Forgejo adapters are near copies with drift, e.g. the missing pull_request nil check in forgejo/parse.go (gitea/parse.go:150-154)."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "Generated gRPC code, where client and server halves share one file by design (rpc/proto/woodpecker_grpc.pb.go:537,579)."
+ }
+]

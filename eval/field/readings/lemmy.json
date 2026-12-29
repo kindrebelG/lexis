@@ -1,0 +1,305 @@
+{
+ "repo": "lemmy",
+ "summary": "Lemmy is a federated link aggregator and forum backend, written as a Cargo workspace. At the bottom sit utils, the generated schema (db_schema_file), diesel_utils and db_schema (row types plus queries); above them one crate per read model under db_views, which also holds most API request/response types. api_utils holds the request context and most shared business logic, and sits under both the local HTTP API (api, api_crud, routes, routes_v3) and the ActivityPub side (apub objects, activities, send, http). server wires it all together. Crate dependencies are acyclic and mostly point downward; the friction is inside and between crates: a catch-all api_utils, moderation workflows written once for local requests and again for federated ones, and DTOs filed with SQL views.",
+ "layers": [
+  [
+   "crates/server"
+  ],
+  [
+   "crates/api/routes",
+   "crates/api/routes_v3",
+   "crates/routes"
+  ],
+  [
+   "crates/api/api",
+   "crates/api/api_crud",
+   "crates/apub/apub",
+   "crates/apub/send"
+  ],
+  [
+   "crates/apub/activities"
+  ],
+  [
+   "crates/apub/objects"
+  ],
+  [
+   "crates/api/api_utils"
+  ],
+  [
+   "crates/email"
+  ],
+  [
+   "crates/db_views"
+  ],
+  [
+   "crates/db_schema"
+  ],
+  [
+   "crates/diesel_utils"
+  ],
+  [
+   "crates/db_schema_file"
+  ],
+  [
+   "crates/utils"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "local-api",
+   "paths": [
+    "crates/api/api/",
+    "crates/api/api_crud/",
+    "crates/api/routes/"
+   ],
+   "about": "Handlers and route table for the v4 client API",
+   "basis": "directory"
+  },
+  {
+   "name": "legacy-api-v3",
+   "paths": [
+    "crates/api/routes_v3/"
+   ],
+   "about": "Compatibility adapter translating v3 requests and responses to v4",
+   "basis": "directory"
+  },
+  {
+   "name": "api-contract",
+   "paths": [
+    "crates/api/api_common/"
+   ],
+   "about": "Public re-export of API types for clients",
+   "basis": "directory"
+  },
+  {
+   "name": "federation",
+   "paths": [
+    "crates/apub/objects/",
+    "crates/apub/activities/",
+    "crates/apub/apub/"
+   ],
+   "about": "ActivityPub objects, incoming and outgoing activities, federation HTTP endpoints",
+   "basis": "directory"
+  },
+  {
+   "name": "federation-delivery",
+   "paths": [
+    "crates/apub/send/"
+   ],
+   "about": "Queue workers that deliver activities to remote instances",
+   "basis": "directory"
+  },
+  {
+   "name": "read-models",
+   "paths": [
+    "crates/db_views/"
+   ],
+   "about": "Joined query views and their API DTOs",
+   "basis": "directory"
+  },
+  {
+   "name": "persistence",
+   "paths": [
+    "crates/db_schema/"
+   ],
+   "about": "Table row types and write/read queries",
+   "basis": "directory"
+  },
+  {
+   "name": "web-and-jobs",
+   "paths": [
+    "crates/routes/"
+   ],
+   "about": "Non-API HTTP routes (images, feeds, webfinger, nodeinfo, middleware) and scheduled jobs",
+   "basis": "directory"
+  },
+  {
+   "name": "email",
+   "paths": [
+    "crates/email/"
+   ],
+   "about": "Outgoing email and its translations",
+   "basis": "directory"
+  }
+ ],
+ "shared": [
+  "crates/utils/",
+  "crates/diesel_utils/",
+  "crates/db_schema_file/",
+  "crates/api/api_utils/",
+  "crates/server/"
+ ],
+ "findings": [
+  {
+   "kind": "scattered",
+   "where": [
+    "crates/apub/activities/src/deletion",
+    "crates/api/api_crud/src/comment/remove.rs",
+    "crates/api/api_crud/src/post/remove.rs",
+    "crates/apub/activities/src/community/lock.rs",
+    "crates/api/api/src/post/lock.rs"
+   ],
+   "says": "Moderation actions (remove, lock, ban, add mod, feature) are orchestrated twice, once in the local API handlers and once in the incoming ActivityPub handlers: update the row, resolve reports, build the modlog form, create it, notify. A shared moderation service below both would keep the two paths from drifting.",
+   "evidence": [
+    "crates/api/api_crud/src/comment/remove.rs:83 builds mod_remove_comment forms, then Modlog::create and notify_mod_action",
+    "crates/apub/activities/src/deletion/delete.rs:167 builds the same forms for the federated remove",
+    "crates/api/api/src/post/lock.rs:61 mod_lock_post, Modlog::create, notify",
+    "crates/apub/activities/src/community/lock.rs:75 the same sequence for an incoming lock"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "crates/api/api_utils/src/utils.rs"
+   ],
+   "says": "A 1,300-line grab bag: permission checks, password and TOTP handling, vote rules, image purging, bulk user removal and account purge, federation URL builders, markdown processing, image proxying, JWT login lookup and query defaults. It splits naturally into permissions, auth, content processing, user removal and URL helpers.",
+   "evidence": [
+    "crates/api/api_utils/src/utils.rs:93 is_mod_or_admin",
+    "crates/api/api_utils/src/utils.rs:250 check_totp_2fa_valid",
+    "crates/api/api_utils/src/utils.rs:591 remove_or_restore_user_data",
+    "crates/api/api_utils/src/utils.rs:866 generate_inbox_url",
+    "crates/api/api_utils/src/utils.rs:921 process_markdown",
+    "crates/api/api_utils/src/utils.rs:1149 time_range_seconds_with_default"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "hub",
+   "where": [
+    "crates/api/api_utils"
+   ],
+   "says": "api_utils is the crate that API, federation, delivery and background routes all build on, while itself pulling in email, many db_views and HTTP clients. It bundles the app context with notifications, plugins, pict-rs, link previews and the outbound activity channel, so a consumer that only needs LemmyContext (such as delivery) gets all of it.",
+   "evidence": [
+    "crates/api/api_utils/src/lib.rs:1 nine unrelated modules",
+    "crates/api/api_utils/src/context.rs:12 LemmyContext",
+    "crates/api/api_utils/src/notify.rs:22 depends on lemmy_email",
+    "crates/apub/send/src/worker.rs:14 uses lemmy_api_utils::context::LemmyContext"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "crates/routes/src/utils/scheduled_tasks.rs"
+   ],
+   "says": "One 1,470-line file holds the scheduler, hot-rank and aggregate SQL (much of it raw), data retention rules, scheduled post publication with federation, and a nodeinfo HTTP crawler. It also lives in the HTTP routes crate although none of it is a route; the SQL belongs near db_schema and the jobs in their own module or crate.",
+   "evidence": [
+    "crates/routes/src/utils/scheduled_tasks.rs:64 scheduler setup",
+    "crates/routes/src/utils/scheduled_tasks.rs:245 raw sql_query rank update",
+    "crates/routes/src/utils/scheduled_tasks.rs:346 overwrite_deleted_posts_and_comments",
+    "crates/routes/src/utils/scheduled_tasks.rs:830 publish_scheduled_posts submits federation activity",
+    "crates/routes/src/utils/scheduled_tasks.rs:908 build_update_instance_form does HTTP fetches"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "crates/db_views/site/src/api.rs",
+    "crates/db_views/site/Cargo.toml"
+   ],
+   "says": "The site view crate's api.rs is the dumping ground for unrelated API types (OAuth, login and TOTP, user settings, taglines, search, object resolution, data export). Because search and resolve results live here, the site view depends on the comment, community, person and post views.",
+   "evidence": [
+    "crates/db_views/site/src/api.rs:78 AuthenticateWithOauth",
+    "crates/db_views/site/src/api.rs:542 SaveUserSettings",
+    "crates/db_views/site/src/api.rs:692 EditTagline",
+    "crates/db_views/site/src/api.rs:757 SearchResponse",
+    "crates/db_views/site/Cargo.toml:56 depends on community, post and comment views"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "crates/db_schema/src/impls/local_user.rs",
+    "crates/db_views/community_moderator/src/impls.rs",
+    "crates/api/api_utils/src/utils.rs"
+   ],
+   "says": "Authorization rules are split over three layers: rank comparisons are queries with error decisions in db_schema, moderator and ban checks sit in a view crate, and the check_* policies sit in api_utils. A single permissions module would make the policy reviewable.",
+   "evidence": [
+    "crates/db_schema/src/impls/local_user.rs:275 is_higher_mod_or_admin_check returns NotHigherMod",
+    "crates/db_views/community_moderator/src/impls.rs:30 check_is_community_moderator",
+    "crates/api/api_utils/src/utils.rs:341 check_community_mod_action"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "crates/api/api_utils/src/request.rs"
+   ],
+   "says": "An HTTP client file (link metadata, pict-rs calls) also contains the post thumbnail policy, writes the post row and emits the federation activity. generate_post_link_metadata is a use case and should sit apart from the fetchers.",
+   "evidence": [
+    "crates/api/api_utils/src/request.rs:72 fetch_link_metadata",
+    "crates/api/api_utils/src/request.rs:188 generate_post_link_metadata decides NSFW thumbnail policy",
+    "crates/api/api_utils/src/request.rs:258 Post::update",
+    "crates/api/api_utils/src/request.rs:260 ActivityChannel::submit_activity",
+    "crates/api/api_utils/src/request.rs:416 purge_image_from_pictrs"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "crates/api/api/src",
+    "crates/api/api_crud/src"
+   ],
+   "says": "Each domain area (post, comment, community, site) is split across two handler crates by a CRUD versus other line, so one feature's handlers live in two places. Organising by domain, or merging the two, would be clearer, though the split may help compile time.",
+   "evidence": [
+    "crates/api/api/src/post/lock.rs:61 post moderation in api",
+    "crates/api/api_crud/src/post/remove.rs:66 post moderation in api_crud"
+   ],
+   "worth": "low",
+   "confidence": "medium"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "crates/utils"
+   ],
+   "says": "lemmy_utils mixes the error type (with diesel and actix conversions), settings, rate limiting middleware, markdown and slur processing and caching helpers behind one `full` feature, and every crate depends on it.",
+   "evidence": [
+    "crates/utils/Cargo.toml:27 full feature enables diesel and actix-web",
+    "crates/utils/src/error.rs:199 downcasts diesel errors",
+    "crates/utils/src/error.rs:230 actix ResponseError impl",
+    "crates/utils/src/utils/mod.rs:1 markdown"
+   ],
+   "worth": "low",
+   "confidence": "medium"
+  }
+ ],
+ "fine": [
+  {
+   "where": "crates/api/api_utils/src/send_activity.rs + crates/apub/activities/src/lib.rs",
+   "why": "The API emits SendActivityData into a channel and federation consumes it, so the API crates do not depend on apub activities. The inversion is deliberate (the global static has its own TODO)."
+  },
+  {
+   "where": "crates/db_views/*",
+   "why": "Many tiny crates with the same lib/impls/api shape look like duplication, but each is a distinct read model and the split buys compile time and feature gating."
+  },
+  {
+   "where": "crates/db_views/report_combined_sql, crates/db_views/notification_sql",
+   "why": "Separate crates holding only joins look like fragmentation, but they depend only on the schema and isolate expensive diesel join types."
+  },
+  {
+   "where": "crates/api/routes_v3/src/convert.rs",
+   "why": "Near-duplicate types and field-by-field conversions are the point of an isolated compatibility layer that can be deleted whole."
+  },
+  {
+   "where": "crates/api/api_common",
+   "why": "Pure re-exports across many crates look like a hub, but it is the public client facade and holds no logic."
+  },
+  {
+   "where": "crates/api/api -> crates/apub/objects",
+   "why": "Local API endpoints such as resolve_object and settings import must fetch remote objects; the dependency goes one way."
+  }
+ ]
+}

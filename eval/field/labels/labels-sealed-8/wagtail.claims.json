@@ -1,0 +1,452 @@
+[
+ {
+  "id": 0,
+  "kind": "grab-bag",
+  "subject": "wagtail/admin/templatetags/wagtailadmin_tags.py",
+  "says": "1430 lines, used by at least 24 files: 66 functions and classes in 47 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 81,
+    "path": "wagtail/admin/templatetags/wagtailadmin_tags.py",
+    "text": "page: `page_breadcrumbs`, `page_permissions`, `is_page`, `test_page_is_public` and 2 more"
+   },
+   {
+    "line": 184,
+    "path": "wagtail/admin/templatetags/wagtailadmin_tags.py",
+    "text": "url: `admin_edit_url`, `admin_url_name`, `build_absolute_url`, `base_url_setting` and 2 more"
+   },
+   {
+    "line": 184,
+    "path": "wagtail/admin/templatetags/wagtailadmin_tags.py",
+    "text": "admin: `admin_edit_url`, `admin_url_name`, `admin_urlquote`, `admin_theme_classname` and 1 more"
+   },
+   {
+    "line": 456,
+    "path": "wagtail/admin/templatetags/wagtailadmin_tags.py",
+    "text": "button: `page_listing_buttons`, `page_header_buttons`, `DropdownButtonNode`"
+   },
+   {
+    "line": 1116,
+    "path": "wagtail/admin/templatetags/wagtailadmin_tags.py",
+    "text": "dialog: `DialogNode`, `dialog_toggle`, `keyboard_shortcuts_dialog`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 1,
+  "kind": "grab-bag",
+  "subject": "wagtail/coreutils.py",
+  "says": "625 lines, used by at least 44 files: 22 functions and classes in 17 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 147,
+    "path": "wagtail/coreutils.py",
+    "text": "content: `get_content_type_label`, `get_content_languages`, `get_supported_content_language_variant`, `_get_supported_content_language_variant`"
+   },
+   {
+    "line": 244,
+    "path": "wagtail/coreutils.py",
+    "text": "language: `get_content_languages`, `get_supported_content_language_variant`, `_get_supported_content_language_variant`"
+   },
+   {
+    "line": 53,
+    "path": "wagtail/coreutils.py",
+    "text": "model: `get_model_string`, `resolve_model_string`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "wagtail/actions/ and wagtail/models/",
+  "says": "use each other: 27 links from wagtail/actions/ to wagtail/models/, at least 10 back",
+  "exhibits": [
+   {
+    "line": 14,
+    "path": "wagtail/models/i18n.py",
+    "text": "uses `CopyForTranslationAction`, `copy_for_translation` of wagtail/actions/copy_for_translation.py, as does 1 other file of wagtail/models/"
+   },
+   {
+    "line": 44,
+    "path": "wagtail/models/pages.py",
+    "text": "uses `CopyPageAction`, `copy_page` of wagtail/actions/copy_page.py"
+   },
+   {
+    "line": 45,
+    "path": "wagtail/models/pages.py",
+    "text": "uses `CreatePageAliasAction`, `create_alias` of wagtail/actions/create_alias.py"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 3,
+  "kind": "entangled",
+  "subject": "wagtail/admin/ and wagtail/blocks/",
+  "says": "use each other: 11 links from wagtail/blocks/ to wagtail/admin/, at least 7 back",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "wagtail/admin/panels/field_panel.py",
+    "text": "uses `BlockField` of wagtail/blocks/base.py, as does 1 other file of wagtail/admin/"
+   },
+   {
+    "line": 101,
+    "path": "wagtail/admin/compare.py",
+    "text": "uses `CharBlock`, `RawHTMLBlock`, `RichTextBlock` and 1 more of wagtail/blocks/field_block.py, as does 1 other file of wagtail/admin/"
+   },
+   {
+    "line": 112,
+    "path": "wagtail/admin/compare.py",
+    "text": "uses `ListBlock` of wagtail/blocks/list_block.py"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 4,
+  "kind": "entangled",
+  "subject": "wagtail/admin/ and wagtail/users/",
+  "says": "use each other: 7 links from wagtail/users/ to wagtail/admin/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 18,
+    "path": "wagtail/admin/mail.py",
+    "text": "uses `UserProfile` of wagtail/users/models.py, as do 3 other files of wagtail/admin/"
+   },
+   {
+    "line": 61,
+    "path": "wagtail/admin/templatetags/wagtailadmin_tags.py",
+    "text": "uses `get_gravatar_url` of wagtail/users/utils.py"
+   }
+  ],
+  "action": "wagtail/admin/ takes only `UserProfile`, `get_gravatar_url` from wagtail/users/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "wagtail/blocks/",
+  "says": "is used by wagtail/api/ (12 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 19,
+    "path": "wagtail/blocks/field_block.py",
+    "text": "uses `APIRichText` of wagtail/api/rich_text.py"
+   }
+  ],
+  "action": "Hand these to wagtail/blocks/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "wagtail/api/",
+  "says": "is used by wagtail/contrib/ (11 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 26,
+    "path": "wagtail/api/v3/signal_handlers.py",
+    "text": "uses `purge_url_from_cache` of wagtail/contrib/frontend_cache/utils.py"
+   }
+  ],
+  "action": "Hand these to wagtail/api/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "wagtail/admin/views/",
+  "says": "is used by wagtail/admin/urls/ (18 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 22,
+    "path": "wagtail/admin/views/generic/chooser.py",
+    "text": "uses `hooks` of wagtail/admin/urls/__init__.py"
+   },
+   {
+    "line": 17,
+    "path": "wagtail/admin/views/pages/listing.py",
+    "text": "uses `hooks` of wagtail/admin/urls/__init__.py"
+   }
+  ],
+  "action": "Hand these to wagtail/admin/views/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "wagtail/admin/",
+  "says": "is used by wagtail/api/ (8 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "wagtail/admin/api/v3/api.py",
+    "text": "uses `register_exception_handlers` of wagtail/api/v3/errors.py"
+   }
+  ],
+  "action": "Hand these to wagtail/admin/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 9,
+  "kind": "hub",
+  "subject": "wagtail/admin/templatetags/",
+  "says": "goes both ways with 4 directories beside it: 6 links in, 6 out",
+  "exhibits": [
+   {
+    "line": 706,
+    "path": "wagtail/admin/templatetags/wagtailadmin_tags.py",
+    "text": "`versioned_static` is taken by 3 of them"
+   },
+   {
+    "line": 1,
+    "path": "wagtail/admin/templatetags/wagtailadmin_tags.py",
+    "text": "`wagtailadmin_tags` is taken by 2 of them"
+   },
+   {
+    "line": 624,
+    "path": "wagtail/admin/templatetags/wagtailadmin_tags.py",
+    "text": "`avatar_url` is taken by 1 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `versioned_static`, and have wagtail/admin/templatetags/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 10,
+  "kind": "written-twice",
+  "subject": "wagtail/documents/, wagtail/images/",
+  "says": "declare 11 of the same concepts, each for itself; 10 have begun to differ",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "wagtail/images/views/bulk_actions/add_tags.py",
+    "text": "`AddTagsBulkAction`: has also `ImageBulkAction`, `image`, `images`, lacks `DocumentBulkAction`, `document`, `objects`"
+   },
+   {
+    "line": 21,
+    "path": "wagtail/images/views/bulk_actions/add_to_collection.py",
+    "text": "`AddToCollectionBulkAction`: has also `ImageBulkAction`, `image`, `images`, `name`, lacks `DocumentBulkAction`, `document`"
+   },
+   {
+    "line": 22,
+    "path": "wagtail/documents/views/multiple.py",
+    "text": "`AddView`: has also `_set_document_file_metadata`, `doc`, `get_document_form`, `get_document_model` and 1 more, lacks `confirm_duplicate_upload`, `data`, `duplicate`, `duplicates` and 13 more"
+   },
+   {
+    "line": 91,
+    "path": "wagtail/admin/ui/tables/pages.py",
+    "text": "`BulkActionsColumn`: has also `parent_page`, lacks `parent`"
+   },
+   {
+    "line": 10,
+    "path": "wagtail/images/views/bulk_actions/add_to_collection.py",
+    "text": "`CollectionForm`: has also `get_image_model`, `permission_policy`, lacks `get_document_model`"
+   },
+   {
+    "line": 498,
+    "path": "wagtail/images/views/images.py",
+    "text": "`CreateView`: has also `get_image_form`, `get_image_model`, lacks `get_document_form`, `get_document_model`"
+   },
+   {
+    "line": 8,
+    "path": "wagtail/images/views/bulk_actions/delete.py",
+    "text": "`DeleteBulkAction`: has also `ImageBulkAction`, lacks `DocumentBulkAction`"
+   },
+   {
+    "line": 288,
+    "path": "wagtail/documents/views/documents.py",
+    "text": "`DeleteView`: has also `get_document_model`, lacks `get_image_model`, `template_name`"
+   },
+   {
+    "line": 237,
+    "path": "wagtail/images/views/images.py",
+    "text": "`EditView`: has also `NoReverseMatch`, `SourceImageIOError`, `get_image_form`, `get_image_model` and 3 more, lacks `delete_url`, `get_document_form`, `get_document_model`, `permission_required` and 1 more"
+   },
+   {
+    "line": 525,
+    "path": "wagtail/images/views/images.py",
+    "text": "`UsageView`: has also `USAGE_PAGE_SIZE`, `get_base_object_queryset`, `get_image_model`, `paginate_by` and 1 more, lacks `get_document_model`"
+   },
+   {
+    "line": 9,
+    "path": "wagtail/images/views/bulk_actions/add_tags.py",
+    "text": "`TagForm`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 11,
+  "kind": "written-twice",
+  "subject": "DeleteBulkAction",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "wagtail/documents/views/bulk_actions/delete.py",
+    "text": "`DocumentBulkAction`, `ReferenceIndexMixin`, `_`, `action_priority`, `action_type`, `aria_label` and 25 more"
+   },
+   {
+    "line": 8,
+    "path": "wagtail/images/views/bulk_actions/delete.py",
+    "text": "has also `ImageBulkAction`, lacks `DocumentBulkAction`"
+   },
+   {
+    "line": 10,
+    "path": "wagtail/users/views/bulk_actions/delete.py",
+    "text": "has also `UserBulkAction`, `get_execution_context`, `model`, `reverse` and 1 more, lacks `DocumentBulkAction`, `document`, `permission_policy`, `usage_url` and 1 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 12,
+  "kind": "written-twice",
+  "subject": "SubmitForModerationMenuItem",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 100,
+    "path": "wagtail/admin/action_menu.py",
+    "text": "`ActionMenuItem`, `STATUS_NEEDS_CHANGES`, `_`, `can_submit_for_moderation`, `context`, `current_task_state` and 21 more"
+   },
+   {
+    "line": 91,
+    "path": "wagtail/snippets/action_menu.py",
+    "text": "has also `get_default_workflow`, `instance`, `workflow_in_progress`, lacks `can_submit_for_moderation`, `get_user_page_permissions_tester`, `page`, `perms_tester` and 2 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 13,
+  "kind": "written-twice",
+  "subject": "MoveForm",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 273,
+    "path": "wagtail/admin/forms/pages.py",
+    "text": "`AdminPageMoveChooser`, `Form`, `ModelChoiceField`, `Page`, `_`, `all` and 20 more"
+   },
+   {
+    "line": 13,
+    "path": "wagtail/admin/views/pages/bulk_actions/move.py",
+    "text": "has also `destination`, lacks `get_parent`, `help_text`, `load_model`, `page_to_move` and 2 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 14,
+  "kind": "written-twice",
+  "subject": "ImageRenditionField",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 22,
+    "path": "wagtail/images/api/fields.py",
+    "text": "`Field`, `ImageRenditionDict`, `ImageRenditionErrorDict`, `SourceImageIOError`, `alt`, `error` and 12 more"
+   },
+   {
+    "line": 7,
+    "path": "wagtail/images/api/v3/fields.py",
+    "text": "has also `FieldSerializer`, `value`, lacks `Field`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 15,
+  "kind": "written-twice",
+  "subject": "BulkActionsColumn",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 32,
+    "path": "wagtail/documents/views/documents.py",
+    "text": "`BulkActionsCheckboxColumn`, `context`, `get`, `get_header_context_data`, `id`, `obj_type` and 2 more"
+   },
+   {
+    "line": 91,
+    "path": "wagtail/admin/ui/tables/pages.py",
+    "text": "has also `parent_page`, lacks `parent`"
+   },
+   {
+    "line": 217,
+    "path": "wagtail/images/views/images.py",
+    "text": "the same names"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 16,
+  "kind": "written-twice",
+  "subject": "CancelWorkflowMenuItem",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 190,
+    "path": "wagtail/admin/action_menu.py",
+    "text": "`ActionMenuItem`, `_`, `context`, `current_workflow_state`, `icon_name`, `is_shown` and 5 more"
+   },
+   {
+    "line": 193,
+    "path": "wagtail/snippets/action_menu.py",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 17,
+  "kind": "written-twice",
+  "subject": "IndexView",
+  "says": "is written down in 1 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 74,
+    "path": "wagtail/contrib/redirects/views.py",
+    "text": "`Button`, `Column`, `IndexView`, `Redirect`, `RedirectTargetColumn`, `RedirectsReportFilterSet` and 44 more"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 18,
+  "kind": "two-in-one",
+  "subject": "wagtail/admin/compare.py",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 515,
+    "path": "wagtail/admin/compare.py",
+    "text": "only wagtail/admin/panels/ uses `ChildRelationComparison`, `ChoiceFieldComparison`, `FieldComparison`, `M2MFieldComparison` and 1 more"
+   },
+   {
+    "line": 119,
+    "path": "wagtail/admin/compare.py",
+    "text": "only wagtail/images/ uses `BlockComparison`, `StructBlockComparison`, `register_comparison_class`"
+   }
+  ],
+  "action": "Give each place its part. 1 other name are used in several places and can stay."
+ },
+ {
+  "id": 19,
+  "kind": "two-in-one",
+  "subject": "wagtail/admin/views/generic/mixins.py",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 46,
+    "path": "wagtail/admin/views/generic/mixins.py",
+    "text": "only wagtail/admin/views/pages/ uses `HookResponseMixin`, `JsonPostResponseMixin`, `LocaleMixin`"
+   },
+   {
+    "line": 255,
+    "path": "wagtail/admin/views/generic/mixins.py",
+    "text": "only wagtail/snippets/views/ uses `CreateEditViewOptionalFeaturesMixin`, `IndexViewOptionalFeaturesMixin`, `RevisionsRevertMixin`"
+   }
+  ],
+  "action": "Give each place its part. 1 other name are used in several places and can stay."
+ }
+]

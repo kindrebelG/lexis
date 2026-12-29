@@ -1,0 +1,132 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "Directory-level only: entity imports just the leaf internal/auth/acl while auth/oauth and auth/session import entity (internal/auth/oauth/code.go:62), so there is no package cycle."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "config imports leaf auth/acl and auth/tokens, and jwt/oidc/session consume config (internal/auth/oidc/register.go:10), ordinary wiring with no package cycle."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "config imports service/hub and service/cluster while service/cluster/node reads config and registers an extension (internal/service/cluster/node/bootstrap.go:43), by design and acyclic."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "common modules import the app singleton (e.g. frontend/src/common/util.js:26 $config from app/session) while app/session.js:1 imports common."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "The mutual imports are real (frontend/src/common/config.js:29, frontend/src/options/options.js:2), but they are constant tables and translation helpers, and moving gettext would improve nothing."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "entity imports service/maps and webdav while service/cluster/registry maps entity.Client (internal/service/cluster/registry/client.go:33), different subpackages with no cycle."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "clean imports txt and only the txt/report subpackage imports clean (pkg/txt/report/display.go:3), which is harmless utility layering."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "The AI layer registers files with the HTTP download registry under internal/api (internal/ai/vision/api_request.go:139)."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "config.Propagate just sets the leaf package variable download.AllowedPaths (internal/config/config.go:515), like its other package wiring."
+ },
+ {
+  "id": 9,
+  "label": "false",
+  "note": "RootPath at internal/config/customize/import.go:31 is the constant declared in customize/settings.go:17, not internal/photoprism/filename.go's function."
+ },
+ {
+  "id": 10,
+  "label": "true-useful",
+  "note": "The AI vision package queries the database directly through entity.Db and entity.FindLabel (internal/ai/vision/label_normalizer.go:326)."
+ },
+ {
+  "id": 11,
+  "label": "true-idle",
+  "note": "entity only takes the leaf customize.Settings DTO to apply user preferences (internal/entity/auth_user_settings.go:109)."
+ },
+ {
+  "id": 12,
+  "label": "true-useful",
+  "note": "Low-level common modules depend on domain models (frontend/src/common/config.js:30, session.js:38), with a cycle already worked around at session.js:675."
+ },
+ {
+  "id": 13,
+  "label": "true-useful",
+  "note": "thumb/avatar depends on photoprism.NewMediaFile, inverting the thumbnail layer (internal/thumb/avatar/user.go:103)."
+ },
+ {
+  "id": 14,
+  "label": "true-useful",
+  "note": "thumb/avatar pulls in the application config through get.Config inside the thumbnail tree (internal/thumb/avatar/user.go:93)."
+ },
+ {
+  "id": 15,
+  "label": "true-useful",
+  "note": "thumb/avatar updates entity.User records, so user-account logic sits under the thumbnail package (internal/thumb/avatar/user.go:32)."
+ },
+ {
+  "id": 16,
+  "label": "true-idle",
+  "note": "Handlers using the leaf internal/server/limiter helpers is ordinary HTTP wiring (internal/server/limiter/abort.go imports nothing from api)."
+ },
+ {
+  "id": 17,
+  "label": "true-idle",
+  "note": "Entity, search result and edit form are deliberate per-layer projections of Subject (internal/form/subject.go:10)."
+ },
+ {
+  "id": 18,
+  "label": "true-idle",
+  "note": "The form is a deliberate editable subset of the UserDetails entity (internal/form/user_details.go:4)."
+ },
+ {
+  "id": 19,
+  "label": "true-idle",
+  "note": "search.Album is a deliberate query-result projection of entity.Album (internal/entity/search/albums_results.go:8)."
+ },
+ {
+  "id": 20,
+  "label": "false",
+  "note": "These are different concepts, an NSFW detector and a label classifier, that share only ONNX session plumbing (internal/ai/nsfw/model.go:26, internal/ai/classify/model.go:29)."
+ },
+ {
+  "id": 21,
+  "label": "true-idle",
+  "note": "search.Label is a deliberate query-result projection of entity.Label (internal/entity/search/labels_results.go:8)."
+ },
+ {
+  "id": 22,
+  "label": "true-useful",
+  "note": "One handler file starting at internal/api/cluster_nodes_register.go:44 mixes HTTP, validation, credential rotation and database provisioning."
+ },
+ {
+  "id": 23,
+  "label": "true-useful",
+  "note": "bootstrap.go mixes portal HTTP calls, secret persistence, database settings and theme installation (internal/service/cluster/node/bootstrap.go:209,502,616)."
+ },
+ {
+  "id": 24,
+  "label": "true-useful",
+  "note": "The Session class mixes browser storage, auth redirects, API calls and user state (frontend/src/common/session.js:96,298,708)."
+ },
+ {
+  "id": 25,
+  "label": "true-idle",
+  "note": "The split by consumer is real, but it is one cohesive 220-line sorting module whose page helpers build on the order functions (frontend/src/common/sort.js)."
+ }
+]

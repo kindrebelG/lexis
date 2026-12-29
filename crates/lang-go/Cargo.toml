@@ -1,0 +1,14 @@
+[package]
+name = "lexis-lang-go"
+version = "0.1.0"
+edition = "2024"
+description = "Go for lexis."
+license = "MIT"
+
+[dependencies]
+lexis-tree = { path = "../tree" }
+lexis-sitter = { path = "../sitter" }
+tree-sitter-go = "0.25"
+
+[dev-dependencies]
+lexis-model = { path = "../model" }

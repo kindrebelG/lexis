@@ -1,0 +1,1863 @@
+{
+  "claims": [
+    {
+      "action": "No small change settles this. Treat them as one module, or give what both need a place of its own.",
+      "exhibits": [
+        {
+          "line": 40,
+          "path": "src/paperless/parsers/mail.py",
+          "text": "uses `ParseError`, `make_thumbnail_from_pdf` of src/documents/parsers.py, as do 3 other files of src/paperless/"
+        },
+        {
+          "line": 45,
+          "path": "src/paperless/celery.py",
+          "text": "uses `defer_file_moves`, `file_moves` of src/documents/file_moves.py, as does 1 other file of src/paperless/"
+        },
+        {
+          "line": 19,
+          "path": "src/paperless/adapter.py",
+          "text": "uses `Document` of src/documents/models.py, as does 1 other file of src/paperless/"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 30 links from src/documents/ to src/paperless/, at least 16 back",
+      "subject": "src/documents/ and src/paperless/",
+      "weight": 16.0
+    },
+    {
+      "action": "No small change settles this. Treat them as one module, or give what both need a place of its own.",
+      "exhibits": [
+        {
+          "line": 1640,
+          "path": "src/documents/views.py",
+          "text": "uses `ai_classifier`, `get_ai_document_classification`, `get_llm_output_language` of src/paperless_ai/ai_classifier.py, as does 1 other file of src/documents/"
+        },
+        {
+          "line": 85,
+          "path": "src/documents/tasks.py",
+          "text": "uses `LLMTimeoutError` of src/paperless_ai/exceptions.py, as does 1 other file of src/documents/"
+        },
+        {
+          "line": 5,
+          "path": "src/documents/management/commands/document_llmindex.py",
+          "text": "uses `llm_index_compact`, `llm_index_migrate` of src/paperless_ai/indexing.py, as does 1 other file of src/documents/"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 14 links from src/paperless_ai/ to src/documents/, at least 10 back",
+      "subject": "src/documents/ and src/paperless_ai/",
+      "weight": 10.0
+    },
+    {
+      "action": "Hand these to src-ui/src/app/services/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 5,
+          "path": "src-ui/src/app/services/hot-key.service.ts",
+          "text": "uses `HotkeyDialogComponent` of src-ui/src/app/components/common/hotkey-dialog/hotkey-dialog.component.ts"
+        },
+        {
+          "line": 6,
+          "path": "src-ui/src/app/services/open-documents.service.ts",
+          "text": "uses `ConfirmDialogComponent` of src-ui/src/app/components/common/confirm-dialog/confirm-dialog.component.ts"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by src-ui/src/app/components/ (104 links), but reaches back into it in at least 2 places",
+      "subject": "src-ui/src/app/services/",
+      "weight": 52.0
+    },
+    {
+      "action": "Move src-ui/src/app/components/common/edit-dialog/edit-dialog.component.ts out of src-ui/src/app/components/common/edit-dialog/: what is taken needs nothing else in there.",
+      "exhibits": [
+        {
+          "line": 32,
+          "path": "src-ui/src/app/components/common/input/tags/tags.component.ts",
+          "text": "uses `EditDialogMode` of src-ui/src/app/components/common/edit-dialog/edit-dialog.component.ts"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by src-ui/src/app/components/common/edit-dialog/ (46 links), but reaches back into it in at least 1 place",
+      "subject": "src-ui/src/app/components/common/input/",
+      "weight": 46.0
+    },
+    {
+      "action": "Move src-ui/src/app/components/common/pdf-editor/pdf-editor-edit-mode.ts, src-ui/src/app/components/common/pdf-viewer/pdf-viewer.types.ts out of src-ui/src/app/components/: what is taken needs nothing else in there.",
+      "exhibits": [
+        {
+          "line": 1,
+          "path": "src-ui/src/app/data/ui-settings.ts",
+          "text": "uses `PdfEditorEditMode` of src-ui/src/app/components/common/pdf-editor/pdf-editor-edit-mode.ts"
+        },
+        {
+          "line": 2,
+          "path": "src-ui/src/app/data/ui-settings.ts",
+          "text": "uses `PdfZoomScale` of src-ui/src/app/components/common/pdf-viewer/pdf-viewer.types.ts"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by src-ui/src/app/components/ (77 links), but reaches back into it in at least 2 places",
+      "subject": "src-ui/src/app/data/",
+      "weight": 38.5
+    },
+    {
+      "action": "Hand these to src/paperless/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 501,
+          "path": "src/paperless/views.py",
+          "text": "uses `llm_index_exists` of src/paperless_ai/indexing.py"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by src/paperless_ai/ (9 links), but reaches back into it in at least 1 place",
+      "subject": "src/paperless/",
+      "weight": 9.0
+    },
+    {
+      "action": "Split it by what its parts are about; the lines above are a start.",
+      "exhibits": [
+        {
+          "line": 153,
+          "path": "src/documents/signals/handlers.py",
+          "text": "document: `set_document_type`, `cleanup_document_deletion`, `send_websocket_document_updated`, `add_or_update_document_in_llm_index` and 1 more"
+        },
+        {
+          "line": 974,
+          "path": "src/documents/signals/handlers.py",
+          "text": "task: `before_task_publish_handler`, `task_prerun_handler`, `task_postrun_handler`, `task_failure_handler` and 1 more"
+        },
+        {
+          "line": 545,
+          "path": "src/documents/signals/handlers.py",
+          "text": "llm: `update_llm_suggestions_cache`, `add_or_update_document_in_llm_index`, `delete_document_from_llm_index`"
+        },
+        {
+          "line": 609,
+          "path": "src/documents/signals/handlers.py",
+          "text": "workflow: `run_workflows_added`, `run_workflows_updated`, `run_workflows`"
+        },
+        {
+          "line": 1255,
+          "path": "src/documents/signals/handlers.py",
+          "text": "connection: `close_connection_pool_on_worker_init`, `close_connection_pool_on_worker_shutdown`"
+        }
+      ],
+      "kind": "grab-bag",
+      "says": "1309 lines, used by at least 5 files: 31 functions and classes in 20 groups that do not use each other",
+      "subject": "src/documents/signals/handlers.py",
+      "weight": 20.0
+    },
+    {
+      "action": "Split it by what its parts are about; the lines above are a start.",
+      "exhibits": [
+        {
+          "line": 107,
+          "path": "src/documents/tasks.py",
+          "text": "document: `index_document`, `remove_document_from_index`, `bulk_update_documents`, `update_document_content_maybe_archive_file` and 4 more"
+        },
+        {
+          "line": 954,
+          "path": "src/documents/tasks.py",
+          "text": "bundle: `build_share_link_bundle`, `cleanup_expired_share_link_bundles`"
+        },
+        {
+          "line": 190,
+          "path": "src/documents/tasks.py",
+          "text": "file: `consume_file`, `update_document_content_maybe_archive_file`"
+        },
+        {
+          "line": 954,
+          "path": "src/documents/tasks.py",
+          "text": "link: `build_share_link_bundle`, `cleanup_expired_share_link_bundles`"
+        },
+        {
+          "line": 940,
+          "path": "src/documents/tasks.py",
+          "text": "llm: `update_document_in_llm_index`, `remove_document_from_llm_index`"
+        }
+      ],
+      "kind": "grab-bag",
+      "says": "1075 lines, used by at least 14 files: 21 functions and classes in 16 groups that do not use each other",
+      "subject": "src/documents/tasks.py",
+      "weight": 16.0
+    },
+    {
+      "action": "Move what deals with storage out of src-ui/src/app/components/common/edit-dialog/workflow-edit-dialog/, and hand this file the result.",
+      "exhibits": [
+        {
+          "line": 90,
+          "path": "src-ui/src/app/components/common/edit-dialog/workflow-edit-dialog/workflow-edit-dialog.component.ts",
+          "text": "business: `SCHEDULE_DATE_FIELD_OPTIONS`, `Consumption`, `Assignment`, `MoveToTrash`, `Tags` and 61 more"
+        },
+        {
+          "line": 204,
+          "path": "src-ui/src/app/components/common/edit-dialog/workflow-edit-dialog/workflow-edit-dialog.component.ts",
+          "text": "storage: `StoragePathAny`, `StoragePathIs`, `StoragePathNot`, `filter_has_any_storage_paths`, `filter_has_not_storage_paths` and 8 more"
+        }
+      ],
+      "kind": "leak",
+      "says": "deals with storage itself; names that say so were found in 1 of the 10 other business files in src-ui/src/app/components/common/edit-dialog/",
+      "subject": "src-ui/src/app/components/common/edit-dialog/workflow-edit-dialog/workflow-edit-dialog.component.ts",
+      "weight": 13.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "button",
+        "click",
+        "permission",
+        "pngx",
+        "document"
+      ],
+      "across": [],
+      "files": [
+        "src-ui/src/app/app-routing.module.ts",
+        "src-ui/src/app/app.component.html",
+        "src-ui/src/app/app.component.ts",
+        "src-ui/src/app/components/admin/config/config.component.html",
+        "src-ui/src/app/components/admin/config/config.component.ts",
+        "src-ui/src/app/components/admin/logs/logs.component.html",
+        "src-ui/src/app/components/admin/logs/logs.component.ts",
+        "src-ui/src/app/components/admin/settings/settings.component.html",
+        "src-ui/src/app/components/admin/settings/settings.component.ts",
+        "src-ui/src/app/components/admin/tasks/tasks.component.html",
+        "src-ui/src/app/components/admin/tasks/tasks.component.ts",
+        "src-ui/src/app/components/admin/trash/trash.component.html",
+        "src-ui/src/app/components/admin/trash/trash.component.ts",
+        "src-ui/src/app/components/admin/users-groups/users-groups.component.html",
+        "src-ui/src/app/components/admin/users-groups/users-groups.component.ts",
+        "src-ui/src/app/components/app-frame/app-frame.component.html",
+        "src-ui/src/app/components/app-frame/app-frame.component.ts",
+        "src-ui/src/app/components/app-frame/global-search/global-search.component.html",
+        "src-ui/src/app/components/app-frame/global-search/global-search.component.ts",
+        "src-ui/src/app/components/app-frame/toasts-dropdown/toasts-dropdown.component.html",
+        "src-ui/src/app/components/app-frame/toasts-dropdown/toasts-dropdown.component.ts",
+        "src-ui/src/app/components/chat/chat/chat.component.html",
+        "src-ui/src/app/components/chat/chat/chat.component.ts",
+        "src-ui/src/app/components/common/bootstrap-icon/bootstrap-icon.component.ts",
+        "src-ui/src/app/components/common/bootstrap-icon/icons.ts",
+        "src-ui/src/app/components/common/clearable-badge/clearable-badge.component.html",
+        "src-ui/src/app/components/common/clearable-badge/clearable-badge.component.ts",
+        "src-ui/src/app/components/common/confirm-button/confirm-button.component.html",
+        "src-ui/src/app/components/common/confirm-button/confirm-button.component.ts",
+        "src-ui/src/app/components/common/confirm-dialog/confirm-dialog.component.html",
+        "src-ui/src/app/components/common/confirm-dialog/confirm-dialog.component.ts",
+        "src-ui/src/app/components/common/confirm-dialog/merge-as-versions-confirm-dialog/merge-as-versions-confirm-dialog.component.html",
+        "src-ui/src/app/components/common/confirm-dialog/merge-as-versions-confirm-dialog/merge-as-versions-confirm-dialog.component.ts",
+        "src-ui/src/app/components/common/confirm-dialog/merge-confirm-dialog/merge-confirm-dialog.component.html",
+        "src-ui/src/app/components/common/confirm-dialog/merge-confirm-dialog/merge-confirm-dialog.component.ts",
+        "src-ui/src/app/components/common/confirm-dialog/password-removal-confirm-dialog/password-removal-confirm-dialog.component.html",
+        "src-ui/src/app/components/common/confirm-dialog/password-removal-confirm-dialog/password-removal-confirm-dialog.component.ts",
+        "src-ui/src/app/components/common/confirm-dialog/reprocess-confirm-dialog/reprocess-confirm-dialog.component.html",
+        "src-ui/src/app/components/common/confirm-dialog/reprocess-confirm-dialog/reprocess-confirm-dialog.component.ts",
+        "src-ui/src/app/components/common/confirm-dialog/rotate-confirm-dialog/rotate-confirm-dialog.component.html",
+        "src-ui/src/app/components/common/confirm-dialog/rotate-confirm-dialog/rotate-confirm-dialog.component.ts",
+        "src-ui/src/app/components/common/confirm-dialog/run-workflow-confirm-dialog/run-workflow-confirm-dialog.component.html",
+        "src-ui/src/app/components/common/confirm-dialog/run-workflow-confirm-dialog/run-workflow-confirm-dialog.component.ts",
+        "src-ui/src/app/components/common/confirm-dialog/zone-ocr-confirm-dialog/zone-ocr-confirm-dialog.component.html",
+        "src-ui/src/app/components/common/confirm-dialog/zone-ocr-confirm-dialog/zone-ocr-confirm-dialog.component.ts",
+        "src-ui/src/app/components/common/custom-field-display/custom-field-display.component.html",
+        "src-ui/src/app/components/common/custom-field-display/custom-field-display.component.ts",
+        "src-ui/src/app/components/common/custom-fields-dropdown/custom-fields-dropdown.component.html",
+        "src-ui/src/app/components/common/custom-fields-dropdown/custom-fields-dropdown.component.ts",
+        "src-ui/src/app/components/common/custom-fields-query-dropdown/custom-fields-query-dropdown.component.html",
+        "src-ui/src/app/components/common/custom-fields-query-dropdown/custom-fields-query-dropdown.component.ts",
+        "src-ui/src/app/components/common/dates-dropdown/dates-dropdown.component.html",
+        "src-ui/src/app/components/common/dates-dropdown/dates-dropdown.component.ts",
+        "src-ui/src/app/components/common/edit-dialog/correspondent-edit-dialog/correspondent-edit-dialog.component.html",
+        "src-ui/src/app/components/common/edit-dialog/correspondent-edit-dialog/correspondent-edit-dialog.component.ts",
+        "src-ui/src/app/components/common/edit-dialog/custom-field-edit-dialog/custom-field-edit-dialog.component.html",
+        "src-ui/src/app/components/common/edit-dialog/custom-field-edit-dialog/custom-field-edit-dialog.component.ts",
+        "src-ui/src/app/components/common/edit-dialog/document-type-edit-dialog/document-type-edit-dialog.component.html",
+        "src-ui/src/app/components/common/edit-dialog/document-type-edit-dialog/document-type-edit-dialog.component.ts",
+        "src-ui/src/app/components/common/edit-dialog/edit-dialog.component.ts",
+        "src-ui/src/app/components/common/edit-dialog/group-edit-dialog/group-edit-dialog.component.html",
+        "src-ui/src/app/components/common/edit-dialog/group-edit-dialog/group-edit-dialog.component.ts",
+        "src-ui/src/app/components/common/edit-dialog/mail-account-edit-dialog/mail-account-edit-dialog.component.html",
+        "src-ui/src/app/components/common/edit-dialog/mail-account-edit-dialog/mail-account-edit-dialog.component.ts",
+        "src-ui/src/app/components/common/edit-dialog/mail-rule-edit-dialog/mail-rule-edit-dialog.component.html",
+        "src-ui/src/app/components/common/edit-dialog/mail-rule-edit-dialog/mail-rule-edit-dialog.component.ts",
+        "src-ui/src/app/components/common/edit-dialog/storage-path-edit-dialog/storage-path-edit-dialog.component.html",
+        "src-ui/src/app/components/common/edit-dialog/storage-path-edit-dialog/storage-path-edit-dialog.component.ts",
+        "src-ui/src/app/components/common/edit-dialog/tag-edit-dialog/tag-edit-dialog.component.html",
+        "src-ui/src/app/components/common/edit-dialog/tag-edit-dialog/tag-edit-dialog.component.ts",
+        "src-ui/src/app/components/common/edit-dialog/user-edit-dialog/user-edit-dialog.component.html",
+        "src-ui/src/app/components/common/edit-dialog/user-edit-dialog/user-edit-dialog.component.ts",
+        "src-ui/src/app/components/common/edit-dialog/workflow-edit-dialog/workflow-edit-dialog.component.html",
+        "src-ui/src/app/components/common/edit-dialog/workflow-edit-dialog/workflow-edit-dialog.component.ts",
+        "src-ui/src/app/components/common/email-document-dialog/email-document-dialog.component.html",
+        "src-ui/src/app/components/common/email-document-dialog/email-document-dialog.component.ts",
+        "src-ui/src/app/components/common/filterable-dropdown/filterable-dropdown.component.html",
+        "src-ui/src/app/components/common/filterable-dropdown/filterable-dropdown.component.ts",
+        "src-ui/src/app/components/common/filterable-dropdown/toggleable-dropdown-button/toggleable-dropdown-button.component.html",
+        "src-ui/src/app/components/common/filterable-dropdown/toggleable-dropdown-button/toggleable-dropdown-button.component.ts",
+        "src-ui/src/app/components/common/hidden-tags-badge/hidden-tags-badge.component.html",
+        "src-ui/src/app/components/common/hidden-tags-badge/hidden-tags-badge.component.ts",
+        "src-ui/src/app/components/common/hotkey-dialog/hotkey-dialog.component.html",
+        "src-ui/src/app/components/common/hotkey-dialog/hotkey-dialog.component.ts",
+        "src-ui/src/app/components/common/input/abstract-input.ts",
+        "src-ui/src/app/components/common/input/check/check.component.html",
+        "src-ui/src/app/components/common/input/check/check.component.ts",
+        "src-ui/src/app/components/common/input/color/color.component.html",
+        "src-ui/src/app/components/common/input/color/color.component.ts",
+        "src-ui/src/app/components/common/input/custom-fields-values/custom-fields-values.component.html",
+        "src-ui/src/app/components/common/input/custom-fields-values/custom-fields-values.component.ts",
+        "src-ui/src/app/components/common/input/date/date.component.html",
+        "src-ui/src/app/components/common/input/date/date.component.ts",
+        "src-ui/src/app/components/common/input/document-link/document-link.component.html",
+        "src-ui/src/app/components/common/input/document-link/document-link.component.ts",
+        "src-ui/src/app/components/common/input/drag-drop-select/drag-drop-select.component.html",
+        "src-ui/src/app/components/common/input/drag-drop-select/drag-drop-select.component.ts",
+        "src-ui/src/app/components/common/input/entries/entries.component.html",
+        "src-ui/src/app/components/common/input/entries/entries.component.ts",
+        "src-ui/src/app/components/common/input/file/file.component.html",
+        "src-ui/src/app/components/common/input/file/file.component.ts",
+        "src-ui/src/app/components/common/input/monetary/monetary.component.html",
+        "src-ui/src/app/components/common/input/monetary/monetary.component.ts",
+        "src-ui/src/app/components/common/input/number/number.component.html",
+        "src-ui/src/app/components/common/input/number/number.component.ts",
+        "src-ui/src/app/components/common/input/password/password.component.html",
+        "src-ui/src/app/components/common/input/password/password.component.ts",
+        "src-ui/src/app/components/common/input/permissions/permissions-form/permissions-form.component.html",
+        "src-ui/src/app/components/common/input/permissions/permissions-form/permissions-form.component.ts",
+        "src-ui/src/app/components/common/input/permissions/permissions-group/permissions-group.component.html",
+        "src-ui/src/app/components/common/input/permissions/permissions-group/permissions-group.component.ts",
+        "src-ui/src/app/components/common/input/permissions/permissions-user/permissions-user.component.html",
+        "src-ui/src/app/components/common/input/permissions/permissions-user/permissions-user.component.ts",
+        "src-ui/src/app/components/common/input/select/select.component.html",
+        "src-ui/src/app/components/common/input/select/select.component.ts",
+        "src-ui/src/app/components/common/input/switch/switch.component.html",
+        "src-ui/src/app/components/common/input/switch/switch.component.ts",
+        "src-ui/src/app/components/common/input/tags/tags.component.html",
+        "src-ui/src/app/components/common/input/tags/tags.component.ts",
+        "src-ui/src/app/components/common/input/text/text.component.html",
+        "src-ui/src/app/components/common/input/text/text.component.ts",
+        "src-ui/src/app/components/common/input/textarea/textarea.component.html",
+        "src-ui/src/app/components/common/input/textarea/textarea.component.ts",
+        "src-ui/src/app/components/common/input/url/url.component.html",
+        "src-ui/src/app/components/common/input/url/url.component.ts",
+        "src-ui/src/app/components/common/logo/brand-mark/brand-mark.component.html",
+        "src-ui/src/app/components/common/logo/brand-mark/brand-mark.component.ts",
+        "src-ui/src/app/components/common/logo/logo.component.html",
+        "src-ui/src/app/components/common/logo/logo.component.ts",
+        "src-ui/src/app/components/common/page-header/page-header.component.html",
+        "src-ui/src/app/components/common/page-header/page-header.component.ts",
+        "src-ui/src/app/components/common/pdf-editor/pdf-editor-edit-mode.ts",
+        "src-ui/src/app/components/common/pdf-editor/pdf-editor.component.html",
+        "src-ui/src/app/components/common/pdf-editor/pdf-editor.component.ts",
+        "src-ui/src/app/components/common/pdf-viewer/pdf-viewer.component.html",
+        "src-ui/src/app/components/common/pdf-viewer/pdf-viewer.component.ts",
+        "src-ui/src/app/components/common/pdf-viewer/pdf-viewer.types.ts",
+        "src-ui/src/app/components/common/permissions-dialog/permissions-dialog.component.html",
+        "src-ui/src/app/components/common/permissions-dialog/permissions-dialog.component.ts",
+        "src-ui/src/app/components/common/permissions-filter-dropdown/permissions-filter-dropdown.component.html",
+        "src-ui/src/app/components/common/permissions-filter-dropdown/permissions-filter-dropdown.component.ts",
+        "src-ui/src/app/components/common/permissions-select/permissions-select.component.html",
+        "src-ui/src/app/components/common/permissions-select/permissions-select.component.ts",
+        "src-ui/src/app/components/common/preview-popup/preview-popup.component.html",
+        "src-ui/src/app/components/common/preview-popup/preview-popup.component.ts",
+        "src-ui/src/app/components/common/profile-edit-dialog/profile-edit-dialog.component.html",
+        "src-ui/src/app/components/common/profile-edit-dialog/profile-edit-dialog.component.ts",
+        "src-ui/src/app/components/common/release-notes-dialog/release-notes-dialog.component.html",
+        "src-ui/src/app/components/common/release-notes-dialog/release-notes-dialog.component.ts",
+        "src-ui/src/app/components/common/share-link-bundle-dialog/share-link-bundle-dialog.component.html",
+        "src-ui/src/app/components/common/share-link-bundle-dialog/share-link-bundle-dialog.component.ts",
+        "src-ui/src/app/components/common/share-links-dialog/share-links-dialog.component.html",
+        "src-ui/src/app/components/common/share-links-dialog/share-links-dialog.component.ts",
+        "src-ui/src/app/components/common/suggestions-dropdown/suggestions-dropdown.component.html",
+        "src-ui/src/app/components/common/suggestions-dropdown/suggestions-dropdown.component.ts",
+        "src-ui/src/app/components/common/system-status-dialog/system-status-dialog.component.html",
+        "src-ui/src/app/components/common/system-status-dialog/system-status-dialog.component.ts",
+        "src-ui/src/app/components/common/tag/tag.component.html",
+        "src-ui/src/app/components/common/tag/tag.component.ts",
+        "src-ui/src/app/components/common/toast/toast.component.html",
+        "src-ui/src/app/components/common/toast/toast.component.ts",
+        "src-ui/src/app/components/common/toasts/toasts.component.html",
+        "src-ui/src/app/components/common/toasts/toasts.component.ts",
+        "src-ui/src/app/components/common/upload-status-tray/upload-status-tray.component.html",
+        "src-ui/src/app/components/common/upload-status-tray/upload-status-tray.component.ts",
+        "src-ui/src/app/components/dashboard/dashboard.component.html",
+        "src-ui/src/app/components/dashboard/dashboard.component.ts",
+        "src-ui/src/app/components/dashboard/widgets/saved-view-widget/saved-view-widget.component.html",
+        "src-ui/src/app/components/dashboard/widgets/saved-view-widget/saved-view-widget.component.ts",
+        "src-ui/src/app/components/dashboard/widgets/statistics-widget/statistics-widget.component.html",
+        "src-ui/src/app/components/dashboard/widgets/statistics-widget/statistics-widget.component.ts",
+        "src-ui/src/app/components/dashboard/widgets/upload-file-widget/upload-file-widget.component.html",
+        "src-ui/src/app/components/dashboard/widgets/upload-file-widget/upload-file-widget.component.ts",
+        "src-ui/src/app/components/dashboard/widgets/welcome-widget/welcome-widget.component.html",
+        "src-ui/src/app/components/dashboard/widgets/welcome-widget/welcome-widget.component.ts",
+        "src-ui/src/app/components/dashboard/widgets/widget-frame/widget-frame.component.html",
+        "src-ui/src/app/components/dashboard/widgets/widget-frame/widget-frame.component.ts",
+        "src-ui/src/app/components/document-asn/document-asn.component.html",
+        "src-ui/src/app/components/document-asn/document-asn.component.ts",
+        "src-ui/src/app/components/document-detail/document-barcodes/document-barcodes.component.html",
+        "src-ui/src/app/components/document-detail/document-barcodes/document-barcodes.component.ts",
+        "src-ui/src/app/components/document-detail/document-detail.component.html",
+        "src-ui/src/app/components/document-detail/document-detail.component.ts",
+        "src-ui/src/app/components/document-detail/document-history/document-history.component.html",
+        "src-ui/src/app/components/document-detail/document-history/document-history.component.ts",
+        "src-ui/src/app/components/document-detail/document-version-dropdown/add-existing-document-version-dialog/add-existing-document-version-dialog.component.html",
+        "src-ui/src/app/components/document-detail/document-version-dropdown/add-existing-document-version-dialog/add-existing-document-version-dialog.component.ts",
+        "src-ui/src/app/components/document-detail/document-version-dropdown/document-version-dropdown.component.html",
+        "src-ui/src/app/components/document-detail/document-version-dropdown/document-version-dropdown.component.ts",
+        "src-ui/src/app/components/document-detail/metadata-collapse/metadata-collapse.component.html",
+        "src-ui/src/app/components/document-detail/metadata-collapse/metadata-collapse.component.ts",
+        "src-ui/src/app/components/document-list/bulk-editor/bulk-editor.component.html",
+        "src-ui/src/app/components/document-list/bulk-editor/bulk-editor.component.ts",
+        "src-ui/src/app/components/document-list/bulk-editor/custom-fields-bulk-edit-dialog/custom-fields-bulk-edit-dialog.component.html",
+        "src-ui/src/app/components/document-list/bulk-editor/custom-fields-bulk-edit-dialog/custom-fields-bulk-edit-dialog.component.ts",
+        "src-ui/src/app/components/document-list/document-card-large/document-card-large.component.html",
+        "src-ui/src/app/components/document-list/document-card-large/document-card-large.component.ts",
+        "src-ui/src/app/components/document-list/document-card-small/document-card-small.component.html",
+        "src-ui/src/app/components/document-list/document-card-small/document-card-small.component.ts",
+        "src-ui/src/app/components/document-list/document-list.component.html",
+        "src-ui/src/app/components/document-list/document-list.component.ts",
+        "src-ui/src/app/components/document-list/filter-editor/filter-editor.component.html",
+        "src-ui/src/app/components/document-list/filter-editor/filter-editor.component.ts",
+        "src-ui/src/app/components/document-list/save-view-config-dialog/save-view-config-dialog.component.html",
+        "src-ui/src/app/components/document-list/save-view-config-dialog/save-view-config-dialog.component.ts",
+        "src-ui/src/app/components/document-notes/document-notes.component.html",
+        "src-ui/src/app/components/document-notes/document-notes.component.ts",
+        "src-ui/src/app/components/file-drop/file-drop.component.html",
+        "src-ui/src/app/components/file-drop/file-drop.component.ts",
+        "src-ui/src/app/components/loading-component/loading.component.ts",
+        "src-ui/src/app/components/manage/document-attributes/custom-fields/custom-fields.component.html",
+        "src-ui/src/app/components/manage/document-attributes/custom-fields/custom-fields.component.ts",
+        "src-ui/src/app/components/manage/document-attributes/document-attributes.component.html",
+        "src-ui/src/app/components/manage/document-attributes/document-attributes.component.ts",
+        "src-ui/src/app/components/manage/document-attributes/management-list/correspondent-list/correspondent-list.component.ts",
+        "src-ui/src/app/components/manage/document-attributes/management-list/document-type-list/document-type-list.component.ts",
+        "src-ui/src/app/components/manage/document-attributes/management-list/management-list.component.html",
+        "src-ui/src/app/components/manage/document-attributes/management-list/management-list.component.ts",
+        "src-ui/src/app/components/manage/document-attributes/management-list/storage-path-list/storage-path-list.component.ts",
+        "src-ui/src/app/components/manage/document-attributes/management-list/tag-list/tag-list.component.ts",
+        "src-ui/src/app/components/manage/mail/mail.component.html",
+        "src-ui/src/app/components/manage/mail/mail.component.ts",
+        "src-ui/src/app/components/manage/mail/processed-mail-dialog/processed-mail-dialog.component.html",
+        "src-ui/src/app/components/manage/mail/processed-mail-dialog/processed-mail-dialog.component.ts",
+        "src-ui/src/app/components/manage/ocr-templates/ocr-template-editor/ocr-template-editor-zone-list/ocr-template-editor-zone-list.component.html",
+        "src-ui/src/app/components/manage/ocr-templates/ocr-template-editor/ocr-template-editor-zone-list/ocr-template-editor-zone-list.component.ts",
+        "src-ui/src/app/components/manage/ocr-templates/ocr-template-editor/ocr-template-editor.component.html",
+        "src-ui/src/app/components/manage/ocr-templates/ocr-template-editor/ocr-template-editor.component.ts",
+        "src-ui/src/app/components/manage/ocr-templates/ocr-template-editor/zone-geometry.ts",
+        "src-ui/src/app/components/manage/ocr-templates/ocr-templates.component.html",
+        "src-ui/src/app/components/manage/ocr-templates/ocr-templates.component.ts",
+        "src-ui/src/app/components/manage/saved-views/saved-views.component.html",
+        "src-ui/src/app/components/manage/saved-views/saved-views.component.ts",
+        "src-ui/src/app/components/manage/share-links/share-link-bundle-list/share-link-bundle-list.component.html",
+        "src-ui/src/app/components/manage/share-links/share-link-bundle-list/share-link-bundle-list.component.ts",
+        "src-ui/src/app/components/manage/share-links/share-link-list/share-link-list.component.html",
+        "src-ui/src/app/components/manage/share-links/share-link-list/share-link-list.component.ts",
+        "src-ui/src/app/components/manage/share-links/share-links.component.html",
+        "src-ui/src/app/components/manage/share-links/share-links.component.ts",
+        "src-ui/src/app/components/manage/workflows/workflows.component.html",
+        "src-ui/src/app/components/manage/workflows/workflows.component.ts",
+        "src-ui/src/app/components/not-found/not-found.component.html",
+        "src-ui/src/app/components/not-found/not-found.component.ts",
+        "src-ui/src/app/components/with-permissions/with-permissions.component.ts",
+        "src-ui/src/app/data/auditlog-entry.ts",
+        "src-ui/src/app/data/bulk-operation.ts",
+        "src-ui/src/app/data/correspondent.ts",
+        "src-ui/src/app/data/custom-field-instance.ts",
+        "src-ui/src/app/data/custom-field-query.ts",
+        "src-ui/src/app/data/custom-field.ts",
+        "src-ui/src/app/data/datatype.ts",
+        "src-ui/src/app/data/document-barcode.ts",
+        "src-ui/src/app/data/document-metadata.ts",
+        "src-ui/src/app/data/document-note.ts",
+        "src-ui/src/app/data/document-suggestions.ts",
+        "src-ui/src/app/data/document-type.ts",
+        "src-ui/src/app/data/document.ts",
+        "src-ui/src/app/data/filter-rule-type.ts",
+        "src-ui/src/app/data/filter-rule.ts",
+        "src-ui/src/app/data/group.ts",
+        "src-ui/src/app/data/mail-account.ts",
+        "src-ui/src/app/data/mail-rule.ts",
+        "src-ui/src/app/data/matching-model.ts",
+        "src-ui/src/app/data/object-with-id.ts",
+        "src-ui/src/app/data/object-with-permissions.ts",
+        "src-ui/src/app/data/ocr-template.ts",
+        "src-ui/src/app/data/paperless-config.ts",
+        "src-ui/src/app/data/paperless-task.ts",
+        "src-ui/src/app/data/processed-mail.ts",
+        "src-ui/src/app/data/results.ts",
+        "src-ui/src/app/data/saved-view-icons.ts",
+        "src-ui/src/app/data/saved-view.ts",
+        "src-ui/src/app/data/share-link-bundle.ts",
+        "src-ui/src/app/data/share-link.ts",
+        "src-ui/src/app/data/storage-keys.ts",
+        "src-ui/src/app/data/storage-path.ts",
+        "src-ui/src/app/data/system-status.ts",
+        "src-ui/src/app/data/tag.ts",
+        "src-ui/src/app/data/ui-settings.ts",
+        "src-ui/src/app/data/user-profile.ts",
+        "src-ui/src/app/data/user.ts",
+        "src-ui/src/app/data/websocket-document-updated-message.ts",
+        "src-ui/src/app/data/websocket-documents-deleted-message.ts",
+        "src-ui/src/app/data/websocket-progress-message.ts",
+        "src-ui/src/app/data/workflow-action.ts",
+        "src-ui/src/app/data/workflow-trigger.ts",
+        "src-ui/src/app/data/workflow.ts",
+        "src-ui/src/app/directives/if-object-permissions.directive.ts",
+        "src-ui/src/app/directives/if-owner.directive.ts",
+        "src-ui/src/app/directives/if-permissions.directive.ts",
+        "src-ui/src/app/directives/sortable.directive.ts",
+        "src-ui/src/app/guards/dirty-doc.guard.ts",
+        "src-ui/src/app/guards/dirty-form.guard.ts",
+        "src-ui/src/app/guards/dirty-saved-view.guard.ts",
+        "src-ui/src/app/guards/permissions.guard.ts",
+        "src-ui/src/app/interceptors/api-version.interceptor.ts",
+        "src-ui/src/app/interceptors/auth-expiry.interceptor.ts",
+        "src-ui/src/app/interceptors/csrf.interceptor.ts",
+        "src-ui/src/app/pipes/correspondent-name.pipe.ts",
+        "src-ui/src/app/pipes/custom-date.pipe.ts",
+        "src-ui/src/app/pipes/display-tags.pipe.ts",
+        "src-ui/src/app/pipes/document-title.pipe.ts",
+        "src-ui/src/app/pipes/document-type-name.pipe.ts",
+        "src-ui/src/app/pipes/file-size.pipe.ts",
+        "src-ui/src/app/pipes/filter.pipe.ts",
+        "src-ui/src/app/pipes/is-number.pipe.ts",
+        "src-ui/src/app/pipes/markdown.pipe.ts",
+        "src-ui/src/app/pipes/object-name.pipe.ts",
+        "src-ui/src/app/pipes/safeurl.pipe.ts",
+        "src-ui/src/app/pipes/storage-path-name.pipe.ts",
+        "src-ui/src/app/pipes/username.pipe.ts",
+        "src-ui/src/app/pipes/yes-no.pipe.ts",
+        "src-ui/src/app/services/chat.service.ts",
+        "src-ui/src/app/services/component-router.service.ts",
+        "src-ui/src/app/services/config.service.ts",
+        "src-ui/src/app/services/django-messages.service.ts",
+        "src-ui/src/app/services/document-list-view.service.ts",
+        "src-ui/src/app/services/hot-key.service.ts",
+        "src-ui/src/app/services/open-documents.service.ts",
+        "src-ui/src/app/services/permissions.service.ts",
+        "src-ui/src/app/services/profile.service.ts",
+        "src-ui/src/app/services/rest/abstract-name-filter-service.ts",
+        "src-ui/src/app/services/rest/abstract-paperless-service.ts",
+        "src-ui/src/app/services/rest/correspondent.service.ts",
+        "src-ui/src/app/services/rest/custom-fields.service.ts",
+        "src-ui/src/app/services/rest/document-notes.service.ts",
+        "src-ui/src/app/services/rest/document-type.service.ts",
+        "src-ui/src/app/services/rest/document.service.ts",
+        "src-ui/src/app/services/rest/group.service.ts",
+        "src-ui/src/app/services/rest/log.service.ts",
+        "src-ui/src/app/services/rest/mail-account.service.ts",
+        "src-ui/src/app/services/rest/mail-rule.service.ts",
+        "src-ui/src/app/services/rest/ocr-template.service.ts",
+        "src-ui/src/app/services/rest/processed-mail.service.ts",
+        "src-ui/src/app/services/rest/remote-version.service.ts",
+        "src-ui/src/app/services/rest/saved-view.service.ts",
+        "src-ui/src/app/services/rest/search.service.ts",
+        "src-ui/src/app/services/rest/share-link-bundle.service.ts",
+        "src-ui/src/app/services/rest/share-link.service.ts",
+        "src-ui/src/app/services/rest/storage-path.service.ts",
+        "src-ui/src/app/services/rest/tag.service.ts",
+        "src-ui/src/app/services/rest/user.service.ts",
+        "src-ui/src/app/services/rest/workflow.service.ts",
+        "src-ui/src/app/services/settings.service.ts",
+        "src-ui/src/app/services/system-status.service.ts",
+        "src-ui/src/app/services/task-notification.service.ts",
+        "src-ui/src/app/services/tasks.service.ts",
+        "src-ui/src/app/services/toast.service.ts",
+        "src-ui/src/app/services/trash.service.ts",
+        "src-ui/src/app/services/upload-documents.service.ts",
+        "src-ui/src/app/services/websocket-status.service.ts",
+        "src-ui/src/app/utils/color.ts",
+        "src-ui/src/app/utils/custom-field-query-element.ts",
+        "src-ui/src/app/utils/document-operation.ts",
+        "src-ui/src/app/utils/filter-rules.ts",
+        "src-ui/src/app/utils/flatten-tags.ts",
+        "src-ui/src/app/utils/http.ts",
+        "src-ui/src/app/utils/navigation.ts",
+        "src-ui/src/app/utils/ngb-date-parser-formatter.ts",
+        "src-ui/src/app/utils/ngb-input-date-picker-config.ts",
+        "src-ui/src/app/utils/ngb-iso-date-adapter.ts",
+        "src-ui/src/app/utils/popper-options.ts",
+        "src-ui/src/app/utils/query-params.ts",
+        "src-ui/src/app/utils/tag-display.ts",
+        "src-ui/src/app/utils/text-search.ts",
+        "src-ui/src/app/utils/version.ts"
+      ],
+      "flat": false,
+      "inside": 0.9900000095367432,
+      "path": "src-ui/src/app",
+      "uses": []
+    },
+    {
+      "about": [
+        "logger",
+        "filename",
+        "path",
+        "document",
+        "request"
+      ],
+      "across": [],
+      "files": [
+        "src/conftest.py",
+        "src/documents/__init__.py",
+        "src/documents/_snowball_stopwords.py",
+        "src/documents/admin.py",
+        "src/documents/apps.py",
+        "src/documents/barcodes.py",
+        "src/documents/bulk_download.py",
+        "src/documents/bulk_edit.py",
+        "src/documents/bulk_operations.py",
+        "src/documents/caching.py",
+        "src/documents/checks.py",
+        "src/documents/classifier.py",
+        "src/documents/conditionals.py",
+        "src/documents/consumer.py",
+        "src/documents/context_processors.py",
+        "src/documents/converters.py",
+        "src/documents/data_models.py",
+        "src/documents/double_sided.py",
+        "src/documents/export/compression.py",
+        "src/documents/export/sinks.py",
+        "src/documents/file_handling.py",
+        "src/documents/file_moves.py",
+        "src/documents/filters.py",
+        "src/documents/loggers.py",
+        "src/documents/mail.py",
+        "src/documents/management/commands/base.py",
+        "src/documents/management/commands/convert_mariadb_uuid.py",
+        "src/documents/management/commands/document_archiver.py",
+        "src/documents/management/commands/document_consumer.py",
+        "src/documents/management/commands/document_create_classifier.py",
+        "src/documents/management/commands/document_exporter.py",
+        "src/documents/management/commands/document_fuzzy_match.py",
+        "src/documents/management/commands/document_importer.py",
+        "src/documents/management/commands/document_index.py",
+        "src/documents/management/commands/document_llmindex.py",
+        "src/documents/management/commands/document_renamer.py",
+        "src/documents/management/commands/document_retagger.py",
+        "src/documents/management/commands/document_sanity_checker.py",
+        "src/documents/management/commands/document_thumbnails.py",
+        "src/documents/management/commands/manage_superuser.py",
+        "src/documents/management/commands/mixins.py",
+        "src/documents/management/commands/prune_audit_logs.py",
+        "src/documents/matching.py",
+        "src/documents/media_lock.py",
+        "src/documents/migrations/0016_sha256_checksums.py",
+        "src/documents/migrations/0017_migrate_fulltext_query_field_prefixes.py",
+        "src/documents/migrations/0019_task_system_redesign.py",
+        "src/documents/migrations/0020_drop_celery_results.py",
+        "src/documents/migrations/0021_widen_workflow_integer_fields.py",
+        "src/documents/migrations/0023_savedview_icon.py",
+        "src/documents/models.py",
+        "src/documents/parsers.py",
+        "src/documents/pdf_ops.py",
+        "src/documents/permissions.py",
+        "src/documents/plugins/base.py",
+        "src/documents/plugins/date_parsing/__init__.py",
+        "src/documents/plugins/date_parsing/base.py",
+        "src/documents/plugins/date_parsing/regex_parser.py",
+        "src/documents/plugins/helpers.py",
+        "src/documents/regex.py",
+        "src/documents/sanity_checker.py",
+        "src/documents/schema.py",
+        "src/documents/search/__init__.py",
+        "src/documents/search/_backend.py",
+        "src/documents/search/_errors.py",
+        "src/documents/search/_fields.py",
+        "src/documents/search/_query.py",
+        "src/documents/search/_registry.py",
+        "src/documents/search/_schema.py",
+        "src/documents/search/_tokenizer.py",
+        "src/documents/serialisers.py",
+        "src/documents/settings.py",
+        "src/documents/signals/__init__.py",
+        "src/documents/signals/handlers.py",
+        "src/documents/tag_hierarchy.py",
+        "src/documents/tasks.py",
+        "src/documents/templates/account/account_inactive.html",
+        "src/documents/templates/account/login.html",
+        "src/documents/templates/account/password_reset.html",
+        "src/documents/templates/account/password_reset_done.html",
+        "src/documents/templates/account/password_reset_from_key.html",
+        "src/documents/templates/account/password_reset_from_key_done.html",
+        "src/documents/templates/account/signup.html",
+        "src/documents/templates/index.html",
+        "src/documents/templates/mfa/authenticate.html",
+        "src/documents/templates/paperless-ngx/base.html",
+        "src/documents/templates/paperless-ngx/snippets/svg_leaf.html",
+        "src/documents/templates/paperless-ngx/snippets/svg_logo.html",
+        "src/documents/templates/socialaccount/authentication_error.html",
+        "src/documents/templates/socialaccount/login.html",
+        "src/documents/templates/socialaccount/signup.html",
+        "src/documents/templating/environment.py",
+        "src/documents/templating/filepath.py",
+        "src/documents/templating/filters.py",
+        "src/documents/templating/utils.py",
+        "src/documents/templating/workflows.py",
+        "src/documents/utils.py",
+        "src/documents/validators.py",
+        "src/documents/versioning.py",
+        "src/documents/views.py",
+        "src/documents/workflows/actions.py",
+        "src/documents/workflows/ai.py",
+        "src/documents/workflows/mutations.py",
+        "src/documents/workflows/utils.py",
+        "src/documents/workflows/webhooks.py",
+        "src/documents/zone_ocr.py",
+        "src/manage.py",
+        "src/paperless/__init__.py",
+        "src/paperless/adapter.py",
+        "src/paperless/admin.py",
+        "src/paperless/apps.py",
+        "src/paperless/asgi.py",
+        "src/paperless/auth.py",
+        "src/paperless/cache.py",
+        "src/paperless/celery.py",
+        "src/paperless/checks.py",
+        "src/paperless/config.py",
+        "src/paperless/consumers.py",
+        "src/paperless/db_cache.py",
+        "src/paperless/fields.py",
+        "src/paperless/filters.py",
+        "src/paperless/logging.py",
+        "src/paperless/middleware.py",
+        "src/paperless/migrations/0016_alter_applicationconfiguration_ai_enabled.py",
+        "src/paperless/models.py",
+        "src/paperless/network.py",
+        "src/paperless/parsers/__init__.py",
+        "src/paperless/parsers/mail.py",
+        "src/paperless/parsers/registry.py",
+        "src/paperless/parsers/remote.py",
+        "src/paperless/parsers/tesseract.py",
+        "src/paperless/parsers/text.py",
+        "src/paperless/parsers/tika.py",
+        "src/paperless/parsers/utils.py",
+        "src/paperless/serialisers.py",
+        "src/paperless/settings/__init__.py",
+        "src/paperless/settings/custom.py",
+        "src/paperless/settings/parsers.py",
+        "src/paperless/signals.py",
+        "src/paperless/signed_pickle.py",
+        "src/paperless/urls.py",
+        "src/paperless/utils.py",
+        "src/paperless/validators.py",
+        "src/paperless/version.py",
+        "src/paperless/views.py",
+        "src/paperless/wsgi.py",
+        "src/paperless_ai/ai_classifier.py",
+        "src/paperless_ai/base_model.py",
+        "src/paperless_ai/chat.py",
+        "src/paperless_ai/client.py",
+        "src/paperless_ai/db.py",
+        "src/paperless_ai/embedding.py",
+        "src/paperless_ai/exceptions.py",
+        "src/paperless_ai/indexing.py",
+        "src/paperless_ai/matching.py",
+        "src/paperless_ai/migrations/__init__.py",
+        "src/paperless_ai/migrations/m0001_v1_to_v2.py",
+        "src/paperless_ai/prompts/context.py",
+        "src/paperless_ai/prompts/render.py",
+        "src/paperless_ai/tables.py",
+        "src/paperless_ai/taxonomy.py",
+        "src/paperless_ai/vector_store.py",
+        "src/paperless_mail/admin.py",
+        "src/paperless_mail/apps.py",
+        "src/paperless_mail/filters.py",
+        "src/paperless_mail/mail.py",
+        "src/paperless_mail/management/commands/mail_fetcher.py",
+        "src/paperless_mail/migrations/0004_processedmail_uid_validity.py",
+        "src/paperless_mail/models.py",
+        "src/paperless_mail/oauth.py",
+        "src/paperless_mail/preprocessor.py",
+        "src/paperless_mail/serialisers.py",
+        "src/paperless_mail/tasks.py",
+        "src/paperless_mail/templates/email_msg_template.html",
+        "src/paperless_mail/templates/tailwind.config.js",
+        "src/paperless_mail/views.py",
+        "src/paperless_testing/__init__.py",
+        "src/paperless_testing/assertions.py",
+        "src/paperless_testing/dirs.py",
+        "src/paperless_testing/factories.py",
+        "src/paperless_testing/fakes/progress.py",
+        "src/paperless_testing/http.py",
+        "src/paperless_testing/locks.py",
+        "src/paperless_testing/migrations.py",
+        "src/paperless_testing/permissions.py",
+        "src/paperless_testing/retry.py",
+        "src/paperless_testing/samples.py",
+        "src/paperless_testing/typed_factory.py"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "src",
+      "uses": []
+    },
+    {
+      "about": [
+        "alpine",
+        "redis",
+        "image",
+        "docker",
+        "dbengine"
+      ],
+      "across": [],
+      "files": [
+        "docker/compose/docker-compose.ci-test.yml",
+        "docker/compose/docker-compose.mariadb-tika.yml",
+        "docker/compose/docker-compose.mariadb.yml",
+        "docker/compose/docker-compose.portainer.yml",
+        "docker/compose/docker-compose.postgres-tika.yml",
+        "docker/compose/docker-compose.postgres.yml",
+        "docker/compose/docker-compose.sqlite-tika.yml",
+        "docker/compose/docker-compose.sqlite.yml",
+        "docker/install_management_commands.sh",
+        "docker/management_script.sh",
+        "docker/rootfs/etc/profile.d/contenv.sh",
+        "docker/rootfs/usr/local/bin/deduplicate.py",
+        "docker/rootfs/usr/local/bin/wait-for-redis.py"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "docker",
+      "uses": []
+    },
+    {
+      "about": [
+        "canvas",
+        "test",
+        "diacritic",
+        "esbuild",
+        "eslint"
+      ],
+      "across": [],
+      "files": [
+        "src-ui/eslint.config.js",
+        "src-ui/jest.config.js",
+        "src-ui/playwright.config.ts",
+        "src-ui/pnpm-lock.yaml",
+        "src-ui/pnpm-workspace.yaml",
+        "src-ui/setup-jest.ts"
+      ],
+      "flat": true,
+      "inside": 1.0,
+      "path": "src-ui",
+      "uses": []
+    },
+    {
+      "about": [
+        "django",
+        "project",
+        "secret",
+        "language",
+        "webserver"
+      ],
+      "across": [],
+      "files": [
+        "crowdin.yml",
+        "install-paperless-ngx.sh",
+        "pyproject.toml",
+        "zensical.toml"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "",
+      "uses": []
+    },
+    {
+      "about": [
+        "charset",
+        "backdrop",
+        "theme",
+        "pngx",
+        "app"
+      ],
+      "across": [],
+      "files": [
+        "src-ui/src/index.html",
+        "src-ui/src/main.ts",
+        "src-ui/src/polyfills.ts",
+        "src-ui/src/typings.d.ts"
+      ],
+      "flat": true,
+      "inside": 0.0,
+      "path": "src-ui/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src-ui/src/app"
+          },
+          "links": 18
+        }
+      ]
+    },
+    {
+      "about": [
+        "host",
+        "socket",
+        "app",
+        "tag",
+        "api"
+      ],
+      "across": [],
+      "files": [
+        "src-ui/src/environments/environment.e2e.ts",
+        "src-ui/src/environments/environment.prod.ts",
+        "src-ui/src/environments/environment.ts"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "src-ui/src/environments",
+      "uses": []
+    }
+  ],
+  "files": 586,
+  "layers": [
+    {
+      "apart": [],
+      "path": "src-ui/src/app",
+      "rows": [
+        [
+          {
+            "about": [
+              "modal",
+              "subject",
+              "route"
+            ],
+            "altitude": 26,
+            "files": 4,
+            "inside": 0.0,
+            "path": "src-ui/src/app/guards"
+          },
+          {
+            "about": [
+              "http",
+              "request",
+              "csrf"
+            ],
+            "altitude": 10,
+            "files": 3,
+            "inside": 0.0,
+            "path": "src-ui/src/app/interceptors"
+          }
+        ],
+        [
+          {
+            "about": [
+              "click",
+              "dropdown",
+              "form"
+            ],
+            "altitude": 24,
+            "files": 241,
+            "inside": 0.4000000059604645,
+            "path": "src-ui/src/app/components"
+          }
+        ],
+        [
+          {
+            "about": [
+              "permission",
+              "sortable",
+              "embedded"
+            ],
+            "altitude": 23,
+            "files": 4,
+            "inside": 0.0,
+            "path": "src-ui/src/app/directives"
+          },
+          {
+            "about": [
+              "unit",
+              "url",
+              "user"
+            ],
+            "altitude": 29,
+            "files": 14,
+            "inside": 0.029999999329447746,
+            "path": "src-ui/src/app/pipes"
+          }
+        ],
+        [
+          {
+            "about": [
+              "document",
+              "rest",
+              "post"
+            ],
+            "altitude": 30,
+            "files": 39,
+            "inside": 0.09000000357627869,
+            "path": "src-ui/src/app/services"
+          }
+        ],
+        [
+          {
+            "about": [
+              "rgb",
+              "hex",
+              "hsl"
+            ],
+            "altitude": 30,
+            "files": 15,
+            "inside": 0.0,
+            "path": "src-ui/src/app/utils"
+          }
+        ],
+        [
+          {
+            "about": [
+              "category",
+              "ocr",
+              "barcode"
+            ],
+            "altitude": 37,
+            "files": 43,
+            "inside": 0.11999999731779099,
+            "path": "src-ui/src/app/data"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src-ui/src/app/components/document-asn",
+        "src-ui/src/app/components/file-drop"
+      ],
+      "path": "src-ui/src/app/components",
+      "rows": [
+        [
+          {
+            "about": [
+              "popover",
+              "ngb",
+              "slim"
+            ],
+            "altitude": 17,
+            "files": 6,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/app-frame"
+          },
+          {
+            "about": [
+              "widget",
+              "file",
+              "tour"
+            ],
+            "altitude": 18,
+            "files": 12,
+            "inside": 0.12999999523162842,
+            "path": "src-ui/src/app/components/dashboard"
+          },
+          {
+            "about": [
+              "document",
+              "zoom",
+              "pdf"
+            ],
+            "altitude": 18,
+            "files": 12,
+            "inside": 0.009999999776482582,
+            "path": "src-ui/src/app/components/document-detail"
+          },
+          {
+            "about": [
+              "note",
+              "form",
+              "network"
+            ],
+            "altitude": 52,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/document-notes"
+          },
+          {
+            "about": [
+              "zone",
+              "ocr",
+              "mail"
+            ],
+            "altitude": 23,
+            "files": 31,
+            "inside": 0.05000000074505806,
+            "path": "src-ui/src/app/components/manage"
+          },
+          {
+            "about": [
+              "logo",
+              "router",
+              "pngx"
+            ],
+            "altitude": 13,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/not-found"
+          }
+        ],
+        [
+          {
+            "about": [
+              "task",
+              "log",
+              "trash"
+            ],
+            "altitude": 34,
+            "files": 12,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/admin"
+          },
+          {
+            "about": [
+              "message",
+              "chat",
+              "typewriter"
+            ],
+            "altitude": 52,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/chat"
+          },
+          {
+            "about": [
+              "correspondent",
+              "path",
+              "tag"
+            ],
+            "altitude": 22,
+            "files": 14,
+            "inside": 0.009999999776482582,
+            "path": "src-ui/src/app/components/document-list"
+          }
+        ],
+        [
+          {
+            "about": [
+              "select",
+              "accordion",
+              "email"
+            ],
+            "altitude": 24,
+            "files": 142,
+            "inside": 0.25999999046325684,
+            "path": "src-ui/src/app/components/common"
+          }
+        ],
+        [
+          {
+            "about": [
+              "subject",
+              "unsubscribe"
+            ],
+            "altitude": 53,
+            "files": 1,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/loading-component"
+          }
+        ],
+        [
+          {
+            "about": [
+              "permission"
+            ],
+            "altitude": 12,
+            "files": 1,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/with-permissions"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "src",
+      "rows": [
+        [
+          {
+            "about": [
+              "conn",
+              "prompt",
+              "ai"
+            ],
+            "altitude": 19,
+            "files": 16,
+            "inside": 0.4399999976158142,
+            "path": "src/paperless_ai"
+          },
+          {
+            "about": [
+              "mail",
+              "message",
+              "account"
+            ],
+            "altitude": 32,
+            "files": 14,
+            "inside": 0.4300000071525574,
+            "path": "src/paperless_mail"
+          },
+          {
+            "about": [
+              "directory",
+              "media",
+              "testing"
+            ],
+            "altitude": 16,
+            "files": 12,
+            "inside": 0.10000000149011612,
+            "path": "src/paperless_testing"
+          }
+        ],
+        [
+          {
+            "about": [
+              "document",
+              "workflow",
+              "pk"
+            ],
+            "altitude": 25,
+            "files": 105,
+            "inside": 0.7699999809265137,
+            "path": "src/documents"
+          }
+        ],
+        [
+          {
+            "about": [
+              "os",
+              "pdf",
+              "url"
+            ],
+            "altitude": 22,
+            "files": 39,
+            "inside": 0.5600000023841858,
+            "path": "src/paperless"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src-ui/src/app/components/common/custom-field-display",
+        "src-ui/src/app/components/common/email-document-dialog",
+        "src-ui/src/app/components/common/hotkey-dialog",
+        "src-ui/src/app/components/common/logo"
+      ],
+      "path": "src-ui/src/app/components/common",
+      "rows": [
+        [
+          {
+            "about": [
+              "focus",
+              "keydown"
+            ],
+            "altitude": 11,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/custom-fields-dropdown"
+          },
+          {
+            "about": [
+              "unit",
+              "amount",
+              "fieldset"
+            ],
+            "altitude": 22,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/custom-fields-query-dropdown"
+          },
+          {
+            "about": [
+              "footer",
+              "debounce",
+              "til"
+            ],
+            "altitude": 14,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/dates-dropdown"
+          },
+          {
+            "about": [
+              "trigger",
+              "mail",
+              "test"
+            ],
+            "altitude": 28,
+            "files": 21,
+            "inside": 0.05000000074505806,
+            "path": "src-ui/src/app/components/common/edit-dialog"
+          },
+          {
+            "about": [
+              "toggleable",
+              "filterable",
+              "branch"
+            ],
+            "altitude": 14,
+            "files": 4,
+            "inside": 0.05000000074505806,
+            "path": "src-ui/src/app/components/common/filterable-dropdown"
+          },
+          {
+            "about": [
+              "ui",
+              "app"
+            ],
+            "altitude": 50,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/hidden-tags-badge"
+          },
+          {
+            "about": [
+              "header",
+              "clipboard"
+            ],
+            "altitude": 8,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/page-header"
+          },
+          {
+            "about": [
+              "editor",
+              "click",
+              "mdash"
+            ],
+            "altitude": 27,
+            "files": 3,
+            "inside": 0.07999999821186066,
+            "path": "src-ui/src/app/components/common/pdf-editor"
+          },
+          {
+            "about": [
+              "form",
+              "clicked",
+              "switch"
+            ],
+            "altitude": 19,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/permissions-dialog"
+          },
+          {
+            "about": [
+              "owner",
+              "user",
+              "unowned"
+            ],
+            "altitude": 49,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/permissions-filter-dropdown"
+          },
+          {
+            "about": [
+              "permission",
+              "order",
+              "touched"
+            ],
+            "altitude": 6,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/permissions-select"
+          },
+          {
+            "about": [
+              "popup",
+              "http",
+              "mouseenter"
+            ],
+            "altitude": 19,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/preview-popup"
+          },
+          {
+            "about": [
+              "totp",
+              "profile",
+              "password"
+            ],
+            "altitude": 27,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/profile-edit-dialog"
+          },
+          {
+            "about": [
+              "note",
+              "url",
+              "git"
+            ],
+            "altitude": 18,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/release-notes-dialog"
+          },
+          {
+            "about": [
+              "bundle",
+              "byte"
+            ],
+            "altitude": 6,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/share-link-bundle-dialog"
+          },
+          {
+            "about": [
+              "link",
+              "navigator"
+            ],
+            "altitude": 6,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/share-links-dialog"
+          },
+          {
+            "about": [
+              "dropdown",
+              "ml",
+              "correspondent"
+            ],
+            "altitude": 23,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/suggestions-dropdown"
+          },
+          {
+            "about": [
+              "task",
+              "pngx",
+              "migration"
+            ],
+            "altitude": 26,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/system-status-dialog"
+          },
+          {
+            "about": [
+              "toast"
+            ],
+            "altitude": 8,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/toasts"
+          },
+          {
+            "about": [
+              "upload",
+              "tray",
+              "websocket"
+            ],
+            "altitude": 22,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/upload-status-tray"
+          }
+        ],
+        [
+          {
+            "about": [
+              "clearable",
+              "width",
+              "selected"
+            ],
+            "altitude": 29,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/clearable-badge"
+          },
+          {
+            "about": [
+              "button",
+              "popover",
+              "ngb"
+            ],
+            "altitude": 10,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/confirm-button"
+          },
+          {
+            "about": [
+              "dialog",
+              "ocr",
+              "zone"
+            ],
+            "altitude": 15,
+            "files": 16,
+            "inside": 0.12999999523162842,
+            "path": "src-ui/src/app/components/common/confirm-dialog"
+          },
+          {
+            "about": [
+              "monetary",
+              "removable",
+              "detector"
+            ],
+            "altitude": 24,
+            "files": 41,
+            "inside": 0.18000000715255737,
+            "path": "src-ui/src/app/components/common/input"
+          },
+          {
+            "about": [
+              "pdf",
+              "zoom",
+              "page"
+            ],
+            "altitude": 47,
+            "files": 3,
+            "inside": 0.10999999940395355,
+            "path": "src-ui/src/app/components/common/pdf-viewer"
+          },
+          {
+            "about": [
+              "hovered",
+              "autohide",
+              "countdown"
+            ],
+            "altitude": 4,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/toast"
+          }
+        ],
+        [
+          {
+            "about": [
+              "arrow",
+              "earmark",
+              "person"
+            ],
+            "altitude": 42,
+            "files": 2,
+            "inside": 0.009999999776482582,
+            "path": "src-ui/src/app/components/common/bootstrap-icon"
+          },
+          {
+            "about": [
+              "tag",
+              "rounded",
+              "clickable"
+            ],
+            "altitude": 43,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/tag"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src/documents/migrations",
+        "src/documents/templates"
+      ],
+      "path": "src/documents",
+      "rows": [
+        [
+          {
+            "about": [
+              "bundle",
+              "exporter",
+              "style"
+            ],
+            "altitude": 16,
+            "files": 17,
+            "inside": 0.28999999165534973,
+            "path": "src/documents/management"
+          }
+        ],
+        [
+          {
+            "about": [
+              "arcname",
+              "json",
+              "stream"
+            ],
+            "altitude": 3,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src/documents/export"
+          },
+          {
+            "about": [
+              "task",
+              "sender",
+              "llm"
+            ],
+            "altitude": 36,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src/documents/signals"
+          }
+        ],
+        [
+          {
+            "about": [
+              "tantivy",
+              "cjk",
+              "analyzer"
+            ],
+            "altitude": 37,
+            "files": 8,
+            "inside": 0.4000000059604645,
+            "path": "src/documents/search"
+          },
+          {
+            "about": [
+              "pk",
+              "owner",
+              "ai"
+            ],
+            "altitude": 26,
+            "files": 5,
+            "inside": 0.11999999731779099,
+            "path": "src/documents/workflows"
+          }
+        ],
+        [
+          {
+            "about": [
+              "order",
+              "channel",
+              "parsing"
+            ],
+            "altitude": 31,
+            "files": 5,
+            "inside": 0.18000000715255737,
+            "path": "src/documents/plugins"
+          },
+          {
+            "about": [
+              "jinja",
+              "pathvalidate",
+              "filepath"
+            ],
+            "altitude": 20,
+            "files": 5,
+            "inside": 0.33000001311302185,
+            "path": "src/documents/templating"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src-ui/src/app/components/common/input/color",
+        "src-ui/src/app/components/common/input/document-link",
+        "src-ui/src/app/components/common/input/drag-drop-select",
+        "src-ui/src/app/components/common/input/entries",
+        "src-ui/src/app/components/common/input/file",
+        "src-ui/src/app/components/common/input/password",
+        "src-ui/src/app/components/common/input/switch",
+        "src-ui/src/app/components/common/input/tags"
+      ],
+      "path": "src-ui/src/app/components/common/input",
+      "rows": [
+        [
+          {
+            "about": [
+              "selected",
+              "pngx"
+            ],
+            "altitude": 12,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/input/custom-fields-values"
+          },
+          {
+            "about": [
+              "permission",
+              "user",
+              "form"
+            ],
+            "altitude": 29,
+            "files": 6,
+            "inside": 0.07999999821186066,
+            "path": "src-ui/src/app/components/common/input/permissions"
+          }
+        ],
+        [
+          {
+            "about": [
+              "ui",
+              "app"
+            ],
+            "altitude": 21,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/input/check"
+          },
+          {
+            "about": [
+              "ngb",
+              "click",
+              "button"
+            ],
+            "altitude": 7,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/input/date"
+          },
+          {
+            "about": [
+              "monetary"
+            ],
+            "altitude": 60,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/input/monetary"
+          },
+          {
+            "about": [
+              "document"
+            ],
+            "altitude": 19,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/input/number"
+          },
+          {
+            "about": [
+              "select",
+              "tag",
+              "color"
+            ],
+            "altitude": 13,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/input/select"
+          },
+          {
+            "about": [
+              "link",
+              "router"
+            ],
+            "altitude": 16,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/input/text"
+          },
+          {
+            "about": [
+              "textarea",
+              "font"
+            ],
+            "altitude": 14,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/input/textarea"
+          },
+          {
+            "about": [
+              "url",
+              "icon"
+            ],
+            "altitude": 13,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/input/url"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src-ui/src/app/components/dashboard/widgets/welcome-widget"
+      ],
+      "path": "src-ui/src/app/components/dashboard/widgets",
+      "rows": [
+        [
+          {
+            "about": [
+              "document",
+              "card",
+              "click"
+            ],
+            "altitude": 19,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/dashboard/widgets/saved-view-widget"
+          },
+          {
+            "about": [
+              "mime",
+              "link",
+              "router"
+            ],
+            "altitude": 18,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/dashboard/widgets/statistics-widget"
+          },
+          {
+            "about": [
+              "upload",
+              "file",
+              "widget"
+            ],
+            "altitude": 10,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/dashboard/widgets/upload-file-widget"
+          }
+        ],
+        [
+          {
+            "about": [
+              "drag",
+              "frame",
+              "cdk"
+            ],
+            "altitude": 18,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/dashboard/widgets/widget-frame"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "src-ui/src/app/components/common/input/permissions",
+      "rows": [
+        [
+          {
+            "about": [
+              "form",
+              "pngx",
+              "accordion"
+            ],
+            "altitude": 26,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/input/permissions/permissions-form"
+          }
+        ],
+        [
+          {
+            "about": [],
+            "altitude": 17,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/input/permissions/permissions-group"
+          },
+          {
+            "about": [
+              "user"
+            ],
+            "altitude": 44,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src-ui/src/app/components/common/input/permissions/permissions-user"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 1888,
+  "name": "paperless-ngx",
+  "schema": "lexis.audit/1"
+}

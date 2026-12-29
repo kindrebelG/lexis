@@ -1,0 +1,135 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "rslib/src/media/ and rslib/src/sync/",
+  "says": "use each other: 10 links from rslib/src/sync/ to rslib/src/media/, at least 7 back",
+  "exhibits": [
+   {
+    "line": 21,
+    "path": "rslib/src/media/mod.rs",
+    "text": "uses `HttpSyncClient` of rslib/src/sync/http_client/mod.rs"
+   },
+   {
+    "line": 22,
+    "path": "rslib/src/media/mod.rs",
+    "text": "uses `SyncAuth` of rslib/src/sync/login.rs"
+   },
+   {
+    "line": 23,
+    "path": "rslib/src/media/mod.rs",
+    "text": "uses `ChangeTracker` of rslib/src/sync/media/database/client/changetracker.rs"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "ts/routes/image-occlusion/shapes/ and ts/routes/image-occlusion/tools/",
+  "says": "use each other: 7 links from ts/routes/image-occlusion/tools/ to ts/routes/image-occlusion/shapes/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "ts/routes/image-occlusion/shapes/base.ts",
+    "text": "uses `SHAPE_MASK_COLOR` of ts/routes/image-occlusion/tools/lib.ts, as do 5 other files of ts/routes/image-occlusion/shapes/"
+   }
+  ],
+  "action": "Consider ts/routes/image-occlusion/tools/api.ts for ts/routes/image-occlusion/shapes/: 1 link from ts/routes/image-occlusion/tools/ to ts/routes/image-occlusion/shapes/ would be left. Tried on the links only."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "rslib/src/scheduler/states/",
+  "says": "is used by rslib/src/scheduler/answering/ (29 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 31,
+    "path": "rslib/src/scheduler/states/mod.rs",
+    "text": "uses `PreviewDelays` of rslib/src/scheduler/answering/mod.rs"
+   }
+  ],
+  "action": "Hand these to rslib/src/scheduler/states/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "rslib/src/error/",
+  "says": "is used by rslib/src/sync/ (14 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "rslib/src/error/network.rs",
+    "text": "uses `SanityCheckCounts` of rslib/src/sync/collection/sanity.rs"
+   },
+   {
+    "line": 10,
+    "path": "rslib/src/error/network.rs",
+    "text": "uses `HttpError` of rslib/src/sync/error.rs"
+   }
+  ],
+  "action": "Hand these to rslib/src/error/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "pylib/",
+  "says": "is used by rslib/ (20 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "pylib/rsbridge/lib.rs",
+    "text": "uses `Backend`, `init_backend` of rslib/src/backend/mod.rs"
+   },
+   {
+    "line": 6,
+    "path": "pylib/rsbridge/lib.rs",
+    "text": "uses `set_global_logger` of rslib/src/log.rs"
+   },
+   {
+    "line": 7,
+    "path": "pylib/rsbridge/lib.rs",
+    "text": "uses `SimpleServer` of rslib/src/sync/http_server/mod.rs"
+   }
+  ],
+  "action": "Hand these to pylib/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "rslib/src/collection/",
+  "says": "is used by rslib/src/import_export/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "rslib/src/collection/backup.rs",
+    "text": "uses `export_colpkg_from_data` of rslib/src/import_export/package/colpkg/export.rs"
+   }
+  ],
+  "action": "Hand these to rslib/src/collection/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 6,
+  "kind": "hub",
+  "subject": "rslib/src/scheduler/",
+  "says": "goes both ways with 8 directories beside it: 25 links in, 56 out",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "rslib/src/scheduler/timing.rs",
+    "text": "`SchedTimingToday` is taken by 4 of them"
+   },
+   {
+    "line": 51,
+    "path": "rslib/src/scheduler/fsrs/params.rs",
+    "text": "`ignore_revlogs_before_ms_from_config` is taken by 3 of them"
+   },
+   {
+    "line": 59,
+    "path": "rslib/src/scheduler/fsrs/memory_state.rs",
+    "text": "`UpdateMemoryStateEntry` is taken by 2 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `SchedTimingToday`, and have rslib/src/scheduler/ hand them in. Start with the one that needs least."
+ }
+]

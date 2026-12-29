@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+healthchecks	reversed	0	found	hc/lib | hc/lib/emails.py :: hc/lib/emails.py
+healthchecks	reversed	1	missed	hc/lib | hc/lib/emails.py :: hc/lib/emails.py
+healthchecks	reversed	2	missed	hc/lib | hc/lib/curl.py :: hc/lib/curl.py
+healthchecks	reversed	3	missed	hc/lib | hc/lib/date.py :: hc/lib/date.py
+healthchecks	reversed	4	missed	hc/lib | hc/lib/date.py :: hc/lib/date.py
+healthchecks	reversed	5	found	hc/lib | hc/lib/webauthn.py :: hc/lib/webauthn.py
+healthchecks	tangle	0	no-site	
+healthchecks	tangle	1	no-site	
+healthchecks	tangle	2	no-site	
+healthchecks	tangle	3	no-site	
+healthchecks	tangle	4	no-site	
+healthchecks	tangle	5	no-site	
+healthchecks	leak	0	found	hc/payments/views.py :: hc/payments/views.py
+healthchecks	leak	1	missed	hc/integrations/po/transport.py :: hc/integrations/po/transport.py
+healthchecks	leak	2	missed	hc/integrations/opsgenie/transport.py :: hc/integrations/opsgenie/transport.py
+healthchecks	leak	3	found	hc/integrations/webhook/forms.py :: hc/integrations/webhook/forms.py
+healthchecks	leak	4	found	hc/integrations/ntfy/views.py :: hc/integrations/ntfy/views.py
+healthchecks	leak	5	found	hc/payments/models.py :: hc/payments/models.py
+healthchecks	copied-type	0	missed	GetObjectError :: hc/integrations/pushbullet/s3.py
+healthchecks	copied-type	1	found	WebhookValidator :: hc/integrations/po/validators.py
+healthchecks	copied-type	2	found	CronPreviewForm :: hc/logs/management/forms.py
+healthchecks	copied-type	3	missed	WhatsappConfig :: hc/integrations/github/apps.py
+healthchecks	copied-type	4	missed	MatrixJoinResponse :: hc/integrations/po/client.py
+healthchecks	copied-type	5	missed	JoinError :: hc/front/client.py
+healthchecks	copied-directory	0	found	hc/accounts/management/commands_v2 :: hc/accounts/management/commands_v2/__init__.py, hc/accounts/management/commands_v2/createsuperuser.py, hc/accounts/management/commands_v2/pruneusers.py, hc/accounts/management/commands_v2/senddeletionscheduled.py, hc/accounts/management/commands_v2/sendflappingnotices.py, hc/accounts/management/commands_v2/sendinactivitynotices.py
+healthchecks	copied-directory	1	found	hc/accounts_v2 :: hc/accounts_v2/__init__.py, hc/accounts_v2/admin.py, hc/accounts_v2/backends.py, hc/accounts_v2/decorators.py, hc/accounts_v2/forms.py, hc/accounts_v2/http.py, hc/accounts_v2/middleware.py, hc/accounts_v2/models.py, hc/accounts_v2/urls.py, hc/accounts_v2/views.py
+healthchecks	copied-directory	2	found	hc/lib_v2 :: hc/lib_v2/__init__.py, hc/lib_v2/badges.py, hc/lib_v2/curl.py, hc/lib_v2/date.py, hc/lib_v2/emails.py, hc/lib_v2/html.py, hc/lib_v2/s3.py, hc/lib_v2/signing.py, hc/lib_v2/statsd.py, hc/lib_v2/string.py, hc/lib_v2/typealias.py, hc/lib_v2/tz.py, hc/lib_v2/urls.py, hc/lib_v2/webauthn.py
+healthchecks	copied-directory	3	found	hc/lib_v2 :: hc/lib_v2/__init__.py, hc/lib_v2/badges.py, hc/lib_v2/curl.py, hc/lib_v2/date.py, hc/lib_v2/emails.py, hc/lib_v2/html.py, hc/lib_v2/s3.py, hc/lib_v2/signing.py, hc/lib_v2/statsd.py, hc/lib_v2/string.py, hc/lib_v2/typealias.py, hc/lib_v2/tz.py, hc/lib_v2/urls.py, hc/lib_v2/webauthn.py
+healthchecks	copied-directory	4	found	hc/api_v2 :: hc/api_v2/__init__.py, hc/api_v2/admin.py, hc/api_v2/apps.py, hc/api_v2/decorators.py, hc/api_v2/forms.py, hc/api_v2/middleware.py, hc/api_v2/models.py, hc/api_v2/transports.py, hc/api_v2/urls.py, hc/api_v2/views.py
+healthchecks	copied-directory	5	found	hc/api_v2 :: hc/api_v2/__init__.py, hc/api_v2/admin.py, hc/api_v2/apps.py, hc/api_v2/decorators.py, hc/api_v2/forms.py, hc/api_v2/middleware.py, hc/api_v2/models.py, hc/api_v2/transports.py, hc/api_v2/urls.py, hc/api_v2/views.py
+healthchecks	harmless	0	same	

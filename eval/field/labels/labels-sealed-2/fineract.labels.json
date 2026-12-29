@@ -1,0 +1,62 @@
+[
+ {
+  "id": 3,
+  "label": "false",
+  "note": "CacheConfig in all three files is Spring's org.springframework.cache.annotation.CacheConfig, not the provider class (ExternalEventConfigurationRepository.java:22)."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "A single static date-recurrence helper call (WorkingDaysUtil.java:60)."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "ErrorHandler is by design the dispatcher over the exception mappers (ErrorHandler.java:105-153)."
+ },
+ {
+  "id": 15,
+  "label": "true-useful",
+  "note": "The loan product package depends on a period-frequency enum that lives in the loan package, though WorkingCapitalLoan itself is only a javadoc link (WorkingCapitalLoanProductRelatedDetail.java:32, RelatedDetails.java:43)."
+ },
+ {
+  "id": 19,
+  "label": "true-useful",
+  "note": "The Calendar JPA entity takes an API request payload in its update method (Calendar.java:189)."
+ },
+ {
+  "id": 23,
+  "label": "true-useful",
+  "note": "Loan domain entities take schedule-generation types such as LoanApplicationTerms while loanschedule depends on domain (Loan.java:445)."
+ },
+ {
+  "id": 24,
+  "label": "true-useful",
+  "note": "Savings domain assemblers depend on a validator and DTOs in data/, which in turn depends on domain (DepositProductAssembler.java:86)."
+ },
+ {
+  "id": 25,
+  "label": "true-useful",
+  "note": "api and serialization form a cycle, with Gson adapters in api used by serialization (GoogleGsonSerializerHelper.java:38)."
+ },
+ {
+  "id": 26,
+  "label": "true-useful",
+  "note": "Domain transaction processors depend on LoanChargeValidator from the serialization package (AbstractLoanRepaymentScheduleTransactionProcessor.java:62)."
+ },
+ {
+  "id": 31,
+  "label": "true-idle",
+  "note": "Two of the three are Swagger documentation mirrors of the real DTO, separate by design, with little drift (LoanTransactionsApiResourceSwagger.java:313)."
+ },
+ {
+  "id": 36,
+  "label": "true-idle",
+  "note": "The second is a Swagger schema mirror with identical fields (LoanProductsApiResourceSwagger.java:402)."
+ },
+ {
+  "id": 41,
+  "label": "true-idle",
+  "note": "A GCM push payload and a JPA notification record are indeed different and already separated by package (gcm/domain/Notification.java:58, notification/domain/Notification.java:37)."
+ }
+]

@@ -1,0 +1,4526 @@
+{
+  "claims": [
+    {
+      "action": "Consider pkg/web/web.go for pkg/modules/: 1 link from pkg/modules/ to pkg/web/ would be left. Tried on the links only.",
+      "exhibits": [
+        {
+          "line": 52,
+          "path": "pkg/web/handler/create.go",
+          "text": "uses `GetAuthFromClaims` of pkg/modules/auth/auth.go, as do 4 other files of pkg/web/"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 5 links from pkg/modules/ to pkg/web/, at least 5 back",
+      "subject": "pkg/modules/ and pkg/web/",
+      "weight": 5.0
+    },
+    {
+      "action": "frontend/src/stores/ takes only `redirectToLastVisited`, `useMenuActive`, `useProjectBackground`, `useWebSocket` from frontend/src/composables/. Hand those in from outside, or give them a place below both.",
+      "exhibits": [
+        {
+          "line": 11,
+          "path": "frontend/src/stores/base.ts",
+          "text": "uses `useMenuActive` of frontend/src/composables/useMenuActive.ts"
+        },
+        {
+          "line": 17,
+          "path": "frontend/src/stores/base.ts",
+          "text": "uses `useProjectBackground` of frontend/src/composables/useProjectBackground.ts"
+        },
+        {
+          "line": 33,
+          "path": "frontend/src/stores/auth.ts",
+          "text": "uses `redirectToLastVisited` of frontend/src/composables/useRedirectToLastVisited.ts"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 18 links from frontend/src/composables/ to frontend/src/stores/, at least 4 back",
+      "subject": "frontend/src/composables/ and frontend/src/stores/",
+      "weight": 4.0
+    },
+    {
+      "action": "Hand these to pkg/modules/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 31,
+          "path": "pkg/modules/mcp/info.go",
+          "text": "uses `ConnectionSettings`, `TokenPresets` of pkg/routes/api/v2/mcp.go"
+        },
+        {
+          "line": 44,
+          "path": "pkg/modules/mcp/mcp.go",
+          "text": "uses `GroupPrefix` of pkg/routes/api/v2/huma.go"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by pkg/routes/ (56 links), but reaches back into it in at least 2 places",
+      "subject": "pkg/modules/",
+      "weight": 28.0
+    },
+    {
+      "action": "Hand these to pkg/web/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 45,
+          "path": "pkg/web/files/task_attachment.go",
+          "text": "uses `TaskAttachment`, `TaskAttachmentPreview` of pkg/models/task_attachment.go"
+        },
+        {
+          "line": 41,
+          "path": "pkg/web/handler/create.go",
+          "text": "uses `ErrInvalidModel` of pkg/models/error.go"
+        },
+        {
+          "line": 46,
+          "path": "pkg/web/handler/delete.go",
+          "text": "uses `ErrInvalidModel` of pkg/models/error.go"
+        },
+        {
+          "line": 50,
+          "path": "pkg/web/handler/read_all.go",
+          "text": "uses `ErrInvalidModel` of pkg/models/error.go"
+        },
+        {
+          "line": 42,
+          "path": "pkg/web/handler/read_one.go",
+          "text": "uses `ErrInvalidModel` of pkg/models/error.go"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "1 more"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by pkg/models/ (73 links), but reaches back into it in at least 6 places",
+      "subject": "pkg/web/",
+      "weight": 12.170000076293945
+    },
+    {
+      "action": "Hand these to pkg/models/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 134,
+          "path": "pkg/models/mentions.go",
+          "text": "uses `GetProvider` of pkg/modules/avatar/avatar.go"
+        },
+        {
+          "line": 49,
+          "path": "pkg/models/notifications.go",
+          "text": "uses `GetProvider` of pkg/modules/avatar/avatar.go"
+        },
+        {
+          "line": 403,
+          "path": "pkg/models/task_attachment.go",
+          "text": "uses `Decode`, `ErrUndecodable`, `Opener` of pkg/modules/imageutils/decode.go"
+        },
+        {
+          "line": 542,
+          "path": "pkg/models/task_attachment.go",
+          "text": "uses `IsErrImageTooLarge` of pkg/modules/imageutils/errors.go"
+        },
+        {
+          "line": 373,
+          "path": "pkg/models/task_attachment.go",
+          "text": "uses `DelPrefix` of pkg/modules/keyvalue/keyvalue.go"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "1 more"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by pkg/modules/ (63 links), but reaches back into it in at least 6 places",
+      "subject": "pkg/models/",
+      "weight": 10.5
+    },
+    {
+      "action": "Hand these to pkg/files/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 79,
+          "path": "pkg/files/testing.go",
+          "text": "uses `InitStorage` of pkg/modules/keyvalue/keyvalue.go"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by pkg/modules/ (10 links), but reaches back into it in at least 1 place",
+      "subject": "pkg/files/",
+      "weight": 10.0
+    },
+    {
+      "action": "Hand these to pkg/user/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 70,
+          "path": "pkg/user/lockout.go",
+          "text": "uses `Del` of pkg/modules/keyvalue/keyvalue.go"
+        },
+        {
+          "line": 43,
+          "path": "pkg/user/reauth.go",
+          "text": "uses `IncrByWithTTL` of pkg/modules/keyvalue/keyvalue.go"
+        },
+        {
+          "line": 39,
+          "path": "pkg/user/session_auth_cache.go",
+          "text": "uses `GetInt64`, `IncrBy` of pkg/modules/keyvalue/keyvalue.go"
+        },
+        {
+          "line": 185,
+          "path": "pkg/user/totp.go",
+          "text": "uses `Claim`, `GetInt64`, `IncrBy` of pkg/modules/keyvalue/keyvalue.go"
+        },
+        {
+          "line": 156,
+          "path": "pkg/user/update_email.go",
+          "text": "uses `GetInt64`, `Put` of pkg/modules/keyvalue/keyvalue.go"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "1 more"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by pkg/modules/ (39 links), but reaches back into it in at least 6 places",
+      "subject": "pkg/user/",
+      "weight": 6.5
+    },
+    {
+      "action": "Let each of them name the few things it needs of `parseDateOrNull`, and have frontend/src/helpers/ hand them in. Start with the one that needs least.",
+      "exhibits": [
+        {
+          "line": 9,
+          "path": "frontend/src/helpers/parseDateOrNull.ts",
+          "text": "`parseDateOrNull` is taken by 4 of them"
+        },
+        {
+          "line": 16,
+          "path": "frontend/src/helpers/apiUrl.ts",
+          "text": "`getApiBaseUrl` is taken by 3 of them"
+        },
+        {
+          "line": 5,
+          "path": "frontend/src/helpers/user.ts",
+          "text": "`getDisplayName` is taken by 3 of them"
+        }
+      ],
+      "kind": "hub",
+      "says": "goes both ways with 6 directories beside it: 210 links in, 43 out",
+      "subject": "frontend/src/helpers/",
+      "weight": 6.0
+    },
+    {
+      "action": "Give each place its part. 1 other name are used in several places and can stay.",
+      "exhibits": [
+        {
+          "line": 37,
+          "path": "frontend/src/client/queries/savedFilters.ts",
+          "text": "only frontend/src/composables/ uses `SavedFilterDraft`, `SavedFilterResponse`, `UpdateSavedFilterInput`, `newSavedFilterDraft`"
+        },
+        {
+          "line": 221,
+          "path": "frontend/src/client/queries/savedFilters.ts",
+          "text": "only frontend/src/views/filters/ uses `useCreateSavedFilterMutation`, `useDeleteSavedFilterMutation`, `useUpdateSavedFilterMutation`"
+        }
+      ],
+      "kind": "two-in-one",
+      "says": "holds 2 sets of names, each used by one place only and about something else",
+      "subject": "frontend/src/client/queries/savedFilters.ts",
+      "weight": 7.0
+    },
+    {
+      "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same.",
+      "exhibits": [
+        {
+          "line": 31,
+          "path": "pkg/routes/api/v2/types.go",
+          "text": "`Items`, `Page`, `PerPage`, `T`, `Total`, `TotalPages` and 1 more"
+        },
+        {
+          "line": 165,
+          "path": "veans/internal/client/client.go",
+          "text": "the same names"
+        }
+      ],
+      "kind": "written-twice",
+      "says": "is written down in 2 places, with the same names inside",
+      "subject": "Paginated",
+      "weight": 7.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "click",
+        "margin",
+        "flex",
+        "button",
+        "padding"
+      ],
+      "across": [],
+      "files": [
+        "frontend/src/App.vue",
+        "frontend/src/client/http.ts",
+        "frontend/src/client/inviteLink.ts",
+        "frontend/src/client/problem.ts",
+        "frontend/src/client/publicClient.ts",
+        "frontend/src/client/queries/accessLossCleanup.ts",
+        "frontend/src/client/queries/account.ts",
+        "frontend/src/client/queries/accountDeletion.ts",
+        "frontend/src/client/queries/admin.ts",
+        "frontend/src/client/queries/apiTokens.ts",
+        "frontend/src/client/queries/attachments.ts",
+        "frontend/src/client/queries/avatars.ts",
+        "frontend/src/client/queries/blobResponse.ts",
+        "frontend/src/client/queries/bots.ts",
+        "frontend/src/client/queries/caldavTokens.ts",
+        "frontend/src/client/queries/comments.ts",
+        "frontend/src/client/queries/contextMutation.ts",
+        "frontend/src/client/queries/dataExport.ts",
+        "frontend/src/client/queries/email.ts",
+        "frontend/src/client/queries/fetchAllPages.ts",
+        "frontend/src/client/queries/identities.ts",
+        "frontend/src/client/queries/kanban.ts",
+        "frontend/src/client/queries/kanbanMutations.ts",
+        "frontend/src/client/queries/labels.ts",
+        "frontend/src/client/queries/linkShares.ts",
+        "frontend/src/client/queries/migration.ts",
+        "frontend/src/client/queries/notifications.ts",
+        "frontend/src/client/queries/pagination.ts",
+        "frontend/src/client/queries/passwords.ts",
+        "frontend/src/client/queries/projectBackgrounds.ts",
+        "frontend/src/client/queries/projectShares.ts",
+        "frontend/src/client/queries/projectViews.ts",
+        "frontend/src/client/queries/projects.ts",
+        "frontend/src/client/queries/reactions.ts",
+        "frontend/src/client/queries/savedFilters.ts",
+        "frontend/src/client/queries/secretMutation.ts",
+        "frontend/src/client/queries/serverEvents.ts",
+        "frontend/src/client/queries/sessions.ts",
+        "frontend/src/client/queries/subscriptionRequests.ts",
+        "frontend/src/client/queries/subscriptions.ts",
+        "frontend/src/client/queries/taskCache.ts",
+        "frontend/src/client/queries/taskMutations.ts",
+        "frontend/src/client/queries/taskReferences.ts",
+        "frontend/src/client/queries/tasks.ts",
+        "frontend/src/client/queries/teams.ts",
+        "frontend/src/client/queries/timeEntries.ts",
+        "frontend/src/client/queries/totp.ts",
+        "frontend/src/client/queries/trash.ts",
+        "frontend/src/client/queries/trashErrors.ts",
+        "frontend/src/client/queries/userSearch.ts",
+        "frontend/src/client/queries/webhooks.ts",
+        "frontend/src/client/queryClient.ts",
+        "frontend/src/client/requestContext.ts",
+        "frontend/src/components/base/BaseButton.story.vue",
+        "frontend/src/components/base/BaseButton.vue",
+        "frontend/src/components/base/BaseCheckbox.vue",
+        "frontend/src/components/base/BasePagination.vue",
+        "frontend/src/components/base/Draggable.ts",
+        "frontend/src/components/base/Expandable.vue",
+        "frontend/src/components/date/DatemathHelp.story.vue",
+        "frontend/src/components/date/DatemathHelp.vue",
+        "frontend/src/components/date/DatepickerShell.vue",
+        "frontend/src/components/date/DatepickerWithRange.vue",
+        "frontend/src/components/date/DatepickerWithValues.vue",
+        "frontend/src/components/date/dateRanges.ts",
+        "frontend/src/components/gantt/GanttChart.vue",
+        "frontend/src/components/gantt/GanttChartBody.vue",
+        "frontend/src/components/gantt/GanttRelationArrows.vue",
+        "frontend/src/components/gantt/GanttRow.vue",
+        "frontend/src/components/gantt/GanttRowBars.vue",
+        "frontend/src/components/gantt/GanttTimelineHeader.vue",
+        "frontend/src/components/gantt/GanttVerticalGridLines.vue",
+        "frontend/src/components/gantt/primitives/GanttBarPrimitive.vue",
+        "frontend/src/components/gantt/primitives/GanttChartPrimitive.vue",
+        "frontend/src/components/gantt/primitives/GanttRowPrimitive.vue",
+        "frontend/src/components/home/AddToHomeScreen.vue",
+        "frontend/src/components/home/AppHeader.vue",
+        "frontend/src/components/home/BottomBanners.vue",
+        "frontend/src/components/home/ContentAuth.vue",
+        "frontend/src/components/home/ContentLinkShare.vue",
+        "frontend/src/components/home/DemoMode.vue",
+        "frontend/src/components/home/ImportHint.vue",
+        "frontend/src/components/home/Logo.vue",
+        "frontend/src/components/home/MenuButton.vue",
+        "frontend/src/components/home/Navigation.vue",
+        "frontend/src/components/home/PoweredByLink.vue",
+        "frontend/src/components/home/ProjectsNavigation.vue",
+        "frontend/src/components/home/ProjectsNavigationItem.vue",
+        "frontend/src/components/home/UpdateNotification.vue",
+        "frontend/src/components/input/AsyncEditor.ts",
+        "frontend/src/components/input/AutocompleteDropdown.vue",
+        "frontend/src/components/input/Button.story.vue",
+        "frontend/src/components/input/Button.vue",
+        "frontend/src/components/input/ColorPicker.story.vue",
+        "frontend/src/components/input/ColorPicker.vue",
+        "frontend/src/components/input/DateRangeInput.vue",
+        "frontend/src/components/input/Datepicker.vue",
+        "frontend/src/components/input/DatepickerInline.vue",
+        "frontend/src/components/input/DatepickerPanel.vue",
+        "frontend/src/components/input/EmojiPicker.story.vue",
+        "frontend/src/components/input/EmojiPicker.vue",
+        "frontend/src/components/input/FancyCheckbox.story.vue",
+        "frontend/src/components/input/FancyCheckbox.vue",
+        "frontend/src/components/input/FormCheckbox.vue",
+        "frontend/src/components/input/FormField.vue",
+        "frontend/src/components/input/FormInput.vue",
+        "frontend/src/components/input/FormSelect.vue",
+        "frontend/src/components/input/Multiselect.vue",
+        "frontend/src/components/input/Password.vue",
+        "frontend/src/components/input/Reactions.vue",
+        "frontend/src/components/input/SimpleButton.vue",
+        "frontend/src/components/input/datepicker/CalendarMonth.vue",
+        "frontend/src/components/input/datepicker/DateShortcuts.vue",
+        "frontend/src/components/input/datepicker/TimeControl.vue",
+        "frontend/src/components/input/editor/BlockquoteCommentView.vue",
+        "frontend/src/components/input/editor/CodeBlockView.vue",
+        "frontend/src/components/input/editor/CommandsList.vue",
+        "frontend/src/components/input/editor/EditorToolbar.vue",
+        "frontend/src/components/input/editor/TaskLinkPill.vue",
+        "frontend/src/components/input/editor/TaskLinkView.vue",
+        "frontend/src/components/input/editor/TipTap.vue",
+        "frontend/src/components/input/editor/blockquoteWithCommentId.ts",
+        "frontend/src/components/input/editor/clipboardHtml.ts",
+        "frontend/src/components/input/editor/clipboardText.ts",
+        "frontend/src/components/input/editor/commands.ts",
+        "frontend/src/components/input/editor/contentRepair.ts",
+        "frontend/src/components/input/editor/deleteSelectionBeforeEnter.ts",
+        "frontend/src/components/input/editor/editorExtensions.ts",
+        "frontend/src/components/input/editor/emoji/EmojiList.vue",
+        "frontend/src/components/input/editor/emoji/emojiData.ts",
+        "frontend/src/components/input/editor/emoji/emojiEmbedding.ts",
+        "frontend/src/components/input/editor/emoji/emojiExtension.ts",
+        "frontend/src/components/input/editor/emoji/emojiSemanticSearch.ts",
+        "frontend/src/components/input/editor/emoji/emojiSuggestion.ts",
+        "frontend/src/components/input/editor/emoji/emojiSupport.ts",
+        "frontend/src/components/input/editor/listKeymapWithJoin.ts",
+        "frontend/src/components/input/editor/mention/MentionList.vue",
+        "frontend/src/components/input/editor/mention/MentionUser.vue",
+        "frontend/src/components/input/editor/mention/mentionSuggestion.ts",
+        "frontend/src/components/input/editor/popupContainer.ts",
+        "frontend/src/components/input/editor/previewWebLinks.ts",
+        "frontend/src/components/input/editor/setLinkInEditor.ts",
+        "frontend/src/components/input/editor/suggestion.ts",
+        "frontend/src/components/input/editor/suggestionPopup.ts",
+        "frontend/src/components/input/editor/tableBudget.ts",
+        "frontend/src/components/input/editor/taskItemWithId.ts",
+        "frontend/src/components/input/editor/taskLink.ts",
+        "frontend/src/components/input/editor/taskLinkContext.ts",
+        "frontend/src/components/input/editor/types.ts",
+        "frontend/src/components/input/filter/FilterAutocomplete.ts",
+        "frontend/src/components/input/filter/FilterCommandsList.vue",
+        "frontend/src/components/input/filter/FilterEditor.vue",
+        "frontend/src/components/input/filter/FilterInput.vue",
+        "frontend/src/components/input/filter/FilterInputDocs.vue",
+        "frontend/src/components/input/filter/SimpleFilterForm.vue",
+        "frontend/src/components/input/filter/highlighter.ts",
+        "frontend/src/components/misc/ApiConfig.vue",
+        "frontend/src/components/misc/BreakableText.vue",
+        "frontend/src/components/misc/ButtonLink.vue",
+        "frontend/src/components/misc/Card.story.vue",
+        "frontend/src/components/misc/Card.vue",
+        "frontend/src/components/misc/ColorBubble.vue",
+        "frontend/src/components/misc/CreateEdit.vue",
+        "frontend/src/components/misc/CustomTransition.vue",
+        "frontend/src/components/misc/Done.vue",
+        "frontend/src/components/misc/Dropdown.vue",
+        "frontend/src/components/misc/DropdownItem.vue",
+        "frontend/src/components/misc/Error.vue",
+        "frontend/src/components/misc/Icon.ts",
+        "frontend/src/components/misc/ImageLightbox.vue",
+        "frontend/src/components/misc/InTrashNotice.vue",
+        "frontend/src/components/misc/Legal.vue",
+        "frontend/src/components/misc/Loading.vue",
+        "frontend/src/components/misc/Message.vue",
+        "frontend/src/components/misc/Modal.vue",
+        "frontend/src/components/misc/NoAuthWrapper.vue",
+        "frontend/src/components/misc/Nothing.vue",
+        "frontend/src/components/misc/Notification.vue",
+        "frontend/src/components/misc/OpenQuickActions.vue",
+        "frontend/src/components/misc/Pagination.vue",
+        "frontend/src/components/misc/PaginationEmit.vue",
+        "frontend/src/components/misc/PaginationItem.vue",
+        "frontend/src/components/misc/Popup.vue",
+        "frontend/src/components/misc/ProgressBar.story.vue",
+        "frontend/src/components/misc/ProgressBar.vue",
+        "frontend/src/components/misc/Ready.vue",
+        "frontend/src/components/misc/Shortcut.vue",
+        "frontend/src/components/misc/ShortcutRecorder.vue",
+        "frontend/src/components/misc/SideNavShell.vue",
+        "frontend/src/components/misc/Subscription.vue",
+        "frontend/src/components/misc/SwitchView.vue",
+        "frontend/src/components/misc/TimeDisplay.vue",
+        "frontend/src/components/misc/User.vue",
+        "frontend/src/components/misc/UserAvatar.vue",
+        "frontend/src/components/misc/WebhookManager.vue",
+        "frontend/src/components/misc/keyboard-shortcuts/index.vue",
+        "frontend/src/components/misc/keyboard-shortcuts/shortcuts.ts",
+        "frontend/src/components/notifications/Notifications.vue",
+        "frontend/src/components/project/ProjectInTrashNotice.vue",
+        "frontend/src/components/project/ProjectSettingsDropdown.vue",
+        "frontend/src/components/project/ProjectWrapper.vue",
+        "frontend/src/components/project/partials/FilterPopup.vue",
+        "frontend/src/components/project/partials/Filters.vue",
+        "frontend/src/components/project/partials/ProjectCard.vue",
+        "frontend/src/components/project/partials/ProjectCardGrid.vue",
+        "frontend/src/components/project/partials/SortPopup.vue",
+        "frontend/src/components/project/partials/UnsplashBackgroundThumbnail.vue",
+        "frontend/src/components/project/views/ProjectGantt.vue",
+        "frontend/src/components/project/views/ProjectKanban.vue",
+        "frontend/src/components/project/views/ProjectList.vue",
+        "frontend/src/components/project/views/ProjectTable.vue",
+        "frontend/src/components/project/views/ViewEditForm.vue",
+        "frontend/src/components/quick-actions/QuickActions.vue",
+        "frontend/src/components/quick-actions/QuickAddOverlay.vue",
+        "frontend/src/components/sharing/AccessLossConfirmModal.vue",
+        "frontend/src/components/sharing/LinkSharing.vue",
+        "frontend/src/components/sharing/ProjectAccessCleanupList.vue",
+        "frontend/src/components/sharing/SharingList.vue",
+        "frontend/src/components/sharing/TeamSharing.vue",
+        "frontend/src/components/sharing/UserSharing.vue",
+        "frontend/src/components/tasks/AddTask.vue",
+        "frontend/src/components/tasks/TaskForm.vue",
+        "frontend/src/components/tasks/notifyTaskCompletion.ts",
+        "frontend/src/components/tasks/partials/AssigneeList.vue",
+        "frontend/src/components/tasks/partials/Attachments.vue",
+        "frontend/src/components/tasks/partials/AudioPreview.vue",
+        "frontend/src/components/tasks/partials/BucketSelect.vue",
+        "frontend/src/components/tasks/partials/BulkEditBar.vue",
+        "frontend/src/components/tasks/partials/BulkLabelChecklist.vue",
+        "frontend/src/components/tasks/partials/BulkMoveProject.vue",
+        "frontend/src/components/tasks/partials/ChecklistSummary.vue",
+        "frontend/src/components/tasks/partials/CommentCount.vue",
+        "frontend/src/components/tasks/partials/Comments.vue",
+        "frontend/src/components/tasks/partials/CreatedUpdated.vue",
+        "frontend/src/components/tasks/partials/DateTableCell.vue",
+        "frontend/src/components/tasks/partials/DeferTask.vue",
+        "frontend/src/components/tasks/partials/Description.vue",
+        "frontend/src/components/tasks/partials/EditAssignees.vue",
+        "frontend/src/components/tasks/partials/EditLabels.vue",
+        "frontend/src/components/tasks/partials/FilePreview.vue",
+        "frontend/src/components/tasks/partials/Heading.vue",
+        "frontend/src/components/tasks/partials/KanbanCard.vue",
+        "frontend/src/components/tasks/partials/Label.vue",
+        "frontend/src/components/tasks/partials/Labels.vue",
+        "frontend/src/components/tasks/partials/OverdueIndicator.vue",
+        "frontend/src/components/tasks/partials/PercentDoneSelect.vue",
+        "frontend/src/components/tasks/partials/PriorityLabel.vue",
+        "frontend/src/components/tasks/partials/PrioritySelect.vue",
+        "frontend/src/components/tasks/partials/ProjectSearch.vue",
+        "frontend/src/components/tasks/partials/QuickAddMagic.vue",
+        "frontend/src/components/tasks/partials/RelatedTasks.vue",
+        "frontend/src/components/tasks/partials/ReminderDetail.vue",
+        "frontend/src/components/tasks/partials/ReminderPeriod.vue",
+        "frontend/src/components/tasks/partials/Reminders.story.vue",
+        "frontend/src/components/tasks/partials/Reminders.vue",
+        "frontend/src/components/tasks/partials/RepeatAfter.vue",
+        "frontend/src/components/tasks/partials/SingleTaskInProject.vue",
+        "frontend/src/components/tasks/partials/SingleTaskInlineReadonly.vue",
+        "frontend/src/components/tasks/partials/Sort.vue",
+        "frontend/src/components/tasks/partials/TaskGlanceTooltip.vue",
+        "frontend/src/components/tasks/partials/TaskInTrashNotice.vue",
+        "frontend/src/components/tasks/partials/TaskPropertyRow.vue",
+        "frontend/src/components/tasks/partials/TaskReferences.vue",
+        "frontend/src/components/tasks/partials/commentReplyContext.ts",
+        "frontend/src/components/teams/EditTeamForm.vue",
+        "frontend/src/components/time-tracking/TaskTimeTracking.vue",
+        "frontend/src/components/time-tracking/TimeEntryForm.vue",
+        "frontend/src/components/time-tracking/TimeEntryList.vue",
+        "frontend/src/components/time-tracking/TimerBadge.vue",
+        "frontend/src/components/token/ApiTokenExpiry.vue",
+        "frontend/src/components/token/ApiTokenForm.vue",
+        "frontend/src/components/token/McpClientGuide.vue",
+        "frontend/src/components/trash/EmptyTrashModal.vue",
+        "frontend/src/components/trash/TrashRowActions.vue",
+        "frontend/src/components/user/LinkIdentityConfirm.vue",
+        "frontend/src/components/user/ReauthFields.vue",
+        "frontend/src/composables/useAccessLossConfirmation.ts",
+        "frontend/src/composables/useAutoHeightTextarea.ts",
+        "frontend/src/composables/useBlurHashUrl.ts",
+        "frontend/src/composables/useBodyClass.ts",
+        "frontend/src/composables/useBottomBanners.ts",
+        "frontend/src/composables/useClampedPage.ts",
+        "frontend/src/composables/useColorScheme.ts",
+        "frontend/src/composables/useCopyToClipboard.ts",
+        "frontend/src/composables/useCurrentProject.ts",
+        "frontend/src/composables/useDateDisplay.ts",
+        "frontend/src/composables/useDaytimeSalutation.ts",
+        "frontend/src/composables/useDelayedLoading.ts",
+        "frontend/src/composables/useDeletedLabel.ts",
+        "frontend/src/composables/useFocusAfterRemoval.ts",
+        "frontend/src/composables/useGanttBar.ts",
+        "frontend/src/composables/useGlobalNow.ts",
+        "frontend/src/composables/useGoBack.ts",
+        "frontend/src/composables/useIncludeSubprojects.ts",
+        "frontend/src/composables/useIsAlive.ts",
+        "frontend/src/composables/useIsMobile.ts",
+        "frontend/src/composables/useIsRtl.ts",
+        "frontend/src/composables/useKanban.ts",
+        "frontend/src/composables/useLabelStyles.ts",
+        "frontend/src/composables/useLabels.ts",
+        "frontend/src/composables/useLegalLinks.ts",
+        "frontend/src/composables/useMenuActive.ts",
+        "frontend/src/composables/useOnline.ts",
+        "frontend/src/composables/usePendingRows.ts",
+        "frontend/src/composables/useProject.ts",
+        "frontend/src/composables/useProjectBackground.ts",
+        "frontend/src/composables/useProjectDragState.ts",
+        "frontend/src/composables/useProjectViews.ts",
+        "frontend/src/composables/useProjects.ts",
+        "frontend/src/composables/useQuickAddMode.ts",
+        "frontend/src/composables/useQuickAddTask.ts",
+        "frontend/src/composables/useRangePick.ts",
+        "frontend/src/composables/useRedirectToLastVisited.ts",
+        "frontend/src/composables/useRenewTokenOnFocus.ts",
+        "frontend/src/composables/useRouteFilters.ts",
+        "frontend/src/composables/useRouteWithModal.ts",
+        "frontend/src/composables/useSavedFilter.ts",
+        "frontend/src/composables/useServerCacheEvents.ts",
+        "frontend/src/composables/useSidebarResize.ts",
+        "frontend/src/composables/useTableSort.ts",
+        "frontend/src/composables/useTask.ts",
+        "frontend/src/composables/useTaskCompletion.ts",
+        "frontend/src/composables/useTaskDetailShortcuts.ts",
+        "frontend/src/composables/useTaskDragState.ts",
+        "frontend/src/composables/useTaskDragToProject.ts",
+        "frontend/src/composables/useTaskList.ts",
+        "frontend/src/composables/useTaskListFiltering.ts",
+        "frontend/src/composables/useTaskReferences.ts",
+        "frontend/src/composables/useTaskSelection.ts",
+        "frontend/src/composables/useTasks.ts",
+        "frontend/src/composables/useTeams.ts",
+        "frontend/src/composables/useTimeFormat.ts",
+        "frontend/src/composables/useTimeTracking.ts",
+        "frontend/src/composables/useTimeTrackingFavicon.ts",
+        "frontend/src/composables/useTitle.ts",
+        "frontend/src/composables/useTrashList.ts",
+        "frontend/src/composables/useUserSearch.ts",
+        "frontend/src/composables/useViewRouteQuery.ts",
+        "frontend/src/composables/useWebSocket.ts",
+        "frontend/src/constants/auth.ts",
+        "frontend/src/constants/authRouteNames.ts",
+        "frontend/src/constants/date.ts",
+        "frontend/src/constants/dateDisplay.ts",
+        "frontend/src/constants/linkShareHash.ts",
+        "frontend/src/constants/permissions.ts",
+        "frontend/src/constants/priorities.ts",
+        "frontend/src/constants/proFeatures.ts",
+        "frontend/src/constants/projectView.ts",
+        "frontend/src/constants/redirectHash.ts",
+        "frontend/src/constants/shortcuts.ts",
+        "frontend/src/constants/timeFormat.ts",
+        "frontend/src/directives/focus.ts",
+        "frontend/src/directives/shortcut.ts",
+        "frontend/src/directives/testid.ts",
+        "frontend/src/directives/tooltip.ts",
+        "frontend/src/helpers/apiToken.ts",
+        "frontend/src/helpers/apiUrl.ts",
+        "frontend/src/helpers/attachmentPreview.ts",
+        "frontend/src/helpers/attachments.ts",
+        "frontend/src/helpers/auth.ts",
+        "frontend/src/helpers/balancedRows.ts",
+        "frontend/src/helpers/calculateItemPosition.ts",
+        "frontend/src/helpers/canLinkAccounts.ts",
+        "frontend/src/helpers/checkAndSetApiUrl.ts",
+        "frontend/src/helpers/checklistFromText.ts",
+        "frontend/src/helpers/closeWhenClickedOutside.ts",
+        "frontend/src/helpers/color/blurHashIsLight.ts",
+        "frontend/src/helpers/color/colorFromHex.ts",
+        "frontend/src/helpers/color/colorIsDark.ts",
+        "frontend/src/helpers/color/getTextColor.ts",
+        "frontend/src/helpers/color/randomColor.ts",
+        "frontend/src/helpers/createAsyncComponent.ts",
+        "frontend/src/helpers/desktopAuth.ts",
+        "frontend/src/helpers/downloadBlob.ts",
+        "frontend/src/helpers/editorContentEmpty.ts",
+        "frontend/src/helpers/editorDraftStorage.ts",
+        "frontend/src/helpers/filters.ts",
+        "frontend/src/helpers/ganttRelationArrows.ts",
+        "frontend/src/helpers/ganttTaskTree.ts",
+        "frontend/src/helpers/getBlobFromBlurHash.ts",
+        "frontend/src/helpers/getFullBaseUrl.ts",
+        "frontend/src/helpers/getHumanSize.ts",
+        "frontend/src/helpers/getInheritedBackgroundColor.ts",
+        "frontend/src/helpers/getProjectTitle.ts",
+        "frontend/src/helpers/getScrollParent.ts",
+        "frontend/src/helpers/getTopLayerContainer.ts",
+        "frontend/src/helpers/handleChunkLoadErrors.ts",
+        "frontend/src/helpers/hourToDaytime.ts",
+        "frontend/src/helpers/htmlToPreviewText.ts",
+        "frontend/src/helpers/imageZoom.ts",
+        "frontend/src/helpers/inputPrompt.ts",
+        "frontend/src/helpers/isAppleDevice.ts",
+        "frontend/src/helpers/isEmail.ts",
+        "frontend/src/helpers/isValidHttpUrl.ts",
+        "frontend/src/helpers/keyboardModality.ts",
+        "frontend/src/helpers/listViewTaskTree.ts",
+        "frontend/src/helpers/notification.ts",
+        "frontend/src/helpers/parseDateOrNull.ts",
+        "frontend/src/helpers/parseScopesFromQuery.ts",
+        "frontend/src/helpers/parseSubtasksViaIndention.ts",
+        "frontend/src/helpers/parseTaskIdFromUrl.ts",
+        "frontend/src/helpers/parseValidationErrors.ts",
+        "frontend/src/helpers/playPop.ts",
+        "frontend/src/helpers/projectView.ts",
+        "frontend/src/helpers/quickAddPrefill.ts",
+        "frontend/src/helpers/randomId.ts",
+        "frontend/src/helpers/redirectToProvider.ts",
+        "frontend/src/helpers/replaceAll.ts",
+        "frontend/src/helpers/runWrites.ts",
+        "frontend/src/helpers/runtimeCache.ts",
+        "frontend/src/helpers/sanitizeProjectDescription.ts",
+        "frontend/src/helpers/saveCollapsedBucketState.ts",
+        "frontend/src/helpers/saveLastVisited.ts",
+        "frontend/src/helpers/scrollIntoView.ts",
+        "frontend/src/helpers/sensitiveQueryParams.ts",
+        "frontend/src/helpers/sentryFilters.ts",
+        "frontend/src/helpers/serverClock.ts",
+        "frontend/src/helpers/setTitle.ts",
+        "frontend/src/helpers/shortcut.ts",
+        "frontend/src/helpers/simpleFilter.ts",
+        "frontend/src/helpers/stringHash.ts",
+        "frontend/src/helpers/task.ts",
+        "frontend/src/helpers/taskReference.ts",
+        "frontend/src/helpers/time/calculateDayInterval.ts",
+        "frontend/src/helpers/time/calculateNearestHours.ts",
+        "frontend/src/helpers/time/calendarGrid.ts",
+        "frontend/src/helpers/time/createDateFromString.ts",
+        "frontend/src/helpers/time/dateMath.ts",
+        "frontend/src/helpers/time/dateShortcuts.ts",
+        "frontend/src/helpers/time/formatDate.ts",
+        "frontend/src/helpers/time/formatTimeRange.ts",
+        "frontend/src/helpers/time/getDateWithTime.ts",
+        "frontend/src/helpers/time/getNextWeekDate.ts",
+        "frontend/src/helpers/time/isoToKebabDate.ts",
+        "frontend/src/helpers/time/parseBooleanProp.ts",
+        "frontend/src/helpers/time/parseDateMath.ts",
+        "frontend/src/helpers/time/parseDateOrString.ts",
+        "frontend/src/helpers/time/parseDateProp.ts",
+        "frontend/src/helpers/time/period.ts",
+        "frontend/src/helpers/time/roundToNaturalDayBoundary.ts",
+        "frontend/src/helpers/time/smartFillStart.ts",
+        "frontend/src/helpers/time/toISOStringOrNull.ts",
+        "frontend/src/helpers/user.ts",
+        "frontend/src/helpers/userSettings.ts",
+        "frontend/src/helpers/validatePasswort.ts",
+        "frontend/src/histoire.setup.ts",
+        "frontend/src/i18n/index.ts",
+        "frontend/src/i18n/useDayjsLanguageSync.ts",
+        "frontend/src/main.ts",
+        "frontend/src/message/index.ts",
+        "frontend/src/message/pausableTimeout.ts",
+        "frontend/src/modules/projectHistory.ts",
+        "frontend/src/modules/quickAddMagic/dateParser.ts",
+        "frontend/src/modules/quickAddMagic/index.ts",
+        "frontend/src/modules/quickAddMagic/numberWords.ts",
+        "frontend/src/modules/quickAddMagic/prefixParser.ts",
+        "frontend/src/modules/quickAddMagic/prefixes.ts",
+        "frontend/src/modules/quickAddMagic/priorityParser.ts",
+        "frontend/src/modules/quickAddMagic/quickAddMagic.ts",
+        "frontend/src/modules/quickAddMagic/repeatParser.ts",
+        "frontend/src/modules/quickAddMagic/textCleanup.ts",
+        "frontend/src/modules/quickAddMagic/types.ts",
+        "frontend/src/pinia.ts",
+        "frontend/src/registerServiceWorker.ts",
+        "frontend/src/router/index.ts",
+        "frontend/src/router/loadUserInfo.ts",
+        "frontend/src/router/resolveTaskRef.ts",
+        "frontend/src/sentry.ts",
+        "frontend/src/stores/auth.ts",
+        "frontend/src/stores/base.ts",
+        "frontend/src/stores/config.ts",
+        "frontend/src/stores/helper.ts",
+        "frontend/src/stores/migration.ts",
+        "frontend/src/stores/viewFilters.ts",
+        "frontend/src/sw.ts",
+        "frontend/src/test-setup.ts",
+        "frontend/src/types/DateISO.ts",
+        "frontend/src/types/DateKebab.ts",
+        "frontend/src/types/EditableTaskCollection.ts",
+        "frontend/src/types/IProvider.ts",
+        "frontend/src/types/IRelationKind.ts",
+        "frontend/src/types/IReminderPeriodRelativeTo.ts",
+        "frontend/src/types/IRepeatAfter.ts",
+        "frontend/src/types/IRepeatMode.ts",
+        "frontend/src/types/PartialWithId.ts",
+        "frontend/src/types/debug.d.ts",
+        "frontend/src/types/desktop.d.ts",
+        "frontend/src/types/global-components.d.ts",
+        "frontend/src/types/quick-entry.d.ts",
+        "frontend/src/types/vue-fontawesome.ts",
+        "frontend/src/urls.ts",
+        "frontend/src/views/404.vue",
+        "frontend/src/views/About.vue",
+        "frontend/src/views/Home.vue",
+        "frontend/src/views/admin/AdminShell.vue",
+        "frontend/src/views/admin/InviteLinksView.vue",
+        "frontend/src/views/admin/OverviewView.vue",
+        "frontend/src/views/admin/ProjectsView.vue",
+        "frontend/src/views/admin/UserSettingsView.vue",
+        "frontend/src/views/admin/UsersView.vue",
+        "frontend/src/views/filters/FilterDelete.vue",
+        "frontend/src/views/filters/FilterEdit.vue",
+        "frontend/src/views/filters/FilterNew.vue",
+        "frontend/src/views/labels/ListLabels.vue",
+        "frontend/src/views/labels/NewLabel.vue",
+        "frontend/src/views/migrate/Migration.vue",
+        "frontend/src/views/migrate/MigrationCSV.vue",
+        "frontend/src/views/migrate/MigrationCredentialsForm.vue",
+        "frontend/src/views/migrate/MigrationHandler.vue",
+        "frontend/src/views/migrate/csvAttributeLabels.ts",
+        "frontend/src/views/migrate/csvImport.ts",
+        "frontend/src/views/migrate/migrators.ts",
+        "frontend/src/views/project/ListProjects.vue",
+        "frontend/src/views/project/NewProject.vue",
+        "frontend/src/views/project/ProjectInfo.vue",
+        "frontend/src/views/project/ProjectView.vue",
+        "frontend/src/views/project/helpers/useGanttFilters.ts",
+        "frontend/src/views/project/helpers/useGanttTaskList.ts",
+        "frontend/src/views/project/settings/ProjectSettingsArchive.vue",
+        "frontend/src/views/project/settings/ProjectSettingsBackground.vue",
+        "frontend/src/views/project/settings/ProjectSettingsDelete.vue",
+        "frontend/src/views/project/settings/ProjectSettingsDuplicate.vue",
+        "frontend/src/views/project/settings/ProjectSettingsEdit.vue",
+        "frontend/src/views/project/settings/ProjectSettingsShare.vue",
+        "frontend/src/views/project/settings/ProjectSettingsViews.vue",
+        "frontend/src/views/project/settings/ProjectSettingsWebhooks.vue",
+        "frontend/src/views/sharing/LinkSharingAuth.vue",
+        "frontend/src/views/tasks/ShowTasks.vue",
+        "frontend/src/views/tasks/TaskDetailView.vue",
+        "frontend/src/views/tasks/taskDetailError.ts",
+        "frontend/src/views/teams/EditTeam.vue",
+        "frontend/src/views/teams/ListTeams.vue",
+        "frontend/src/views/teams/NewTeam.vue",
+        "frontend/src/views/time-tracking/TimeTracking.vue",
+        "frontend/src/views/trash/TrashProjects.vue",
+        "frontend/src/views/trash/TrashTasks.vue",
+        "frontend/src/views/trash/TrashView.vue",
+        "frontend/src/views/user/DataExportDownload.vue",
+        "frontend/src/views/user/DesktopLogin.vue",
+        "frontend/src/views/user/Login.vue",
+        "frontend/src/views/user/OAuthAuthorize.vue",
+        "frontend/src/views/user/OpenIdAuth.vue",
+        "frontend/src/views/user/PasswordReset.vue",
+        "frontend/src/views/user/Register.vue",
+        "frontend/src/views/user/RequestPasswordReset.vue",
+        "frontend/src/views/user/Settings.vue",
+        "frontend/src/views/user/settings/ApiTokens.vue",
+        "frontend/src/views/user/settings/AtomFeed.vue",
+        "frontend/src/views/user/settings/Avatar.vue",
+        "frontend/src/views/user/settings/BotUsers.vue",
+        "frontend/src/views/user/settings/Caldav.vue",
+        "frontend/src/views/user/settings/DataExport.vue",
+        "frontend/src/views/user/settings/Deletion.vue",
+        "frontend/src/views/user/settings/EmailUpdate.vue",
+        "frontend/src/views/user/settings/General.vue",
+        "frontend/src/views/user/settings/GeneralSettingsForm.vue",
+        "frontend/src/views/user/settings/LinkedAccounts.vue",
+        "frontend/src/views/user/settings/Mcp.vue",
+        "frontend/src/views/user/settings/PasswordUpdate.vue",
+        "frontend/src/views/user/settings/Sessions.vue",
+        "frontend/src/views/user/settings/TOTP.vue",
+        "frontend/src/views/user/settings/Webhooks.vue"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "frontend/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/routes"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "xormigrate",
+        "migrate",
+        "migration",
+        "rollback",
+        "xorm"
+      ],
+      "across": [],
+      "files": [
+        "pkg/migration/20190324205606.go",
+        "pkg/migration/20190328074430.go",
+        "pkg/migration/20190430111111.go",
+        "pkg/migration/20190511202210.go",
+        "pkg/migration/20190514192749.go",
+        "pkg/migration/20190524205441.go",
+        "pkg/migration/20190718200716.go",
+        "pkg/migration/20190818210133.go",
+        "pkg/migration/20190920185205.go",
+        "pkg/migration/20190922205826.go",
+        "pkg/migration/20191008194238.go",
+        "pkg/migration/20191010131430.go",
+        "pkg/migration/20191207204427.go",
+        "pkg/migration/20191207220736.go",
+        "pkg/migration/20200120201756.go",
+        "pkg/migration/20200219183248.go",
+        "pkg/migration/20200308205855.go",
+        "pkg/migration/20200308210130.go",
+        "pkg/migration/20200322214440.go",
+        "pkg/migration/20200322214624.go",
+        "pkg/migration/20200417175201.go",
+        "pkg/migration/20200418230432.go",
+        "pkg/migration/20200418230605.go",
+        "pkg/migration/20200420215928.go",
+        "pkg/migration/20200425182634.go",
+        "pkg/migration/20200509103709.go",
+        "pkg/migration/20200515172220.go",
+        "pkg/migration/20200515195546.go",
+        "pkg/migration/20200516123847.go",
+        "pkg/migration/20200524221534.go",
+        "pkg/migration/20200524224611.go",
+        "pkg/migration/20200614113230.go",
+        "pkg/migration/20200621214452.go",
+        "pkg/migration/20200801183357.go",
+        "pkg/migration/20200904101559.go",
+        "pkg/migration/20200905151040.go",
+        "pkg/migration/20200905232458.go",
+        "pkg/migration/20200906184746.go",
+        "pkg/migration/20201025195822.go",
+        "pkg/migration/20201121181647.go",
+        "pkg/migration/20201218152741.go",
+        "pkg/migration/20201218220204.go",
+        "pkg/migration/20201219145028.go",
+        "pkg/migration/20210207192805.go",
+        "pkg/migration/20210209204715.go",
+        "pkg/migration/20210220222121.go",
+        "pkg/migration/20210221111953.go",
+        "pkg/migration/20210321185225.go",
+        "pkg/migration/20210328191017.go",
+        "pkg/migration/20210403145503.go",
+        "pkg/migration/20210403220653.go",
+        "pkg/migration/20210407170753.go",
+        "pkg/migration/20210411113105.go",
+        "pkg/migration/20210411161337.go",
+        "pkg/migration/20210413131057.go",
+        "pkg/migration/20210527105701.go",
+        "pkg/migration/20210603174608.go",
+        "pkg/migration/20210709191101.go",
+        "pkg/migration/20210709211508.go",
+        "pkg/migration/20210711173657.go",
+        "pkg/migration/20210713213622.go",
+        "pkg/migration/20210725153703.go",
+        "pkg/migration/20210727204942.go",
+        "pkg/migration/20210727211037.go",
+        "pkg/migration/20210729142940.go",
+        "pkg/migration/20210802081716.go",
+        "pkg/migration/20210829194722.go",
+        "pkg/migration/20211212151642.go",
+        "pkg/migration/20211212210054.go",
+        "pkg/migration/20220112211537.go",
+        "pkg/migration/20220616145228.go",
+        "pkg/migration/20220815200851.go",
+        "pkg/migration/20221002120521.go",
+        "pkg/migration/20221113170740.go",
+        "pkg/migration/20221228112131.go",
+        "pkg/migration/20230104152903.go",
+        "pkg/migration/20230307171848.go",
+        "pkg/migration/20230611170341.go",
+        "pkg/migration/20230824132533.go",
+        "pkg/migration/20230828125443.go",
+        "pkg/migration/20230831155832.go",
+        "pkg/migration/20230903143017.go",
+        "pkg/migration/20230913202615.go",
+        "pkg/migration/20231022144641.go",
+        "pkg/migration/20231108231513.go",
+        "pkg/migration/20231121191822.go",
+        "pkg/migration/20240114224713.go",
+        "pkg/migration/20240304153738.go",
+        "pkg/migration/20240309111148.go",
+        "pkg/migration/20240311173251.go",
+        "pkg/migration/20240313230538.go",
+        "pkg/migration/20240314214802.go",
+        "pkg/migration/20240315093418.go",
+        "pkg/migration/20240315104205.go",
+        "pkg/migration/20240315110428.go",
+        "pkg/migration/20240329170952.go",
+        "pkg/migration/20240406125227.go",
+        "pkg/migration/20240603172746.go",
+        "pkg/migration/20240919130957.go",
+        "pkg/migration/20241028131622.go",
+        "pkg/migration/20241118123644.go",
+        "pkg/migration/20241119115012.go",
+        "pkg/migration/20250317174522.go",
+        "pkg/migration/20250323212553.go",
+        "pkg/migration/20250402173109.go",
+        "pkg/migration/20250624092830.go",
+        "pkg/migration/20250813093602.go",
+        "pkg/migration/20251001113831.go",
+        "pkg/migration/20251108154913.go",
+        "pkg/migration/20251118125156.go",
+        "pkg/migration/20260123000717.go",
+        "pkg/migration/20260224113347.go",
+        "pkg/migration/20260224122023.go",
+        "pkg/migration/20260224215050.go",
+        "pkg/migration/20260225114726.go",
+        "pkg/migration/20260226172819.go",
+        "pkg/migration/20260324120000.go",
+        "pkg/migration/20260405194817.go",
+        "pkg/migration/20260411013328.go",
+        "pkg/migration/20260415143536.go",
+        "pkg/migration/20260519120000.go",
+        "pkg/migration/20260607132257.go",
+        "pkg/migration/20260617153629.go",
+        "pkg/migration/20260619155410.go",
+        "pkg/migration/20260627101958.go",
+        "pkg/migration/20260707094311.go",
+        "pkg/migration/20260719145922.go",
+        "pkg/migration/20260720120000.go",
+        "pkg/migration/20260725164934.go",
+        "pkg/migration/20260728130118.go",
+        "pkg/migration/20260728131931.go",
+        "pkg/migration/20260802162816.go",
+        "pkg/migration/20260818100000.go",
+        "pkg/migration/20260819212842.go",
+        "pkg/migration/20260829165019.go",
+        "pkg/migration/20260829180000.go",
+        "pkg/migration/20260829190000.go",
+        "pkg/migration/20260830162731.go",
+        "pkg/migration/20260901001942.go",
+        "pkg/migration/20260901220330.go",
+        "pkg/migration/20260903104500.go",
+        "pkg/migration/20260903120000.go",
+        "pkg/migration/20260906010000.go",
+        "pkg/migration/20260906180128.go",
+        "pkg/migration/20260908202544.go",
+        "pkg/migration/20260911150507.go",
+        "pkg/migration/20260911193534.go",
+        "pkg/migration/20260911193552.go",
+        "pkg/migration/20260914185746.go",
+        "pkg/migration/20260928140648.go",
+        "pkg/migration/20261012090000.go",
+        "pkg/migration/20261020024804.go",
+        "pkg/migration/20261021192508.go",
+        "pkg/migration/20261023094626.go",
+        "pkg/migration/20261023120000.go",
+        "pkg/migration/20261023120100.go",
+        "pkg/migration/20261103165926.go",
+        "pkg/migration/20261104001459.go",
+        "pkg/migration/20261104140340.go",
+        "pkg/migration/20261104142611.go",
+        "pkg/migration/20261104201606.go",
+        "pkg/migration/20261105092228.go",
+        "pkg/migration/20261105115436.go",
+        "pkg/migration/20261112082349.go",
+        "pkg/migration/20261206170618.go",
+        "pkg/migration/20261211102651.go",
+        "pkg/migration/20261215120000.go",
+        "pkg/migration/20261217124825.go",
+        "pkg/migration/20261217124826.go",
+        "pkg/migration/20261217124827.go",
+        "pkg/migration/migration.go",
+        "pkg/migration/schema_check.go"
+      ],
+      "flat": false,
+      "inside": 0.7099999785423279,
+      "path": "pkg/migration",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/db"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/models"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/notifications"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/migration"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/utils"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/files"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/richtext"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "http",
+        "api",
+        "huma",
+        "registrar",
+        "route"
+      ],
+      "across": [],
+      "files": [
+        "pkg/routes/admin_gate.go",
+        "pkg/routes/api/shared/admin_user.go",
+        "pkg/routes/api/shared/auth.go",
+        "pkg/routes/api/shared/auth_provider.go",
+        "pkg/routes/api/shared/info.go",
+        "pkg/routes/api/shared/testing.go",
+        "pkg/routes/api/v1/admin/overview.go",
+        "pkg/routes/api/v1/admin/projects.go",
+        "pkg/routes/api/v1/admin/user_create.go",
+        "pkg/routes/api/v1/admin/users.go",
+        "pkg/routes/api/v1/admin/users_admin.go",
+        "pkg/routes/api/v1/admin/users_mgmt.go",
+        "pkg/routes/api/v1/avatar.go",
+        "pkg/routes/api/v1/docs.go",
+        "pkg/routes/api/v1/info.go",
+        "pkg/routes/api/v1/link_sharing_auth.go",
+        "pkg/routes/api/v1/login.go",
+        "pkg/routes/api/v1/notifications.go",
+        "pkg/routes/api/v1/redoc/redoc.html",
+        "pkg/routes/api/v1/task_attachment.go",
+        "pkg/routes/api/v1/task_by_index.go",
+        "pkg/routes/api/v1/testing.go",
+        "pkg/routes/api/v1/token_check.go",
+        "pkg/routes/api/v1/user_caldav_token.go",
+        "pkg/routes/api/v1/user_confirm_email.go",
+        "pkg/routes/api/v1/user_deletion.go",
+        "pkg/routes/api/v1/user_export.go",
+        "pkg/routes/api/v1/user_list.go",
+        "pkg/routes/api/v1/user_password_reset.go",
+        "pkg/routes/api/v1/user_register.go",
+        "pkg/routes/api/v1/user_settings.go",
+        "pkg/routes/api/v1/user_show.go",
+        "pkg/routes/api/v1/user_totp.go",
+        "pkg/routes/api/v1/user_update_email.go",
+        "pkg/routes/api/v1/user_update_password.go",
+        "pkg/routes/api/v1/user_webhooks.go",
+        "pkg/routes/api/v1/webhooks.go",
+        "pkg/routes/api/v2/admin_invite_links.go",
+        "pkg/routes/api/v2/admin_projects.go",
+        "pkg/routes/api/v2/admin_teams.go",
+        "pkg/routes/api/v2/admin_users.go",
+        "pkg/routes/api/v2/api_tokens.go",
+        "pkg/routes/api/v2/auth_login.go",
+        "pkg/routes/api/v2/auth_openid.go",
+        "pkg/routes/api/v2/auth_public.go",
+        "pkg/routes/api/v2/auth_refresh.go",
+        "pkg/routes/api/v2/avatar.go",
+        "pkg/routes/api/v2/avatar_upload.go",
+        "pkg/routes/api/v2/backgrounds.go",
+        "pkg/routes/api/v2/bot_users.go",
+        "pkg/routes/api/v2/buckets.go",
+        "pkg/routes/api/v2/bulk_task.go",
+        "pkg/routes/api/v2/caldav_tokens.go",
+        "pkg/routes/api/v2/canonical.go",
+        "pkg/routes/api/v2/cmd/openapi/main.go",
+        "pkg/routes/api/v2/docs.go",
+        "pkg/routes/api/v2/errors.go",
+        "pkg/routes/api/v2/health.go",
+        "pkg/routes/api/v2/huma.go",
+        "pkg/routes/api/v2/info.go",
+        "pkg/routes/api/v2/invite_links.go",
+        "pkg/routes/api/v2/label_task_bulk.go",
+        "pkg/routes/api/v2/label_tasks.go",
+        "pkg/routes/api/v2/labels.go",
+        "pkg/routes/api/v2/link_sharing.go",
+        "pkg/routes/api/v2/mcp.go",
+        "pkg/routes/api/v2/migration_credentials.go",
+        "pkg/routes/api/v2/migration_csv.go",
+        "pkg/routes/api/v2/migration_file.go",
+        "pkg/routes/api/v2/migration_oauth.go",
+        "pkg/routes/api/v2/migration_shared.go",
+        "pkg/routes/api/v2/notifications.go",
+        "pkg/routes/api/v2/notifications_feed.go",
+        "pkg/routes/api/v2/oauth.go",
+        "pkg/routes/api/v2/project_duplicate.go",
+        "pkg/routes/api/v2/project_teams.go",
+        "pkg/routes/api/v2/project_trash.go",
+        "pkg/routes/api/v2/project_users.go",
+        "pkg/routes/api/v2/project_views.go",
+        "pkg/routes/api/v2/projects.go",
+        "pkg/routes/api/v2/reactions.go",
+        "pkg/routes/api/v2/registry.go",
+        "pkg/routes/api/v2/richtext.go",
+        "pkg/routes/api/v2/saved_filters.go",
+        "pkg/routes/api/v2/scalar/scalar.html",
+        "pkg/routes/api/v2/sessions.go",
+        "pkg/routes/api/v2/subscriptions.go",
+        "pkg/routes/api/v2/task_assignees.go",
+        "pkg/routes/api/v2/task_assignees_bulk.go",
+        "pkg/routes/api/v2/task_attachments.go",
+        "pkg/routes/api/v2/task_bucket.go",
+        "pkg/routes/api/v2/task_bulk_create.go",
+        "pkg/routes/api/v2/task_collection.go",
+        "pkg/routes/api/v2/task_comments.go",
+        "pkg/routes/api/v2/task_duplicate.go",
+        "pkg/routes/api/v2/task_position.go",
+        "pkg/routes/api/v2/task_references.go",
+        "pkg/routes/api/v2/task_relations.go",
+        "pkg/routes/api/v2/task_trash.go",
+        "pkg/routes/api/v2/task_unread_status.go",
+        "pkg/routes/api/v2/tasks.go",
+        "pkg/routes/api/v2/team_members.go",
+        "pkg/routes/api/v2/teams.go",
+        "pkg/routes/api/v2/testing.go",
+        "pkg/routes/api/v2/time_entries.go",
+        "pkg/routes/api/v2/token_meta.go",
+        "pkg/routes/api/v2/types.go",
+        "pkg/routes/api/v2/user_deletion.go",
+        "pkg/routes/api/v2/user_export.go",
+        "pkg/routes/api/v2/user_identities.go",
+        "pkg/routes/api/v2/user_search.go",
+        "pkg/routes/api/v2/user_settings.go",
+        "pkg/routes/api/v2/user_totp.go",
+        "pkg/routes/api/v2/user_webhooks.go",
+        "pkg/routes/api/v2/validation.go",
+        "pkg/routes/api/v2/webhook_events.go",
+        "pkg/routes/api/v2/webhooks.go",
+        "pkg/routes/api_tokens.go",
+        "pkg/routes/binder.go",
+        "pkg/routes/caldav/auth.go",
+        "pkg/routes/caldav/delete.go",
+        "pkg/routes/caldav/errors.go",
+        "pkg/routes/caldav/filter.go",
+        "pkg/routes/caldav/get.go",
+        "pkg/routes/caldav/handler.go",
+        "pkg/routes/caldav/hrefs.go",
+        "pkg/routes/caldav/multistatus.go",
+        "pkg/routes/caldav/options.go",
+        "pkg/routes/caldav/propfind.go",
+        "pkg/routes/caldav/proppatch.go",
+        "pkg/routes/caldav/props.go",
+        "pkg/routes/caldav/put.go",
+        "pkg/routes/caldav/report.go",
+        "pkg/routes/caldav/routes.go",
+        "pkg/routes/caldav/sync_collection.go",
+        "pkg/routes/caldav/target.go",
+        "pkg/routes/change_password.go",
+        "pkg/routes/error_handler.go",
+        "pkg/routes/feature_gate.go",
+        "pkg/routes/feeds/auth.go",
+        "pkg/routes/feeds/handler.go",
+        "pkg/routes/healthcheck.go",
+        "pkg/routes/ip.go",
+        "pkg/routes/json_serializer.go",
+        "pkg/routes/metrics.go",
+        "pkg/routes/middleware/array_param_normalizer.go",
+        "pkg/routes/middleware/request_meta.go",
+        "pkg/routes/rate_limit.go",
+        "pkg/routes/resolve_project.go",
+        "pkg/routes/routes.go",
+        "pkg/routes/sentry_middleware.go",
+        "pkg/routes/static.go",
+        "pkg/routes/validation.go"
+      ],
+      "flat": false,
+      "inside": 0.38999998569488525,
+      "path": "pkg/routes",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/models"
+          },
+          "links": 170
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/user"
+          },
+          "links": 81
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/web"
+          },
+          "links": 52
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/db"
+          },
+          "links": 49
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/auth"
+          },
+          "links": 37
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/events"
+          },
+          "links": 29
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 26
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/migration"
+          },
+          "links": 25
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/caldav"
+          },
+          "links": 23
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/notifications"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/background"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/utils"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/avatar"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/richtext"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/license"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/files"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/mcp"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "frontend"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/websocket"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/keyvalue"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/plugins"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "xorm",
+        "session",
+        "auth",
+        "project",
+        "task"
+      ],
+      "across": [],
+      "files": [
+        "pkg/models/admin_bypass.go",
+        "pkg/models/admin_overview.go",
+        "pkg/models/admin_project_list.go",
+        "pkg/models/admin_team_list.go",
+        "pkg/models/admin_user_actions.go",
+        "pkg/models/admin_user_create.go",
+        "pkg/models/api_routes.go",
+        "pkg/models/api_tokens.go",
+        "pkg/models/api_tokens_expiry_cron.go",
+        "pkg/models/api_tokens_expiry_notification.go",
+        "pkg/models/api_tokens_permissions.go",
+        "pkg/models/bot_users.go",
+        "pkg/models/bot_users_permissions.go",
+        "pkg/models/bulk_task.go",
+        "pkg/models/bulk_task_create.go",
+        "pkg/models/bulk_task_labels.go",
+        "pkg/models/bulk_task_selector.go",
+        "pkg/models/comment_quotes.go",
+        "pkg/models/error.go",
+        "pkg/models/events.go",
+        "pkg/models/export.go",
+        "pkg/models/favorites.go",
+        "pkg/models/kanban.go",
+        "pkg/models/kanban_permissions.go",
+        "pkg/models/kanban_task_bucket.go",
+        "pkg/models/label.go",
+        "pkg/models/label_permissions.go",
+        "pkg/models/label_task.go",
+        "pkg/models/label_task_permissions.go",
+        "pkg/models/link_sharing.go",
+        "pkg/models/link_sharing_permissions.go",
+        "pkg/models/listeners.go",
+        "pkg/models/mentions.go",
+        "pkg/models/message.go",
+        "pkg/models/models.go",
+        "pkg/models/notifications.go",
+        "pkg/models/notifications_database.go",
+        "pkg/models/notifications_permissions.go",
+        "pkg/models/notifications_refresh.go",
+        "pkg/models/oauth_codes.go",
+        "pkg/models/permissions.go",
+        "pkg/models/project.go",
+        "pkg/models/project_access.go",
+        "pkg/models/project_access_cleanup.go",
+        "pkg/models/project_ancestor.go",
+        "pkg/models/project_duplicate.go",
+        "pkg/models/project_permissions.go",
+        "pkg/models/project_purge.go",
+        "pkg/models/project_repair.go",
+        "pkg/models/project_team.go",
+        "pkg/models/project_team_permissions.go",
+        "pkg/models/project_trash.go",
+        "pkg/models/project_users.go",
+        "pkg/models/project_users_permissions.go",
+        "pkg/models/project_view.go",
+        "pkg/models/project_view_permissions.go",
+        "pkg/models/reaction.go",
+        "pkg/models/reaction_permissions.go",
+        "pkg/models/saved_filters.go",
+        "pkg/models/saved_filters_permissions.go",
+        "pkg/models/sessions.go",
+        "pkg/models/sessions_permissions.go",
+        "pkg/models/setup_tests.go",
+        "pkg/models/subscription.go",
+        "pkg/models/subscription_permissions.go",
+        "pkg/models/task_assignees.go",
+        "pkg/models/task_assignees_permissions.go",
+        "pkg/models/task_attachment.go",
+        "pkg/models/task_attachment_permissions.go",
+        "pkg/models/task_collection.go",
+        "pkg/models/task_collection_filter.go",
+        "pkg/models/task_collection_sort.go",
+        "pkg/models/task_comment_permissions.go",
+        "pkg/models/task_comments.go",
+        "pkg/models/task_delete_cron.go",
+        "pkg/models/task_duplicate.go",
+        "pkg/models/task_index.go",
+        "pkg/models/task_label_set.go",
+        "pkg/models/task_overdue_reminder.go",
+        "pkg/models/task_position.go",
+        "pkg/models/task_references.go",
+        "pkg/models/task_references_permissions.go",
+        "pkg/models/task_relation.go",
+        "pkg/models/task_relation_permissions.go",
+        "pkg/models/task_relation_set.go",
+        "pkg/models/task_reminder.go",
+        "pkg/models/task_search.go",
+        "pkg/models/task_trash.go",
+        "pkg/models/task_unread_statuses.go",
+        "pkg/models/tasks.go",
+        "pkg/models/tasks_permissions.go",
+        "pkg/models/team_members.go",
+        "pkg/models/team_members_permissions.go",
+        "pkg/models/team_sync.go",
+        "pkg/models/teams.go",
+        "pkg/models/teams_permissions.go",
+        "pkg/models/time_tracking.go",
+        "pkg/models/time_tracking_filter.go",
+        "pkg/models/unsplash.go",
+        "pkg/models/user_delete.go",
+        "pkg/models/user_invite_link.go",
+        "pkg/models/user_project.go",
+        "pkg/models/user_settings.go",
+        "pkg/models/users.go",
+        "pkg/models/webhooks.go",
+        "pkg/models/webhooks_permissions.go"
+      ],
+      "flat": false,
+      "inside": 0.4399999976158142,
+      "path": "pkg/models",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/user"
+          },
+          "links": 81
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/web"
+          },
+          "links": 73
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/db"
+          },
+          "links": 41
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/events"
+          },
+          "links": 34
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/notifications"
+          },
+          "links": 27
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 27
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/utils"
+          },
+          "links": 20
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/files"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/license"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/avatar"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/routes"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/mail"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/audit"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/imageutils"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/keyvalue"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "client",
+        "task",
+        "path",
+        "cobra",
+        "runtime"
+      ],
+      "across": [],
+      "files": [
+        "veans/cmd/veans/main.go",
+        "veans/internal/auth/auth.go",
+        "veans/internal/auth/oauth.go",
+        "veans/internal/bootstrap/bootstrap.go",
+        "veans/internal/bootstrap/botuser.go",
+        "veans/internal/bootstrap/hooks.go",
+        "veans/internal/client/assignees.go",
+        "veans/internal/client/attachments.go",
+        "veans/internal/client/auth.go",
+        "veans/internal/client/buckets.go",
+        "veans/internal/client/client.go",
+        "veans/internal/client/comments.go",
+        "veans/internal/client/discover.go",
+        "veans/internal/client/info.go",
+        "veans/internal/client/labels.go",
+        "veans/internal/client/projects.go",
+        "veans/internal/client/relations.go",
+        "veans/internal/client/routes.go",
+        "veans/internal/client/tasks.go",
+        "veans/internal/client/tokens.go",
+        "veans/internal/client/types.go",
+        "veans/internal/client/users.go",
+        "veans/internal/commands/api.go",
+        "veans/internal/commands/attach.go",
+        "veans/internal/commands/claim.go",
+        "veans/internal/commands/create.go",
+        "veans/internal/commands/git.go",
+        "veans/internal/commands/init.go",
+        "veans/internal/commands/labels.go",
+        "veans/internal/commands/list.go",
+        "veans/internal/commands/login.go",
+        "veans/internal/commands/prime.go",
+        "veans/internal/commands/reference.go",
+        "veans/internal/commands/render.go",
+        "veans/internal/commands/root.go",
+        "veans/internal/commands/runtime.go",
+        "veans/internal/commands/show.go",
+        "veans/internal/commands/steps.go",
+        "veans/internal/commands/update.go",
+        "veans/internal/config/config.go",
+        "veans/internal/credentials/env.go",
+        "veans/internal/credentials/file.go",
+        "veans/internal/credentials/keyring.go",
+        "veans/internal/credentials/lock_other.go",
+        "veans/internal/credentials/lock_unix.go",
+        "veans/internal/credentials/store.go",
+        "veans/internal/fsutil/fsutil.go",
+        "veans/internal/output/errors.go",
+        "veans/internal/picker/flatten.go",
+        "veans/internal/picker/model.go",
+        "veans/internal/picker/picker.go",
+        "veans/internal/picker/tree.go",
+        "veans/internal/status/status.go",
+        "veans/internal/trust/trust.go",
+        "veans/magefile.go",
+        "veans/nfpm.yaml"
+      ],
+      "flat": false,
+      "inside": 0.9900000095367432,
+      "path": "veans",
+      "uses": []
+    },
+    {
+      "about": [
+        "migration",
+        "migrator",
+        "user",
+        "url",
+        "comment"
+      ],
+      "across": [],
+      "files": [
+        "pkg/modules/migration/budget.go",
+        "pkg/modules/migration/create_from_structure.go",
+        "pkg/modules/migration/csv/csv.go",
+        "pkg/modules/migration/csv/handler.go",
+        "pkg/modules/migration/csv_reader.go",
+        "pkg/modules/migration/db.go",
+        "pkg/modules/migration/errors.go",
+        "pkg/modules/migration/fetch.go",
+        "pkg/modules/migration/handler/common.go",
+        "pkg/modules/migration/handler/events.go",
+        "pkg/modules/migration/handler/handler.go",
+        "pkg/modules/migration/handler/handler_file.go",
+        "pkg/modules/migration/handler/listeners.go",
+        "pkg/modules/migration/handler/notifications.go",
+        "pkg/modules/migration/helpers.go",
+        "pkg/modules/migration/import_upload.go",
+        "pkg/modules/migration/item_limit.go",
+        "pkg/modules/migration/kaneo/assets.go",
+        "pkg/modules/migration/kaneo/client.go",
+        "pkg/modules/migration/kaneo/convert.go",
+        "pkg/modules/migration/kaneo/errors.go",
+        "pkg/modules/migration/kaneo/fetch.go",
+        "pkg/modules/migration/kaneo/kaneo.go",
+        "pkg/modules/migration/kaneo/types.go",
+        "pkg/modules/migration/microsoft-todo/microsoft_todo.go",
+        "pkg/modules/migration/migration_status.go",
+        "pkg/modules/migration/migrator.go",
+        "pkg/modules/migration/oauth_state.go",
+        "pkg/modules/migration/planka/client.go",
+        "pkg/modules/migration/planka/convert.go",
+        "pkg/modules/migration/planka/errors.go",
+        "pkg/modules/migration/planka/fetch.go",
+        "pkg/modules/migration/planka/planka.go",
+        "pkg/modules/migration/planka/types.go",
+        "pkg/modules/migration/redact.go",
+        "pkg/modules/migration/redirect.go",
+        "pkg/modules/migration/spooled_files.go",
+        "pkg/modules/migration/ticktick/ticktick.go",
+        "pkg/modules/migration/todoist/todoist.go",
+        "pkg/modules/migration/trello/trello.go",
+        "pkg/modules/migration/user_storage.go",
+        "pkg/modules/migration/vikunja-file/item_count.go",
+        "pkg/modules/migration/vikunja-file/vikunja.go",
+        "pkg/modules/migration/wekan/wekan.go"
+      ],
+      "flat": false,
+      "inside": 0.3700000047683716,
+      "path": "pkg/modules/migration",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/models"
+          },
+          "links": 68
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/user"
+          },
+          "links": 19
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/utils"
+          },
+          "links": 17
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 15
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/files"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/db"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/notifications"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/richtext"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/events"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "veans"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/web"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/background"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/mail"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/keyvalue"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "user",
+        "account",
+        "password",
+        "session",
+        "xorm"
+      ],
+      "across": [],
+      "files": [
+        "pkg/user/bot_identity.go",
+        "pkg/user/caldav_token.go",
+        "pkg/user/db.go",
+        "pkg/user/delete.go",
+        "pkg/user/error.go",
+        "pkg/user/events.go",
+        "pkg/user/lockout.go",
+        "pkg/user/notifications.go",
+        "pkg/user/reauth.go",
+        "pkg/user/session_auth_cache.go",
+        "pkg/user/test.go",
+        "pkg/user/token.go",
+        "pkg/user/totp.go",
+        "pkg/user/update_email.go",
+        "pkg/user/user.go",
+        "pkg/user/user_create.go",
+        "pkg/user/user_email_confirm.go",
+        "pkg/user/user_identity.go",
+        "pkg/user/user_password_reset.go",
+        "pkg/user/users_project.go",
+        "pkg/user/validator.go"
+      ],
+      "flat": false,
+      "inside": 0.17000000178813934,
+      "path": "pkg/user",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/db"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/notifications"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/keyvalue"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/events"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/utils"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/routes"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/web"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "hex",
+        "umask",
+        "byte",
+        "host",
+        "ssrf"
+      ],
+      "across": [],
+      "files": [
+        "pkg/utils/avatar.go",
+        "pkg/utils/duration.go",
+        "pkg/utils/etag.go",
+        "pkg/utils/httpclient.go",
+        "pkg/utils/humanize_duration.go",
+        "pkg/utils/json_nul.go",
+        "pkg/utils/md5_string.go",
+        "pkg/utils/normalize_hex.go",
+        "pkg/utils/random.go",
+        "pkg/utils/retry.go",
+        "pkg/utils/sha256.go",
+        "pkg/utils/slice_difference.go",
+        "pkg/utils/strings.go",
+        "pkg/utils/time.go",
+        "pkg/utils/umask_unix.go",
+        "pkg/utils/umask_windows.go",
+        "pkg/utils/userns_linux.go",
+        "pkg/utils/userns_other.go",
+        "pkg/utils/write_to_zip.go",
+        "pkg/utils/zip.go"
+      ],
+      "flat": false,
+      "inside": 0.009999999776482582,
+      "path": "pkg/utils",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "veans"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "cobra",
+        "log",
+        "infof",
+        "repair",
+        "commit"
+      ],
+      "across": [],
+      "files": [
+        "pkg/cmd/cmd.go",
+        "pkg/cmd/doctor.go",
+        "pkg/cmd/dump.go",
+        "pkg/cmd/healthcheck.go",
+        "pkg/cmd/license.go",
+        "pkg/cmd/migrate.go",
+        "pkg/cmd/repair.go",
+        "pkg/cmd/repair_attachment_previews.go",
+        "pkg/cmd/repair_file_mime_types.go",
+        "pkg/cmd/repair_orphan_positions.go",
+        "pkg/cmd/repair_projects.go",
+        "pkg/cmd/repair_task_positions.go",
+        "pkg/cmd/restore.go",
+        "pkg/cmd/testmail.go",
+        "pkg/cmd/user.go",
+        "pkg/cmd/version.go",
+        "pkg/cmd/web.go"
+      ],
+      "flat": false,
+      "inside": 0.20000000298023224,
+      "path": "pkg/cmd",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/models"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/user"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/db"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/mail"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/migration"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/doctor"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/notifications"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/license"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/routes"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/files"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/events"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "directory",
+        "file",
+        "disk",
+        "red",
+        "path"
+      ],
+      "across": [],
+      "files": [
+        "pkg/doctor/config.go",
+        "pkg/doctor/database.go",
+        "pkg/doctor/doctor.go",
+        "pkg/doctor/files.go",
+        "pkg/doctor/files_unix.go",
+        "pkg/doctor/files_windows.go",
+        "pkg/doctor/output.go",
+        "pkg/doctor/services.go",
+        "pkg/doctor/system.go",
+        "pkg/doctor/system_unix.go",
+        "pkg/doctor/system_windows.go",
+        "pkg/doctor/types.go",
+        "pkg/doctor/userns_linux.go",
+        "pkg/doctor/userns_other.go"
+      ],
+      "flat": false,
+      "inside": 0.6399999856948853,
+      "path": "pkg/doctor",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/files"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/auth"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/utils"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/db"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "storage",
+        "file",
+        "path",
+        "seeker",
+        "byte"
+      ],
+      "across": [],
+      "files": [
+        "pkg/files/db.go",
+        "pkg/files/diagnostics_unix.go",
+        "pkg/files/diagnostics_windows.go",
+        "pkg/files/dump.go",
+        "pkg/files/error.go",
+        "pkg/files/filehandling.go",
+        "pkg/files/files.go",
+        "pkg/files/preview.go",
+        "pkg/files/repair.go",
+        "pkg/files/storage.go",
+        "pkg/files/storage_local.go",
+        "pkg/files/storage_mem.go",
+        "pkg/files/storage_s3.go",
+        "pkg/files/testing.go"
+      ],
+      "flat": false,
+      "inside": 0.1599999964237213,
+      "path": "pkg/files",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/db"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/routes"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/web"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/events"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/keyvalue"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "vue",
+        "editor",
+        "url",
+        "devtool",
+        "rollup"
+      ],
+      "across": [],
+      "files": [
+        "frontend/cliff.toml",
+        "frontend/embed.go",
+        "frontend/env.config.d.ts",
+        "frontend/env.d.ts",
+        "frontend/eslint.config.js",
+        "frontend/histoire.config.ts",
+        "frontend/index.html",
+        "frontend/netlify.toml",
+        "frontend/openapi-ts.config.ts",
+        "frontend/playwright.config.ts",
+        "frontend/pnpm-workspace.yaml",
+        "frontend/vite.config.ts",
+        "frontend/vitest.stryker.config.ts"
+      ],
+      "flat": true,
+      "inside": 0.33000001311302185,
+      "path": "frontend",
+      "uses": []
+    },
+    {
+      "about": [
+        "session",
+        "url",
+        "redirect",
+        "oidc",
+        "debugf"
+      ],
+      "across": [],
+      "files": [
+        "pkg/modules/auth/auth.go",
+        "pkg/modules/auth/ldap/ldap.go",
+        "pkg/modules/auth/oauth2server/authorize.go",
+        "pkg/modules/auth/oauth2server/client.go",
+        "pkg/modules/auth/oauth2server/pkce.go",
+        "pkg/modules/auth/oauth2server/token.go",
+        "pkg/modules/auth/openid/cron.go",
+        "pkg/modules/auth/openid/identities.go",
+        "pkg/modules/auth/openid/logout.go",
+        "pkg/modules/auth/openid/openid.go",
+        "pkg/modules/auth/openid/providers.go",
+        "pkg/modules/auth/openid/status.go"
+      ],
+      "flat": false,
+      "inside": 0.07000000029802322,
+      "path": "pkg/modules/auth",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/user"
+          },
+          "links": 20
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/models"
+          },
+          "links": 19
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/utils"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/db"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/keyvalue"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/events"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/routes"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/migration"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/web"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/avatar"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "message",
+        "api",
+        "huma",
+        "path",
+        "request"
+      ],
+      "across": [],
+      "files": [
+        "pkg/modules/mcp/args.go",
+        "pkg/modules/mcp/catalog.go",
+        "pkg/modules/mcp/docs.go",
+        "pkg/modules/mcp/exposure.go",
+        "pkg/modules/mcp/fields.go",
+        "pkg/modules/mcp/hints.go",
+        "pkg/modules/mcp/info.go",
+        "pkg/modules/mcp/loopback.go",
+        "pkg/modules/mcp/mcp.go",
+        "pkg/modules/mcp/skills.go",
+        "pkg/modules/mcp/spec.go",
+        "pkg/modules/mcp/tools.go"
+      ],
+      "flat": false,
+      "inside": 0.6299999952316284,
+      "path": "pkg/modules/mcp",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/models"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/routes"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "http",
+        "message",
+        "request",
+        "auth",
+        "claim"
+      ],
+      "across": [],
+      "files": [
+        "pkg/web/files/file.go",
+        "pkg/web/files/project_background.go",
+        "pkg/web/files/task_attachment.go",
+        "pkg/web/handler/core.go",
+        "pkg/web/handler/create.go",
+        "pkg/web/handler/delete.go",
+        "pkg/web/handler/error.go",
+        "pkg/web/handler/helper.go",
+        "pkg/web/handler/read_all.go",
+        "pkg/web/handler/read_one.go",
+        "pkg/web/handler/update.go",
+        "pkg/web/web.go"
+      ],
+      "flat": false,
+      "inside": 0.07999999821186066,
+      "path": "pkg/web",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/models"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/auth"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/files"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/db"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/events"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "api",
+        "window",
+        "url",
+        "address",
+        "stringify"
+      ],
+      "across": [],
+      "files": [
+        "desktop/build.js",
+        "desktop/cliff.toml",
+        "desktop/csp.js",
+        "desktop/main.js",
+        "desktop/oauth.js",
+        "desktop/pnpm-lock.yaml",
+        "desktop/pnpm-workspace.yaml",
+        "desktop/portInUse.js",
+        "desktop/preload-quick-entry.js",
+        "desktop/preload.js",
+        "desktop/shortcut.js"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "desktop",
+      "uses": []
+    },
+    {
+      "about": [
+        "file",
+        "yml",
+        "pnpm",
+        "git",
+        "frontend"
+      ],
+      "across": [],
+      "files": [
+        "cliff.toml",
+        "crowdin.yml",
+        "devenv.nix",
+        "devenv.yaml",
+        "magefile.go",
+        "magefile_mutation.go",
+        "main.go",
+        "mise.toml",
+        "nfpm.yaml",
+        "publiccode.yml"
+      ],
+      "flat": true,
+      "inside": 0.5,
+      "path": "",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/cmd"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "task",
+        "cal",
+        "project",
+        "color",
+        "caldav"
+      ],
+      "across": [],
+      "files": [
+        "pkg/caldav/caldav.go",
+        "pkg/caldav/calendar.go",
+        "pkg/caldav/calendars.go",
+        "pkg/caldav/objects.go",
+        "pkg/caldav/parsing.go",
+        "pkg/caldav/priority.go",
+        "pkg/caldav/replace.go",
+        "pkg/caldav/representation.go",
+        "pkg/caldav/sync.go"
+      ],
+      "flat": false,
+      "inside": 0.18000000715255737,
+      "path": "pkg/caldav",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/models"
+          },
+          "links": 25
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/web"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/db"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/user"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/utils"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/richtext"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "uri",
+        "avatar",
+        "mime",
+        "user",
+        "encoding"
+      ],
+      "across": [],
+      "files": [
+        "pkg/modules/avatar/avatar.go",
+        "pkg/modules/avatar/botmarble/botmarble.go",
+        "pkg/modules/avatar/empty/empty.go",
+        "pkg/modules/avatar/gravatar/gravatar.go",
+        "pkg/modules/avatar/initials/initials.go",
+        "pkg/modules/avatar/ldap/ldap.go",
+        "pkg/modules/avatar/marble/marble.go",
+        "pkg/modules/avatar/openid/openid.go",
+        "pkg/modules/avatar/upload/upload.go"
+      ],
+      "flat": false,
+      "inside": 0.05999999865889549,
+      "path": "pkg/modules/avatar",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/user"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/imageutils"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/utils"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/files"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/keyvalue"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/routes"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/db"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/events"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "subject",
+        "mail",
+        "thread",
+        "database",
+        "outro"
+      ],
+      "across": [],
+      "files": [
+        "pkg/notifications/database.go",
+        "pkg/notifications/db.go",
+        "pkg/notifications/events.go",
+        "pkg/notifications/mail.go",
+        "pkg/notifications/mail_render.go",
+        "pkg/notifications/markdown_escape.go",
+        "pkg/notifications/notification.go",
+        "pkg/notifications/testing.go"
+      ],
+      "flat": false,
+      "inside": 0.10000000149011612,
+      "path": "pkg/notifications",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/db"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/events"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/routes"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/utils"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/mail"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "oversized",
+        "transformer",
+        "tap",
+        "checkbox",
+        "dom"
+      ],
+      "across": [],
+      "files": [
+        "pkg/richtext/changedetect.go",
+        "pkg/richtext/htmltomarkdown.go",
+        "pkg/richtext/markdowntohtml.go",
+        "pkg/richtext/mentions_html.go",
+        "pkg/richtext/nesting.go",
+        "pkg/richtext/table_budget.go",
+        "pkg/richtext/tasklist_html.go",
+        "pkg/richtext/tiptap.go"
+      ],
+      "flat": false,
+      "inside": 0.4099999964237213,
+      "path": "pkg/richtext",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/web"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/user"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "slog",
+        "logger",
+        "sprint",
+        "log",
+        "logfmt"
+      ],
+      "across": [],
+      "files": [
+        "pkg/log/echo_logger.go",
+        "pkg/log/logging.go",
+        "pkg/log/mail_logger.go",
+        "pkg/log/noop.go",
+        "pkg/log/redact.go",
+        "pkg/log/watermill_logger.go",
+        "pkg/log/xorm_logger.go"
+      ],
+      "flat": false,
+      "inside": 0.019999999552965164,
+      "path": "pkg/log",
+      "uses": []
+    },
+    {
+      "about": [
+        "sql",
+        "postgre",
+        "dialect",
+        "sqlite",
+        "quote"
+      ],
+      "across": [],
+      "files": [
+        "pkg/db/db.go",
+        "pkg/db/dump.go",
+        "pkg/db/helpers.go",
+        "pkg/db/pool.go",
+        "pkg/db/session_cache.go",
+        "pkg/db/test.go"
+      ],
+      "flat": false,
+      "inside": 0.03999999910593033,
+      "path": "pkg/db",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 6
+        }
+      ]
+    },
+    {
+      "about": [
+        "image",
+        "background",
+        "blur",
+        "project",
+        "pingback"
+      ],
+      "across": [],
+      "files": [
+        "pkg/modules/background/background.go",
+        "pkg/modules/background/handler/background.go",
+        "pkg/modules/background/handler/errors.go",
+        "pkg/modules/background/unsplash/proxy.go",
+        "pkg/modules/background/unsplash/unsplash.go",
+        "pkg/modules/background/upload/upload.go"
+      ],
+      "flat": false,
+      "inside": 0.15000000596046448,
+      "path": "pkg/modules/background",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/models"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/files"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/web"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/utils"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/auth"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/db"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/events"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/keyvalue"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/imageutils"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "message",
+        "registerer",
+        "watermill",
+        "prometheus",
+        "metric"
+      ],
+      "across": [],
+      "files": [
+        "pkg/events/concurrency.go",
+        "pkg/events/events.go",
+        "pkg/events/listeners.go",
+        "pkg/events/request_meta.go",
+        "pkg/events/testing.go"
+      ],
+      "flat": false,
+      "inside": 0.019999999552965164,
+      "path": "pkg/events",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "conn",
+        "message",
+        "connection",
+        "warningf",
+        "log"
+      ],
+      "across": [],
+      "files": [
+        "pkg/websocket/connection.go",
+        "pkg/websocket/handler.go",
+        "pkg/websocket/hub.go",
+        "pkg/websocket/listener.go",
+        "pkg/websocket/messages.go"
+      ],
+      "flat": false,
+      "inside": 0.30000001192092896,
+      "path": "pkg/websocket",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/models"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/notifications"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/user"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/auth"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/db"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/events"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/license"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "url",
+        "file",
+        "sed",
+        "font",
+        "stringify"
+      ],
+      "across": [],
+      "files": [
+        "frontend/scripts/deploy-preview-netlify.mjs",
+        "frontend/scripts/fonts-download.sh",
+        "frontend/scripts/fonts-subset.sh",
+        "frontend/scripts/generate-emoji-search.mjs"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "frontend/scripts",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "frontend/src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "propfind",
+        "principal",
+        "httptest",
+        "recorder",
+        "xml"
+      ],
+      "across": [],
+      "files": [
+        "pkg/caldavtests/integrations.go",
+        "pkg/caldavtests/propfind_bodies.go",
+        "pkg/caldavtests/vtodo_builder.go",
+        "pkg/caldavtests/xml_helpers.go"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "pkg/caldavtests",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/models"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/routes"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/user"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/files"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/db"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/events"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/keyvalue"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "mail",
+        "dial",
+        "mailer",
+        "host",
+        "log"
+      ],
+      "across": [],
+      "files": [
+        "pkg/mail/domain.go",
+        "pkg/mail/mail.go",
+        "pkg/mail/send_mail.go",
+        "pkg/mail/testing.go"
+      ],
+      "flat": false,
+      "inside": 0.12999999523162842,
+      "path": "pkg/mail",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/utils"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/notifications"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "claimed",
+        "ttl",
+        "storage",
+        "decr",
+        "redis"
+      ],
+      "across": [],
+      "files": [
+        "pkg/modules/keyvalue/error/error.go",
+        "pkg/modules/keyvalue/keyvalue.go",
+        "pkg/modules/keyvalue/memory/memory.go",
+        "pkg/modules/keyvalue/redis/redis.go"
+      ],
+      "flat": false,
+      "inside": 0.10000000149011612,
+      "path": "pkg/modules/keyvalue",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "unauthenticated",
+        "authenticated",
+        "router",
+        "migration",
+        "unauth"
+      ],
+      "across": [],
+      "files": [
+        "pkg/plugins/interfaces.go",
+        "pkg/plugins/manager.go",
+        "pkg/plugins/registry.go",
+        "pkg/plugins/yaegi/loader.go"
+      ],
+      "flat": false,
+      "inside": 0.3799999952316284,
+      "path": "pkg/plugins",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/migration"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "audit",
+        "path",
+        "request",
+        "json",
+        "http"
+      ],
+      "across": [],
+      "files": [
+        "pkg/audit/entry.go",
+        "pkg/audit/listener.go",
+        "pkg/audit/writer.go"
+      ],
+      "flat": false,
+      "inside": 0.33000001311302185,
+      "path": "pkg/audit",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/events"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/utils"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/license"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "warningf",
+        "response",
+        "background",
+        "json",
+        "errorf"
+      ],
+      "across": [],
+      "files": [
+        "pkg/license/check.go",
+        "pkg/license/license.go",
+        "pkg/license/offline.go"
+      ],
+      "flat": false,
+      "inside": 0.12999999523162842,
+      "path": "pkg/license",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/log"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/db"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/utils"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pkg/modules/keyvalue"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "pixel",
+        "width",
+        "height",
+        "image",
+        "semaphore"
+      ],
+      "across": [],
+      "files": [
+        "pkg/modules/imageutils/decode.go",
+        "pkg/modules/imageutils/errors.go",
+        "pkg/modules/imageutils/image.go"
+      ],
+      "flat": false,
+      "inside": 0.4000000059604645,
+      "path": "pkg/modules/imageutils",
+      "uses": []
+    }
+  ],
+  "files": 1363,
+  "layers": [
+    {
+      "apart": [
+        "desktop"
+      ],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "router",
+              "test",
+              "unauthenticated"
+            ],
+            "altitude": 33,
+            "files": 1,
+            "inside": 0.0,
+            "path": "examples"
+          },
+          {
+            "about": [
+              "button",
+              "frontend",
+              "icon"
+            ],
+            "altitude": 35,
+            "files": 580,
+            "inside": 1.0,
+            "path": "frontend"
+          }
+        ],
+        [
+          {
+            "about": [
+              "task",
+              "migration",
+              "transaction"
+            ],
+            "altitude": 44,
+            "files": 703,
+            "inside": 1.0,
+            "path": "pkg"
+          }
+        ],
+        [
+          {
+            "about": [
+              "client",
+              "path",
+              "vean"
+            ],
+            "altitude": 31,
+            "files": 56,
+            "inside": 0.9900000095367432,
+            "path": "veans"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "pkg",
+      "rows": [
+        [
+          {
+            "about": [
+              "xml",
+              "dav",
+              "href"
+            ],
+            "altitude": 10,
+            "files": 4,
+            "inside": 0.0,
+            "path": "pkg/caldavtests"
+          },
+          {
+            "about": [
+              "cobra",
+              "repair",
+              "infof"
+            ],
+            "altitude": 43,
+            "files": 17,
+            "inside": 0.20000000298023224,
+            "path": "pkg/cmd"
+          },
+          {
+            "about": [
+              "etest",
+              "request",
+              "jwt"
+            ],
+            "altitude": 24,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pkg/e2etests"
+          },
+          {
+            "about": [
+              "url",
+              "test",
+              "hndl"
+            ],
+            "altitude": 20,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pkg/webtests"
+          },
+          {
+            "about": [
+              "log",
+              "fatalf",
+              "fatal"
+            ],
+            "altitude": 0,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pkg/yaegi_symbols"
+          }
+        ],
+        [
+          {
+            "about": [
+              "doctor",
+              "disk",
+              "fprintln"
+            ],
+            "altitude": 20,
+            "files": 14,
+            "inside": 0.6399999856948853,
+            "path": "pkg/doctor"
+          },
+          {
+            "about": [
+              "openid",
+              "light"
+            ],
+            "altitude": 15,
+            "files": 2,
+            "inside": 0.019999999552965164,
+            "path": "pkg/initialize"
+          },
+          {
+            "about": [
+              "api",
+              "huma",
+              "route"
+            ],
+            "altitude": 36,
+            "files": 153,
+            "inside": 0.38999998569488525,
+            "path": "pkg/routes"
+          }
+        ],
+        [
+          {
+            "about": [
+              "cal",
+              "color",
+              "iana"
+            ],
+            "altitude": 61,
+            "files": 9,
+            "inside": 0.18000000715255737,
+            "path": "pkg/caldav"
+          },
+          {
+            "about": [
+              "health"
+            ],
+            "altitude": 0,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pkg/health"
+          },
+          {
+            "about": [
+              "router",
+              "plug",
+              "unauthenticated"
+            ],
+            "altitude": 17,
+            "files": 4,
+            "inside": 0.3799999952316284,
+            "path": "pkg/plugins"
+          },
+          {
+            "about": [
+              "connection",
+              "websocket",
+              "conn"
+            ],
+            "altitude": 39,
+            "files": 5,
+            "inside": 0.30000001192092896,
+            "path": "pkg/websocket"
+          }
+        ],
+        [
+          {
+            "about": [
+              "transaction",
+              "migration",
+              "xormigrate"
+            ],
+            "altitude": 30,
+            "files": 172,
+            "inside": 0.7099999785423279,
+            "path": "pkg/migration"
+          }
+        ],
+        [
+          {
+            "about": [
+              "metric",
+              "prom",
+              "keyvalue"
+            ],
+            "altitude": 26,
+            "files": 2,
+            "inside": 0.07999999821186066,
+            "path": "pkg/metrics"
+          }
+        ],
+        [
+          {
+            "about": [
+              "card",
+              "board",
+              "planka"
+            ],
+            "altitude": 32,
+            "files": 93,
+            "inside": 0.30000001192092896,
+            "path": "pkg/modules"
+          }
+        ],
+        [
+          {
+            "about": [
+              "task",
+              "project",
+              "doer"
+            ],
+            "altitude": 65,
+            "files": 106,
+            "inside": 0.4399999976158142,
+            "path": "pkg/models"
+          },
+          {
+            "about": [
+              "redis",
+              "client",
+              "red"
+            ],
+            "altitude": 0,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pkg/red"
+          },
+          {
+            "about": [
+              "richtext",
+              "width",
+              "dom"
+            ],
+            "altitude": 27,
+            "files": 8,
+            "inside": 0.4099999964237213,
+            "path": "pkg/richtext"
+          }
+        ],
+        [
+          {
+            "about": [
+              "actor",
+              "audit",
+              "locked"
+            ],
+            "altitude": 34,
+            "files": 3,
+            "inside": 0.33000001311302185,
+            "path": "pkg/audit"
+          },
+          {
+            "about": [
+              "mail",
+              "mailer",
+              "hostname"
+            ],
+            "altitude": 11,
+            "files": 4,
+            "inside": 0.12999999523162842,
+            "path": "pkg/mail"
+          },
+          {
+            "about": [
+              "user",
+              "email",
+              "totp"
+            ],
+            "altitude": 51,
+            "files": 21,
+            "inside": 0.17000000178813934,
+            "path": "pkg/user"
+          }
+        ],
+        [
+          {
+            "about": [
+              "cron",
+              "schedule"
+            ],
+            "altitude": 31,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pkg/cron"
+          },
+          {
+            "about": [
+              "response",
+              "cached",
+              "feat"
+            ],
+            "altitude": 23,
+            "files": 3,
+            "inside": 0.12999999523162842,
+            "path": "pkg/license"
+          },
+          {
+            "about": [
+              "notifiable",
+              "ast",
+              "subject"
+            ],
+            "altitude": 30,
+            "files": 8,
+            "inside": 0.10000000149011612,
+            "path": "pkg/notifications"
+          }
+        ],
+        [
+          {
+            "about": [
+              "addr",
+              "dial",
+              "sha256"
+            ],
+            "altitude": 13,
+            "files": 20,
+            "inside": 0.009999999776482582,
+            "path": "pkg/utils"
+          }
+        ],
+        [
+          {
+            "about": [
+              "selected",
+              "language",
+              "fs"
+            ],
+            "altitude": 16,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pkg/i18n"
+          },
+          {
+            "about": [],
+            "altitude": null,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pkg/version"
+          }
+        ],
+        [
+          {
+            "about": [
+              "fingerprint",
+              "compile",
+              "innermost"
+            ],
+            "altitude": 51,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pkg/errorreport"
+          }
+        ],
+        [
+          {
+            "about": [
+              "page",
+              "authentication",
+              "upload"
+            ],
+            "altitude": 20,
+            "files": 12,
+            "inside": 0.07999999821186066,
+            "path": "pkg/web"
+          }
+        ],
+        [
+          {
+            "about": [
+              "file",
+              "storage",
+              "s3"
+            ],
+            "altitude": 6,
+            "files": 14,
+            "inside": 0.1599999964237213,
+            "path": "pkg/files"
+          }
+        ],
+        [
+          {
+            "about": [
+              "sql",
+              "postgres",
+              "cache"
+            ],
+            "altitude": 20,
+            "files": 6,
+            "inside": 0.03999999910593033,
+            "path": "pkg/db"
+          },
+          {
+            "about": [
+              "message",
+              "pubsub",
+              "poisoned"
+            ],
+            "altitude": 34,
+            "files": 5,
+            "inside": 0.019999999552965164,
+            "path": "pkg/events"
+          }
+        ],
+        [
+          {
+            "about": [
+              "viper",
+              "rootpath",
+              "secret"
+            ],
+            "altitude": 10,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pkg/config"
+          }
+        ],
+        [
+          {
+            "about": [
+              "logger",
+              "slog",
+              "watermill"
+            ],
+            "altitude": 16,
+            "files": 7,
+            "inside": 0.019999999552965164,
+            "path": "pkg/log"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "frontend/src",
+      "rows": [
+        [
+          {
+            "about": [
+              "binding",
+              "testing",
+              "focusable"
+            ],
+            "altitude": 14,
+            "files": 4,
+            "inside": 0.0,
+            "path": "frontend/src/directives"
+          },
+          {
+            "about": [
+              "path",
+              "route",
+              "redirect"
+            ],
+            "altitude": 23,
+            "files": 3,
+            "inside": 0.07999999821186066,
+            "path": "frontend/src/router"
+          }
+        ],
+        [
+          {
+            "about": [
+              "form",
+              "password",
+              "button"
+            ],
+            "altitude": 35,
+            "files": 71,
+            "inside": 0.019999999552965164,
+            "path": "frontend/src/views"
+          }
+        ],
+        [
+          {
+            "about": [
+              "editor",
+              "emoji",
+              "border"
+            ],
+            "altitude": 29,
+            "files": 223,
+            "inside": 0.25,
+            "path": "frontend/src/components"
+          }
+        ],
+        [
+          {
+            "about": [
+              "composable",
+              "socket",
+              "connection"
+            ],
+            "altitude": 38,
+            "files": 63,
+            "inside": 0.03999999910593033,
+            "path": "frontend/src/composables"
+          }
+        ],
+        [
+          {
+            "about": [
+              "session",
+              "claim",
+              "authenticated"
+            ],
+            "altitude": 29,
+            "files": 6,
+            "inside": 0.019999999552965164,
+            "path": "frontend/src/stores"
+          }
+        ],
+        [
+          {
+            "about": [
+              "client",
+              "task",
+              "page"
+            ],
+            "altitude": 54,
+            "files": 52,
+            "inside": 0.33000001311302185,
+            "path": "frontend/src/client"
+          },
+          {
+            "about": [
+              "attachment",
+              "mime",
+              "rest"
+            ],
+            "altitude": 31,
+            "files": 90,
+            "inside": 0.10000000149011612,
+            "path": "frontend/src/helpers"
+          }
+        ],
+        [
+          {
+            "about": [
+              "message",
+              "toast",
+              "pausable"
+            ],
+            "altitude": 38,
+            "files": 2,
+            "inside": 0.0,
+            "path": "frontend/src/message"
+          },
+          {
+            "about": [
+              "history",
+              "amount",
+              "todoist"
+            ],
+            "altitude": 55,
+            "files": 11,
+            "inside": 0.4399999976158142,
+            "path": "frontend/src/modules"
+          }
+        ],
+        [
+          {
+            "about": [
+              "permission",
+              "yyyy",
+              "device"
+            ],
+            "altitude": 32,
+            "files": 12,
+            "inside": 0.0,
+            "path": "frontend/src/constants"
+          },
+          {
+            "about": [
+              "language",
+              "dayj",
+              "rtl"
+            ],
+            "altitude": 57,
+            "files": 2,
+            "inside": 0.03999999910593033,
+            "path": "frontend/src/i18n"
+          },
+          {
+            "about": [
+              "awesome",
+              "font",
+              "icon"
+            ],
+            "altitude": 29,
+            "files": 14,
+            "inside": 0.029999999329447746,
+            "path": "frontend/src/types"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "frontend/src/components/date",
+        "frontend/src/components/gantt",
+        "frontend/src/components/misc",
+        "frontend/src/components/quick-actions",
+        "frontend/src/components/sharing",
+        "frontend/src/components/time-tracking",
+        "frontend/src/components/token",
+        "frontend/src/components/trash",
+        "frontend/src/components/user"
+      ],
+      "path": "frontend/src/components",
+      "rows": [
+        [
+          {
+            "about": [
+              "project",
+              "width",
+              "logo"
+            ],
+            "altitude": 27,
+            "files": 14,
+            "inside": 0.20000000298023224,
+            "path": "frontend/src/components/home"
+          },
+          {
+            "about": [
+              "editor",
+              "emoji",
+              "border"
+            ],
+            "altitude": 27,
+            "files": 67,
+            "inside": 0.41999998688697815,
+            "path": "frontend/src/components/input"
+          },
+          {
+            "about": [
+              "bucket",
+              "card",
+              "board"
+            ],
+            "altitude": 31,
+            "files": 14,
+            "inside": 0.029999999329447746,
+            "path": "frontend/src/components/project"
+          }
+        ],
+        [
+          {
+            "about": [
+              "height",
+              "page",
+              "pagination"
+            ],
+            "altitude": 19,
+            "files": 6,
+            "inside": 0.17000000178813934,
+            "path": "frontend/src/components/base"
+          },
+          {
+            "about": [
+              "task",
+              "reminder",
+              "attachment"
+            ],
+            "altitude": 40,
+            "files": 44,
+            "inside": 0.2199999988079071,
+            "path": "frontend/src/components/tasks"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "pkg/routes/middleware"
+      ],
+      "path": "pkg/routes",
+      "rows": [
+        [
+          {
+            "about": [
+              "huma",
+              "project",
+              "admin"
+            ],
+            "altitude": 40,
+            "files": 116,
+            "inside": 0.36000001430511475,
+            "path": "pkg/routes/api"
+          }
+        ],
+        [
+          {
+            "about": [
+              "xml",
+              "request",
+              "dav"
+            ],
+            "altitude": 27,
+            "files": 17,
+            "inside": 0.47999998927116394,
+            "path": "pkg/routes/caldav"
+          },
+          {
+            "about": [
+              "password",
+              "authenticate",
+              "api"
+            ],
+            "altitude": 30,
+            "files": 2,
+            "inside": 0.0,
+            "path": "pkg/routes/feeds"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "pkg/routes/api",
+      "rows": [
+        [
+          {
+            "about": [
+              "user",
+              "http",
+              "request"
+            ],
+            "altitude": 38,
+            "files": 31,
+            "inside": 0.009999999776482582,
+            "path": "pkg/routes/api/v1"
+          },
+          {
+            "about": [
+              "task",
+              "huma",
+              "project"
+            ],
+            "altitude": 40,
+            "files": 80,
+            "inside": 0.44999998807907104,
+            "path": "pkg/routes/api/v2"
+          }
+        ],
+        [
+          {
+            "about": [
+              "link",
+              "authentication",
+              "url"
+            ],
+            "altitude": 35,
+            "files": 5,
+            "inside": 0.0,
+            "path": "pkg/routes/api/shared"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "pkg/modules/dump"
+      ],
+      "path": "pkg/modules",
+      "rows": [
+        [
+          {
+            "about": [
+              "mcp",
+              "catalog",
+              "skill"
+            ],
+            "altitude": 25,
+            "files": 12,
+            "inside": 0.6299999952316284,
+            "path": "pkg/modules/mcp"
+          }
+        ],
+        [
+          {
+            "about": [
+              "issuer",
+              "claim",
+              "team"
+            ],
+            "altitude": 37,
+            "files": 12,
+            "inside": 0.07000000029802322,
+            "path": "pkg/modules/auth"
+          }
+        ],
+        [
+          {
+            "about": [
+              "avatar",
+              "cache",
+              "color"
+            ],
+            "altitude": 19,
+            "files": 9,
+            "inside": 0.05999999865889549,
+            "path": "pkg/modules/avatar"
+          },
+          {
+            "about": [
+              "api",
+              "route",
+              "huma"
+            ],
+            "altitude": 0,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pkg/modules/humabridge"
+          },
+          {
+            "about": [
+              "task",
+              "migration",
+              "attachment"
+            ],
+            "altitude": 37,
+            "files": 44,
+            "inside": 0.3700000047683716,
+            "path": "pkg/modules/migration"
+          }
+        ],
+        [
+          {
+            "about": [
+              "background",
+              "unsplash",
+              "project"
+            ],
+            "altitude": 15,
+            "files": 6,
+            "inside": 0.15000000596046448,
+            "path": "pkg/modules/background"
+          }
+        ],
+        [
+          {
+            "about": [
+              "width",
+              "image",
+              "pixel"
+            ],
+            "altitude": 12,
+            "files": 3,
+            "inside": 0.4000000059604645,
+            "path": "pkg/modules/imageutils"
+          },
+          {
+            "about": [
+              "ttl",
+              "storage",
+              "incr"
+            ],
+            "altitude": 9,
+            "files": 4,
+            "inside": 0.10000000149011612,
+            "path": "pkg/modules/keyvalue"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "veans/internal",
+      "rows": [
+        [
+          {
+            "about": [
+              "cobra",
+              "runtime",
+              "branch"
+            ],
+            "altitude": 43,
+            "files": 17,
+            "inside": 0.4099999964237213,
+            "path": "veans/internal/commands"
+          }
+        ],
+        [
+          {
+            "about": [
+              "claude",
+              "kanban",
+              "bootstrap"
+            ],
+            "altitude": 30,
+            "files": 3,
+            "inside": 0.09000000357627869,
+            "path": "veans/internal/bootstrap"
+          }
+        ],
+        [
+          {
+            "about": [
+              "authentication",
+              "pkce",
+              "password"
+            ],
+            "altitude": 9,
+            "files": 2,
+            "inside": 0.07000000029802322,
+            "path": "veans/internal/auth"
+          },
+          {
+            "about": [
+              "credential",
+              "keyring",
+              "account"
+            ],
+            "altitude": 10,
+            "files": 6,
+            "inside": 0.5,
+            "path": "veans/internal/credentials"
+          },
+          {
+            "about": [
+              "project",
+              "depth",
+              "forest"
+            ],
+            "altitude": 52,
+            "files": 4,
+            "inside": 0.33000001311302185,
+            "path": "veans/internal/picker"
+          },
+          {
+            "about": [
+              "bucket",
+              "review",
+              "scrapped"
+            ],
+            "altitude": 41,
+            "files": 1,
+            "inside": 0.0,
+            "path": "veans/internal/status"
+          },
+          {
+            "about": [
+              "port",
+              "host",
+              "prompter"
+            ],
+            "altitude": 15,
+            "files": 1,
+            "inside": 0.0,
+            "path": "veans/internal/trust"
+          }
+        ],
+        [
+          {
+            "about": [
+              "client",
+              "page",
+              "user"
+            ],
+            "altitude": 36,
+            "files": 16,
+            "inside": 0.41999998688697815,
+            "path": "veans/internal/client"
+          },
+          {
+            "about": [
+              "filepath",
+              "yaml",
+              "buffer"
+            ],
+            "altitude": 21,
+            "files": 1,
+            "inside": 0.0,
+            "path": "veans/internal/config"
+          },
+          {
+            "about": [
+              "fsutil",
+              "os",
+              "path"
+            ],
+            "altitude": 0,
+            "files": 1,
+            "inside": 0.0,
+            "path": "veans/internal/fsutil"
+          }
+        ],
+        [
+          {
+            "about": [
+              "message"
+            ],
+            "altitude": 53,
+            "files": 1,
+            "inside": 0.0,
+            "path": "veans/internal/output"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "pkg/modules/migration/vikunja-file"
+      ],
+      "path": "pkg/modules/migration",
+      "rows": [
+        [
+          {
+            "about": [
+              "csv",
+              "quote",
+              "sample"
+            ],
+            "altitude": 52,
+            "files": 2,
+            "inside": 0.05999999865889549,
+            "path": "pkg/modules/migration/csv"
+          },
+          {
+            "about": [
+              "kaneo",
+              "client",
+              "page"
+            ],
+            "altitude": 40,
+            "files": 7,
+            "inside": 0.12999999523162842,
+            "path": "pkg/modules/migration/kaneo"
+          },
+          {
+            "about": [
+              "microsoft",
+              "log",
+              "debugf"
+            ],
+            "altitude": 36,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pkg/modules/migration/microsoft-todo"
+          }
+        ],
+        [
+          {
+            "about": [
+              "migration",
+              "migrator",
+              "user"
+            ],
+            "altitude": 30,
+            "files": 6,
+            "inside": 0.1599999964237213,
+            "path": "pkg/modules/migration/handler"
+          },
+          {
+            "about": [
+              "planka",
+              "card",
+              "budget"
+            ],
+            "altitude": 35,
+            "files": 6,
+            "inside": 0.25999999046325684,
+            "path": "pkg/modules/migration/planka"
+          },
+          {
+            "about": [
+              "todoist",
+              "note",
+              "url"
+            ],
+            "altitude": 38,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pkg/modules/migration/todoist"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 4712,
+  "name": "vikunja",
+  "schema": "lexis.audit/1"
+}

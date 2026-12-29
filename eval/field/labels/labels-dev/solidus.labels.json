@@ -1,0 +1,62 @@
+[
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "Same admin index/destroy for legacy and new promotion engines (promotions/lib/controllers/admin/solidus_promotions/promotions_controller.rb:10 has_benefits vs legacy has_actions), a deliberate parallel replacement."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "Real parallel models that differ on purpose, e.g. normalizer (promotions/app/models/solidus_promotions/promotion_code.rb:105 configurable vs legacy_promotions/app/models/spree/promotion_code.rb:83 downcase.strip) for legacy vs new engine."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "The new condition (promotions/app/models/solidus_promotions/conditions/item_total.rb:10) is the intended port of the legacy rule (legacy_promotions/app/models/spree/promotion/rules/item_total.rb:11) under the new API."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "Same calculator ported to the new item-level interface (promotions/app/models/solidus_promotions/calculators/tiered_flat_rate.rb:88 compute_item vs legacy compute), intentionally separate engines."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "Same CSV/new/create admin actions in both engines (promotions/lib/controllers/backend/solidus_promotions/admin/promotion_codes_controller.rb:7), intentional legacy/new split."
+ },
+ {
+  "id": 10,
+  "label": "false",
+  "note": "core/app/models/spree/return_item/eligibility_validator/inventory_shipped.rb:4 only reopens ReturnItem as a namespace; the three files define three different validators (InventoryShipped, NoReimbursements, RMARequired)."
+ },
+ {
+  "id": 15,
+  "label": "true-idle",
+  "note": "Same distribution calculator in both engines, differing by the new applicable_line_items API (promotions/app/models/solidus_promotions/calculators/distributed_amount.rb:49), by design."
+ },
+ {
+  "id": 16,
+  "label": "false",
+  "note": "legacy_promotions/app/models/spree/promotion/rules/one_use_per_user.rb:4 and user_logged_in.rb:4 only reopen Promotion as a namespace and define two different rules."
+ },
+ {
+  "id": 17,
+  "label": "true-idle",
+  "note": "Near-identical controllers for the legacy and new engines (promotions/lib/controllers/backend/solidus_promotions/admin/promotion_code_batches_controller.rb:5), intentional parallel copy."
+ },
+ {
+  "id": 18,
+  "label": "true-idle",
+  "note": "Small job copied into the new engine, differing only in config lookup (promotions/app/jobs/solidus_promotions/promotion_code_batch_job.rb:13), by design."
+ },
+ {
+  "id": 20,
+  "label": "true-idle",
+  "note": "Parallel join models for separate engines with their own tables and associations (promotions/app/models/solidus_promotions/order_promotion.rb:8)."
+ },
+ {
+  "id": 21,
+  "label": "true-idle",
+  "note": "Trivial subscriber duplicated per engine, each clearing its own association (promotions/app/subscribers/solidus_promotions/order_promotion_subscriber.rb:14)."
+ }
+]

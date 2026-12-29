@@ -1,0 +1,512 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "src/Smartstore.Core/Catalog/ and src/Smartstore.Core/Checkout/",
+  "says": "use each other: 23 links from src/Smartstore.Core/Checkout/ to src/Smartstore.Core/Catalog/, at least 15 back",
+  "exhibits": [
+   {
+    "line": 75,
+    "path": "src/Smartstore.Core/Catalog/Pricing/Domain/PriceCalculationContext.cs",
+    "text": "uses `OrganizedShoppingCartItem` of src/Smartstore.Core/Checkout/Cart/Domain/OrganizedShoppingCartItem.cs, as do 2 other files of src/Smartstore.Core/Catalog/"
+   },
+   {
+    "line": 82,
+    "path": "src/Smartstore.Core/Catalog/Attributes/Services/IProductAttributeMaterializer.cs",
+    "text": "uses `ShoppingCartItem` of src/Smartstore.Core/Checkout/Cart/Domain/ShoppingCartItem.cs, as does 1 other file of src/Smartstore.Core/Catalog/"
+   },
+   {
+    "line": 32,
+    "path": "src/Smartstore.Core/Catalog/Attributes/Domain/ProductVariantAttributeSelection.cs",
+    "text": "uses `GiftCardInfo` of src/Smartstore.Core/Checkout/GiftCards/Domain/GiftCardInfo.cs, as does 1 other file of src/Smartstore.Core/Catalog/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "src/Smartstore/ and src/Smartstore.Web/",
+  "says": "use each other: 69 links from src/Smartstore.Web/ to src/Smartstore/, at least 15 back",
+  "exhibits": [
+   {
+    "line": 39,
+    "path": "src/Smartstore/Engine/Modularity/ApplicationParts/ModulePart.cs",
+    "text": "uses `FileInfo` of src/Smartstore.Web/Areas/Admin/Models/DataExchange/ExportProfileModel.cs, as do 14 other files of src/Smartstore/"
+   }
+  ],
+  "action": "src/Smartstore/ takes only `FileInfo` from src/Smartstore.Web/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "src/Smartstore.Core/Catalog/ and src/Smartstore.Core/Content/",
+  "says": "use each other: 6 links from src/Smartstore.Core/Catalog/ to src/Smartstore.Core/Content/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 132,
+    "path": "src/Smartstore.Core/Content/Media/Album/SystemAlbumProvider.cs",
+    "text": "uses `ProductMediaFile` of src/Smartstore.Core/Catalog/Products/Domain/ProductMediaFile.cs, as does 1 other file of src/Smartstore.Core/Content/"
+   },
+   {
+    "line": 133,
+    "path": "src/Smartstore.Core/Content/Media/Album/SystemAlbumProvider.cs",
+    "text": "uses `ProductAttributeOption` of src/Smartstore.Core/Catalog/Attributes/Domain/ProductAttributeOption.cs"
+   },
+   {
+    "line": 134,
+    "path": "src/Smartstore.Core/Content/Media/Album/SystemAlbumProvider.cs",
+    "text": "uses `ProductVariantAttributeValue` of src/Smartstore.Core/Catalog/Attributes/Domain/ProductVariantAttributeValue.cs"
+   }
+  ],
+  "action": "src/Smartstore.Core/Content/ takes only `ITreeNode`, `ProductAttributeOption`, `ProductMediaFile`, `ProductVariantAttributeValue`, `SpecificationAttributeOption` from src/Smartstore.Core/Catalog/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 3,
+  "kind": "entangled",
+  "subject": "src/Smartstore.Web.Common/Rendering/ and src/Smartstore.Web.Common/TagHelpers/",
+  "says": "use each other: 5 links from src/Smartstore.Web.Common/Rendering/ to src/Smartstore.Web.Common/TagHelpers/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 610,
+    "path": "src/Smartstore.Web.Common/TagHelpers/Shared/Controls/TabStripTagHelper.cs",
+    "text": "uses `BadgeExpression` of src/Smartstore.Web.Common/Rendering/BadgeExpression.cs"
+   },
+   {
+    "line": 156,
+    "path": "src/Smartstore.Web.Common/TagHelpers/Shared/Controls/TabStripTagHelper.cs",
+    "text": "uses `TabStripCreated` of src/Smartstore.Web.Common/Rendering/Events/TabStripCreated.cs"
+   },
+   {
+    "line": 17,
+    "path": "src/Smartstore.Web.Common/TagHelpers/Admin/AI/AITagHelperBase.cs",
+    "text": "uses `IAIToolHtmlGenerator` of src/Smartstore.Web.Common/Rendering/IAIToolHtmlGenerator.cs"
+   }
+  ],
+  "action": "src/Smartstore.Web.Common/TagHelpers/ takes only `BadgeExpression`, `IAIToolHtmlGenerator`, `IImageModel`, `PagerItem`, `PagerItemState`, `TabStripCreated` from src/Smartstore.Web.Common/Rendering/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 4,
+  "kind": "entangled",
+  "subject": "src/Smartstore.Core/Catalog/Pricing/ and src/Smartstore.Core/Catalog/Products/",
+  "says": "use each other: 6 links from src/Smartstore.Core/Catalog/Pricing/ to src/Smartstore.Core/Catalog/Products/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 1112,
+    "path": "src/Smartstore.Core/Catalog/Products/Domain/Product.cs",
+    "text": "uses `TierPrice` of src/Smartstore.Core/Catalog/Pricing/Domain/TierPrice.cs, as do 2 other files of src/Smartstore.Core/Catalog/Products/"
+   },
+   {
+    "line": 1084,
+    "path": "src/Smartstore.Core/Catalog/Products/Import/ProductImporter.cs",
+    "text": "uses `TierPriceCalculationMethod` of src/Smartstore.Core/Catalog/Pricing/Domain/PricingEnums.cs"
+   }
+  ],
+  "action": "Consider src/Smartstore.Core/Catalog/Pricing/Domain/PricingEnums.cs, src/Smartstore.Core/Catalog/Pricing/Domain/TierPrice.cs for src/Smartstore.Core/Catalog/Products/: nothing in src/Smartstore.Core/Catalog/Products/ would use src/Smartstore.Core/Catalog/Pricing/ any more. Tried on the links only."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "src/Smartstore.Core/",
+  "says": "is used by src/Smartstore.Web.Common/ (130 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 18,
+    "path": "src/Smartstore.Core/Common/Extensions/IRoundingHelperExtensions.cs",
+    "text": "uses `Amount` of src/Smartstore.Web.Common/Models/Amount.cs"
+   }
+  ],
+  "action": "Hand these to src/Smartstore.Core/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "src/Smartstore.Core/Common/",
+  "says": "is used by src/Smartstore.Core/Catalog/ (18 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "src/Smartstore.Core/Common/Extensions/IDeliveryTimeServiceExtensions.cs",
+    "text": "uses `CatalogSettings` of src/Smartstore.Core/Catalog/Configuration/CatalogSettings.cs"
+   }
+  ],
+  "action": "Hand these to src/Smartstore.Core/Common/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "src/Smartstore/",
+  "says": "is used by src/Smartstore.Core/ (714 links), but reaches back into it in at least 46 places",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "src/Smartstore/Common/SemanticVersion.cs",
+    "text": "uses `Text` of src/Smartstore.Core/Platform/Localization/Services/Text.cs"
+   },
+   {
+    "line": 2,
+    "path": "src/Smartstore/ComponentModel/SerializationUtils.cs",
+    "text": "uses `Text` of src/Smartstore.Core/Platform/Localization/Services/Text.cs"
+   },
+   {
+    "line": 7,
+    "path": "src/Smartstore/ComponentModel/TypeConverters/EnumerableConverter.cs",
+    "text": "uses `Text` of src/Smartstore.Core/Platform/Localization/Services/Text.cs"
+   },
+   {
+    "line": 6,
+    "path": "src/Smartstore/Data/SequentialDbCommandInterceptor.cs",
+    "text": "uses `Text` of src/Smartstore.Core/Platform/Localization/Services/Text.cs"
+   },
+   {
+    "line": 1,
+    "path": "src/Smartstore/Engine/Modularity/ModuleDescriptor.cs",
+    "text": "uses `Text` of src/Smartstore.Core/Platform/Localization/Services/Text.cs"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "41 more"
+   }
+  ],
+  "action": "Hand these to src/Smartstore/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "src/Smartstore.Web/Models/",
+  "says": "is used by src/Smartstore.Web/Controllers/ (14 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 14,
+    "path": "src/Smartstore.Web/Models/Catalog/ProductSummaryItemModel.cs",
+    "text": "uses `ProductSummaryMappingSettings` of src/Smartstore.Web/Controllers/CatalogHelper.ProductSummary.cs"
+   }
+  ],
+  "action": "Move src/Smartstore.Web/Controllers/CatalogHelper.ProductSummary.cs out of src/Smartstore.Web/Controllers/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "src/Smartstore.Core/Checkout/Cart/",
+  "says": "is used by src/Smartstore.Core/Checkout/Orders/ (13 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 68,
+    "path": "src/Smartstore.Core/Checkout/Cart/Domain/ShoppingCart.cs",
+    "text": "uses `CheckoutRequirements` of src/Smartstore.Core/Checkout/Orders/Domain/OrderEnums.cs"
+   }
+  ],
+  "action": "Move src/Smartstore.Core/Checkout/Orders/Domain/OrderEnums.cs out of src/Smartstore.Core/Checkout/Orders/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 10,
+  "kind": "against-the-grain",
+  "subject": "src/Smartstore.Core/Common/",
+  "says": "is used by src/Smartstore.Core/Checkout/ (13 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 38,
+    "path": "src/Smartstore.Core/Common/Services/IRoundingHelper.cs",
+    "text": "uses `TaxDisplayType` of src/Smartstore.Core/Checkout/Tax/Domain/TaxEnums.cs"
+   }
+  ],
+  "action": "Hand these to src/Smartstore.Core/Common/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 11,
+  "kind": "against-the-grain",
+  "subject": "src/Smartstore.Core/Platform/Security/Domain/",
+  "says": "is used by src/Smartstore.Core/Platform/Security/Services/ (10 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 57,
+    "path": "src/Smartstore.Core/Platform/Security/Domain/PermissionTree.cs",
+    "text": "uses `PermissionService` of src/Smartstore.Core/Platform/Security/Services/PermissionService.cs"
+   }
+  ],
+  "action": "Hand these to src/Smartstore.Core/Platform/Security/Domain/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 12,
+  "kind": "against-the-grain",
+  "subject": "src/Smartstore.Core/Content/Menus/Domain/",
+  "says": "is used by src/Smartstore.Core/Content/Menus/Services/ (19 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "src/Smartstore.Core/Content/Menus/Domain/LinkResolverResult.cs",
+    "text": "uses `LinkExpression` of src/Smartstore.Core/Content/Menus/Services/LinkResolution/LinkExpression.cs"
+   },
+   {
+    "line": 19,
+    "path": "src/Smartstore.Core/Content/Menus/Domain/LinkResolverResult.cs",
+    "text": "uses `LinkTranslationResult` of src/Smartstore.Core/Content/Menus/Services/LinkResolution/LinkTranslationResult.cs"
+   }
+  ],
+  "action": "Move only `LinkExpression`, `LinkTranslationResult` below both: the rest of src/Smartstore.Core/Content/Menus/Services/LinkResolution/LinkExpression.cs, src/Smartstore.Core/Content/Menus/Services/LinkResolution/LinkTranslationResult.cs is used where it is."
+ },
+ {
+  "id": 13,
+  "kind": "against-the-grain",
+  "subject": "src/Smartstore.Core/Catalog/Pricing/Domain/",
+  "says": "is used by src/Smartstore.Core/Catalog/Pricing/Services/ (18 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 81,
+    "path": "src/Smartstore.Core/Catalog/Pricing/Domain/PriceCalculationContext.cs",
+    "text": "uses `IPriceCalculator` of src/Smartstore.Core/Catalog/Pricing/Services/PriceCalculator.cs"
+   },
+   {
+    "line": 17,
+    "path": "src/Smartstore.Core/Catalog/Pricing/Domain/PriceCalculatorMetadata.cs",
+    "text": "uses `CalculatorTargets` of src/Smartstore.Core/Catalog/Pricing/Services/CalculatorUsageAttribute.cs"
+   }
+  ],
+  "action": "Hand these to src/Smartstore.Core/Catalog/Pricing/Domain/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 14,
+  "kind": "against-the-grain",
+  "subject": "src/Smartstore.Core/Catalog/Attributes/",
+  "says": "is used by src/Smartstore.Core/Catalog/Products/ (17 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 25,
+    "path": "src/Smartstore.Core/Catalog/Attributes/Services/IProductAttributeFormatter.cs",
+    "text": "uses `ProductBatchContext` of src/Smartstore.Core/Catalog/Products/ProductBatchContext.cs"
+   },
+   {
+    "line": 390,
+    "path": "src/Smartstore.Core/Catalog/Attributes/Services/ProductAttributeMaterializer.cs",
+    "text": "uses `ManageInventoryMethod` of src/Smartstore.Core/Catalog/Products/Domain/ProductEnums.cs"
+   }
+  ],
+  "action": "Hand these to src/Smartstore.Core/Catalog/Attributes/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 15,
+  "kind": "against-the-grain",
+  "subject": "src/Smartstore/Common/",
+  "says": "is used by src/Smartstore/Utilities/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 48,
+    "path": "src/Smartstore/Common/ComparableObject.cs",
+    "text": "uses `HashCodeCombiner` of src/Smartstore/Utilities/HashCodeCombiner.cs"
+   }
+  ],
+  "action": "Hand these to src/Smartstore/Common/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 16,
+  "kind": "against-the-grain",
+  "subject": "src/Smartstore/Engine/",
+  "says": "is used by src/Smartstore/Data/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 38,
+    "path": "src/Smartstore/Engine/SmartApplicationContext.cs",
+    "text": "uses `DataSettings` of src/Smartstore/Data/DataSettings.cs"
+   }
+  ],
+  "action": "Move src/Smartstore/Data/DataSettings.cs out of src/Smartstore/Data/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 17,
+  "kind": "hub",
+  "subject": "src/Smartstore.Core/Platform/Identity/",
+  "says": "goes both ways with 8 directories beside it: 36 links in, 79 out",
+  "exhibits": [
+   {
+    "line": 48,
+    "path": "src/Smartstore.Core/Platform/Identity/Domain/CustomerRole.cs",
+    "text": "`CustomerRole` is taken by 3 of them"
+   },
+   {
+    "line": 11,
+    "path": "src/Smartstore.Core/Platform/Identity/Services/ICustomerService.cs",
+    "text": "`ICustomerService` is taken by 3 of them"
+   },
+   {
+    "line": 3,
+    "path": "src/Smartstore.Core/Platform/Identity/Domain/SystemCustomerAttributeNames.cs",
+    "text": "`SystemCustomerAttributeNames` is taken by 3 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/Smartstore.Core/Platform/Security/ reaches at least `Id` through `customerrole`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/Smartstore.Core/Platform/DataExchange/ reaches at least `FreeShipping`, `IsSystemRole`, `TaxDisplayType`, `TaxExempt` through `customerrole`"
+   }
+  ],
+  "action": "Nothing in it is taken by most of them. See whether what they take and what puts them together are two things that share src/Smartstore.Core/Platform/Identity/."
+ },
+ {
+  "id": 18,
+  "kind": "hub",
+  "subject": "src/Smartstore.Core/Platform/",
+  "says": "goes both ways with 5 directories beside it: 729 links in, 328 out",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "src/Smartstore.Core/Platform/Configuration/Domain/ISettings.cs",
+    "text": "`ISettings` is taken by 5 of them"
+   },
+   {
+    "line": 6,
+    "path": "src/Smartstore.Core/Platform/Stores/Services/IStoreContext.cs",
+    "text": "`IStoreContext` is taken by 5 of them"
+   },
+   {
+    "line": 8,
+    "path": "src/Smartstore.Core/Platform/Security/Services/IAclService.cs",
+    "text": "`IAclService` is taken by 4 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `ISettings`, and have src/Smartstore.Core/Platform/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 19,
+  "kind": "written-twice",
+  "subject": "SmartDbContextConfigurer",
+  "says": "is written down in 5 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 162,
+    "path": "src/Smartstore.Modules/Smartstore.DevTools/Startup.cs",
+    "text": "`AddModelAssembly`, `Assembly`, `Configure`, `DbContextOptionsBuilder`, `GetType`, `IDbContextConfigurationSource` and 6 more"
+   },
+   {
+    "line": 18,
+    "path": "src/Smartstore.Modules/Smartstore.Google.MerchantCenter/Startup.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 17,
+    "path": "src/Smartstore.Modules/Smartstore.Shipping/Startup.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 17,
+    "path": "src/Smartstore.Modules/Smartstore.ShippingByWeight/Startup.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 17,
+    "path": "src/Smartstore.Modules/Smartstore.Tax/Startup.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 20,
+  "kind": "written-twice",
+  "subject": "src/Smartstore.Web/Areas/, src/Smartstore.Web/Models/",
+  "says": "declare 3 of the same concepts, each for itself; 2 have begun to differ",
+  "exhibits": [
+   {
+    "line": 182,
+    "path": "src/Smartstore.Web/Models/Catalog/ProductDetailsModel.cs",
+    "text": "`GiftCardModel`: has also `SanitizeHtml`, lacks `AdditionalMetadata`, `UIHint`"
+   },
+   {
+    "line": 63,
+    "path": "src/Smartstore.Web/Areas/Admin/Models/Orders/AddOrderProductModel.cs",
+    "text": "`ProductVariantAttributeValueModel`: lacks `FormatCurrentUI`, `ProductAttributeValue`, `ProductVariantAttributeValue`"
+   },
+   {
+    "line": 10,
+    "path": "src/Smartstore.Web/Models/Customers/CustomerRewardPointsModel.cs",
+    "text": "`RewardPointsHistoryModel`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 21,
+  "kind": "written-twice",
+  "subject": "AdminMenu",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "src/Smartstore.Modules/Smartstore.Clickatell/AdminMenu.cs",
+    "text": "`Action`, `AdminMenuProvider`, `Append`, `AsItem`, `BuildMenuCore`, `Icon` and 8 more"
+   },
+   {
+    "line": 7,
+    "path": "src/Smartstore.Modules/Smartstore.DevTools/AdminMenu.cs",
+    "text": "has also `DevToolsPermissions`, `PermissionNames`, `Read`, `Sample` and 2 more"
+   },
+   {
+    "line": 7,
+    "path": "src/Smartstore.Modules/Smartstore.Google.MerchantCenter/AdminMenu.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 22,
+  "kind": "written-twice",
+  "subject": "ConfigurationModel",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "src/Smartstore.Modules/Smartstore.Facebook.Auth/Models/ConfigurationModel.cs",
+    "text": "`ClientKeyIdentifier`, `ClientSecret`, `LocalizedDisplay`, `ModelBase`, `RedirectUrl`"
+   },
+   {
+    "line": 4,
+    "path": "src/Smartstore.Modules/Smartstore.Microsoft.Auth/Models/ConfigurationModel.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 23,
+  "kind": "written-twice",
+  "subject": "GiftCard",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 144,
+    "path": "src/Smartstore.Web/Models/Orders/OrderDetailsModel.cs",
+    "text": "`Amount`, `CouponCode`, `ModelBase`, `Money`, `Remaining`"
+   },
+   {
+    "line": 47,
+    "path": "src/Smartstore.Web/Models/ShoppingCart/OrderTotalsModel.cs",
+    "text": "has also `EntityModelBase`, lacks `ModelBase`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 24,
+  "kind": "leak",
+  "subject": "src/Smartstore/Data/Providers/DataProvider.cs",
+  "says": "deals with storage itself; names that say so were found in none of the 5 other business files in src/Smartstore/Data/Providers/",
+  "exhibits": [
+   {
+    "line": 44,
+    "path": "src/Smartstore/Data/Providers/DataProvider.cs",
+    "text": "business: `DatabaseFacade`, `NotNull`, `IDatabaseFacadeDependenciesAccessor`, `EncloseIdentifier`, `IsUniquenessViolationException` and 16 more"
+   },
+   {
+    "line": 17,
+    "path": "src/Smartstore/Data/Providers/DataProvider.cs",
+    "text": "storage: `Backup`, `OptimizeDatabase`, `ExecuteSqlScript`, `QuotedSqlIdentifier`, `_rgQuotedSqlIdenfier` and 54 more"
+   }
+  ],
+  "action": "Move what deals with storage out of src/Smartstore/Data/Providers/, and hand this file the result."
+ }
+]

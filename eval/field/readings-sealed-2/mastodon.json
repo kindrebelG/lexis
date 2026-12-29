@@ -1,0 +1,695 @@
+{
+ "repo": "mastodon",
+ "summary": "Mastodon is a federated social network server: a Rails application (REST API, admin and settings pages, ActivityPub federation), Sidekiq workers, a separate Node streaming server and a React/Redux web client, over PostgreSQL, Redis and optionally Elasticsearch. It is organised by Rails role rather than by domain, so domain areas are spread across models, services, workers, serializers and controllers. The intended direction is controllers/workers -> services -> app/lib and models, with Redis pub/sub as the only link from Ruby to the streaming server. In practice models also call services and workers, and app/helpers carries protocol code used by lower layers. The strongest real boundaries are federation, feeds/fan-out, moderation, the streaming process and the web client. The best refactors are a single streaming publisher, one place for visibility rules, and shared ingestion of remote objects.",
+ "layers": [
+  [
+   "app/javascript"
+  ],
+  [
+   "streaming"
+  ],
+  [
+   "app/controllers",
+   "app/views",
+   "app/serializers",
+   "lib/mastodon/cli"
+  ],
+  [
+   "app/workers"
+  ],
+  [
+   "app/services"
+  ],
+  [
+   "app/lib",
+   "app/policies",
+   "app/helpers"
+  ],
+  [
+   "app/models"
+  ],
+  [
+   "lib",
+   "config"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "federation (ActivityPub)",
+   "paths": [
+    "app/lib/activitypub/",
+    "app/services/activitypub/",
+    "app/workers/activitypub/",
+    "app/serializers/activitypub/",
+    "app/presenters/activitypub/",
+    "app/controllers/activitypub/",
+    "app/controllers/well_known/",
+    "app/lib/webfinger.rb",
+    "app/lib/webfinger_resource.rb",
+    "app/lib/signed_request.rb",
+    "app/lib/signature_parser.rb",
+    "app/lib/http_signature_draft.rb",
+    "app/lib/multibase.rb",
+    "app/lib/delivery_failure_tracker.rb",
+    "app/lib/status_reach_finder.rb",
+    "app/lib/account_reach_finder.rb",
+    "app/lib/collection_reach_finder.rb",
+    "app/services/resolve_account_service.rb",
+    "app/services/resolve_url_service.rb",
+    "app/services/fetch_remote_status_service.rb",
+    "app/services/fetch_resource_service.rb",
+    "app/models/relay.rb",
+    "app/models/tombstone.rb",
+    "app/models/unavailable_domain.rb",
+    "app/models/keypair.rb",
+    "app/models/account_reach_filter.rb"
+   ],
+   "about": "Inbound and outbound ActivityPub: activity handlers, parsers, remote fetch, signatures, webfinger, delivery",
+   "basis": "directory"
+  },
+  {
+   "name": "FASP (auxiliary service providers)",
+   "paths": [
+    "app/models/fasp/",
+    "app/models/fasp.rb",
+    "app/workers/fasp/",
+    "app/services/fasp/",
+    "app/lib/fasp/",
+    "app/controllers/api/fasp/"
+   ],
+   "about": "Integration with external fediverse auxiliary service providers",
+   "basis": "directory"
+  },
+  {
+   "name": "statuses and publishing",
+   "paths": [
+    "app/models/status.rb",
+    "app/models/status_edit.rb",
+    "app/models/status_stat.rb",
+    "app/models/status_pin.rb",
+    "app/models/poll.rb",
+    "app/models/poll_vote.rb",
+    "app/models/quote.rb",
+    "app/models/mention.rb",
+    "app/models/favourite.rb",
+    "app/models/bookmark.rb",
+    "app/models/conversation.rb",
+    "app/models/conversation_mute.rb",
+    "app/models/scheduled_status.rb",
+    "app/models/preview_card.rb",
+    "app/models/preview_cards_status.rb",
+    "app/models/tag.rb",
+    "app/models/tagged_object.rb",
+    "app/models/featured_tag.rb",
+    "app/services/post_status_service.rb",
+    "app/services/update_status_service.rb",
+    "app/services/remove_status_service.rb",
+    "app/services/batched_remove_status_service.rb",
+    "app/services/reblog_service.rb",
+    "app/services/favourite_service.rb",
+    "app/services/unfavourite_service.rb",
+    "app/services/vote_service.rb",
+    "app/services/process_mentions_service.rb",
+    "app/services/process_hashtags_service.rb",
+    "app/services/process_links_service.rb",
+    "app/services/fetch_link_card_service.rb",
+    "app/services/fetch_oembed_service.rb",
+    "app/services/revoke_quote_service.rb",
+    "app/services/translate_status_service.rb",
+    "app/services/create_featured_tag_service.rb",
+    "app/services/remove_featured_tag_service.rb",
+    "app/models/concerns/status/",
+    "app/lib/text_formatter.rb",
+    "app/lib/html_aware_formatter.rb",
+    "app/lib/emoji_formatter.rb",
+    "app/lib/plain_text_formatter.rb",
+    "app/lib/extractor.rb",
+    "app/lib/link_details_extractor.rb",
+    "app/lib/translation_service/",
+    "app/lib/translation_service.rb"
+   ],
+   "about": "Posting, editing, deleting, reblogging, favouriting, polls, quotes, link cards, mentions, hashtags",
+   "basis": "my own reading"
+  },
+  {
+   "name": "timelines and streaming fan-out",
+   "paths": [
+    "app/lib/feed_manager.rb",
+    "app/lib/status_cache_hydrator.rb",
+    "app/lib/inline_renderer.rb",
+    "app/lib/status_filter.rb",
+    "app/lib/account_statuses_filter.rb",
+    "app/models/feed.rb",
+    "app/models/home_feed.rb",
+    "app/models/list_feed.rb",
+    "app/models/public_feed.rb",
+    "app/models/tag_feed.rb",
+    "app/models/link_feed.rb",
+    "app/models/list.rb",
+    "app/models/list_account.rb",
+    "app/models/marker.rb",
+    "app/models/custom_filter.rb",
+    "app/models/custom_filter_keyword.rb",
+    "app/models/custom_filter_status.rb",
+    "app/models/account_conversation.rb",
+    "app/services/fan_out_on_write_service.rb",
+    "app/services/precompute_feed_service.rb",
+    "app/services/bootstrap_timeline_service.rb",
+    "app/services/add_accounts_to_list_service.rb",
+    "app/services/remove_accounts_from_list_service.rb",
+    "app/workers/distribution_worker.rb",
+    "app/workers/feed_insert_worker.rb",
+    "app/workers/merge_worker.rb",
+    "app/workers/unmerge_worker.rb",
+    "app/workers/push_update_worker.rb",
+    "app/workers/push_conversation_worker.rb",
+    "app/workers/regeneration_worker.rb",
+    "app/workers/tag_unmerge_worker.rb",
+    "app/workers/multi_merge_into_own_home_worker.rb"
+   ],
+   "about": "Home/list/tag/public feeds in Redis, fan-out on write, feed merge/unmerge, live push",
+   "basis": "my own reading"
+  },
+  {
+   "name": "streaming server",
+   "paths": [
+    "streaming/"
+   ],
+   "about": "Separate Node.js process that relays Redis pub/sub to clients over WebSocket/SSE",
+   "basis": "directory"
+  },
+  {
+   "name": "notifications",
+   "paths": [
+    "app/models/notification.rb",
+    "app/models/notification_group.rb",
+    "app/models/notification_policy.rb",
+    "app/models/notification_permission.rb",
+    "app/models/notification_request.rb",
+    "app/models/web/",
+    "app/models/concerns/notification/",
+    "app/services/notify_service.rb",
+    "app/services/accept_notification_request_service.rb",
+    "app/services/dismiss_notification_request_service.rb",
+    "app/workers/local_notification_worker.rb",
+    "app/workers/web/",
+    "app/mailers/notification_mailer.rb",
+    "app/lib/web_push_request.rb"
+   ],
+   "about": "Creating, filtering, grouping and delivering notifications by streaming, web push and email",
+   "basis": "my own reading"
+  },
+  {
+   "name": "accounts and relationships",
+   "paths": [
+    "app/models/account.rb",
+    "app/models/account_alias.rb",
+    "app/models/account_migration.rb",
+    "app/models/account_note.rb",
+    "app/models/account_pin.rb",
+    "app/models/account_stat.rb",
+    "app/models/follow.rb",
+    "app/models/follow_request.rb",
+    "app/models/block.rb",
+    "app/models/mute.rb",
+    "app/models/account_domain_block.rb",
+    "app/models/account_suggestions.rb",
+    "app/models/account_suggestions/",
+    "app/models/follow_recommendation.rb",
+    "app/models/follow_recommendation_mute.rb",
+    "app/models/concerns/account/",
+    "app/services/follow_service.rb",
+    "app/services/unfollow_service.rb",
+    "app/services/authorize_follow_service.rb",
+    "app/services/reject_follow_service.rb",
+    "app/services/block_service.rb",
+    "app/services/after_block_service.rb",
+    "app/services/unblock_service.rb",
+    "app/services/mute_service.rb",
+    "app/services/unmute_service.rb",
+    "app/services/move_service.rb",
+    "app/services/follow_migration_service.rb",
+    "app/services/delete_account_service.rb",
+    "app/services/update_account_service.rb",
+    "app/services/account_search_service.rb",
+    "app/services/remove_from_followers_service.rb",
+    "app/services/remove_domains_from_followers_service.rb",
+    "app/services/after_block_domain_from_account_service.rb",
+    "app/services/verify_link_service.rb"
+   ],
+   "about": "Account profile, follows, blocks, mutes, migration, deletion, suggestions",
+   "basis": "my own reading"
+  },
+  {
+   "name": "collections",
+   "paths": [
+    "app/models/collection.rb",
+    "app/models/collection_item.rb",
+    "app/models/collection_report.rb",
+    "app/services/create_collection_service.rb",
+    "app/services/update_collection_service.rb",
+    "app/services/delete_collection_service.rb",
+    "app/services/add_account_to_collection_service.rb",
+    "app/services/delete_collection_item_service.rb",
+    "app/services/revoke_collection_item_service.rb",
+    "app/services/notify_of_collection_update_service.rb"
+   ],
+   "about": "Curated, featurable account collections",
+   "basis": "my own reading"
+  },
+  {
+   "name": "users, authentication and settings",
+   "paths": [
+    "app/models/user.rb",
+    "app/models/user_role.rb",
+    "app/models/user_settings.rb",
+    "app/models/user_settings/",
+    "app/models/identity.rb",
+    "app/models/invite.rb",
+    "app/models/session_activation.rb",
+    "app/models/login_activity.rb",
+    "app/models/user_ip.rb",
+    "app/models/user_invite_request.rb",
+    "app/models/webauthn_credential.rb",
+    "app/models/concerns/user/",
+    "app/controllers/auth/",
+    "app/controllers/oauth/",
+    "app/controllers/settings/",
+    "app/lib/suspicious_sign_in_detector.rb",
+    "app/lib/scope_parser.rb",
+    "app/lib/scope_transformer.rb",
+    "app/mailers/user_mailer.rb"
+   ],
+   "about": "Local user accounts, sign-in, 2FA, OAuth, roles, per-user preferences",
+   "basis": "my own reading"
+  },
+  {
+   "name": "moderation and administration",
+   "paths": [
+    "app/models/report.rb",
+    "app/models/report_note.rb",
+    "app/models/appeal.rb",
+    "app/models/account_warning.rb",
+    "app/models/account_warning_preset.rb",
+    "app/models/domain_block.rb",
+    "app/models/domain_allow.rb",
+    "app/models/email_domain_block.rb",
+    "app/models/ip_block.rb",
+    "app/models/username_block.rb",
+    "app/models/canonical_email_block.rb",
+    "app/models/admin/",
+    "app/models/form/",
+    "app/models/webhook.rb",
+    "app/models/moderation_subscription.rb",
+    "app/models/moderation_suggestion.rb",
+    "app/models/moderation_subscription_advisory.rb",
+    "app/controllers/admin/",
+    "app/controllers/api/v1/admin/",
+    "app/lib/admin/",
+    "app/workers/admin/",
+    "app/workers/webhooks/",
+    "app/lib/webhooks/",
+    "app/services/report_service.rb",
+    "app/services/suspend_account_service.rb",
+    "app/services/unsuspend_account_service.rb",
+    "app/services/block_domain_service.rb",
+    "app/services/unblock_domain_service.rb",
+    "app/services/unallow_domain_service.rb",
+    "app/services/after_unallow_domain_service.rb",
+    "app/services/purge_domain_service.rb",
+    "app/services/clear_domain_media_service.rb",
+    "app/services/appeal_service.rb",
+    "app/services/approve_appeal_service.rb",
+    "app/services/process_moderation_lists_service.rb",
+    "app/services/moderation_subscription_sync_service.rb",
+    "app/services/apply_moderation_suggestion_service.rb",
+    "app/services/webhook_service.rb"
+   ],
+   "about": "Reports, strikes, appeals, domain/IP/email blocks, suspensions, admin UI, webhooks, metrics",
+   "basis": "my own reading"
+  },
+  {
+   "name": "trends",
+   "paths": [
+    "app/models/trends/",
+    "app/models/trends.rb",
+    "app/models/tag_trend.rb",
+    "app/models/status_trend.rb",
+    "app/models/preview_card_trend.rb"
+   ],
+   "about": "Scoring and review of trending tags, links and statuses",
+   "basis": "directory"
+  },
+  {
+   "name": "search",
+   "paths": [
+    "app/chewy/",
+    "app/lib/importer/",
+    "app/lib/search_query_parser.rb",
+    "app/lib/search_query_transformer.rb",
+    "app/services/search_service.rb",
+    "app/services/statuses_search_service.rb",
+    "app/services/tag_search_service.rb",
+    "app/models/search.rb"
+   ],
+   "about": "Elasticsearch indexing and query",
+   "basis": "my own reading"
+  },
+  {
+   "name": "media",
+   "paths": [
+    "app/models/media_attachment.rb",
+    "app/models/custom_emoji.rb",
+    "lib/paperclip/",
+    "app/lib/video_metadata_extractor.rb",
+    "app/lib/attachment_batch.rb",
+    "app/workers/post_process_media_worker.rb",
+    "app/workers/redownload_media_worker.rb"
+   ],
+   "about": "Attachment upload, processing, caching",
+   "basis": "my own reading"
+  },
+  {
+   "name": "data lifecycle (import, backup, retention)",
+   "paths": [
+    "app/models/bulk_import.rb",
+    "app/models/bulk_import_row.rb",
+    "app/models/export.rb",
+    "app/models/backup.rb",
+    "app/services/backup_service.rb",
+    "app/services/bulk_import_service.rb",
+    "app/services/bulk_import_row_service.rb",
+    "app/lib/vacuum/",
+    "app/lib/vacuum.rb",
+    "app/workers/scheduler/",
+    "app/services/account_statuses_cleanup_service.rb",
+    "app/models/account_statuses_cleanup_policy.rb"
+   ],
+   "about": "Bulk import, export, backups, scheduled cleanup",
+   "basis": "my own reading"
+  },
+  {
+   "name": "REST API",
+   "paths": [
+    "app/controllers/api/v1/accounts/",
+    "app/controllers/api/v1/accounts_controller.rb",
+    "app/controllers/api/v1/announcements/",
+    "app/controllers/api/v1/announcements_controller.rb",
+    "app/controllers/api/v1/annual_reports_controller.rb",
+    "app/controllers/api/v1/apps/",
+    "app/controllers/api/v1/apps_controller.rb",
+    "app/controllers/api/v1/blocks_controller.rb",
+    "app/controllers/api/v1/bookmarks_controller.rb",
+    "app/controllers/api/v1/collection_items_controller.rb",
+    "app/controllers/api/v1/collections_controller.rb",
+    "app/controllers/api/v1/conversations_controller.rb",
+    "app/controllers/api/v1/custom_emojis_controller.rb",
+    "app/controllers/api/v1/directories_controller.rb",
+    "app/controllers/api/v1/domain_blocks/",
+    "app/controllers/api/v1/domain_blocks_controller.rb",
+    "app/controllers/api/v1/donation_campaigns_controller.rb",
+    "app/controllers/api/v1/emails/",
+    "app/controllers/api/v1/endorsements_controller.rb",
+    "app/controllers/api/v1/favourites_controller.rb",
+    "app/controllers/api/v1/featured_tags/",
+    "app/controllers/api/v1/featured_tags_controller.rb",
+    "app/controllers/api/v1/filters_controller.rb",
+    "app/controllers/api/v1/follow_requests_controller.rb",
+    "app/controllers/api/v1/followed_tags_controller.rb",
+    "app/controllers/api/v1/in_collections_controller.rb",
+    "app/controllers/api/v1/instances/",
+    "app/controllers/api/v1/instances_controller.rb",
+    "app/controllers/api/v1/invites_controller.rb",
+    "app/controllers/api/v1/lists/",
+    "app/controllers/api/v1/lists_controller.rb",
+    "app/controllers/api/v1/markers_controller.rb",
+    "app/controllers/api/v1/media_controller.rb",
+    "app/controllers/api/v1/mutes_controller.rb",
+    "app/controllers/api/v1/notifications/",
+    "app/controllers/api/v1/notifications_controller.rb",
+    "app/controllers/api/v1/peers/",
+    "app/controllers/api/v1/polls/",
+    "app/controllers/api/v1/polls_controller.rb",
+    "app/controllers/api/v1/preferences_controller.rb",
+    "app/controllers/api/v1/profile/",
+    "app/controllers/api/v1/profiles_controller.rb",
+    "app/controllers/api/v1/push/",
+    "app/controllers/api/v1/reports_controller.rb",
+    "app/controllers/api/v1/scheduled_statuses_controller.rb",
+    "app/controllers/api/v1/statuses/",
+    "app/controllers/api/v1/statuses_controller.rb",
+    "app/controllers/api/v1/streaming_controller.rb",
+    "app/controllers/api/v1/suggestions_controller.rb",
+    "app/controllers/api/v1/tags_controller.rb",
+    "app/controllers/api/v1/timelines/",
+    "app/controllers/api/v1/trends/",
+    "app/controllers/api/v1_alpha/",
+    "app/controllers/api/v2/",
+    "app/controllers/api/web/",
+    "app/serializers/rest/"
+   ],
+   "about": "Client-facing JSON API controllers and representations",
+   "basis": "directory"
+  },
+  {
+   "name": "web client",
+   "paths": [
+    "app/javascript/mastodon/"
+   ],
+   "about": "React/Redux single page app",
+   "basis": "directory"
+  },
+  {
+   "name": "operator CLI",
+   "paths": [
+    "lib/mastodon/cli/"
+   ],
+   "about": "tootctl maintenance commands",
+   "basis": "directory"
+  }
+ ],
+ "shared": [
+  "config/",
+  "app/models/concerns/",
+  "app/models/application_record.rb",
+  "app/services/base_service.rb",
+  "app/services/concerns/",
+  "app/workers/concerns/",
+  "app/lib/request.rb",
+  "app/lib/request_pool.rb",
+  "app/lib/connection_pool/",
+  "app/lib/redis_connection.rb",
+  "app/lib/private_address_check.rb",
+  "app/lib/response_with_limit.rb",
+  "app/lib/rate_limiter.rb",
+  "app/helpers/",
+  "app/policies/",
+  "app/controllers/concerns/",
+  "app/controllers/api/base_controller.rb",
+  "lib/mastodon/",
+  "app/validators/"
+ ],
+ "findings": [
+  {
+   "kind": "scattered",
+   "where": [
+    "app/services/fan_out_on_write_service.rb",
+    "app/services/remove_status_service.rb",
+    "app/services/batched_remove_status_service.rb",
+    "app/services/notify_service.rb",
+    "streaming/index.js"
+   ],
+   "says": "The streaming protocol (Redis channel names and {event,payload} envelopes) is hand-written at many publish sites in services, workers, models and lib, and again on the Node side; the public/hashtag channel fan-out list is repeated three times. A single publisher owning channel names and envelopes would be a real seam.",
+   "evidence": [
+    "app/services/fan_out_on_write_service.rb:135 publishes timeline:hashtag:* and :local; 143-148 publishes the public/local/remote/media set",
+    "app/services/remove_status_service.rb:129 the same hashtag channels; 139-149 the same public channel set for delete",
+    "app/services/batched_remove_status_service.rb:87 the same channel set a third time, via a pipeline",
+    "app/models/user.rb:176 a model publishes timeline:system:* kill events directly",
+    "app/models/custom_filter.rb:118 a model publishes filters_changed to timeline:* channels",
+    "streaming/index.js:1106 the Node server re-spells timeline:public* channel names"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "app/lib/feed_manager.rb",
+    "app/lib/status_filter.rb",
+    "app/policies/status_policy.rb",
+    "app/services/notify_service.rb",
+    "streaming/index.js"
+   ],
+   "says": "Who may see or receive a status (blocks, mutes, domain blocks, custom filters) is implemented separately in feed filtering, StatusFilter, StatusPolicy, NotifyService and raw SQL in the streaming server, each with its own rule set.",
+   "evidence": [
+    "app/lib/feed_manager.rb:503 filter_from_home applies blocks/mutes/domain blocks from precomputed 'crutches'",
+    "app/lib/status_filter.rb:37 filtered_status? applies blocking/domain blocking/muting again",
+    "app/policies/status_policy.rb:12 visibility plus author blocking / domain blocking",
+    "app/services/notify_service.rb:115 DropCondition (lines 108-118) re-checks domain blocking, blocking, muting",
+    "streaming/index.js:749 SQL over blocks and mutes; 764 account_domain_blocks",
+    "app/models/custom_filter.rb:95 apply_cached_filters, mirrored by the filter matching at streaming/index.js:850"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "app/lib/activitypub/activity/create.rb",
+    "app/services/activitypub/process_status_update_service.rb",
+    "app/services/activitypub/process_account_service.rb"
+   ],
+   "says": "Turning a remote Note into media attachments, emoji, poll and mentions is written once for create and again for update; emoji ingestion exists a third time for actors and there bypasses CustomEmojiParser.",
+   "evidence": [
+    "app/lib/activitypub/activity/create.rb:268 process_emoji with CustomEmojiParser and freshness test",
+    "app/services/activitypub/process_status_update_service.rb:313 update_emojis! repeats the same lines",
+    "app/services/activitypub/process_account_service.rb:557 process_emoji reads the raw JSON instead of using the parser",
+    "app/lib/activitypub/activity/create.rb:300 process_attachments loop",
+    "app/services/activitypub/process_status_update_service.rb:90 update_media_attachments! walks the same attachment structure"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "app/lib/feed_manager.rb"
+   ],
+   "says": "FeedManager is at once the relevance/filtering policy, the Redis sorted-set feed store with reblog aggregation, the live-push trigger and the backfill/merge job logic (750 lines). Filtering and the store split cleanly.",
+   "evidence": [
+    "app/lib/feed_manager.rb:47 filter dispatch used by NotifyService and workers",
+    "app/lib/feed_manager.rb:81 enqueues PushUpdateWorker from push_to_home",
+    "app/lib/feed_manager.rb:133 ActiveRecord backfill query inside merge_into_home",
+    "app/lib/feed_manager.rb:592 add_to_feed: raw zadd/zrevrank reblog bookkeeping",
+    "app/lib/feed_manager.rb:680 build_crutches: batch SQL for the filtering rules"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "app/models/relay.rb",
+    "app/models/admin/moderation_action.rb",
+    "app/models/form/account_batch.rb",
+    "app/models/account.rb"
+   ],
+   "says": "Models call up into services, delivery workers and ActivityPub serializers: Relay builds and sends federation messages, and admin/form objects under app/models are really application services. Move those out; plain after-commit enqueues are a lesser matter.",
+   "evidence": [
+    "app/models/relay.rb:49-54 builds an ActivityPub presenter, serializes it and enqueues ActivityPub::DeliveryWorker",
+    "app/models/admin/moderation_action.rb:101 calls UpdateStatusService; 112 UpdateCollectionService",
+    "app/models/form/account_batch.rb:39 calls FollowService; 54 RemoveFromFollowersService",
+    "app/models/account_alias.rb:36 validation hook performs remote ResolveAccountService lookup",
+    "app/models/account.rb:313 Account#refresh! calls ResolveAccountService"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "app/helpers/json_ld_helper.rb",
+    "app/helpers/"
+   ],
+   "says": "app/helpers holds protocol and infrastructure code next to view helpers; JsonLdHelper does signed HTTP fetching, collection pagination and context caching and is included by services, workers, serializers and lib. It belongs in app/lib as a federation client.",
+   "evidence": [
+    "app/helpers/json_ld_helper.rb:225 fetch_resource_without_id_validation performs signed HTTP requests",
+    "app/helpers/json_ld_helper.rb:257 collection pagination",
+    "app/helpers/json_ld_helper.rb:343 load_jsonld_context uses Rails.cache and HTTP",
+    "app/services/activitypub/process_account_service.rb:4 include JsonLdHelper",
+    "app/helpers/database_helper.rb:9 read-replica routing filed as a view helper"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "streaming/index.js"
+   ],
+   "says": "One 1478-line file holds server setup, token authentication SQL, channel authorization, SSE/WebSocket transport and per-message content filtering including regexp construction.",
+   "evidence": [
+    "streaming/index.js:127 startServer closure that contains nearly everything",
+    "streaming/index.js:383 inline OAuth token SQL",
+    "streaming/index.js:665 streamFrom transport and filtering",
+    "streaming/index.js:744 SQL issued inside the message loop, under a TODO at 740"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/javascript/mastodon/actions/compose.js",
+    "app/javascript/mastodon/reducers/slices/composer.ts",
+    "app/javascript/mastodon/reducers/compose.js"
+   ],
+   "says": "Compose state is split between the legacy Immutable reducer and a new RTK composer slice that import each other's actions, so one concept has two owners. Finishing the migration is worthwhile.",
+   "evidence": [
+    "app/javascript/mastodon/actions/compose.js:19 imports from ../reducers/slices/composer",
+    "app/javascript/mastodon/reducers/slices/composer.ts:8-21 imports COMPOSE_* actions from actions/compose",
+    "app/javascript/mastodon/reducers/compose.js:335 legacy composeReducer still handles the same COMPOSE_* events"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "app/javascript/mastodon/components/",
+    "app/javascript/mastodon/features/ui/"
+   ],
+   "says": "Shared components import from features (status, emoji, collections, account_timeline, home_timeline, ui hooks), so the components/features boundary does not hold; breakpoint, columns and lazy-loading utilities in features/ui are really shared code.",
+   "evidence": [
+    "app/javascript/mastodon/components/status_list.jsx:11 imports from features/home_timeline; 12 from features/account_timeline",
+    "app/javascript/mastodon/components/follow_button.tsx:19 imports features/ui/hooks/useBreakpoint",
+    "app/javascript/mastodon/components/column_header/index.tsx:21-23 imports features/ui skip_links, hooks and columns_context",
+    "app/javascript/mastodon/components/emoji/index.tsx:9 the emoji engine lives under features/emoji"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "app/javascript/mastodon/features/notifications/",
+    "app/javascript/mastodon/features/notifications_v2/"
+   ],
+   "says": "The old notifications folder now mostly holds pieces used by notifications_v2 and other features; the v1/v2 split no longer describes a boundary.",
+   "evidence": [
+    "app/javascript/mastodon/features/notifications_v2/index.tsx:60-61 imports banners from ../notifications/components",
+    "app/javascript/mastodon/features/notifications_v2/components/notification_settings_modal.tsx:15 imports the v1 settings container",
+    "app/javascript/mastodon/features/public_timeline/components/column_settings.jsx:10 imports a toggle from features/notifications",
+    "app/javascript/mastodon/features/ui/util/async-components.ts:10 the live column is notifications_v2"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "app/services/activitypub/ + app/lib/activitypub/ + app/serializers/activitypub/ + app/workers/activitypub/",
+   "why": "Federation is spread over four directories only because Rails groups by role; the shared ActivityPub namespace keeps it one coherent context."
+  },
+  {
+   "where": "lib/mastodon/cli/maintenance.rb",
+   "why": "Redefines dozens of models and copies account merging, deliberately: the repair script must run against a pinned range of schema versions (lines 7-12, 93-95) without depending on current app code."
+  },
+  {
+   "where": "app/lib/request.rb",
+   "why": "410 lines with several classes (timeouts, signing feature, socket, client), but all serve one hardened outbound HTTP client including private-address protection."
+  },
+  {
+   "where": "app/models/account.rb + app/models/concerns/account/",
+   "why": "A hub by nature; behaviour is already sliced into named concerns around the central aggregate."
+  },
+  {
+   "where": "app/services/notify_service.rb (DropCondition / FilterCondition)",
+   "why": "The two parallel predicate families look copied but express different outcomes (discard vs. move to requests) with different inputs."
+  },
+  {
+   "where": "app/services/post_status_service.rb and app/services/update_status_service.rb",
+   "why": "Similar shape (media validation, poll, broadcast) but different lifecycle rules such as idempotency, scheduling and edit history; keeping them separate is reasonable."
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "The book and patron aggregates import each other (src/main/java/io/pillopl/library/lending/book/model/BookOnHold.java:7-11, patron/model/Patron.java:4-5), a real package cycle."
+ }
+]

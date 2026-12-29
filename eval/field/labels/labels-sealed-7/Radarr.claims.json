@@ -1,0 +1,567 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "src/NzbDrone.Core/Download/ and src/NzbDrone.Core/MediaFiles/",
+  "says": "use each other: 36 links from src/NzbDrone.Core/MediaFiles/ to src/NzbDrone.Core/Download/, at least 13 back",
+  "exhibits": [
+   {
+    "line": 34,
+    "path": "src/NzbDrone.Core/Download/Clients/QBittorrent/QBittorrent.cs",
+    "text": "uses `ITorrentFileInfoReader` of src/NzbDrone.Core/MediaFiles/TorrentInfo/TorrentFileInfoReader.cs, as do 4 other files of src/NzbDrone.Core/Download/"
+   },
+   {
+    "line": 24,
+    "path": "src/NzbDrone.Core/Download/CompletedDownloadService.cs",
+    "text": "uses `ImportResult` of src/NzbDrone.Core/MediaFiles/MovieImport/ImportResult.cs, as does 1 other file of src/NzbDrone.Core/Download/"
+   },
+   {
+    "line": 176,
+    "path": "src/NzbDrone.Core/Download/CompletedDownloadService.cs",
+    "text": "uses `ImportResultType` of src/NzbDrone.Core/MediaFiles/MovieImport/ImportResultType.cs, as does 1 other file of src/NzbDrone.Core/Download/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "frontend/src/Helpers/ and frontend/src/Utilities/",
+  "says": "use each other: 5 links from frontend/src/Helpers/ to frontend/src/Utilities/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "frontend/src/Utilities/Table/getSelectedIds.ts",
+    "text": "uses `SelectedState` of frontend/src/Helpers/Hooks/useSelectState.tsx, as does 1 other file of frontend/src/Utilities/"
+   },
+   {
+    "line": 2,
+    "path": "frontend/src/Utilities/Object/getErrorMessage.ts",
+    "text": "uses `ApiError` of frontend/src/Helpers/Hooks/useApiQuery.ts"
+   },
+   {
+    "line": 12,
+    "path": "frontend/src/Utilities/Movie/getProgressBarKind.ts",
+    "text": "uses `DANGER`, `DEFAULT`, `INVERSE` and 4 more of frontend/src/Helpers/Props/kinds.ts"
+   }
+  ],
+  "action": "Consider frontend/src/Helpers/Hooks/useApiQuery.ts, frontend/src/Helpers/Hooks/useSelectState.tsx for frontend/src/Utilities/: 1 link from frontend/src/Utilities/ to frontend/src/Helpers/ would be left. Tried on the links only."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "src/NzbDrone.Core/Datastore/ and src/NzbDrone.Core/Download/",
+  "says": "use each other: 8 links from src/NzbDrone.Core/Download/ to src/NzbDrone.Core/Datastore/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 107,
+    "path": "src/NzbDrone.Core/Datastore/TableMapping.cs",
+    "text": "uses `DownloadClientDefinition` of src/NzbDrone.Core/Download/DownloadClientDefinition.cs"
+   },
+   {
+    "line": 166,
+    "path": "src/NzbDrone.Core/Datastore/TableMapping.cs",
+    "text": "uses `DownloadClientStatus` of src/NzbDrone.Core/Download/DownloadClientStatus.cs"
+   },
+   {
+    "line": 172,
+    "path": "src/NzbDrone.Core/Datastore/TableMapping.cs",
+    "text": "uses `DownloadHistory` of src/NzbDrone.Core/Download/History/DownloadHistory.cs"
+   }
+  ],
+  "action": "src/NzbDrone.Core/Datastore/ takes only `DownloadClientDefinition`, `DownloadClientStatus`, `DownloadHistory`, `PendingRelease`, `PendingReleaseAdditionalInfo` from src/NzbDrone.Core/Download/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 3,
+  "kind": "entangled",
+  "subject": "src/NzbDrone.Core/Datastore/ and src/NzbDrone.Core/Extras/",
+  "says": "use each other: 6 links from src/NzbDrone.Core/Extras/ to src/NzbDrone.Core/Datastore/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 149,
+    "path": "src/NzbDrone.Core/Datastore/TableMapping.cs",
+    "text": "uses `MetadataFile` of src/NzbDrone.Core/Extras/Metadata/Files/MetadataFile.cs"
+   },
+   {
+    "line": 103,
+    "path": "src/NzbDrone.Core/Datastore/TableMapping.cs",
+    "text": "uses `MetadataDefinition` of src/NzbDrone.Core/Extras/Metadata/MetadataDefinition.cs"
+   },
+   {
+    "line": 151,
+    "path": "src/NzbDrone.Core/Datastore/TableMapping.cs",
+    "text": "uses `OtherExtraFile` of src/NzbDrone.Core/Extras/Others/OtherExtraFile.cs"
+   }
+  ],
+  "action": "src/NzbDrone.Core/Datastore/ takes only `MetadataDefinition`, `MetadataFile`, `OtherExtraFile`, `SubtitleFile` from src/NzbDrone.Core/Extras/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 4,
+  "kind": "entangled",
+  "subject": "src/NzbDrone.Core/History/ and src/NzbDrone.Core/MediaFiles/",
+  "says": "use each other: 5 links from src/NzbDrone.Core/MediaFiles/ to src/NzbDrone.Core/History/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 221,
+    "path": "src/NzbDrone.Core/History/HistoryService.cs",
+    "text": "uses `DeleteMediaFileReason` of src/NzbDrone.Core/MediaFiles/DeleteMediaFileReason.cs"
+   },
+   {
+    "line": 39,
+    "path": "src/NzbDrone.Core/History/HistoryService.cs",
+    "text": "uses `MovieFileDeletedEvent` of src/NzbDrone.Core/MediaFiles/Events/MovieFileDeletedEvent.cs"
+   },
+   {
+    "line": 31,
+    "path": "src/NzbDrone.Core/History/HistoryService.cs",
+    "text": "uses `MovieFileImportedEvent` of src/NzbDrone.Core/MediaFiles/Events/MovieFileImportedEvent.cs"
+   }
+  ],
+  "action": "src/NzbDrone.Core/History/ takes only `DeleteMediaFileReason`, `MovieFileDeletedEvent`, `MovieFileImportedEvent`, `MovieFileRenamedEvent` from src/NzbDrone.Core/MediaFiles/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "frontend/src/Utilities/",
+  "says": "is used by frontend/src/Store/ (130 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "frontend/src/Utilities/Movie/updateMovies.js",
+    "text": "uses `update` of frontend/src/Store/Actions/baseActions.js"
+   }
+  ],
+  "action": "Move only `update` below both: the rest of frontend/src/Store/Actions/baseActions.js is used where it is."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "src/NzbDrone.Core/Indexers/",
+  "says": "is used by src/NzbDrone.Core/Download/ (20 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "src/NzbDrone.Core/Indexers/SeedConfigProvider.cs",
+    "text": "uses `TorrentSeedConfiguration` of src/NzbDrone.Core/Download/Clients/TorrentSeedConfiguration.cs"
+   }
+  ],
+  "action": "Move src/NzbDrone.Core/Download/Clients/TorrentSeedConfiguration.cs out of src/NzbDrone.Core/Download/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "src/NzbDrone.Core/Parser/",
+  "says": "is used by src/NzbDrone.Core/Download/ (30 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "src/NzbDrone.Core/Parser/Model/LocalMovie.cs",
+    "text": "uses `DownloadClientItem` of src/NzbDrone.Core/Download/DownloadClientItem.cs"
+   },
+   {
+    "line": 45,
+    "path": "src/NzbDrone.Core/Parser/Model/ReleaseInfo.cs",
+    "text": "uses `PendingReleaseReason` of src/NzbDrone.Core/Download/Pending/PendingReleaseReason.cs"
+   },
+   {
+    "line": 19,
+    "path": "src/NzbDrone.Core/Parser/Model/RemoteMovie.cs",
+    "text": "uses `TorrentSeedConfiguration` of src/NzbDrone.Core/Download/Clients/TorrentSeedConfiguration.cs"
+   }
+  ],
+  "action": "Hand these to src/NzbDrone.Core/Parser/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "src/NzbDrone.Core/Datastore/",
+  "says": "is used by src/NzbDrone.Core/Profiles/ (9 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 193,
+    "path": "src/NzbDrone.Core/Datastore/TableMapping.cs",
+    "text": "uses `ProfileFormatItem` of src/NzbDrone.Core/Profiles/ProfileFormatItem.cs"
+   }
+  ],
+  "action": "Move src/NzbDrone.Core/Profiles/ProfileFormatItem.cs out of src/NzbDrone.Core/Profiles/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "src/NzbDrone.Core/Parser/",
+  "says": "is used by src/NzbDrone.Core/MediaFiles/ (43 links), but reaches back into it in at least 5 places",
+  "exhibits": [
+   {
+    "line": 23,
+    "path": "src/NzbDrone.Core/Parser/Model/LocalMovie.cs",
+    "text": "uses `DeletedMovieFile` of src/NzbDrone.Core/MediaFiles/DeletedMovieFile.cs"
+   },
+   {
+    "line": 27,
+    "path": "src/NzbDrone.Core/Parser/Model/LocalMovie.cs",
+    "text": "uses `MediaInfoModel` of src/NzbDrone.Core/MediaFiles/MediaInfo/MediaInfoModel.cs"
+   },
+   {
+    "line": 188,
+    "path": "src/NzbDrone.Core/Parser/Parser.cs",
+    "text": "uses `FileExtensions` of src/NzbDrone.Core/MediaFiles/FileExtensions.cs"
+   },
+   {
+    "line": 97,
+    "path": "src/NzbDrone.Core/Parser/QualityParser.cs",
+    "text": "uses `MediaFileExtensions` of src/NzbDrone.Core/MediaFiles/MediaFileExtensions.cs"
+   },
+   {
+    "line": 31,
+    "path": "src/NzbDrone.Core/Parser/ReleaseGroupParser.cs",
+    "text": "uses `FileExtensions` of src/NzbDrone.Core/MediaFiles/FileExtensions.cs"
+   }
+  ],
+  "action": "Hand these to src/NzbDrone.Core/Parser/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 10,
+  "kind": "against-the-grain",
+  "subject": "frontend/src/Helpers/",
+  "says": "is used by frontend/src/Store/ (49 links), but reaches back into it in at least 6 places",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "frontend/src/Helpers/Hooks/useAppPage.ts",
+    "text": "uses `fetchTranslations` of frontend/src/Store/Actions/appActions.js"
+   },
+   {
+    "line": 7,
+    "path": "frontend/src/Helpers/Hooks/useAppPage.ts",
+    "text": "uses `fetchCustomFilters` of frontend/src/Store/Actions/customFilterActions.js"
+   },
+   {
+    "line": 8,
+    "path": "frontend/src/Helpers/Hooks/useAppPage.ts",
+    "text": "uses `fetchMovies` of frontend/src/Store/Actions/movieActions.js"
+   },
+   {
+    "line": 9,
+    "path": "frontend/src/Helpers/Hooks/useAppPage.ts",
+    "text": "uses `fetchMovieCollections` of frontend/src/Store/Actions/movieCollectionActions.js"
+   },
+   {
+    "line": 17,
+    "path": "frontend/src/Helpers/Hooks/useAppPage.ts",
+    "text": "uses `fetchStatus` of frontend/src/Store/Actions/systemActions.js"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "1 more"
+   }
+  ],
+  "action": "Hand these to frontend/src/Helpers/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 11,
+  "kind": "against-the-grain",
+  "subject": "frontend/src/Store/",
+  "says": "is used by frontend/src/Movie/ (16 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "frontend/src/Store/Actions/movieFileActions.js",
+    "text": "uses `MOVIES`, `movieEntities` of frontend/src/Movie/movieEntities.ts"
+   },
+   {
+    "line": 3,
+    "path": "frontend/src/Store/Selectors/createMovieSelector.js",
+    "text": "uses `MOVIES`, `movieEntities` of frontend/src/Movie/movieEntities.ts"
+   }
+  ],
+  "action": "Move frontend/src/Movie/movieEntities.ts out of frontend/src/Movie/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 12,
+  "kind": "against-the-grain",
+  "subject": "frontend/src/Components/",
+  "says": "is used by frontend/src/Movie/ (58 links), but reaches back into it in at least 4 places",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "frontend/src/Components/ImdbRating.tsx",
+    "text": "uses `RatingValues`, `Ratings` of frontend/src/Movie/Movie.ts"
+   },
+   {
+    "line": 2,
+    "path": "frontend/src/Components/RottenTomatoRating.tsx",
+    "text": "uses `RatingValues`, `Ratings` of frontend/src/Movie/Movie.ts"
+   },
+   {
+    "line": 4,
+    "path": "frontend/src/Components/TmdbRating.tsx",
+    "text": "uses `Ratings` of frontend/src/Movie/Movie.ts"
+   },
+   {
+    "line": 4,
+    "path": "frontend/src/Components/TraktRating.tsx",
+    "text": "uses `Ratings` of frontend/src/Movie/Movie.ts"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "only types are taken: nothing breaks when it runs, but neither side can be read or moved alone"
+   }
+  ],
+  "action": "Move frontend/src/Movie/Movie.ts out of frontend/src/Movie/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 13,
+  "kind": "against-the-grain",
+  "subject": "src/NzbDrone.Core/Datastore/",
+  "says": "is used by src/NzbDrone.Core/Movies/ (20 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 14,
+    "path": "src/NzbDrone.Core/Datastore/Migration/133_add_minimumavailability.cs",
+    "text": "uses `MovieStatusType` of src/NzbDrone.Core/Movies/MovieStatusType.cs"
+   },
+   {
+    "line": 176,
+    "path": "src/NzbDrone.Core/Datastore/TableMapping.cs",
+    "text": "uses `MovieMetadata` of src/NzbDrone.Core/Movies/MovieMetadata.cs"
+   },
+   {
+    "line": 133,
+    "path": "src/NzbDrone.Core/Datastore/TableMapping.cs",
+    "text": "uses `MovieTranslation` of src/NzbDrone.Core/Movies/Translations/MovieTranslation.cs"
+   }
+  ],
+  "action": "Hand these to src/NzbDrone.Core/Datastore/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 14,
+  "kind": "against-the-grain",
+  "subject": "src/NzbDrone.Common/EnvironmentInfo/",
+  "says": "is used by src/NzbDrone.Common/Instrumentation/ (13 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 34,
+    "path": "src/NzbDrone.Common/EnvironmentInfo/AppFolderFactory.cs",
+    "text": "uses `NzbDroneLogger` of src/NzbDrone.Common/Instrumentation/NzbDroneLogger.cs"
+   },
+   {
+    "line": 20,
+    "path": "src/NzbDrone.Common/EnvironmentInfo/AppFolderInfo.cs",
+    "text": "uses `NzbDroneLogger` of src/NzbDrone.Common/Instrumentation/NzbDroneLogger.cs"
+   }
+  ],
+  "action": "Hand these to src/NzbDrone.Common/EnvironmentInfo/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 15,
+  "kind": "against-the-grain",
+  "subject": "frontend/src/Store/",
+  "says": "is used by frontend/src/Components/ (23 links), but reaches back into it in at least 4 places",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "frontend/src/Store/Actions/historyActions.js",
+    "text": "uses `Icon` of frontend/src/Components/Icon.tsx"
+   },
+   {
+    "line": 5,
+    "path": "frontend/src/Store/Actions/movieFileActions.js",
+    "text": "uses `Icon` of frontend/src/Components/Icon.tsx"
+   },
+   {
+    "line": 6,
+    "path": "frontend/src/Store/Actions/movieFileActions.js",
+    "text": "uses `IconButton` of frontend/src/Components/Link/IconButton.tsx"
+   },
+   {
+    "line": 6,
+    "path": "frontend/src/Store/Actions/queueActions.js",
+    "text": "uses `Icon` of frontend/src/Components/Icon.tsx"
+   }
+  ],
+  "action": "Hand these to frontend/src/Store/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 16,
+  "kind": "against-the-grain",
+  "subject": "src/NzbDrone.Core/Blocklisting/",
+  "says": "is used by src/NzbDrone.Core/Download/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 30,
+    "path": "src/NzbDrone.Core/Blocklisting/BlocklistService.cs",
+    "text": "uses `DownloadFailedEvent` of src/NzbDrone.Core/Download/DownloadFailedEvent.cs"
+   }
+  ],
+  "action": "Hand these to src/NzbDrone.Core/Blocklisting/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 17,
+  "kind": "against-the-grain",
+  "subject": "src/NzbDrone.Core/Messaging/",
+  "says": "is used by src/NzbDrone.Core/ProgressMessaging/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 21,
+    "path": "src/NzbDrone.Core/Messaging/Commands/CommandResultReporter.cs",
+    "text": "uses `ProgressMessageContext` of src/NzbDrone.Core/ProgressMessaging/ProgressMessageContext.cs"
+   }
+  ],
+  "action": "Move src/NzbDrone.Core/ProgressMessaging/ProgressMessageContext.cs out of src/NzbDrone.Core/ProgressMessaging/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 18,
+  "kind": "hub",
+  "subject": "frontend/src/App/",
+  "says": "goes both ways with 13 directories beside it: 210 links in, 82 out",
+  "exhibits": [
+   {
+    "line": 81,
+    "path": "frontend/src/App/State/AppState.ts",
+    "text": "`AppState` is taken by 10 of them"
+   },
+   {
+    "line": 1,
+    "path": "frontend/src/App/ModelBase.ts",
+    "text": "`ModelBase` is taken by 10 of them"
+   },
+   {
+    "line": 47,
+    "path": "frontend/src/App/State/AppState.ts",
+    "text": "`Filter` is taken by 4 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `AppState`, and have frontend/src/App/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 19,
+  "kind": "written-twice",
+  "subject": "ServiceHelper",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "src/ServiceHelpers/ServiceInstall/ServiceHelper.cs",
+    "text": "`Administrator`, `Arguments`, `Assembly`, `BeginErrorReadLine`, `BeginOutputReadLine`, `Combine` and 39 more"
+   },
+   {
+    "line": 9,
+    "path": "src/ServiceHelpers/ServiceUninstall/ServiceHelper.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 20,
+  "kind": "written-twice",
+  "subject": "src/NzbDrone.Core/AutoTagging/, src/NzbDrone.Core/CustomFormats/",
+  "says": "declare 3 of the same concepts, each for itself; 2 have begun to differ",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "src/NzbDrone.Core/CustomFormats/SpecificationMatchesGroup.cs",
+    "text": "`SpecificationMatchesGroup`: has also `ICustomFormatSpecification`, lacks `IAutoTaggingSpecification`"
+   },
+   {
+    "line": 16,
+    "path": "src/NzbDrone.Core/CustomFormats/Specifications/YearSpecification.cs",
+    "text": "`YearSpecification`: has also `CustomFormatInput`, `CustomFormatSpecificationBase`, `MovieInfo`, `MovieMetadata` and 3 more, lacks `AutoTaggingSpecificationBase`, `movie`"
+   },
+   {
+    "line": 7,
+    "path": "src/NzbDrone.Core/CustomFormats/Specifications/YearSpecification.cs",
+    "text": "`YearSpecificationValidator`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 21,
+  "kind": "written-twice",
+  "subject": "FindMetadataFileFixture",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 14,
+    "path": "src/NzbDrone.Core.Test/Extras/Metadata/Consumers/Wdtv/FindMetadataFileFixture.cs",
+    "text": "`AsOsAgnostic`, `Be`, `BeNull`, `Build`, `Builder`, `Combine` and 26 more"
+   },
+   {
+    "line": 14,
+    "path": "src/NzbDrone.Core.Test/Extras/Metadata/Consumers/Roksbox/FindMetadataFileFixture.cs",
+    "text": "has also `DirectoryInfo`, `Name`, `RoksboxMetadata`, `should_not_return_metadata_if_image_file_is_a_thumb`, lacks `WdtvMetadata`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 22,
+  "kind": "written-twice",
+  "subject": "ReflectionExtensions",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "src/NzbDrone.Common.Test/ReflectionExtensions.cs",
+    "text": "`GetProperty`, `GetPropertyValue`, `GetType`, `GetValue`, `T`, `obj` and 1 more"
+   },
+   {
+    "line": 3,
+    "path": "src/NzbDrone.Test.Common/ReflectionExtensions.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 23,
+  "kind": "many-concerns",
+  "subject": "src/NzbDrone.Core/Download/Clients/Deluge/DelugeProxy.cs",
+  "says": "381 lines, used by at least 2 files: speaks of the business and of security, the network, files and processes",
+  "exhibits": [
+   {
+    "line": 15,
+    "path": "src/NzbDrone.Core/Download/Clients/Deluge/DelugeProxy.cs",
+    "text": "business: `IDelugeProxy`, `DelugeSettings`, `DelugeTorrent`, `GetTorrents`, `GetTorrentsByLabel` and 22 more"
+   },
+   {
+    "line": 224,
+    "path": "src/NzbDrone.Core/Download/Clients/Deluge/DelugeProxy.cs",
+    "text": "security: `AuthenticateClient`, `DownloadClientAuthenticationException`, `Password`, `authLoginRequest`"
+   },
+   {
+    "line": 39,
+    "path": "src/NzbDrone.Core/Download/Clients/Deluge/DelugeProxy.cs",
+    "text": "the network: `IHttpClient`, `_httpClient`, `_authCookieCache`, `httpClient`, `DownloadDirectory` and 18 more"
+   },
+   {
+    "line": 29,
+    "path": "src/NzbDrone.Core/Download/Clients/Deluge/DelugeProxy.cs",
+    "text": "files and processes: `AddTorrentFromFile`, `fileContent`, `DownloadDirectory`, `CompletedDirectory`"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 24,
+  "kind": "two-in-one",
+  "subject": "frontend/src/Store/Actions/interactiveImportActions.js",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 95,
+    "path": "frontend/src/Store/Actions/interactiveImportActions.js",
+    "text": "only frontend/src/InteractiveImport/Folder/ uses `addFavoriteFolder`, `addRecentFolder`, `removeFavoriteFolder`, `removeRecentFolder`"
+   },
+   {
+    "line": 92,
+    "path": "frontend/src/Store/Actions/interactiveImportActions.js",
+    "text": "only frontend/src/InteractiveImport/Interactive/ uses `clearInteractiveImport`, `fetchInteractiveImportItems`, `reprocessInteractiveImportItems`, `setInteractiveImportMode` and 3 more"
+   }
+  ],
+  "action": "Give each place its part. 1 other name are used in several places and can stay."
+ }
+]

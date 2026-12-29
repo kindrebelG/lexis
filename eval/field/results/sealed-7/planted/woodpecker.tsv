@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+woodpecker	reversed	0	missed	server | server/api/z.go :: server/api/z.go
+woodpecker	reversed	1	missed	pipeline | pipeline/errors/linter.go :: pipeline/errors/linter.go
+woodpecker	reversed	2	found	pipeline/frontend/yaml | pipeline/frontend/yaml/compiler/option.go :: pipeline/frontend/yaml/compiler/option.go
+woodpecker	reversed	3	found	server/model | server/model/const.go :: server/model/const.go
+woodpecker	reversed	4	found	pipeline/errors | pipeline/errors/pipeline.go :: pipeline/errors/pipeline.go
+woodpecker	reversed	5	missed	server | server/api/z.go :: server/api/z.go
+woodpecker	tangle	0	no-site	
+woodpecker	tangle	1	no-site	
+woodpecker	tangle	2	no-site	
+woodpecker	tangle	3	no-site	
+woodpecker	tangle	4	no-site	
+woodpecker	tangle	5	no-site	
+woodpecker	leak	0	found	pipeline/frontend/yaml/compiler/compiler.go :: pipeline/frontend/yaml/compiler/compiler.go
+woodpecker	leak	1	missed	pipeline/runtime/shutdown.go :: pipeline/runtime/shutdown.go
+woodpecker	leak	2	found	web/src/compositions/useVersion.ts :: web/src/compositions/useVersion.ts
+woodpecker	leak	3	found	cli/pipeline/list.go :: cli/pipeline/list.go
+woodpecker	leak	4	missed	pipeline/runtime/shutdown.go :: pipeline/runtime/shutdown.go
+woodpecker	leak	5	found	shared/utils/protected.go :: shared/utils/protected.go
+woodpecker	copied-type	0	missed	ForgeRemoteID :: server/metric/repo.go
+woodpecker	copied-type	1	missed	ErrIgnoreEvent :: pipeline/frontend/yaml/errors.go
+woodpecker	copied-type	2	found	PipelineWorkflow :: web/src/pipeline.ts
+woodpecker	copied-type	3	missed	ErrIgnoreEvent :: server/router/middleware/errors.go
+woodpecker	copied-type	4	missed	DeprecationErrorData :: server/forge/bitbucketdatacenter/linter.go
+woodpecker	copied-type	5	found	ApiError :: web/src/lib/utils/client.ts
+woodpecker	copied-directory	0	found	web/src/lib/api/types_v2 :: web/src/lib/api/types_v2/agent.ts, web/src/lib/api/types_v2/cron.ts, web/src/lib/api/types_v2/forge.ts, web/src/lib/api/types_v2/index.ts, web/src/lib/api/types_v2/org.ts, web/src/lib/api/types_v2/pipeline.ts, web/src/lib/api/types_v2/pipelineConfig.ts, web/src/lib/api/types_v2/pull_request.ts, web/src/lib/api/types_v2/queue.ts, web/src/lib/api/types_v2/registry.ts, web
+woodpecker	copied-directory	1	found	web/src/lib/api/types_v2 :: web/src/lib/api/types_v2/agent.ts, web/src/lib/api/types_v2/cron.ts, web/src/lib/api/types_v2/forge.ts, web/src/lib/api/types_v2/index.ts, web/src/lib/api/types_v2/org.ts, web/src/lib/api/types_v2/pipeline.ts, web/src/lib/api/types_v2/pipelineConfig.ts, web/src/lib/api/types_v2/pull_request.ts, web/src/lib/api/types_v2/queue.ts, web/src/lib/api/types_v2/registry.ts, web
+woodpecker	copied-directory	2	found	woodpecker-go/woodpecker_v2 :: woodpecker-go/woodpecker_v2/agent.go, woodpecker-go/woodpecker_v2/client.go, woodpecker-go/woodpecker_v2/const.go, woodpecker-go/woodpecker_v2/global_registry.go, woodpecker-go/woodpecker_v2/global_secret.go, woodpecker-go/woodpecker_v2/interface.go, woodpecker-go/woodpecker_v2/list_options.go, woodpecker-go/woodpecker_v2/org.go, woodpecker-go/woodpecker_v2/pipeline.
+woodpecker	copied-directory	3	found	server/api_v2 :: server/api_v2/agent.go, server/api_v2/badge.go, server/api_v2/cron.go, server/api_v2/forge.go, server/api_v2/global_registry.go, server/api_v2/global_secret.go, server/api_v2/helper.go, server/api_v2/hook.go, server/api_v2/login.go, server/api_v2/org.go, server/api_v2/org_registry.go, server/api_v2/org_secret.go, server/api_v2/pipeline.go, server/api_v2/queue.go, server/api_v2/reg
+woodpecker	copied-directory	4	found	server/model_v2 :: server/model_v2/agent.go, server/model_v2/agent_snapshot.go, server/model_v2/commit.go, server/model_v2/config.go, server/model_v2/const.go, server/model_v2/cron.go, server/model_v2/environ.go, server/model_v2/event.go, server/model_v2/feed.go, server/model_v2/forge.go, server/model_v2/log.go, server/model_v2/netrc.go, server/model_v2/org.go, server/model_v2/pagination.go, serve
+woodpecker	copied-directory	5	missed	server/store/datastore_v2 :: server/store/datastore_v2/agent.go, server/store/datastore_v2/agent_snapshot.go, server/store/datastore_v2/config.go, server/store/datastore_v2/cron.go, server/store/datastore_v2/engine.go, server/store/datastore_v2/errors.go, server/store/datastore_v2/feed.go, server/store/datastore_v2/forge.go, server/store/datastore_v2/helper.go, server/store/datastore_v2/init.go, s
+woodpecker	harmless	0	same	

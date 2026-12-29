@@ -1,0 +1,91 @@
+{
+  "accept": [],
+  "boundaries": "cannot-tell",
+  "case": "no-signal-s-1",
+  "contexts": [
+    {
+      "does": "prescribes medicine and checks it is safe",
+      "name": "prescriptions",
+      "words": [
+        "prescription",
+        "drug",
+        "dosage",
+        "allergy",
+        "pharmacy",
+        "interaction",
+        "refill",
+        "tablet",
+        "substitution",
+        "formulary",
+        "prescribe",
+        "dispense",
+        "renew",
+        "substitute",
+        "warn"
+      ]
+    },
+    {
+      "does": "claims the cost of care from insurers",
+      "name": "insurance",
+      "words": [
+        "claim",
+        "insurer",
+        "coverage",
+        "deductible",
+        "policy",
+        "copay",
+        "authorization",
+        "denial",
+        "reimbursement",
+        "payer",
+        "submit",
+        "appeal",
+        "authorize",
+        "adjudicate",
+        "reimburse"
+      ]
+    },
+    {
+      "does": "takes samples and reports what was measured",
+      "name": "laboratory",
+      "words": [
+        "specimen",
+        "assay",
+        "sample",
+        "culture",
+        "analyzer",
+        "reagent",
+        "blood",
+        "panel",
+        "abnormality",
+        "technician",
+        "collect",
+        "analyze",
+        "culture",
+        "report",
+        "repeat"
+      ]
+    }
+  ],
+  "packet": "P5",
+  "purpose": "Nobody can tell: only glue words.",
+  "units": {
+    "U001": 1,
+    "U002": 2,
+    "U003": 1,
+    "U004": 0,
+    "U005": 2,
+    "U006": 0,
+    "U007": 1,
+    "U008": 2,
+    "U009": 2,
+    "U010": 1,
+    "U011": 2,
+    "U012": 2,
+    "U013": 0,
+    "U014": 1,
+    "U015": 1,
+    "U016": 0,
+    "U017": 0
+  }
+}

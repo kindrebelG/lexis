@@ -1,0 +1,12 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "Order line attribute deliberately snapshots the basket one, with nullable option and stored type (src/oscar/apps/order/abstract_models.py:942 vs basket/abstract_models.py:1078)."
+ },
+ {
+  "id": 1,
+  "label": "false",
+  "note": "Three admin classes for three different Line models (wishlists/admin.py:17, basket/admin.py:20, order/admin.py:62) are not one concept."
+ }
+]

@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 29 handles a CSP nonce for server rendering."
+ },
+ {
+  "id": 1,
+  "level": 1,
+  "mixes": false,
+  "why": "From line 48 it is a confirm-delete dialog for a subscription claim."
+ },
+ {
+  "id": 2,
+  "level": 3,
+  "mixes": true,
+  "why": "Lines 71-143 check field deletion rules and write the audit log inside Prisma queries and a transaction."
+ },
+ {
+  "id": 3,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 44 renders a floating bar for moving between grouped signing fields."
+ },
+ {
+  "id": 4,
+  "level": 1,
+  "mixes": false,
+  "why": "findOrganisationEmails (line 45) is a paged, filtered database listing."
+ },
+ {
+  "id": 5,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 7-49 define a background job and payload for document-deleted emails."
+ },
+ {
+  "id": 6,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 108-261 are mostly canvas drawing, zoom and drag for an uploaded signature image."
+ },
+ {
+  "id": 7,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 21 validates font size and alignment settings for a name field in a form."
+ },
+ {
+  "id": 8,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 29 is a small form dialog asking a signer for initials."
+ },
+ {
+  "id": 9,
+  "level": 1,
+  "mixes": true,
+  "why": "Lines 25-48 combine the organisation management role check with the Prisma lookup and update."
+ },
+ {
+  "id": 10,
+  "level": 3,
+  "mixes": true,
+  "why": "getTemplateByDirectLinkToken (line 12) queries Prisma and applies direct template link rules and mapping."
+ },
+ {
+  "id": 11,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 55-121 are tRPC router wiring that names envelope, recipient and field operations."
+ },
+ {
+  "id": 12,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 48 onwards is a dialog listing which document preferences will be reset."
+ },
+ {
+  "id": 13,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 25 saves signing certificate and audit log preferences through a form page."
+ },
+ {
+  "id": 14,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 66 onwards is a paged data table of team groups."
+ },
+ {
+  "id": 15,
+  "level": 4,
+  "mixes": false,
+  "why": "From line 46 it maps error codes to messages entirely about documents, signing and recipients."
+ },
+ {
+  "id": 16,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 46 views and downloads two-factor recovery codes, common to any product."
+ },
+ {
+  "id": 17,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 29 onwards is email layout for an organisation invitation."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 33-184 are Konva stroke and geometry helpers for document contents."
+ },
+ {
+  "id": 19,
+  "level": 3,
+  "mixes": true,
+  "why": "lockFieldForSigning (line 19) locks and queries rows while enforcing who may sign a field."
+ }
+]

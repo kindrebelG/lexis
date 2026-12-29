@@ -1,0 +1,102 @@
+1	reversed	helper/mount/mount_linux.go
+2	reversed	helper/args/args.go
+3	reversed	client/allocrunner/interfaces/task_lifecycle.go
+4	reversed	client/serviceregistration/workload.go
+5	reversed	ui/app/utils/classes/watcher-socket-adapter.js
+6	reversed	ui/app/utils/path-tree.js
+7	reversed	client/serviceregistration/checks/checkstore/shim.go
+8	reversed	plugins/shared/cmd/launcher/command/device.go
+9	reversed	scheduler/reconciler/reconcile_cluster.go
+10	reversed	ui/app/utils/path-tree.js
+11	tangle	ui/app/utils/	ui/app/controllers/	ui/app/utils/classes/exec-socket-xterm-adapter.js	ui/app/utils/message-from-adapter-error.js
+12	tangle	nomad/	client/	nomad/client_agent_endpoint.go	nomad/client_alloc_endpoint.go	nomad/client_csi_endpoint.go	nomad/client_fs_endpoint.go	nomad/client_host_volume_endpoint.go	nomad/client_stats_endpoint.go	nomad/csi_endpoint.go	nomad/host_volume_endpoint.go	nomad/job_endpoint_hook_connect.go	nomad/operator_endpoint.go	nomad/structs/alloc.go	nomad/structs/cpucompat_generic.go
+13	tangle	nomad/	command/	nomad/client_agent_endpoint.go	nomad/consul.go	nomad/server.go	nomad/testing.go
+14	tangle	helper/	drivers/	helper/pluginutils/catalog/register.go	helper/pluginutils/catalog/register_cgo.go
+15	tangle	client/config/	client/allocrunner/	client/config/arconfig.go	client/config/config.go
+16	tangle	nomad/	scheduler/	nomad/config.go	nomad/core_sched.go	nomad/drainer/drain_heap.go	nomad/fsm.go	nomad/host_volume_endpoint.go	nomad/job_endpoint.go	nomad/server.go	nomad/worker.go
+17	tangle	ui/app/utils/	ui/app/adapters/	ui/app/utils/computed/watch.js	ui/app/utils/properties/watch.js
+18	tangle	plugins/	client/	plugins/base/base.go	plugins/drivers/client.go	plugins/drivers/driver.go	plugins/drivers/testutils/testing.go
+19	tangle	helper/	nomad/	helper/boltdd/boltdd.go	helper/pluginutils/catalog/testing.go	helper/pluginutils/loader/util.go	helper/pool/pool.go	helper/raftutil/fsm.go	helper/raftutil/fsm_ce.go	helper/raftutil/msgpack.go	helper/raftutil/snapshot.go	helper/raftutil/state.go	helper/testtask/testtask.go	helper/tlsutil/config.go
+20	tangle	client/allocrunner/	client/state/	client/allocrunner/alloc_runner.go	client/allocrunner/consul_hook.go	client/allocrunner/testing.go
+21	tangle	client/	command/	client/agent_endpoint.go	client/allocrunner/group_service_hook.go	client/allocrunner/taskrunner/script_check_hook.go	client/client.go	client/config/config.go	client/fingerprint/consul.go	client/testing.go
+22	tangle	nomad/	plugins/	nomad/csi_endpoint.go	nomad/mock/node.go	nomad/structs/structs.go	nomad/structs/testing.go
+23	tangle	lib/	nomad/	lib/auth/binder.go	lib/auth/claims.go	lib/auth/identity.go	lib/auth/jwt/validator.go	lib/auth/oidc/client_assertion.go	lib/auth/oidc/provider.go	lib/delayheap/delay_heap.go
+24	tangle	plugins/	helper/	plugins/base/base.go	plugins/base/client.go	plugins/csi/client.go	plugins/device/client.go	plugins/drivers/client.go	plugins/drivers/testutils/testing.go	plugins/registry/init.go	plugins/shared/cmd/launcher/command/device.go
+25	tangle	helper/	scheduler/	helper/backoff.go	helper/group/group.go
+26	leak	nomad/server.go
+27	leak	helper/boltdd/boltdd.go
+28	leak	nomad/drainer/drainer.go
+29	copied-directory	ui/app/utils/computed	ui/app/utils/properties
+30	copied-directory	helper/pluginutils/loader	plugins/registry
+31	copied-directory	drivers/exec	drivers/java
+32	copied-type	nomad/structs/acl.go	nomad/structs/acl.go	nomad/structs/acl.go	nomad/structs/acl.go	nomad/structs/acl.go	nomad/structs/acl.go	nomad/structs/acl.go	nomad/structs/structs.go	nomad/structs/node.go	nomad/structs/csi.go	nomad/structs/csi.go	nomad/structs/services.go	nomad/structs/deployment.go	nomad/structs/queue.go	nomad/structs/eval.go	nomad/structs/search.go	nomad/structs/host_volumes.go	nomad/structs/structs.go	nomad/structs/diff.go	nomad/structs/structs.go	nomad/structs/structs.go	nomad/structs/structs.go	nomad/structs/structs.go	nomad/structs/structs.go	nomad/structs/structs.go	nomad/structs/structs.go	nomad/structs/structs.go	nomad/structs/node_pool.go	nomad/structs/structs.go	nomad/structs/operator.go	nomad/structs/structs.go	nomad/structs/autopilot.go	nomad/structs/services.go	nomad/structs/structs.go	nomad/structs/diff.go	api/tasks.go	nomad/structs/structs.go	nomad/structs/diff.go	testutil/server.go	testutil/server.go	nomad/structs/volumes.go	nomad/structs/acl.go	nomad/structs/structs.go	nomad/structs/alloc.go	nomad/structs/alloc.go	nomad/structs/autopilot.go	nomad/structs/node.go	nomad/structs/node.go	nomad/structs/csi.go	nomad/structs/csi.go	nomad/structs/csi.go	nomad/structs/structs.go	nomad/structs/services.go	nomad/structs/services.go	nomad/structs/services.go	nomad/structs/services.go	nomad/structs/connect.go	nomad/structs/services.go	nomad/structs/structs.go	nomad/structs/structs.go	nomad/structs/batch_queue.go	nomad/structs/eval.go	nomad/structs/host_volumes.go	nomad/structs/structs.go	nomad/structs/structs.go	nomad/structs/structs.go	nomad/structs/structs.go	nomad/structs/structs.go	nomad/structs/structs.go	nomad/structs/structs.go	nomad/structs/autopilot.go	nomad/structs/structs.go	testutil/responsewriter.go	nomad/structs/structs.go	nomad/structs/keyring.go	nomad/structs/structs.go	nomad/structs/structs.go	nomad/structs/operator.go	nomad/structs/service_registration.go	nomad/structs/services.go	nomad/structs/structs.go	nomad/structs/csi.go	nomad/structs/host_volumes.go	nomad/structs/structs.go	nomad/structs/structs.go	nomad/structs/batch_queue.go	nomad/structs/structs.go	nomad/structs/variables.go	nomad/structs/volumes.go	nomad/structs/workload_id.go
+33	copied-type	drivers/exec/handle.go	drivers/qemu/handle.go	drivers/rawexec/handle.go
+34	copied-type	ui/app/routes/storage/plugins/plugin/index.js	ui/app/routes/clients/index.js	ui/app/routes/storage/plugins/index.js
+35	copied-type	ui/app/routes/allocations/allocation/fs.js	ui/app/routes/allocations/allocation/task/fs.js
+36	copied-type	drivers/docker/state.go	drivers/exec/state.go	drivers/mock/state.go	drivers/qemu/state.go	drivers/rawexec/state.go
+37	copied-type	drivers/exec/driver.go	drivers/qemu/driver.go	drivers/rawexec/driver.go
+38	copied-type	nomad/structs/config/autopilot.go	nomad/structs/operator.go
+39	copied-type	enos/modules/run_workloads/scripts/wait_for_nomad_api.sh	enos/modules/test_cluster_health/scripts/wait_for_nomad_api.sh	enos/modules/test_workload_health/scripts/wait_for_nomad_api.sh	enos/modules/upgrade_client/scripts/wait_for_nomad_api.sh
+40	copied-type	ui/app/controllers/allocations/allocation/fs.js	ui/app/controllers/allocations/allocation/task/fs.js
+41	copied-type	api/fs.go	client/structs/structs.go
+42	copied-type	api/tasks.go	client/structs/structs.go
+43	copied-type	api/nodes.go	plugins/shared/structs/stats.go
+44	copied-type	api/internal/testutil/discover/discover.go	helper/discover/discover.go
+45	copied-type	client/allocdir/input/test.go	client/interfaces/client.go
+46	unrelated	nomad/structs/funcs.go	nomad/structs/funcs.go	nomad/structs/funcs.go	nomad/structs/funcs.go	nomad/structs/funcs.go
+47	copied-type	api/operator_autopilot.go	nomad/structs/autopilot.go
+48	copied-type	api/tasks.go	nomad/structs/structs.go
+49	copied-type	api/operator_autopilot.go	nomad/structs/autopilot.go
+50	copied-type	api/acl.go	nomad/structs/acl.go
+51	copied-type	api/batch_job_queue.go	nomad/structs/batch_queue.go
+52	copied-type	api/nodes.go	nomad/structs/node.go
+53	copied-type	api/batch_job_queue.go	nomad/structs/batch_queue.go
+54	copied-type	api/acl.go	nomad/structs/acl.go
+55	copied-type	api/tasks.go	nomad/structs/structs.go
+56	copied-type	api/consul.go	nomad/structs/services.go
+57	copied-type	api/agent.go	command/agent/host/host.go
+58	copied-type	api/consul.go	nomad/structs/services.go
+59	copied-type	api/batch_job_queue.go	nomad/structs/batch_queue.go
+60	copied-type	api/batch_job_queue.go	nomad/structs/queue.go
+61	copied-type	api/tasks.go	nomad/structs/structs.go
+62	copied-type	api/namespace.go	nomad/structs/structs.go
+63	copied-type	api/jobs.go	nomad/structs/structs.go
+64	copied-type	api/acl.go	nomad/structs/acl.go
+65	copied-type	api/consul.go	nomad/structs/connect.go
+66	copied-type	api/deployments.go	nomad/structs/deployment.go
+67	copied-type	api/consul.go	nomad/structs/services.go
+68	copied-type	api/nodes.go	nomad/structs/node.go
+69	copied-type	api/tasks.go	nomad/structs/structs.go
+70	copied-type	api/consul.go	nomad/structs/services.go
+71	copied-type	api/csi.go	nomad/structs/csi.go
+72	copied-type	api/scaling.go	nomad/structs/structs.go
+73	copied-type	api/nodes.go	nomad/structs/structs.go
+74	copied-type	api/keyring.go	nomad/structs/keyring.go
+75	copied-type	api/services.go	nomad/structs/services.go
+76	copied-type	api/services.go	nomad/structs/services.go
+77	copied-type	api/consul.go	nomad/structs/services.go
+78	copied-type	api/internal/testutil/server.go	testutil/server.go
+79	copied-type	api/nodes.go	nomad/structs/node.go
+80	copied-type	api/internal/testutil/server.go	testutil/server.go
+81	copied-type	api/operator.go	nomad/structs/operator.go
+82	copied-type	api/operator.go	nomad/structs/operator.go
+83	copied-type	api/consul.go	nomad/structs/services.go
+84	copied-type	api/tasks.go	nomad/structs/structs.go
+85	copied-type	api/jobs.go	nomad/structs/structs.go
+86	copied-type	api/consul.go	nomad/structs/services.go
+87	copied-type	command/agent/agent_endpoint.go	nomad/structs/structs.go
+88	copied-type	api/resources.go	nomad/structs/structs.go
+89	copied-type	api/jobs.go	nomad/structs/structs.go
+90	copied-type	api/allocations.go	nomad/structs/alloc.go
+91	copied-type	api/tasks.go	client/structs/structs.go
+92	copied-type	api/tasks.go	nomad/structs/structs.go
+93	copied-type	client/config/artifact.go	nomad/structs/config/artifact.go
+94	copied-type	api/tasks.go	nomad/structs/csi.go
+95	copied-type	api/deployments.go	nomad/structs/structs.go
+96	copied-type	api/tasks.go	nomad/structs/structs.go
+97	copied-type	api/nodes.go	client/hoststats/host.go
+98	copied-type	api/csi.go	nomad/structs/csi.go
+99	copied-type	api/internal/testutil/responsewriter.go	testutil/responsewriter.go
+100	copied-type	api/csi.go	nomad/structs/csi.go
+101	copied-type	api/jobs.go	nomad/structs/structs.go
+102	copied-type	api/nodes.go	nomad/structs/structs.go

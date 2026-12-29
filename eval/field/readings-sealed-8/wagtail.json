@@ -1,0 +1,336 @@
+{
+ "repo": "wagtail",
+ "summary": "Wagtail is a Django content management system built around a page tree, an admin interface and reusable content apps. Some areas are self-contained apps (images, documents, snippets, search, contrib modules), while the page lifecycle is spread across models, actions, admin views, templates and client code. This drawing separates those lifecycle concerns and leaves the generic admin framework as shared.",
+ "contexts": [
+  {
+   "name": "pages",
+   "paths": [
+    "wagtail/models/pages.py",
+    "wagtail/models/copying.py",
+    "wagtail/url_routing.py",
+    "wagtail/views.py",
+    "wagtail/contrib/routable_page/",
+    "wagtail/query.py",
+    "wagtail/actions/create_page.py",
+    "wagtail/actions/copy_page.py",
+    "wagtail/actions/move_page.py",
+    "wagtail/actions/delete_page.py",
+    "wagtail/actions/create_alias.py",
+    "wagtail/actions/convert_alias.py",
+    "wagtail/management/commands/move_pages.py",
+    "wagtail/management/commands/fixtree.py",
+    "wagtail/management/commands/set_url_paths.py",
+    "wagtail/permission_policies/pages.py",
+    "wagtail/admin/views/pages/",
+    "wagtail/admin/forms/pages.py",
+    "wagtail/admin/ui/tables/pages.py",
+    "wagtail/admin/ui/menus/pages.py",
+    "wagtail/admin/viewsets/pages.py",
+    "wagtail/admin/urls/pages.py",
+    "wagtail/admin/action_menu.py",
+    "wagtail/admin/navigation.py",
+    "wagtail/admin/panels/page_chooser_panel.py",
+    "wagtail/admin/panels/page_utils.py",
+    "wagtail/admin/views/chooser.py",
+    "wagtail/admin/templates/wagtailadmin/pages/",
+    "wagtail/admin/templates/wagtailadmin/chooser/",
+    "client/src/components/PageExplorer/",
+    "client/src/components/ChooserWidget/PageChooserWidget.js",
+    "client/src/entrypoints/admin/page-chooser.js",
+    "client/src/entrypoints/admin/page-chooser-modal.js",
+    "client/src/entrypoints/admin/page-chooser-telepath.js"
+   ],
+   "about": "The page tree: creating, moving, copying, aliasing, routing and choosing pages.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "revisions-and-publishing",
+   "paths": [
+    "wagtail/models/revisions.py",
+    "wagtail/models/draft_state.py",
+    "wagtail/models/locking.py",
+    "wagtail/models/preview.py",
+    "wagtail/locks.py",
+    "wagtail/actions/publish_revision.py",
+    "wagtail/actions/publish_page_revision.py",
+    "wagtail/actions/unpublish.py",
+    "wagtail/actions/unpublish_page.py",
+    "wagtail/actions/revert_to_revision.py",
+    "wagtail/actions/revert_to_page_revision.py",
+    "wagtail/actions/edit.py",
+    "wagtail/actions/edit_page.py",
+    "wagtail/management/commands/publish_scheduled.py",
+    "wagtail/management/commands/publish_scheduled_pages.py",
+    "wagtail/management/commands/purge_revisions.py",
+    "wagtail/admin/compare.py",
+    "wagtail/admin/views/editing_sessions.py",
+    "wagtail/admin/ui/editing_sessions.py",
+    "wagtail/admin/ui/autosave.py",
+    "wagtail/admin/urls/editing_sessions.py",
+    "wagtail/admin/views/generic/preview.py",
+    "wagtail/admin/views/generic/lock.py",
+    "wagtail/admin/panels/publishing_panel.py",
+    "wagtail/admin/templates/wagtailadmin/panels/publishing/",
+    "wagtail/admin/templates/wagtailadmin/shared/revisions/",
+    "wagtail/admin/templates/wagtailadmin/shared/autosave/",
+    "wagtail/admin/templates/wagtailadmin/shared/editing_sessions/",
+    "wagtail/admin/templates/wagtailadmin/generic/revisions/",
+    "client/src/controllers/PreviewController.ts",
+    "client/src/controllers/AutosaveController.ts",
+    "client/src/controllers/SessionController.ts",
+    "client/src/controllers/UnsavedController.ts",
+    "client/src/includes/previewPlugin.ts",
+    "client/src/components/PublicationStatus/"
+   ],
+   "about": "Drafts, revisions, scheduled publishing, locking, preview, autosave and concurrent editing.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "moderation-workflows",
+   "paths": [
+    "wagtail/models/workflows.py",
+    "wagtail/workflows.py",
+    "wagtail/actions/workflow.py",
+    "wagtail/admin/views/workflows.py",
+    "wagtail/admin/views/generic/workflow.py",
+    "wagtail/admin/views/pages/workflow.py",
+    "wagtail/admin/views/reports/workflows.py",
+    "wagtail/admin/forms/workflows.py",
+    "wagtail/admin/widgets/workflows.py",
+    "wagtail/admin/urls/workflows.py",
+    "wagtail/admin/mail.py",
+    "wagtail/admin/templates/wagtailadmin/workflows/",
+    "wagtail/admin/templates/wagtailadmin/notifications/",
+    "wagtail/admin/templates/wagtailadmin/shared/workflow_history/",
+    "wagtail/admin/templates/wagtailadmin/shared/_workflow_init.html",
+    "wagtail/admin/templates/wagtailadmin/shared/workflow_action_modal.html",
+    "wagtail/admin/templates/wagtailadmin/reports/workflow_results.html",
+    "wagtail/admin/templates/wagtailadmin/reports/workflow_tasks_results.html",
+    "client/src/entrypoints/admin/workflow-action.js",
+    "client/src/entrypoints/admin/task-chooser.js",
+    "client/src/entrypoints/admin/task-chooser-modal.js"
+   ],
+   "about": "Multi-task approval workflows, task states and their email notifications.",
+   "basis": "documented"
+  },
+  {
+   "name": "commenting",
+   "paths": [
+    "wagtail/admin/forms/comments.py",
+    "wagtail/admin/panels/comment_panel.py",
+    "wagtail/admin/templates/wagtailadmin/panels/comments/",
+    "client/src/components/CommentApp/",
+    "client/src/components/Draftail/CommentableEditor/",
+    "client/src/entrypoints/admin/comments.js"
+   ],
+   "about": "Inline comments and replies on content being edited.",
+   "basis": "directory"
+  },
+  {
+   "name": "audit-history",
+   "paths": [
+    "wagtail/models/audit_log.py",
+    "wagtail/log_actions.py",
+    "wagtail/management/commands/create_log_entries_from_revisions.py",
+    "wagtail/admin/views/generic/history.py",
+    "wagtail/admin/views/pages/history.py",
+    "wagtail/admin/views/reports/audit_logging.py",
+    "wagtail/admin/templates/wagtailadmin/generic/history/",
+    "wagtail/admin/templates/wagtailadmin/reports/site_history_results.html"
+   ],
+   "about": "The log of actions on content and the history views over it.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "structured-content",
+   "paths": [
+    "wagtail/blocks/",
+    "wagtail/rich_text/",
+    "wagtail/fields.py",
+    "wagtail/whitelist.py",
+    "wagtail/contrib/table_block/",
+    "wagtail/contrib/typed_table_block/",
+    "wagtail/admin/rich_text/",
+    "wagtail/admin/blocks.py",
+    "wagtail/admin/templates/wagtailadmin/widgets/draftail_rich_text_area.html",
+    "client/src/components/StreamField/",
+    "client/src/components/Draftail/",
+    "client/src/entrypoints/admin/draftail.js",
+    "client/src/entrypoints/contrib/",
+    "client/src/includes/streamFieldErrors.js",
+    "client/src/controllers/BlockController.ts"
+   ],
+   "about": "StreamField block definitions and rich text, with their editors.",
+   "basis": "directory"
+  },
+  {
+   "name": "images",
+   "paths": [
+    "wagtail/images/",
+    "client/src/components/ChooserWidget/ImageChooserWidget.js",
+    "client/src/entrypoints/images/"
+   ],
+   "about": "Image library, renditions, focal points and serving.",
+   "basis": "directory"
+  },
+  {
+   "name": "documents",
+   "paths": [
+    "wagtail/documents/",
+    "client/src/components/ChooserWidget/DocumentChooserWidget.js",
+    "client/src/entrypoints/documents/"
+   ],
+   "about": "Document library, choosers and protected downloads.",
+   "basis": "directory"
+  },
+  {
+   "name": "snippets",
+   "paths": [
+    "wagtail/snippets/",
+    "client/src/components/ChooserWidget/SnippetChooserWidget.js",
+    "client/src/entrypoints/snippets/"
+   ],
+   "about": "Registering arbitrary models as editable, reusable content.",
+   "basis": "directory"
+  },
+  {
+   "name": "collections-and-privacy",
+   "paths": [
+    "wagtail/models/media.py",
+    "wagtail/models/view_restrictions.py",
+    "wagtail/permission_policies/collections.py",
+    "wagtail/admin/views/collections.py",
+    "wagtail/admin/views/collection_privacy.py",
+    "wagtail/admin/views/page_privacy.py",
+    "wagtail/admin/forms/collections.py",
+    "wagtail/admin/forms/view_restrictions.py",
+    "wagtail/admin/urls/collections.py",
+    "wagtail/admin/templates/wagtailadmin/collections/",
+    "wagtail/admin/templates/wagtailadmin/collection_privacy/",
+    "wagtail/admin/templates/wagtailadmin/page_privacy/",
+    "wagtail/templates/wagtailcore/password_required.html",
+    "wagtail/templates/wagtailcore/login.html",
+    "wagtail/forms.py",
+    "client/src/entrypoints/admin/privacy-switch.js"
+   ],
+   "about": "Collections for organising media, and view restrictions on pages and collections.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "users-and-access",
+   "paths": [
+    "wagtail/users/",
+    "wagtail/models/api.py",
+    "wagtail/management/commands/api_tokens.py",
+    "wagtail/admin/auth.py",
+    "wagtail/admin/views/account.py",
+    "wagtail/admin/forms/account.py",
+    "wagtail/admin/forms/auth.py",
+    "wagtail/admin/urls/password_reset.py",
+    "wagtail/admin/views/dismissibles.py",
+    "wagtail/admin/templates/wagtailadmin/account/",
+    "wagtail/admin/templates/wagtailadmin/login.html"
+   ],
+   "about": "Admin users, groups and their permissions, sign-in, account preferences and API tokens.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "search",
+   "paths": [
+    "wagtail/search/",
+    "wagtail/contrib/search_promotions/"
+   ],
+   "about": "The indexing and query backends, plus editor-curated promoted results.",
+   "basis": "directory"
+  },
+  {
+   "name": "embeds",
+   "paths": [
+    "wagtail/embeds/",
+    "wagtail/management/commands/purge_embeds.py"
+   ],
+   "about": "oEmbed and provider-based embedding of external media.",
+   "basis": "directory"
+  },
+  {
+   "name": "sites-and-settings",
+   "paths": [
+    "wagtail/sites/",
+    "wagtail/models/sites.py",
+    "wagtail/contrib/settings/",
+    "wagtail/permission_policies/sites.py"
+   ],
+   "about": "Multi-site configuration and editor-managed settings.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "localisation-and-translation",
+   "paths": [
+    "wagtail/models/i18n.py",
+    "wagtail/locale/",
+    "wagtail/contrib/simple_translation/",
+    "wagtail/actions/copy_for_translation.py",
+    "wagtail/admin/views/i18n.py",
+    "wagtail/admin/localization.py",
+    "client/src/controllers/LocaleController.ts"
+   ],
+   "about": "Locales, translatable content and copying for translation.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "redirects",
+   "paths": [
+    "wagtail/contrib/redirects/"
+   ],
+   "about": "Managed, imported and automatic URL redirects.",
+   "basis": "directory"
+  },
+  {
+   "name": "form-builder",
+   "paths": [
+    "wagtail/contrib/forms/"
+   ],
+   "about": "Editor-built forms and their submissions.",
+   "basis": "directory"
+  },
+  {
+   "name": "content-delivery-api",
+   "paths": [
+    "wagtail/api/"
+   ],
+   "about": "Public and authenticated REST APIs over content (v2 and v3).",
+   "basis": "directory"
+  },
+  {
+   "name": "caching-and-sitemaps",
+   "paths": [
+    "wagtail/contrib/frontend_cache/",
+    "wagtail/contrib/sitemaps/",
+    "wagtail/templatetags/wagtail_cache.py"
+   ],
+   "about": "Purging CDN and proxy caches on publish, and sitemaps.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "reports-and-dashboard",
+   "paths": [
+    "wagtail/admin/views/reports/",
+    "wagtail/admin/views/home.py",
+    "wagtail/admin/site_summary.py",
+    "wagtail/admin/urls/reports.py",
+    "wagtail/admin/templates/wagtailadmin/reports/",
+    "wagtail/admin/templates/wagtailadmin/home/",
+    "wagtail/admin/templates/wagtailadmin/home.html"
+   ],
+   "about": "The admin dashboard panels and site-wide reports.",
+   "basis": "my own reading"
+  }
+ ],
+ "shared": [
+  "wagtail/",
+  "wagtail/admin/",
+  "client/",
+  "wagtail/models/",
+  "wagtail/actions/"
+ ]
+}

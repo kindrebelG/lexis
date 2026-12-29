@@ -1,0 +1,506 @@
+{
+ "repo": "actual",
+ "summary": "Actual is a local-first personal finance app in a Yarn monorepo. loot-core holds the engine (SQLite, CRDT sync, budgeting spreadsheet, rules, bank import) organised as server/<feature> modules that register RPC handlers; platform/ abstracts web, Electron and API runtimes; shared/ and types/ sit beneath. desktop-client is the React UI that talks to the engine by send() messages and imports its types; sync-server is an Express server for file sync, login and bank-provider proxies. The package boundaries are sound and mostly respected. The weak boundaries are inside them: oversized multi-purpose files (accounts/app.ts, db/index.ts, transaction-rules.ts, api.ts, Account.tsx), a sync loop that knows about features, lower layers importing server code, and no common bank-provider abstraction in the engine.",
+ "layers": [
+  [
+   "packages/desktop-client/src",
+   "packages/loot-core/src/server",
+   "packages/loot-core/src/shared",
+   "packages/loot-core/src/platform",
+   "packages/loot-core/src/types",
+   "packages/crdt"
+  ],
+  [
+   "packages/sync-server/src",
+   "packages/crdt"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "accounts and bank linking",
+   "paths": [
+    "packages/loot-core/src/server/accounts/",
+    "packages/loot-core/src/server/account-groups/",
+    "packages/desktop-client/src/accounts/",
+    "packages/desktop-client/src/account-groups/",
+    "packages/desktop-client/src/components/accounts/",
+    "packages/desktop-client/src/components/banksync/",
+    "packages/desktop-client/src/components/gocardless/"
+   ],
+   "about": "accounts, account groups, linking banks, syncing and reconciling downloaded transactions",
+   "basis": "my own reading"
+  },
+  {
+   "name": "transactions",
+   "paths": [
+    "packages/loot-core/src/server/transactions/",
+    "packages/desktop-client/src/transactions/",
+    "packages/desktop-client/src/components/transactions/"
+   ],
+   "about": "ledger entries, splits, transfers, merge, import/export",
+   "basis": "directory"
+  },
+  {
+   "name": "rules and formulas",
+   "paths": [
+    "packages/loot-core/src/server/rules/",
+    "packages/loot-core/src/server/formulas/",
+    "packages/loot-core/src/shared/formulas/",
+    "packages/desktop-client/src/components/rules/",
+    "packages/desktop-client/src/components/formula/"
+   ],
+   "about": "transaction rules engine, formula evaluation and editors",
+   "basis": "my own reading"
+  },
+  {
+   "name": "budgeting",
+   "paths": [
+    "packages/loot-core/src/server/budget/",
+    "packages/desktop-client/src/budget/",
+    "packages/desktop-client/src/components/budget/"
+   ],
+   "about": "envelope and tracking budgets, goal and cleanup templates",
+   "basis": "directory"
+  },
+  {
+   "name": "spreadsheet engine",
+   "paths": [
+    "packages/loot-core/src/server/spreadsheet/",
+    "packages/loot-core/src/server/sheet.ts",
+    "packages/desktop-client/src/spreadsheet/",
+    "packages/desktop-client/src/components/spreadsheet/"
+   ],
+   "about": "reactive cell graph behind budget and balance values",
+   "basis": "directory"
+  },
+  {
+   "name": "schedules",
+   "paths": [
+    "packages/loot-core/src/server/schedules/",
+    "packages/loot-core/src/shared/schedules.ts",
+    "packages/desktop-client/src/components/schedules/"
+   ],
+   "about": "recurring transactions and upcoming previews",
+   "basis": "directory"
+  },
+  {
+   "name": "payees, notes and tags",
+   "paths": [
+    "packages/loot-core/src/server/payees/",
+    "packages/loot-core/src/server/notes/",
+    "packages/loot-core/src/server/tags/",
+    "packages/desktop-client/src/payees/",
+    "packages/desktop-client/src/notes/",
+    "packages/desktop-client/src/tags/",
+    "packages/desktop-client/src/components/payees/",
+    "packages/desktop-client/src/components/tags/"
+   ],
+   "about": "reference data attached to transactions",
+   "basis": "my own reading"
+  },
+  {
+   "name": "reports and dashboards",
+   "paths": [
+    "packages/loot-core/src/server/reports/",
+    "packages/loot-core/src/server/dashboard/",
+    "packages/loot-core/src/server/forecast/",
+    "packages/desktop-client/src/reports/",
+    "packages/desktop-client/src/components/reports/"
+   ],
+   "about": "dashboard widgets, custom reports, forecasting, Monte Carlo",
+   "basis": "directory"
+  },
+  {
+   "name": "filters and querying",
+   "paths": [
+    "packages/loot-core/src/server/aql/",
+    "packages/loot-core/src/server/filters/",
+    "packages/desktop-client/src/queries/",
+    "packages/desktop-client/src/components/filters/",
+    "packages/loot-core/src/shared/query.ts"
+   ],
+   "about": "AQL query language, saved filters",
+   "basis": "my own reading"
+  },
+  {
+   "name": "data sync and encryption",
+   "paths": [
+    "packages/loot-core/src/server/sync/",
+    "packages/loot-core/src/server/encryption/",
+    "packages/loot-core/src/server/undo.ts",
+    "packages/loot-core/src/server/mutators.ts",
+    "packages/crdt/src/",
+    "packages/sync-server/src/app-sync/",
+    "packages/sync-server/src/app-sync.ts",
+    "packages/sync-server/src/sync-simple.ts"
+   ],
+   "about": "CRDT messages, merkle reconciliation, end-to-end encryption, sync endpoint",
+   "basis": "documented"
+  },
+  {
+   "name": "budget files and import",
+   "paths": [
+    "packages/loot-core/src/server/budgetfiles/",
+    "packages/loot-core/src/server/importers/",
+    "packages/loot-core/src/server/migrate/",
+    "packages/loot-core/src/server/cloud-storage.ts",
+    "packages/desktop-client/src/budgetfiles/",
+    "packages/desktop-client/src/components/manager/"
+   ],
+   "about": "creating, opening, backing up, uploading and importing budget files",
+   "basis": "my own reading"
+  },
+  {
+   "name": "users and authentication",
+   "paths": [
+    "packages/loot-core/src/server/auth/",
+    "packages/loot-core/src/server/admin/",
+    "packages/desktop-client/src/auth/",
+    "packages/desktop-client/src/users/",
+    "packages/desktop-client/src/components/admin/",
+    "packages/sync-server/src/accounts/",
+    "packages/sync-server/src/account-db.js",
+    "packages/sync-server/src/app-account.js",
+    "packages/sync-server/src/app-admin.ts",
+    "packages/sync-server/src/app-openid.ts",
+    "packages/sync-server/src/services/user-service.ts"
+   ],
+   "about": "password and OpenID login, sessions, roles, budget access",
+   "basis": "my own reading"
+  },
+  {
+   "name": "bank provider adapters (server)",
+   "paths": [
+    "packages/sync-server/src/app-gocardless/",
+    "packages/sync-server/src/app-enablebanking/",
+    "packages/sync-server/src/app-simplefin/",
+    "packages/sync-server/src/app-pluggyai/",
+    "packages/sync-server/src/app-akahu/"
+   ],
+   "about": "per-provider HTTP endpoints and transaction normalisation",
+   "basis": "directory"
+  },
+  {
+   "name": "preferences and settings",
+   "paths": [
+    "packages/loot-core/src/server/preferences/",
+    "packages/loot-core/src/server/prefs.ts",
+    "packages/desktop-client/src/prefs/",
+    "packages/desktop-client/src/components/settings/"
+   ],
+   "about": "synced, per-budget and global preferences",
+   "basis": "directory"
+  },
+  {
+   "name": "public API",
+   "paths": [
+    "packages/loot-core/src/server/api.ts",
+    "packages/loot-core/src/server/api-models.ts",
+    "packages/loot-core/src/server/api-automations.ts",
+    "packages/api/"
+   ],
+   "about": "programmatic access to a budget",
+   "basis": "documented"
+  }
+ ],
+ "shared": [
+  "packages/loot-core/src/platform/",
+  "packages/loot-core/src/shared/",
+  "packages/loot-core/src/types/",
+  "packages/loot-core/src/server/db/",
+  "packages/loot-core/src/server/main.ts",
+  "packages/loot-core/src/server/main-app.ts",
+  "packages/loot-core/src/server/app.ts",
+  "packages/loot-core/src/server/util/",
+  "packages/desktop-client/src/components/common/",
+  "packages/desktop-client/src/components/modals/",
+  "packages/desktop-client/src/components/mobile/",
+  "packages/desktop-client/src/components/sidebar/",
+  "packages/desktop-client/src/components/select/",
+  "packages/desktop-client/src/components/autocomplete/",
+  "packages/desktop-client/src/components/util/",
+  "packages/desktop-client/src/hooks/",
+  "packages/desktop-client/src/util/",
+  "packages/desktop-client/src/style/",
+  "packages/desktop-client/src/redux/",
+  "packages/desktop-client/src/modals/",
+  "packages/component-library/",
+  "packages/sync-server/src/app.ts",
+  "packages/sync-server/src/util/",
+  "packages/sync-server/src/db.ts",
+  "packages/sync-server/src/load-config.ts",
+  "packages/sync-server/src/services/secrets-service.ts",
+  "packages/sync-server/src/app-secrets.ts",
+  "packages/sync-server/src/migrations.ts"
+ ],
+ "findings": [
+  {
+   "kind": "two-in-one",
+   "where": [
+    "packages/loot-core/src/server/accounts/app.ts"
+   ],
+   "says": "One 1,900-line handler file holds account CRUD, five providers' link flows, secrets, GoCardless and Enable Banking auth polling, bank-sync orchestration, file import and unlinking. Only the account part is about accounts.",
+   "evidence": [
+    "packages/loot-core/src/server/accounts/app.ts:95 updateAccount (CRUD)",
+    "packages/loot-core/src/server/accounts/app.ts:172 linkGoCardlessAccount",
+    "packages/loot-core/src/server/accounts/app.ts:830 pollGoCardlessWebToken (HTTP polling loop)",
+    "packages/loot-core/src/server/accounts/app.ts:1149 enableBankingStartAuth",
+    "packages/loot-core/src/server/accounts/app.ts:1567 accountsBankSync",
+    "packages/loot-core/src/server/accounts/app.ts:1768 importTransactions"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "packages/loot-core/src/server/accounts/sync.ts",
+    "packages/loot-core/src/server/accounts/app.ts",
+    "packages/desktop-client/src/hooks",
+    "packages/sync-server/src/app-simplefin"
+   ],
+   "says": "There is no bank-sync provider abstraction on the client side of the server. Each provider adds its own link and status functions, download function, if-branch for dispatch and for starting balance, and UI hook.",
+   "evidence": [
+    "packages/loot-core/src/server/accounts/sync.ts:1286 if/else on account_sync_source to pick a download function",
+    "packages/loot-core/src/server/accounts/sync.ts:1168 a second provider chain computing the starting balance, with differing unit conversions",
+    "packages/loot-core/src/server/accounts/app.ts:241 linkSimpleFinAccount",
+    "packages/loot-core/src/server/accounts/app.ts:330 linkPluggyAiAccount, the same shape again",
+    "packages/desktop-client/src/hooks/useSimpleFinStatus.ts:8 per-provider status hook",
+    "packages/desktop-client/src/hooks/useAkahuStatus.ts:7 near-identical hook"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "hub",
+   "where": [
+    "packages/loot-core/src/server/sync/index.ts"
+   ],
+   "says": "The CRDT apply loop also knows about budgets, preferences, undo, the spreadsheet and specific account-balance cell names, while most features (and db) call back into sync to write. Every new derived view ends up edited into this file.",
+   "evidence": [
+    "packages/loot-core/src/server/sync/index.ts:17 imports triggerBudgetChanges from budget",
+    "packages/loot-core/src/server/sync/index.ts:522 special-cases the budgetType preference",
+    "packages/loot-core/src/server/sync/index.ts:588 triggerBudgetChanges inside message apply",
+    "packages/loot-core/src/server/sync/index.ts:601 hard-coded account balance cell names",
+    "packages/loot-core/src/server/db/index.ts:31 db imports batchMessages/sendMessages from sync"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "packages/loot-core/src/server/db/index.ts"
+   ],
+   "says": "db/index.ts is both the SQLite/CRDT write primitives and the domain repository for categories, payees, accounts, account groups, transactions, schedules and tags, including business rules such as transfer-payee protection and sort-order moves.",
+   "evidence": [
+    "packages/loot-core/src/server/db/index.ts:72 openDatabase",
+    "packages/loot-core/src/server/db/index.ts:219 update() emitting sync messages",
+    "packages/loot-core/src/server/db/index.ts:326 getCategories",
+    "packages/loot-core/src/server/db/index.ts:602 rule: never delete transfer payees",
+    "packages/loot-core/src/server/db/index.ts:627 mergePayees",
+    "packages/loot-core/src/server/db/index.ts:938 moveTransaction reordering logic"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "packages/loot-core/src/server/transactions/transaction-rules.ts",
+    "packages/loot-core/src/server/rules"
+   ],
+   "says": "The rules feature is split between server/rules (engine) and server/transactions/transaction-rules.ts, a 1,500-line file mixing rule storage and indexes, AQL query compilation, payee and category learning, and balance lookups. server/rules/app.ts has to reach into transactions for it.",
+   "evidence": [
+    "packages/loot-core/src/server/transactions/transaction-rules.ts:225 insertRule (storage)",
+    "packages/loot-core/src/server/transactions/transaction-rules.ts:527 conditionsToAQL (used for querying)",
+    "packages/loot-core/src/server/transactions/transaction-rules.ts:1103 updatePayeeRenameRule (learning)",
+    "packages/loot-core/src/server/transactions/transaction-rules.ts:1281 getRunningBalanceBeforeTransaction",
+    "packages/loot-core/src/server/rules/app.ts:7 imports #server/transactions/transaction-rules"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "packages/loot-core/src/server/api.ts"
+   ],
+   "says": "The public API adapter (79 handlers in one file) does more than translate: it runs raw SQL, including bulk category deletes, and reads spreadsheet cells directly, duplicating feature-module knowledge.",
+   "evidence": [
+    "packages/loot-core/src/server/api.ts:435 db.runQuery('DELETE FROM categories WHERE is_income = 0')",
+    "packages/loot-core/src/server/api.ts:503 sheet.get().getCellValue",
+    "packages/loot-core/src/server/api.ts:750 category lookup SQL",
+    "packages/loot-core/src/server/api.ts:816 cleanup_groups SQL"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "packages/desktop-client/src/components/reports/spreadsheets/sankey-spreadsheet.ts",
+    "packages/loot-core/src/server/api.ts"
+   ],
+   "says": "The web UI builds a report on the public API handler 'api/budget-month', so the external API shape is also an internal contract, and the UI has to cast the response.",
+   "evidence": [
+    "packages/desktop-client/src/components/reports/spreadsheets/sankey-spreadsheet.ts:475 send('api/budget-month') cast through unknown",
+    "packages/desktop-client/src/components/reports/spreadsheets/sankey-spreadsheet.ts:558 second call",
+    "packages/loot-core/src/server/api.ts:493 handlers['api/budget-month']"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "packages/loot-core/src/shared",
+    "packages/loot-core/src/platform/server/connection"
+   ],
+   "says": "The layers meant to sit under the server import from it: shared/schedules (used by the web client too) pulls in the rules engine's Condition and a server util, shared/transactions pulls the server logger, and the platform connection imports server mutators and errors.",
+   "evidence": [
+    "packages/loot-core/src/shared/schedules.ts:5 import { Condition } from '#server/rules'",
+    "packages/loot-core/src/shared/schedules.ts:6 import '#server/util/rschedule'",
+    "packages/loot-core/src/shared/transactions.ts:3 import '#platform/server/log'",
+    "packages/loot-core/src/platform/server/connection/index.ts:3 import '#server/errors'",
+    "packages/loot-core/src/platform/server/connection/index.ts:4 import '#server/mutators'",
+    "packages/desktop-client/src/util/schedule-actions.ts:4 web imports shared/schedules"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "packages/loot-core/src/server/budget/base.ts",
+    "packages/loot-core/src/server/budget/actions.ts"
+   ],
+   "says": "Which budget type is active, and therefore which table to use, is answered twice from two sources: in-memory sheet metadata in base.ts and the preferences table in actions.ts. The two are kept in step by a special case in sync.",
+   "evidence": [
+    "packages/loot-core/src/server/budget/base.ts:22 getBudgetType() reads sheet meta",
+    "packages/loot-core/src/server/budget/base.ts:68 picks reflect_budgets/zero_budgets",
+    "packages/loot-core/src/server/budget/actions.ts:49 getBudgetTable() picks the same tables",
+    "packages/loot-core/src/server/budget/actions.ts:53 isTrackingBudget() reads the preferences table",
+    "packages/loot-core/src/server/sync/index.ts:522 budgetType special case"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "packages/desktop-client/src/components/accounts/Account.tsx"
+   ],
+   "says": "The account page is a 2,000-line class component that also implements ledger operations: running rules over selections, building split parents, and unsplitting transactions with direct queries and batch writes. These belong in loot-core or a transactions module.",
+   "evidence": [
+    "packages/desktop-client/src/components/accounts/Account.tsx:327 class AccountInternal extends PureComponent",
+    "packages/desktop-client/src/components/accounts/Account.tsx:834 loops send('rules-run') then batch-updates",
+    "packages/desktop-client/src/components/accounts/Account.tsx:1295 constructs a split parent transaction",
+    "packages/desktop-client/src/components/accounts/Account.tsx:1320 aqlQuery then unsplit logic in the component"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "packages/desktop-client/src/components/mobile/transactions/TransactionEdit.tsx",
+    "packages/desktop-client/src/components/transactions"
+   ],
+   "says": "Transaction editing rules (serialise/deserialise, date validation, splitting, applying rules, saving) are implemented separately for desktop and mobile, with different date and amount handling.",
+   "evidence": [
+    "packages/desktop-client/src/components/mobile/transactions/TransactionEdit.tsx:128 own serializeTransaction",
+    "packages/desktop-client/src/components/mobile/transactions/TransactionEdit.tsx:140 own deserializeTransaction",
+    "packages/desktop-client/src/components/transactions/table/utils.ts:31 desktop serializeTransaction",
+    "packages/desktop-client/src/components/transactions/table/utils.ts:69 desktop deserializeTransaction",
+    "packages/desktop-client/src/components/mobile/transactions/TransactionEdit.tsx:1970 splitTransaction",
+    "packages/desktop-client/src/components/transactions/TransactionList.tsx:267 splitTransaction"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "packages/loot-core/src/server/accounts/title",
+    "packages/sync-server/src/util/title"
+   ],
+   "says": "The payee title-casing module (index, lower-case list, specials list) is copied between loot-core and sync-server; the copies now differ only in typing and formatting, and can drift.",
+   "evidence": [
+    "packages/loot-core/src/server/accounts/title/index.ts:31 export function title",
+    "packages/sync-server/src/util/title/index.ts:31 export function title",
+    "packages/sync-server/src/util/payee-name.ts:3 server copy used for bank payees",
+    "packages/loot-core/src/server/accounts/sync.ts:39 core copy used for import"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "packages/sync-server/src/app-gocardless",
+    "packages/sync-server/src/app-simplefin",
+    "packages/sync-server/src/app-akahu",
+    "packages/sync-server/src/app-pluggyai"
+   ],
+   "says": "The other bank providers import generic helpers (error handling, amount conversion) from inside the GoCardless app, so one provider is also the shared library for the rest.",
+   "evidence": [
+    "packages/sync-server/src/app-simplefin/app-simplefin.ts:6 imports #app-gocardless/util/handle-error",
+    "packages/sync-server/src/app-simplefin/app-simplefin.ts:7 imports amountToInteger from #app-gocardless/utils",
+    "packages/sync-server/src/app-akahu/app-akahu.ts:11 same error helper",
+    "packages/sync-server/src/app-pluggyai/app-pluggyai.ts:4 same error helper"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "packages/sync-server/src/account-db.js",
+    "packages/sync-server/src/accounts",
+    "packages/sync-server/src/services/user-service.ts"
+   ],
+   "says": "account-db.js and accounts/{openid,password} import each other, and SQL for users, sessions and auth is spread over account-db, the accounts folder and user-service, so there is no single owner of the account database.",
+   "evidence": [
+    "packages/sync-server/src/account-db.js:3 imports ./accounts/openid",
+    "packages/sync-server/src/account-db.js:11 imports ./accounts/password",
+    "packages/sync-server/src/accounts/openid.ts:6 imports #account-db",
+    "packages/sync-server/src/accounts/password.ts:5 imports #account-db",
+    "packages/sync-server/src/services/user-service.ts:9 more users SQL",
+    "packages/sync-server/src/account-db.js:110 users SQL inside bootstrap"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "packages/desktop-client/src/ -> packages/loot-core/src/server",
+   "why": "The UI names server modules almost only in `import type`; runtime calls go through send() over the platform connection. The one value import found is the small pure custom-sync-mapping helper."
+  },
+  {
+   "where": "packages/loot-core/src/types/handlers.ts",
+   "why": "types imports every server app, which looks inverted, but these are type-only imports assembling the typed RPC contract."
+  },
+  {
+   "where": "packages/loot-core/src/server/db/index.ts -> packages/loot-core/src/server/sync",
+   "why": "Writes going through sync messages is the local-first design: every mutation must become a CRDT message. The problem is what else sits in those files, not this edge."
+  },
+  {
+   "where": "packages/loot-core/src/platform/*/index.electron.ts, index.api.ts and similar variants",
+   "why": "Parallel files are build-time platform implementations selected by package exports (documented in AGENTS.md), not accidental copies."
+  },
+  {
+   "where": "packages/sync-server/src/app-gocardless/banks and packages/sync-server/src/app-enablebanking/banks",
+   "why": "Many similar small files are one adapter per bank behind an interface and factory. The two interfaces differ because the upstream payloads differ."
+  },
+  {
+   "where": "packages/desktop-client/src/components/mobile/budget vs packages/desktop-client/src/components/budget",
+   "why": "Separate view trees for touch and desktop layouts are reasonable and share the budget mutations. Only duplicated editing logic is worth pulling out."
+  },
+  {
+   "where": "packages/desktop-client/src/components/reports/reports/monte-carlo/monteCarloSimulation.ts",
+   "why": "At 3,500 lines it is large, but it is pure computation kept apart from its React views."
+  }
+ ]
+}

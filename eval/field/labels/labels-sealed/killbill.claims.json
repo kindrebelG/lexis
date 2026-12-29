@@ -1,0 +1,265 @@
+[
+ {
+  "id": 0,
+  "kind": "many-concerns",
+  "subject": "util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillAuth0Realm.java",
+  "says": "608 lines, used by at least 2 files: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 83,
+    "path": "util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillAuth0Realm.java",
+    "text": "business: `KillBillAuth0Realm`, `mapper`, `getShiroAuth0Audience`, `requireAudience`, `getShiroAuth0Issuer` and 23 more"
+   },
+   {
+    "line": 113,
+    "path": "util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillAuth0Realm.java",
+    "text": "storage: `CACHE_MAXIMUM_SIZE`, `CACHE_TIMEOUT_MINUTES`, `authorizationCache`, `cache`, `getAuthorizationCache` and 3 more"
+   },
+   {
+    "line": 97,
+    "path": "util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillAuth0Realm.java",
+    "text": "security: `jwtParser`, `jwtParserBuilder`, `doGetAuthorizationInfo`, `simpleAuthorizationInfo`, `getBearerToken` and 18 more"
+   },
+   {
+    "line": 96,
+    "path": "util/src/main/java/org/killbill/billing/util/security/shiro/realm/KillBillAuth0Realm.java",
+    "text": "the network: `httpClient`, `header`, `apache`, `getShiroAuth0ClientId`, `getShiroAuth0ClientSecret` and 9 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 1,
+  "kind": "hub",
+  "subject": "payment/src/main/java/org/killbill/billing/payment/core/",
+  "says": "goes both ways with 5 directories beside it: 32 links in, 93 out",
+  "exhibits": [
+   {
+    "line": 33,
+    "path": "payment/src/main/java/org/killbill/billing/payment/core/PaymentExecutors.java",
+    "text": "`PaymentExecutors` is taken by 3 of them"
+   },
+   {
+    "line": 36,
+    "path": "payment/src/main/java/org/killbill/billing/payment/core/sm/PaymentStateMachineHelper.java",
+    "text": "`PaymentStateMachineHelper` is taken by 3 of them"
+   },
+   {
+    "line": 71,
+    "path": "payment/src/main/java/org/killbill/billing/payment/core/PluginControlPaymentProcessor.java",
+    "text": "`PluginControlPaymentProcessor` is taken by 3 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "payment/src/main/java/org/killbill/billing/payment/dispatcher/ reaches at least `getPluginExecutorService` through `paymentexecutors`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `PaymentExecutors`, and have payment/src/main/java/org/killbill/billing/payment/core/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 2,
+  "kind": "hub",
+  "subject": "util/src/main/java/org/killbill/billing/util/dao/",
+  "says": "goes both ways with 4 directories beside it: 25 links in, 15 out",
+  "exhibits": [
+   {
+    "line": 30,
+    "path": "util/src/main/java/org/killbill/billing/util/dao/NonEntityDao.java",
+    "text": "`NonEntityDao` is taken by 4 of them"
+   },
+   {
+    "line": 27,
+    "path": "util/src/main/java/org/killbill/billing/util/dao/EntityAudit.java",
+    "text": "`EntityAudit` is taken by 2 of them"
+   },
+   {
+    "line": 29,
+    "path": "util/src/main/java/org/killbill/billing/util/dao/EntityHistoryModelDao.java",
+    "text": "`EntityHistoryModelDao` is taken by 2 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "util/src/main/java/org/killbill/billing/util/entity/ reaches at least `retrieveRecordIdFromObject` through `nonentitydao`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "util/src/main/java/org/killbill/billing/util/cache/ reaches at least `retrieveAccountRecordIdFromObjectInTransaction`, `retrieveIdFromObjectInTransaction`, `retrieveRecordIdFromObjectInTransaction`, `retrieveTenantRecordIdFromObjectInTransaction` through `nonentitydao`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "util/src/main/java/org/killbill/billing/util/callcontext/ reaches at least `retrieveAccountRecordIdFromObject`, `retrieveIdFromObject`, `retrieveRecordIdFromObject`, `retrieveTenantRecordIdFromObject` through `nonentitydao`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `NonEntityDao`, and have util/src/main/java/org/killbill/billing/util/dao/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "jaxrs/src/main/java/org/killbill/billing/jaxrs/json/",
+  "says": "is used by jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/ (94 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 36,
+    "path": "jaxrs/src/main/java/org/killbill/billing/jaxrs/json/AccountTimelineJson.java",
+    "text": "uses `JaxRsResourceBase` of jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/JaxRsResourceBase.java"
+   }
+  ],
+  "action": "Hand these to jaxrs/src/main/java/org/killbill/billing/jaxrs/json/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "jaxrs/src/main/java/org/killbill/billing/jaxrs/util/",
+  "says": "is used by jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/ (48 links), but reaches back into it in 3 places",
+  "exhibits": [
+   {
+    "line": 27,
+    "path": "jaxrs/src/main/java/org/killbill/billing/jaxrs/util/Context.java",
+    "text": "uses `JaxrsResource` of jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/JaxrsResource.java"
+   },
+   {
+    "line": 34,
+    "path": "jaxrs/src/main/java/org/killbill/billing/jaxrs/util/JaxrsUriBuilder.java",
+    "text": "uses `JaxRsResourceBase` of jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/JaxRsResourceBase.java"
+   },
+   {
+    "line": 35,
+    "path": "jaxrs/src/main/java/org/killbill/billing/jaxrs/util/JaxrsUriBuilder.java",
+    "text": "uses `JaxrsResource` of jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/JaxrsResource.java"
+   }
+  ],
+  "action": "Hand these to jaxrs/src/main/java/org/killbill/billing/jaxrs/util/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "util/src/main/java/org/killbill/billing/util/config/",
+  "says": "is used by util/src/main/java/org/killbill/billing/util/glue/ (26 links), but reaches back into it in 2 places",
+  "exhibits": [
+   {
+    "line": 28,
+    "path": "util/src/main/java/org/killbill/billing/util/config/DefaultConfigKillbillService.java",
+    "text": "uses `CacheModule` of util/src/main/java/org/killbill/billing/util/glue/CacheModule.java"
+   },
+   {
+    "line": 29,
+    "path": "util/src/main/java/org/killbill/billing/util/config/DefaultConfigKillbillService.java",
+    "text": "uses `ConfigModule` of util/src/main/java/org/killbill/billing/util/glue/ConfigModule.java"
+   }
+  ],
+  "action": "Hand these to util/src/main/java/org/killbill/billing/util/config/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "util/src/main/java/org/killbill/billing/util/entity/",
+  "says": "is used by util/src/main/java/org/killbill/billing/util/customfield/ (11 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 27,
+    "path": "util/src/main/java/org/killbill/billing/util/entity/dao/DefaultPaginationHelper.java",
+    "text": "uses `ShouldntHappenException` of util/src/main/java/org/killbill/billing/util/customfield/ShouldntHappenException.java"
+   }
+  ],
+  "action": "Move util/src/main/java/org/killbill/billing/util/customfield/ShouldntHappenException.java out of util/src/main/java/org/killbill/billing/util/customfield/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "subscription/src/main/java/org/killbill/billing/subscription/events/",
+  "says": "is used by subscription/src/main/java/org/killbill/billing/subscription/api/ (18 links), but reaches back into it in 2 places",
+  "exhibits": [
+   {
+    "line": 21,
+    "path": "subscription/src/main/java/org/killbill/billing/subscription/events/bcd/BCDEventData.java",
+    "text": "uses `DefaultSubscriptionBase` of subscription/src/main/java/org/killbill/billing/subscription/api/user/DefaultSubscriptionBase.java"
+   },
+   {
+    "line": 21,
+    "path": "subscription/src/main/java/org/killbill/billing/subscription/events/quantity/QuantityEventData.java",
+    "text": "uses `DefaultSubscriptionBase` of subscription/src/main/java/org/killbill/billing/subscription/api/user/DefaultSubscriptionBase.java"
+   }
+  ],
+  "action": "Hand these to subscription/src/main/java/org/killbill/billing/subscription/events/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "invoice/src/main/java/org/killbill/billing/invoice/model/",
+  "says": "is used by invoice/src/main/java/org/killbill/billing/invoice/generator/ (6 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 24,
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/model/RecurringInvoiceItemDataWithNextBillingCycleDate.java",
+    "text": "uses `BillingIntervalDetail` of invoice/src/main/java/org/killbill/billing/invoice/generator/BillingIntervalDetail.java"
+   }
+  ],
+  "action": "Hand these to invoice/src/main/java/org/killbill/billing/invoice/model/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 10,
+  "kind": "entangled",
+  "subject": "util/src/main/java/org/killbill/billing/util/cache/ and util/src/main/java/org/killbill/billing/util/config/",
+  "says": "use each other: 4 links from util/src/main/java/org/killbill/billing/util/cache/ to util/src/main/java/org/killbill/billing/util/config/, 4 back",
+  "exhibits": [
+   {
+    "line": 27,
+    "path": "util/src/main/java/org/killbill/billing/util/config/tenant/CacheConfig.java",
+    "text": "uses `CacheType` of util/src/main/java/org/killbill/billing/util/cache/Cachable.java"
+   },
+   {
+    "line": 28,
+    "path": "util/src/main/java/org/killbill/billing/util/config/tenant/CacheConfig.java",
+    "text": "uses `CacheController` of util/src/main/java/org/killbill/billing/util/cache/CacheController.java"
+   },
+   {
+    "line": 29,
+    "path": "util/src/main/java/org/killbill/billing/util/config/tenant/CacheConfig.java",
+    "text": "uses `CacheControllerDispatcher` of util/src/main/java/org/killbill/billing/util/cache/CacheControllerDispatcher.java"
+   }
+  ],
+  "action": "util/src/main/java/org/killbill/billing/util/config/ takes only `CacheController`, `CacheControllerDispatcher`, `CacheLoaderArgument`, `CacheType` from util/src/main/java/org/killbill/billing/util/cache/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 11,
+  "kind": "written-twice",
+  "subject": "DefaultDuration",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 42,
+    "path": "catalog/src/main/java/org/killbill/billing/catalog/DefaultDuration.java",
+    "text": "`CAT_UNDEFINED_DURATION`, `CatalogApiException`, `CatalogSafetyInitializer`, `ClassNotFoundException`, `DAYS`, `DEFAULT_NON_REQUIRED_INTEGER_FIELD_VALUE` and 65 more"
+   },
+   {
+    "line": 39,
+    "path": "overdue/src/main/java/org/killbill/billing/overdue/config/DefaultDuration.java",
+    "text": "has also `DefaultOverdueConfig`, `StringBuilder`, `append`, `getClass` and 2 more, lacks `CAT_UNDEFINED_DURATION`, `CatalogApiException`, `CatalogSafetyInitializer`, `DEFAULT_NON_REQUIRED_INTEGER_FIELD_VALUE` and 7 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 12,
+  "kind": "written-twice",
+  "subject": "DefaultRolledUpUnit",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 24,
+    "path": "invoice/src/main/java/org/killbill/billing/invoice/usage/DefaultRolledUpUnit.java",
+    "text": "`BigDecimal`, `DefaultRolledUpUnit`, `RolledUpUnit`, `amount`, `getAmount`, `getUnitType` and 2 more"
+   },
+   {
+    "line": 24,
+    "path": "usage/src/main/java/org/killbill/billing/usage/api/user/DefaultRolledUpUnit.java",
+    "text": "lacks `toString`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ }
+]

@@ -1,0 +1,20 @@
+pages: The page tree: creating, moving, copying, aliasing, routing and choosing pages.
+revisions-and-publishing: Drafts, revisions, scheduled publishing, locking, preview, autosave and concurrent editing.
+moderation-workflows: Multi-task approval workflows, task states and their email notifications.
+commenting: Inline comments and replies on content being edited.
+audit-history: The log of actions on content and the history views over it.
+structured-content: StreamField block definitions and rich text, with their editors.
+images: Image library, renditions, focal points and serving.
+documents: Document library, choosers and protected downloads.
+snippets: Registering arbitrary models as editable, reusable content.
+collections-and-privacy: Collections for organising media, and view restrictions on pages and collections.
+users-and-access: Admin users, groups and their permissions, sign-in, account preferences and API tokens.
+search: The indexing and query backends, plus editor-curated promoted results.
+embeds: oEmbed and provider-based embedding of external media.
+sites-and-settings: Multi-site configuration and editor-managed settings.
+localisation-and-translation: Locales, translatable content and copying for translation.
+redirects: Managed, imported and automatic URL redirects.
+form-builder: Editor-built forms and their submissions.
+content-delivery-api: Public and authenticated REST APIs over content (v2 and v3).
+caching-and-sitemaps: Purging CDN and proxy caches on publish, and sitemaps.
+reports-and-dashboard: The admin dashboard panels and site-wide reports.

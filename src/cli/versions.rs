@@ -1,0 +1,146 @@
+//! What a version on the command line stands for: a directory, or anything git
+//! knows by name. Nothing is checked out.
+
+use super::model::LANGUAGES;
+use super::wiring::confined;
+use anyhow::Result;
+use lexis::adapters::checkout::{is_rest, Checkout};
+use lexis::adapters::git::{self, Snapshot};
+use lexis::core::leftovers::Text;
+use lexis::ports::SourceRepository;
+use lexis_model::Model;
+use lexis_tree::Files;
+use rayon::prelude::*;
+use std::path::{Path, PathBuf};
+
+#[derive(Clone)]
+pub enum Version {
+    /// As the files are now, committed or not.
+    Directory(PathBuf),
+    Commit(PathBuf, String),
+}
+
+impl Version {
+    /// `name` is a directory if there is one of that name, seen from here.
+    pub fn named(repo: &Path, name: &str) -> Result<Version> {
+        let at = Path::new(name);
+        if at.is_dir() {
+            return Ok(Version::Directory(at.into()));
+        }
+        Ok(Version::Commit(repo.into(), git::commit(repo, name)?))
+    }
+
+    /// The versions before and after a change, from what was typed: nothing, a
+    /// branch, `main..mine`, or two names or directories.
+    pub fn pair(repo: &Path, before: Option<&str>, after: Option<&str>) -> Result<(Version, Version)> {
+        // `main..mine` is how git writes it.
+        let (before, after) = match before.filter(|b| after.is_none() && !Path::new(b).is_dir()).and_then(|b| b.split_once("..")) {
+            Some((b, a)) => (Some(b), Some(a.trim_start_matches('.')).filter(|a| !a.is_empty())),
+            None => (before, after),
+        };
+        let here = || git::top(repo);
+        let named = |name: &str| if Path::new(name).is_dir() { Ok(Version::Directory(name.into())) } else { Version::named(&here()?, name) };
+        let new = after.map_or_else(|| Ok(Version::Directory(here()?)), named)?;
+        let old = match named(before.unwrap_or("HEAD"))? {
+            commit @ Version::Commit(..) => commit.parted(&here()?, &new)?,
+            directory => directory,
+        };
+        Ok((old, new))
+    }
+
+    /// The commit it is, or was made on top of.
+    pub fn commit(&self) -> Result<String> {
+        match self {
+            Version::Directory(at) => git::commit(at, "HEAD"),
+            Version::Commit(_, c) => Ok(c.clone()),
+        }
+    }
+
+    /// Where this and another parted.
+    pub fn parted(&self, repo: &Path, from: &Version) -> Result<Version> {
+        Ok(Version::Commit(repo.into(), git::parted(repo, &self.commit()?, &from.commit()?)?))
+    }
+
+    pub fn source(&self, tests: bool) -> Result<Box<dyn SourceRepository>> {
+        Ok(match self {
+            Version::Directory(at) => Box::new(confined(at, tests)),
+            Version::Commit(repo, c) => Box::new(Snapshot::read(repo, c, tests)?),
+        })
+    }
+
+    /// The text of the code, and of queries, settings and documents.
+    pub fn texts(&self, tests: bool) -> Result<(Vec<Text>, Vec<Text>)> {
+        Ok(match self {
+            Version::Directory(at) => {
+                let (files, sources) = Checkout::open(at, tests);
+                (texts(&files, &code(&sources)), texts(&files, &files.rest()))
+            }
+            Version::Commit(repo, c) => {
+                let files = Snapshot::read(repo, c, tests)?;
+                (texts(&files, &code(&files.sources())), texts(&files, &files.rest()))
+            }
+        })
+    }
+
+    /// Is this file there, whether it is read or not?
+    pub fn has(&self, path: &str) -> bool {
+        match self {
+            Version::Directory(at) => at.join(path).exists(),
+            // Of a commit everything is read.
+            Version::Commit(..) => false,
+        }
+    }
+
+    pub fn model(&self, tests: bool) -> Result<Model> {
+        Ok(match self {
+            Version::Directory(at) => {
+                let (files, sources) = Checkout::open(at, tests);
+                Model::read(sources, &files, LANGUAGES)
+            }
+            Version::Commit(repo, c) => {
+                let files = Snapshot::read(repo, c, tests)?;
+                Model::read(files.sources(), &files, LANGUAGES)
+            }
+        })
+    }
+
+    pub fn read(&self, tests: bool) -> Result<Read> {
+        Ok(match self {
+            Version::Directory(at) => {
+                let (files, sources) = Checkout::open(at, tests);
+                let rest = files.rest();
+                Read::of(files, sources, rest)
+            }
+            Version::Commit(repo, c) => {
+                let files = Snapshot::read(repo, c, tests)?;
+                let (sources, rest) = (files.sources(), files.rest());
+                Read::of(files, sources, rest)
+            }
+        })
+    }
+}
+
+/// Queries are read as code for their words; here they are not.
+fn code(sources: &[String]) -> Vec<String> {
+    sources.iter().filter(|p| !is_rest(p)).cloned().collect()
+}
+
+fn texts(files: &dyn Files, paths: &[String]) -> Vec<Text> {
+    paths.par_iter().filter_map(|p| Some((p.clone(), files.read(p)?))).collect()
+}
+
+/// A version, read.
+pub struct Read {
+    pub files: Box<dyn Files + Send>,
+    pub model: Model,
+    /// The text of the code, and of queries, settings and documents.
+    pub code: Vec<Text>,
+    pub rest: Vec<Text>,
+}
+
+impl Read {
+    fn of(files: impl Files + Send + 'static, sources: Vec<String>, rest: Vec<String>) -> Read {
+        let (code, rest) = (texts(&files, &code(&sources)), texts(&files, &rest));
+        Read { model: Model::read(sources, &files, LANGUAGES), code, rest, files: Box::new(files) }
+    }
+}

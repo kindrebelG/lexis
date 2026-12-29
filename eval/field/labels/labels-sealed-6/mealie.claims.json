@@ -1,0 +1,198 @@
+[
+ {
+  "id": 0,
+  "kind": "against-the-grain",
+  "subject": "frontend/app/lib/",
+  "says": "is used by frontend/app/composables/ (66 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "frontend/app/lib/validators/inputs.ts",
+    "text": "uses `useGlobalI18n` of frontend/app/composables/use-global-i18n.ts"
+   }
+  ],
+  "action": "Move frontend/app/composables/use-global-i18n.ts out of frontend/app/composables/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 1,
+  "kind": "against-the-grain",
+  "subject": "mealie/db/",
+  "says": "is used by mealie/repos/ (53 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 16,
+    "path": "mealie/db/init_db.py",
+    "text": "uses `get_repositories` of mealie/repos/all_repositories.py"
+   },
+   {
+    "line": 17,
+    "path": "mealie/db/init_db.py",
+    "text": "uses `AllRepositories` of mealie/repos/repository_factory.py"
+   },
+   {
+    "line": 18,
+    "path": "mealie/db/init_db.py",
+    "text": "uses `default_user_init`, `init_users` of mealie/repos/seed/init_users.py"
+   }
+  ],
+  "action": "Hand these to mealie/db/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "mealie/db/",
+  "says": "is used by mealie/schema/ (30 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 19,
+    "path": "mealie/db/init_db.py",
+    "text": "uses `HouseholdCreate`, `HouseholdOut` of mealie/schema/household/household.py"
+   },
+   {
+    "line": 20,
+    "path": "mealie/db/init_db.py",
+    "text": "uses `GroupBase`, `GroupOut` of mealie/schema/user/user.py"
+   }
+  ],
+  "action": "Hand these to mealie/db/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 3,
+  "kind": "hub",
+  "subject": "mealie/core/",
+  "says": "goes both ways with 5 directories beside it: 75 links in, 23 out",
+  "exhibits": [
+   {
+    "line": 42,
+    "path": "mealie/core/config.py",
+    "text": "`get_app_settings` is taken by 5 of them"
+   },
+   {
+    "line": 9,
+    "path": "mealie/core/root_logger.py",
+    "text": "`get_logger` is taken by 5 of them"
+   },
+   {
+    "line": 1,
+    "path": "mealie/core/root_logger.py",
+    "text": "`root_logger` is taken by 5 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "mealie/services/ reaches at least `cache_clear` through `get_app_settings`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `get_app_settings`, and have mealie/core/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 4,
+  "kind": "hub",
+  "subject": "mealie/services/",
+  "says": "goes both ways with 4 directories beside it: 79 links in, 211 out",
+  "exhibits": [
+   {
+    "line": 166,
+    "path": "mealie/services/query_filter/builder.py",
+    "text": "`QueryFilterBuilder` is taken by 3 of them"
+   },
+   {
+    "line": 18,
+    "path": "mealie/services/group_services/group_service.py",
+    "text": "`GroupService` is taken by 2 of them"
+   },
+   {
+    "line": 16,
+    "path": "mealie/services/household_services/household_service.py",
+    "text": "`HouseholdService` is taken by 2 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "mealie/routes/ reaches at least `combine_filters` through `queryfilterbuilder`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "mealie/repos/ reaches at least `combine_filters`, `get_order_attr` through `queryfilterbuilder`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `QueryFilterBuilder`, and have mealie/services/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 5,
+  "kind": "written-twice",
+  "subject": "GroupMealPlanRules",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 108,
+    "path": "mealie/alembic/versions/2024-10-08-21.17.31_86054b40fd06_added_query_filter_string_to_cookbook_.py",
+    "text": "`Category`, `GUID`, `Household`, `Mapped`, `SqlAlchemyBase`, `String` and 20 more"
+   },
+   {
+    "line": 30,
+    "path": "mealie/db/models/household/mealplan.py",
+    "text": "has also `BaseMixins`, `FilterableColumn`, `ForeignKey`, `_` and 6 more, lacks `guid`, `sa`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 6,
+  "kind": "written-twice",
+  "subject": "RecipeModel",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 29,
+    "path": "mealie/alembic/versions/2023-02-14-20.45.41_5ab195a474eb_add_normalized_search_properties.py",
+    "text": "`GUID`, `Mapped`, `SqlAlchemyBase`, `String`, `__tablename__`, `default` and 11 more"
+   },
+   {
+    "line": 30,
+    "path": "mealie/alembic/versions/2025-02-09-15.31.00_7cf3054cbbcc_remove_instructions_index.py",
+    "text": "has also `classmethod`, `normalized_fields`, `orm`, lacks `description`, `name`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 7,
+  "kind": "written-twice",
+  "subject": "Household",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 41,
+    "path": "mealie/alembic/versions/2024-11-20-17.30.41_b9e516e2d3b3_add_household_to_recipe_last_made_.py",
+    "text": "`ForeignKey`, `GUID`, `Mapped`, `SqlAlchemyBase`, `__tablename__`, `default` and 9 more"
+   },
+   {
+    "line": 42,
+    "path": "mealie/alembic/versions/2024-10-08-21.17.31_86054b40fd06_added_query_filter_string_to_cookbook_.py",
+    "text": "has also `guid`, lacks `ForeignKey`, `group_id`, `index`, `nullable` and 1 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 8,
+  "kind": "written-twice",
+  "subject": "ShoppingList",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 30,
+    "path": "mealie/alembic/versions/2023-02-21-22.03.19_b04a08da2108_added_shopping_list_label_settings.py",
+    "text": "`ForeignKey`, `GUID`, `Mapped`, `SqlAlchemyBase`, `__tablename__`, `default` and 9 more"
+   },
+   {
+    "line": 35,
+    "path": "mealie/alembic/versions/2023-10-04-14.29.26_dded3119c1fe_added_unique_constraints.py",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ }
+]

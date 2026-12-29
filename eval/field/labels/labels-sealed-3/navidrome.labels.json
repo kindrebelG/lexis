@@ -1,0 +1,37 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "core/artwork/worker.go:21 and four other core files import server/events, although the SimilarSongs exhibit (core/external/provider.go:37) is core's own method, not the responses type."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "utils/files.go:16 only calls the leaf helper id.NewRandom for a temp file name."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "core/metrics/insights.go:419-420 reaches into plugins.GetManager under a TODO about import/inject cycles."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "log/formatters.go:53 only uses the generic leaf helper slice.Map."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "Small consumer-side httpDoer interfaces (adapters/deezer/client.go:37) are idiomatic Go."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "server/events/events.go:51 and subsonic/responses/responses.go:505 are separate wire DTOs for different protocols, different by design."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "model/user.go:10 is the domain entity and responses.go:379 the Subsonic protocol DTO, an intended separation."
+ }
+]

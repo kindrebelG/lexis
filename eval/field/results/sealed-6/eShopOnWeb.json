@@ -1,0 +1,1148 @@
+{
+  "areas": [
+    {
+      "across": [
+        [
+          "src/PublicApi/CatalogItemEndpoints",
+          16
+        ],
+        [
+          "src/BlazorShared/Models",
+          6
+        ],
+        [
+          "src/ApplicationCore/Specifications",
+          5
+        ],
+        [
+          "src/Infrastructure/Data/Config",
+          3
+        ],
+        [
+          "src/ApplicationCore/Entities/OrderAggregate",
+          2
+        ],
+        [
+          "src/BlazorAdmin/Services",
+          2
+        ],
+        [
+          "src/Web/ViewModels",
+          2
+        ],
+        [
+          "src/ApplicationCore/Entities",
+          1
+        ],
+        [
+          "src/ApplicationCore/Entities/BasketAggregate",
+          1
+        ],
+        [
+          "src/BlazorAdmin/Pages/CatalogItemPage",
+          1
+        ],
+        [
+          "src/BlazorShared/Interfaces",
+          1
+        ],
+        [
+          "src/Infrastructure/Data",
+          1
+        ],
+        [
+          "src/Web/Interfaces",
+          1
+        ],
+        [
+          "src/Web/Pages/Admin",
+          1
+        ],
+        [
+          "src/Web/Pages/Basket",
+          1
+        ],
+        [
+          "src/Web/Services",
+          1
+        ]
+      ],
+      "files": [
+        "src/ApplicationCore/Entities/BasketAggregate/BasketItem.cs",
+        "src/ApplicationCore/Entities/CatalogItem.cs",
+        "src/ApplicationCore/Entities/OrderAggregate/CatalogItemOrdered.cs",
+        "src/ApplicationCore/Entities/OrderAggregate/OrderItem.cs",
+        "src/ApplicationCore/Specifications/BasketWithItemsSpecification.cs",
+        "src/ApplicationCore/Specifications/CatalogItemNameSpecification.cs",
+        "src/ApplicationCore/Specifications/CatalogItemsSpecification.cs",
+        "src/ApplicationCore/Specifications/CustomerOrdersWithItemsSpecification.cs",
+        "src/ApplicationCore/Specifications/OrderWithItemsByIdSpec.cs",
+        "src/BlazorAdmin/Pages/CatalogItemPage/List.razor.cs",
+        "src/BlazorAdmin/Services/CachedCatalogItemServiceDecorator.cs",
+        "src/BlazorAdmin/Services/CatalogItemService.cs",
+        "src/BlazorShared/Interfaces/ICatalogItemService.cs",
+        "src/BlazorShared/Models/CatalogItem.cs",
+        "src/BlazorShared/Models/CreateCatalogItemRequest.cs",
+        "src/BlazorShared/Models/CreateCatalogItemResponse.cs",
+        "src/BlazorShared/Models/DeleteCatalogItemResponse.cs",
+        "src/BlazorShared/Models/EditCatalogItemResponse.cs",
+        "src/BlazorShared/Models/PagedCatalogItemResponse.cs",
+        "src/Infrastructure/Data/Config/BasketItemConfiguration.cs",
+        "src/Infrastructure/Data/Config/CatalogItemConfiguration.cs",
+        "src/Infrastructure/Data/Config/OrderItemConfiguration.cs",
+        "src/Infrastructure/Data/FileItem.cs",
+        "src/PublicApi/CatalogItemEndpoints/CatalogItemDto.cs",
+        "src/PublicApi/CatalogItemEndpoints/CatalogItemGetByIdEndpoint.GetByIdCatalogItemRequest.cs",
+        "src/PublicApi/CatalogItemEndpoints/CatalogItemGetByIdEndpoint.GetByIdCatalogItemResponse.cs",
+        "src/PublicApi/CatalogItemEndpoints/CatalogItemGetByIdEndpoint.cs",
+        "src/PublicApi/CatalogItemEndpoints/CatalogItemListPagedEndpoint.ListPagedCatalogItemRequest.cs",
+        "src/PublicApi/CatalogItemEndpoints/CatalogItemListPagedEndpoint.ListPagedCatalogItemResponse.cs",
+        "src/PublicApi/CatalogItemEndpoints/CatalogItemListPagedEndpoint.cs",
+        "src/PublicApi/CatalogItemEndpoints/CreateCatalogItemEndpoint.CreateCatalogItemRequest.cs",
+        "src/PublicApi/CatalogItemEndpoints/CreateCatalogItemEndpoint.CreateCatalogItemResponse.cs",
+        "src/PublicApi/CatalogItemEndpoints/CreateCatalogItemEndpoint.cs",
+        "src/PublicApi/CatalogItemEndpoints/DeleteCatalogItemEndpoint.DeleteCatalogItemRequest.cs",
+        "src/PublicApi/CatalogItemEndpoints/DeleteCatalogItemEndpoint.DeleteCatalogItemResponse.cs",
+        "src/PublicApi/CatalogItemEndpoints/DeleteCatalogItemEndpoint.cs",
+        "src/PublicApi/CatalogItemEndpoints/UpdateCatalogItemEndpoint.UpdateCatalogItemRequest.cs",
+        "src/PublicApi/CatalogItemEndpoints/UpdateCatalogItemEndpoint.UpdateCatalogItemResponse.cs",
+        "src/PublicApi/CatalogItemEndpoints/UpdateCatalogItemEndpoint.cs",
+        "src/Web/Interfaces/ICatalogItemViewModelService.cs",
+        "src/Web/Pages/Admin/EditCatalogItem.cshtml.cs",
+        "src/Web/Pages/Basket/BasketItemViewModel.cs",
+        "src/Web/Services/CatalogItemViewModelService.cs",
+        "src/Web/ViewModels/CatalogItemViewModel.cs",
+        "src/Web/ViewModels/OrderItemViewModel.cs"
+      ],
+      "name": "item"
+    },
+    {
+      "across": [
+        [
+          "src/ApplicationCore/Interfaces",
+          10
+        ],
+        [
+          "src/ApplicationCore/Entities",
+          3
+        ],
+        [
+          "src/ApplicationCore/Exceptions",
+          3
+        ],
+        [
+          "src/ApplicationCore/Services",
+          3
+        ],
+        [
+          "src/ApplicationCore/Specifications",
+          3
+        ],
+        [
+          "src/ApplicationCore/Entities/BuyerAggregate",
+          2
+        ],
+        [
+          "src/ApplicationCore/Entities/OrderAggregate",
+          2
+        ],
+        [
+          "src/ApplicationCore/Extensions",
+          2
+        ],
+        [
+          "src/ApplicationCore",
+          1
+        ],
+        [
+          "src/ApplicationCore/Constants",
+          1
+        ],
+        [
+          "src/ApplicationCore/Entities/BasketAggregate",
+          1
+        ],
+        [
+          "src/Infrastructure/Identity",
+          1
+        ]
+      ],
+      "files": [
+        "src/ApplicationCore/CatalogSettings.cs",
+        "src/ApplicationCore/Constants/AuthorizationConstants.cs",
+        "src/ApplicationCore/Entities/BaseEntity.cs",
+        "src/ApplicationCore/Entities/BasketAggregate/Basket.cs",
+        "src/ApplicationCore/Entities/BuyerAggregate/Buyer.cs",
+        "src/ApplicationCore/Entities/BuyerAggregate/PaymentMethod.cs",
+        "src/ApplicationCore/Entities/CatalogBrand.cs",
+        "src/ApplicationCore/Entities/CatalogType.cs",
+        "src/ApplicationCore/Entities/OrderAggregate/Address.cs",
+        "src/ApplicationCore/Entities/OrderAggregate/Order.cs",
+        "src/ApplicationCore/Exceptions/BasketNotFoundException.cs",
+        "src/ApplicationCore/Exceptions/DuplicateException.cs",
+        "src/ApplicationCore/Exceptions/EmptyBasketOnCheckoutException.cs",
+        "src/ApplicationCore/Extensions/GuardExtensions.cs",
+        "src/ApplicationCore/Extensions/JsonExtensions.cs",
+        "src/ApplicationCore/Interfaces/IAggregateRoot.cs",
+        "src/ApplicationCore/Interfaces/IAppLogger.cs",
+        "src/ApplicationCore/Interfaces/IBasketQueryService.cs",
+        "src/ApplicationCore/Interfaces/IBasketService.cs",
+        "src/ApplicationCore/Interfaces/IEmailSender.cs",
+        "src/ApplicationCore/Interfaces/IOrderService.cs",
+        "src/ApplicationCore/Interfaces/IReadRepository.cs",
+        "src/ApplicationCore/Interfaces/IRepository.cs",
+        "src/ApplicationCore/Interfaces/ITokenClaimsService.cs",
+        "src/ApplicationCore/Interfaces/IUriComposer.cs",
+        "src/ApplicationCore/Services/BasketService.cs",
+        "src/ApplicationCore/Services/OrderService.cs",
+        "src/ApplicationCore/Services/UriComposer.cs",
+        "src/ApplicationCore/Specifications/CatalogFilterPaginatedSpecification.cs",
+        "src/ApplicationCore/Specifications/CatalogFilterSpecification.cs",
+        "src/ApplicationCore/Specifications/CustomerOrdersSpecification.cs",
+        "src/Infrastructure/Identity/ApplicationUser.cs"
+      ],
+      "name": "application"
+    },
+    {
+      "across": [
+        [
+          "src/Web/Pages/Basket",
+          4
+        ],
+        [
+          "src/Infrastructure/Data/Config",
+          1
+        ],
+        [
+          "src/Infrastructure/Data/Queries",
+          1
+        ],
+        [
+          "src/Web/Interfaces",
+          1
+        ],
+        [
+          "src/Web/Pages/Shared/Components/BasketComponent",
+          1
+        ],
+        [
+          "src/Web/Services",
+          1
+        ],
+        [
+          "src/Web/ViewModels",
+          1
+        ]
+      ],
+      "files": [
+        "src/Infrastructure/Data/Config/BasketConfiguration.cs",
+        "src/Infrastructure/Data/Queries/BasketQueryService.cs",
+        "src/Web/Interfaces/IBasketViewModelService.cs",
+        "src/Web/Pages/Basket/BasketViewModel.cs",
+        "src/Web/Pages/Basket/Checkout.cshtml.cs",
+        "src/Web/Pages/Basket/Index.cshtml.cs",
+        "src/Web/Pages/Basket/Success.cshtml.cs",
+        "src/Web/Pages/Shared/Components/BasketComponent/Basket.cs",
+        "src/Web/Services/BasketViewModelService.cs",
+        "src/Web/ViewModels/BasketComponentViewModel.cs"
+      ],
+      "name": "basket"
+    },
+    {
+      "across": [
+        [
+          "src/Web/ViewModels/Manage",
+          8
+        ],
+        [
+          "src/Web/Controllers",
+          1
+        ],
+        [
+          "src/Web/Views/Manage",
+          1
+        ]
+      ],
+      "files": [
+        "src/Web/Controllers/ManageController.cs",
+        "src/Web/ViewModels/Manage/ChangePasswordViewModel.cs",
+        "src/Web/ViewModels/Manage/EnableAuthenticatorViewModel.cs",
+        "src/Web/ViewModels/Manage/ExternalLoginsViewModel.cs",
+        "src/Web/ViewModels/Manage/IndexViewModel.cs",
+        "src/Web/ViewModels/Manage/RemoveLoginViewModel.cs",
+        "src/Web/ViewModels/Manage/SetPasswordViewModel.cs",
+        "src/Web/ViewModels/Manage/ShowRecoveryCodesViewModel.cs",
+        "src/Web/ViewModels/Manage/TwoFactorAuthenticationViewModel.cs",
+        "src/Web/Views/Manage/ManageNavPages.cs"
+      ],
+      "name": "manage"
+    },
+    {
+      "across": [
+        [
+          "src/Web/Areas/Identity/Pages/Account",
+          4
+        ],
+        [
+          "src/Web/ViewModels/Account",
+          4
+        ]
+      ],
+      "files": [
+        "src/Web/Areas/Identity/Pages/Account/ConfirmEmail.cshtml.cs",
+        "src/Web/Areas/Identity/Pages/Account/Login.cshtml.cs",
+        "src/Web/Areas/Identity/Pages/Account/Logout.cshtml.cs",
+        "src/Web/Areas/Identity/Pages/Account/Register.cshtml.cs",
+        "src/Web/ViewModels/Account/LoginViewModel.cs",
+        "src/Web/ViewModels/Account/LoginWith2faViewModel.cs",
+        "src/Web/ViewModels/Account/RegisterViewModel.cs",
+        "src/Web/ViewModels/Account/ResetPasswordViewModel.cs"
+      ],
+      "name": "account"
+    },
+    {
+      "across": [
+        [
+          "src/Web/Features/MyOrders",
+          2
+        ],
+        [
+          "src/Web/Features/OrderDetails",
+          2
+        ],
+        [
+          "src/Web/ViewModels",
+          2
+        ],
+        [
+          "src/Infrastructure/Data/Config",
+          1
+        ],
+        [
+          "src/Web/Controllers",
+          1
+        ]
+      ],
+      "files": [
+        "src/Infrastructure/Data/Config/OrderConfiguration.cs",
+        "src/Web/Controllers/OrderController.cs",
+        "src/Web/Features/MyOrders/GetMyOrders.cs",
+        "src/Web/Features/MyOrders/GetMyOrdersHandler.cs",
+        "src/Web/Features/OrderDetails/GetOrderDetails.cs",
+        "src/Web/Features/OrderDetails/GetOrderDetailsHandler.cs",
+        "src/Web/ViewModels/OrderDetailViewModel.cs",
+        "src/Web/ViewModels/OrderViewModel.cs"
+      ],
+      "name": "order"
+    },
+    {
+      "across": [
+        [
+          "src/PublicApi/CatalogBrandEndpoints",
+          3
+        ],
+        [
+          "src/BlazorShared/Models",
+          2
+        ],
+        [
+          "src/Infrastructure/Data/Config",
+          1
+        ]
+      ],
+      "files": [
+        "src/BlazorShared/Models/CatalogBrand.cs",
+        "src/BlazorShared/Models/CatalogBrandResponse.cs",
+        "src/Infrastructure/Data/Config/CatalogBrandConfiguration.cs",
+        "src/PublicApi/CatalogBrandEndpoints/CatalogBrandDto.cs",
+        "src/PublicApi/CatalogBrandEndpoints/CatalogBrandListEndpoint.ListCatalogBrandsResponse.cs",
+        "src/PublicApi/CatalogBrandEndpoints/CatalogBrandListEndpoint.cs"
+      ],
+      "name": "brand"
+    },
+    {
+      "across": [
+        [
+          "src/BlazorAdmin",
+          1
+        ],
+        [
+          "src/PublicApi",
+          1
+        ],
+        [
+          "src/Web",
+          1
+        ]
+      ],
+      "files": [
+        "src/BlazorAdmin/Program.cs",
+        "src/PublicApi/Program.cs",
+        "src/Web/Program.cs"
+      ],
+      "name": "program"
+    }
+  ],
+  "claims": [
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 5,
+          "path": "src/BlazorShared/Authorization/UserInfo.cs",
+          "text": "`Anonymous`, `ClaimValue`, `Claims`, `IEnumerable`, `IsAuthenticated`, `NameClaimType` and 3 more"
+        },
+        {
+          "line": 5,
+          "path": "src/PublicApi/AuthEndpoints/AuthenticateEndpoint.UserInfo.cs",
+          "text": "has also `Empty`, lacks `Token`"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "UserInfo",
+      "weight": 9.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 3,
+          "path": "src/BlazorShared/Authorization/ClaimValue.cs",
+          "text": "`ClaimValue`, `Type`, `Value`, `type`, `value`"
+        },
+        {
+          "line": 3,
+          "path": "src/PublicApi/AuthEndpoints/AuthenticateEndpoint.ClaimValue.cs",
+          "text": "has also `Empty`"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "ClaimValue",
+      "weight": 5.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "page",
+        "user",
+        "email",
+        "redirect",
+        "address"
+      ],
+      "across": [],
+      "files": [
+        "src/Web/Areas/Identity/IdentityHostingStartup.cs",
+        "src/Web/Areas/Identity/Pages/Account/ConfirmEmail.cshtml.cs",
+        "src/Web/Areas/Identity/Pages/Account/Login.cshtml.cs",
+        "src/Web/Areas/Identity/Pages/Account/Logout.cshtml.cs",
+        "src/Web/Areas/Identity/Pages/Account/Register.cshtml.cs",
+        "src/Web/Configuration/ConfigureCookieSettings.cs",
+        "src/Web/Configuration/ConfigureCoreServices.cs",
+        "src/Web/Configuration/ConfigureWebServices.cs",
+        "src/Web/Configuration/RevokeAuthenticationEvents.cs",
+        "src/Web/Constants.cs",
+        "src/Web/Controllers/Api/BaseApiController.cs",
+        "src/Web/Controllers/ManageController.cs",
+        "src/Web/Controllers/OrderController.cs",
+        "src/Web/Controllers/UserController.cs",
+        "src/Web/Extensions/CacheHelpers.cs",
+        "src/Web/Extensions/EmailSenderExtensions.cs",
+        "src/Web/Extensions/UrlHelperExtensions.cs",
+        "src/Web/Features/MyOrders/GetMyOrders.cs",
+        "src/Web/Features/MyOrders/GetMyOrdersHandler.cs",
+        "src/Web/Features/OrderDetails/GetOrderDetails.cs",
+        "src/Web/Features/OrderDetails/GetOrderDetailsHandler.cs",
+        "src/Web/HealthChecks/ApiHealthCheck.cs",
+        "src/Web/HealthChecks/HomePageHealthCheck.cs",
+        "src/Web/Interfaces/IBasketViewModelService.cs",
+        "src/Web/Interfaces/ICatalogItemViewModelService.cs",
+        "src/Web/Interfaces/ICatalogViewModelService.cs",
+        "src/Web/Pages/Admin/EditCatalogItem.cshtml.cs",
+        "src/Web/Pages/Admin/Index.cshtml.cs",
+        "src/Web/Pages/Basket/BasketItemViewModel.cs",
+        "src/Web/Pages/Basket/BasketViewModel.cs",
+        "src/Web/Pages/Basket/Checkout.cshtml.cs",
+        "src/Web/Pages/Basket/Index.cshtml.cs",
+        "src/Web/Pages/Basket/Success.cshtml.cs",
+        "src/Web/Pages/Error.cshtml.cs",
+        "src/Web/Pages/Index.cshtml.cs",
+        "src/Web/Pages/Privacy.cshtml.cs",
+        "src/Web/Pages/Shared/Components/BasketComponent/Basket.cs",
+        "src/Web/Program.cs",
+        "src/Web/Services/BasketViewModelService.cs",
+        "src/Web/Services/CachedCatalogViewModelService.cs",
+        "src/Web/Services/CatalogItemViewModelService.cs",
+        "src/Web/Services/CatalogViewModelService.cs",
+        "src/Web/SlugifyParameterTransformer.cs",
+        "src/Web/ViewModels/Account/LoginViewModel.cs",
+        "src/Web/ViewModels/Account/LoginWith2faViewModel.cs",
+        "src/Web/ViewModels/Account/RegisterViewModel.cs",
+        "src/Web/ViewModels/Account/ResetPasswordViewModel.cs",
+        "src/Web/ViewModels/BasketComponentViewModel.cs",
+        "src/Web/ViewModels/CatalogIndexViewModel.cs",
+        "src/Web/ViewModels/CatalogItemViewModel.cs",
+        "src/Web/ViewModels/File/FileViewModel.cs",
+        "src/Web/ViewModels/Manage/ChangePasswordViewModel.cs",
+        "src/Web/ViewModels/Manage/EnableAuthenticatorViewModel.cs",
+        "src/Web/ViewModels/Manage/ExternalLoginsViewModel.cs",
+        "src/Web/ViewModels/Manage/IndexViewModel.cs",
+        "src/Web/ViewModels/Manage/RemoveLoginViewModel.cs",
+        "src/Web/ViewModels/Manage/SetPasswordViewModel.cs",
+        "src/Web/ViewModels/Manage/ShowRecoveryCodesViewModel.cs",
+        "src/Web/ViewModels/Manage/TwoFactorAuthenticationViewModel.cs",
+        "src/Web/ViewModels/OrderDetailViewModel.cs",
+        "src/Web/ViewModels/OrderItemViewModel.cs",
+        "src/Web/ViewModels/OrderViewModel.cs",
+        "src/Web/ViewModels/PaginationInfoViewModel.cs",
+        "src/Web/Views/Manage/ManageNavPages.cs",
+        "src/Web/wwwroot/js/site.js"
+      ],
+      "flat": false,
+      "inside": 0.5099999904632568,
+      "path": "src/Web",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/ApplicationCore"
+          },
+          "links": 40
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Infrastructure"
+          },
+          "links": 19
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/BlazorAdmin"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/BlazorShared"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "basket",
+        "buyer",
+        "nameof",
+        "order",
+        "unit"
+      ],
+      "across": [],
+      "files": [
+        "src/ApplicationCore/CatalogSettings.cs",
+        "src/ApplicationCore/Constants/AuthorizationConstants.cs",
+        "src/ApplicationCore/Entities/BaseEntity.cs",
+        "src/ApplicationCore/Entities/BasketAggregate/Basket.cs",
+        "src/ApplicationCore/Entities/BasketAggregate/BasketItem.cs",
+        "src/ApplicationCore/Entities/BuyerAggregate/Buyer.cs",
+        "src/ApplicationCore/Entities/BuyerAggregate/PaymentMethod.cs",
+        "src/ApplicationCore/Entities/CatalogBrand.cs",
+        "src/ApplicationCore/Entities/CatalogItem.cs",
+        "src/ApplicationCore/Entities/CatalogType.cs",
+        "src/ApplicationCore/Entities/OrderAggregate/Address.cs",
+        "src/ApplicationCore/Entities/OrderAggregate/CatalogItemOrdered.cs",
+        "src/ApplicationCore/Entities/OrderAggregate/Order.cs",
+        "src/ApplicationCore/Entities/OrderAggregate/OrderItem.cs",
+        "src/ApplicationCore/Exceptions/BasketNotFoundException.cs",
+        "src/ApplicationCore/Exceptions/DuplicateException.cs",
+        "src/ApplicationCore/Exceptions/EmptyBasketOnCheckoutException.cs",
+        "src/ApplicationCore/Extensions/GuardExtensions.cs",
+        "src/ApplicationCore/Extensions/JsonExtensions.cs",
+        "src/ApplicationCore/Interfaces/IAggregateRoot.cs",
+        "src/ApplicationCore/Interfaces/IAppLogger.cs",
+        "src/ApplicationCore/Interfaces/IBasketQueryService.cs",
+        "src/ApplicationCore/Interfaces/IBasketService.cs",
+        "src/ApplicationCore/Interfaces/IEmailSender.cs",
+        "src/ApplicationCore/Interfaces/IOrderService.cs",
+        "src/ApplicationCore/Interfaces/IReadRepository.cs",
+        "src/ApplicationCore/Interfaces/IRepository.cs",
+        "src/ApplicationCore/Interfaces/ITokenClaimsService.cs",
+        "src/ApplicationCore/Interfaces/IUriComposer.cs",
+        "src/ApplicationCore/Services/BasketService.cs",
+        "src/ApplicationCore/Services/OrderService.cs",
+        "src/ApplicationCore/Services/UriComposer.cs",
+        "src/ApplicationCore/Specifications/BasketWithItemsSpecification.cs",
+        "src/ApplicationCore/Specifications/CatalogFilterPaginatedSpecification.cs",
+        "src/ApplicationCore/Specifications/CatalogFilterSpecification.cs",
+        "src/ApplicationCore/Specifications/CatalogItemNameSpecification.cs",
+        "src/ApplicationCore/Specifications/CatalogItemsSpecification.cs",
+        "src/ApplicationCore/Specifications/CustomerOrdersSpecification.cs",
+        "src/ApplicationCore/Specifications/CustomerOrdersWithItemsSpecification.cs",
+        "src/ApplicationCore/Specifications/OrderWithItemsByIdSpec.cs"
+      ],
+      "flat": false,
+      "inside": 0.33000001311302185,
+      "path": "src/ApplicationCore",
+      "uses": []
+    },
+    {
+      "about": [
+        "correlation",
+        "response",
+        "catalog",
+        "request",
+        "endpoint"
+      ],
+      "across": [],
+      "files": [
+        "src/PublicApi/AuthEndpoints/AuthenticateEndpoint.AuthenticateRequest.cs",
+        "src/PublicApi/AuthEndpoints/AuthenticateEndpoint.AuthenticateResponse.cs",
+        "src/PublicApi/AuthEndpoints/AuthenticateEndpoint.ClaimValue.cs",
+        "src/PublicApi/AuthEndpoints/AuthenticateEndpoint.UserInfo.cs",
+        "src/PublicApi/AuthEndpoints/AuthenticateEndpoint.cs",
+        "src/PublicApi/BaseMessage.cs",
+        "src/PublicApi/BaseRequest.cs",
+        "src/PublicApi/BaseResponse.cs",
+        "src/PublicApi/CatalogBrandEndpoints/CatalogBrandDto.cs",
+        "src/PublicApi/CatalogBrandEndpoints/CatalogBrandListEndpoint.ListCatalogBrandsResponse.cs",
+        "src/PublicApi/CatalogBrandEndpoints/CatalogBrandListEndpoint.cs",
+        "src/PublicApi/CatalogItemEndpoints/CatalogItemDto.cs",
+        "src/PublicApi/CatalogItemEndpoints/CatalogItemGetByIdEndpoint.GetByIdCatalogItemRequest.cs",
+        "src/PublicApi/CatalogItemEndpoints/CatalogItemGetByIdEndpoint.GetByIdCatalogItemResponse.cs",
+        "src/PublicApi/CatalogItemEndpoints/CatalogItemGetByIdEndpoint.cs",
+        "src/PublicApi/CatalogItemEndpoints/CatalogItemListPagedEndpoint.ListPagedCatalogItemRequest.cs",
+        "src/PublicApi/CatalogItemEndpoints/CatalogItemListPagedEndpoint.ListPagedCatalogItemResponse.cs",
+        "src/PublicApi/CatalogItemEndpoints/CatalogItemListPagedEndpoint.cs",
+        "src/PublicApi/CatalogItemEndpoints/CreateCatalogItemEndpoint.CreateCatalogItemRequest.cs",
+        "src/PublicApi/CatalogItemEndpoints/CreateCatalogItemEndpoint.CreateCatalogItemResponse.cs",
+        "src/PublicApi/CatalogItemEndpoints/CreateCatalogItemEndpoint.cs",
+        "src/PublicApi/CatalogItemEndpoints/DeleteCatalogItemEndpoint.DeleteCatalogItemRequest.cs",
+        "src/PublicApi/CatalogItemEndpoints/DeleteCatalogItemEndpoint.DeleteCatalogItemResponse.cs",
+        "src/PublicApi/CatalogItemEndpoints/DeleteCatalogItemEndpoint.cs",
+        "src/PublicApi/CatalogItemEndpoints/UpdateCatalogItemEndpoint.UpdateCatalogItemRequest.cs",
+        "src/PublicApi/CatalogItemEndpoints/UpdateCatalogItemEndpoint.UpdateCatalogItemResponse.cs",
+        "src/PublicApi/CatalogItemEndpoints/UpdateCatalogItemEndpoint.cs",
+        "src/PublicApi/CatalogTypeEndpoints/CatalogTypeDto.cs",
+        "src/PublicApi/CatalogTypeEndpoints/CatalogTypeListEndpoint.ListCatalogTypesResponse.cs",
+        "src/PublicApi/CatalogTypeEndpoints/CatalogTypeListEndpoint.cs",
+        "src/PublicApi/CustomSchemaFilters.cs",
+        "src/PublicApi/ImageValidators.cs",
+        "src/PublicApi/MappingProfile.cs",
+        "src/PublicApi/Middleware/ExceptionMiddleware.cs",
+        "src/PublicApi/Program.cs"
+      ],
+      "flat": false,
+      "inside": 0.5600000023841858,
+      "path": "src/PublicApi",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/ApplicationCore"
+          },
+          "links": 26
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Infrastructure"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/BlazorShared"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "foreign",
+        "cascade",
+        "migration",
+        "owner",
+        "server"
+      ],
+      "across": [],
+      "files": [
+        "src/Infrastructure/Data/CatalogContext.cs",
+        "src/Infrastructure/Data/CatalogContextSeed.cs",
+        "src/Infrastructure/Data/Config/BasketConfiguration.cs",
+        "src/Infrastructure/Data/Config/BasketItemConfiguration.cs",
+        "src/Infrastructure/Data/Config/CatalogBrandConfiguration.cs",
+        "src/Infrastructure/Data/Config/CatalogItemConfiguration.cs",
+        "src/Infrastructure/Data/Config/CatalogTypeConfiguration.cs",
+        "src/Infrastructure/Data/Config/OrderConfiguration.cs",
+        "src/Infrastructure/Data/Config/OrderItemConfiguration.cs",
+        "src/Infrastructure/Data/EfRepository.cs",
+        "src/Infrastructure/Data/FileItem.cs",
+        "src/Infrastructure/Data/Migrations/20201202111507_InitialModel.Designer.cs",
+        "src/Infrastructure/Data/Migrations/20201202111507_InitialModel.cs",
+        "src/Infrastructure/Data/Migrations/20211026175614_FixBuyerId.Designer.cs",
+        "src/Infrastructure/Data/Migrations/20211026175614_FixBuyerId.cs",
+        "src/Infrastructure/Data/Migrations/20211231093753_FixShipToAddress.Designer.cs",
+        "src/Infrastructure/Data/Migrations/20211231093753_FixShipToAddress.cs",
+        "src/Infrastructure/Data/Migrations/CatalogContextModelSnapshot.cs",
+        "src/Infrastructure/Data/Queries/BasketQueryService.cs",
+        "src/Infrastructure/Dependencies.cs",
+        "src/Infrastructure/Identity/AppIdentityDbContext.cs",
+        "src/Infrastructure/Identity/AppIdentityDbContextSeed.cs",
+        "src/Infrastructure/Identity/ApplicationUser.cs",
+        "src/Infrastructure/Identity/IdentityTokenClaimService.cs",
+        "src/Infrastructure/Identity/Migrations/20201202111612_InitialIdentityModel.Designer.cs",
+        "src/Infrastructure/Identity/Migrations/20201202111612_InitialIdentityModel.cs",
+        "src/Infrastructure/Identity/Migrations/AppIdentityDbContextModelSnapshot.cs",
+        "src/Infrastructure/Identity/UserNotFoundException.cs",
+        "src/Infrastructure/Logging/LoggerAdapter.cs",
+        "src/Infrastructure/Services/EmailSender.cs"
+      ],
+      "flat": false,
+      "inside": 0.2800000011920929,
+      "path": "src/Infrastructure",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/ApplicationCore"
+          },
+          "links": 13
+        }
+      ]
+    },
+    {
+      "about": [
+        "cache",
+        "request",
+        "blazor",
+        "log",
+        "logger"
+      ],
+      "across": [],
+      "files": [
+        "src/BlazorAdmin/CustomAuthStateProvider.cs",
+        "src/BlazorAdmin/Helpers/BlazorComponent.cs",
+        "src/BlazorAdmin/Helpers/BlazorLayoutComponent.cs",
+        "src/BlazorAdmin/Helpers/RefreshBroadcast.cs",
+        "src/BlazorAdmin/Helpers/ToastComponent.cs",
+        "src/BlazorAdmin/JavaScript/Cookies.cs",
+        "src/BlazorAdmin/JavaScript/Css.cs",
+        "src/BlazorAdmin/JavaScript/JSInteropConstants.cs",
+        "src/BlazorAdmin/JavaScript/Route.cs",
+        "src/BlazorAdmin/Pages/CatalogItemPage/List.razor.cs",
+        "src/BlazorAdmin/Program.cs",
+        "src/BlazorAdmin/Services/CacheEntry.cs",
+        "src/BlazorAdmin/Services/CachedCatalogItemServiceDecorator.cs",
+        "src/BlazorAdmin/Services/CachedCatalogLookupDataServiceDecorator .cs",
+        "src/BlazorAdmin/Services/CatalogItemService.cs",
+        "src/BlazorAdmin/Services/CatalogLookupDataService.cs",
+        "src/BlazorAdmin/Services/HttpService.cs",
+        "src/BlazorAdmin/Services/ToastService.cs",
+        "src/BlazorAdmin/ServicesConfiguration.cs",
+        "src/BlazorAdmin/Shared/CustomInputSelect.cs"
+      ],
+      "flat": false,
+      "inside": 0.44999998807907104,
+      "path": "src/BlazorAdmin",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/BlazorShared"
+          },
+          "links": 22
+        }
+      ]
+    },
+    {
+      "about": [
+        "catalog",
+        "response",
+        "json",
+        "endpoint",
+        "base64"
+      ],
+      "across": [],
+      "files": [
+        "src/BlazorShared/Attributes/EndpointAttribute.cs",
+        "src/BlazorShared/Authorization/ClaimValue.cs",
+        "src/BlazorShared/Authorization/Constants.cs",
+        "src/BlazorShared/Authorization/UserInfo.cs",
+        "src/BlazorShared/BaseUrlConfiguration.cs",
+        "src/BlazorShared/Interfaces/ICatalogItemService.cs",
+        "src/BlazorShared/Interfaces/ICatalogLookupDataService.cs",
+        "src/BlazorShared/Interfaces/ILookupDataResponse.cs",
+        "src/BlazorShared/Models/CatalogBrand.cs",
+        "src/BlazorShared/Models/CatalogBrandResponse.cs",
+        "src/BlazorShared/Models/CatalogItem.cs",
+        "src/BlazorShared/Models/CatalogType.cs",
+        "src/BlazorShared/Models/CatalogTypeResponse.cs",
+        "src/BlazorShared/Models/CreateCatalogItemRequest.cs",
+        "src/BlazorShared/Models/CreateCatalogItemResponse.cs",
+        "src/BlazorShared/Models/DeleteCatalogItemResponse.cs",
+        "src/BlazorShared/Models/EditCatalogItemResponse.cs",
+        "src/BlazorShared/Models/ErrorDetails.cs",
+        "src/BlazorShared/Models/LookupData.cs",
+        "src/BlazorShared/Models/PagedCatalogItemResponse.cs"
+      ],
+      "flat": false,
+      "inside": 0.3199999928474426,
+      "path": "src/BlazorShared",
+      "uses": []
+    },
+    {
+      "about": [
+        "docker",
+        "eshoppublicapi",
+        "eshopwebmvc",
+        "port",
+        "microsoft"
+      ],
+      "across": [],
+      "files": [
+        "azure.yaml",
+        "docker-compose.override.yml",
+        "docker-compose.yml"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "",
+      "uses": []
+    }
+  ],
+  "files": 213,
+  "layers": [
+    {
+      "apart": [],
+      "path": "src",
+      "rows": [
+        [
+          {
+            "about": [
+              "endpoint",
+              "api",
+              "request"
+            ],
+            "altitude": 25,
+            "files": 35,
+            "inside": 0.5600000023841858,
+            "path": "src/PublicApi"
+          },
+          {
+            "about": [
+              "user",
+              "page",
+              "password"
+            ],
+            "altitude": 27,
+            "files": 65,
+            "inside": 0.5099999904632568,
+            "path": "src/Web"
+          }
+        ],
+        [
+          {
+            "about": [
+              "admin",
+              "toast",
+              "http"
+            ],
+            "altitude": 19,
+            "files": 20,
+            "inside": 0.44999998807907104,
+            "path": "src/BlazorAdmin"
+          },
+          {
+            "about": [
+              "migration",
+              "infrastructure",
+              "database"
+            ],
+            "altitude": 25,
+            "files": 30,
+            "inside": 0.2800000011920929,
+            "path": "src/Infrastructure"
+          }
+        ],
+        [
+          {
+            "about": [
+              "basket",
+              "order",
+              "quantity"
+            ],
+            "altitude": 42,
+            "files": 40,
+            "inside": 0.33000001311302185,
+            "path": "src/ApplicationCore"
+          },
+          {
+            "about": [
+              "blazor",
+              "base64",
+              "file"
+            ],
+            "altitude": 26,
+            "files": 20,
+            "inside": 0.3199999928474426,
+            "path": "src/BlazorShared"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src/Web/HealthChecks"
+      ],
+      "path": "src/Web",
+      "rows": [
+        [
+          {
+            "about": [
+              "hosting",
+              "asp",
+              "net"
+            ],
+            "altitude": 22,
+            "files": 5,
+            "inside": 0.0,
+            "path": "src/Web/Areas"
+          },
+          {
+            "about": [
+              "user",
+              "claim",
+              "nameof"
+            ],
+            "altitude": 23,
+            "files": 4,
+            "inside": 0.0,
+            "path": "src/Web/Controllers"
+          }
+        ],
+        [
+          {
+            "about": [
+              "cookie",
+              "authentication",
+              "revoke"
+            ],
+            "altitude": 19,
+            "files": 4,
+            "inside": 0.07000000029802322,
+            "path": "src/Web/Configuration"
+          },
+          {
+            "about": [
+              "order",
+              "request",
+              "unit"
+            ],
+            "altitude": 41,
+            "files": 4,
+            "inside": 0.15000000596046448,
+            "path": "src/Web/Features"
+          }
+        ],
+        [
+          {
+            "about": [
+              "uri",
+              "composer",
+              "vm"
+            ],
+            "altitude": 33,
+            "files": 4,
+            "inside": 0.029999999329447746,
+            "path": "src/Web/Services"
+          }
+        ],
+        [
+          {
+            "about": [
+              "email",
+              "sender",
+              "cache"
+            ],
+            "altitude": 22,
+            "files": 3,
+            "inside": 0.0,
+            "path": "src/Web/Extensions"
+          },
+          {
+            "about": [
+              "basket",
+              "page",
+              "checkout"
+            ],
+            "altitude": 33,
+            "files": 11,
+            "inside": 0.20000000298023224,
+            "path": "src/Web/Pages"
+          }
+        ],
+        [
+          {
+            "about": [
+              "microsoft",
+              "catalog"
+            ],
+            "altitude": 41,
+            "files": 3,
+            "inside": 0.0,
+            "path": "src/Web/Interfaces"
+          }
+        ],
+        [
+          {
+            "about": [
+              "password",
+              "login",
+              "file"
+            ],
+            "altitude": 34,
+            "files": 20,
+            "inside": 0.14000000059604645,
+            "path": "src/Web/ViewModels"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "src/ApplicationCore",
+      "rows": [
+        [
+          {
+            "about": [
+              "json",
+              "ardalis"
+            ],
+            "altitude": 26,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src/ApplicationCore/Extensions"
+          },
+          {
+            "about": [
+              "basket",
+              "uri",
+              "user"
+            ],
+            "altitude": 42,
+            "files": 3,
+            "inside": 0.0,
+            "path": "src/ApplicationCore/Services"
+          }
+        ],
+        [
+          {
+            "about": [
+              "price",
+              "unit",
+              "payment"
+            ],
+            "altitude": 48,
+            "files": 12,
+            "inside": 0.5,
+            "path": "src/ApplicationCore/Entities"
+          },
+          {
+            "about": [
+              "checkout",
+              "message",
+              "serialization"
+            ],
+            "altitude": 25,
+            "files": 3,
+            "inside": 0.0,
+            "path": "src/ApplicationCore/Exceptions"
+          },
+          {
+            "about": [
+              "order",
+              "customer",
+              "paginated"
+            ],
+            "altitude": 48,
+            "files": 8,
+            "inside": 0.0,
+            "path": "src/ApplicationCore/Specifications"
+          }
+        ],
+        [
+          {
+            "about": [
+              "microsoft",
+              "email",
+              "sender"
+            ],
+            "altitude": 34,
+            "files": 10,
+            "inside": 0.029999999329447746,
+            "path": "src/ApplicationCore/Interfaces"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src/BlazorAdmin/JavaScript"
+      ],
+      "path": "src/BlazorAdmin",
+      "rows": [
+        [
+          {
+            "about": [
+              "catalog",
+              "page",
+              "click"
+            ],
+            "altitude": 31,
+            "files": 1,
+            "inside": 0.0,
+            "path": "src/BlazorAdmin/Pages"
+          }
+        ],
+        [
+          {
+            "about": [
+              "toast",
+              "blazor",
+              "broadcast"
+            ],
+            "altitude": 11,
+            "files": 4,
+            "inside": 0.5,
+            "path": "src/BlazorAdmin/Helpers"
+          }
+        ],
+        [
+          {
+            "about": [
+              "http",
+              "logger",
+              "storage"
+            ],
+            "altitude": 20,
+            "files": 7,
+            "inside": 0.20000000298023224,
+            "path": "src/BlazorAdmin/Services"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 337,
+  "name": "eShopOnWeb",
+  "schema": "lexis.audit/1"
+}

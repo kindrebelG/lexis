@@ -1,0 +1,62 @@
+[
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "outpost/service.py:421 only sets REPEATABLE READ on the session, deliberately where the consistent read happens (stream.py:110 also talks to Redis, so 'none other' is overstated)."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "models/benefit_grant.py:33 imports BenefitGrantProperties only under TYPE_CHECKING to type a JSON column."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "Shared components import from app/ routes, e.g. CatalogHoverCard.tsx:3 takes `kinds` from a route's changes.tsx."
+ },
+ {
+  "id": 19,
+  "label": "true-useful",
+  "note": "meter/service.py:75 imports and calls the reducer service (lines 332, 353) while reducer/ imports meter (reducer/repository.py:10), a real cycle."
+ },
+ {
+  "id": 20,
+  "label": "true-idle",
+  "note": "benefit/service.py:20 imports the small catalog-edit guard that declarative_config/guard.py exposes precisely for catalog services to call."
+ },
+ {
+  "id": 27,
+  "label": "true-idle",
+  "note": "custom_field/service.py:38 calls assert_catalog_editable, the intended guard hook of declarative_config."
+ },
+ {
+  "id": 29,
+  "label": "true-useful",
+  "note": "worker/_health.py:135 has generic worker infrastructure querying the webhook domain's repository for a health check."
+ },
+ {
+  "id": 35,
+  "label": "false",
+  "note": "subscription/repository.py:69 imports SeatStatus from polar.models.customer_seat, not from customer_portal/service/customer_seat.py."
+ },
+ {
+  "id": 47,
+  "label": "true-idle",
+  "note": "The sdk/ side is generator output from the server's API (sdk/generator/AGENTS.md 'Generated SDKs ... output only'), so the differences are expected."
+ },
+ {
+  "id": 48,
+  "label": "true-idle",
+  "note": "Both versioned trees are generated, output-only SDKs per API version (sdk/generator/AGENTS.md, 'Generated SDKs')."
+ },
+ {
+  "id": 54,
+  "label": "true-useful",
+  "note": "DeletePayoutAccountForm is copied verbatim in organizations_v2/endpoints.py:331 and payout_accounts/forms.py:6."
+ },
+ {
+  "id": 56,
+  "label": "true-idle",
+  "note": "inputs.py:1332 (TypedDict) and outputs.py:3787 (dataclass) are generated input/output shapes."
+ }
+]

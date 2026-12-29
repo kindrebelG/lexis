@@ -1,0 +1,547 @@
+{
+ "repo": "medusa",
+ "summary": "Medusa is a TypeScript commerce platform built as independent commerce and infrastructure modules, tied together by module links and by workflows. HTTP routes in packages/medusa call workflows in core-flows, which use module services; modules sit on the framework, which sits on workflow/module SDKs, utils and types. Module boundaries are real and respected: modules do not import one another, so the natural boundaries are one per commerce domain across module, core-flows and API directories. The refactoring pressure is inside packages rather than between them: an overgrown utils barrel, very large module services, cloud integration spread into core, and a workflow v1/v2 transition that keeps parallel code alive. The frontend and CLI packages were not examined in depth.",
+ "layers": [
+  [
+   "packages/admin/",
+   "packages/core/js-sdk/"
+  ],
+  [
+   "packages/medusa/",
+   "packages/plugins/"
+  ],
+  [
+   "packages/core/core-flows/"
+  ],
+  [
+   "packages/modules/"
+  ],
+  [
+   "packages/core/framework/"
+  ],
+  [
+   "packages/core/workflows-sdk/",
+   "packages/core/modules-sdk/"
+  ],
+  [
+   "packages/core/workflow-engine/",
+   "packages/core/orchestration/",
+   "packages/core/query/"
+  ],
+  [
+   "packages/core/utils/"
+  ],
+  [
+   "packages/core/types/"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "cart",
+   "paths": [
+    "packages/modules/cart/",
+    "packages/core/core-flows/src/cart/",
+    "packages/core/core-flows/src/line-item/",
+    "packages/medusa/src/api/store/carts/"
+   ],
+   "about": "Carts and checkout",
+   "basis": "directory"
+  },
+  {
+   "name": "order",
+   "paths": [
+    "packages/modules/order/",
+    "packages/core/core-flows/src/order/",
+    "packages/core/core-flows/src/draft-order/",
+    "packages/core/core-flows/src/return-reason/",
+    "packages/medusa/src/api/admin/orders/",
+    "packages/medusa/src/api/admin/claims/",
+    "packages/medusa/src/api/admin/exchanges/",
+    "packages/medusa/src/api/admin/returns/",
+    "packages/medusa/src/api/admin/order-changes/",
+    "packages/medusa/src/api/admin/order-edits/",
+    "packages/medusa/src/api/admin/draft-orders/",
+    "packages/medusa/src/api/admin/return-reasons/",
+    "packages/medusa/src/api/store/orders/",
+    "packages/medusa/src/api/store/returns/",
+    "packages/medusa/src/api/store/return-reasons/",
+    "packages/plugins/draft-order/"
+   ],
+   "about": "Orders, returns, claims, exchanges, order edits, draft orders",
+   "basis": "directory"
+  },
+  {
+   "name": "product",
+   "paths": [
+    "packages/modules/product/",
+    "packages/core/core-flows/src/product/",
+    "packages/core/core-flows/src/product-category/",
+    "packages/medusa/src/api/admin/products/",
+    "packages/medusa/src/api/admin/product-categories/",
+    "packages/medusa/src/api/admin/product-options/",
+    "packages/medusa/src/api/admin/product-tags/",
+    "packages/medusa/src/api/admin/product-types/",
+    "packages/medusa/src/api/admin/product-variants/",
+    "packages/medusa/src/api/admin/collections/",
+    "packages/medusa/src/api/admin/property-labels/",
+    "packages/medusa/src/api/store/products/",
+    "packages/medusa/src/api/store/product-categories/",
+    "packages/medusa/src/api/store/product-options/",
+    "packages/medusa/src/api/store/product-tags/",
+    "packages/medusa/src/api/store/product-types/",
+    "packages/medusa/src/api/store/product-variants/",
+    "packages/medusa/src/api/store/collections/"
+   ],
+   "about": "Catalog: products, variants, options, categories, collections",
+   "basis": "directory"
+  },
+  {
+   "name": "pricing",
+   "paths": [
+    "packages/modules/pricing/",
+    "packages/core/core-flows/src/pricing/",
+    "packages/core/core-flows/src/price-list/",
+    "packages/medusa/src/api/admin/price-lists/",
+    "packages/medusa/src/api/admin/price-preferences/"
+   ],
+   "about": "Price sets, price lists, price preferences",
+   "basis": "directory"
+  },
+  {
+   "name": "promotion",
+   "paths": [
+    "packages/modules/promotion/",
+    "packages/core/core-flows/src/promotion/",
+    "packages/medusa/src/api/admin/promotions/",
+    "packages/medusa/src/api/admin/campaigns/"
+   ],
+   "about": "Promotions and campaigns",
+   "basis": "directory"
+  },
+  {
+   "name": "payment",
+   "paths": [
+    "packages/modules/payment/",
+    "packages/modules/providers/payment-stripe/",
+    "packages/modules/providers/payment-adyen/",
+    "packages/core/core-flows/src/payment/",
+    "packages/core/core-flows/src/payment-collection/",
+    "packages/medusa/src/api/admin/payments/",
+    "packages/medusa/src/api/admin/payment-collections/",
+    "packages/medusa/src/api/admin/refund-reasons/",
+    "packages/medusa/src/api/store/payment-collections/",
+    "packages/medusa/src/api/store/payment-providers/"
+   ],
+   "about": "Payment collections, sessions, providers, refunds",
+   "basis": "directory"
+  },
+  {
+   "name": "fulfillment",
+   "paths": [
+    "packages/modules/fulfillment/",
+    "packages/modules/providers/fulfillment-manual/",
+    "packages/core/core-flows/src/fulfillment/",
+    "packages/core/core-flows/src/shipping-options/",
+    "packages/core/core-flows/src/shipping-profile/",
+    "packages/medusa/src/api/admin/fulfillments/",
+    "packages/medusa/src/api/admin/fulfillment-sets/",
+    "packages/medusa/src/api/admin/fulfillment-providers/",
+    "packages/medusa/src/api/admin/shipping-options/",
+    "packages/medusa/src/api/admin/shipping-option-types/",
+    "packages/medusa/src/api/admin/shipping-profiles/",
+    "packages/medusa/src/api/store/shipping-options/"
+   ],
+   "about": "Fulfillment, shipping options and profiles",
+   "basis": "directory"
+  },
+  {
+   "name": "inventory-and-stock",
+   "paths": [
+    "packages/modules/inventory/",
+    "packages/modules/stock-location/",
+    "packages/core/core-flows/src/inventory/",
+    "packages/core/core-flows/src/reservation/",
+    "packages/core/core-flows/src/stock-location/",
+    "packages/medusa/src/api/admin/inventory-items/",
+    "packages/medusa/src/api/admin/reservations/",
+    "packages/medusa/src/api/admin/stock-locations/"
+   ],
+   "about": "Inventory, reservations, stock locations",
+   "basis": "directory"
+  },
+  {
+   "name": "customer",
+   "paths": [
+    "packages/modules/customer/",
+    "packages/core/core-flows/src/customer/",
+    "packages/core/core-flows/src/customer-group/",
+    "packages/medusa/src/api/admin/customers/",
+    "packages/medusa/src/api/admin/customer-groups/",
+    "packages/medusa/src/api/store/customers/"
+   ],
+   "about": "Customers and groups",
+   "basis": "directory"
+  },
+  {
+   "name": "tax",
+   "paths": [
+    "packages/modules/tax/",
+    "packages/core/core-flows/src/tax/",
+    "packages/medusa/src/api/admin/tax-rates/",
+    "packages/medusa/src/api/admin/tax-regions/",
+    "packages/medusa/src/api/admin/tax-providers/"
+   ],
+   "about": "Tax regions, rates, providers",
+   "basis": "directory"
+  },
+  {
+   "name": "region-store-channel",
+   "paths": [
+    "packages/modules/region/",
+    "packages/modules/currency/",
+    "packages/modules/store/",
+    "packages/modules/sales-channel/",
+    "packages/core/core-flows/src/region/",
+    "packages/core/core-flows/src/store/",
+    "packages/core/core-flows/src/sales-channel/",
+    "packages/core/core-flows/src/defaults/",
+    "packages/medusa/src/api/admin/regions/",
+    "packages/medusa/src/api/admin/currencies/",
+    "packages/medusa/src/api/admin/stores/",
+    "packages/medusa/src/api/admin/sales-channels/",
+    "packages/medusa/src/api/store/regions/",
+    "packages/medusa/src/api/store/currencies/"
+   ],
+   "about": "Regions, currencies, stores, sales channels",
+   "basis": "directory"
+  },
+  {
+   "name": "identity-and-access",
+   "paths": [
+    "packages/modules/auth/",
+    "packages/modules/user/",
+    "packages/modules/api-key/",
+    "packages/modules/rbac/",
+    "packages/modules/audit/",
+    "packages/modules/providers/auth-emailpass/",
+    "packages/modules/providers/auth-github/",
+    "packages/modules/providers/auth-google/",
+    "packages/modules/providers/auth-oidc/",
+    "packages/core/core-flows/src/auth/",
+    "packages/core/core-flows/src/user/",
+    "packages/core/core-flows/src/invite/",
+    "packages/core/core-flows/src/api-key/",
+    "packages/core/core-flows/src/rbac/",
+    "packages/medusa/src/api/admin/users/",
+    "packages/medusa/src/api/admin/invites/",
+    "packages/medusa/src/api/admin/api-keys/",
+    "packages/medusa/src/api/admin/audit-logs/",
+    "packages/medusa/src/api/auth/",
+    "packages/medusa/src/api/rbac/",
+    "packages/core/oidc/"
+   ],
+   "about": "Authentication, users, invites, API keys, RBAC, audit",
+   "basis": "directory"
+  },
+  {
+   "name": "translation",
+   "paths": [
+    "packages/modules/translation/",
+    "packages/core/core-flows/src/translation/",
+    "packages/medusa/src/api/admin/translations/",
+    "packages/medusa/src/api/admin/locales/",
+    "packages/medusa/src/api/store/locales/"
+   ],
+   "about": "Translations and locales",
+   "basis": "directory"
+  },
+  {
+   "name": "search-and-index",
+   "paths": [
+    "packages/modules/search/",
+    "packages/modules/index/",
+    "packages/modules/providers/search-postgres/",
+    "packages/core/core-flows/src/search/",
+    "packages/medusa/src/api/admin/search/",
+    "packages/medusa/src/api/admin/search-indexes/",
+    "packages/medusa/src/api/admin/index/",
+    "packages/medusa/src/api/store/search/",
+    "packages/core/instantsearch-adapter/"
+   ],
+   "about": "Full-text search and cross-module index",
+   "basis": "directory"
+  },
+  {
+   "name": "settings-and-views",
+   "paths": [
+    "packages/modules/settings/",
+    "packages/core/core-flows/src/settings/",
+    "packages/medusa/src/api/admin/views/",
+    "packages/medusa/src/api/admin/layouts/"
+   ],
+   "about": "Admin view and layout settings",
+   "basis": "directory"
+  },
+  {
+   "name": "file-and-notification",
+   "paths": [
+    "packages/modules/file/",
+    "packages/modules/notification/",
+    "packages/modules/providers/file-local/",
+    "packages/modules/providers/file-s3/",
+    "packages/modules/providers/notification-local/",
+    "packages/modules/providers/notification-sendgrid/",
+    "packages/core/core-flows/src/file/",
+    "packages/core/core-flows/src/notification/",
+    "packages/medusa/src/api/admin/uploads/",
+    "packages/medusa/src/api/admin/notifications/"
+   ],
+   "about": "File storage and notifications",
+   "basis": "directory"
+  },
+  {
+   "name": "infrastructure-modules",
+   "paths": [
+    "packages/modules/cache-inmemory/",
+    "packages/modules/cache-redis/",
+    "packages/modules/caching/",
+    "packages/modules/providers/caching-redis/",
+    "packages/modules/event-bus-local/",
+    "packages/modules/event-bus-postgres/",
+    "packages/modules/event-bus-redis/",
+    "packages/modules/locking/",
+    "packages/modules/providers/locking-postgres/",
+    "packages/modules/providers/locking-redis/",
+    "packages/modules/analytics/",
+    "packages/modules/providers/analytics-local/",
+    "packages/modules/providers/analytics-posthog/",
+    "packages/core/core-flows/src/locking/"
+   ],
+   "about": "Cache, event bus, locking, analytics",
+   "basis": "directory"
+  },
+  {
+   "name": "workflow-runtime",
+   "paths": [
+    "packages/modules/workflows/",
+    "packages/modules/workflow-engine-inmemory/",
+    "packages/modules/workflow-engine-redis/",
+    "packages/medusa/src/api/admin/workflows-executions/",
+    "packages/core/workflows-sdk/",
+    "packages/core/workflow-engine/",
+    "packages/core/orchestration/"
+   ],
+   "about": "Workflow composition, engines and their modules",
+   "basis": "documented"
+  },
+  {
+   "name": "module-system-and-links",
+   "paths": [
+    "packages/modules/link-modules/",
+    "packages/core/modules-sdk/",
+    "packages/core/query/"
+   ],
+   "about": "Module loading, cross-module links and query",
+   "basis": "documented"
+  },
+  {
+   "name": "admin-dashboard",
+   "paths": [
+    "packages/admin/",
+    "packages/design-system/"
+   ],
+   "about": "React admin UI and extension SDK",
+   "basis": "directory"
+  },
+  {
+   "name": "loyalty",
+   "paths": [
+    "packages/plugins/loyalty/"
+   ],
+   "about": "Gift cards and store credit plugin",
+   "basis": "directory"
+  },
+  {
+   "name": "cloud",
+   "paths": [
+    "packages/plugins/cloud/",
+    "packages/medusa/src/api/cloud/"
+   ],
+   "about": "Medusa Cloud integration",
+   "basis": "my own reading"
+  },
+  {
+   "name": "cli-and-tooling",
+   "paths": [
+    "packages/cli/",
+    "packages/core/bundler/",
+    "packages/medusa/src/commands/"
+   ],
+   "about": "CLIs, scaffolding, bundler",
+   "basis": "directory"
+  },
+  {
+   "name": "client-sdk",
+   "paths": [
+    "packages/core/js-sdk/"
+   ],
+   "about": "JavaScript client",
+   "basis": "directory"
+  }
+ ],
+ "shared": [
+  "packages/core/framework/",
+  "packages/core/utils/",
+  "packages/core/types/",
+  "packages/core/core-flows/src/common/",
+  "packages/medusa/src/loaders/",
+  "packages/medusa/src/modules/",
+  "packages/medusa/src/api/utils/",
+  "packages/medusa/src/api/middlewares.ts",
+  "packages/medusa/src/utils/",
+  "packages/medusa/src/subscribers/",
+  "packages/medusa/src/jobs/",
+  "packages/medusa-test-utils/",
+  "packages/deps/",
+  "packages/medusa-telemetry/",
+  "packages/eslint-plugin/"
+ ],
+ "findings": [
+  {
+   "kind": "two-in-one",
+   "where": [
+    "packages/core/utils/src/",
+    "packages/core/utils/src/index.ts"
+   ],
+   "says": "@medusajs/utils is many unrelated packages behind one barrel: ORM/data access, the DML language, app config, the module service factory, a job dispatcher, and commerce domain code (totals, order status, event catalogues, provider base classes). Anything that needs one of these depends on all of them.",
+   "evidence": [
+    "packages/core/utils/src/index.ts:1 barrel of about 40 areas",
+    "packages/core/utils/src/index.ts:9 export * from \"./dal\"",
+    "packages/core/utils/src/index.ts:35 export * from \"./totals\"",
+    "packages/core/utils/src/core-flows/events.ts:8 CartWorkflowEvents: event catalogue of core-flows lives in utils",
+    "packages/core/utils/src/common/define-config.ts:128 application and cloud module wiring",
+    "packages/core/workflow-engine/AGENTS.md:3 engine needs one utils subpath but installs all of utils' dependencies"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "packages/core/utils/src/common/define-config.ts",
+    "packages/modules/payment/src/providers/payment-medusa/",
+    "packages/modules/search/src/providers/search-medusa/",
+    "packages/modules/notification/src/providers/medusa-cloud-email.ts",
+    "packages/modules/payment/src/loaders/providers.ts",
+    "packages/plugins/cloud/"
+   ],
+   "says": "Medusa Cloud integration is spread over config defaults and built-in providers inside core commerce modules, each with its own HTTP client, option validation and registration, while other vendors' providers live in modules/providers.",
+   "evidence": [
+    "packages/core/utils/src/common/define-config.ts:33 hard-coded cloud search URL, :34 payments URL",
+    "packages/core/utils/src/common/define-config.ts:131 applyCloudOptionsToModules",
+    "packages/modules/payment/src/providers/payment-medusa/services/medusa-payments.ts:66 CloudServiceError and :114 fetch",
+    "packages/modules/search/src/providers/search-medusa/utils/client.ts:24 second CloudServiceError",
+    "packages/modules/notification/src/providers/medusa-cloud-email.ts:7 cloud email provider",
+    "packages/modules/payment/src/loaders/providers.ts:66 reads options.cloud to register"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "packages/modules/order/src/services/order-module-service.ts",
+    "packages/modules/product/src/services/product-module-service.ts"
+   ],
+   "says": "Each is a single class of about 4,500 lines covering many sub-aggregates: order, returns, claims, exchanges, line items, shipping, adjustments, tax lines; and products, variants, options, tags, types, collections, categories, images.",
+   "evidence": [
+    "packages/modules/order/src/services/order-module-service.ts:189 one OrderModuleService",
+    "packages/modules/order/src/services/order-module-service.ts:1615 adjustment CRUD",
+    "packages/modules/order/src/services/order-module-service.ts:2015 tax line CRUD",
+    "packages/modules/order/src/services/order-module-service.ts:2329 createReturns",
+    "packages/modules/product/src/services/product-module-service.ts:911 tag upsert",
+    "packages/modules/product/src/services/product-module-service.ts:2795 category upsert"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "packages/core/workflows-sdk/src/legacy/composer/",
+    "packages/core/workflows-sdk/src/utils/composer/"
+   ],
+   "says": "The composer API (createStep, createWorkflow, when, transform, hooks) exists twice and every workflow is composed by both while the v2 engine is behind a flag. Planned to be temporary; the value is in finishing the removal.",
+   "evidence": [
+    "packages/core/workflows-sdk/src/utils/composer/create-workflow.ts:31 imports createLegacyWorkflow",
+    "packages/core/workflows-sdk/src/utils/composer/create-workflow.ts:159 composes the legacy form too",
+    "packages/core/workflows-sdk/AGENTS.md:3 legacy SDK runs until workflow_engine_v2 is default",
+    "packages/core/workflows-sdk/src/index.ts:15 exports LegacyWorkflowsSdk"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "packages/modules/workflow-engine-inmemory/src/",
+    "packages/modules/workflow-engine-redis/src/"
+   ],
+   "says": "The two legacy engine modules carry parallel orchestrator services, storage classes and module services; fixes must be made twice until both are retired in favour of modules/workflows.",
+   "evidence": [
+    "packages/modules/workflow-engine-inmemory/src/services/workflow-orchestrator.ts:108 WorkflowOrchestratorService",
+    "packages/modules/workflow-engine-inmemory/src/services/workflow-orchestrator.ts:274 cancel",
+    "packages/modules/workflow-engine-redis/src/services/workflow-orchestrator.ts:1 parallel file of 1027 lines",
+    "packages/modules/workflows/AGENTS.md:3 replaces both when the flag is on"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-abstraction",
+   "where": [
+    "packages/medusa/src/api/auth/mfa/factors/[id]/route.ts",
+    "packages/medusa/src/api/admin/fulfillment-sets/[id]/service-zones/[zone_id]/route.ts"
+   ],
+   "says": "Some routes orchestrate module services themselves (mutate then emit an event, or check ownership then run a workflow) although the documented rule is that mutations go through workflows.",
+   "evidence": [
+    "AGENTS.md:24 mutations go through workflows, not direct service calls from routes",
+    "packages/medusa/src/api/auth/mfa/factors/[id]/route.ts:24 authService.disableAuthMfa",
+    "packages/medusa/src/api/auth/mfa/factors/[id]/route.ts:31 route emits the domain event itself",
+    "packages/medusa/src/api/admin/fulfillment-sets/[id]/service-zones/[zone_id]/route.ts:66 membership invariant checked in the route"
+   ],
+   "worth": "low",
+   "confidence": "medium"
+  }
+ ],
+ "fine": [
+  {
+   "where": "packages/core/orchestration/ and packages/core/workflow-engine/",
+   "why": "Two workflow runtimes look like duplication, but one is the v1 engine and one its flagged replacement, each documented; merging them would be wasted work."
+  },
+  {
+   "where": "packages/core/framework/src/{utils,modules-sdk,workflows-sdk,orchestration}/",
+   "why": "Folders that only re-export other packages are a deliberate public facade for applications (AGENTS.md: apps import from @medusajs/framework/*)."
+  },
+  {
+   "where": "packages/modules/*",
+   "why": "Modules import framework, utils and types but not each other; relations go through link-modules and cross-module work through core-flows. The many look-alike module skeletons are intentional."
+  },
+  {
+   "where": "packages/modules/link-modules/",
+   "why": "It knows about many commerce modules by design: it is where cross-module relations are declared."
+  },
+  {
+   "where": "packages/core/core-flows/",
+   "why": "Depends on nearly every domain, but is split into one directory per domain and is the intended orchestration layer."
+  },
+  {
+   "where": "packages/core/types/",
+   "why": "One package everybody depends on, split by domain and holding contracts only."
+  },
+  {
+   "where": "packages/medusa/src/modules/",
+   "why": "Dozens of near-identical one-line files are re-export entry points for @medusajs/medusa/<module>."
+  }
+ ]
+}

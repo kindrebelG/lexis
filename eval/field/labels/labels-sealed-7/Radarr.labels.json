@@ -1,0 +1,127 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "QBittorrent.cs:34 takes ITorrentFileInfoReader from MediaFiles and CompletedDownloadService.cs:176 uses import results, while MediaFiles imports Download widely."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "getSelectedIds.ts:2 and getErrorMessage.ts:2 import types from Helpers, and useSelectState.tsx:4-6 imports utilities: generic shared code."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "src/NzbDrone.Core/Datastore/TableMapping.cs:107,166,172 is the central ORM registration, which must name the models."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "src/NzbDrone.Core/Datastore/TableMapping.cs:103,149,151 is central ORM registration of Extras models."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "HistoryService.cs:31-39 subscribes to MediaFiles events and MediaFiles queries IHistoryService (ImportApprovedMovie.cs:31): intended event wiring."
+ },
+ {
+  "id": 5,
+  "label": "true-useful",
+  "note": "updateMovies.js:2 builds a Store update action from Utilities and its only consumer is Store/Actions/Creators, so it is misplaced."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "src/NzbDrone.Core/Indexers/SeedConfigProvider.cs:9 returns the two-field TorrentSeedConfiguration, a trivial DTO placement matter."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "Parser models carry download-pipeline state: LocalMovie.cs:20, ReleaseInfo.cs:45 (PendingReleaseReason), RemoteMovie.cs:19."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "src/NzbDrone.Core/Datastore/TableMapping.cs:193 registers a type handler for ProfileFormatItem, ordinary mapping wiring."
+ },
+ {
+  "id": 9,
+  "label": "true-useful",
+  "note": "LocalMovie.cs:23,27, Parser.cs:188 and QualityParser.cs:97 make the parser depend on MediaFiles types and helpers."
+ },
+ {
+  "id": 10,
+  "label": "true-useful",
+  "note": "Helpers/Hooks/useAppPage.ts:6-18 is app bootstrap that dispatches Store fetches from a generic Helpers folder."
+ },
+ {
+  "id": 11,
+  "label": "true-idle",
+  "note": "movieFileActions.js:8 and createMovieSelector.js:3 import a tiny constants file of store section names; trivial placement."
+ },
+ {
+  "id": 12,
+  "label": "true-idle",
+  "note": "ImdbRating.tsx:4 and peers take only the Ratings types from Movie.ts, the expected domain type import."
+ },
+ {
+  "id": 13,
+  "label": "true-idle",
+  "note": "Migration 133:14 uses the MovieStatusType enum and TableMapping.cs:133,176 registers models: normal persistence wiring."
+ },
+ {
+  "id": 14,
+  "label": "true-idle",
+  "note": "AppFolderFactory.cs:34 and AppFolderInfo.cs:20 only obtain a logger through NzbDroneLogger."
+ },
+ {
+  "id": 15,
+  "label": "true-useful",
+  "note": "historyActions.js:3 and movieFileActions.js:5-6 import UI components so the state layer builds React elements for column labels."
+ },
+ {
+  "id": 16,
+  "label": "true-idle",
+  "note": "src/NzbDrone.Core/Blocklisting/BlocklistService.cs:30 handles DownloadFailedEvent, the intended event subscription."
+ },
+ {
+  "id": 17,
+  "label": "true-idle",
+  "note": "CommandResultReporter.cs:21 reads a tiny ambient context that CommandExecutor.cs:76 also sets."
+ },
+ {
+  "id": 18,
+  "label": "true-idle",
+  "note": "frontend/src/App/State/AppState.ts is the root Redux state type, a hub by design, as is the one-field ModelBase."
+ },
+ {
+  "id": 19,
+  "label": "true-useful",
+  "note": "ServiceInstall and ServiceUninstall ServiceHelper.cs differ only in namespace and one message."
+ },
+ {
+  "id": 20,
+  "label": "true-useful",
+  "note": "AutoTagging and CustomFormats each declare SpecificationMatchesGroup and YearSpecification with near-identical logic."
+ },
+ {
+  "id": 21,
+  "label": "true-idle",
+  "note": "The two FindMetadataFileFixture.cs files are parallel tests for different consumers (line 14), test support."
+ },
+ {
+  "id": 22,
+  "label": "true-idle",
+  "note": "The two ReflectionExtensions.cs differ only in namespace but are tiny test helpers."
+ },
+ {
+  "id": 23,
+  "label": "true-idle",
+  "note": "DelugeProxy.cs:39-260 is a cohesive Deluge RPC client, so auth and HTTP are its job and the 'files' names are just request payload and settings."
+ },
+ {
+  "id": 24,
+  "label": "true-idle",
+  "note": "interactiveImportActions.js:92-100 folder and item actions are used by separate subfolders (RecentFolderRow.tsx:9, InteractiveImportModalContent.tsx:43) of one feature slice."
+ }
+]

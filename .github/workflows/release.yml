@@ -1,0 +1,50 @@
+# A tag builds the program for every system and adds it to a release, once the tests pass on each.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, target: aarch64-apple-darwin, name: macos-arm64, test: true }
+          - { os: macos-15, target: x86_64-apple-darwin, name: macos-x64 }
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, name: linux-x64, test: true }
+          - { os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, name: linux-arm64 }
+          - { os: windows-2022, target: x86_64-pc-windows-msvc, name: windows-x64 }
+    runs-on: ${{ matrix.os }}
+    defaults: { run: { shell: bash } }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }} && rustup default stable
+      - if: matrix.test
+        run: git config --global user.name ci && git config --global user.email ci@example.com && cargo test --release --workspace --locked
+      - run: cargo build --release --locked --target ${{ matrix.target }}
+      - name: Pack and add to the release
+        run: |
+          file=lexis-${{ matrix.name }}.tar.gz
+          bin=lexis; [ "$RUNNER_OS" = Windows ] && bin=lexis.exe
+          tar -czf "$file" -C target/${{ matrix.target }}/release "$bin"
+          if command -v sha256sum >/dev/null; then sha256sum "$file"; else shasum -a 256 "$file"; fi > "$file.sha256"
+          gh release create "$GITHUB_REF_NAME" --title "lexis ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md --generate-notes 2>/dev/null || true
+          gh release upload "$GITHUB_REF_NAME" "$file" "$file.sha256" --clobber
+      # For a person with a Mac: one folder with the program, a step that installs it and what to do then.
+      - name: Pack for Apple silicon Macs, to be downloaded by hand
+        if: matrix.name == 'macos-arm64'
+        run: |
+          folder=lexis-mac-apple-silicon
+          mkdir "$folder"
+          cp target/${{ matrix.target }}/release/lexis scripts/mac/install.sh "$folder/"
+          sed "s/@VERSION@/${GITHUB_REF_NAME#v}/" scripts/mac/README.txt > "$folder/README.txt"
+          ditto -c -k --norsrc --noextattr --keepParent "$folder" "$folder.zip"
+          shasum -a 256 "$folder.zip" > "$folder.zip.sha256"
+          gh release upload "$GITHUB_REF_NAME" "$folder.zip" "$folder.zip.sha256" --clobber
+  check:
+    needs: build
+    permissions: { contents: read }
+    uses: ./.github/workflows/check.yml

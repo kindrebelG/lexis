@@ -1,0 +1,436 @@
+{
+ "repo": "bagisto",
+ "summary": "Bagisto is a Laravel e-commerce platform built as a modular monolith of Webkul packages. Most domain logic sits in one package per concept, while the Admin and Shop packages hold the back-office and storefront surfaces for all of them. This drawing groups the domain packages into business contexts and pulls the matching Admin and Shop files into each.",
+ "contexts": [
+  {
+   "name": "catalog",
+   "paths": [
+    "packages/Webkul/Product/",
+    "packages/Webkul/Attribute/",
+    "packages/Webkul/Category/",
+    "packages/Webkul/Admin/src/Http/Controllers/Catalog/",
+    "packages/Webkul/Admin/src/DataGrids/Catalog/",
+    "packages/Webkul/Admin/src/Resources/views/catalog/",
+    "packages/Webkul/Admin/src/Resources/views/components/catalog/",
+    "packages/Webkul/Admin/src/Resources/views/components/products/",
+    "packages/Webkul/Admin/src/Routes/web/catalog-routes.php",
+    "packages/Webkul/Admin/src/Http/Requests/ProductForm.php",
+    "packages/Webkul/Admin/src/Http/Requests/CategoryRequest.php",
+    "packages/Webkul/Admin/src/Http/Requests/InventoryRequest.php",
+    "packages/Webkul/Admin/src/Validations/",
+    "packages/Webkul/Admin/src/Exports/ProductDataGridExport.php",
+    "packages/Webkul/Admin/src/Http/Resources/ProductResource.php",
+    "packages/Webkul/Admin/src/Http/Resources/CategoryTreeResource.php",
+    "packages/Webkul/Admin/src/Http/Resources/AttributeResource.php",
+    "packages/Webkul/Admin/src/Http/Resources/AttributeOptionResource.php",
+    "packages/Webkul/Admin/src/Http/Controllers/SearchEngineController.php",
+    "packages/Webkul/Shop/src/Http/Controllers/ProductController.php",
+    "packages/Webkul/Shop/src/Http/Controllers/SearchController.php",
+    "packages/Webkul/Shop/src/Http/Controllers/ProductsCategoriesProxyController.php",
+    "packages/Webkul/Shop/src/Http/Controllers/API/ProductController.php",
+    "packages/Webkul/Shop/src/Http/Controllers/API/CategoryController.php",
+    "packages/Webkul/Shop/src/Http/Controllers/API/ReviewController.php",
+    "packages/Webkul/Shop/src/Resources/views/products/",
+    "packages/Webkul/Shop/src/Resources/views/categories/",
+    "packages/Webkul/Shop/src/Resources/views/search/",
+    "packages/Webkul/Shop/src/Resources/views/components/products/",
+    "packages/Webkul/Shop/src/Resources/views/components/categories/",
+    "packages/Webkul/Shop/src/Http/Resources/ProductResource.php",
+    "packages/Webkul/Shop/src/Http/Resources/ProductCardResource.php",
+    "packages/Webkul/Shop/src/Http/Resources/ProductReviewResource.php",
+    "packages/Webkul/Shop/src/Http/Resources/CategoryResource.php",
+    "packages/Webkul/Shop/src/Http/Resources/CategoryTreeResource.php",
+    "packages/Webkul/Shop/src/Http/Resources/AttributeResource.php",
+    "packages/Webkul/Shop/src/Http/Resources/AttributeOptionResource.php",
+    "packages/Webkul/Shop/src/Helpers/CatalogApiCache.php",
+    "packages/Webkul/Shop/src/Listeners/CatalogCache.php"
+   ],
+   "about": "Products and their types, attributes and families, categories, reviews and product search, in admin and storefront.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "booking",
+   "paths": [
+    "packages/Webkul/BookingProduct/",
+    "packages/Webkul/Admin/src/Http/Controllers/Sales/BookingController.php",
+    "packages/Webkul/Admin/src/Http/Controllers/Sales/BookingProductController.php",
+    "packages/Webkul/Admin/src/DataGrids/Sales/BookingDataGrid.php",
+    "packages/Webkul/Admin/src/Resources/views/sales/bookings/",
+    "packages/Webkul/Shop/src/Http/Controllers/BookingProductController.php"
+   ],
+   "about": "Bookable products: slots, tickets, rentals and the resulting bookings.",
+   "basis": "directory"
+  },
+  {
+   "name": "inventory",
+   "paths": [
+    "packages/Webkul/Inventory/",
+    "packages/Webkul/Admin/src/Http/Controllers/Settings/InventorySourceController.php",
+    "packages/Webkul/Admin/src/DataGrids/Settings/InventorySourcesDataGrid.php",
+    "packages/Webkul/Admin/src/Resources/views/settings/inventory-sources/",
+    "packages/Webkul/Admin/src/Http/Requests/InventorySourceRequest.php"
+   ],
+   "about": "Inventory sources that stock is held in.",
+   "basis": "directory"
+  },
+  {
+   "name": "promotions-and-pricing",
+   "paths": [
+    "packages/Webkul/CartRule/",
+    "packages/Webkul/CatalogRule/",
+    "packages/Webkul/Rule/",
+    "packages/Webkul/Omnibus/",
+    "packages/Webkul/Admin/src/Http/Controllers/Marketing/Promotions/",
+    "packages/Webkul/Admin/src/DataGrids/Marketing/Promotions/",
+    "packages/Webkul/Admin/src/Resources/views/marketing/promotions/",
+    "packages/Webkul/Admin/src/Http/Requests/CartRuleRequest.php",
+    "packages/Webkul/Admin/src/Http/Requests/CatalogRuleRequest.php"
+   ],
+   "about": "Cart and catalog price rules, coupons, and prior-price (Omnibus) disclosure.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "cart-and-checkout",
+   "paths": [
+    "packages/Webkul/Checkout/",
+    "packages/Webkul/Shop/src/Http/Controllers/CartController.php",
+    "packages/Webkul/Shop/src/Http/Controllers/OnepageController.php",
+    "packages/Webkul/Shop/src/Http/Controllers/API/CartController.php",
+    "packages/Webkul/Shop/src/Http/Controllers/API/OnepageController.php",
+    "packages/Webkul/Shop/src/Resources/views/checkout/",
+    "packages/Webkul/Shop/src/Routes/checkout-routes.php",
+    "packages/Webkul/Shop/src/Http/Resources/CartResource.php",
+    "packages/Webkul/Shop/src/Http/Resources/CartItemResource.php",
+    "packages/Webkul/Shop/src/Http/Requests/CartAddressRequest.php",
+    "packages/Webkul/Admin/src/Http/Controllers/Sales/CartController.php",
+    "packages/Webkul/Admin/src/Http/Resources/CartResource.php",
+    "packages/Webkul/Admin/src/Http/Resources/CartItemResource.php",
+    "packages/Webkul/Admin/src/Http/Requests/CartAddressRequest.php",
+    "packages/Webkul/Admin/src/Http/Controllers/Customers/Customer/CartController.php"
+   ],
+   "about": "The cart and one-page checkout up to order placement.",
+   "basis": "directory"
+  },
+  {
+   "name": "orders-and-fulfilment",
+   "paths": [
+    "packages/Webkul/Sales/",
+    "packages/Webkul/Admin/src/Http/Controllers/Sales/",
+    "packages/Webkul/Admin/src/DataGrids/Sales/",
+    "packages/Webkul/Admin/src/Resources/views/sales/",
+    "packages/Webkul/Admin/src/Routes/web/sales-routes.php",
+    "packages/Webkul/Admin/src/Listeners/Order.php",
+    "packages/Webkul/Admin/src/Listeners/Invoice.php",
+    "packages/Webkul/Admin/src/Listeners/Refund.php",
+    "packages/Webkul/Admin/src/Listeners/Shipment.php",
+    "packages/Webkul/Admin/src/Mail/Order/",
+    "packages/Webkul/Admin/src/Resources/views/emails/orders/",
+    "packages/Webkul/Admin/src/Http/Resources/OrderItemResource.php",
+    "packages/Webkul/Admin/src/Http/Resources/TransactionResource.php",
+    "packages/Webkul/Shop/src/Http/Controllers/Customer/Account/OrderController.php",
+    "packages/Webkul/Shop/src/Http/Controllers/Customer/Account/DownloadableProductController.php",
+    "packages/Webkul/Shop/src/DataGrids/OrderDataGrid.php",
+    "packages/Webkul/Shop/src/DataGrids/DownloadableProductDataGrid.php",
+    "packages/Webkul/Shop/src/Resources/views/customers/account/orders/",
+    "packages/Webkul/Shop/src/Resources/views/customers/account/downloadable-products/",
+    "packages/Webkul/Shop/src/Listeners/Order.php",
+    "packages/Webkul/Shop/src/Listeners/Invoice.php",
+    "packages/Webkul/Shop/src/Listeners/Refund.php",
+    "packages/Webkul/Shop/src/Listeners/Shipment.php",
+    "packages/Webkul/Shop/src/Mail/Order/",
+    "packages/Webkul/Shop/src/Resources/views/emails/orders/",
+    "packages/Webkul/Shop/src/Mail/Customer/InvoiceOverdueReminder.php",
+    "packages/Webkul/Shop/src/Mail/Customer/NoteNotification.php"
+   ],
+   "about": "Orders, invoices, shipments, refunds, transactions and downloadable purchases.",
+   "basis": "directory"
+  },
+  {
+   "name": "returns-and-withdrawals",
+   "paths": [
+    "packages/Webkul/RMA/",
+    "packages/Webkul/EUWithdrawal/",
+    "packages/Webkul/Admin/src/Http/Controllers/Sales/RMA/",
+    "packages/Webkul/Admin/src/DataGrids/Sales/RMA/",
+    "packages/Webkul/Admin/src/Resources/views/sales/rma/",
+    "packages/Webkul/Admin/src/Mail/Admin/RMA/",
+    "packages/Webkul/Admin/src/Resources/views/emails/rma/",
+    "packages/Webkul/Admin/src/Http/Controllers/Sales/EUWithdrawalController.php",
+    "packages/Webkul/Admin/src/DataGrids/Sales/EUWithdrawalDataGrid.php",
+    "packages/Webkul/Admin/src/Resources/views/sales/eu-withdrawals/",
+    "packages/Webkul/Shop/src/Http/Controllers/Customer/Account/RMAController.php",
+    "packages/Webkul/Shop/src/DataGrids/RMA/",
+    "packages/Webkul/Shop/src/Mail/Customer/RMA/",
+    "packages/Webkul/Shop/src/Resources/views/customers/account/rma/",
+    "packages/Webkul/Shop/src/Resources/views/emails/customers/rma/",
+    "packages/Webkul/Shop/src/Http/Controllers/EUWithdrawalController.php",
+    "packages/Webkul/Shop/src/Http/Controllers/Customer/Account/EUWithdrawalController.php",
+    "packages/Webkul/Shop/src/Http/Requests/EUWithdrawal/",
+    "packages/Webkul/Shop/src/Listeners/EUWithdrawal/",
+    "packages/Webkul/Shop/src/Mail/Customer/EUWithdrawal/",
+    "packages/Webkul/Shop/src/Resources/views/eu-withdrawals/",
+    "packages/Webkul/Shop/src/Resources/views/customers/account/eu-withdrawals/",
+    "packages/Webkul/Shop/src/Resources/views/emails/customers/eu-withdrawal/"
+   ],
+   "about": "Return merchandise authorisations and the EU right-of-withdrawal flow.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "payments",
+   "paths": [
+    "packages/Webkul/Payment/",
+    "packages/Webkul/Paypal/",
+    "packages/Webkul/Stripe/",
+    "packages/Webkul/Razorpay/",
+    "packages/Webkul/PayU/",
+    "packages/Webkul/PhonePe/",
+    "packages/Webkul/PayGlocal/"
+   ],
+   "about": "The payment method registry and each gateway integration.",
+   "basis": "directory"
+  },
+  {
+   "name": "shipping",
+   "paths": [
+    "packages/Webkul/Shipping/"
+   ],
+   "about": "Shipping carriers and rate calculation.",
+   "basis": "directory"
+  },
+  {
+   "name": "tax",
+   "paths": [
+    "packages/Webkul/Tax/",
+    "packages/Webkul/Admin/src/Http/Controllers/Settings/Tax/",
+    "packages/Webkul/Admin/src/DataGrids/Settings/TaxRateDataGrid.php",
+    "packages/Webkul/Admin/src/DataGrids/Settings/TaxCategoryDataGrid.php",
+    "packages/Webkul/Admin/src/Resources/views/settings/taxes/",
+    "packages/Webkul/Admin/src/Http/Requests/TaxRateRequest.php",
+    "packages/Webkul/Admin/src/Http/Resources/TaxCategoryResource.php"
+   ],
+   "about": "Tax categories, rates and calculation.",
+   "basis": "directory"
+  },
+  {
+   "name": "customers",
+   "paths": [
+    "packages/Webkul/Customer/",
+    "packages/Webkul/SocialLogin/",
+    "packages/Webkul/GDPR/",
+    "packages/Webkul/Admin/src/Http/Controllers/Customers/",
+    "packages/Webkul/Admin/src/DataGrids/Customers/",
+    "packages/Webkul/Admin/src/Resources/views/customers/",
+    "packages/Webkul/Admin/src/Routes/web/customers-routes.php",
+    "packages/Webkul/Admin/src/Listeners/Customer.php",
+    "packages/Webkul/Admin/src/Listeners/GDPR.php",
+    "packages/Webkul/Admin/src/Mail/Customer/",
+    "packages/Webkul/Admin/src/Resources/views/emails/customers/",
+    "packages/Webkul/Admin/src/Http/Requests/AddressRequest.php",
+    "packages/Webkul/Admin/src/Http/Resources/AddressResource.php",
+    "packages/Webkul/Admin/src/Http/Resources/CompareItemResource.php",
+    "packages/Webkul/Admin/src/Http/Resources/WishlistItemResource.php",
+    "packages/Webkul/Shop/src/Http/Controllers/Customer/",
+    "packages/Webkul/Shop/src/Http/Controllers/API/CustomerController.php",
+    "packages/Webkul/Shop/src/Http/Controllers/API/AddressController.php",
+    "packages/Webkul/Shop/src/Http/Controllers/API/WishlistController.php",
+    "packages/Webkul/Shop/src/Http/Controllers/API/CompareController.php",
+    "packages/Webkul/Shop/src/Http/Controllers/CompareController.php",
+    "packages/Webkul/Shop/src/Resources/views/customers/",
+    "packages/Webkul/Shop/src/Resources/views/compare/",
+    "packages/Webkul/Shop/src/Http/Requests/Customer/",
+    "packages/Webkul/Shop/src/Listeners/Customer.php",
+    "packages/Webkul/Shop/src/Listeners/GDPR.php",
+    "packages/Webkul/Shop/src/Mail/Customer/",
+    "packages/Webkul/Shop/src/Resources/views/emails/customers/",
+    "packages/Webkul/Shop/src/Routes/customer-routes.php",
+    "packages/Webkul/Shop/src/Http/Middleware/AuthenticateCustomer.php",
+    "packages/Webkul/Shop/src/Http/Middleware/EnsureGDPRIsEnabled.php",
+    "packages/Webkul/Shop/src/DataGrids/GDPRRequestsDatagrid.php",
+    "packages/Webkul/Shop/src/Http/Resources/AddressResource.php",
+    "packages/Webkul/Shop/src/Http/Resources/WishlistResource.php",
+    "packages/Webkul/Shop/src/Http/Resources/CompareItemResource.php"
+   ],
+   "about": "Customer accounts, groups, addresses, wishlist, compare, social sign-in and data-protection requests.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "marketing-and-seo",
+   "paths": [
+    "packages/Webkul/Marketing/",
+    "packages/Webkul/Sitemap/",
+    "packages/Webkul/SocialShare/",
+    "packages/Webkul/Admin/src/Http/Controllers/Marketing/",
+    "packages/Webkul/Admin/src/DataGrids/Marketing/",
+    "packages/Webkul/Admin/src/Resources/views/marketing/",
+    "packages/Webkul/Admin/src/Routes/web/marketing-routes.php",
+    "packages/Webkul/Shop/src/Http/Controllers/SubscriptionController.php",
+    "packages/Webkul/Shop/src/Http/Controllers/SitemapController.php",
+    "packages/Webkul/Shop/src/Mail/Customer/SubscriptionNotification.php",
+    "packages/Webkul/Shop/src/Resources/views/emails/customers/subscribed.blade.php",
+    "packages/Webkul/Shop/src/Resources/views/emails/customers/newsletter-unsubscribe.blade.php",
+    "packages/Webkul/Core/src/Models/SubscribersList.php",
+    "packages/Webkul/Core/src/Repositories/SubscribersListRepository.php"
+   ],
+   "about": "Campaigns, email templates, events, newsletter subscriptions, search terms, URL rewrites and sitemaps.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "content-and-theming",
+   "paths": [
+    "packages/Webkul/CMS/",
+    "packages/Webkul/Theme/",
+    "packages/Webkul/Admin/src/Http/Controllers/CMS/",
+    "packages/Webkul/Admin/src/DataGrids/CMS/",
+    "packages/Webkul/Admin/src/Resources/views/cms/",
+    "packages/Webkul/Admin/src/Routes/web/cms-routes.php",
+    "packages/Webkul/Admin/src/Http/Controllers/Appearance/",
+    "packages/Webkul/Admin/src/Resources/views/appearance/",
+    "packages/Webkul/Admin/src/Resources/views/components/appearance/",
+    "packages/Webkul/Admin/src/Routes/web/appearance-routes.php",
+    "packages/Webkul/Admin/src/Http/Controllers/TinyMCEController.php",
+    "packages/Webkul/Shop/src/Http/Controllers/PageController.php",
+    "packages/Webkul/Shop/src/Resources/views/cms/",
+    "packages/Webkul/Shop/src/Http/Controllers/HomeController.php",
+    "packages/Webkul/Shop/src/Resources/views/home/"
+   ],
+   "about": "CMS pages and the storefront's themes and configurable sections.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "admin-identity-and-access",
+   "paths": [
+    "packages/Webkul/User/",
+    "packages/Webkul/Admin/src/Http/Controllers/User/",
+    "packages/Webkul/Admin/src/Http/Controllers/Settings/UserController.php",
+    "packages/Webkul/Admin/src/Http/Controllers/Settings/RoleController.php",
+    "packages/Webkul/Admin/src/DataGrids/Settings/UserDataGrid.php",
+    "packages/Webkul/Admin/src/DataGrids/Settings/RolesDataGrid.php",
+    "packages/Webkul/Admin/src/Resources/views/users/",
+    "packages/Webkul/Admin/src/Resources/views/account/",
+    "packages/Webkul/Admin/src/Resources/views/settings/users/",
+    "packages/Webkul/Admin/src/Resources/views/settings/roles/",
+    "packages/Webkul/Admin/src/Routes/web/auth-routes.php",
+    "packages/Webkul/Admin/src/Mail/Admin/BackupCodesNotification.php",
+    "packages/Webkul/Admin/src/Mail/Admin/ResetPasswordNotification.php",
+    "packages/Webkul/Admin/src/Resources/views/emails/admin/",
+    "packages/Webkul/Admin/src/Http/Requests/UserForm.php",
+    "packages/Webkul/Admin/src/Listeners/Admin.php"
+   ],
+   "about": "Admin users, roles, permissions, sign-in and two-factor authentication.",
+   "basis": "directory"
+  },
+  {
+   "name": "store-setup",
+   "paths": [
+    "packages/Webkul/Admin/src/Http/Controllers/Settings/ChannelController.php",
+    "packages/Webkul/Admin/src/Http/Controllers/Settings/LocaleController.php",
+    "packages/Webkul/Admin/src/Http/Controllers/Settings/CurrencyController.php",
+    "packages/Webkul/Admin/src/Http/Controllers/Settings/ExchangeRateController.php",
+    "packages/Webkul/Admin/src/DataGrids/Settings/ChannelDataGrid.php",
+    "packages/Webkul/Admin/src/DataGrids/Settings/LocalesDataGrid.php",
+    "packages/Webkul/Admin/src/DataGrids/Settings/CurrencyDataGrid.php",
+    "packages/Webkul/Admin/src/DataGrids/Settings/ExchangeRatesDataGrid.php",
+    "packages/Webkul/Admin/src/Resources/views/settings/channels/",
+    "packages/Webkul/Admin/src/Resources/views/settings/locales/",
+    "packages/Webkul/Admin/src/Resources/views/settings/currencies/",
+    "packages/Webkul/Admin/src/Resources/views/settings/exchange-rates/",
+    "packages/Webkul/Admin/src/Listeners/ExchangeRate.php",
+    "packages/Webkul/Core/src/Models/Channel.php",
+    "packages/Webkul/Core/src/Models/ChannelTranslation.php",
+    "packages/Webkul/Core/src/Models/Currency.php",
+    "packages/Webkul/Core/src/Models/CurrencyExchangeRate.php",
+    "packages/Webkul/Core/src/Models/Locale.php",
+    "packages/Webkul/Core/src/Repositories/ChannelRepository.php",
+    "packages/Webkul/Core/src/Repositories/CurrencyRepository.php",
+    "packages/Webkul/Core/src/Repositories/ExchangeRateRepository.php",
+    "packages/Webkul/Core/src/Repositories/LocaleRepository.php",
+    "packages/Webkul/Core/src/Helpers/Exchange/",
+    "packages/Webkul/Core/src/Console/Commands/ExchangeRateUpdate.php"
+   ],
+   "about": "Sales channels, locales, currencies and exchange rates.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "data-transfer",
+   "paths": [
+    "packages/Webkul/DataTransfer/",
+    "packages/Webkul/Admin/src/Http/Controllers/Settings/DataTransfer/",
+    "packages/Webkul/Admin/src/DataGrids/Settings/DataTransfer/",
+    "packages/Webkul/Admin/src/Resources/views/settings/data-transfer/"
+   ],
+   "about": "Queued bulk import of products, customers and tax rates.",
+   "basis": "directory"
+  },
+  {
+   "name": "reporting",
+   "paths": [
+    "packages/Webkul/Admin/src/Helpers/Reporting/",
+    "packages/Webkul/Admin/src/Helpers/Reporting.php",
+    "packages/Webkul/Admin/src/Helpers/Dashboard.php",
+    "packages/Webkul/Admin/src/Http/Controllers/Reporting/",
+    "packages/Webkul/Admin/src/Http/Controllers/DashboardController.php",
+    "packages/Webkul/Admin/src/Resources/views/reporting/",
+    "packages/Webkul/Admin/src/Resources/views/dashboard/",
+    "packages/Webkul/Admin/src/Routes/web/reporting-routes.php",
+    "packages/Webkul/Admin/src/Exports/ReportingExport.php"
+   ],
+   "about": "Dashboard and sales, customer and product analytics.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "notifications-and-health",
+   "paths": [
+    "packages/Webkul/Notification/",
+    "packages/Webkul/Admin/src/Notifications/",
+    "packages/Webkul/Admin/src/SystemHealth/",
+    "packages/Webkul/Admin/src/Http/Controllers/NotificationController.php",
+    "packages/Webkul/Admin/src/Listeners/Notification.php",
+    "packages/Webkul/Admin/src/Events/NotificationCreated.php",
+    "packages/Webkul/Admin/src/Resources/views/notifications/",
+    "packages/Webkul/Admin/src/Resources/views/components/notifications/",
+    "packages/Webkul/Admin/src/Resources/views/components/system-health/",
+    "packages/Webkul/Admin/src/Routes/web/notification-routes.php",
+    "packages/Webkul/Admin/src/Config/notification-groups.php",
+    "packages/Webkul/Admin/src/Config/notification-types.php",
+    "packages/Webkul/Admin/src/Config/system-health.php",
+    "packages/Webkul/Admin/src/Http/Middleware/InspectSystemHealth.php",
+    "packages/Webkul/Admin/src/Helpers/Broadcasting.php",
+    "packages/Webkul/Admin/src/Http/Requests/NotificationFeedRequest.php",
+    "packages/Webkul/Admin/src/Http/Resources/NotificationResource.php"
+   ],
+   "about": "The admin notification feed and the system health checks that raise problems into it.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "ai-assistance",
+   "paths": [
+    "packages/Webkul/MagicAI/",
+    "packages/Webkul/Admin/src/Http/Controllers/MagicAIController.php",
+    "packages/Webkul/Admin/src/Http/Requests/MagicAI/"
+   ],
+   "about": "Provider-agnostic AI content and image generation.",
+   "basis": "directory"
+  },
+  {
+   "name": "installation",
+   "paths": [
+    "packages/Webkul/Installer/"
+   ],
+   "about": "Command-line and web installer with seed data.",
+   "basis": "directory"
+  }
+ ],
+ "shared": [
+  "packages/Webkul/Core/",
+  "packages/Webkul/DataGrid/",
+  "packages/Webkul/FPC/",
+  "packages/Webkul/ImageCache/",
+  "packages/Webkul/DebugBar/",
+  "packages/Webkul/Admin/",
+  "packages/Webkul/Shop/",
+  "app/",
+  "bootstrap/",
+  "config/",
+  "routes/"
+ ]
+}

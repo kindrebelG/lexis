@@ -1,0 +1,26 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "src/main/java/io/pillopl/library/lending/book/ and src/main/java/io/pillopl/library/lending/patron/",
+  "says": "use each other: 12 links from src/main/java/io/pillopl/library/lending/book/ to src/main/java/io/pillopl/library/lending/patron/, 11 back",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "src/main/java/io/pillopl/library/lending/patron/application/hold/FindAvailableBook.java",
+    "text": "uses `AvailableBook` of src/main/java/io/pillopl/library/lending/book/model/AvailableBook.java, as do 4 other files of src/main/java/io/pillopl/library/lending/patron/"
+   },
+   {
+    "line": 5,
+    "path": "src/main/java/io/pillopl/library/lending/patron/application/checkout/CheckingOutBookOnHold.java",
+    "text": "uses `BookOnHold` of src/main/java/io/pillopl/library/lending/book/model/BookOnHold.java, as do 4 other files of src/main/java/io/pillopl/library/lending/patron/"
+   },
+   {
+    "line": 4,
+    "path": "src/main/java/io/pillopl/library/lending/patron/application/hold/HandleDuplicateHold.java",
+    "text": "uses `BookDuplicateHoldFound` of src/main/java/io/pillopl/library/lending/book/model/BookDuplicateHoldFound.java"
+   }
+  ],
+  "action": "src/main/java/io/pillopl/library/lending/patron/ takes only `AvailableBook`, `BookDuplicateHoldFound`, `BookOnHold` from src/main/java/io/pillopl/library/lending/book/. Hand those in from outside, or give them a place below both."
+ }
+]

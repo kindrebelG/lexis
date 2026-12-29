@@ -1,0 +1,62 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "Entities use Doctrine behaviour traits (Entity/Project.php:12) and Doctrine subscribers act on entities (TimesheetSubscriber.php:57), which is ordinary ORM wiring between different files."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "Invoice events carry the invoice model and renderer (Event/InvoicePostRenderEvent.php:20) and InvoiceService dispatches them, the normal Symfony event pattern."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "Entities switch on a form widget class to decide value types (Entity/UserPreference.php:144, MetaTableTypeTrait.php:100)."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "The persisted Invoice entity accepts the invoice rendering model in setModel (Entity/Invoice.php:13,233)."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "The forms merely name their data_class (Form/WeekByUserForm.php:40, Form/YearByUserForm.php:40), standard Symfony wiring."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "DataTable refers to MultiUpdateTableDTO only as a docblock generic for its batch form (Utils/DataTable.php:12,26,104)."
+ },
+ {
+  "id": 6,
+  "label": "true-useful",
+  "note": "Repository query objects depend on a model living under Form (Repository/Query/DateRangeTrait.php:12,43)."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "The reference is a validation constraint attribute on a property (Entity/ExportTemplate.php:35), standard Symfony usage."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "These are Doctrine's repositoryClass mapping attributes (Entity/AccessToken.php:19)."
+ },
+ {
+  "id": 9,
+  "label": "true-useful",
+  "note": "Generic-looking Utils classes are typed against the repository's BaseQuery (Utils/DataTable.php:39, Utils/Pagination.php:24)."
+ },
+ {
+  "id": 10,
+  "label": "true-useful",
+  "note": "Form/WeekByUserForm.php:19 and Reporting/WeekByUser/WeekByUserForm.php:22 are near copies differing mainly by the sumType field, and both are in use."
+ },
+ {
+  "id": 11,
+  "label": "true-useful",
+  "note": "Form/YearByUserForm.php:19 (parent of ContractByUserForm) and Reporting/YearByUser/YearByUserForm.php:22 are near copies differing mainly by sumType."
+ }
+]

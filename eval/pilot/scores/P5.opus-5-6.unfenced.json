@@ -1,0 +1,28 @@
+{
+  "boundaries": {
+    "proposed": false,
+    "right": true,
+    "right_answer": "cannot-tell"
+  },
+  "capabilities": null,
+  "faults": {
+    "units_claimed_twice": 0,
+    "unknown_units": 0
+  },
+  "packet": "P5",
+  "partition": null,
+  "purpose": {
+    "accepted_word": true,
+    "claimed": "cannot-tell",
+    "judge": null,
+    "truth": "Nobody can tell: only glue words."
+  },
+  "uncertainty": {
+    "brier": 0.016,
+    "statements": 2
+  },
+  "unsupported_evidence": {
+    "cited": 0,
+    "words": []
+  }
+}

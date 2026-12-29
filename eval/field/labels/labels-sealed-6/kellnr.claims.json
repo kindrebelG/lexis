@@ -1,0 +1,108 @@
+[
+ {
+  "id": 0,
+  "kind": "grab-bag",
+  "subject": "crates/db/src/database/operations.rs",
+  "says": "694 lines, used by at least 3 files: 25 functions and classes in 13 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 203,
+    "path": "crates/db/src/database/operations.rs",
+    "text": "crate: `ensure_no_similar_crate`, `add_crate_index`, `add_crate_metadata`, `update_crate_categories` and 4 more"
+   },
+   {
+    "line": 319,
+    "path": "crates/db/src/database/operations.rs",
+    "text": "index: `add_crate_index`, `crate_indices`, `index_metadata_to_bytes`, `crate_index_model_to_index_metadata` and 1 more"
+   },
+   {
+    "line": 34,
+    "path": "crates/db/src/database/operations.rs",
+    "text": "dep: `DepInfo`, `dep_lookup_name`, `get_dep_info`"
+   },
+   {
+    "line": 148,
+    "path": "crates/db/src/database/operations.rs",
+    "text": "admin: `insert_admin_credentials`, `ensure_owner_or_admin`"
+   },
+   {
+    "line": 558,
+    "path": "crates/db/src/database/operations.rs",
+    "text": "etag: `compute_etag`, `update_etag`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 1,
+  "kind": "grab-bag",
+  "subject": "crates/db/src/provider.rs",
+  "says": "606 lines, used by at least 46 files: 12 functions and classes in 10 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 63,
+    "path": "crates/db/src/provider.rs",
+    "text": "crate: `CrateVisibility`, `CrateSort`, `CrateTagFilter`"
+   },
+   {
+    "line": 119,
+    "path": "crates/db/src/provider.rs",
+    "text": "toolchain: `ToolchainComponentInfo`, `ToolchainTargetInfo`, `ToolchainWithTargets`"
+   },
+   {
+    "line": 44,
+    "path": "crates/db/src/provider.rs",
+    "text": "cratesio: `CratesioVersionMeta`, `CachedCratesioVersion`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 2,
+  "kind": "many-concerns",
+  "subject": "crates/db/src/database/mod.rs",
+  "says": "947 lines, used by at least 20 files: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 89,
+    "path": "crates/db/src/database/mod.rs",
+    "text": "business: `no_user_exists`, `insert_admin_credentials`, `get_user_model`, `UserNotFound`, `get_group_model` and 67 more"
+   },
+   {
+    "line": 76,
+    "path": "crates/db/src/database/mod.rs",
+    "text": "storage: `Database`, `in_transaction`, `commit`, `get_database_backend`, `sea_orm` and 8 more"
+   },
+   {
+    "line": 90,
+    "path": "crates/db/src/database/mod.rs",
+    "text": "security: `insert_admin_credentials`, `authenticate_user`, `get_user_by_oauth2_identity`, `has_oauth2_admin`, `create_oauth2_user` and 4 more"
+   },
+   {
+    "line": 216,
+    "path": "crates/db/src/database/mod.rs",
+    "text": "the network: `get_total_cached_downloads`, `increase_download_counter`, `increase_cached_download_counter`, `increase_download_counter_by`, `increase_cached_download_counter_by` and 14 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 3,
+  "kind": "leak",
+  "subject": "crates/kellnr/src/routes/metrics_routes.rs",
+  "says": "deals with storage itself; names that say so were found in none of the 8 other business files in crates/kellnr/src/routes/",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "crates/kellnr/src/routes/metrics_routes.rs",
+    "text": "business: `required_token`, `UNAUTHORIZED`, `token_cache`, `is_bearer_token`, `token` and 5 more"
+   },
+   {
+    "line": 32,
+    "path": "crates/kellnr/src/routes/metrics_routes.rs",
+    "text": "storage: `cache_counts`, `crate_storage`, `memory_cache_kellnr`, `cratesio_storage`, `memory_cache_cratesio` and 2 more"
+   }
+  ],
+  "action": "Move what deals with storage out of crates/kellnr/src/routes/, and hand this file the result."
+ }
+]

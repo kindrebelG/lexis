@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 0,
+  "mixes": false,
+  "why": "Spring bean scanning and dispatch of outbox event listeners (line 91)."
+ },
+ {
+  "id": 1,
+  "level": 0,
+  "mixes": false,
+  "why": "Interface for localisation message sources (line 17)."
+ },
+ {
+  "id": 2,
+  "level": 0,
+  "mixes": false,
+  "why": "Deprecated generic scheduled-task interface (line 18)."
+ },
+ {
+  "id": 3,
+  "level": 0,
+  "mixes": false,
+  "why": "Module AOP advice point that loads and instantiates classes (line 52)."
+ },
+ {
+  "id": 4,
+  "level": 3,
+  "mixes": false,
+  "why": "Assigns encounters to a new visit by encounter-type to visit-type mapping (line 60), with a little caching and property parsing."
+ },
+ {
+  "id": 5,
+  "level": 0,
+  "mixes": false,
+  "why": "Deprecated authorization exception class (line 32)."
+ },
+ {
+  "id": 6,
+  "level": 0,
+  "mixes": false,
+  "why": "Spring component-scan type filter for a profile annotation (line 32)."
+ },
+ {
+  "id": 7,
+  "level": 0,
+  "mixes": false,
+  "why": "Annotation that disables data handlers on a field (line 38)."
+ },
+ {
+  "id": 8,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic Hibernate DAO for get, save and delete (line 24)."
+ },
+ {
+  "id": 9,
+  "level": 3,
+  "mixes": false,
+  "why": "Entity for a concept's numeric reference range with criteria and priority (line 39), declared with JPA mapping."
+ },
+ {
+  "id": 10,
+  "level": 0,
+  "mixes": false,
+  "why": "URL pattern expansion and authorization rule plumbing for servlets (line 125)."
+ },
+ {
+  "id": 11,
+  "level": 4,
+  "mixes": false,
+  "why": "Validates a patient's gender and preferred identifier (line 68)."
+ },
+ {
+  "id": 12,
+  "level": 0,
+  "mixes": false,
+  "why": "Bridges the legacy user context to Spring Security authentication (line 96)."
+ },
+ {
+  "id": 13,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic email-like message creation, templating and sending to users and roles (line 95)."
+ },
+ {
+  "id": 14,
+  "level": 1,
+  "mixes": false,
+  "why": "Mostly class loading, serialization and handler lookup for custom attribute datatypes (line 54), a platform extension mechanism."
+ },
+ {
+  "id": 15,
+  "level": 3,
+  "mixes": false,
+  "why": "Provider role metadata entity, a clinical concept with JPA mapping (line 32)."
+ },
+ {
+  "id": 16,
+  "level": 3,
+  "mixes": false,
+  "why": "Order group attribute type entity, a clinical ordering concept with JPA mapping (line 32)."
+ },
+ {
+  "id": 17,
+  "level": 0,
+  "mixes": false,
+  "why": "Reads and writes locale and global properties over raw JDBC (line 51)."
+ },
+ {
+  "id": 18,
+  "level": 0,
+  "mixes": false,
+  "why": "Loads message property bundles from the classpath (line 52)."
+ },
+ {
+  "id": 19,
+  "level": 4,
+  "mixes": false,
+  "why": "Requires concept, program workflow and state on a state conversion (line 53)."
+ }
+]

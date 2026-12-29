@@ -1,0 +1,82 @@
+[
+ {
+  "id": 0,
+  "path": "adapters/saml/wildfly-elytron/src/main/java/org/keycloak/adapters/saml/elytron/infinispan/SsoCacheSessionIdMapperUpdater.java"
+ },
+ {
+  "id": 1,
+  "path": "model/jpa/src/main/java/org/keycloak/models/jpa/entities/RequiredActionProviderEntity.java"
+ },
+ {
+  "id": 2,
+  "path": "services/src/main/java/org/keycloak/broker/saml/SAMLDataMarshaller.java"
+ },
+ {
+  "id": 3,
+  "path": "server-spi-private/src/main/java/org/keycloak/authentication/ClientAuthenticator.java"
+ },
+ {
+  "id": 4,
+  "path": "adapters/saml/core/src/main/java/org/keycloak/adapters/saml/config/Key.java"
+ },
+ {
+  "id": 5,
+  "path": "server-spi-private/src/main/java/org/keycloak/email/EmailSenderSpi.java"
+ },
+ {
+  "id": 6,
+  "path": "util/embedded-ldap/src/main/java/org/keycloak/util/ldap/TLS13StartTlsHandler.java"
+ },
+ {
+  "id": 7,
+  "path": "common/src/main/java/org/keycloak/common/util/SystemEnvProperties.java"
+ },
+ {
+  "id": 8,
+  "path": "adapters/saml/wildfly/wildfly-subsystem/src/main/java/org/keycloak/subsystem/adapter/saml/extension/Elytron.java"
+ },
+ {
+  "id": 9,
+  "path": "core/src/main/java/org/keycloak/representations/idm/LDAPCapabilityRepresentation.java"
+ },
+ {
+  "id": 10,
+  "path": "services/src/main/java/org/keycloak/protocol/oauth2/cimd/clientpolicy/condition/ClientIdUriSchemeConditionFactory.java"
+ },
+ {
+  "id": 11,
+  "path": "ssf/core/src/main/java/org/keycloak/ssf/stream/CreateStreamRequest.java"
+ },
+ {
+  "id": 12,
+  "path": "server-spi-private/src/main/java/org/keycloak/validate/validators/IntegerValidator.java"
+ },
+ {
+  "id": 13,
+  "path": "services/src/main/java/org/keycloak/services/clienttype/impl/DefaultClientTypeProviderFactory.java"
+ },
+ {
+  "id": 14,
+  "path": "quarkus/runtime/src/main/java/org/keycloak/quarkus/runtime/configuration/UpdateSocketTimeoutOnConnectionAcquireInterceptor.java"
+ },
+ {
+  "id": 15,
+  "path": "model/storage-private/src/main/java/org/keycloak/storage/group/GroupStorageProviderSpi.java"
+ },
+ {
+  "id": 16,
+  "path": "js/apps/admin-ui/src/clients/authorization/AuthorizationEvaluate.tsx"
+ },
+ {
+  "id": 17,
+  "path": "js/apps/admin-ui/src/client-scopes/details/MappingDetails.tsx"
+ },
+ {
+  "id": 18,
+  "path": "test-framework/ui/src/main/java/org/keycloak/testframework/ui/page/InfoPage.java"
+ },
+ {
+  "id": 19,
+  "path": "saml-core/src/main/java/org/keycloak/saml/processing/core/parsers/saml/assertion/SAMLSubjectConfirmationDataParser.java"
+ }
+]

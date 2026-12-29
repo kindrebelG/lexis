@@ -1,0 +1,1339 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "spree/core/app/ and spree/core/lib/",
+  "says": "use each other: 735 links from spree/core/lib/ to spree/core/app/, at least 281 back",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "spree/core/app/workflows/spree/carts/merge.rb",
+    "text": "uses `Workflow` of spree/core/lib/spree/workflow.rb, as do 126 other files of spree/core/app/"
+   },
+   {
+    "line": 51,
+    "path": "spree/core/app/mailers/spree/base_mailer.rb",
+    "text": "uses `Money` of spree/core/lib/spree/money.rb, as do 70 other files of spree/core/app/"
+   },
+   {
+    "line": 54,
+    "path": "spree/core/app/jobs/spree/payments/cancel_unused_sessions_job.rb",
+    "text": "uses `AmbiguousGatewayError`, `GatewayError` of spree/core/lib/spree/core.rb, as do 29 other files of spree/core/app/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 1,
+  "kind": "against-the-grain",
+  "subject": "spree/core/",
+  "says": "is used by spree/api/ (662 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 91,
+    "path": "spree/core/app/models/spree/search_provider/database.rb",
+    "text": "uses `FiltersAggregator` of spree/api/app/services/spree/api/v3/filters_aggregator.rb"
+   },
+   {
+    "line": 9,
+    "path": "spree/core/lib/spree/testing_support/extension_rake.rb",
+    "text": "uses `SdkTypesTask` of spree/api/lib/spree/api/sdk_types_task.rb"
+   }
+  ],
+  "action": "Hand these to spree/core/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "spree/core/app/models/",
+  "says": "is used by spree/core/app/workflows/ (114 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 246,
+    "path": "spree/core/app/models/spree/gateway/bogus.rb",
+    "text": "uses `HandleModificationWebhook` of spree/core/app/workflows/spree/payments/handle_modification_webhook.rb"
+   },
+   {
+    "line": 77,
+    "path": "spree/core/app/models/spree/order_merger.rb",
+    "text": "uses `RecalculateTotals` of spree/core/app/workflows/spree/orders/recalculate_totals.rb"
+   }
+  ],
+  "action": "Move spree/core/app/workflows/spree/orders/recalculate_totals.rb, spree/core/app/workflows/spree/payments/handle_modification_webhook.rb out of spree/core/app/workflows/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "spree/core/app/models/spree/",
+  "says": "is used by spree/core/app/models/concerns/ (102 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "spree/core/app/models/spree/delivery_rate.rb",
+    "text": "uses `HashSerializer` of spree/core/app/models/concerns/spree/metadata.rb"
+   },
+   {
+    "line": 73,
+    "path": "spree/core/app/models/spree/number_generators/sequential.rb",
+    "text": "uses `GenerationError` of spree/core/app/models/concerns/spree/has_number.rb"
+   }
+  ],
+  "action": "Move spree/core/app/models/concerns/spree/has_number.rb, spree/core/app/models/concerns/spree/metadata.rb out of spree/core/app/models/concerns/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "packages/dashboard-core/src/providers/",
+  "says": "is used by packages/dashboard-core/src/components/ (24 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 23,
+    "path": "packages/dashboard-core/src/providers/developer-inspector-provider.tsx",
+    "text": "uses `developer-inspector-drawer` of packages/dashboard-core/src/components/developer-inspector-drawer.tsx"
+   }
+  ],
+  "action": "Move packages/dashboard-core/src/components/developer-inspector-drawer.tsx out of packages/dashboard-core/src/components/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "packages/cli/src/lib/",
+  "says": "is used by packages/cli/src/commands/ (18 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "packages/cli/src/lib/eject-first.ts",
+    "text": "uses `ejectProject` of packages/cli/src/commands/eject.ts"
+   }
+  ],
+  "action": "Move packages/cli/src/commands/eject.ts out of packages/cli/src/commands/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "spree/",
+  "says": "is used by packages/ (223 links), but reaches back into it in at least 14 places",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "spree/api/app/controllers/spree/api/v3/admin/base_controller.rb",
+    "text": "uses `StoreContext` of packages/dashboard-core/src/providers/store-provider.tsx"
+   },
+   {
+    "line": 9,
+    "path": "spree/api/app/controllers/spree/api/v3/admin/resource_controller.rb",
+    "text": "uses `StoreContext` of packages/dashboard-core/src/providers/store-provider.tsx"
+   },
+   {
+    "line": 16,
+    "path": "spree/api/app/controllers/spree/api/v3/base_controller.rb",
+    "text": "uses `RequestParams` of packages/cli/src/api/params.ts"
+   },
+   {
+    "line": 19,
+    "path": "spree/api/app/controllers/spree/api/v3/store/base_controller.rb",
+    "text": "uses `StorefrontAccess` of packages/core/src/enums.generated.ts"
+   },
+   {
+    "line": 12,
+    "path": "spree/api/app/controllers/spree/api/v3/store/resource_controller.rb",
+    "text": "uses `StorefrontAccess` of packages/core/src/enums.generated.ts"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "9 more"
+   }
+  ],
+  "action": "Hand these to spree/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "packages/dashboard-core/src/lib/",
+  "says": "is used by packages/dashboard-core/src/providers/ (8 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "packages/dashboard-core/src/lib/query-keys.ts",
+    "text": "uses `useTenantId` of packages/dashboard-core/src/providers/tenant-provider.tsx"
+   }
+  ],
+  "action": "Hand these to packages/dashboard-core/src/lib/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "spree/api/app/services/",
+  "says": "is used by spree/api/app/controllers/ (7 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 76,
+    "path": "spree/api/app/services/spree/api/v3/filter_table.rb",
+    "text": "uses `ResourceController` of spree/api/app/controllers/spree/api/v3/resource_controller.rb"
+   }
+  ],
+  "action": "Hand these to spree/api/app/services/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "packages/dashboard-ui/src/ui/",
+  "says": "is used by packages/dashboard-ui/src/spree/ (121 links), but reaches back into it in at least 20 places",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "packages/dashboard-ui/src/ui/accordion.tsx",
+    "text": "uses `icons` of packages/dashboard-ui/src/spree/icons.ts"
+   },
+   {
+    "line": 4,
+    "path": "packages/dashboard-ui/src/ui/breadcrumb.tsx",
+    "text": "uses `icons` of packages/dashboard-ui/src/spree/icons.ts"
+   },
+   {
+    "line": 5,
+    "path": "packages/dashboard-ui/src/ui/calendar.tsx",
+    "text": "uses `icons` of packages/dashboard-ui/src/spree/icons.ts"
+   },
+   {
+    "line": 4,
+    "path": "packages/dashboard-ui/src/ui/checkbox.tsx",
+    "text": "uses `icons` of packages/dashboard-ui/src/spree/icons.ts"
+   },
+   {
+    "line": 8,
+    "path": "packages/dashboard-ui/src/ui/combobox.tsx",
+    "text": "uses `icons` of packages/dashboard-ui/src/spree/icons.ts"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "15 more"
+   }
+  ],
+  "action": "Move only `icons` below both: the rest of packages/dashboard-ui/src/spree/icons.ts is used where it is."
+ },
+ {
+  "id": 10,
+  "kind": "against-the-grain",
+  "subject": "spree/core/app/presenters/",
+  "says": "is used by spree/core/app/models/ (21 links), but reaches back into it in at least 4 places",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "spree/core/app/presenters/spree/csv/custom_fields_helper.rb",
+    "text": "uses `CustomFieldDefinition` of spree/core/app/models/spree/custom_field_definition.rb"
+   },
+   {
+    "line": 49,
+    "path": "spree/core/app/presenters/spree/csv/customer_presenter.rb",
+    "text": "uses `Store` of spree/core/app/models/spree/store.rb"
+   },
+   {
+    "line": 8,
+    "path": "spree/core/app/presenters/spree/csv/price_list_price_presenter.rb",
+    "text": "uses `PriceListPrices` of spree/core/app/models/spree/import_schemas/price_list_prices.rb"
+   },
+   {
+    "line": 65,
+    "path": "spree/core/app/presenters/spree/data_feeds/base_presenter.rb",
+    "text": "uses `Quantifier` of spree/core/app/models/spree/stock/quantifier.rb"
+   }
+  ],
+  "action": "Hand these to spree/core/app/presenters/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 11,
+  "kind": "against-the-grain",
+  "subject": "spree/core/app/models/",
+  "says": "is used by spree/core/app/jobs/ (81 links), but reaches back into it in at least 16 places",
+  "exhibits": [
+   {
+    "line": 84,
+    "path": "spree/core/app/models/concerns/spree/payment_source_concern.rb",
+    "text": "uses `RemoveSavedCardJob` of spree/core/app/jobs/spree/payments/remove_saved_card_job.rb"
+   },
+   {
+    "line": 55,
+    "path": "spree/core/app/models/concerns/spree/search_indexable.rb",
+    "text": "uses `IndexJob` of spree/core/app/jobs/spree/search_provider/index_job.rb"
+   },
+   {
+    "line": 64,
+    "path": "spree/core/app/models/concerns/spree/search_indexable.rb",
+    "text": "uses `RemoveJob` of spree/core/app/jobs/spree/search_provider/remove_job.rb"
+   },
+   {
+    "line": 685,
+    "path": "spree/core/app/models/spree/cart.rb",
+    "text": "uses `CancelUnusedSessionsJob` of spree/core/app/jobs/spree/payments/cancel_unused_sessions_job.rb"
+   },
+   {
+    "line": 132,
+    "path": "spree/core/app/models/spree/channel.rb",
+    "text": "uses `AnnounceJob` of spree/core/app/jobs/spree/publications/announce_job.rb"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "11 more"
+   }
+  ],
+  "action": "Hand these to spree/core/app/models/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 12,
+  "kind": "hub",
+  "subject": "packages/dashboard/src/components/",
+  "says": "goes both ways with 4 directories beside it: 14 links in, 259 out",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "packages/dashboard/src/components/spree/orders/agent-user-agent-cell.tsx",
+    "text": "`AgentUserAgentCell` is taken by 1 of them"
+   },
+   {
+    "line": 5,
+    "path": "packages/dashboard/src/components/spree/company-kind-badge.tsx",
+    "text": "`CompanyKindBadge` is taken by 1 of them"
+   },
+   {
+    "line": 208,
+    "path": "packages/dashboard/src/components/spree/inventory-cells.tsx",
+    "text": "`IncomingCell` is taken by 1 of them"
+   }
+  ],
+  "action": "Nothing in it is taken by most of them. See whether what they take and what puts them together are two things that share packages/dashboard/src/components/."
+ },
+ {
+  "id": 13,
+  "kind": "hub",
+  "subject": "spree/core/app/services/",
+  "says": "goes both ways with 4 directories beside it: 81 links in, 202 out",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "spree/core/app/services/spree/emails/template_resolver.rb",
+    "text": "`TemplateResolver` is taken by 3 of them"
+   },
+   {
+    "line": 3,
+    "path": "spree/core/app/services/spree/coupon_codes/bulk_generate.rb",
+    "text": "`BulkGenerate` is taken by 2 of them"
+   },
+   {
+    "line": 3,
+    "path": "spree/core/app/services/spree/coupon_codes/coupon_codes_handler.rb",
+    "text": "`CouponCodesHandler` is taken by 2 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "spree/core/app/models/ reaches at least `for_mailers` through `templateresolver`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "spree/core/app/workflows/ reaches at least `for_mailers` through `templateresolver`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `TemplateResolver`, and have spree/core/app/services/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 14,
+  "kind": "written-twice",
+  "subject": "spree/api/app/controllers/spree/api/v3/admin/, spree/api/app/controllers/spree/api/v3/seller/",
+  "says": "declare 8 of the same concepts, each for itself; 8 have begun to differ",
+  "exhibits": [
+   {
+    "line": 24,
+    "path": "spree/api/app/controllers/spree/api/v3/seller/imports_controller.rb",
+    "text": "`ImportsController`: has also `PERMITTED_TYPES`, `Seller`, `allowed_origin`, `current_seller` and 14 more, lacks `I18n`, `acting_admin_user`, `action_name`, `admin_import_serializer` and 30 more"
+   },
+   {
+    "line": 12,
+    "path": "spree/api/app/controllers/spree/api/v3/seller/invitation_acceptances_controller.rb",
+    "text": "`InvitationAcceptancesController`: has also `ErrorHandler`, `I18n`, `JWT_AUDIENCE_SELLER`, `JwtAuthentication` and 15 more, lacks `Admin`, `JWT_AUDIENCE_ADMIN`, `admin_admin_user_serializer`, `admin_invitation_serializer` and 16 more"
+   },
+   {
+    "line": 7,
+    "path": "spree/api/app/controllers/spree/api/v3/seller/orders/invoice_requests_controller.rb",
+    "text": "`InvoiceRequestsController`: has also `seller_invoice_request_serializer`, lacks `admin_invoice_request_serializer`"
+   },
+   {
+    "line": 15,
+    "path": "spree/api/app/controllers/spree/api/v3/seller/orders/labels_controller.rb",
+    "text": "`LabelsController`: has also `blank`, `required`, `seller_shipping_label_serializer`, `validation_error`, lacks `admin_shipping_label_serializer`, `blob`, `call`, `collection_includes` and 19 more"
+   },
+   {
+    "line": 9,
+    "path": "spree/api/app/controllers/spree/api/v3/seller/option_types/option_values_controller.rb",
+    "text": "`OptionValuesController`: has also `Seller`, `current_seller`, `option_value_serializer`, lacks `admin_option_value_serializer`, `authorize`, `update`"
+   },
+   {
+    "line": 11,
+    "path": "spree/api/app/controllers/spree/api/v3/seller/policies_controller.rb",
+    "text": "`PoliciesController`: has also `Seller`, `_resource`, `action`, `action_name` and 7 more, lacks `admin_policy_serializer`, `settings`"
+   },
+   {
+    "line": 17,
+    "path": "spree/api/app/controllers/spree/api/v3/seller/stock_locations_controller.rb",
+    "text": "`StockLocationsController`: has also `Seller`, `seller_stock_location_serializer`, lacks `action_name`, `admin_stock_location_serializer`, `external_references`, `include` and 5 more"
+   },
+   {
+    "line": 12,
+    "path": "spree/api/app/controllers/spree/api/v3/seller/tracking_carriers_controller.rb",
+    "text": "`TrackingCarriersController`: has also `BaseController`, `Seller`, `read_actions`, `w`, lacks `ResourceController`, `filterable`, `model_class`"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 15,
+  "kind": "written-twice",
+  "subject": "packages/admin-sdk/, packages/sdk/, packages/seller-sdk/",
+  "says": "declare 57 of the same concepts, each for itself; 19 have begun to differ",
+  "exhibits": [
+   {
+    "line": 186,
+    "path": "packages/sdk/src/types/filters.generated.ts",
+    "text": "`CategoryFilters`: lacks `Prefixed`"
+   },
+   {
+    "line": 5,
+    "path": "packages/sdk/src/types/params/CompanyAddressCreateParams.ts",
+    "text": "`CompanyAddressCreateParams`: has also `zipcode`"
+   },
+   {
+    "line": 5,
+    "path": "packages/sdk/src/types/params/CompanyAddressUpdateParams.ts",
+    "text": "`CompanyAddressUpdateParams`: has also `zipcode`"
+   },
+   {
+    "line": 1242,
+    "path": "packages/admin-sdk/src/types/filters.generated.ts",
+    "text": "`DeliveryMethodFilters`: has also `Prefixed`, `SellerFields`"
+   },
+   {
+    "line": 2,
+    "path": "packages/sdk-core/src/uploads.ts",
+    "text": "`FileUploadCreateParams`: lacks `file`"
+   },
+   {
+    "line": 3,
+    "path": "packages/seller-sdk/src/types/params/FulfillmentFulfillParams.ts",
+    "text": "`FulfillmentFulfillParams`: lacks `force`"
+   },
+   {
+    "line": 359,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`ImportFilters`: lacks `Prefixed`, `SellerFields`"
+   },
+   {
+    "line": 5,
+    "path": "packages/seller-sdk/src/types/params/InvoiceCreateParams.ts",
+    "text": "`InvoiceCreateParams`: lacks `external_references`"
+   },
+   {
+    "line": 281,
+    "path": "packages/admin-sdk/src/types/filters.generated.ts",
+    "text": "`OrderFields`: has also `BooleanFilters`"
+   },
+   {
+    "line": 533,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`PackageTypeFilters`: lacks `Prefixed`, `SellerFields`"
+   },
+   {
+    "line": 579,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`ProductFilters`: lacks `CategoryFields`, `CustomFieldValueFilters`, `Prefixed`, `TagFields`"
+   },
+   {
+    "line": 616,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`ProductTypeFilters`: lacks `OptionTypeFields`, `Prefixed`"
+   },
+   {
+    "line": 3,
+    "path": "packages/seller-sdk/src/types/params/ReturnCreateParams.ts",
+    "text": "`ReturnCreateParams`: lacks `external_references`"
+   },
+   {
+    "line": 682,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`SellerPayoutFilters`: lacks `Prefixed`, `SellerFields`"
+   },
+   {
+    "line": 5,
+    "path": "packages/seller-sdk/src/types/params/StockLocationCreateParams.ts",
+    "text": "`StockLocationCreateParams`: lacks `external_references`"
+   },
+   {
+    "line": 748,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`StockLocationFilters`: lacks `Prefixed`, `SellerFields`"
+   },
+   {
+    "line": 5,
+    "path": "packages/seller-sdk/src/types/params/StockLocationUpdateParams.ts",
+    "text": "`StockLocationUpdateParams`: lacks `external_references`"
+   },
+   {
+    "line": 120,
+    "path": "packages/sdk/src/types/filters.generated.ts",
+    "text": "`StoreCreditFields`: lacks `TextFilters`"
+   },
+   {
+    "line": 10,
+    "path": "packages/seller-sdk/src/types/params/VariantParams.ts",
+    "text": "`VariantParams`: has also `amount`, `compare_at_amount`, `currency`, lacks `PriceParams`, `delivery_profile_id`, `seller_id`, `tax_category_id`"
+   },
+   {
+    "line": 14,
+    "path": "packages/sdk/src/types/filters.generated.ts",
+    "text": "`CategoryFields`: the same names"
+   },
+   {
+    "line": 3,
+    "path": "packages/seller-sdk/src/types/params/ClaimCreateParams.ts",
+    "text": "`ClaimCreateParams`: the same names"
+   },
+   {
+    "line": 20,
+    "path": "packages/sdk/src/types/filters.generated.ts",
+    "text": "`ClaimFields`: the same names"
+   },
+   {
+    "line": 167,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`ClaimFilters`: the same names"
+   },
+   {
+    "line": 10,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`ClaimReasonFields`: the same names"
+   },
+   {
+    "line": 25,
+    "path": "packages/sdk/src/types/filters.generated.ts",
+    "text": "`CollectionFields`: the same names"
+   },
+   {
+    "line": 232,
+    "path": "packages/sdk/src/types/filters.generated.ts",
+    "text": "`CollectionFilters`: the same names"
+   },
+   {
+    "line": 32,
+    "path": "packages/sdk/src/types/filters.generated.ts",
+    "text": "`CompanyFields`: the same names"
+   },
+   {
+    "line": 38,
+    "path": "packages/seller-sdk/src/types/preferences.ts",
+    "text": "`DeliveryCalculatorFlexiRatePreferences`: the same names"
+   },
+   {
+    "line": 70,
+    "path": "packages/seller-sdk/src/types/preferences.ts",
+    "text": "`DeliveryCalculatorPreferencesMap`: the same names"
+   },
+   {
+    "line": 56,
+    "path": "packages/seller-sdk/src/types/preferences.ts",
+    "text": "`DeliveryCalculatorPriceSackPreferences`: the same names"
+   },
+   {
+    "line": 15,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`DeliveryFields`: the same names"
+   },
+   {
+    "line": 63,
+    "path": "packages/sdk/src/types/filters.generated.ts",
+    "text": "`DeliveryMethodFields`: the same names"
+   },
+   {
+    "line": 125,
+    "path": "packages/seller-sdk/src/types/preferences.ts",
+    "text": "`DeliveryMethodRulePreferencesMap`: the same names"
+   },
+   {
+    "line": 253,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`DeliveryProfileFilters`: the same names"
+   },
+   {
+    "line": 3,
+    "path": "packages/seller-sdk/src/types/params/ExchangeCreateParams.ts",
+    "text": "`ExchangeCreateParams`: the same names"
+   },
+   {
+    "line": 37,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`ExchangeFields`: the same names"
+   },
+   {
+    "line": 71,
+    "path": "packages/sdk/src/types/filters.generated.ts",
+    "text": "`GiftCardFields`: the same names"
+   },
+   {
+    "line": 46,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`ImportFields`: the same names"
+   },
+   {
+    "line": 78,
+    "path": "packages/sdk/src/types/filters.generated.ts",
+    "text": "`InvoiceFields`: the same names"
+   },
+   {
+    "line": 85,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`OrderCancellationReasonFields`: the same names"
+   },
+   {
+    "line": 96,
+    "path": "packages/sdk/src/types/filters.generated.ts",
+    "text": "`OrderDocumentFields`: the same names"
+   },
+   {
+    "line": 466,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`OrderFilters`: the same names"
+   },
+   {
+    "line": 6,
+    "path": "packages/seller-sdk/src/types/params/PackageTypeCreateParams.ts",
+    "text": "`PackageTypeCreateParams`: the same names"
+   },
+   {
+    "line": 95,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`PackageTypeFields`: the same names"
+   },
+   {
+    "line": 6,
+    "path": "packages/seller-sdk/src/types/params/PackageTypeUpdateParams.ts",
+    "text": "`PackageTypeUpdateParams`: the same names"
+   },
+   {
+    "line": 540,
+    "path": "packages/sdk/src/types/filters.generated.ts",
+    "text": "`PolicyFilters`: the same names"
+   },
+   {
+    "line": 105,
+    "path": "packages/sdk/src/types/filters.generated.ts",
+    "text": "`ProductFields`: the same names"
+   },
+   {
+    "line": 111,
+    "path": "packages/sdk/src/types/filters.generated.ts",
+    "text": "`ReturnFields`: the same names"
+   },
+   {
+    "line": 639,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`ReturnFilters`: the same names"
+   },
+   {
+    "line": 120,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`ReturnReasonFields`: the same names"
+   },
+   {
+    "line": 5,
+    "path": "packages/seller-sdk/src/types/params/SellerAddressParams.ts",
+    "text": "`SellerAddressParams`: the same names"
+   },
+   {
+    "line": 626,
+    "path": "packages/sdk/src/types/filters.generated.ts",
+    "text": "`SellerFilters`: the same names"
+   },
+   {
+    "line": 125,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`SellerPayoutFields`: the same names"
+   },
+   {
+    "line": 131,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`SellerTransferFields`: the same names"
+   },
+   {
+    "line": 5,
+    "path": "packages/seller-sdk/src/types/params/ShippingLabelCreateParams.ts",
+    "text": "`ShippingLabelCreateParams`: the same names"
+   },
+   {
+    "line": 138,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`ShippingLabelFields`: the same names"
+   },
+   {
+    "line": 144,
+    "path": "packages/seller-sdk/src/types/filters.generated.ts",
+    "text": "`StockLocationFields`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 16,
+  "kind": "written-twice",
+  "subject": "spree/api/app/serializers/spree/api/v3/admin/, spree/api/app/serializers/spree/api/v3/seller/",
+  "says": "declare 18 of the same concepts, each for itself; 13 have begun to differ",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "spree/api/app/serializers/spree/api/v3/seller/claim_line_item_serializer.rb",
+    "text": "`ClaimLineItemSerializer`: has also `attribute`, `line`, `line_item`, `name` and 2 more, lacks `admin_variant_serializer`, `attributes`, `created_at`, `iso8601` and 2 more"
+   },
+   {
+    "line": 5,
+    "path": "spree/api/app/serializers/spree/api/v3/seller/custom_field_validations_serializer.rb",
+    "text": "`CustomFieldValidationsSerializer`: has also `seller_custom_field_choice_serializer`, lacks `admin_custom_field_choice_serializer`"
+   },
+   {
+    "line": 12,
+    "path": "spree/api/app/serializers/spree/api/v3/seller/delivery_method_rule_serializer.rb",
+    "text": "`DeliveryMethodRuleSerializer`: lacks `created_at`, `iso8601`, `multi`, `product_ids` and 3 more"
+   },
+   {
+    "line": 5,
+    "path": "spree/api/app/serializers/spree/api/v3/seller/delivery_serializer.rb",
+    "text": "`DeliverySerializer`: lacks `details`"
+   },
+   {
+    "line": 10,
+    "path": "spree/api/app/serializers/spree/api/v3/seller/digital_asset_serializer.rb",
+    "text": "`DigitalAssetSerializer`: lacks `attributes`, `provider_settings`, `typelize`"
+   },
+   {
+    "line": 9,
+    "path": "spree/api/app/serializers/spree/api/v3/seller/exchange_line_item_serializer.rb",
+    "text": "`ExchangeLineItemSerializer`: has also `attribute`, `line`, `line_item`, `name` and 2 more, lacks `admin_variant_serializer`, `attributes`, `created_at`, `iso8601` and 1 more"
+   },
+   {
+    "line": 11,
+    "path": "spree/api/app/serializers/spree/api/v3/admin/export_serializer.rb",
+    "text": "`ExportSerializer`: has also `download_api_v3_admin_export_path`, `name`, `prefixed_id_attributes`, `seller` and 4 more, lacks `download_api_v3_seller_export_path`"
+   },
+   {
+    "line": 5,
+    "path": "spree/api/app/serializers/spree/api/v3/seller/file_upload_serializer.rb",
+    "text": "`FileUploadSerializer`: has also `seller_file_upload_target_serializer`, lacks `admin_file_upload_target_serializer`"
+   },
+   {
+    "line": 7,
+    "path": "spree/api/app/serializers/spree/api/v3/admin/import_serializer.rb",
+    "text": "`ImportSerializer`: has also `admin_import_mapping_serializer`, `download_api_v3_admin_import_path`, `price_list_id`, `price_list_prefixed_id` and 3 more, lacks `download_api_v3_seller_import_path`, `seller_import_mapping_serializer`"
+   },
+   {
+    "line": 5,
+    "path": "spree/api/app/serializers/spree/api/v3/seller/invitation_serializer.rb",
+    "text": "`InvitationSerializer`: has also `acceptance`, `accepted_at`, `nullable`, `optional` and 4 more, lacks `role`, `role_id`, `role_name`, `store` and 1 more"
+   },
+   {
+    "line": 16,
+    "path": "spree/api/app/serializers/spree/api/v3/seller/package_type_serializer.rb",
+    "text": "`PackageTypeSerializer`: has also `editable`, `present`, lacks `prefixed_id_attributes`, `seller`, `seller_name`"
+   },
+   {
+    "line": 12,
+    "path": "spree/api/app/serializers/spree/api/v3/seller/payment_split_serializer.rb",
+    "text": "`PaymentSplitSerializer`: lacks `number`, `order`, `order_id`, `order_number` and 5 more"
+   },
+   {
+    "line": 5,
+    "path": "spree/api/app/serializers/spree/api/v3/admin/stock_location_serializer.rb",
+    "text": "`StockLocationSerializer`: has also `Concerns`, `ExternalReferencesAttribute`, `admin_seller_serializer`, `api` and 15 more"
+   },
+   {
+    "line": 8,
+    "path": "spree/api/app/serializers/spree/api/v3/seller/import_mapping_serializer.rb",
+    "text": "`ImportMappingSerializer`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "spree/api/app/serializers/spree/api/v3/seller/import_row_serializer.rb",
+    "text": "`ImportRowSerializer`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "spree/api/app/serializers/spree/api/v3/seller/invitation_acceptance_link_serializer.rb",
+    "text": "`InvitationAcceptanceLinkSerializer`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "spree/api/app/serializers/spree/api/v3/seller/password_reset_acknowledgement_serializer.rb",
+    "text": "`PasswordResetAcknowledgementSerializer`: the same names"
+   },
+   {
+    "line": 5,
+    "path": "spree/api/app/serializers/spree/api/v3/seller/policy_serializer.rb",
+    "text": "`PolicySerializer`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 17,
+  "kind": "written-twice",
+  "subject": "packages/seller-dashboard/, packages/seller-dashboard-starter/",
+  "says": "declare 5 of the same concepts, each for itself; all have the same names inside",
+  "exhibits": [
+   {
+    "line": 188,
+    "path": "packages/seller-dashboard/src/routeTree.gen.ts",
+    "text": "`FileRoutesByFullPath`: the same names"
+   },
+   {
+    "line": 246,
+    "path": "packages/seller-dashboard/src/routeTree.gen.ts",
+    "text": "`FileRoutesById`: the same names"
+   },
+   {
+    "line": 379,
+    "path": "packages/seller-dashboard/src/routeTree.gen.ts",
+    "text": "`FileRoutesByPath`: the same names"
+   },
+   {
+    "line": 218,
+    "path": "packages/seller-dashboard/src/routeTree.gen.ts",
+    "text": "`FileRoutesByTo`: the same names"
+   },
+   {
+    "line": 614,
+    "path": "packages/seller-dashboard/src/routeTree.gen.ts",
+    "text": "`authenticatedSellerIdRouteChildren`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 18,
+  "kind": "written-twice",
+  "subject": "packages/dashboard/, packages/dashboard-starter/",
+  "says": "declare 3 of the same concepts, each for itself; 1 have begun to differ",
+  "exhibits": [
+   {
+    "line": 2395,
+    "path": "packages/dashboard/src/routeTree.gen.ts",
+    "text": "`authenticatedStoreIdRouteChildren`: lacks `BrandsDotbrandIdRoute`, `BrandsDotindexRoute`"
+   },
+   {
+    "line": 1093,
+    "path": "packages/dashboard/src/routeTree.gen.ts",
+    "text": "`FileRouteTypes`: the same names"
+   },
+   {
+    "line": 2299,
+    "path": "packages/dashboard/src/routeTree.gen.ts",
+    "text": "`SettingsRouteChildren`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 19,
+  "kind": "written-twice",
+  "subject": "AddressesController",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "spree/api/app/controllers/spree/api/v3/store/companies/addresses_controller.rb",
+    "text": "`ActiveRecord`, `Address`, `AddressRequestSchema`, `Api`, `BaseController`, `CompanyAddressWrites` and 65 more"
+   },
+   {
+    "line": 8,
+    "path": "spree/api/app/controllers/spree/api/v3/admin/companies/addresses_controller.rb",
+    "text": "has also `admin_address_serializer`, `authorize_parent_access`, `before_action`, `render_errors`, lacks `ActiveRecord`, `RecordNotDestroyed`, `address_serializer`, `company_addresses` and 12 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 20,
+  "kind": "written-twice",
+  "subject": "ChannelRule",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "spree/core/app/models/spree/delivery_method_rules/channel_rule.rb",
+    "text": "`DeliveryMethodRule`, `Spree`, `array`, `blank`, `channel`, `channel_ids` and 18 more"
+   },
+   {
+    "line": 5,
+    "path": "spree/core/app/models/spree/payment_method_rules/channel_rule.rb",
+    "text": "has also `PaymentMethodRule`, `channel_id`, `purchase`, lacks `DeliveryMethodRule`, `blank`, `channel`, `owner` and 2 more"
+   },
+   {
+    "line": 6,
+    "path": "spree/core/app/models/spree/price_rules/channel_rule.rb",
+    "text": "has also `I18n`, `PriceRule`, `applicable`, `context` and 2 more, lacks `DeliveryMethodRule`, `eligible`, `owner`, `package`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 21,
+  "kind": "written-twice",
+  "subject": "fulfillment-fulfill-form.tsx",
+  "says": "is nearly the same file in 2 places",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "packages/dashboard/src/components/spree/orders/fulfillment-fulfill-form.tsx",
+    "text": "declares `FulfillmentFulfillForm`, `fulfillableRows`"
+   },
+   {
+    "line": 1,
+    "path": "packages/seller-dashboard/src/components/orders/fulfillment-fulfill-form.tsx",
+    "text": "the same names"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "so are `fulfillment-label-upload-dialog.tsx`, `fulfillment-delivery-dialog.tsx`"
+   }
+  ],
+  "action": "Keep one and let the others use it. If they are meant to go their own ways, name them for what sets them apart."
+ },
+ {
+  "id": 22,
+  "kind": "written-twice",
+  "subject": "TaxIdentifiersController",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "spree/api/app/controllers/spree/api/v3/admin/customers/tax_identifiers_controller.rb",
+    "text": "`Admin`, `Api`, `BaseController`, `Spree`, `TaxIdentifier`, `TaxIdentifierRequestSchema` and 33 more"
+   },
+   {
+    "line": 12,
+    "path": "spree/api/app/controllers/spree/api/v3/admin/companies/tax_identifiers_controller.rb",
+    "text": "has also `authorize_parent_access`, lacks `customers`, `scoped_resource`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 23,
+  "kind": "written-twice",
+  "subject": "BaseController",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "spree/api/app/controllers/spree/api/v3/admin/companies/base_controller.rb",
+    "text": "`ResourceController`, `accessible_by`, `authorize_parent`, `authorize_parent_access`, `companies`, `company` and 11 more"
+   },
+   {
+    "line": 9,
+    "path": "spree/api/app/controllers/spree/api/v3/admin/catalogs/base_controller.rb",
+    "text": "has also `catalog`, `catalog_id`, `catalogs`, `products`, lacks `companies`, `company`, `company_id`, `customers`"
+   },
+   {
+    "line": 11,
+    "path": "spree/api/app/controllers/spree/api/v3/admin/customers/base_controller.rb",
+    "text": "has also `customer_id`, lacks `authorize_parent`, `authorize_parent_access`, `companies`, `company` and 1 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 24,
+  "kind": "written-twice",
+  "subject": "InvitationsController",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "spree/api/app/controllers/spree/api/v3/admin/companies/invitations_controller.rb",
+    "text": "`Api`, `BaseController`, `CompanyInvitation`, `ERROR_CODES`, `ErrorHandler`, `I18n` and 28 more"
+   },
+   {
+    "line": 8,
+    "path": "spree/api/app/controllers/spree/api/v3/store/companies/invitations_controller.rb",
+    "text": "has also `company_invitation_serializer`, `company_members`, `company_permission`, lacks `admin_company_invitation_serializer`, `authorize_parent_access`, `before_action`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 25,
+  "kind": "written-twice",
+  "subject": "CountriesController",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "spree/api/app/controllers/spree/api/v3/store/countries_controller.rb",
+    "text": "`ActiveRecord`, `BaseController`, `RecordNotFound`, `Spree`, `Store`, `allow_guest_storefront_access` and 24 more"
+   },
+   {
+    "line": 7,
+    "path": "spree/api/app/controllers/spree/api/v3/store/markets/countries_controller.rb",
+    "text": "has also `before_action`, `find_by_prefix_id`, `load_market`, `market` and 2 more, lacks `countries_from_markets`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 26,
+  "kind": "written-twice",
+  "subject": "Approve",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "spree/core/app/workflows/spree/exchanges/approve.rb",
+    "text": "`Approval`, `PostSale`, `Spree`, `Workflow`, `after_approve`, `approvable_status` and 8 more"
+   },
+   {
+    "line": 3,
+    "path": "spree/core/app/workflows/spree/claims/approve.rb",
+    "text": "has also `claim`, lacks `exchange`"
+   },
+   {
+    "line": 12,
+    "path": "spree/core/app/workflows/spree/returns/approve.rb",
+    "text": "has also `return_record`, lacks `exchange`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 27,
+  "kind": "written-twice",
+  "subject": "FileRouteTypes",
+  "says": "is written down in 4 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 1111,
+    "path": "packages/dashboard-starter/src/routeTree.gen.ts",
+    "text": "`FileRoutesByFullPath`, `FileRoutesById`, `FileRoutesByTo`, `fileRoutesByFullPath`, `fileRoutesById`, `fileRoutesByTo` and 3 more"
+   },
+   {
+    "line": 1093,
+    "path": "packages/dashboard/src/routeTree.gen.ts",
+    "text": "the same names"
+   },
+   {
+    "line": 278,
+    "path": "packages/seller-dashboard-starter/src/routeTree.gen.ts",
+    "text": "the same names"
+   },
+   {
+    "line": 278,
+    "path": "packages/seller-dashboard/src/routeTree.gen.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 28,
+  "kind": "written-twice",
+  "subject": "Create",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "spree/core/app/workflows/spree/categories/create.rb",
+    "text": "`ApplicationRecord`, `Publications`, `PublishOnActiveChannels`, `Spree`, `Workflow`, `after_create` and 20 more"
+   },
+   {
+    "line": 8,
+    "path": "spree/core/app/workflows/spree/collections/create.rb",
+    "text": "has also `build_collection`, `collection`, `collections`, `save_collection`, lacks `build_category`, `categories`, `category`, `save_category`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 29,
+  "kind": "written-twice",
+  "subject": "AddressRequestSchema",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "spree/api/app/request_schemas/spree/api/v3/address_request_schema.rb",
+    "text": "`Api`, `RequestSchema`, `Spree`, `V3`, `address1`, `address2` and 15 more"
+   },
+   {
+    "line": 7,
+    "path": "spree/api/app/request_schemas/spree/api/v3/store/address_request_schema.rb",
+    "text": "has also `boolean`, `country_iso`, `deprecated`, `quick_checkout` and 1 more, lacks `label`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 30,
+  "kind": "written-twice",
+  "subject": "AvailableOn",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "spree/core/app/models/spree/collection_rules/available_on.rb",
+    "text": "`CollectionRule`, `Spree`, `ago`, `apply`, `available_on`, `beginning_of_day` and 13 more"
+   },
+   {
+    "line": 3,
+    "path": "spree/core/app/models/spree/taxon_rules/available_on.rb",
+    "text": "has also `TaxonRule`, `taxon`, lacks `CollectionRule`, `available_on`, `collection`, `reads`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 31,
+  "kind": "written-twice",
+  "subject": "PublicationsController",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "spree/api/app/controllers/spree/api/v3/admin/products/publications_controller.rb",
+    "text": "`Admin`, `Api`, `ChannelPublications`, `ResourceController`, `Spree`, `V3` and 3 more"
+   },
+   {
+    "line": 6,
+    "path": "spree/api/app/controllers/spree/api/v3/admin/categories/publications_controller.rb",
+    "text": "has also `categories`, lacks `products`"
+   },
+   {
+    "line": 6,
+    "path": "spree/api/app/controllers/spree/api/v3/admin/collections/publications_controller.rb",
+    "text": "has also `collections`, lacks `products`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 32,
+  "kind": "written-twice",
+  "subject": "Update",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "spree/core/app/workflows/spree/categories/update.rb",
+    "text": "`ApplicationRecord`, `Spree`, `Workflow`, `after_update`, `assign_attributes`, `attributes` and 12 more"
+   },
+   {
+    "line": 7,
+    "path": "spree/core/app/workflows/spree/collections/update.rb",
+    "text": "has also `collection`, `save_collection`, lacks `category`, `save_category`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 33,
+  "kind": "written-twice",
+  "subject": "AddressParams",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 31,
+    "path": "packages/dashboard-core/src/components/address-form-dialog.tsx",
+    "text": "`CountryCode`, `address1`, `address2`, `city`, `company`, `country_code` and 8 more"
+   },
+   {
+    "line": 101,
+    "path": "packages/sdk-core/src/types.ts",
+    "text": "has also `quick_checkout`, `state_abbr`, `state_name`, lacks `label`, `state_code`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 34,
+  "kind": "written-twice",
+  "subject": "PriceRequestSchema",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "spree/api/app/request_schemas/spree/api/v3/price_request_schema.rb",
+    "text": "`Api`, `RequestSchema`, `Spree`, `V3`, `amount`, `attribute` and 8 more"
+   },
+   {
+    "line": 7,
+    "path": "spree/api/app/request_schemas/spree/api/v3/seller/price_request_schema.rb",
+    "text": "lacks `publishes`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 35,
+  "kind": "written-twice",
+  "subject": "FileUploadCreateParams",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "packages/admin-sdk/src/types/params/FileUploadCreateParams.ts",
+    "text": "`byte_size`, `checksum`, `content_type`, `file`, `filename`, `visibility`"
+   },
+   {
+    "line": 2,
+    "path": "packages/sdk-core/src/uploads.ts",
+    "text": "lacks `file`"
+   },
+   {
+    "line": 3,
+    "path": "packages/seller-sdk/src/types/params/FileUploadCreateParams.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 36,
+  "kind": "written-twice",
+  "subject": "TaxIdentifierRequestSchema",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "spree/api/app/request_schemas/spree/api/v3/admin/tax_identifier_request_schema.rb",
+    "text": "`Api`, `RequestSchema`, `Spree`, `V3`, `attribute`, `description` and 4 more"
+   },
+   {
+    "line": 8,
+    "path": "spree/api/app/request_schemas/spree/api/v3/tax_identifier_request_schema.rb",
+    "text": "has also `KIND_DESCRIPTION`, `freeze`, `required`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 37,
+  "kind": "written-twice",
+  "subject": "PaginationMeta",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "packages/dashboard-ui/src/ui/pagination.tsx",
+    "text": "`count`, `limit`, `next`, `page`, `pages`, `previous` and 1 more"
+   },
+   {
+    "line": 13,
+    "path": "packages/sdk-core/src/types.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 38,
+  "kind": "leak",
+  "subject": "packages/dashboard-core/src/lib/i18n.ts",
+  "says": "deals with storage itself; names that say so were found in 1 of the 43 other business files in packages/dashboard-core/src/lib/",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "packages/dashboard-core/src/lib/i18n.ts",
+    "text": "business: `ADMIN_LOCALE_STORAGE_KEY`, `ADMIN_LOCALE_AUTO_STORE_KEY`, `setItem`, `removeItem`, `setTimeout` and 25 more"
+   },
+   {
+    "line": 12,
+    "path": "packages/dashboard-core/src/lib/i18n.ts",
+    "text": "storage: `ADMIN_LOCALE_STORAGE_KEY`, `readStorage`, `localStorage`, `writeStorage`, `clearStorage` and 1 more"
+   }
+  ],
+  "action": "Move what deals with storage out of packages/dashboard-core/src/lib/, and hand this file the result."
+ },
+ {
+  "id": 39,
+  "kind": "two-in-one",
+  "subject": "packages/dashboard/src/hooks/use-customers.ts",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 107,
+    "path": "packages/dashboard/src/hooks/use-customers.ts",
+    "text": "only packages/dashboard/src/components/spree/customers/ uses `useAnonymizeCustomer`, `useCreateCustomerAddress`, `useCreateCustomerTaxIdentifier`, `useCustomerTaxIdentifiers` and 9 more"
+   },
+   {
+    "line": 226,
+    "path": "packages/dashboard/src/hooks/use-customers.ts",
+    "text": "only packages/dashboard/src/routes/_authenticated/$storeId/customers/ uses `useBulkAddCustomerTags`, `useBulkAddCustomersToGroups`, `useBulkRemoveCustomerTags`, `useBulkRemoveCustomersFromGroups` and 2 more"
+   }
+  ],
+  "action": "Give each place its part. 1 other name are used in several places and can stay."
+ },
+ {
+  "id": 40,
+  "kind": "two-in-one",
+  "subject": "packages/dashboard/src/hooks/use-promotions.ts",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 204,
+    "path": "packages/dashboard/src/hooks/use-promotions.ts",
+    "text": "only packages/dashboard/src/components/spree/promotion-editors/ uses `usePromotionActionCalculators`, `usePromotionActionTypes`, `usePromotionCouponCodes`, `usePromotionRuleTypes`"
+   },
+   {
+    "line": 34,
+    "path": "packages/dashboard/src/hooks/use-promotions.ts",
+    "text": "only packages/dashboard/src/routes/_authenticated/$storeId/promotions/ uses `useCreatePromotion`, `useDeletePromotion`, `usePromotion`, `usePromotionActions` and 2 more"
+   }
+  ],
+  "action": "Give each place its part: nothing would be left."
+ },
+ {
+  "id": 41,
+  "kind": "two-in-one",
+  "subject": "packages/dashboard/src/hooks/use-option-types.ts",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 25,
+    "path": "packages/dashboard/src/hooks/use-option-types.ts",
+    "text": "only packages/dashboard/src/components/spree/promotion-editors/ uses `filterOptionValues`, `optionValueLabel`, `useOptionTypes`"
+   },
+   {
+    "line": 107,
+    "path": "packages/dashboard/src/hooks/use-option-types.ts",
+    "text": "only packages/dashboard/src/routes/_authenticated/$storeId/products/ uses `fetchOptionType`, `useCreateOptionType`, `useDeleteOptionType`, `useOptionType` and 1 more"
+   }
+  ],
+  "action": "Give each place its part: nothing would be left."
+ },
+ {
+  "id": 42,
+  "kind": "two-in-one",
+  "subject": "packages/dashboard/src/schemas/order.ts",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 65,
+    "path": "packages/dashboard/src/schemas/order.ts",
+    "text": "only packages/dashboard/src/components/spree/orders/ uses `MANUAL_FEE_KINDS`, `projectedLineTotal`, `projectedPrice`, `projectedSubtotal`"
+   },
+   {
+    "line": 254,
+    "path": "packages/dashboard/src/schemas/order.ts",
+    "text": "only packages/dashboard/src/hooks/ uses `buildOrderChangeActions`, `buildOrderItemsPayload`, `orderEditFormSchema`, `orderToEditForm`"
+   }
+  ],
+  "action": "Give each place its part. 2 other names are used in several places and can stay."
+ }
+]

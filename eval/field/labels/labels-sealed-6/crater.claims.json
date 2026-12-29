@@ -1,0 +1,512 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "app/Http/ and app/Space/",
+  "says": "use each other: 22 links from app/Http/ to app/Space/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "app/Space/EnvironmentManager.php",
+    "text": "uses `DatabaseEnvironmentRequest` of app/Http/Requests/DatabaseEnvironmentRequest.php"
+   },
+   {
+    "line": 6,
+    "path": "app/Space/EnvironmentManager.php",
+    "text": "uses `DiskEnvironmentRequest` of app/Http/Requests/DiskEnvironmentRequest.php"
+   },
+   {
+    "line": 7,
+    "path": "app/Space/EnvironmentManager.php",
+    "text": "uses `DomainEnvironmentRequest` of app/Http/Requests/DomainEnvironmentRequest.php"
+   }
+  ],
+  "action": "app/Space/ takes only `DatabaseEnvironmentRequest`, `DiskEnvironmentRequest`, `DomainEnvironmentRequest`, `MailEnvironmentRequest`, `ModuleResource` from app/Http/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "app/Models/ and app/Traits/",
+  "says": "use each other: 12 links from app/Models/ to app/Traits/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "app/Traits/GeneratesPdfTrait.php",
+    "text": "uses `Address` of app/Models/Address.php"
+   },
+   {
+    "line": 7,
+    "path": "app/Traits/GeneratesPdfTrait.php",
+    "text": "uses `CompanySetting` of app/Models/CompanySetting.php"
+   },
+   {
+    "line": 5,
+    "path": "app/Traits/HasCustomFieldsTrait.php",
+    "text": "uses `CustomField` of app/Models/CustomField.php"
+   }
+  ],
+  "action": "Consider app/Traits/GeneratesPdfTrait.php for app/Models/: 1 link from app/Traits/ to app/Models/ would be left. Tried on the links only."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "app/Models/",
+  "says": "is used by app/Http/ (125 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "app/Models/ExchangeRateProvider.php",
+    "text": "uses `ExchangeRateProviderRequest` of app/Http/Requests/ExchangeRateProviderRequest.php"
+   },
+   {
+    "line": 6,
+    "path": "app/Models/RecurringInvoice.php",
+    "text": "uses `RecurringInvoiceRequest` of app/Http/Requests/RecurringInvoiceRequest.php"
+   },
+   {
+    "line": 6,
+    "path": "app/Models/User.php",
+    "text": "uses `UserRequest` of app/Http/Requests/UserRequest.php"
+   }
+  ],
+  "action": "Move app/Http/Requests/ExchangeRateProviderRequest.php, app/Http/Requests/RecurringInvoiceRequest.php, app/Http/Requests/UserRequest.php out of app/Http/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 3,
+  "kind": "written-twice",
+  "subject": "InvoiceResource",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/InvoiceResource.php",
+    "text": "`$request`, `$this`, `CompanyResource`, `CurrencyResource`, `CustomFieldValueResource`, `CustomerResource` and 50 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/InvoiceResource.php",
+    "text": "has also `UserResource`, `allow_edit`, `creator`, `creator_id` and 4 more, lacks `formattedNotes`, `getNotes`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 4,
+  "kind": "written-twice",
+  "subject": "RecurringInvoiceResource",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/RecurringInvoiceResource.php",
+    "text": "`$request`, `$this`, `CompanyResource`, `CurrencyResource`, `CustomFieldValueResource`, `CustomerResource` and 42 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/RecurringInvoiceResource.php",
+    "text": "has also `UserResource`, `creator`, `creator_id`, `sales_tax_address_type` and 1 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 5,
+  "kind": "written-twice",
+  "subject": "EstimateResource",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/EstimateResource.php",
+    "text": "`$request`, `$this`, `CompanyResource`, `CurrencyResource`, `CustomFieldValueResource`, `CustomerResource` and 40 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/EstimateResource.php",
+    "text": "has also `UserResource`, `creator`, `creator_id`, `getNotes` and 3 more, lacks `notes`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 6,
+  "kind": "written-twice",
+  "subject": "PaymentResource",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/PaymentResource.php",
+    "text": "`$request`, `$this`, `CompanyResource`, `CurrencyResource`, `CustomFieldValueResource`, `CustomerResource` and 32 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/PaymentResource.php",
+    "text": "has also `creator_id`, `getNotes`, `sequence_number`, lacks `notes`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 7,
+  "kind": "written-twice",
+  "subject": "ExpenseResource",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/ExpenseResource.php",
+    "text": "`$request`, `$this`, `CompanyResource`, `CurrencyResource`, `CustomFieldValueResource`, `CustomerResource` and 29 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/ExpenseResource.php",
+    "text": "has also `UserResource`, `creator`, `creator_id`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 8,
+  "kind": "written-twice",
+  "subject": "CustomerResource",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/CustomerResource.php",
+    "text": "`$request`, `$this`, `AddressResource`, `CompanyResource`, `CurrencyResource`, `CustomFieldValueResource` and 26 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/CustomerResource.php",
+    "text": "has also `base_due_amount`, `created_at`, `due_amount`, `password` and 1 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 9,
+  "kind": "written-twice",
+  "subject": "CustomFieldValueResource",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "app/Http/Resources/CustomFieldValueResource.php",
+    "text": "`$answer`, `$key`, `$request`, `$this`, `CompanyResource`, `CompanySetting` and 25 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/CustomFieldValueResource.php",
+    "text": "lacks `$answer`, `$key`, `CompanySetting`, `dateTimeFormat` and 4 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 10,
+  "kind": "written-twice",
+  "subject": "InvoiceItemResource",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/InvoiceItemResource.php",
+    "text": "`$request`, `$this`, `CustomFieldValueResource`, `JsonResource`, `TaxResource`, `base_discount_val` and 25 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/InvoiceItemResource.php",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 11,
+  "kind": "written-twice",
+  "subject": "EstimateItemResource",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/EstimateItemResource.php",
+    "text": "`$request`, `$this`, `CustomFieldValueResource`, `JsonResource`, `TaxResource`, `base_discount_val` and 24 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/EstimateItemResource.php",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 12,
+  "kind": "written-twice",
+  "subject": "UserResource",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/UserResource.php",
+    "text": "`$request`, `$this`, `CompanyResource`, `CurrencyResource`, `JsonResource`, `avatar` and 24 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/UserResource.php",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 13,
+  "kind": "written-twice",
+  "subject": "CustomFieldResource",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/CustomFieldResource.php",
+    "text": "`$request`, `$this`, `CompanyResource`, `JsonResource`, `boolean_answer`, `company` and 21 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/CustomFieldResource.php",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 14,
+  "kind": "written-twice",
+  "subject": "TaxResource",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/TaxResource.php",
+    "text": "`$request`, `$this`, `CurrencyResource`, `JsonResource`, `TaxTypeResource`, `amount` and 19 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/TaxResource.php",
+    "text": "has also `type`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 15,
+  "kind": "written-twice",
+  "subject": "AddressResource",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/AddressResource.php",
+    "text": "`$request`, `$this`, `CountryResource`, `JsonResource`, `UserResource`, `address_street_1` and 18 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/AddressResource.php",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 16,
+  "kind": "written-twice",
+  "subject": "ResetPasswordController",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "app/Http/Controllers/V1/Admin/Auth/ResetPasswordController.php",
+    "text": "`$password`, `$redirectTo`, `$request`, `$response`, `$user`, `Controller` and 16 more"
+   },
+   {
+    "line": 13,
+    "path": "app/Http/Controllers/V1/Customer/Auth/ResetPasswordController.php",
+    "text": "has also `CUSTOMER_HOME`, `Password`, `broker`, lacks `HOME`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 17,
+  "kind": "written-twice",
+  "subject": "CompanyResource",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/CompanyResource.php",
+    "text": "`$request`, `$this`, `AddressResource`, `JsonResource`, `RoleResource`, `address` and 12 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/CompanyResource.php",
+    "text": "lacks `RoleResource`, `collection`, `roles`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 18,
+  "kind": "written-twice",
+  "subject": "TransactionResource",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/TransactionResource.php",
+    "text": "`$request`, `$this`, `CompanyResource`, `InvoiceResource`, `JsonResource`, `company` and 10 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/TransactionResource.php",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 19,
+  "kind": "written-twice",
+  "subject": "TaxTypeResource",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/TaxTypeResource.php",
+    "text": "`$request`, `$this`, `CompanyResource`, `JsonResource`, `collective_tax`, `company` and 9 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/TaxTypeResource.php",
+    "text": "has also `type`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 20,
+  "kind": "written-twice",
+  "subject": "ExpenseCategoryResource",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/ExpenseCategoryResource.php",
+    "text": "`$request`, `$this`, `CompanyResource`, `JsonResource`, `amount`, `company` and 8 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/ExpenseCategoryResource.php",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 21,
+  "kind": "written-twice",
+  "subject": "CurrencyResource",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/CurrencyResource.php",
+    "text": "`$request`, `$this`, `JsonResource`, `code`, `decimal_separator`, `exchange_rate` and 7 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/CurrencyResource.php",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 22,
+  "kind": "written-twice",
+  "subject": "PaymentMethodResource",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Http/Resources/Customer/PaymentMethodResource.php",
+    "text": "`$request`, `$this`, `CompanyResource`, `JsonResource`, `company`, `company_id` and 5 more"
+   },
+   {
+    "line": 7,
+    "path": "app/Http/Resources/PaymentMethodResource.php",
+    "text": "has also `type`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 23,
+  "kind": "written-twice",
+  "subject": "ForgotPasswordController",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "app/Http/Controllers/V1/Admin/Auth/ForgotPasswordController.php",
+    "text": "`$request`, `$response`, `Controller`, `Request`, `SendsPasswordResetEmails`, `json` and 3 more"
+   },
+   {
+    "line": 10,
+    "path": "app/Http/Controllers/V1/Customer/Auth/ForgotPasswordController.php",
+    "text": "has also `Password`, `broker`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 24,
+  "kind": "many-concerns",
+  "subject": "_ide_helper.php",
+  "says": "13267 lines, used by at least 0 files: speaks of the business and of storage, security, the network, the cloud, files and processes",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "_ide_helper.php",
+    "text": "business: `Facades`, `Illuminate`, `isDownForMaintenance`, `$message`, `provideFacades` and 77 more"
+   },
+   {
+    "line": 149,
+    "path": "_ide_helper.php",
+    "text": "storage: `databasePath`, `useDatabasePath`, `storagePath`, `useStoragePath`, `getCachedServicesPath` and 45 more"
+   },
+   {
+    "line": 1574,
+    "path": "_ide_helper.php",
+    "text": "security: `$credentials`, `loginUsingId`, `login`, `logout`, `authenticate` and 14 more"
+   },
+   {
+    "line": 554,
+    "path": "_ide_helper.php",
+    "text": "the network: `routesAreCached`, `getCachedRoutesPath`, `$headers`, `getCookieJar`, `$cookie` and 77 more"
+   },
+   {
+    "line": 5443,
+    "path": "_ide_helper.php",
+    "text": "the cloud: `$glue`, `cloud`, `createS3Driver`, `getDefaultCloudDriver`"
+   },
+   {
+    "line": 94,
+    "path": "_ide_helper.php",
+    "text": "files and processes: `$basePath`, `setBasePath`, `path`, `basePath`, `bootstrapPath` and 58 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ }
+]

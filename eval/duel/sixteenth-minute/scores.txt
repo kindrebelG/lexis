@@ -1,0 +1,19 @@
+40 runs; first command 2.5 s after the start, at most 3.4
+since the start          15 s  with  20.0  without   3.5  lead +16.5 (95% 3.5 to 31.5)
+since the start          30 s  with  39.0  without  12.0  lead +27.0 (95% 16.0 to 40.0)
+since the start          45 s  with  43.5  without  19.5  lead +24.0 (95% 13.5 to 36.0)
+since the start          60 s  with  43.5  without  20.0  lead +23.5 (95% 13.5 to 35.0)
+since the first command  15 s  with  30.0  without   7.5  lead +22.5 (95% 12.5 to 34.5)
+since the first command  30 s  with  40.0  without  13.5  lead +26.5 (95% 14.0 to 40.5)
+since the first command  45 s  with  43.5  without  20.0  lead +23.5 (95% 13.5 to 35.0)
+since the first command  60 s  with  43.5  without  20.0  lead +23.5 (95% 13.5 to 35.0)
+   reversed with 8.0 without 3.0
+   tangle with 9.5 without 3.5
+   leak with 7.0 without 4.0
+   copied-type with 1.5 without 0.0
+   copied-directory with 17.5 without 9.5
+with    findings 39.5 too late 0 none in time 0 | planted, found by both of either 36/51 = 71% | all findings in both 41%
+without findings 32.5 too late 0 none in time 0 | planted, found by both of either 13/27 = 48% | all findings in both 24%
+lead in all findings named by both, points +17.3 (95% 7.6 to 25.9)
+overall grade with    mean 5.2 same twice in 8 of 10
+overall grade without mean 5.35 same twice in 9 of 10

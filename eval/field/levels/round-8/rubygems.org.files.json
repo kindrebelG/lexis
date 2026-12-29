@@ -1,0 +1,82 @@
+[
+ {
+  "id": 0,
+  "path": "config/routes.rb"
+ },
+ {
+  "id": 1,
+  "path": "app/helpers/users_helper.rb"
+ },
+ {
+  "id": 2,
+  "path": "app/helpers/rubygems_helper.rb"
+ },
+ {
+  "id": 3,
+  "path": "app/views/components/oidc/id_token/table_component.rb"
+ },
+ {
+  "id": 4,
+  "path": "lib/compact_index/gem_version.rb"
+ },
+ {
+  "id": 5,
+  "path": "app/models/oidc/api_key_permissions.rb"
+ },
+ {
+  "id": 6,
+  "path": "app/models/blocked_email_domain.rb"
+ },
+ {
+  "id": 7,
+  "path": "lib/rubygem_fs.rb"
+ },
+ {
+  "id": 8,
+  "path": "app/models/rubygem_contents/entry.rb"
+ },
+ {
+  "id": 9,
+  "path": "app/models/dependency.rb"
+ },
+ {
+  "id": 10,
+  "path": "app/avo/resources/rubygem.rb"
+ },
+ {
+  "id": 11,
+  "path": "config/environments/test.rb"
+ },
+ {
+  "id": 12,
+  "path": "app/controllers/owners_controller.rb"
+ },
+ {
+  "id": 13,
+  "path": "lib/secret_scanning.rb"
+ },
+ {
+  "id": 14,
+  "path": "db/migrate/20240110052612_recreate_good_job_cron_indexes_with_conditional.rb"
+ },
+ {
+  "id": 15,
+  "path": "app/controllers/api/compact_index_controller.rb"
+ },
+ {
+  "id": 16,
+  "path": "app/policies/rubygem_policy.rb"
+ },
+ {
+  "id": 17,
+  "path": "app/models/oidc/api_key_role.rb"
+ },
+ {
+  "id": 18,
+  "path": "app/views/components/oidc/api_key_role/table_component.rb"
+ },
+ {
+  "id": 19,
+  "path": "app/jobs/verify_user_email_domains_job.rb"
+ }
+]

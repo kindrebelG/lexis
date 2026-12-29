@@ -1,0 +1,2103 @@
+{
+  "claims": [
+    {
+      "action": "Consider lib/money/currency.rb for app/: nothing in app/ would use lib/ any more. Tried on the links only.",
+      "exhibits": [
+        {
+          "line": 3,
+          "path": "app/controllers/currencies_controller.rb",
+          "text": "uses `Currency` of lib/money/currency.rb, as do 4 other files of app/"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 7 links from lib/ to app/, 5 back",
+      "subject": "app/ and lib/",
+      "weight": 5.0
+    },
+    {
+      "action": "app/jobs/ takes only `DataExporter`, `ExchangeRate`, `HealthChecker`, `Price`, `Registry` from app/models/. Hand those in from outside, or give them a place below both.",
+      "exhibits": [
+        {
+          "line": 6,
+          "path": "app/jobs/data_cache_clear_job.rb",
+          "text": "uses `ExchangeRate` of app/models/exchange_rate.rb"
+        },
+        {
+          "line": 7,
+          "path": "app/jobs/family_data_export_job.rb",
+          "text": "uses `DataExporter` of app/models/family/data_exporter.rb"
+        },
+        {
+          "line": 5,
+          "path": "app/jobs/stripe_event_handler_job.rb",
+          "text": "uses `Registry` of app/models/provider/registry.rb"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 11 links from app/models/ to app/jobs/, 5 back",
+      "subject": "app/jobs/ and app/models/",
+      "weight": 5.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "migration",
+        "change",
+        "remove",
+        "foreign",
+        "reversible"
+      ],
+      "files": [
+        "db/migrate/20240201183314_enable_uuid.rb",
+        "db/migrate/20240201184038_create_families.rb",
+        "db/migrate/20240201184212_create_users.rb",
+        "db/migrate/20240202015428_create_accounts.rb",
+        "db/migrate/20240202191425_create_account_loans.rb",
+        "db/migrate/20240202191746_add_accountable_to_account.rb",
+        "db/migrate/20240202192214_create_account_depositories.rb",
+        "db/migrate/20240202192231_create_account_credits.rb",
+        "db/migrate/20240202192238_create_account_investments.rb",
+        "db/migrate/20240202192312_create_account_properties.rb",
+        "db/migrate/20240202192319_create_account_vehicles.rb",
+        "db/migrate/20240202192327_create_account_other_assets.rb",
+        "db/migrate/20240202192333_create_account_other_liabilities.rb",
+        "db/migrate/20240202230325_create_invite_codes.rb",
+        "db/migrate/20240203030754_remove_type_from_accounts.rb",
+        "db/migrate/20240203050018_add_token_index_to_invite_codes.rb",
+        "db/migrate/20240206031739_replace_money_field.rb",
+        "db/migrate/20240209153232_add_currency_to_families.rb",
+        "db/migrate/20240209174912_redo_money_storage.rb",
+        "db/migrate/20240209200519_create_currencies.rb",
+        "db/migrate/20240209200924_create_exchange_rates.rb",
+        "db/migrate/20240210155058_create_good_jobs.rb",
+        "db/migrate/20240212150110_create_account_balances.rb",
+        "db/migrate/20240215201527_create_valuations.rb",
+        "db/migrate/20240221004818_remove_valuation_type.rb",
+        "db/migrate/20240222144849_add_status_to_account.rb",
+        "db/migrate/20240223162105_create_transactions.rb",
+        "db/migrate/20240227142457_rename_account_balance.rb",
+        "db/migrate/20240302145715_add_classification_to_accounts.rb",
+        "db/migrate/20240306193345_add_is_active_to_account.rb",
+        "db/migrate/20240307082827_create_transaction_categories.rb",
+        "db/migrate/20240308121431_remove_currency_table.rb",
+        "db/migrate/20240308214956_add_notes_and_excluded_to_transaction.rb",
+        "db/migrate/20240309180636_add_sync_status_fields_to_account.rb",
+        "db/migrate/20240313141813_update_unique_indexes_for_account_balance_and_exchange_rate.rb",
+        "db/migrate/20240313203622_remove_converted_balance_from_account.rb",
+        "db/migrate/20240319154732_create_account_cryptos.rb",
+        "db/migrate/20240325064211_add_uniq_index_to_users_email.rb",
+        "db/migrate/20240401213443_add_last_sync_date_to_accounts.rb",
+        "db/migrate/20240403192649_add_last_login_at_to_users.rb",
+        "db/migrate/20240404112829_change_transaction_category_delete_behavior.rb",
+        "db/migrate/20240410183531_create_settings.rb",
+        "db/migrate/20240411102931_add_last_seen_upgrade_to_user.rb",
+        "db/migrate/20240425000110_add_role_to_users.rb",
+        "db/migrate/20240426162500_create_active_storage_tables.active_storage.rb",
+        "db/migrate/20240426191312_add_transaction_merchants.rb",
+        "db/migrate/20240430111641_add_active_to_users.rb",
+        "db/migrate/20240502205006_create_imports.rb",
+        "db/migrate/20240520074309_add_admin_role_to_current_users.rb",
+        "db/migrate/20240522133147_create_tags.rb",
+        "db/migrate/20240522151453_create_taggings.rb",
+        "db/migrate/20240524203959_change_account_error_columns_default.rb",
+        "db/migrate/20240612164751_create_institutions.rb",
+        "db/migrate/20240612164944_add_institution_to_accounts.rb",
+        "db/migrate/20240614120946_create_transfers.rb",
+        "db/migrate/20240614121110_add_transfer_fields_to_transaction.rb",
+        "db/migrate/20240619125949_rename_accountable_tables.rb",
+        "db/migrate/20240620114307_rename_categories_table.rb",
+        "db/migrate/20240620122201_rename_merchants_table.rb",
+        "db/migrate/20240620125026_rename_transfer_table.rb",
+        "db/migrate/20240620221801_rename_valuation_table.rb",
+        "db/migrate/20240621212528_rename_transactions_table.rb",
+        "db/migrate/20240624160611_create_account_entries.rb",
+        "db/migrate/20240624161153_migrate_entryables.rb",
+        "db/migrate/20240624164119_remove_old_columns_from_entryables.rb",
+        "db/migrate/20240628104551_move_transfers_association_from_transactions_to_entries.rb",
+        "db/migrate/20240706151026_rename_rate_fields.rb",
+        "db/migrate/20240707130331_create_account_syncs.rb",
+        "db/migrate/20240709113713_create_good_job_execution_error_backtrace.rb",
+        "db/migrate/20240709113714_create_good_job_process_lock_ids.rb",
+        "db/migrate/20240709113715_create_good_job_process_lock_indexes.rb",
+        "db/migrate/20240709152243_create_good_job_execution_duration.rb",
+        "db/migrate/20240710182529_create_securities.rb",
+        "db/migrate/20240710182728_create_security_prices.rb",
+        "db/migrate/20240710184048_create_account_trades.rb",
+        "db/migrate/20240710184249_create_account_holdings.rb",
+        "db/migrate/20240717113535_remove_default_from_account_balance.rb",
+        "db/migrate/20240725163339_add_last_synced_at_to_family.rb",
+        "db/migrate/20240731191344_change_primary_identifier_for_security.rb",
+        "db/migrate/20240807153618_add_currency_field_to_trade.rb",
+        "db/migrate/20240813170608_fix_invalid_accountable_data.rb",
+        "db/migrate/20240815125404_create_issues.rb",
+        "db/migrate/20240815190722_remove_warnings_from_sync.rb",
+        "db/migrate/20240816071555_add_col_sep_to_imports.rb",
+        "db/migrate/20240817144454_rename_import_raw_csv_str_to_raw_file_str.rb",
+        "db/migrate/20240822174006_create_addresses.rb",
+        "db/migrate/20240822180845_add_property_attributes.rb",
+        "db/migrate/20240823125526_add_details_to_vehicle.rb",
+        "db/migrate/20240911143158_add_last_synced_at_institution.rb",
+        "db/migrate/20240921170426_change_import_owner.rb",
+        "db/migrate/20240925112218_add_import_types.rb",
+        "db/migrate/20241001181256_add_locale_preference.rb",
+        "db/migrate/20241003163448_create_sessions.rb",
+        "db/migrate/20241007211438_add_billing_to_families.rb",
+        "db/migrate/20241008122449_add_debt_account_views.rb",
+        "db/migrate/20241009132959_add_notes_to_entry.rb",
+        "db/migrate/20241009214601_add_super_admin_to_users.rb",
+        "db/migrate/20241017162347_create_impersonation_sessions.rb",
+        "db/migrate/20241017162536_create_impersonation_session_logs.rb",
+        "db/migrate/20241017204250_add_accounts_indexes.rb",
+        "db/migrate/20241018201653_add_account_mode.rb",
+        "db/migrate/20241022170439_create_stock_exchanges.rb",
+        "db/migrate/20241022192319_fix_user_role_column_type.rb",
+        "db/migrate/20241022221544_add_onboarding_fields.rb",
+        "db/migrate/20241023195438_add_stock_exchange_reference.rb",
+        "db/migrate/20241024142537_add_subscription_timestamp_to_session.rb",
+        "db/migrate/20241025174650_add_mic_to_securities.rb",
+        "db/migrate/20241025182612_add_search_vector_to_securities.rb",
+        "db/migrate/20241029125406_add_reference_to_security_prices.rb",
+        "db/migrate/20241029184115_remove_prices_missing_issue.rb",
+        "db/migrate/20241029234028_remove_search_vector.rb",
+        "db/migrate/20241030121302_fix_not_null_stock_exchange_data.rb",
+        "db/migrate/20241030151105_remove_account_mode.rb",
+        "db/migrate/20241030222235_create_invitations.rb",
+        "db/migrate/20241106193743_add_plaid_domain.rb",
+        "db/migrate/20241108150422_add_unique_email_index_to_invitations.rb",
+        "db/migrate/20241114164118_add_products_to_plaid_item.rb",
+        "db/migrate/20241122183828_change_loan_interest_rate_precision.rb.rb",
+        "db/migrate/20241126211249_add_logo_url_to_security.rb",
+        "db/migrate/20241204235400_add_balance_components.rb",
+        "db/migrate/20241207002408_add_family_timezone.rb",
+        "db/migrate/20241212141453_add_merchant_logo.rb",
+        "db/migrate/20241217141716_add_enrichment_setting.rb",
+        "db/migrate/20241218132503_add_enriched_name_field.rb",
+        "db/migrate/20241219151540_add_region_to_plaid_item.rb",
+        "db/migrate/20241219174803_add_parent_category.rb",
+        "db/migrate/20241227142333_add_error_trace_to_syncs.rb",
+        "db/migrate/20241231140709_reverse_transfer_relations.rb",
+        "db/migrate/20250108182147_create_budgets.rb",
+        "db/migrate/20250108200055_create_budget_categories.rb",
+        "db/migrate/20250110012347_category_classification.rb",
+        "db/migrate/20250120210449_align_transfer_cascade_behavior.rb",
+        "db/migrate/20250124224316_create_rejected_transfers.rb",
+        "db/migrate/20250128203303_store_transaction_filters_in_session.rb",
+        "db/migrate/20250130191533_add_email_confirmation_to_users.rb",
+        "db/migrate/20250130214500_remove_email_confirmation_sent_at_from_users.rb",
+        "db/migrate/20250131171943_remove_email_confirmation_token_from_users.rb",
+        "db/migrate/20250206003115_remove_import_status_enum.rb",
+        "db/migrate/20250206141452_add_institution_details_to_plaid_items.rb",
+        "db/migrate/20250206151825_add_mfa_fields_to_users.rb",
+        "db/migrate/20250206204404_add_constraints_to_account_holdings.rb",
+        "db/migrate/20250207011850_add_exchange_operating_mic_to_securities.rb",
+        "db/migrate/20250207014022_add_number_format_to_imports.rb",
+        "db/migrate/20250207194638_adjust_securities_indexes.rb",
+        "db/migrate/20250211161238_make_ticker_not_null.rb",
+        "db/migrate/20250212163624_add_status_to_plaid_items.rb",
+        "db/migrate/20250212213301_add_user_sidebar_preference.rb",
+        "db/migrate/20250220153958_update_imports_for_operating_mic_v2.rb",
+        "db/migrate/20250220200735_add_default_lucide_icon_to_categories.rb",
+        "db/migrate/20250303141007_add_optional_account_for_import.rb",
+        "db/migrate/20250304140435_add_default_period_to_users.rb",
+        "db/migrate/20250304200956_add_signage_type_to_imports.rb",
+        "db/migrate/20250315191233_remove_ticker_from_security_prices.rb",
+        "db/migrate/20250316103753_remove_issues.rb",
+        "db/migrate/20250316122019_security_price_unique_index.rb",
+        "db/migrate/20250318212559_remove_good_job.rb",
+        "db/migrate/20250319145426_remove_self_host_upgrades.rb",
+        "db/migrate/20250319212839_create_ai_chats.rb",
+        "db/migrate/20250405210514_add_initial_balance_field.rb",
+        "db/migrate/20250410144939_add_theme_to_users.rb",
+        "db/migrate/20250411140604_add_parent_syncs.rb",
+        "db/migrate/20250413141446_table_renames.rb",
+        "db/migrate/20250416235317_add_rules_engine.rb",
+        "db/migrate/20250416235420_add_data_enrichments.rb",
+        "db/migrate/20250416235758_merchant_and_category_enrichment.rb",
+        "db/migrate/20250429021255_add_name_to_rules.rb",
+        "db/migrate/20250501172430_add_user_goals.rb",
+        "db/migrate/20250502164951_create_subscriptions.rb",
+        "db/migrate/20250509182903_dynamic_last_synced.rb",
+        "db/migrate/20250512171654_update_sync_timestamps.rb",
+        "db/migrate/20250513122703_add_uniqueness_to_subscriptions.rb",
+        "db/migrate/20250514214242_add_metadata_to_session.rb",
+        "db/migrate/20250516180846_remove_stock_exchanges.rb",
+        "db/migrate/20250518181619_add_auto_sync_preference_to_family.rb",
+        "db/migrate/20250521112347_add_security_resolver_fields.rb",
+        "db/migrate/20250522201031_stronger_unique_index_on_security.rb",
+        "db/migrate/20250523131455_add_raw_payloads_to_plaid_accounts.rb",
+        "db/migrate/20250605031616_add_index_to_sync_status.rb",
+        "db/migrate/20250610181219_add_sync_timestamps_to_family.rb",
+        "db/migrate/20250612150749_create_doorkeeper_tables.rb",
+        "db/migrate/20250612154522_fix_doorkeeper_resource_owner_id_for_uuid.rb",
+        "db/migrate/20250613002027_create_api_keys.rb",
+        "db/migrate/20250613100842_add_display_key_to_api_keys.rb",
+        "db/migrate/20250613101036_remove_key_from_api_keys.rb",
+        "db/migrate/20250613101051_remove_key_index_from_api_keys.rb",
+        "db/migrate/20250613152743_fix_doorkeeper_access_grants_resource_owner_id_for_uuid.rb",
+        "db/migrate/20250616183654_add_kind_to_transactions.rb",
+        "db/migrate/20250618104425_add_source_to_api_keys.rb",
+        "db/migrate/20250618110104_create_mobile_devices.rb",
+        "db/migrate/20250618110736_add_owner_to_oauth_applications.rb",
+        "db/migrate/20250618120703_add_oauth_application_to_mobile_devices.rb",
+        "db/migrate/20250620204550_update_excluded_transactions_to_one_time.rb",
+        "db/migrate/20250623162207_update_outdated_timezones.rb",
+        "db/migrate/20250701161640_add_account_status.rb",
+        "db/migrate/20250702173231_fix_mobile_devices_unique_constraint.rb",
+        "db/migrate/20250710225721_add_valuation_kind.rb",
+        "db/migrate/20250718120146_add_indexes_to_core_models.rb",
+        "db/migrate/20250719121103_add_start_end_columns_to_balances.rb",
+        "db/migrate/20250724115507_create_family_exports.rb",
+        "db/schema.rb",
+        "db/seeds.rb",
+        "db/seeds/oauth_applications.rb"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "db",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/security"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "insignificant",
+        "less",
+        "byte",
+        "unit",
+        "confirmation"
+      ],
+      "files": [
+        "config/locales/defaults/af.yml",
+        "config/locales/defaults/ar.yml",
+        "config/locales/defaults/az.yml",
+        "config/locales/defaults/be.yml",
+        "config/locales/defaults/bg.yml",
+        "config/locales/defaults/bn.yml",
+        "config/locales/defaults/bs.yml",
+        "config/locales/defaults/ca.yml",
+        "config/locales/defaults/cs.yml",
+        "config/locales/defaults/cy.yml",
+        "config/locales/defaults/da.yml",
+        "config/locales/defaults/de-AT.yml",
+        "config/locales/defaults/de-CH.yml",
+        "config/locales/defaults/de-DE.yml",
+        "config/locales/defaults/de.yml",
+        "config/locales/defaults/dz.yml",
+        "config/locales/defaults/el-CY.yml",
+        "config/locales/defaults/el.yml",
+        "config/locales/defaults/en-AU.yml",
+        "config/locales/defaults/en-CA.yml",
+        "config/locales/defaults/en-CY.yml",
+        "config/locales/defaults/en-GB.yml",
+        "config/locales/defaults/en-IE.yml",
+        "config/locales/defaults/en-IN.yml",
+        "config/locales/defaults/en-NZ.yml",
+        "config/locales/defaults/en-TT.yml",
+        "config/locales/defaults/en-US.yml",
+        "config/locales/defaults/en-ZA.yml",
+        "config/locales/defaults/en.yml",
+        "config/locales/defaults/eo.yml",
+        "config/locales/defaults/es-419.yml",
+        "config/locales/defaults/es-AR.yml",
+        "config/locales/defaults/es-CL.yml",
+        "config/locales/defaults/es-CO.yml",
+        "config/locales/defaults/es-CR.yml",
+        "config/locales/defaults/es-EC.yml",
+        "config/locales/defaults/es-ES.yml",
+        "config/locales/defaults/es-MX.yml",
+        "config/locales/defaults/es-NI.yml",
+        "config/locales/defaults/es-PA.yml",
+        "config/locales/defaults/es-PE.yml",
+        "config/locales/defaults/es-US.yml",
+        "config/locales/defaults/es-VE.yml",
+        "config/locales/defaults/es.yml",
+        "config/locales/defaults/et.yml",
+        "config/locales/defaults/eu.yml",
+        "config/locales/defaults/fa.yml",
+        "config/locales/defaults/fi.yml",
+        "config/locales/defaults/fr-CA.yml",
+        "config/locales/defaults/fr-CH.yml",
+        "config/locales/defaults/fr-FR.yml",
+        "config/locales/defaults/fr.yml",
+        "config/locales/defaults/fy.yml",
+        "config/locales/defaults/gd.yml",
+        "config/locales/defaults/gl.yml",
+        "config/locales/defaults/he.yml",
+        "config/locales/defaults/hi-IN.yml",
+        "config/locales/defaults/hi.yml",
+        "config/locales/defaults/hr.yml",
+        "config/locales/defaults/hu.yml",
+        "config/locales/defaults/id.yml",
+        "config/locales/defaults/is.yml",
+        "config/locales/defaults/it-CH.yml",
+        "config/locales/defaults/it.yml",
+        "config/locales/defaults/ja.yml",
+        "config/locales/defaults/ka.yml",
+        "config/locales/defaults/kk.yml",
+        "config/locales/defaults/km.yml",
+        "config/locales/defaults/kn.yml",
+        "config/locales/defaults/ko.yml",
+        "config/locales/defaults/lb.yml",
+        "config/locales/defaults/lo.yml",
+        "config/locales/defaults/lt.yml",
+        "config/locales/defaults/lv.yml",
+        "config/locales/defaults/mg.yml",
+        "config/locales/defaults/mk.yml",
+        "config/locales/defaults/ml.yml",
+        "config/locales/defaults/mn.yml",
+        "config/locales/defaults/mr-IN.yml",
+        "config/locales/defaults/ms.yml",
+        "config/locales/defaults/nb.yml",
+        "config/locales/defaults/ne.yml",
+        "config/locales/defaults/nl.yml",
+        "config/locales/defaults/nn.yml",
+        "config/locales/defaults/oc.yml",
+        "config/locales/defaults/or.yml",
+        "config/locales/defaults/pa.yml",
+        "config/locales/defaults/pl.yml",
+        "config/locales/defaults/pt-BR.yml",
+        "config/locales/defaults/pt.yml",
+        "config/locales/defaults/rm.yml",
+        "config/locales/defaults/ro.yml",
+        "config/locales/defaults/ru.yml",
+        "config/locales/defaults/sc.yml",
+        "config/locales/defaults/sk.yml",
+        "config/locales/defaults/sl.yml",
+        "config/locales/defaults/sq.yml",
+        "config/locales/defaults/sr.yml",
+        "config/locales/defaults/st.yml",
+        "config/locales/defaults/sv-FI.yml",
+        "config/locales/defaults/sv-SE.yml",
+        "config/locales/defaults/sv.yml",
+        "config/locales/defaults/sw.yml",
+        "config/locales/defaults/ta.yml",
+        "config/locales/defaults/te.yml",
+        "config/locales/defaults/th.yml",
+        "config/locales/defaults/tl.yml",
+        "config/locales/defaults/tr.yml",
+        "config/locales/defaults/tt.yml",
+        "config/locales/defaults/ug.yml",
+        "config/locales/defaults/uk.yml",
+        "config/locales/defaults/ur.yml",
+        "config/locales/defaults/uz.yml",
+        "config/locales/defaults/vi.yml",
+        "config/locales/defaults/wo.yml",
+        "config/locales/defaults/zh-CN.yml",
+        "config/locales/defaults/zh-TW.yml"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "config/locales/defaults",
+      "uses": []
+    },
+    {
+      "about": [
+        "redirect",
+        "application",
+        "path",
+        "update",
+        "unprocessable"
+      ],
+      "files": [
+        "app/controllers/accountable_sparklines_controller.rb",
+        "app/controllers/accounts_controller.rb",
+        "app/controllers/api/v1/accounts_controller.rb",
+        "app/controllers/api/v1/auth_controller.rb",
+        "app/controllers/api/v1/base_controller.rb",
+        "app/controllers/api/v1/chats_controller.rb",
+        "app/controllers/api/v1/messages_controller.rb",
+        "app/controllers/api/v1/transactions_controller.rb",
+        "app/controllers/api/v1/usage_controller.rb",
+        "app/controllers/application_controller.rb",
+        "app/controllers/budget_categories_controller.rb",
+        "app/controllers/budgets_controller.rb",
+        "app/controllers/categories_controller.rb",
+        "app/controllers/category/deletions_controller.rb",
+        "app/controllers/category/dropdowns_controller.rb",
+        "app/controllers/chats_controller.rb",
+        "app/controllers/concerns/accountable_resource.rb",
+        "app/controllers/concerns/authentication.rb",
+        "app/controllers/concerns/auto_sync.rb",
+        "app/controllers/concerns/breadcrumbable.rb",
+        "app/controllers/concerns/entryable_resource.rb",
+        "app/controllers/concerns/feature_guardable.rb",
+        "app/controllers/concerns/impersonatable.rb",
+        "app/controllers/concerns/invitable.rb",
+        "app/controllers/concerns/localize.rb",
+        "app/controllers/concerns/notifiable.rb",
+        "app/controllers/concerns/onboardable.rb",
+        "app/controllers/concerns/periodable.rb",
+        "app/controllers/concerns/restore_layout_preferences.rb",
+        "app/controllers/concerns/self_hostable.rb",
+        "app/controllers/concerns/store_location.rb",
+        "app/controllers/concerns/stream_extensions.rb",
+        "app/controllers/cookie_sessions_controller.rb",
+        "app/controllers/credit_cards_controller.rb",
+        "app/controllers/cryptos_controller.rb",
+        "app/controllers/currencies_controller.rb",
+        "app/controllers/current_sessions_controller.rb",
+        "app/controllers/depositories_controller.rb",
+        "app/controllers/email_confirmations_controller.rb",
+        "app/controllers/family_exports_controller.rb",
+        "app/controllers/family_merchants_controller.rb",
+        "app/controllers/holdings_controller.rb",
+        "app/controllers/impersonation_sessions_controller.rb",
+        "app/controllers/import/cleans_controller.rb",
+        "app/controllers/import/configurations_controller.rb",
+        "app/controllers/import/confirms_controller.rb",
+        "app/controllers/import/mappings_controller.rb",
+        "app/controllers/import/rows_controller.rb",
+        "app/controllers/import/uploads_controller.rb",
+        "app/controllers/imports_controller.rb",
+        "app/controllers/investments_controller.rb",
+        "app/controllers/invitations_controller.rb",
+        "app/controllers/invite_codes_controller.rb",
+        "app/controllers/loans_controller.rb",
+        "app/controllers/lookbooks_controller.rb",
+        "app/controllers/messages_controller.rb",
+        "app/controllers/mfa_controller.rb",
+        "app/controllers/onboardings_controller.rb",
+        "app/controllers/other_assets_controller.rb",
+        "app/controllers/other_liabilities_controller.rb",
+        "app/controllers/pages_controller.rb",
+        "app/controllers/password_resets_controller.rb",
+        "app/controllers/passwords_controller.rb",
+        "app/controllers/plaid_items_controller.rb",
+        "app/controllers/properties_controller.rb",
+        "app/controllers/registrations_controller.rb",
+        "app/controllers/rules_controller.rb",
+        "app/controllers/securities_controller.rb",
+        "app/controllers/sessions_controller.rb",
+        "app/controllers/settings/api_keys_controller.rb",
+        "app/controllers/settings/billings_controller.rb",
+        "app/controllers/settings/hostings_controller.rb",
+        "app/controllers/settings/preferences_controller.rb",
+        "app/controllers/settings/profiles_controller.rb",
+        "app/controllers/settings/securities_controller.rb",
+        "app/controllers/subscriptions_controller.rb",
+        "app/controllers/tag/deletions_controller.rb",
+        "app/controllers/tags_controller.rb",
+        "app/controllers/trades_controller.rb",
+        "app/controllers/transaction_categories_controller.rb",
+        "app/controllers/transactions/bulk_deletions_controller.rb",
+        "app/controllers/transactions/bulk_updates_controller.rb",
+        "app/controllers/transactions_controller.rb",
+        "app/controllers/transfer_matches_controller.rb",
+        "app/controllers/transfers_controller.rb",
+        "app/controllers/users_controller.rb",
+        "app/controllers/valuations_controller.rb",
+        "app/controllers/vehicles_controller.rb",
+        "app/controllers/webhooks_controller.rb"
+      ],
+      "flat": false,
+      "inside": 0.699999988079071,
+      "path": "app/controllers",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "app/models"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/jobs"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/provider"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/mailers"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/account"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/balance"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/plaid_item"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/transaction"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "application",
+        "uniqueness",
+        "color",
+        "icon",
+        "monetize"
+      ],
+      "files": [
+        "app/models/account.rb",
+        "app/models/account_import.rb",
+        "app/models/address.rb",
+        "app/models/api_key.rb",
+        "app/models/application_record.rb",
+        "app/models/assistant.rb",
+        "app/models/assistant_message.rb",
+        "app/models/balance.rb",
+        "app/models/balance_sheet.rb",
+        "app/models/budget.rb",
+        "app/models/budget_category.rb",
+        "app/models/category.rb",
+        "app/models/chat.rb",
+        "app/models/credit_card.rb",
+        "app/models/crypto.rb",
+        "app/models/current.rb",
+        "app/models/data_enrichment.rb",
+        "app/models/depository.rb",
+        "app/models/developer_message.rb",
+        "app/models/entry.rb",
+        "app/models/entry_search.rb",
+        "app/models/entryable.rb",
+        "app/models/exchange_rate.rb",
+        "app/models/family.rb",
+        "app/models/family_export.rb",
+        "app/models/family_merchant.rb",
+        "app/models/holding.rb",
+        "app/models/impersonation_session.rb",
+        "app/models/impersonation_session_log.rb",
+        "app/models/import.rb",
+        "app/models/income_statement.rb",
+        "app/models/investment.rb",
+        "app/models/invitation.rb",
+        "app/models/invite_code.rb",
+        "app/models/loan.rb",
+        "app/models/market_data_importer.rb",
+        "app/models/measurement.rb",
+        "app/models/merchant.rb",
+        "app/models/message.rb",
+        "app/models/mint_import.rb",
+        "app/models/mobile_device.rb",
+        "app/models/other_asset.rb",
+        "app/models/other_liability.rb",
+        "app/models/period.rb",
+        "app/models/plaid_account.rb",
+        "app/models/plaid_item.rb",
+        "app/models/property.rb",
+        "app/models/provider.rb",
+        "app/models/provider_merchant.rb",
+        "app/models/rejected_transfer.rb",
+        "app/models/rule.rb",
+        "app/models/security.rb",
+        "app/models/series.rb",
+        "app/models/session.rb",
+        "app/models/setting.rb",
+        "app/models/subscription.rb",
+        "app/models/sync.rb",
+        "app/models/tag.rb",
+        "app/models/tagging.rb",
+        "app/models/tool_call.rb",
+        "app/models/trade.rb",
+        "app/models/trade_import.rb",
+        "app/models/transaction.rb",
+        "app/models/transaction_import.rb",
+        "app/models/transfer.rb",
+        "app/models/trend.rb",
+        "app/models/user.rb",
+        "app/models/user_message.rb",
+        "app/models/valuation.rb",
+        "app/models/vehicle.rb"
+      ],
+      "flat": true,
+      "inside": 0.5699999928474426,
+      "path": "app/models",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/import"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/jobs"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/balance_sheet"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/rule"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/account"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/assistant"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/security"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/income_statement"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/provider"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/plaid_account"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/plaid_item"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/mailers"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "form",
+        "account",
+        "subtitle",
+        "email",
+        "address"
+      ],
+      "files": [
+        "config/locales/views/accounts/en.yml",
+        "config/locales/views/application/en.yml",
+        "config/locales/views/categories/en.yml",
+        "config/locales/views/category/deletions/en.yml",
+        "config/locales/views/category/dropdowns/en.yml",
+        "config/locales/views/credit_cards/en.yml",
+        "config/locales/views/cryptos/en.yml",
+        "config/locales/views/depositories/en.yml",
+        "config/locales/views/email_confirmation_mailer/en.yml",
+        "config/locales/views/entries/en.yml",
+        "config/locales/views/holdings/en.yml",
+        "config/locales/views/impersonation_sessions/en.yml",
+        "config/locales/views/imports/en.yml",
+        "config/locales/views/investments/en.yml",
+        "config/locales/views/invitation_mailer/en.yml",
+        "config/locales/views/invitations/en.yml",
+        "config/locales/views/invite_codes/en.yml",
+        "config/locales/views/layout/en.yml",
+        "config/locales/views/loans/en.yml",
+        "config/locales/views/merchants/en.yml",
+        "config/locales/views/mfa/en.yml",
+        "config/locales/views/onboardings/en.yml",
+        "config/locales/views/other_assets/en.yml",
+        "config/locales/views/other_liabilities/en.yml",
+        "config/locales/views/pages/en.yml",
+        "config/locales/views/password_mailer/en.yml",
+        "config/locales/views/password_resets/en.yml",
+        "config/locales/views/passwords/en.yml",
+        "config/locales/views/plaid_items/en.yml",
+        "config/locales/views/properties/en.yml",
+        "config/locales/views/registrations/en.yml",
+        "config/locales/views/sessions/en.yml",
+        "config/locales/views/settings/api_keys/en.yml",
+        "config/locales/views/settings/en.yml",
+        "config/locales/views/settings/hostings/en.yml",
+        "config/locales/views/settings/securities/en.yml",
+        "config/locales/views/shared/en.yml",
+        "config/locales/views/subscriptions/en.yml",
+        "config/locales/views/tag/deletions/en.yml",
+        "config/locales/views/tags/en.yml",
+        "config/locales/views/trades/en.yml",
+        "config/locales/views/transactions/en.yml",
+        "config/locales/views/transfers/en.yml",
+        "config/locales/views/users/en.yml",
+        "config/locales/views/valuations/en.yml",
+        "config/locales/views/vehicles/en.yml"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "config/locales/views",
+      "uses": []
+    },
+    {
+      "about": [
+        "remove",
+        "document",
+        "window",
+        "style",
+        "dataset"
+      ],
+      "files": [
+        "app/javascript/application.js",
+        "app/javascript/controllers/app_layout_controller.js",
+        "app/javascript/controllers/application.js",
+        "app/javascript/controllers/auto_submit_form_controller.js",
+        "app/javascript/controllers/budget_form_controller.js",
+        "app/javascript/controllers/bulk_select_controller.js",
+        "app/javascript/controllers/category_controller.js",
+        "app/javascript/controllers/chat_controller.js",
+        "app/javascript/controllers/clipboard_controller.js",
+        "app/javascript/controllers/color_avatar_controller.js",
+        "app/javascript/controllers/color_select_controller.js",
+        "app/javascript/controllers/confirm_dialog_controller.js",
+        "app/javascript/controllers/deletion_controller.js",
+        "app/javascript/controllers/donut_chart_controller.js",
+        "app/javascript/controllers/element_removal_controller.js",
+        "app/javascript/controllers/file_upload_controller.js",
+        "app/javascript/controllers/hotkey_controller.js",
+        "app/javascript/controllers/import_controller.js",
+        "app/javascript/controllers/index.js",
+        "app/javascript/controllers/intercom_controller.js",
+        "app/javascript/controllers/list_filter_controller.js",
+        "app/javascript/controllers/list_keyboard_navigation_controller.js",
+        "app/javascript/controllers/mobile_cell_interaction_controller.js",
+        "app/javascript/controllers/money_field_controller.js",
+        "app/javascript/controllers/onboarding_controller.js",
+        "app/javascript/controllers/password_validator_controller.js",
+        "app/javascript/controllers/password_visibility_controller.js",
+        "app/javascript/controllers/plaid_controller.js",
+        "app/javascript/controllers/preserve_scroll_controller.js",
+        "app/javascript/controllers/profile_image_preview_controller.js",
+        "app/javascript/controllers/rule/actions_controller.js",
+        "app/javascript/controllers/rule/conditions_controller.js",
+        "app/javascript/controllers/rules_controller.js",
+        "app/javascript/controllers/sankey_chart_controller.js",
+        "app/javascript/controllers/scroll_on_connect_controller.js",
+        "app/javascript/controllers/selectable_link_controller.js",
+        "app/javascript/controllers/theme_controller.js",
+        "app/javascript/controllers/time_series_chart_controller.js",
+        "app/javascript/controllers/tooltip_controller.js",
+        "app/javascript/controllers/trade_form_controller.js",
+        "app/javascript/controllers/transfer_match_controller.js",
+        "app/javascript/controllers/turbo_frame_timeout_controller.js",
+        "app/javascript/services/currencies_service.js",
+        "app/javascript/shims/d3-array-default.js",
+        "app/javascript/shims/d3-shape-default.js"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "app/javascript",
+      "uses": []
+    },
+    {
+      "about": [
+        "turbo",
+        "icon",
+        "button",
+        "tab",
+        "href"
+      ],
+      "files": [
+        "app/components/DS/alert.rb",
+        "app/components/DS/button.rb",
+        "app/components/DS/buttonish.rb",
+        "app/components/DS/dialog.rb",
+        "app/components/DS/dialog_controller.js",
+        "app/components/DS/disclosure.rb",
+        "app/components/DS/filled_icon.rb",
+        "app/components/DS/link.rb",
+        "app/components/DS/menu.rb",
+        "app/components/DS/menu_controller.js",
+        "app/components/DS/menu_item.rb",
+        "app/components/DS/tab.rb",
+        "app/components/DS/tabs.rb",
+        "app/components/DS/tabs/nav.rb",
+        "app/components/DS/tabs/panel.rb",
+        "app/components/DS/tabs_controller.js",
+        "app/components/DS/toggle.rb",
+        "app/components/DS/tooltip.rb",
+        "app/components/DS/tooltip_controller.js",
+        "app/components/UI/account/activity_date.rb",
+        "app/components/UI/account/activity_feed.rb",
+        "app/components/UI/account/balance_reconciliation.rb",
+        "app/components/UI/account/chart.rb",
+        "app/components/UI/account_page.rb",
+        "app/components/application_component.rb",
+        "app/components/design_system_component.rb"
+      ],
+      "flat": false,
+      "inside": 0.8999999761581421,
+      "path": "app/components",
+      "uses": []
+    },
+    {
+      "about": [
+        "application",
+        "secret",
+        "doorkeeper",
+        "profiler",
+        "orm"
+      ],
+      "files": [
+        "config/initializers/active_record_encryption.rb",
+        "config/initializers/assets.rb",
+        "config/initializers/content_security_policy.rb",
+        "config/initializers/doorkeeper.rb",
+        "config/initializers/doorkeeper_csrf_protection.rb",
+        "config/initializers/doorkeeper_layout.rb",
+        "config/initializers/enable_yjit.rb",
+        "config/initializers/filter_parameter_logging.rb",
+        "config/initializers/generator.rb",
+        "config/initializers/inflections.rb",
+        "config/initializers/intercom.rb",
+        "config/initializers/mini_profiler.rb",
+        "config/initializers/pagy.rb",
+        "config/initializers/permissions_policy.rb",
+        "config/initializers/plaid.rb",
+        "config/initializers/rack_attack.rb",
+        "config/initializers/sentry.rb",
+        "config/initializers/sidekiq.rb",
+        "config/initializers/version.rb"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "config/initializers",
+      "uses": []
+    },
+    {
+      "about": [
+        "application",
+        "merchant",
+        "cleaner",
+        "deadlocked",
+        "symbolize"
+      ],
+      "files": [
+        "app/jobs/application_job.rb",
+        "app/jobs/assistant_response_job.rb",
+        "app/jobs/auto_categorize_job.rb",
+        "app/jobs/auto_detect_merchants_job.rb",
+        "app/jobs/data_cache_clear_job.rb",
+        "app/jobs/destroy_job.rb",
+        "app/jobs/family_data_export_job.rb",
+        "app/jobs/family_reset_job.rb",
+        "app/jobs/import_job.rb",
+        "app/jobs/import_market_data_job.rb",
+        "app/jobs/revert_import_job.rb",
+        "app/jobs/rule_job.rb",
+        "app/jobs/security_health_check_job.rb",
+        "app/jobs/stripe_event_handler_job.rb",
+        "app/jobs/sync_cleaner_job.rb",
+        "app/jobs/sync_job.rb",
+        "app/jobs/user_purge_job.rb"
+      ],
+      "flat": false,
+      "inside": 0.4300000071525574,
+      "path": "app/jobs",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/security"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/models"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/provider"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/family"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "response",
+        "client",
+        "url",
+        "llm",
+        "chat"
+      ],
+      "files": [
+        "app/models/provider/exchange_rate_concept.rb",
+        "app/models/provider/github.rb",
+        "app/models/provider/llm_concept.rb",
+        "app/models/provider/openai.rb",
+        "app/models/provider/openai/auto_categorizer.rb",
+        "app/models/provider/openai/auto_merchant_detector.rb",
+        "app/models/provider/openai/chat_config.rb",
+        "app/models/provider/openai/chat_parser.rb",
+        "app/models/provider/openai/chat_stream_parser.rb",
+        "app/models/provider/plaid.rb",
+        "app/models/provider/plaid_sandbox.rb",
+        "app/models/provider/registry.rb",
+        "app/models/provider/security_concept.rb",
+        "app/models/provider/stripe.rb",
+        "app/models/provider/stripe/event_processor.rb",
+        "app/models/provider/stripe/subscription_event_processor.rb",
+        "app/models/provider/synth.rb"
+      ],
+      "flat": false,
+      "inside": 0.5,
+      "path": "app/models/provider",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/jobs"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "executor",
+        "lock",
+        "transaction",
+        "enrichable",
+        "txn"
+      ],
+      "files": [
+        "app/models/rule/action.rb",
+        "app/models/rule/action_executor.rb",
+        "app/models/rule/action_executor/auto_categorize.rb",
+        "app/models/rule/action_executor/auto_detect_merchants.rb",
+        "app/models/rule/action_executor/set_transaction_category.rb",
+        "app/models/rule/action_executor/set_transaction_merchant.rb",
+        "app/models/rule/action_executor/set_transaction_name.rb",
+        "app/models/rule/action_executor/set_transaction_tags.rb",
+        "app/models/rule/condition.rb",
+        "app/models/rule/condition_filter.rb",
+        "app/models/rule/condition_filter/transaction_amount.rb",
+        "app/models/rule/condition_filter/transaction_merchant.rb",
+        "app/models/rule/condition_filter/transaction_name.rb",
+        "app/models/rule/registry.rb",
+        "app/models/rule/registry/transaction_resource.rb"
+      ],
+      "flat": false,
+      "inside": 0.8100000023841858,
+      "path": "app/models/rule",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "app/models"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "plaid",
+        "investment",
+        "account",
+        "loan",
+        "credit"
+      ],
+      "files": [
+        "app/models/plaid_account/importer.rb",
+        "app/models/plaid_account/investments/balance_calculator.rb",
+        "app/models/plaid_account/investments/holdings_processor.rb",
+        "app/models/plaid_account/investments/security_resolver.rb",
+        "app/models/plaid_account/investments/transactions_processor.rb",
+        "app/models/plaid_account/liabilities/credit_processor.rb",
+        "app/models/plaid_account/liabilities/mortgage_processor.rb",
+        "app/models/plaid_account/liabilities/student_loan_processor.rb",
+        "app/models/plaid_account/processor.rb",
+        "app/models/plaid_account/transactions/category_matcher.rb",
+        "app/models/plaid_account/transactions/category_taxonomy.rb",
+        "app/models/plaid_account/transactions/processor.rb",
+        "app/models/plaid_account/type_mappable.rb"
+      ],
+      "flat": false,
+      "inside": 0.5699999928474426,
+      "path": "app/models/plaid_account",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "app/models"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/security"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "test",
+        "lookbook",
+        "health",
+        "port",
+        "password"
+      ],
+      "files": [
+        "config/application.rb",
+        "config/boot.rb",
+        "config/cable.yml",
+        "config/currencies.yml",
+        "config/database.yml",
+        "config/environment.rb",
+        "config/i18n-tasks.yml",
+        "config/importmap.rb",
+        "config/puma.rb",
+        "config/routes.rb",
+        "config/schedule.yml",
+        "config/sidekiq.yml",
+        "config/storage.yml"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "config",
+      "uses": []
+    },
+    {
+      "about": [
+        "path",
+        "icon",
+        "color",
+        "styled",
+        "lucide"
+      ],
+      "files": [
+        "app/helpers/accounts_helper.rb",
+        "app/helpers/application_helper.rb",
+        "app/helpers/categories_helper.rb",
+        "app/helpers/chats_helper.rb",
+        "app/helpers/custom_confirm.rb",
+        "app/helpers/entries_helper.rb",
+        "app/helpers/imports_helper.rb",
+        "app/helpers/languages_helper.rb",
+        "app/helpers/mfa_helper.rb",
+        "app/helpers/settings_helper.rb",
+        "app/helpers/styled_form_builder.rb",
+        "app/helpers/transactions_helper.rb"
+      ],
+      "flat": false,
+      "inside": 0.25,
+      "path": "app/helpers",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/components"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "balance",
+        "account",
+        "linked",
+        "valuation",
+        "entryable"
+      ],
+      "files": [
+        "app/models/account/activity_feed_data.rb",
+        "app/models/account/anchorable.rb",
+        "app/models/account/chartable.rb",
+        "app/models/account/current_balance_manager.rb",
+        "app/models/account/linkable.rb",
+        "app/models/account/market_data_importer.rb",
+        "app/models/account/opening_balance_manager.rb",
+        "app/models/account/reconcileable.rb",
+        "app/models/account/reconciliation_manager.rb",
+        "app/models/account/sync_complete_event.rb",
+        "app/models/account/syncer.rb"
+      ],
+      "flat": false,
+      "inside": 0.5,
+      "path": "app/models/account",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/balance"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/models"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "amount",
+        "client",
+        "money",
+        "mic",
+        "unit"
+      ],
+      "files": [
+        "lib/money.rb",
+        "lib/money/arithmetic.rb",
+        "lib/money/currency.rb",
+        "lib/money/formatting.rb",
+        "lib/semver.rb",
+        "lib/tasks/benchmarking.rake",
+        "lib/tasks/data_migration.rake",
+        "lib/tasks/demo_data.rake",
+        "lib/tasks/invites.rake",
+        "lib/tasks/securities.rake",
+        "lib/tasks/stripe.rake"
+      ],
+      "flat": false,
+      "inside": 0.07999999821186066,
+      "path": "lib",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "app/models"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/security"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/transaction"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "assistant",
+        "money",
+        "user",
+        "answering",
+        "insight"
+      ],
+      "files": [
+        "app/models/assistant/broadcastable.rb",
+        "app/models/assistant/configurable.rb",
+        "app/models/assistant/function.rb",
+        "app/models/assistant/function/get_accounts.rb",
+        "app/models/assistant/function/get_balance_sheet.rb",
+        "app/models/assistant/function/get_income_statement.rb",
+        "app/models/assistant/function/get_transactions.rb",
+        "app/models/assistant/function_tool_caller.rb",
+        "app/models/assistant/provided.rb",
+        "app/models/assistant/responder.rb"
+      ],
+      "flat": false,
+      "inside": 0.5299999713897705,
+      "path": "app/models/assistant",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "app/models"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/provider"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/balance"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/transaction"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "user",
+        "merchant",
+        "amount",
+        "classification",
+        "transaction"
+      ],
+      "files": [
+        "app/models/family/auto_categorizer.rb",
+        "app/models/family/auto_merchant_detector.rb",
+        "app/models/family/auto_transfer_matchable.rb",
+        "app/models/family/data_exporter.rb",
+        "app/models/family/plaid_connectable.rb",
+        "app/models/family/subscribeable.rb",
+        "app/models/family/sync_complete_event.rb",
+        "app/models/family/syncer.rb"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app/models/family",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/provider"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/models"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "activerecord",
+        "activemodel",
+        "file",
+        "money",
+        "estate"
+      ],
+      "files": [
+        "config/locales/models/account/en.yml",
+        "config/locales/models/address/en.yml",
+        "config/locales/models/entry/en.yml",
+        "config/locales/models/import/en.yml",
+        "config/locales/models/time_series/value/en.yml",
+        "config/locales/models/transfer/en.yml",
+        "config/locales/models/trend/en.yml",
+        "config/locales/models/user/en.yml"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "config/locales/models",
+      "uses": []
+    },
+    {
+      "about": [
+        "cash",
+        "balance",
+        "account",
+        "calculator",
+        "logger"
+      ],
+      "files": [
+        "app/models/balance/base_calculator.rb",
+        "app/models/balance/chart_series_builder.rb",
+        "app/models/balance/forward_calculator.rb",
+        "app/models/balance/materializer.rb",
+        "app/models/balance/reverse_calculator.rb",
+        "app/models/balance/sync_cache.rb"
+      ],
+      "flat": false,
+      "inside": 0.5,
+      "path": "app/models/balance",
+      "uses": []
+    },
+    {
+      "about": [
+        "portfolio",
+        "account",
+        "price",
+        "entryable",
+        "logger"
+      ],
+      "files": [
+        "app/models/holding/forward_calculator.rb",
+        "app/models/holding/gapfillable.rb",
+        "app/models/holding/materializer.rb",
+        "app/models/holding/portfolio_cache.rb",
+        "app/models/holding/portfolio_snapshot.rb",
+        "app/models/holding/reverse_calculator.rb"
+      ],
+      "flat": false,
+      "inside": 0.8299999833106995,
+      "path": "app/models/holding",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/security"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "selectable",
+        "mappable",
+        "creatable",
+        "uniq",
+        "accountable"
+      ],
+      "files": [
+        "app/models/import/account_mapping.rb",
+        "app/models/import/account_type_mapping.rb",
+        "app/models/import/category_mapping.rb",
+        "app/models/import/mapping.rb",
+        "app/models/import/row.rb",
+        "app/models/import/tag_mapping.rb"
+      ],
+      "flat": false,
+      "inside": 0.2199999988079071,
+      "path": "app/models/import",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "app/models"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "plaid",
+        "snapshot",
+        "account",
+        "json",
+        "schedule"
+      ],
+      "files": [
+        "app/models/plaid_item/accounts_snapshot.rb",
+        "app/models/plaid_item/importer.rb",
+        "app/models/plaid_item/provided.rb",
+        "app/models/plaid_item/sync_complete_event.rb",
+        "app/models/plaid_item/syncer.rb",
+        "app/models/plaid_item/webhook_processor.rb"
+      ],
+      "flat": false,
+      "inside": 0.14000000059604645,
+      "path": "app/models/plaid_item",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "app/models"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/provider"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "mic",
+        "ticker",
+        "price",
+        "country",
+        "sentry"
+      ],
+      "files": [
+        "app/models/security/health_checker.rb",
+        "app/models/security/price.rb",
+        "app/models/security/price/importer.rb",
+        "app/models/security/provided.rb",
+        "app/models/security/resolver.rb",
+        "app/models/security/synth_combobox_option.rb"
+      ],
+      "flat": false,
+      "inside": 0.20000000298023224,
+      "path": "app/models/security",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "app/models"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/provider"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "balance",
+        "account",
+        "accountable",
+        "classification",
+        "cache"
+      ],
+      "files": [
+        "app/models/balance_sheet/account_group.rb",
+        "app/models/balance_sheet/account_totals.rb",
+        "app/models/balance_sheet/classification_group.rb",
+        "app/models/balance_sheet/net_worth_series_builder.rb",
+        "app/models/balance_sheet/sync_status_monitor.rb"
+      ],
+      "flat": false,
+      "inside": 0.14000000059604645,
+      "path": "app/models/balance_sheet",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "app/models"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models/balance"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "arial",
+        "dadada",
+        "efefef",
+        "serif",
+        "margin"
+      ],
+      "files": [
+        "public/404.html",
+        "public/406-unsupported-browser.html",
+        "public/422.html",
+        "public/426.html",
+        "public/500.html"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "public",
+      "uses": []
+    },
+    {
+      "about": [
+        "email",
+        "mailer",
+        "application",
+        "mail",
+        "subject"
+      ],
+      "files": [
+        "app/mailers/application_mailer.rb",
+        "app/mailers/email_confirmation_mailer.rb",
+        "app/mailers/invitation_mailer.rb",
+        "app/mailers/password_mailer.rb"
+      ],
+      "flat": false,
+      "inside": 0.5,
+      "path": "app/mailers",
+      "uses": []
+    },
+    {
+      "about": [
+        "lock",
+        "sql",
+        "money",
+        "transaction",
+        "broadcaster"
+      ],
+      "files": [
+        "app/models/concerns/accountable.rb",
+        "app/models/concerns/enrichable.rb",
+        "app/models/concerns/monetizable.rb",
+        "app/models/concerns/syncable.rb"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app/models/concerns",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "app/models"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/jobs"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "connection",
+        "coalesce",
+        "sql",
+        "entryable",
+        "classification"
+      ],
+      "files": [
+        "app/models/income_statement/category_stats.rb",
+        "app/models/income_statement/family_stats.rb",
+        "app/models/income_statement/totals.rb"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app/models/income_statement",
+      "uses": []
+    },
+    {
+      "about": [
+        "account",
+        "category",
+        "amount",
+        "transaction",
+        "eligible"
+      ],
+      "files": [
+        "app/models/transaction/ruleable.rb",
+        "app/models/transaction/search.rb",
+        "app/models/transaction/transferable.rb"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app/models/transaction",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "app/models"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "caching",
+        "delivery",
+        "host",
+        "storage",
+        "mailer"
+      ],
+      "files": [
+        "config/environments/development.rb",
+        "config/environments/production.rb",
+        "config/environments/test.rb"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "config/environments",
+      "uses": []
+    }
+  ],
+  "files": 828,
+  "layers": [
+    {
+      "apart": [
+        "bin",
+        "config",
+        "public"
+      ],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "change",
+              "database",
+              "migrate"
+            ],
+            "altitude": 56,
+            "files": 202,
+            "inside": 0.0,
+            "path": "db"
+          },
+          {
+            "about": [
+              "money",
+              "amount",
+              "mic"
+            ],
+            "altitude": 53,
+            "files": 11,
+            "inside": 0.07999999821186066,
+            "path": "lib"
+          }
+        ],
+        [
+          {
+            "about": [
+              "category",
+              "balance",
+              "color"
+            ],
+            "altitude": 59,
+            "files": 398,
+            "inside": 0.9700000286102295,
+            "path": "app"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "app/channels",
+        "app/javascript"
+      ],
+      "path": "app",
+      "rows": [
+        [
+          {
+            "about": [
+              "redirect",
+              "update",
+              "message"
+            ],
+            "altitude": 51,
+            "files": 89,
+            "inside": 0.699999988079071,
+            "path": "app/controllers"
+          },
+          {
+            "about": [
+              "path",
+              "form",
+              "language"
+            ],
+            "altitude": 30,
+            "files": 12,
+            "inside": 0.25,
+            "path": "app/helpers"
+          }
+        ],
+        [
+          {
+            "about": [
+              "tab",
+              "style",
+              "button"
+            ],
+            "altitude": 35,
+            "files": 26,
+            "inside": 0.8999999761581421,
+            "path": "app/components"
+          },
+          {
+            "about": [
+              "account",
+              "plaid",
+              "classification"
+            ],
+            "altitude": 69,
+            "files": 199,
+            "inside": 0.8500000238418579,
+            "path": "app/models"
+          },
+          {
+            "about": [
+              "api",
+              "limiter",
+              "redis"
+            ],
+            "altitude": 21,
+            "files": 2,
+            "inside": 0.5,
+            "path": "app/services"
+          }
+        ],
+        [
+          {
+            "about": [
+              "stripe",
+              "cache",
+              "health"
+            ],
+            "altitude": 60,
+            "files": 17,
+            "inside": 0.4300000071525574,
+            "path": "app/jobs"
+          },
+          {
+            "about": [
+              "mailer",
+              "email",
+              "invitation"
+            ],
+            "altitude": 43,
+            "files": 4,
+            "inside": 0.5,
+            "path": "app/mailers"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "app/models/concerns",
+        "app/models/import",
+        "app/models/income_statement",
+        "app/models/rule"
+      ],
+      "path": "app/models",
+      "rows": [
+        [
+          {
+            "about": [
+              "anchor",
+              "valuation",
+              "reconciliation"
+            ],
+            "altitude": 79,
+            "files": 11,
+            "inside": 0.5,
+            "path": "app/models/account"
+          },
+          {
+            "about": [
+              "assistant",
+              "insight",
+              "page"
+            ],
+            "altitude": 72,
+            "files": 10,
+            "inside": 0.5299999713897705,
+            "path": "app/models/assistant"
+          },
+          {
+            "about": [
+              "accountable",
+              "monitor",
+              "classification"
+            ],
+            "altitude": 73,
+            "files": 5,
+            "inside": 0.14000000059604645,
+            "path": "app/models/balance_sheet"
+          },
+          {
+            "about": [
+              "chase",
+              "weighted",
+              "payment"
+            ],
+            "altitude": 75,
+            "files": 2,
+            "inside": 0.12999999523162842,
+            "path": "app/models/demo"
+          },
+          {
+            "about": [
+              "database",
+              "rails",
+              "logger"
+            ],
+            "altitude": 8,
+            "files": 2,
+            "inside": 0.25,
+            "path": "app/models/exchange_rate"
+          },
+          {
+            "about": [
+              "csv",
+              "trial",
+              "subscription"
+            ],
+            "altitude": 59,
+            "files": 8,
+            "inside": 0.0,
+            "path": "app/models/family"
+          },
+          {
+            "about": [
+              "portfolio",
+              "reverse",
+              "gapfill"
+            ],
+            "altitude": 75,
+            "files": 6,
+            "inside": 0.8299999833106995,
+            "path": "app/models/holding"
+          },
+          {
+            "about": [
+              "expense",
+              "merchandise",
+              "brokerage"
+            ],
+            "altitude": 90,
+            "files": 13,
+            "inside": 0.5699999928474426,
+            "path": "app/models/plaid_account"
+          },
+          {
+            "about": [
+              "plaid",
+              "investment",
+              "webhook"
+            ],
+            "altitude": 75,
+            "files": 6,
+            "inside": 0.14000000059604645,
+            "path": "app/models/plaid_item"
+          },
+          {
+            "about": [
+              "ticker",
+              "unlinked",
+              "amount"
+            ],
+            "altitude": 82,
+            "files": 1,
+            "inside": 0.0,
+            "path": "app/models/trade"
+          }
+        ],
+        [
+          {
+            "about": [
+              "cash",
+              "balance",
+              "bal"
+            ],
+            "altitude": 89,
+            "files": 6,
+            "inside": 0.5,
+            "path": "app/models/balance"
+          },
+          {
+            "about": [
+              "country",
+              "mic",
+              "upcase"
+            ],
+            "altitude": 50,
+            "files": 6,
+            "inside": 0.20000000298023224,
+            "path": "app/models/security"
+          },
+          {
+            "about": [
+              "request"
+            ],
+            "altitude": 0,
+            "files": 1,
+            "inside": 0.0,
+            "path": "app/models/tool_call"
+          },
+          {
+            "about": [
+              "sql",
+              "arel",
+              "eligible"
+            ],
+            "altitude": 60,
+            "files": 3,
+            "inside": 0.0,
+            "path": "app/models/transaction"
+          },
+          {
+            "about": [
+              "inflow",
+              "outflow",
+              "transaction"
+            ],
+            "altitude": 77,
+            "files": 1,
+            "inside": 0.0,
+            "path": "app/models/transfer"
+          }
+        ],
+        [
+          {
+            "about": [
+              "client",
+              "response",
+              "openai"
+            ],
+            "altitude": 43,
+            "files": 17,
+            "inside": 0.5,
+            "path": "app/models/provider"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "app/models/rule",
+      "rows": [
+        [
+          {
+            "about": [
+              "executor",
+              "ai"
+            ],
+            "altitude": 17,
+            "files": 1,
+            "inside": 0.0,
+            "path": "app/models/rule/registry"
+          }
+        ],
+        [
+          {
+            "about": [
+              "enrichable",
+              "lock",
+              "transaction"
+            ],
+            "altitude": 28,
+            "files": 6,
+            "inside": 0.0,
+            "path": "app/models/rule/action_executor"
+          },
+          {
+            "about": [
+              "sanitized",
+              "amount"
+            ],
+            "altitude": 57,
+            "files": 3,
+            "inside": 0.0,
+            "path": "app/models/rule/condition_filter"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 451,
+  "name": "maybe",
+  "schema": "lexis.audit/1"
+}

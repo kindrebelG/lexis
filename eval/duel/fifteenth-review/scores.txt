@@ -1,0 +1,15 @@
+40 runs, 10 changes, 50 planted mistakes
+  by  15 s   with   8.5   without  13.0   lead -4.5 (95% -14.5 to 5.5)
+  by  30 s   with  34.0   without  37.5   lead -3.5 (95% -20.0 to 10.0)
+  by  45 s   with  44.5   without  41.5   lead +3.0 (95% -4.5 to 11.0)
+  by  60 s   with  46.5   without  41.5   lead +5.0 (95% -1.0 to 11.5)
+  by  90 s   with  46.5   without  41.5   lead +5.0 (95% -1.0 to 11.5)
+    reversed          with 85% without 55%
+    tangle            with 100% without 95%
+    leak              with 95% without 90%
+    copied-type       with 85% without 80%
+    copied-directory  with 100% without 95%
+with    findings 4.7  others 0.0  first 23s last 25s  found by both runs 45/48=94%  all findings in both 87%
+without findings 4.2  others 0.1  first 16s last 21s  found by both runs 39/44=89%  all findings in both 84%
+grade with    mean 3.65, two runs differ by 0.50, same in 6 of 10
+grade without mean 3.45, two runs differ by 0.50, same in 5 of 10

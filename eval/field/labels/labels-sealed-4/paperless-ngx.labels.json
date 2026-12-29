@@ -1,0 +1,47 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "Parsers in paperless/ depend on documents (src/paperless/parsers/mail.py:40) while documents depends on the parser registry (src/documents/parsers.py:13)."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "The core app imports the AI feature (src/documents/tasks.py:85) and the AI package imports core models and calls back into tasks (src/paperless_ai/indexing.py:52)."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "Services open UI dialogs directly (src-ui/src/app/services/open-documents.service.ts:146, hot-key.service.ts:98)."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "An input that opens the create dialog and takes its two-value mode enum is intended wiring (src-ui/src/app/components/common/input/tags/tags.component.ts:334)."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "The data layer imports enums from component folders, cheaply movable (src-ui/src/app/data/ui-settings.ts:1-2)."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "A single deliberate function-local import to decide on an index rebuild after a config change (src/paperless/views.py:501)."
+ },
+ {
+  "id": 6,
+  "label": "true-useful",
+  "note": "One module mixes matching, file moves, workflows, Celery task tracking and connection-pool handlers (src/documents/signals/handlers.py:425, :974, :1255)."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "tasks.py mixes consumption, indexing, sanity checks, workflows, LLM and share-link bundles (src/documents/tasks.py:190, :882, :954)."
+ },
+ {
+  "id": 8,
+  "label": "false",
+  "note": "'Storage' here is the StoragePath domain entity used as a workflow filter and action field, not persistence handling (src-ui/src/app/components/common/edit-dialog/workflow-edit-dialog/workflow-edit-dialog.component.ts:204)."
+ }
+]

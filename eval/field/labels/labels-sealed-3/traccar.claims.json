@@ -1,0 +1,173 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "src/main/java/org/traccar/config/ and src/main/java/org/traccar/protocol/",
+  "says": "use each other: 283 links from src/main/java/org/traccar/protocol/ to src/main/java/org/traccar/config/, at least 269 back",
+  "exhibits": [
+   {
+    "line": 19,
+    "path": "src/main/java/org/traccar/config/ProtocolConfig.java",
+    "text": "uses `AccentProtocol` of src/main/java/org/traccar/protocol/AccentProtocol.java"
+   },
+   {
+    "line": 20,
+    "path": "src/main/java/org/traccar/config/ProtocolConfig.java",
+    "text": "uses `AdmProtocol` of src/main/java/org/traccar/protocol/AdmProtocol.java"
+   },
+   {
+    "line": 21,
+    "path": "src/main/java/org/traccar/config/ProtocolConfig.java",
+    "text": "uses `AisProtocol` of src/main/java/org/traccar/protocol/AisProtocol.java"
+   }
+  ],
+  "action": "Consider src/main/java/org/traccar/config/Config.java for src/main/java/org/traccar/protocol/: 38 links from src/main/java/org/traccar/protocol/ to src/main/java/org/traccar/config/ would be left. Tried on the links only."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "src/main/java/org/traccar/model/ and src/main/java/org/traccar/storage/",
+  "says": "use each other: 33 links from src/main/java/org/traccar/model/ to src/main/java/org/traccar/storage/, at least 13 back",
+  "exhibits": [
+   {
+    "line": 26,
+    "path": "src/main/java/org/traccar/storage/DatabaseStorage.java",
+    "text": "uses `GroupedModel` of src/main/java/org/traccar/model/GroupedModel.java, as do 2 other files of src/main/java/org/traccar/storage/"
+   },
+   {
+    "line": 23,
+    "path": "src/main/java/org/traccar/storage/DatabaseStorage.java",
+    "text": "uses `BaseModel` of src/main/java/org/traccar/model/BaseModel.java, as does 1 other file of src/main/java/org/traccar/storage/"
+   },
+   {
+    "line": 24,
+    "path": "src/main/java/org/traccar/storage/DatabaseStorage.java",
+    "text": "uses `Device` of src/main/java/org/traccar/model/Device.java, as does 1 other file of src/main/java/org/traccar/storage/"
+   }
+  ],
+  "action": "Consider src/main/java/org/traccar/storage/QueryIgnore.java, src/main/java/org/traccar/storage/StorageName.java for src/main/java/org/traccar/model/: nothing in src/main/java/org/traccar/model/ would use src/main/java/org/traccar/storage/ any more. Tried on the links only."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "src/main/java/org/traccar/notification/ and src/main/java/org/traccar/notificators/",
+  "says": "use each other: 10 links from src/main/java/org/traccar/notification/ to src/main/java/org/traccar/notificators/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 23,
+    "path": "src/main/java/org/traccar/notificators/Notificator.java",
+    "text": "uses `NotificationFormatter` of src/main/java/org/traccar/notification/NotificationFormatter.java, as do 2 other files of src/main/java/org/traccar/notificators/"
+   },
+   {
+    "line": 24,
+    "path": "src/main/java/org/traccar/notificators/Notificator.java",
+    "text": "uses `NotificationMessage` of src/main/java/org/traccar/notification/NotificationMessage.java, as does 1 other file of src/main/java/org/traccar/notificators/"
+   }
+  ],
+  "action": "Consider src/main/java/org/traccar/notification/NotificatorManager.java for src/main/java/org/traccar/notificators/: nothing in src/main/java/org/traccar/notification/ would use src/main/java/org/traccar/notificators/ any more. Tried on the links only."
+ },
+ {
+  "id": 3,
+  "kind": "entangled",
+  "subject": "src/main/java/org/traccar/database/ and src/main/java/org/traccar/session/",
+  "says": "use each other: 4 links from src/main/java/org/traccar/database/ to src/main/java/org/traccar/session/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 26,
+    "path": "src/main/java/org/traccar/session/ConnectionManager.java",
+    "text": "uses `DeviceLookupService` of src/main/java/org/traccar/database/DeviceLookupService.java, as does 1 other file of src/main/java/org/traccar/session/"
+   },
+   {
+    "line": 27,
+    "path": "src/main/java/org/traccar/session/ConnectionManager.java",
+    "text": "uses `DeviceUpdateManager` of src/main/java/org/traccar/database/DeviceUpdateManager.java"
+   },
+   {
+    "line": 28,
+    "path": "src/main/java/org/traccar/session/ConnectionManager.java",
+    "text": "uses `NotificationManager` of src/main/java/org/traccar/database/NotificationManager.java"
+   }
+  ],
+  "action": "Consider src/main/java/org/traccar/database/CommandsManager.java for src/main/java/org/traccar/session/: 1 link from src/main/java/org/traccar/database/ to src/main/java/org/traccar/session/ would be left. Tried on the links only."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "src/main/java/org/traccar/model/",
+  "says": "is used by src/main/java/org/traccar/session/ (44 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "src/main/java/org/traccar/model/LogRecord.java",
+    "text": "uses `ConnectionKey` of src/main/java/org/traccar/session/ConnectionKey.java"
+   }
+  ],
+  "action": "Move src/main/java/org/traccar/session/ConnectionKey.java out of src/main/java/org/traccar/session/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "src/main/java/org/traccar/model/",
+  "says": "is used by src/main/java/org/traccar/helper/ (24 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "src/main/java/org/traccar/model/User.java",
+    "text": "uses `Hashing`, `HashingResult` of src/main/java/org/traccar/helper/Hashing.java"
+   }
+  ],
+  "action": "Hand these to src/main/java/org/traccar/model/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "src/main/java/org/traccar/config/",
+  "says": "is used by src/main/java/org/traccar/helper/ (12 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "src/main/java/org/traccar/config/Config.java",
+    "text": "uses `Log` of src/main/java/org/traccar/helper/Log.java"
+   }
+  ],
+  "action": "Move src/main/java/org/traccar/helper/Log.java out of src/main/java/org/traccar/helper/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "src/main/java/org/traccar/helper/",
+  "says": "is used by src/main/java/org/traccar/api/ (10 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 18,
+    "path": "src/main/java/org/traccar/helper/model/AttributeUtil.java",
+    "text": "uses `PermissionsService` of src/main/java/org/traccar/api/security/PermissionsService.java"
+   }
+  ],
+  "action": "Hand these to src/main/java/org/traccar/helper/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "src/main/java/org/traccar/storage/",
+  "says": "is used by src/main/java/org/traccar/helper/ (24 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 18,
+    "path": "src/main/java/org/traccar/storage/MemoryStorage.java",
+    "text": "uses `ReflectionCache` of src/main/java/org/traccar/helper/ReflectionCache.java"
+   },
+   {
+    "line": 24,
+    "path": "src/main/java/org/traccar/storage/QueryBuilder.java",
+    "text": "uses `ReflectionCache` of src/main/java/org/traccar/helper/ReflectionCache.java"
+   },
+   {
+    "line": 18,
+    "path": "src/main/java/org/traccar/storage/query/Columns.java",
+    "text": "uses `ReflectionCache` of src/main/java/org/traccar/helper/ReflectionCache.java"
+   }
+  ],
+  "action": "Move src/main/java/org/traccar/helper/ReflectionCache.java out of src/main/java/org/traccar/helper/: what is taken needs nothing else in there."
+ }
+]

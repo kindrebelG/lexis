@@ -1,0 +1,62 @@
+[
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "Real two-way dependency: common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/secure/TbLwM2MAuthorizer.java:18-21 imports server/ and server/store/TbMainSecurityStore.java:6 imports secure/."
+ },
+ {
+  "id": 8,
+  "label": "true-useful",
+  "note": "Models instantiate pipes (ui-ngx/src/app/shared/models/widget-settings.models.ts:26,31) while pipes import models (shared/pipe/image.pipe.ts:9)."
+ },
+ {
+  "id": 15,
+  "label": "true-useful",
+  "note": "Shared components import many page services and utils, e.g. ui-ngx/src/app/modules/home/components/agent/wizard/agent-app-install-flow.component.ts:27-53."
+ },
+ {
+  "id": 16,
+  "label": "false",
+  "note": "common/data/src/main/java/org/thingsboard/server/common/data/util/TypeCastUtil.java:6 imports org.apache.commons.lang3.math.NumberUtils, not common/util's class."
+ },
+ {
+  "id": 24,
+  "label": "true-useful",
+  "note": "ws/ and subscription/ form a package cycle, e.g. application/src/main/java/org/thingsboard/server/service/ws/DefaultWebSocketService.java:58-64."
+ },
+ {
+  "id": 25,
+  "label": "true-idle",
+  "note": "A single latency report call in a small monitoring tool (monitoring/src/main/java/org/thingsboard/monitoring/client/WsClientFactory.java:12, report near the end of createClient)."
+ },
+ {
+  "id": 28,
+  "label": "true-idle",
+  "note": "HomeDialogsService is a facade opening components' dialogs (ui-ngx/src/app/modules/home/dialogs/home-dialogs.service.ts:33,38), ordinary Angular wiring."
+ },
+ {
+  "id": 30,
+  "label": "true-idle",
+  "note": "The back-and-forth is module imports plus a tiny route resolver (ui-ngx/src/app/modules/home/pages/group/entity-group.shared.ts:13; entity-group.module.ts:9-15)."
+ },
+ {
+  "id": 36,
+  "label": "false",
+  "note": "The node only builds a request and hands it to the telemetry service (TbMsgTimeseriesNode.java, ctx.getTelemetryService().saveTimeseries in onMsg); ts_kv appears only in its description text."
+ },
+ {
+  "id": 39,
+  "label": "true-useful",
+  "note": "Parallel predicate and schedule types exist, e.g. common/data/.../query/NumericFilterPredicate.java:10 vs alarm/rule/condition/expression/predicate/NumericFilterPredicate.java, although device/profile schedules are deprecated."
+ },
+ {
+  "id": 40,
+  "label": "true-useful",
+  "note": "Same usage-reporting callback copied three times with drift in null checks (DefaultTransportService.java:1217 vs DefaultPlatformIntegrationService.java:955)."
+ },
+ {
+  "id": 44,
+  "label": "true-idle",
+  "note": "Identical but trivially small resolver (ui-ngx/src/app/modules/home/pages/profile/profile-routing.module.ts:20 and security/security-routing.module.ts:20)."
+ }
+]

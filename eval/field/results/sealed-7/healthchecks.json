@@ -1,0 +1,3232 @@
+{
+  "areas": [
+    {
+      "across": [
+        [
+          "templates/accounts",
+          22
+        ],
+        [
+          "hc/accounts",
+          9
+        ],
+        [
+          "hc/accounts/management/commands",
+          5
+        ],
+        [
+          "hc/accounts/migrations",
+          3
+        ],
+        [
+          "static/js",
+          1
+        ]
+      ],
+      "files": [
+        "hc/accounts/admin.py",
+        "hc/accounts/backends.py",
+        "hc/accounts/decorators.py",
+        "hc/accounts/forms.py",
+        "hc/accounts/http.py",
+        "hc/accounts/management/commands/createsuperuser.py",
+        "hc/accounts/management/commands/pruneusers.py",
+        "hc/accounts/management/commands/senddeletionscheduled.py",
+        "hc/accounts/management/commands/sendflappingnotices.py",
+        "hc/accounts/management/commands/sendinactivitynotices.py",
+        "hc/accounts/middleware.py",
+        "hc/accounts/migrations/0001_initial.py",
+        "hc/accounts/migrations/0002_profile_ping_log_limit.py",
+        "hc/accounts/migrations/0043_add_role_manager.py",
+        "hc/accounts/models.py",
+        "hc/accounts/urls.py",
+        "hc/accounts/views.py",
+        "static/js/close_account.js",
+        "templates/accounts/add_credential.html",
+        "templates/accounts/add_project_modal.html",
+        "templates/accounts/add_totp.html",
+        "templates/accounts/appearance.html",
+        "templates/accounts/change_email.html",
+        "templates/accounts/change_email_instructions.html",
+        "templates/accounts/check_token_submit.html",
+        "templates/accounts/close_account.html",
+        "templates/accounts/login.html",
+        "templates/accounts/login_link_sent.html",
+        "templates/accounts/login_totp.html",
+        "templates/accounts/login_webauthn.html",
+        "templates/accounts/notifications.html",
+        "templates/accounts/profile.html",
+        "templates/accounts/project.html",
+        "templates/accounts/remove_credential.html",
+        "templates/accounts/remove_totp.html",
+        "templates/accounts/set_password.html",
+        "templates/accounts/signup_result.html",
+        "templates/accounts/sudo.html",
+        "templates/accounts/unsubscribe_submit.html",
+        "templates/accounts/unsubscribed.html"
+      ],
+      "name": "account"
+    },
+    {
+      "across": [
+        [
+          "hc/api",
+          1
+        ],
+        [
+          "hc/integrations/apprise",
+          1
+        ],
+        [
+          "hc/integrations/call",
+          1
+        ],
+        [
+          "hc/integrations/discord",
+          1
+        ],
+        [
+          "hc/integrations/email",
+          1
+        ],
+        [
+          "hc/integrations/github",
+          1
+        ],
+        [
+          "hc/integrations/googlechat",
+          1
+        ],
+        [
+          "hc/integrations/gotify",
+          1
+        ],
+        [
+          "hc/integrations/group",
+          1
+        ],
+        [
+          "hc/integrations/matrix",
+          1
+        ],
+        [
+          "hc/integrations/mattermost",
+          1
+        ],
+        [
+          "hc/integrations/msteamsw",
+          1
+        ],
+        [
+          "hc/integrations/ntfy",
+          1
+        ],
+        [
+          "hc/integrations/opsgenie",
+          1
+        ],
+        [
+          "hc/integrations/pagertree",
+          1
+        ],
+        [
+          "hc/integrations/pd",
+          1
+        ],
+        [
+          "hc/integrations/po",
+          1
+        ],
+        [
+          "hc/integrations/pushbullet",
+          1
+        ],
+        [
+          "hc/integrations/rocketchat",
+          1
+        ],
+        [
+          "hc/integrations/shell",
+          1
+        ],
+        [
+          "hc/integrations/signal",
+          1
+        ],
+        [
+          "hc/integrations/slack",
+          1
+        ],
+        [
+          "hc/integrations/sms",
+          1
+        ],
+        [
+          "hc/integrations/spike",
+          1
+        ],
+        [
+          "hc/integrations/telegram",
+          1
+        ],
+        [
+          "hc/integrations/trello",
+          1
+        ],
+        [
+          "hc/integrations/victorops",
+          1
+        ],
+        [
+          "hc/integrations/webhook",
+          1
+        ],
+        [
+          "hc/integrations/whatsapp",
+          1
+        ],
+        [
+          "hc/integrations/zulip",
+          1
+        ]
+      ],
+      "files": [
+        "hc/api/transports.py",
+        "hc/integrations/apprise/transport.py",
+        "hc/integrations/call/transport.py",
+        "hc/integrations/discord/transport.py",
+        "hc/integrations/email/transport.py",
+        "hc/integrations/github/transport.py",
+        "hc/integrations/googlechat/transport.py",
+        "hc/integrations/gotify/transport.py",
+        "hc/integrations/group/transport.py",
+        "hc/integrations/matrix/transport.py",
+        "hc/integrations/mattermost/transport.py",
+        "hc/integrations/msteamsw/transport.py",
+        "hc/integrations/ntfy/transport.py",
+        "hc/integrations/opsgenie/transport.py",
+        "hc/integrations/pagertree/transport.py",
+        "hc/integrations/pd/transport.py",
+        "hc/integrations/po/transport.py",
+        "hc/integrations/pushbullet/transport.py",
+        "hc/integrations/rocketchat/transport.py",
+        "hc/integrations/shell/transport.py",
+        "hc/integrations/signal/transport.py",
+        "hc/integrations/slack/transport.py",
+        "hc/integrations/sms/transport.py",
+        "hc/integrations/spike/transport.py",
+        "hc/integrations/telegram/transport.py",
+        "hc/integrations/trello/transport.py",
+        "hc/integrations/victorops/transport.py",
+        "hc/integrations/webhook/transport.py",
+        "hc/integrations/whatsapp/transport.py",
+        "hc/integrations/zulip/transport.py"
+      ],
+      "name": "transport"
+    },
+    {
+      "across": [
+        [
+          "templates/emails",
+          13
+        ]
+      ],
+      "files": [
+        "templates/emails/alert-subject.html",
+        "templates/emails/deletion-notice-subject.html",
+        "templates/emails/deletion-scheduled-subject.html",
+        "templates/emails/flapping-notice-subject.html",
+        "templates/emails/login-subject.html",
+        "templates/emails/nag-subject.html",
+        "templates/emails/phone-call-limit-subject.html",
+        "templates/emails/report-subject.html",
+        "templates/emails/signal-rate-limited-subject.html",
+        "templates/emails/sms-limit-subject.html",
+        "templates/emails/sudo-code-subject.html",
+        "templates/emails/transfer-request-subject.html",
+        "templates/emails/verify-email-subject.html"
+      ],
+      "name": "subject"
+    },
+    {
+      "across": [
+        [
+          "hc/api/management/commands",
+          7
+        ],
+        [
+          "hc/front/management/commands",
+          3
+        ],
+        [
+          "hc/integrations/telegram/management/commands",
+          1
+        ],
+        [
+          "hc/logs/management/commands",
+          1
+        ]
+      ],
+      "files": [
+        "hc/api/management/commands/pruneobjects.py",
+        "hc/api/management/commands/prunepingsslow.py",
+        "hc/api/management/commands/prunetokenbucket.py",
+        "hc/api/management/commands/sendalerts.py",
+        "hc/api/management/commands/sendreports.py",
+        "hc/api/management/commands/smtpd.py",
+        "hc/api/management/commands/submitchallenge.py",
+        "hc/front/management/commands/populate_searchdb.py",
+        "hc/front/management/commands/pygmentize.py",
+        "hc/front/management/commands/render_docs.py",
+        "hc/integrations/telegram/management/commands/settelegramwebhook.py",
+        "hc/logs/management/commands/sendlogs.py"
+      ],
+      "name": "management"
+    },
+    {
+      "across": [
+        [
+          "hc/integrations/call/templates",
+          1
+        ],
+        [
+          "hc/integrations/googlechat/templates",
+          1
+        ],
+        [
+          "hc/integrations/gotify/templates",
+          1
+        ],
+        [
+          "hc/integrations/msteamsw/templates",
+          1
+        ],
+        [
+          "hc/integrations/ntfy/templates",
+          1
+        ],
+        [
+          "hc/integrations/opsgenie/templates",
+          1
+        ],
+        [
+          "hc/integrations/po/templates",
+          1
+        ],
+        [
+          "hc/integrations/pushbullet/templates",
+          1
+        ],
+        [
+          "hc/integrations/rocketchat/templates",
+          1
+        ],
+        [
+          "hc/integrations/signal/templates",
+          1
+        ],
+        [
+          "hc/integrations/sms/templates",
+          1
+        ],
+        [
+          "hc/integrations/telegram/templates",
+          1
+        ]
+      ],
+      "files": [
+        "hc/integrations/call/templates/call_message.html",
+        "hc/integrations/googlechat/templates/googlechat_message.html",
+        "hc/integrations/gotify/templates/gotify_message.html",
+        "hc/integrations/msteamsw/templates/msteamsw_message.html",
+        "hc/integrations/ntfy/templates/ntfy_message.html",
+        "hc/integrations/opsgenie/templates/opsgenie_message.html",
+        "hc/integrations/po/templates/pushover_message.html",
+        "hc/integrations/pushbullet/templates/pushbullet_message.html",
+        "hc/integrations/rocketchat/templates/rocketchat_message.html",
+        "hc/integrations/signal/templates/signal_message.html",
+        "hc/integrations/sms/templates/sms_message.html",
+        "hc/integrations/telegram/templates/telegram_message.html"
+      ],
+      "name": "message"
+    },
+    {
+      "across": [
+        [
+          "static/js",
+          4
+        ],
+        [
+          "templates/admin",
+          2
+        ],
+        [
+          "templates/front",
+          2
+        ],
+        [
+          "templates",
+          1
+        ]
+      ],
+      "files": [
+        "static/js/add_project_modal.js",
+        "static/js/project.js",
+        "static/js/projects.js",
+        "static/js/projects_menu.js",
+        "templates/admin/profile_list_projects.html",
+        "templates/admin/project_list_team.html",
+        "templates/base_project.html",
+        "templates/front/projects.html",
+        "templates/front/projects_menu.html"
+      ],
+      "name": "project"
+    },
+    {
+      "across": [
+        [
+          "hc/integrations/apprise",
+          4
+        ],
+        [
+          "hc/integrations/apprise/templates",
+          3
+        ]
+      ],
+      "files": [
+        "hc/integrations/apprise/apps.py",
+        "hc/integrations/apprise/forms.py",
+        "hc/integrations/apprise/templates/apprise_description.html",
+        "hc/integrations/apprise/templates/apprise_form.html",
+        "hc/integrations/apprise/templates/apprise_title.html",
+        "hc/integrations/apprise/urls.py",
+        "hc/integrations/apprise/views.py"
+      ],
+      "name": "apprise"
+    },
+    {
+      "across": [
+        [
+          "hc/integrations/matrix",
+          4
+        ],
+        [
+          "hc/integrations/matrix/templates",
+          3
+        ]
+      ],
+      "files": [
+        "hc/integrations/matrix/client.py",
+        "hc/integrations/matrix/forms.py",
+        "hc/integrations/matrix/templates/add_matrix.html",
+        "hc/integrations/matrix/templates/matrix_description.html",
+        "hc/integrations/matrix/templates/matrix_description_formatted.html",
+        "hc/integrations/matrix/urls.py",
+        "hc/integrations/matrix/views.py"
+      ],
+      "name": "matrix"
+    },
+    {
+      "across": [
+        [
+          "hc/payments",
+          4
+        ],
+        [
+          "hc/payments/migrations",
+          2
+        ]
+      ],
+      "files": [
+        "hc/payments/context_processors.py",
+        "hc/payments/migrations/0001_initial.py",
+        "hc/payments/migrations/0002_subscription_plan_id.py",
+        "hc/payments/models.py",
+        "hc/payments/urls.py",
+        "hc/payments/views.py"
+      ],
+      "name": "payment"
+    },
+    {
+      "across": [
+        [
+          "hc/integrations/github/templates",
+          1
+        ],
+        [
+          "hc/integrations/gotify/templates",
+          1
+        ],
+        [
+          "hc/integrations/ntfy/templates",
+          1
+        ],
+        [
+          "hc/integrations/pagertree/templates",
+          1
+        ],
+        [
+          "hc/integrations/po/templates",
+          1
+        ],
+        [
+          "hc/integrations/spike/templates",
+          1
+        ]
+      ],
+      "files": [
+        "hc/integrations/github/templates/github_title.html",
+        "hc/integrations/gotify/templates/gotify_title.html",
+        "hc/integrations/ntfy/templates/ntfy_title.html",
+        "hc/integrations/pagertree/templates/pagertree_title.html",
+        "hc/integrations/po/templates/pushover_title.html",
+        "hc/integrations/spike/templates/spike_title.html"
+      ],
+      "name": "title"
+    },
+    {
+      "across": [
+        [
+          "templates/front",
+          3
+        ],
+        [
+          "hc/api/migrations",
+          1
+        ],
+        [
+          "static/js",
+          1
+        ]
+      ],
+      "files": [
+        "hc/api/migrations/0010_channel.py",
+        "static/js/channels.js",
+        "templates/front/channel_checks.html",
+        "templates/front/channel_description.html",
+        "templates/front/channels.html"
+      ],
+      "name": "channel"
+    },
+    {
+      "across": [
+        [
+          "templates/front",
+          4
+        ],
+        [
+          "static/js",
+          1
+        ]
+      ],
+      "files": [
+        "static/js/docs_cron.js",
+        "templates/front/docs_cron.html",
+        "templates/front/docs_nav_item.html",
+        "templates/front/docs_search.html",
+        "templates/front/docs_single.html"
+      ],
+      "name": "doc"
+    },
+    {
+      "across": [
+        [
+          "hc/integrations/sms",
+          2
+        ],
+        [
+          "templates/emails",
+          2
+        ],
+        [
+          "hc/integrations/sms/templates",
+          1
+        ]
+      ],
+      "files": [
+        "hc/integrations/sms/templates/sms_form.html",
+        "hc/integrations/sms/urls.py",
+        "hc/integrations/sms/views.py",
+        "templates/emails/sms-limit-body-html.html",
+        "templates/emails/sms-limit-body-text.html"
+      ],
+      "name": "sms"
+    },
+    {
+      "across": [
+        [
+          "hc/integrations/telegram",
+          3
+        ],
+        [
+          "hc/integrations/telegram/templates",
+          2
+        ]
+      ],
+      "files": [
+        "hc/integrations/telegram/forms.py",
+        "hc/integrations/telegram/templates/add_telegram.html",
+        "hc/integrations/telegram/templates/telegram_invite.html",
+        "hc/integrations/telegram/urls.py",
+        "hc/integrations/telegram/views.py"
+      ],
+      "name": "telegram"
+    },
+    {
+      "across": [
+        [
+          "templates/front",
+          2
+        ],
+        [
+          "hc/lib",
+          1
+        ],
+        [
+          "static/js",
+          1
+        ]
+      ],
+      "files": [
+        "hc/lib/badges.py",
+        "static/js/badges.js",
+        "templates/front/badges.html",
+        "templates/front/badges_preview.html"
+      ],
+      "name": "badge"
+    },
+    {
+      "across": [
+        [
+          "hc/integrations/group",
+          3
+        ],
+        [
+          "hc/integrations/group/templates",
+          1
+        ]
+      ],
+      "files": [
+        "hc/integrations/group/forms.py",
+        "hc/integrations/group/templates/group_form.html",
+        "hc/integrations/group/urls.py",
+        "hc/integrations/group/views.py"
+      ],
+      "name": "group"
+    },
+    {
+      "across": [
+        [
+          "templates/emails",
+          4
+        ]
+      ],
+      "files": [
+        "templates/emails/deletion-notice-body-html.html",
+        "templates/emails/deletion-notice-body-text.html",
+        "templates/emails/flapping-notice-body-html.html",
+        "templates/emails/flapping-notice-body-text.html"
+      ],
+      "name": "notice"
+    },
+    {
+      "across": [
+        [
+          "templates/emails",
+          4
+        ]
+      ],
+      "files": [
+        "templates/emails/report-body-html.html",
+        "templates/emails/report-body-text.html",
+        "templates/emails/report-summary-html.html",
+        "templates/emails/report-when.html"
+      ],
+      "name": "report"
+    },
+    {
+      "across": [
+        [
+          "hc/integrations/slack",
+          2
+        ],
+        [
+          "hc/integrations/slack/templates",
+          2
+        ]
+      ],
+      "files": [
+        "hc/integrations/slack/templates/add_slack.html",
+        "hc/integrations/slack/templates/add_slack_btn.html",
+        "hc/integrations/slack/urls.py",
+        "hc/integrations/slack/views.py"
+      ],
+      "name": "slack"
+    },
+    {
+      "across": [
+        [
+          "hc/integrations/spike",
+          2
+        ],
+        [
+          "hc/integrations/spike/templates",
+          2
+        ]
+      ],
+      "files": [
+        "hc/integrations/spike/templates/add_spike.html",
+        "hc/integrations/spike/templates/spike_description.html",
+        "hc/integrations/spike/urls.py",
+        "hc/integrations/spike/views.py"
+      ],
+      "name": "spike"
+    },
+    {
+      "across": [
+        [
+          "hc/integrations/discord",
+          2
+        ],
+        [
+          "hc/integrations/discord/templates",
+          1
+        ]
+      ],
+      "files": [
+        "hc/integrations/discord/templates/add_discord.html",
+        "hc/integrations/discord/urls.py",
+        "hc/integrations/discord/views.py"
+      ],
+      "name": "discord"
+    },
+    {
+      "across": [
+        [
+          "templates/emails",
+          2
+        ],
+        [
+          "static/js",
+          1
+        ]
+      ],
+      "files": [
+        "static/js/login_tfa.js",
+        "templates/emails/login-body-html.html",
+        "templates/emails/login-body-text.html"
+      ],
+      "name": "login"
+    },
+    {
+      "across": [
+        [
+          "hc/integrations/po/templates",
+          2
+        ],
+        [
+          "hc/integrations/po/static/js",
+          1
+        ]
+      ],
+      "files": [
+        "hc/integrations/po/static/js/add_pushover.js",
+        "hc/integrations/po/templates/add_pushover_help.html",
+        "hc/integrations/po/templates/pushover_form.html"
+      ],
+      "name": "pushover"
+    },
+    {
+      "across": [
+        [
+          "templates/emails",
+          2
+        ],
+        [
+          "templates/front",
+          1
+        ]
+      ],
+      "files": [
+        "templates/emails/transfer-request-body-html.html",
+        "templates/emails/transfer-request-body-text.html",
+        "templates/front/transfer_modal.html"
+      ],
+      "name": "transfer"
+    }
+  ],
+  "claims": [
+    {
+      "action": "hc/api/ takes only `NO_NAG`, `Profile`, `Project` from hc/accounts/. Hand those in from outside, or give them a place below both.",
+      "exhibits": [
+        {
+          "line": 10,
+          "path": "hc/api/decorators.py",
+          "text": "uses `Project` of hc/accounts/models.py, as do 3 other files of hc/api/"
+        }
+      ],
+      "hunch": false,
+      "kind": "entangled",
+      "says": "use each other: 8 links from hc/accounts/ to hc/api/, at least 4 back",
+      "subject": "hc/accounts/ and hc/api/",
+      "weight": 4.0
+    },
+    {
+      "action": "Hand these to hc/api/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 10,
+          "path": "hc/api/management/commands/submitchallenge.py",
+          "text": "uses `Signal` of hc/integrations/signal/transport.py"
+        }
+      ],
+      "hunch": true,
+      "kind": "against-the-grain",
+      "says": "is used by hc/integrations/ (83 links), but reaches back into it in at least 1 place",
+      "subject": "hc/api/",
+      "weight": 83.0
+    },
+    {
+      "action": "Hand these to hc/front/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 1397,
+          "path": "hc/front/views.py",
+          "text": "uses `apprise_form` of hc/integrations/apprise/views.py"
+        },
+        {
+          "line": 1361,
+          "path": "hc/front/views.py",
+          "text": "uses `email_form` of hc/integrations/email/views.py"
+        },
+        {
+          "line": 1389,
+          "path": "hc/front/views.py",
+          "text": "uses `gotify_form` of hc/integrations/gotify/views.py"
+        },
+        {
+          "line": 1385,
+          "path": "hc/front/views.py",
+          "text": "uses `group_form` of hc/integrations/group/views.py"
+        },
+        {
+          "line": 1381,
+          "path": "hc/front/views.py",
+          "text": "uses `ntfy_form` of hc/integrations/ntfy/views.py"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "6 more"
+        }
+      ],
+      "hunch": false,
+      "kind": "against-the-grain",
+      "says": "is used by hc/integrations/ (60 links), but reaches back into it in at least 11 places",
+      "subject": "hc/front/",
+      "weight": 5.449999809265137
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "endif",
+        "endblock",
+        "button",
+        "email",
+        "endfor"
+      ],
+      "across": [
+        "hc/integrations/email/templates",
+        "hc/integrations/gotify/templates",
+        "hc/integrations/po/templates",
+        "hc/integrations/signal/templates",
+        "hc/integrations/webhook/templates",
+        "templates"
+      ],
+      "files": [
+        "hc/integrations/email/templates/email_form.html",
+        "hc/integrations/gotify/templates/gotify_form.html",
+        "hc/integrations/gotify/templates/gotify_message.html",
+        "hc/integrations/gotify/templates/gotify_title.html",
+        "hc/integrations/po/templates/add_pushover_help.html",
+        "hc/integrations/po/templates/pushover_form.html",
+        "hc/integrations/po/templates/pushover_message.html",
+        "hc/integrations/po/templates/pushover_title.html",
+        "hc/integrations/signal/templates/signal_form.html",
+        "hc/integrations/signal/templates/signal_message.html",
+        "hc/integrations/signal/templates/signal_result.html",
+        "hc/integrations/webhook/templates/webhook_form.html",
+        "templates/accounts/add_credential.html",
+        "templates/accounts/add_project_modal.html",
+        "templates/accounts/add_totp.html",
+        "templates/accounts/appearance.html",
+        "templates/accounts/change_email.html",
+        "templates/accounts/change_email_instructions.html",
+        "templates/accounts/check_token_submit.html",
+        "templates/accounts/close_account.html",
+        "templates/accounts/login.html",
+        "templates/accounts/login_link_sent.html",
+        "templates/accounts/login_totp.html",
+        "templates/accounts/login_webauthn.html",
+        "templates/accounts/notifications.html",
+        "templates/accounts/profile.html",
+        "templates/accounts/project.html",
+        "templates/accounts/remove_credential.html",
+        "templates/accounts/remove_totp.html",
+        "templates/accounts/set_password.html",
+        "templates/accounts/signup_result.html",
+        "templates/accounts/sudo.html",
+        "templates/accounts/unsubscribe_submit.html",
+        "templates/accounts/unsubscribed.html",
+        "templates/admin/api/ping/pagination.html",
+        "templates/admin/base_site.html",
+        "templates/admin/profile_list_projects.html",
+        "templates/admin/project_list_team.html",
+        "templates/bad_link.html",
+        "templates/base.html",
+        "templates/base_bare.html",
+        "templates/base_project.html",
+        "templates/emails/alert-body-html.html",
+        "templates/emails/alert-body-text.html",
+        "templates/emails/alert-subject.html",
+        "templates/emails/base.html",
+        "templates/emails/deletion-notice-body-html.html",
+        "templates/emails/deletion-notice-body-text.html",
+        "templates/emails/deletion-notice-subject.html",
+        "templates/emails/deletion-scheduled-body-html.html",
+        "templates/emails/deletion-scheduled-body-text.html",
+        "templates/emails/deletion-scheduled-subject.html",
+        "templates/emails/flapping-notice-body-html.html",
+        "templates/emails/flapping-notice-body-text.html",
+        "templates/emails/flapping-notice-subject.html",
+        "templates/emails/login-body-html.html",
+        "templates/emails/login-body-text.html",
+        "templates/emails/login-subject.html",
+        "templates/emails/nag-body-html.html",
+        "templates/emails/nag-body-text.html",
+        "templates/emails/nag-subject.html",
+        "templates/emails/nag-summary-html.html",
+        "templates/emails/phone-call-limit-body-html.html",
+        "templates/emails/phone-call-limit-body-text.html",
+        "templates/emails/phone-call-limit-subject.html",
+        "templates/emails/report-body-html.html",
+        "templates/emails/report-body-text.html",
+        "templates/emails/report-subject.html",
+        "templates/emails/report-summary-html.html",
+        "templates/emails/report-when.html",
+        "templates/emails/signal-rate-limited-body-html.html",
+        "templates/emails/signal-rate-limited-body-text.html",
+        "templates/emails/signal-rate-limited-subject.html",
+        "templates/emails/sms-limit-body-html.html",
+        "templates/emails/sms-limit-body-text.html",
+        "templates/emails/sms-limit-subject.html",
+        "templates/emails/sudo-code-body-html.html",
+        "templates/emails/sudo-code-body-text.html",
+        "templates/emails/sudo-code-subject.html",
+        "templates/emails/transfer-request-body-html.html",
+        "templates/emails/transfer-request-body-text.html",
+        "templates/emails/transfer-request-subject.html",
+        "templates/emails/verify-email-body-html.html",
+        "templates/emails/verify-email-body-text.html",
+        "templates/emails/verify-email-subject.html",
+        "templates/front/add_check_modal.html",
+        "templates/front/badges.html",
+        "templates/front/badges_preview.html",
+        "templates/front/channel_checks.html",
+        "templates/front/channel_description.html",
+        "templates/front/channels.html",
+        "templates/front/checks.html",
+        "templates/front/checks_table.html",
+        "templates/front/clear_events_modal.html",
+        "templates/front/copy_modal.html",
+        "templates/front/cron_preview.html",
+        "templates/front/dashboard.html",
+        "templates/front/details.html",
+        "templates/front/details_downtimes.html",
+        "templates/front/details_events.html",
+        "templates/front/docs_cron.html",
+        "templates/front/docs_nav_item.html",
+        "templates/front/docs_search.html",
+        "templates/front/docs_single.html",
+        "templates/front/event_summary.html",
+        "templates/front/filtering_rules_modal.html",
+        "templates/front/last_ping_cell.html",
+        "templates/front/log.html",
+        "templates/front/log_row.html",
+        "templates/front/log_rows.html",
+        "templates/front/log_status_text.html",
+        "templates/front/oncalendar_preview.html",
+        "templates/front/ping_details.html",
+        "templates/front/ping_details_not_found.html",
+        "templates/front/projects.html",
+        "templates/front/projects_menu.html",
+        "templates/front/remove_check_modal.html",
+        "templates/front/show_usage_modal.html",
+        "templates/front/signal_captcha.html",
+        "templates/front/signup_modal.html",
+        "templates/front/snippets/bash_curl.html",
+        "templates/front/snippets/bash_wget.html",
+        "templates/front/snippets/browser.html",
+        "templates/front/snippets/cs.html",
+        "templates/front/snippets/go.html",
+        "templates/front/snippets/node.html",
+        "templates/front/snippets/php.html",
+        "templates/front/snippets/powershell.html",
+        "templates/front/snippets/powershell_inline.html",
+        "templates/front/snippets/python_requests.html",
+        "templates/front/snippets/python_requests_fail.html",
+        "templates/front/snippets/python_requests_payload.html",
+        "templates/front/snippets/python_requests_start.html",
+        "templates/front/snippets/python_urllib2.html",
+        "templates/front/snippets/ruby.html",
+        "templates/front/transfer_modal.html",
+        "templates/front/unsubscribe_success.html",
+        "templates/front/update_name_modal.html",
+        "templates/front/update_timeout_modal.html",
+        "templates/front/verify_email_success.html",
+        "templates/try_later.html"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "templates",
+      "uses": []
+    },
+    {
+      "about": [
+        "document",
+        "click",
+        "dataset",
+        "ajax",
+        "modal"
+      ],
+      "across": [
+        "hc/integrations/po/static",
+        "hc/integrations/signal/static",
+        "hc/integrations/webhook/static",
+        "hc/integrations/zulip/static",
+        "static"
+      ],
+      "files": [
+        "hc/integrations/po/static/js/add_gotify.js",
+        "hc/integrations/po/static/js/add_pushover.js",
+        "hc/integrations/signal/static/js/signal_form.js",
+        "hc/integrations/webhook/static/js/webhook.js",
+        "hc/integrations/zulip/static/js/add_zulip.js",
+        "static/js/adaptive-setinterval.js",
+        "static/js/add-check-modal.js",
+        "static/js/add_credential.js",
+        "static/js/add_project_modal.js",
+        "static/js/appearance.js",
+        "static/js/auto-submit.js",
+        "static/js/badges.js",
+        "static/js/channels.js",
+        "static/js/checks.js",
+        "static/js/close_account.js",
+        "static/js/dates.js",
+        "static/js/details.js",
+        "static/js/docs_cron.js",
+        "static/js/initialize-timezone-selects.js",
+        "static/js/log.js",
+        "static/js/login_tfa.js",
+        "static/js/ping_details.js",
+        "static/js/profile.js",
+        "static/js/project.js",
+        "static/js/projects.js",
+        "static/js/projects_menu.js",
+        "static/js/search.js",
+        "static/js/set-password.js",
+        "static/js/signup.js",
+        "static/js/slug-suggestions.js",
+        "static/js/snippet-copy.js",
+        "static/js/update-timeout-modal.js",
+        "static/js/webauthn-json.browser-global.js"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "static",
+      "uses": []
+    },
+    {
+      "about": [
+        "endif",
+        "humanize",
+        "sentence",
+        "csrf",
+        "endblock"
+      ],
+      "across": [
+        "hc/integrations/apprise/templates",
+        "hc/integrations/googlechat/templates",
+        "hc/integrations/matrix/templates",
+        "hc/integrations/msteamsw/templates",
+        "hc/integrations/pagertree/templates",
+        "hc/integrations/pushbullet/templates",
+        "hc/integrations/rocketchat/templates",
+        "hc/integrations/zulip/templates"
+      ],
+      "files": [
+        "hc/integrations/apprise/templates/apprise_description.html",
+        "hc/integrations/apprise/templates/apprise_form.html",
+        "hc/integrations/apprise/templates/apprise_title.html",
+        "hc/integrations/googlechat/templates/add_googlechat.html",
+        "hc/integrations/googlechat/templates/googlechat_message.html",
+        "hc/integrations/matrix/templates/add_matrix.html",
+        "hc/integrations/matrix/templates/matrix_description.html",
+        "hc/integrations/matrix/templates/matrix_description_formatted.html",
+        "hc/integrations/msteamsw/templates/add_msteams.html",
+        "hc/integrations/msteamsw/templates/msteamsw_message.html",
+        "hc/integrations/pagertree/templates/add_pagertree.html",
+        "hc/integrations/pagertree/templates/pagertree_description.html",
+        "hc/integrations/pagertree/templates/pagertree_title.html",
+        "hc/integrations/pushbullet/templates/add_pushbullet.html",
+        "hc/integrations/pushbullet/templates/pushbullet_message.html",
+        "hc/integrations/rocketchat/templates/add_rocketchat.html",
+        "hc/integrations/rocketchat/templates/rocketchat_message.html",
+        "hc/integrations/zulip/templates/add_zulip.html",
+        "hc/integrations/zulip/templates/zulip_content.html",
+        "hc/integrations/zulip/templates/zulip_topic.html"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "hc/integrations/apprise/templates",
+      "uses": []
+    },
+    {
+      "about": [
+        "dependency",
+        "migration",
+        "foreign",
+        "cascade",
+        "swappable"
+      ],
+      "across": [],
+      "files": [
+        "hc/api/migrations/0001_initial.py",
+        "hc/api/migrations/0002_auto_20150616_0732.py",
+        "hc/api/migrations/0003_auto_20150616_1249.py",
+        "hc/api/migrations/0004_auto_20150616_1319.py",
+        "hc/api/migrations/0005_auto_20150630_2021.py",
+        "hc/api/migrations/0006_check_grace.py",
+        "hc/api/migrations/0007_ping.py",
+        "hc/api/migrations/0008_auto_20150801_1213.py",
+        "hc/api/migrations/0009_auto_20150801_1250.py",
+        "hc/api/migrations/0010_channel.py",
+        "hc/api/migrations/0011_notification.py",
+        "hc/api/migrations/0012_auto_20150930_1922.py",
+        "hc/api/migrations/0013_auto_20151001_2029.py",
+        "hc/api/migrations/0014_auto_20151019_2039.py",
+        "hc/api/migrations/0015_auto_20151022_1008.py",
+        "hc/api/migrations/0016_auto_20151030_1107.py",
+        "hc/api/migrations/0017_auto_20151117_1032.py",
+        "hc/api/migrations/0018_remove_ping_body.py",
+        "hc/api/migrations/0019_check_tags.py"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "hc/api/migrations",
+      "uses": []
+    },
+    {
+      "about": [
+        "user",
+        "email",
+        "profile",
+        "login",
+        "team"
+      ],
+      "across": [],
+      "files": [
+        "hc/accounts/admin.py",
+        "hc/accounts/backends.py",
+        "hc/accounts/decorators.py",
+        "hc/accounts/forms.py",
+        "hc/accounts/http.py",
+        "hc/accounts/management/commands/createsuperuser.py",
+        "hc/accounts/management/commands/pruneusers.py",
+        "hc/accounts/management/commands/senddeletionscheduled.py",
+        "hc/accounts/management/commands/sendflappingnotices.py",
+        "hc/accounts/management/commands/sendinactivitynotices.py",
+        "hc/accounts/middleware.py",
+        "hc/accounts/migrations/0001_initial.py",
+        "hc/accounts/migrations/0002_profile_ping_log_limit.py",
+        "hc/accounts/migrations/0043_add_role_manager.py",
+        "hc/accounts/models.py",
+        "hc/accounts/urls.py",
+        "hc/accounts/views.py"
+      ],
+      "flat": false,
+      "inside": 0.3100000023841858,
+      "path": "hc/accounts",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/payments"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "cron",
+        "schedule",
+        "oncalendar",
+        "slug",
+        "path"
+      ],
+      "across": [],
+      "files": [
+        "hc/front/admin.py",
+        "hc/front/context_processors.py",
+        "hc/front/decorators.py",
+        "hc/front/forms.py",
+        "hc/front/management/commands/populate_searchdb.py",
+        "hc/front/management/commands/pygmentize.py",
+        "hc/front/management/commands/render_docs.py",
+        "hc/front/models.py",
+        "hc/front/templatetags/asciitable.py",
+        "hc/front/templatetags/hc_extras.py",
+        "hc/front/templatetags/linemode.py",
+        "hc/front/urls.py",
+        "hc/front/validators.py",
+        "hc/front/views.py"
+      ],
+      "flat": false,
+      "inside": 0.07999999821186066,
+      "path": "hc/front",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/integrations/ntfy"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/integrations/apprise"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/integrations/group"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/integrations/shell"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/integrations/sms"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/integrations/whatsapp"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/integrations/email"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/integrations/gotify"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/integrations/po"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/integrations/signal"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/integrations/webhook"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "endif",
+        "humanize",
+        "endblock",
+        "integration",
+        "log"
+      ],
+      "across": [
+        "hc/integrations/discord/templates",
+        "hc/integrations/mattermost/templates",
+        "hc/integrations/opsgenie/templates",
+        "hc/integrations/pd/templates",
+        "hc/integrations/slack/templates",
+        "hc/integrations/spike/templates",
+        "hc/integrations/victorops/templates"
+      ],
+      "files": [
+        "hc/integrations/discord/templates/add_discord.html",
+        "hc/integrations/mattermost/templates/add_mattermost.html",
+        "hc/integrations/opsgenie/templates/add_opsgenie.html",
+        "hc/integrations/opsgenie/templates/opsgenie_message.html",
+        "hc/integrations/pd/templates/add_pd.html",
+        "hc/integrations/pd/templates/add_pd_simple.html",
+        "hc/integrations/pd/templates/pd_description.html",
+        "hc/integrations/slack/templates/add_slack.html",
+        "hc/integrations/slack/templates/add_slack_btn.html",
+        "hc/integrations/spike/templates/add_spike.html",
+        "hc/integrations/spike/templates/spike_description.html",
+        "hc/integrations/spike/templates/spike_title.html",
+        "hc/integrations/victorops/templates/add_victorops.html",
+        "hc/integrations/victorops/templates/victorops_description.html"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "hc/integrations/pd/templates",
+      "uses": []
+    },
+    {
+      "about": [
+        "byte",
+        "bounce",
+        "host",
+        "http",
+        "response"
+      ],
+      "across": [],
+      "files": [
+        "hc/lib/badges.py",
+        "hc/lib/curl.py",
+        "hc/lib/date.py",
+        "hc/lib/emails.py",
+        "hc/lib/html.py",
+        "hc/lib/s3.py",
+        "hc/lib/signing.py",
+        "hc/lib/statsd.py",
+        "hc/lib/string.py",
+        "hc/lib/typealias.py",
+        "hc/lib/tz.py",
+        "hc/lib/urls.py",
+        "hc/lib/webauthn.py"
+      ],
+      "flat": false,
+      "inside": 0.05000000074505806,
+      "path": "hc/lib",
+      "uses": []
+    },
+    {
+      "about": [
+        "header",
+        "request",
+        "ping",
+        "message",
+        "api"
+      ],
+      "across": [],
+      "files": [
+        "hc/api/admin.py",
+        "hc/api/apps.py",
+        "hc/api/decorators.py",
+        "hc/api/forms.py",
+        "hc/api/middleware.py",
+        "hc/api/models.py",
+        "hc/api/transports.py",
+        "hc/api/urls.py",
+        "hc/api/views.py"
+      ],
+      "flat": true,
+      "inside": 0.07999999821186066,
+      "path": "hc/api",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "git",
+        "github",
+        "select",
+        "issue",
+        "credential"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/github/client.py",
+        "hc/integrations/github/forms.py",
+        "hc/integrations/github/templates/add_github.html",
+        "hc/integrations/github/templates/add_github_form.html",
+        "hc/integrations/github/templates/github_body.html",
+        "hc/integrations/github/templates/github_title.html",
+        "hc/integrations/github/transport.py",
+        "hc/integrations/github/urls.py",
+        "hc/integrations/github/views.py"
+      ],
+      "flat": false,
+      "inside": 0.36000001430511475,
+      "path": "hc/integrations/github",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "trello",
+        "board",
+        "csrf",
+        "endif",
+        "integration"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/trello/forms.py",
+        "hc/integrations/trello/static/js/add_trello.js",
+        "hc/integrations/trello/templates/add_trello.html",
+        "hc/integrations/trello/templates/trello_desc.html",
+        "hc/integrations/trello/templates/trello_name.html",
+        "hc/integrations/trello/templates/trello_settings.html",
+        "hc/integrations/trello/transport.py",
+        "hc/integrations/trello/urls.py",
+        "hc/integrations/trello/views.py"
+      ],
+      "flat": false,
+      "inside": 0.30000001192092896,
+      "path": "hc/integrations/trello",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "ntfy",
+        "topic",
+        "humanize",
+        "url",
+        "endif"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/ntfy/forms.py",
+        "hc/integrations/ntfy/static/js/ntfy_form.js",
+        "hc/integrations/ntfy/templates/ntfy_form.html",
+        "hc/integrations/ntfy/templates/ntfy_message.html",
+        "hc/integrations/ntfy/templates/ntfy_title.html",
+        "hc/integrations/ntfy/transport.py",
+        "hc/integrations/ntfy/urls.py",
+        "hc/integrations/ntfy/views.py"
+      ],
+      "flat": false,
+      "inside": 0.2199999988079071,
+      "path": "hc/integrations/ntfy",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "telegram",
+        "bot",
+        "thread",
+        "recipient",
+        "chat"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/telegram/forms.py",
+        "hc/integrations/telegram/management/commands/settelegramwebhook.py",
+        "hc/integrations/telegram/templates/add_telegram.html",
+        "hc/integrations/telegram/templates/telegram_invite.html",
+        "hc/integrations/telegram/templates/telegram_message.html",
+        "hc/integrations/telegram/transport.py",
+        "hc/integrations/telegram/urls.py",
+        "hc/integrations/telegram/views.py"
+      ],
+      "flat": false,
+      "inside": 0.23000000417232513,
+      "path": "hc/integrations/telegram",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "frame",
+        "atomic",
+        "order",
+        "sleep",
+        "nag"
+      ],
+      "across": [],
+      "files": [
+        "hc/api/management/commands/pruneobjects.py",
+        "hc/api/management/commands/prunepingsslow.py",
+        "hc/api/management/commands/prunetokenbucket.py",
+        "hc/api/management/commands/sendalerts.py",
+        "hc/api/management/commands/sendreports.py",
+        "hc/api/management/commands/smtpd.py",
+        "hc/api/management/commands/submitchallenge.py"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "hc/api/management",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/integrations/signal"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "billing",
+        "payment",
+        "cascade",
+        "pricing",
+        "dependency"
+      ],
+      "across": [],
+      "files": [
+        "hc/payments/context_processors.py",
+        "hc/payments/migrations/0001_initial.py",
+        "hc/payments/migrations/0002_subscription_plan_id.py",
+        "hc/payments/models.py",
+        "hc/payments/urls.py",
+        "hc/payments/views.py"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "hc/payments",
+      "uses": []
+    },
+    {
+      "about": [
+        "apprise",
+        "database",
+        "css",
+        "form",
+        "tmpl"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/apprise/apps.py",
+        "hc/integrations/apprise/forms.py",
+        "hc/integrations/apprise/transport.py",
+        "hc/integrations/apprise/urls.py",
+        "hc/integrations/apprise/views.py"
+      ],
+      "flat": true,
+      "inside": 0.2199999988079071,
+      "path": "hc/integrations/apprise",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "twilio",
+        "profile",
+        "message",
+        "owner",
+        "speech"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/call/templates/add_call.html",
+        "hc/integrations/call/templates/call_message.html",
+        "hc/integrations/call/transport.py",
+        "hc/integrations/call/urls.py",
+        "hc/integrations/call/views.py"
+      ],
+      "flat": false,
+      "inside": 0.10999999940395355,
+      "path": "hc/integrations/call",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "channel",
+        "form",
+        "test",
+        "endfor",
+        "button"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/group/forms.py",
+        "hc/integrations/group/templates/group_form.html",
+        "hc/integrations/group/transport.py",
+        "hc/integrations/group/urls.py",
+        "hc/integrations/group/views.py"
+      ],
+      "flat": false,
+      "inside": 0.25,
+      "path": "hc/integrations/group",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "homeserver",
+        "header",
+        "message",
+        "json",
+        "css"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/matrix/client.py",
+        "hc/integrations/matrix/forms.py",
+        "hc/integrations/matrix/transport.py",
+        "hc/integrations/matrix/urls.py",
+        "hc/integrations/matrix/views.py"
+      ],
+      "flat": true,
+      "inside": 0.30000001192092896,
+      "path": "hc/integrations/matrix",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "shell",
+        "form",
+        "textarea",
+        "dismiss",
+        "isoformat"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/shell/forms.py",
+        "hc/integrations/shell/templates/shell_form.html",
+        "hc/integrations/shell/transport.py",
+        "hc/integrations/shell/urls.py",
+        "hc/integrations/shell/views.py"
+      ],
+      "flat": false,
+      "inside": 0.20000000298023224,
+      "path": "hc/integrations/shell",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "sms",
+        "twilio",
+        "profile",
+        "messaging",
+        "humanize"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/sms/templates/sms_form.html",
+        "hc/integrations/sms/templates/sms_message.html",
+        "hc/integrations/sms/transport.py",
+        "hc/integrations/sms/urls.py",
+        "hc/integrations/sms/views.py"
+      ],
+      "flat": false,
+      "inside": 0.10000000149011612,
+      "path": "hc/integrations/sms",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "whatsapp",
+        "twilio",
+        "profile",
+        "messaging",
+        "sms"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/whatsapp/apps.py",
+        "hc/integrations/whatsapp/templates/whatsapp_form.html",
+        "hc/integrations/whatsapp/transport.py",
+        "hc/integrations/whatsapp/urls.py",
+        "hc/integrations/whatsapp/views.py"
+      ],
+      "flat": false,
+      "inside": 0.10000000149011612,
+      "path": "hc/integrations/whatsapp",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "port",
+        "accesslog",
+        "docker",
+        "dockerfile",
+        "gunicorn"
+      ],
+      "across": [],
+      "files": [
+        "docker/docker-compose.yml",
+        "docker/fetchstatus.py",
+        "docker/gunicorn.conf.py",
+        "docker/run.sh"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "docker",
+      "uses": []
+    },
+    {
+      "about": [
+        "test",
+        "login",
+        "password",
+        "path",
+        "client"
+      ],
+      "across": [],
+      "files": [
+        "hc/settings.py",
+        "hc/test.py",
+        "hc/urls.py",
+        "hc/wsgi.py"
+      ],
+      "flat": true,
+      "inside": 0.5,
+      "path": "hc",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "email",
+        "unsubscribe",
+        "link",
+        "user",
+        "connection"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/email/forms.py",
+        "hc/integrations/email/transport.py",
+        "hc/integrations/email/urls.py",
+        "hc/integrations/email/views.py"
+      ],
+      "flat": true,
+      "inside": 0.18000000715255737,
+      "path": "hc/integrations/email",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "gotify",
+        "url",
+        "form",
+        "post",
+        "css"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/gotify/forms.py",
+        "hc/integrations/gotify/transport.py",
+        "hc/integrations/gotify/urls.py",
+        "hc/integrations/gotify/views.py"
+      ],
+      "flat": true,
+      "inside": 0.20000000298023224,
+      "path": "hc/integrations/gotify",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "opsgenie",
+        "form",
+        "cloaked",
+        "project",
+        "post"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/opsgenie/forms.py",
+        "hc/integrations/opsgenie/transport.py",
+        "hc/integrations/opsgenie/urls.py",
+        "hc/integrations/opsgenie/views.py"
+      ],
+      "flat": true,
+      "inside": 0.18000000715255737,
+      "path": "hc/integrations/opsgenie",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "duty",
+        "redirect",
+        "pager",
+        "form",
+        "project"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/pd/forms.py",
+        "hc/integrations/pd/transport.py",
+        "hc/integrations/pd/urls.py",
+        "hc/integrations/pd/views.py"
+      ],
+      "flat": true,
+      "inside": 0.25,
+      "path": "hc/integrations/pd",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "pushover",
+        "emergency",
+        "subscription",
+        "form",
+        "cloaked"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/po/forms.py",
+        "hc/integrations/po/transport.py",
+        "hc/integrations/po/urls.py",
+        "hc/integrations/po/views.py"
+      ],
+      "flat": true,
+      "inside": 0.25,
+      "path": "hc/integrations/po",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "captcha",
+        "recipient",
+        "json",
+        "reply",
+        "alert"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/signal/forms.py",
+        "hc/integrations/signal/transport.py",
+        "hc/integrations/signal/urls.py",
+        "hc/integrations/signal/views.py"
+      ],
+      "flat": true,
+      "inside": 0.23000000417232513,
+      "path": "hc/integrations/signal",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "webhook",
+        "header",
+        "request",
+        "unicode",
+        "urlencode"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/webhook/forms.py",
+        "hc/integrations/webhook/transport.py",
+        "hc/integrations/webhook/urls.py",
+        "hc/integrations/webhook/views.py"
+      ],
+      "flat": true,
+      "inside": 0.18000000715255737,
+      "path": "hc/integrations/webhook",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "zulip",
+        "mtype",
+        "bot",
+        "topic",
+        "api"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/zulip/forms.py",
+        "hc/integrations/zulip/transport.py",
+        "hc/integrations/zulip/urls.py",
+        "hc/integrations/zulip/views.py"
+      ],
+      "flat": true,
+      "inside": 0.20000000298023224,
+      "path": "hc/integrations/zulip",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "message",
+        "host",
+        "levelno",
+        "notset",
+        "permission"
+      ],
+      "across": [],
+      "files": [
+        "hc/logs/__init__.py",
+        "hc/logs/admin.py",
+        "hc/logs/management/commands/sendlogs.py",
+        "hc/logs/models.py"
+      ],
+      "flat": false,
+      "inside": 0.75,
+      "path": "hc/logs",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "discord",
+        "json",
+        "post",
+        "url",
+        "secret"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/discord/transport.py",
+        "hc/integrations/discord/urls.py",
+        "hc/integrations/discord/views.py"
+      ],
+      "flat": true,
+      "inside": 0.17000000178813934,
+      "path": "hc/integrations/discord",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/integrations/slack"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "project",
+        "post",
+        "google",
+        "url",
+        "chat"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/googlechat/transport.py",
+        "hc/integrations/googlechat/urls.py",
+        "hc/integrations/googlechat/views.py"
+      ],
+      "flat": true,
+      "inside": 0.10999999940395355,
+      "path": "hc/integrations/googlechat",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "mattermost",
+        "post",
+        "url",
+        "slack",
+        "channel"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/mattermost/transport.py",
+        "hc/integrations/mattermost/urls.py",
+        "hc/integrations/mattermost/views.py"
+      ],
+      "flat": true,
+      "inside": 0.10999999940395355,
+      "path": "hc/integrations/mattermost",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/integrations/slack"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "msteam",
+        "project",
+        "post",
+        "workflow",
+        "url"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/msteamsw/transport.py",
+        "hc/integrations/msteamsw/urls.py",
+        "hc/integrations/msteamsw/views.py"
+      ],
+      "flat": true,
+      "inside": 0.09000000357627869,
+      "path": "hc/integrations/msteamsw",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/integrations/slack"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "post",
+        "pagertree",
+        "pager",
+        "url",
+        "channel"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/pagertree/transport.py",
+        "hc/integrations/pagertree/urls.py",
+        "hc/integrations/pagertree/views.py"
+      ],
+      "flat": true,
+      "inside": 0.12999999523162842,
+      "path": "hc/integrations/pagertree",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "prometheus",
+        "metric",
+        "api",
+        "project",
+        "bearer"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/prometheus/templates/add_prometheus.html",
+        "hc/integrations/prometheus/urls.py",
+        "hc/integrations/prometheus/views.py"
+      ],
+      "flat": false,
+      "inside": 0.17000000178813934,
+      "path": "hc/integrations/prometheus",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "pushbullet",
+        "json",
+        "post",
+        "url",
+        "secret"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/pushbullet/transport.py",
+        "hc/integrations/pushbullet/urls.py",
+        "hc/integrations/pushbullet/views.py"
+      ],
+      "flat": true,
+      "inside": 0.20000000298023224,
+      "path": "hc/integrations/pushbullet",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "rocketchat",
+        "project",
+        "post",
+        "rocket",
+        "color"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/rocketchat/transport.py",
+        "hc/integrations/rocketchat/urls.py",
+        "hc/integrations/rocketchat/views.py"
+      ],
+      "flat": true,
+      "inside": 0.07999999821186066,
+      "path": "hc/integrations/rocketchat",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/integrations/slack"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "slack",
+        "logger",
+        "json",
+        "project",
+        "post"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/slack/transport.py",
+        "hc/integrations/slack/urls.py",
+        "hc/integrations/slack/views.py"
+      ],
+      "flat": true,
+      "inside": 0.05999999865889549,
+      "path": "hc/integrations/slack",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "spike",
+        "post",
+        "url",
+        "channel",
+        "header"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/spike/transport.py",
+        "hc/integrations/spike/urls.py",
+        "hc/integrations/spike/views.py"
+      ],
+      "flat": true,
+      "inside": 0.12999999523162842,
+      "path": "hc/integrations/spike",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "post",
+        "victor",
+        "victorop",
+        "mtype",
+        "channel"
+      ],
+      "across": [],
+      "files": [
+        "hc/integrations/victorops/transport.py",
+        "hc/integrations/victorops/urls.py",
+        "hc/integrations/victorops/views.py"
+      ],
+      "flat": true,
+      "inside": 0.10999999940395355,
+      "path": "hc/integrations/victorops",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/front"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "hc/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/accounts"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "hc/lib"
+          },
+          "links": 1
+        }
+      ]
+    }
+  ],
+  "files": 441,
+  "layers": [
+    {
+      "apart": [],
+      "path": "hc",
+      "rows": [
+        [
+          {
+            "about": [
+              "integration",
+              "endif",
+              "image"
+            ],
+            "altitude": 23,
+            "files": 185,
+            "inside": 0.20000000298023224,
+            "path": "hc/integrations"
+          },
+          {
+            "about": [
+              "message",
+              "log",
+              "admin"
+            ],
+            "altitude": 20,
+            "files": 4,
+            "inside": 0.75,
+            "path": "hc/logs"
+          }
+        ],
+        [
+          {
+            "about": [
+              "lexer",
+              "cron",
+              "document"
+            ],
+            "altitude": 20,
+            "files": 14,
+            "inside": 0.07999999821186066,
+            "path": "hc/front"
+          }
+        ],
+        [
+          {
+            "about": [
+              "user",
+              "profile",
+              "email"
+            ],
+            "altitude": 24,
+            "files": 17,
+            "inside": 0.3100000023841858,
+            "path": "hc/accounts"
+          }
+        ],
+        [
+          {
+            "about": [
+              "ping",
+              "authorize",
+              "api"
+            ],
+            "altitude": 18,
+            "files": 35,
+            "inside": 0.10999999940395355,
+            "path": "hc/api"
+          },
+          {
+            "about": [
+              "payment",
+              "migration",
+              "subscription"
+            ],
+            "altitude": 24,
+            "files": 6,
+            "inside": 0.0,
+            "path": "hc/payments"
+          }
+        ],
+        [
+          {
+            "about": [
+              "header",
+              "pycurl",
+              "client"
+            ],
+            "altitude": 18,
+            "files": 13,
+            "inside": 0.05000000074505806,
+            "path": "hc/lib"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "hc/integrations/apprise",
+        "hc/integrations/call",
+        "hc/integrations/email",
+        "hc/integrations/github",
+        "hc/integrations/googlechat",
+        "hc/integrations/gotify",
+        "hc/integrations/group",
+        "hc/integrations/matrix",
+        "hc/integrations/ntfy",
+        "hc/integrations/opsgenie",
+        "hc/integrations/pagertree",
+        "hc/integrations/pd",
+        "hc/integrations/po",
+        "hc/integrations/prometheus",
+        "hc/integrations/pushbullet",
+        "hc/integrations/shell",
+        "hc/integrations/signal",
+        "hc/integrations/sms",
+        "hc/integrations/spike",
+        "hc/integrations/telegram",
+        "hc/integrations/trello",
+        "hc/integrations/victorops",
+        "hc/integrations/webhook",
+        "hc/integrations/whatsapp",
+        "hc/integrations/zulip"
+      ],
+      "path": "hc/integrations",
+      "rows": [
+        [
+          {
+            "about": [
+              "discord",
+              "request",
+              "response"
+            ],
+            "altitude": 23,
+            "files": 4,
+            "inside": 0.17000000178813934,
+            "path": "hc/integrations/discord"
+          },
+          {
+            "about": [
+              "mattermost",
+              "form",
+              "integration"
+            ],
+            "altitude": 21,
+            "files": 4,
+            "inside": 0.10999999940395355,
+            "path": "hc/integrations/mattermost"
+          },
+          {
+            "about": [
+              "msteamsw",
+              "msteam",
+              "team"
+            ],
+            "altitude": 21,
+            "files": 5,
+            "inside": 0.09000000357627869,
+            "path": "hc/integrations/msteamsw"
+          },
+          {
+            "about": [
+              "rocketchat",
+              "chat",
+              "rocket"
+            ],
+            "altitude": 25,
+            "files": 5,
+            "inside": 0.07999999821186066,
+            "path": "hc/integrations/rocketchat"
+          }
+        ],
+        [
+          {
+            "about": [
+              "slack",
+              "authorize",
+              "button"
+            ],
+            "altitude": 23,
+            "files": 5,
+            "inside": 0.05999999865889549,
+            "path": "hc/integrations/slack"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 434,
+  "name": "healthchecks",
+  "schema": "lexis.audit/1"
+}

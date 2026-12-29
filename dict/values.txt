@@ -1,0 +1,12 @@
+# Computing on values in memory. A name made of these alone (`len`, `flat_map`,
+# `unwrap_or`) asks nothing of a machine beyond what every program does.
+abs all and any append array as ascii at bool boolean by byte bytes capacity ceil char character chars clone
+cloned cmp collect compact comparator compare concat contains copied copy count dedup default deref double
+drain each else empty end entries entry enumerate equals err extend fill filter find first flat flatten float
+floor fold for foreach format from get has hash hashcode head if includes index indexof init insert int
+integer into is iter iterator join key keys last len length list log long lower lowercase map match max min
+mut mutable next none nth null number of ok option optional or pad parse partition pop position pow prefix
+push rand random reduce ref regex remove repeat replace retain rev reverse reversed round set shift size skip
+slice some sort sorted splice split sprintf sqrt start starts str string stringify strip substring suffix sum
+swap take then to trim trunc tuple typeof uniq unique unshift unwrap upper uppercase values vec vector windows
+with zip

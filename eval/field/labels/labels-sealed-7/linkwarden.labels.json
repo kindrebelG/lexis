@@ -1,0 +1,12 @@
+[
+ {
+  "id": 0,
+  "label": "false",
+  "note": "Sibling files in packages/filesystem name the cloud just as plainly (s3Client.ts, createFile.ts, readFile.ts, moveFile.ts, removeFile.ts use S3/Bucket), and this package is the storage adapter."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "apps/mobile/app/_layout.tsx:101-115 is root-provider wiring of a persister implemented in lib/queryPersister.ts."
+ }
+]

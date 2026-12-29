@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": true,
+  "why": "Community moderator synchronisation rules run with database writes and remote actor fetches (line 60)."
+ },
+ {
+  "id": 1,
+  "level": 2,
+  "mixes": true,
+  "why": "Person federation combines ActivityPub mapping, domain verification, slur filtering and database upsert (line 146)."
+ },
+ {
+  "id": 2,
+  "level": 2,
+  "mixes": true,
+  "why": "The post wire format also resolves the community over the network and proxies images (line 218)."
+ },
+ {
+  "id": 3,
+  "level": 0,
+  "mixes": false,
+  "why": "A generic string wrapper that hides its value in debug output (line 19)."
+ },
+ {
+  "id": 4,
+  "level": 0,
+  "mixes": false,
+  "why": "Settings file and environment loading and Postgres URL options (line 98)."
+ },
+ {
+  "id": 5,
+  "level": 3,
+  "mixes": false,
+  "why": "Editing a multi-community with creator, slur and length checks, in a thin HTTP handler (line 43)."
+ },
+ {
+  "id": 6,
+  "level": 3,
+  "mixes": false,
+  "why": "The change email workflow of password, TOTP and verification rules through named calls (line 43)."
+ },
+ {
+  "id": 7,
+  "level": 1,
+  "mixes": true,
+  "why": "A Diesel join chain for notifications with the viewer and creator relations (line 47)."
+ },
+ {
+  "id": 8,
+  "level": 1,
+  "mixes": false,
+  "why": "Query and row grouping code for custom emoji and their keywords (line 74)."
+ },
+ {
+  "id": 9,
+  "level": 3,
+  "mixes": false,
+  "why": "Request and response types for person actions such as ban, block and purge, with serialization attributes (line 32)."
+ },
+ {
+  "id": 10,
+  "level": 2,
+  "mixes": true,
+  "why": "Rewriting remote links to local ones parses markdown and fetches federated posts and communities (line 49)."
+ },
+ {
+  "id": 11,
+  "level": 2,
+  "mixes": true,
+  "why": "Instance federation combines wire mapping, verification, content filtering and database writes (line 131)."
+ },
+ {
+  "id": 12,
+  "level": 3,
+  "mixes": false,
+  "why": "Featuring a post with moderator or admin checks and a modlog entry through named calls (line 33)."
+ },
+ {
+  "id": 13,
+  "level": 0,
+  "mixes": false,
+  "why": "A generic CRUD trait over Diesel (line 24)."
+ },
+ {
+  "id": 14,
+  "level": 1,
+  "mixes": true,
+  "why": "SQL join predicates that encode admin, creator and viewer relations (line 32)."
+ },
+ {
+  "id": 15,
+  "level": 1,
+  "mixes": true,
+  "why": "Invite queries share the impl with expiry and signup URL rules (line 83)."
+ },
+ {
+  "id": 16,
+  "level": 1,
+  "mixes": false,
+  "why": "Accept-Language negotiation for feeds with a user language preference (line 29)."
+ },
+ {
+  "id": 17,
+  "level": 3,
+  "mixes": false,
+  "why": "Trait declarations for follow, like, ban, block and report, with database pool signatures (line 96)."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "mixes": false,
+  "why": "Insert, delete and existence queries for image records (line 30)."
+ },
+ {
+  "id": 19,
+  "level": 1,
+  "mixes": false,
+  "why": "Plain read, create and update queries for rate limit settings (line 36)."
+ }
+]

@@ -1,0 +1,16 @@
+set	repo	deleted in	one	other	why
+tune	bevy	ffecb05a0	crates/bevy_render	pipelined/bevy_render2	the title: replace old renderer with new
+tune	bevy	206c7ce21	crates/bevy_ecs/src/schedule	crates/bevy_ecs/src/schedule_v3	the title: migrate engine to Schedule v3
+tune	cal.com	f097f852a	apps/web/pages/settings/organizations	apps/web/app/future/settings/organizations	the title: remove pages router and use app router
+tune	n8n	3216987828	packages/nodes-base/nodes/ItemLists	packages/nodes-base/nodes/Transform	the node was split into those of Transform
+tune	nushell	905e3d071	crates/nu-cmd-dataframe	crates/nu_plugin_polars	dataframes moved to the polars plugin
+held	payload	07f5c068a	packages/richtext-slate	packages/richtext-lexical	slate editor deleted for lexical
+held	ruff	c1fed55d5	crates/ruff_python_resolver	crates/ty_python_semantic/src/module_resolver	both resolve Python modules
+held	trigger.dev	5ba8557a5	apps/webapp/app/v3/marqs	internal-packages/run-engine/src/run-queue	end-of-life engine V1, replaced by run-engine
+held	trigger.dev	f9ec66c56	packages/cli	packages/cli-v3	the title: v3 new build system
+held	trigger.dev	6cf86d591	apps/webapp/app/services/runs	apps/webapp/app/v3/services	deleting v2
+held	turborepo	951a1c889	cli/internal	crates/turborepo-lib	Go rewritten in Rust; two languages
+held	zed	b2efec9824	crates/gpui	crates/gpui2	the title: replace zed with zed2 (every crate had a twin)
+held	zed	fa40433125	styles	crates/theme	the title: remove old theme system; two languages
+held	zed	b466a8b828	crates/assistant2	crates/assistant	the rewrite was dropped, the old one stayed
+held	zed	76c6004b27	crates/assistant_text_thread	crates/agent	text threads gave way to the agent

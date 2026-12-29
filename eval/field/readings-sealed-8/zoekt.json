@@ -1,0 +1,108 @@
+{
+ "repo": "zoekt",
+ "summary": "Zoekt is a trigram-based code search engine written in Go. Its pipeline runs from fetching repositories, through building index shards, to matching queries and serving results over web and RPC. The index package holds both the write and read sides of the shard format, so it is split here by file; the root result and option types are a shared kernel.",
+ "contexts": [
+  {
+   "name": "query language",
+   "paths": [
+    "query/"
+   ],
+   "about": "Parsing, representing, simplifying and serialising search queries.",
+   "basis": "directory"
+  },
+  {
+   "name": "index building",
+   "paths": [
+    "index/",
+    "internal/ctags/",
+    "cmd/flags.go",
+    "cmd/zoekt-merge-index/"
+   ],
+   "about": "Turning documents into shards: symbol extraction, file categories, the shard format writer, delta state, merging and tombstones.",
+   "basis": "documented"
+  },
+  {
+   "name": "search and ranking",
+   "paths": [
+    "search/",
+    "index/eval.go",
+    "index/matchtree.go",
+    "index/matchiter.go",
+    "index/hititer.go",
+    "index/contentprovider.go",
+    "index/score.go",
+    "index/indexdata.go",
+    "index/read.go",
+    "index/ngramindex.go",
+    "index/regexpcache.go",
+    "index/docmatchtreecache.go",
+    "index/limit.go",
+    "index/indexfile_unix.go",
+    "index/indexfile_windows.go",
+    "cmd/zoekt/",
+    "cmd/zoekt-test/",
+    "internal/hybridre2/"
+   ],
+   "about": "Loading shards, evaluating queries against them, ranking and truncating results, and scheduling searches across many shards.",
+   "basis": "documented"
+  },
+  {
+   "name": "repository ingestion",
+   "paths": [
+    "gitindex/",
+    "ignore/",
+    "internal/archive/",
+    "cmd/zoekt-git-index/",
+    "cmd/zoekt-index/",
+    "cmd/zoekt-archive-index/",
+    "cmd/zoekt-repo-index/",
+    "cmd/zoekt-local-sync/"
+   ],
+   "about": "Reading git repositories, directories and archives and feeding their files to the index builder.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "code host mirroring and index server",
+   "paths": [
+    "cmd/zoekt-indexserver/",
+    "cmd/zoekt-dynamic-indexserver/",
+    "cmd/zoekt-git-clone/",
+    "cmd/zoekt-mirror-bitbucket-server/",
+    "cmd/zoekt-mirror-gerrit/",
+    "cmd/zoekt-mirror-gitea/",
+    "cmd/zoekt-mirror-github/",
+    "cmd/zoekt-mirror-gitiles/",
+    "cmd/zoekt-mirror-gitlab/"
+   ],
+   "about": "Discovering and cloning repositories from code hosts and periodically reindexing them.",
+   "basis": "documented"
+  },
+  {
+   "name": "Sourcegraph index server",
+   "paths": [
+    "cmd/zoekt-sourcegraph-indexserver/"
+   ],
+   "about": "The Sourcegraph-driven indexing service: job queue, per-repository locking, cleanup, merging and ownership.",
+   "basis": "directory"
+  },
+  {
+   "name": "web and API serving",
+   "paths": [
+    "web/",
+    "cmd/zoekt-webserver/",
+    "internal/json/",
+    "api_proto.go"
+   ],
+   "about": "The web UI, JSON and gRPC search endpoints and their process.",
+   "basis": "documented"
+  }
+ ],
+ "shared": [
+  "api.go",
+  "marshal.go",
+  "languages/",
+  "grpc/",
+  "internal/",
+  "cmd/"
+ ]
+}

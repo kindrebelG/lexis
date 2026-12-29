@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+kellnr	reversed	0	missed	crates/common | crates/common/src/account_name.rs :: crates/common/src/account_name.rs
+kellnr	reversed	1	found	crates/common | crates/common/src/original_name.rs :: crates/common/src/original_name.rs
+kellnr	reversed	2	found	crates/common | crates/common/src/webhook.rs :: crates/common/src/webhook.rs
+kellnr	reversed	3	found	crates/common | crates/common/src/index_metadata.rs :: crates/common/src/index_metadata.rs
+kellnr	reversed	4	found	ui/src/types | ui/src/types/api.ts :: ui/src/types/api.ts
+kellnr	reversed	5	found	crates/common | crates/common/src/cratesio_prefetch_msg.rs :: crates/common/src/cratesio_prefetch_msg.rs
+kellnr	tangle	0	found	crates/filter | crates/common :: crates/common/src/canonical_name.rs, crates/common/src/index_metadata.rs, crates/common/src/original_name.rs
+kellnr	tangle	1	found	crates/http | crates/common :: crates/common/src/account_name.rs, crates/common/src/background_tasks.rs, crates/common/src/canonical_name.rs, crates/common/src/cratesio_prefetch_msg.rs, crates/common/src/original_name.rs
+kellnr	tangle	2	missed	crates/http | crates/common :: crates/common/src/account_name.rs, crates/common/src/background_tasks.rs, crates/common/src/canonical_name.rs, crates/common/src/cratesio_prefetch_msg.rs, crates/common/src/original_name.rs
+kellnr	tangle	3	found	crates/http | crates/db :: crates/db/src/con_string.rs, crates/db/src/download_counter.rs, crates/db/src/metrics_snapshot.rs, crates/db/src/password.rs, crates/db/src/provider.rs
+kellnr	tangle	4	found	crates/filter | crates/common :: crates/common/src/canonical_name.rs, crates/common/src/index_metadata.rs, crates/common/src/original_name.rs
+kellnr	tangle	5	found	crates/filter | crates/common :: crates/common/src/canonical_name.rs, crates/common/src/index_metadata.rs, crates/common/src/original_name.rs
+kellnr	leak	0	found	ui/src/services/crateService.ts :: ui/src/services/crateService.ts
+kellnr	leak	1	found	ui/src/common/debounce.ts :: ui/src/common/debounce.ts
+kellnr	leak	2	found	ui/src/common/format.ts :: ui/src/common/format.ts
+kellnr	leak	3	found	ui/src/common/pageTitle.ts :: ui/src/common/pageTitle.ts
+kellnr	leak	4	found	ui/src/common/format.ts :: ui/src/common/format.ts
+kellnr	leak	5	found	ui/src/common/pageTitle.ts :: ui/src/common/pageTitle.ts
+kellnr	copied-type	0	found	ConfirmDialogOptions :: ui/src/store/useConfirmDialog.ts
+kellnr	copied-type	1	missed	ToolchainStorage :: crates/webhooks/src/toolchain_storage.rs
+kellnr	copied-type	2	found	PaginatedResponse :: ui/src/router/api.ts
+kellnr	copied-type	3	missed	ConfigJson :: crates/cratesio-sync/src/config_json.rs
+kellnr	copied-type	4	missed	CrateTagFilter :: ui/src/components/common/api.ts
+kellnr	copied-type	5	found	CrateRegistryDep :: ui/src/components/common/crate_data.ts
+kellnr	copied-directory	0	found	ui/src/common_v2 :: ui/src/common_v2/apiError.ts, ui/src/common_v2/auth.ts, ui/src/common_v2/banner.ts, ui/src/common_v2/crate.ts, ui/src/common_v2/crateListQuery.ts, ui/src/common_v2/debounce.ts, ui/src/common_v2/dependents.ts, ui/src/common_v2/format.ts, ui/src/common_v2/loginForm.ts, ui/src/common_v2/pageTitle.ts, ui/src/common_v2/readme.ts, ui/src/common_v2/registry.ts, ui/src/common_v2/saniti
+kellnr	copied-directory	1	found	crates/filter/src_v2 :: crates/filter/src_v2/index.rs, crates/filter/src_v2/known_licenses.rs, crates/filter/src_v2/known_pubtimes.rs, crates/filter/src_v2/lib.rs, crates/filter/src_v2/license.rs, crates/filter/src_v2/release_age.rs
+kellnr	copied-directory	2	found	crates/web-ui/src_v2 :: crates/web-ui/src_v2/crate_access.rs, crates/web-ui/src_v2/group.rs, crates/web-ui/src_v2/lib.rs, crates/web-ui/src_v2/oauth2.rs, crates/web-ui/src_v2/pagination.rs, crates/web-ui/src_v2/session.rs, crates/web-ui/src_v2/ui.rs, crates/web-ui/src_v2/user.rs, crates/web-ui/src_v2/yank.rs
+kellnr	copied-directory	3	found	ui/src/types_v2 :: ui/src/types_v2/api.ts, ui/src/types_v2/crate_data.ts, ui/src/types_v2/crate_overview.ts, ui/src/types_v2/doc_build.ts, ui/src/types_v2/doc_queue_item.ts, ui/src/types_v2/group.ts, ui/src/types_v2/index.ts, ui/src/types_v2/oauth2.ts, ui/src/types_v2/owner.ts, ui/src/types_v2/settings.ts, ui/src/types_v2/statistics.ts, ui/src/types_v2/token.ts, ui/src/types_v2/toolchain.ts, ui/sr
+kellnr	copied-directory	4	found	crates/http/src_v2 :: crates/http/src_v2/authz.rs, crates/http/src_v2/error.rs, crates/http/src_v2/identity.rs, crates/http/src_v2/lib.rs, crates/http/src_v2/login_throttle.rs, crates/http/src_v2/metrics.rs, crates/http/src_v2/middleware.rs, crates/http/src_v2/password.rs, crates/http/src_v2/state.rs, crates/http/src_v2/test_support.rs, crates/http/src_v2/token.rs, crates/http/src_v2/token_cache.r
+kellnr	copied-directory	5	found	crates/storage/src_v2 :: crates/storage/src_v2/cached_crate_storage.rs, crates/storage/src_v2/cratesio_crate_storage.rs, crates/storage/src_v2/docs_storage.rs, crates/storage/src_v2/fs_storage.rs, crates/storage/src_v2/gcs_storage.rs, crates/storage/src_v2/kellnr_crate_storage.rs, crates/storage/src_v2/lib.rs, crates/storage/src_v2/object_storage.rs, crates/storage/src_v2/s3_storage.rs, crates/sto
+kellnr	harmless	0	same	

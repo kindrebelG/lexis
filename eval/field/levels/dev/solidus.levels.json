@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 4,
+  "mixes": false,
+  "why": "A shipment package of inventory units with its weight, states and shipping methods (line 119)."
+ },
+ {
+  "id": 1,
+  "level": 0,
+  "mixes": false,
+  "why": "A generic unique random permalink concern usable for any model (line 50)."
+ },
+ {
+  "id": 2,
+  "level": 3,
+  "mixes": false,
+  "why": "Cart add, remove and approve workflows with a little save and parameter permitting (line 79)."
+ },
+ {
+  "id": 3,
+  "level": 1,
+  "mixes": false,
+  "why": "A migration adding foreign keys with database error handling, naming product option types (line 13)."
+ },
+ {
+  "id": 4,
+  "level": 2,
+  "mixes": true,
+  "why": "Shipping method zones and categories are assigned from request params with queries and saves in the controller (line 39)."
+ },
+ {
+  "id": 5,
+  "level": 2,
+  "mixes": true,
+  "why": "Product and taxon autocomplete mixes HTTP response formats with a LIKE query (line 31)."
+ },
+ {
+  "id": 6,
+  "level": 4,
+  "mixes": false,
+  "why": "The inventory unit state machine of backorder, ship, return and cancel (line 20)."
+ },
+ {
+  "id": 7,
+  "level": 4,
+  "mixes": false,
+  "why": "Credit card payment rules on source support and reuse (line 31)."
+ },
+ {
+  "id": 8,
+  "level": 0,
+  "mixes": false,
+  "why": "Base view component with icon, translation and Stimulus helpers (line 21)."
+ },
+ {
+  "id": 9,
+  "level": 4,
+  "mixes": false,
+  "why": "A promotion benefit that adds a discounted line item to an order (line 10)."
+ },
+ {
+  "id": 10,
+  "level": 0,
+  "mixes": false,
+  "why": "Library requires, user class configuration and install detection (line 71)."
+ },
+ {
+  "id": 11,
+  "level": 2,
+  "mixes": true,
+  "why": "Line item API actions combine params, HTTP status codes, authorization and order lookup with cart changes (line 51)."
+ },
+ {
+  "id": 12,
+  "level": 3,
+  "mixes": true,
+  "why": "Address book default and de-duplication rules run with associations, transactions and saves (line 13)."
+ },
+ {
+  "id": 13,
+  "level": 2,
+  "mixes": true,
+  "why": "Stock movement and stock listing logic is carried out with params, scoped queries and pagination (line 42)."
+ },
+ {
+  "id": 14,
+  "level": 3,
+  "mixes": true,
+  "why": "Return and exchange rules are expressed together with ActiveRecord scopes and queries (line 268)."
+ },
+ {
+  "id": 15,
+  "level": 3,
+  "mixes": true,
+  "why": "Promotion eligibility and usage limits are handled with association preloading and queries (line 36)."
+ },
+ {
+  "id": 16,
+  "level": 2,
+  "mixes": true,
+  "why": "Order number format is generated in a loop that queries the database for collisions and counts (line 36)."
+ },
+ {
+  "id": 17,
+  "level": 0,
+  "mixes": false,
+  "why": "Metaprogramming that defines class-set accessors (line 12)."
+ },
+ {
+  "id": 18,
+  "level": 2,
+  "mixes": true,
+  "why": "Taxon tree move and delete rules are in controller actions with transactions and Turbo rendering (line 52)."
+ },
+ {
+  "id": 19,
+  "level": 3,
+  "mixes": true,
+  "why": "Product availability, variant and slug rules share the class with ActiveRecord associations, SQL scopes and queries (line 234)."
+ }
+]

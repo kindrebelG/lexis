@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 26-58 serialize a user's account fields and preferences (name order, contact list sort) into an API resource, half plumbing and half product."
+ },
+ {
+  "id": 1,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 43-47 and 59-65 delete a life event type under account and authorization rules and log it."
+ },
+ {
+  "id": 2,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 40-57 compose a queued mail about the account dropping to the free plan, billing wording inside notification plumbing."
+ },
+ {
+  "id": 3,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 79-82 and 279-326 are developer tooling that audits spec-pipeline artifacts and git history, not the CRM."
+ },
+ {
+  "id": 4,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 6-160 are Bengali form-validation messages that any application would carry."
+ },
+ {
+  "id": 5,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 72-86 validate an HTTP request and hand a smart list's fields to an action, about half web handling and half smart lists."
+ },
+ {
+  "id": 6,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 28-51 validate filters and page an integration-call log, mostly request handling."
+ },
+ {
+  "id": 7,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 55-74 seed an account's relationship categories and types with roles and symmetry through simple ORM creates."
+ },
+ {
+  "id": 8,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 91-142 define notification channels, their limits and whether the server has configured each."
+ },
+ {
+  "id": 9,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 52-70 project the 'did we meet in person?' answer, its suggestions and wording for the forms."
+ },
+ {
+  "id": 10,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 7-48 are markup for a catalogue listing card with little product meaning beyond installed or update state."
+ },
+ {
+  "id": 11,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 29-51 delete a possession's provenance event after an account check and log it."
+ },
+ {
+  "id": 12,
+  "level": 3,
+  "mixes": true,
+  "why": "Lines 71-87 run a transaction with subqueries that carry out the cascade and document-detaching rules for a possession type."
+ },
+ {
+  "id": 13,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 57-97 are test factory states building custom field kinds such as choice, repeater and relation."
+ },
+ {
+  "id": 14,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 66-73 map a contact's custom fields to card properties such as EMAIL, TEL and BDAY."
+ },
+ {
+  "id": 15,
+  "level": 2,
+  "mixes": true,
+  "why": "Lines 25-32 and 49-54 mix request handling with the query that enforces which published structure version a contact may move to."
+ },
+ {
+  "id": 16,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 25-37 look up a possession for an API request and delegate setting its main photo."
+ },
+ {
+  "id": 17,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 34-42 and 73-92 are the possession valuation form, with its comparison against the previous value, wrapped in markup."
+ },
+ {
+  "id": 18,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 45-66 refuse to re-enable a country already on a value list, a small rule inside generic list handling."
+ },
+ {
+  "id": 19,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 86-96 and 175-186 keep record snapshots immutable and protect their files, amid ORM casts and relations."
+ }
+]

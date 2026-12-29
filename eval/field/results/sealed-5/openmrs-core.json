@@ -1,0 +1,3248 @@
+{
+  "claims": [
+    {
+      "action": "api/src/main/java/org/openmrs/util/ takes only `ModuleClassLoader`, `ModuleConstants`, `ModuleException`, `ModuleFactory`, `ModuleUtil` from api/src/main/java/org/openmrs/module/. Hand those in from outside, or give them a place below both.",
+      "exhibits": [
+        {
+          "line": 40,
+          "path": "api/src/main/java/org/openmrs/util/OpenmrsClassLoader.java",
+          "text": "uses `ModuleFactory` of api/src/main/java/org/openmrs/module/ModuleFactory.java, as do 2 other files of api/src/main/java/org/openmrs/util/"
+        },
+        {
+          "line": 45,
+          "path": "api/src/main/java/org/openmrs/util/DatabaseUpdater.java",
+          "text": "uses `ModuleClassLoader` of api/src/main/java/org/openmrs/module/ModuleClassLoader.java, as does 1 other file of api/src/main/java/org/openmrs/util/"
+        },
+        {
+          "line": 30,
+          "path": "api/src/main/java/org/openmrs/util/OpenmrsConstants.java",
+          "text": "uses `ModuleConstants` of api/src/main/java/org/openmrs/module/ModuleConstants.java"
+        }
+      ],
+      "hunch": false,
+      "kind": "entangled",
+      "says": "use each other: 12 links from api/src/main/java/org/openmrs/module/ to api/src/main/java/org/openmrs/util/, at least 8 back",
+      "subject": "api/src/main/java/org/openmrs/module/ and api/src/main/java/org/openmrs/util/",
+      "weight": 8.0
+    },
+    {
+      "action": "api/src/main/java/org/openmrs/api/context/ takes only `ContextDAO`, `HibernateContextDAO` from api/src/main/java/org/openmrs/api/db/. Hand those in from outside, or give them a place below both.",
+      "exhibits": [
+        {
+          "line": 59,
+          "path": "api/src/main/java/org/openmrs/api/context/Context.java",
+          "text": "uses `ContextDAO` of api/src/main/java/org/openmrs/api/db/ContextDAO.java, as do 2 other files of api/src/main/java/org/openmrs/api/context/"
+        },
+        {
+          "line": 28,
+          "path": "api/src/main/java/org/openmrs/api/context/Daemon.java",
+          "text": "uses `HibernateContextDAO` of api/src/main/java/org/openmrs/api/db/hibernate/HibernateContextDAO.java"
+        }
+      ],
+      "hunch": false,
+      "kind": "entangled",
+      "says": "use each other: 6 links from api/src/main/java/org/openmrs/api/db/ to api/src/main/java/org/openmrs/api/context/, at least 4 back",
+      "subject": "api/src/main/java/org/openmrs/api/context/ and api/src/main/java/org/openmrs/api/db/",
+      "weight": 4.0
+    },
+    {
+      "action": "Move api/src/main/java/org/openmrs/logging/OpenmrsLoggingUtil.java out of api/src/main/java/org/openmrs/logging/: what is taken needs nothing else in there.",
+      "exhibits": [
+        {
+          "line": 96,
+          "path": "api/src/main/java/org/openmrs/util/OpenmrsUtil.java",
+          "text": "uses `OpenmrsLoggingUtil` of api/src/main/java/org/openmrs/logging/OpenmrsLoggingUtil.java"
+        }
+      ],
+      "hunch": false,
+      "kind": "against-the-grain",
+      "says": "is used by api/src/main/java/org/openmrs/logging/ (15 links), but reaches back into it in at least 1 place",
+      "subject": "api/src/main/java/org/openmrs/util/",
+      "weight": 15.0
+    },
+    {
+      "action": "Move only `ValidateUtil` below both: the rest of api/src/main/java/org/openmrs/validator/ValidateUtil.java is used where it is.",
+      "exhibits": [
+        {
+          "line": 13,
+          "path": "api/src/main/java/org/openmrs/customdatatype/SerializingCustomDatatype.java",
+          "text": "uses `ValidateUtil` of api/src/main/java/org/openmrs/validator/ValidateUtil.java"
+        }
+      ],
+      "hunch": false,
+      "kind": "against-the-grain",
+      "says": "is used by api/src/main/java/org/openmrs/validator/ (6 links), but reaches back into it in at least 1 place",
+      "subject": "api/src/main/java/org/openmrs/customdatatype/",
+      "weight": 6.0
+    },
+    {
+      "action": "Hand these to api/src/main/java/org/openmrs/annotation/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 19,
+          "path": "api/src/main/java/org/openmrs/annotation/OpenmrsProfileExcludeFilter.java",
+          "text": "uses `OpenmrsConstants` of api/src/main/java/org/openmrs/util/OpenmrsConstants.java"
+        }
+      ],
+      "hunch": false,
+      "kind": "against-the-grain",
+      "says": "is used by api/src/main/java/org/openmrs/util/ (5 links), but reaches back into it in at least 1 place",
+      "subject": "api/src/main/java/org/openmrs/annotation/",
+      "weight": 5.0
+    },
+    {
+      "action": "Let each of them name the few things it needs of `Context`, and have api/src/main/java/org/openmrs/api/ hand them in. Start with the one that needs least.",
+      "exhibits": [
+        {
+          "line": 138,
+          "path": "api/src/main/java/org/openmrs/api/context/Context.java",
+          "text": "`Context` is taken by 14 of them"
+        },
+        {
+          "line": 19,
+          "path": "api/src/main/java/org/openmrs/api/APIException.java",
+          "text": "`APIException` is taken by 13 of them"
+        },
+        {
+          "line": 45,
+          "path": "api/src/main/java/org/openmrs/api/AdministrationService.java",
+          "text": "`AdministrationService` is taken by 5 of them"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "api/src/main/java/org/openmrs/parameter/ reaches at least `loadClass` through `context`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "api/src/main/java/org/openmrs/logic/ reaches at least `getDateFormat`, `getLocale` through `context`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "api/src/main/java/org/openmrs/messagesource/ reaches at least `getLocale`, `getMessageSourceService` through `context`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "api/src/main/java/org/openmrs/serialization/ reaches at least `addBeanDeserializerModifier`, `addBeanSerializerModifier` through `context`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "api/src/main/java/org/openmrs/aop/ reaches at least `getAuthenticatedUser`, `getMessageSourceService`, `hasProxyPrivileges`, `isAuthenticated` through `context`"
+        }
+      ],
+      "hunch": false,
+      "kind": "hub",
+      "says": "goes both ways with 19 directories beside it: 253 links in, 341 out",
+      "subject": "api/src/main/java/org/openmrs/api/",
+      "weight": 19.0
+    },
+    {
+      "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest.",
+      "exhibits": [
+        {
+          "line": 185,
+          "path": "web/src/main/java/org/openmrs/web/filter/initialization/InitializationFilter.java",
+          "text": "business: `InitializationWizardModel`, `wizardModel`, `initJob`, `initializeWizardFromResolvedPropertiesIfPresent`, `clearWizardSessionAttributes` and 66 more"
+        },
+        {
+          "line": 309,
+          "path": "web/src/main/java/org/openmrs/web/filter/initialization/InitializationFilter.java",
+          "text": "storage: `databaseConnection`, `currentDatabaseUsername`, `currentDatabasePassword`, `databaseName`, `hasCurrentOpenmrsDatabase` and 39 more"
+        },
+        {
+          "line": 280,
+          "path": "web/src/main/java/org/openmrs/web/filter/initialization/InitializationFilter.java",
+          "text": "security: `clearPasswords`, `currentDatabasePassword`, `createDatabasePassword`, `createUserPassword`, `adminUserPassword` and 15 more"
+        },
+        {
+          "line": 219,
+          "path": "web/src/main/java/org/openmrs/web/filter/initialization/InitializationFilter.java",
+          "text": "the network: `httpRequest`, `httpResponse`, `setHeader`, `addLogLinesToResponse`, `remoteUrl` and 8 more"
+        },
+        {
+          "line": 195,
+          "path": "web/src/main/java/org/openmrs/web/filter/initialization/InitializationFilter.java",
+          "text": "files and processes: `loadedDriverString`, `getServletPath`, `getRuntimePropertiesFile`, `createNewFile`, `io` and 22 more"
+        },
+        {
+          "line": 285,
+          "path": "web/src/main/java/org/openmrs/web/filter/initialization/InitializationFilter.java",
+          "text": "concurrency: `getRuntimePropertiesFile`, `runtimeProperties`, `getRuntimeProperties`, `runtimePropertiesPath`, `adminPasswordLocked` and 11 more"
+        }
+      ],
+      "hunch": true,
+      "kind": "many-concerns",
+      "says": "2011 lines, used by at least 4 files: speaks of the business and of storage, security, the network, files and processes, concurrency",
+      "subject": "web/src/main/java/org/openmrs/web/filter/initialization/InitializationFilter.java",
+      "weight": 71.0
+    },
+    {
+      "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest.",
+      "exhibits": [
+        {
+          "line": 64,
+          "path": "api/src/main/java/org/openmrs/module/ModuleUtil.java",
+          "text": "business: `ModuleUtil`, `ModuleMustStartException`, `ModuleConstants`, `RUNTIMEPROPERTY_MODULE_LIST_TO_LOAD`, `moduleListString` and 48 more"
+        },
+        {
+          "line": 589,
+          "path": "api/src/main/java/org/openmrs/module/ModuleUtil.java",
+          "text": "the network: `toURI`, `toURL`, `getURLStream`, `url`, `setRequestProperty` and 5 more"
+        },
+        {
+          "line": 92,
+          "path": "api/src/main/java/org/openmrs/module/ModuleUtil.java",
+          "text": "files and processes: `modulePath`, `file`, `createTempFile`, `expandedFile`, `copyFile` and 32 more"
+        },
+        {
+          "line": 549,
+          "path": "api/src/main/java/org/openmrs/module/ModuleUtil.java",
+          "text": "concurrency: `REPOSITORY_FOLDER_RUNTIME_PROPERTY`, `getRuntimeProperties`, `Thread`, `currentThread`, `setThreadsToNewClassLoader`"
+        }
+      ],
+      "hunch": true,
+      "kind": "many-concerns",
+      "says": "1247 lines, used by at least 10 files: speaks of the business and of the network, files and processes, concurrency",
+      "subject": "api/src/main/java/org/openmrs/module/ModuleUtil.java",
+      "weight": 52.0
+    },
+    {
+      "action": "Move what deals with storage out of api/src/main/java/org/openmrs/event/outbox/, and hand this file the result.",
+      "exhibits": [
+        {
+          "line": 32,
+          "path": "api/src/main/java/org/openmrs/event/outbox/OutboxEventService.java",
+          "text": "business: `OutboxEventService`, `retryFailedOutboxEvent`, `OutboxEvent`, `setErrorMessage`, `OutboxException` and 6 more"
+        },
+        {
+          "line": 57,
+          "path": "api/src/main/java/org/openmrs/event/outbox/OutboxEventService.java",
+          "text": "storage: `hibernate`, `persist`"
+        }
+      ],
+      "hunch": true,
+      "kind": "leak",
+      "says": "deals with storage itself; names that say so were found in none of the 11 other business files in api/src/main/java/org/openmrs/event/outbox/",
+      "subject": "api/src/main/java/org/openmrs/event/outbox/OutboxEventService.java",
+      "weight": 2.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "retired",
+        "patient",
+        "purge",
+        "encounter",
+        "api"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/api/APIAuthenticationException.java",
+        "api/src/main/java/org/openmrs/api/APIException.java",
+        "api/src/main/java/org/openmrs/api/AdministrationService.java",
+        "api/src/main/java/org/openmrs/api/AmbiguousOrderException.java",
+        "api/src/main/java/org/openmrs/api/BlankIdentifierException.java",
+        "api/src/main/java/org/openmrs/api/CannotDeleteObjectInUseException.java",
+        "api/src/main/java/org/openmrs/api/CannotDeleteRoleWithChildrenException.java",
+        "api/src/main/java/org/openmrs/api/CannotStopDiscontinuationOrderException.java",
+        "api/src/main/java/org/openmrs/api/CannotStopInactiveOrderException.java",
+        "api/src/main/java/org/openmrs/api/CannotUnvoidOrderException.java",
+        "api/src/main/java/org/openmrs/api/CannotUpdateObjectInUseException.java",
+        "api/src/main/java/org/openmrs/api/CohortService.java",
+        "api/src/main/java/org/openmrs/api/ConceptInUseException.java",
+        "api/src/main/java/org/openmrs/api/ConceptNameInUseException.java",
+        "api/src/main/java/org/openmrs/api/ConceptNameType.java",
+        "api/src/main/java/org/openmrs/api/ConceptService.java",
+        "api/src/main/java/org/openmrs/api/ConceptStopWordException.java",
+        "api/src/main/java/org/openmrs/api/ConceptsLockedException.java",
+        "api/src/main/java/org/openmrs/api/ConditionService.java",
+        "api/src/main/java/org/openmrs/api/DatatypeService.java",
+        "api/src/main/java/org/openmrs/api/DiagnosisService.java",
+        "api/src/main/java/org/openmrs/api/DomainService.java",
+        "api/src/main/java/org/openmrs/api/DuplicateConceptNameException.java",
+        "api/src/main/java/org/openmrs/api/DuplicateIdentifierException.java",
+        "api/src/main/java/org/openmrs/api/EditedOrderDoesNotMatchPreviousException.java",
+        "api/src/main/java/org/openmrs/api/EncounterService.java",
+        "api/src/main/java/org/openmrs/api/EncounterTypeLockedException.java",
+        "api/src/main/java/org/openmrs/api/EventListeners.java",
+        "api/src/main/java/org/openmrs/api/FormService.java",
+        "api/src/main/java/org/openmrs/api/FormsLockedException.java",
+        "api/src/main/java/org/openmrs/api/GlobalPropertyListener.java",
+        "api/src/main/java/org/openmrs/api/IdentifierNotUniqueException.java",
+        "api/src/main/java/org/openmrs/api/InsufficientIdentifiersException.java",
+        "api/src/main/java/org/openmrs/api/InvalidActivationKeyException.java",
+        "api/src/main/java/org/openmrs/api/InvalidCharactersPasswordException.java",
+        "api/src/main/java/org/openmrs/api/InvalidCheckDigitException.java",
+        "api/src/main/java/org/openmrs/api/InvalidFileTypeException.java",
+        "api/src/main/java/org/openmrs/api/InvalidIdentifierFormatException.java",
+        "api/src/main/java/org/openmrs/api/InvalidOperationOnObjectException.java",
+        "api/src/main/java/org/openmrs/api/InvalidSecretAnswerException.java",
+        "api/src/main/java/org/openmrs/api/LocationService.java",
+        "api/src/main/java/org/openmrs/api/MedicationDispenseService.java",
+        "api/src/main/java/org/openmrs/api/MissingRequiredIdentifierException.java",
+        "api/src/main/java/org/openmrs/api/MissingRequiredPropertyException.java",
+        "api/src/main/java/org/openmrs/api/ObsService.java",
+        "api/src/main/java/org/openmrs/api/OpenmrsApplicationContextConfig.java",
+        "api/src/main/java/org/openmrs/api/OpenmrsService.java",
+        "api/src/main/java/org/openmrs/api/OrderContext.java",
+        "api/src/main/java/org/openmrs/api/OrderEntryException.java",
+        "api/src/main/java/org/openmrs/api/OrderNumberGenerator.java",
+        "api/src/main/java/org/openmrs/api/OrderService.java",
+        "api/src/main/java/org/openmrs/api/OrderSetService.java",
+        "api/src/main/java/org/openmrs/api/PasswordException.java",
+        "api/src/main/java/org/openmrs/api/PatientIdentifierException.java",
+        "api/src/main/java/org/openmrs/api/PatientIdentifierTypeLockedException.java",
+        "api/src/main/java/org/openmrs/api/PatientService.java",
+        "api/src/main/java/org/openmrs/api/PersonAttributeTypeLockedException.java",
+        "api/src/main/java/org/openmrs/api/PersonService.java",
+        "api/src/main/java/org/openmrs/api/ProgramNameDuplicatedException.java",
+        "api/src/main/java/org/openmrs/api/ProgramWorkflowService.java",
+        "api/src/main/java/org/openmrs/api/ProviderService.java",
+        "api/src/main/java/org/openmrs/api/RefByUuid.java",
+        "api/src/main/java/org/openmrs/api/SerializationService.java",
+        "api/src/main/java/org/openmrs/api/ServiceNotFoundException.java",
+        "api/src/main/java/org/openmrs/api/ShortPasswordException.java",
+        "api/src/main/java/org/openmrs/api/StorageService.java",
+        "api/src/main/java/org/openmrs/api/UnchangeableObjectException.java",
+        "api/src/main/java/org/openmrs/api/UnchangeablePropertyException.java",
+        "api/src/main/java/org/openmrs/api/UserService.java",
+        "api/src/main/java/org/openmrs/api/ValidationException.java",
+        "api/src/main/java/org/openmrs/api/VisitService.java",
+        "api/src/main/java/org/openmrs/api/WeakPasswordException.java",
+        "api/src/main/java/org/openmrs/api/cache/CacheConfig.java",
+        "api/src/main/java/org/openmrs/api/cache/CacheInvalidation.java",
+        "api/src/main/java/org/openmrs/api/cache/ExternalReadSpringCache.java",
+        "api/src/main/java/org/openmrs/api/cache/ExternalReadSpringCacheManager.java",
+        "api/src/main/java/org/openmrs/api/cache/GlobalPropertyCache.java",
+        "api/src/main/java/org/openmrs/api/cache/RegisteredComponentsCache.java",
+        "api/src/main/java/org/openmrs/api/cache/RegisteredComponentsCacheInvalidator.java",
+        "api/src/main/java/org/openmrs/api/cache/RolePrivilegeCache.java",
+        "api/src/main/java/org/openmrs/api/cache/RolePrivileges.java",
+        "api/src/main/java/org/openmrs/api/context/Authenticated.java",
+        "api/src/main/java/org/openmrs/api/context/AuthenticationScheme.java",
+        "api/src/main/java/org/openmrs/api/context/BasicAuthenticated.java",
+        "api/src/main/java/org/openmrs/api/context/Context.java",
+        "api/src/main/java/org/openmrs/api/context/ContextAuthenticationException.java",
+        "api/src/main/java/org/openmrs/api/context/Credentials.java",
+        "api/src/main/java/org/openmrs/api/context/Daemon.java",
+        "api/src/main/java/org/openmrs/api/context/DaoAuthenticationScheme.java",
+        "api/src/main/java/org/openmrs/api/context/ServiceContext.java",
+        "api/src/main/java/org/openmrs/api/context/UserContext.java",
+        "api/src/main/java/org/openmrs/api/context/UsernamePasswordAuthenticationScheme.java",
+        "api/src/main/java/org/openmrs/api/context/UsernamePasswordCredentials.java",
+        "api/src/main/java/org/openmrs/api/context/package.html",
+        "api/src/main/java/org/openmrs/api/db/AdministrationDAO.java",
+        "api/src/main/java/org/openmrs/api/db/ClobDatatypeStorage.java",
+        "api/src/main/java/org/openmrs/api/db/CohortDAO.java",
+        "api/src/main/java/org/openmrs/api/db/ConceptDAO.java",
+        "api/src/main/java/org/openmrs/api/db/ConditionDAO.java",
+        "api/src/main/java/org/openmrs/api/db/ContextDAO.java",
+        "api/src/main/java/org/openmrs/api/db/DAOException.java",
+        "api/src/main/java/org/openmrs/api/db/DatatypeDAO.java",
+        "api/src/main/java/org/openmrs/api/db/DiagnosisDAO.java",
+        "api/src/main/java/org/openmrs/api/db/EncounterDAO.java",
+        "api/src/main/java/org/openmrs/api/db/FormDAO.java",
+        "api/src/main/java/org/openmrs/api/db/LocationDAO.java",
+        "api/src/main/java/org/openmrs/api/db/LoginCredential.java",
+        "api/src/main/java/org/openmrs/api/db/MedicationDispenseDAO.java",
+        "api/src/main/java/org/openmrs/api/db/ObsDAO.java",
+        "api/src/main/java/org/openmrs/api/db/OpenmrsDataDAO.java",
+        "api/src/main/java/org/openmrs/api/db/OpenmrsMetadataDAO.java",
+        "api/src/main/java/org/openmrs/api/db/OpenmrsObjectDAO.java",
+        "api/src/main/java/org/openmrs/api/db/OrderDAO.java",
+        "api/src/main/java/org/openmrs/api/db/OrderSetDAO.java",
+        "api/src/main/java/org/openmrs/api/db/PatientDAO.java",
+        "api/src/main/java/org/openmrs/api/db/PersonDAO.java",
+        "api/src/main/java/org/openmrs/api/db/ProgramWorkflowDAO.java",
+        "api/src/main/java/org/openmrs/api/db/ProviderDAO.java",
+        "api/src/main/java/org/openmrs/api/db/SerializedObject.java",
+        "api/src/main/java/org/openmrs/api/db/SerializedObjectDAO.java",
+        "api/src/main/java/org/openmrs/api/db/StoredRole.java",
+        "api/src/main/java/org/openmrs/api/db/TemplateDAO.java",
+        "api/src/main/java/org/openmrs/api/db/UserDAO.java",
+        "api/src/main/java/org/openmrs/api/db/UserSecurityStateDAO.java",
+        "api/src/main/java/org/openmrs/api/db/VisitDAO.java",
+        "api/src/main/java/org/openmrs/api/db/event/DeleteDbEvent.java",
+        "api/src/main/java/org/openmrs/api/db/event/SaveDbEvent.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/AttributeMatcherPredicate.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/AuditableInterceptor.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/ChainingInterceptor.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/DbSession.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/DbSessionFactory.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/DropMillisecondsHibernateInterceptor.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/EventInterceptor.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/GlobalPropertyCacheInterceptor.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateAdministrationDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateCohortDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateConceptDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateConditionDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateContextDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateDatatypeDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateDiagnosisDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateEncounterDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateFormDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateLocationDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateMedicationDispenseDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateObsDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateOpenmrsDataDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateOpenmrsMetadataDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateOpenmrsObjectDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateOrderDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateOrderSetDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernatePatientDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernatePersonDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateProgramWorkflowDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateProviderDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateSerializedObjectDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateSessionFactoryBean.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateTemplateDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateUserDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateUserSecurityStateDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateUtil.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/HibernateVisitDAO.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/ImmutableEntityInterceptor.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/ImmutableObsInterceptor.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/ImmutableOrderInterceptor.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/JpaUtils.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/MatchMode.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/NativeIfNotAssignedIdentityGenerator.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/PatientSearchCriteria.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/PatientSearchMode.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/PersonQuery.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/PersonSearchCriteria.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/QueryResult.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/RolePrivilegeCacheInterceptor.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/RoleWriteGuardListener.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/StoredRoleReader.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/envers/OpenmrsRevisionEntity.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/envers/OpenmrsRevisionEntityListener.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/package.html",
+        "api/src/main/java/org/openmrs/api/db/hibernate/search/SearchAnalysis.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/search/SearchAndEntityCollection.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/search/SearchCreatedEvent.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/search/SearchQueryContributor.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/search/SearchQueryUnique.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/search/SearchQueryUtils.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/search/bridge/LocaleValueBridge.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/search/bridge/OpenmrsObjectValueBridge.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/search/elasticsearch/ElasticsearchConfig.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/search/lucene/LuceneConfig.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/search/session/EventPublisherDelegatingSearchSession.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/search/session/SearchQuerySelectDelegate.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/search/session/SearchQueryWhereDelegate.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/search/session/SearchSessionFactory.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/search/session/SearchSessionFactoryImpl.java",
+        "api/src/main/java/org/openmrs/api/db/hibernate/type/StringEnumType.java",
+        "api/src/main/java/org/openmrs/api/db/package.html",
+        "api/src/main/java/org/openmrs/api/handler/BaseEncounterVisitHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/BaseRetireHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/BaseUnretireHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/BaseUnvoidHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/BaseVoidHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/ConceptNameSaveHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/ConceptProposalHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/ConceptReferenceTermSaveHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/ConceptSaveHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/EncounterVisitHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/ExistingOrNewVisitAssignmentHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/ExistingVisitAssignmentHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/NoVisitAssignmentHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/OpenmrsMetadataSaveHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/OpenmrsObjectSaveHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/OrderSaveHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/PatientDataUnvoidHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/PatientDataVoidHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/PatientSaveHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/PersonNameSaveHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/PersonSaveHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/PersonUnvoidHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/PersonVoidHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/RequireVoidReasonSaveHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/RequireVoidReasonVoidHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/RequiredDataHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/RetireHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/RetireSaveHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/SaveHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/UnretireHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/UnvoidHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/UserSaveHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/VisitUnvoidHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/VisitVoidHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/VoidHandler.java",
+        "api/src/main/java/org/openmrs/api/handler/VoidSaveHandler.java",
+        "api/src/main/java/org/openmrs/api/impl/AdministrationServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/BaseOpenmrsService.java",
+        "api/src/main/java/org/openmrs/api/impl/CohortServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/ConceptServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/ConditionServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/DatatypeServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/DiagnosisServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/DomainServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/EncounterServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/FormServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/GlobalLocaleList.java",
+        "api/src/main/java/org/openmrs/api/impl/LocationServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/MedicationDispenseServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/ObsServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/OrderServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/OrderSetServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/PatientServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/PersonNameGlobalPropertyListener.java",
+        "api/src/main/java/org/openmrs/api/impl/PersonServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/ProgramWorkflowServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/ProviderServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/RoleAssignments.java",
+        "api/src/main/java/org/openmrs/api/impl/SerializationServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/UserServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/impl/VisitServiceImpl.java",
+        "api/src/main/java/org/openmrs/api/package.html",
+        "api/src/main/java/org/openmrs/api/storage/BaseStorageService.java",
+        "api/src/main/java/org/openmrs/api/storage/LocalStorageService.java",
+        "api/src/main/java/org/openmrs/api/storage/ObjectMetadata.java",
+        "api/src/main/java/org/openmrs/api/storage/S3StorageService.java",
+        "api/src/main/java/org/openmrs/api/storage/StorageServiceCondition.java",
+        "api/src/main/java/org/openmrs/api/stream/StreamDataService.java",
+        "api/src/main/java/org/openmrs/api/stream/StreamDataWriter.java"
+      ],
+      "flat": false,
+      "inside": 0.3199999928474426,
+      "path": "api/src/main/java/org/openmrs/api",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 750
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 149
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/parameter"
+          },
+          "links": 37
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/aop"
+          },
+          "links": 31
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/customdatatype"
+          },
+          "links": 20
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/serialization"
+          },
+          "links": 16
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/notification"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/module"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/obs"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/validator"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/patient"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/attribute"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/messagesource"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/event"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/hl7"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/scheduler"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/security"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/logic"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/annotation"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/layout"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "concept",
+        "changeable",
+        "cascade",
+        "patient",
+        "auditable"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/Address.java",
+        "api/src/main/java/org/openmrs/Allergen.java",
+        "api/src/main/java/org/openmrs/AllergenType.java",
+        "api/src/main/java/org/openmrs/Allergies.java",
+        "api/src/main/java/org/openmrs/Allergy.java",
+        "api/src/main/java/org/openmrs/AllergyConstants.java",
+        "api/src/main/java/org/openmrs/AllergyProperties.java",
+        "api/src/main/java/org/openmrs/AllergyReaction.java",
+        "api/src/main/java/org/openmrs/AllergySeverity.java",
+        "api/src/main/java/org/openmrs/Attributable.java",
+        "api/src/main/java/org/openmrs/Auditable.java",
+        "api/src/main/java/org/openmrs/BaseChangeableOpenmrsData.java",
+        "api/src/main/java/org/openmrs/BaseChangeableOpenmrsMetadata.java",
+        "api/src/main/java/org/openmrs/BaseConceptMap.java",
+        "api/src/main/java/org/openmrs/BaseCustomizableData.java",
+        "api/src/main/java/org/openmrs/BaseCustomizableMetadata.java",
+        "api/src/main/java/org/openmrs/BaseDosingInstructions.java",
+        "api/src/main/java/org/openmrs/BaseFormRecordableOpenmrsData.java",
+        "api/src/main/java/org/openmrs/BaseOpenmrsData.java",
+        "api/src/main/java/org/openmrs/BaseOpenmrsMetadata.java",
+        "api/src/main/java/org/openmrs/BaseOpenmrsObject.java",
+        "api/src/main/java/org/openmrs/BaseReferenceRange.java",
+        "api/src/main/java/org/openmrs/CareSetting.java",
+        "api/src/main/java/org/openmrs/Changeable.java",
+        "api/src/main/java/org/openmrs/CodedOrFreeText.java",
+        "api/src/main/java/org/openmrs/Cohort.java",
+        "api/src/main/java/org/openmrs/CohortMembership.java",
+        "api/src/main/java/org/openmrs/Concept.java",
+        "api/src/main/java/org/openmrs/ConceptAnswer.java",
+        "api/src/main/java/org/openmrs/ConceptAttribute.java",
+        "api/src/main/java/org/openmrs/ConceptAttributeType.java",
+        "api/src/main/java/org/openmrs/ConceptClass.java",
+        "api/src/main/java/org/openmrs/ConceptComplex.java",
+        "api/src/main/java/org/openmrs/ConceptDatatype.java",
+        "api/src/main/java/org/openmrs/ConceptDescription.java",
+        "api/src/main/java/org/openmrs/ConceptMap.java",
+        "api/src/main/java/org/openmrs/ConceptMapType.java",
+        "api/src/main/java/org/openmrs/ConceptName.java",
+        "api/src/main/java/org/openmrs/ConceptNameTag.java",
+        "api/src/main/java/org/openmrs/ConceptNumeric.java",
+        "api/src/main/java/org/openmrs/ConceptProposal.java",
+        "api/src/main/java/org/openmrs/ConceptReferenceRange.java",
+        "api/src/main/java/org/openmrs/ConceptReferenceRangeContext.java",
+        "api/src/main/java/org/openmrs/ConceptReferenceTerm.java",
+        "api/src/main/java/org/openmrs/ConceptReferenceTermMap.java",
+        "api/src/main/java/org/openmrs/ConceptSearchResult.java",
+        "api/src/main/java/org/openmrs/ConceptSet.java",
+        "api/src/main/java/org/openmrs/ConceptSource.java",
+        "api/src/main/java/org/openmrs/ConceptStateConversion.java",
+        "api/src/main/java/org/openmrs/ConceptStopWord.java",
+        "api/src/main/java/org/openmrs/Condition.java",
+        "api/src/main/java/org/openmrs/ConditionClinicalStatus.java",
+        "api/src/main/java/org/openmrs/ConditionVerificationStatus.java",
+        "api/src/main/java/org/openmrs/Creatable.java",
+        "api/src/main/java/org/openmrs/Diagnosis.java",
+        "api/src/main/java/org/openmrs/DiagnosisAttribute.java",
+        "api/src/main/java/org/openmrs/DiagnosisAttributeType.java",
+        "api/src/main/java/org/openmrs/DosingInstructions.java",
+        "api/src/main/java/org/openmrs/Drug.java",
+        "api/src/main/java/org/openmrs/DrugIngredient.java",
+        "api/src/main/java/org/openmrs/DrugOrder.java",
+        "api/src/main/java/org/openmrs/DrugReferenceMap.java",
+        "api/src/main/java/org/openmrs/Duration.java",
+        "api/src/main/java/org/openmrs/Encounter.java",
+        "api/src/main/java/org/openmrs/EncounterProvider.java",
+        "api/src/main/java/org/openmrs/EncounterRole.java",
+        "api/src/main/java/org/openmrs/EncounterType.java",
+        "api/src/main/java/org/openmrs/Field.java",
+        "api/src/main/java/org/openmrs/FieldAnswer.java",
+        "api/src/main/java/org/openmrs/FieldType.java",
+        "api/src/main/java/org/openmrs/Form.java",
+        "api/src/main/java/org/openmrs/FormField.java",
+        "api/src/main/java/org/openmrs/FormRecordable.java",
+        "api/src/main/java/org/openmrs/FormResource.java",
+        "api/src/main/java/org/openmrs/FreeTextDosingInstructions.java",
+        "api/src/main/java/org/openmrs/GlobalProperty.java",
+        "api/src/main/java/org/openmrs/ImplementationId.java",
+        "api/src/main/java/org/openmrs/Location.java",
+        "api/src/main/java/org/openmrs/LocationAttribute.java",
+        "api/src/main/java/org/openmrs/LocationAttributeType.java",
+        "api/src/main/java/org/openmrs/LocationTag.java",
+        "api/src/main/java/org/openmrs/MedicationDispense.java",
+        "api/src/main/java/org/openmrs/Obs.java",
+        "api/src/main/java/org/openmrs/ObsPostLoadEventListener.java",
+        "api/src/main/java/org/openmrs/ObsReferenceRange.java",
+        "api/src/main/java/org/openmrs/OpenmrsData.java",
+        "api/src/main/java/org/openmrs/OpenmrsMetadata.java",
+        "api/src/main/java/org/openmrs/OpenmrsObject.java",
+        "api/src/main/java/org/openmrs/Order.java",
+        "api/src/main/java/org/openmrs/OrderAttribute.java",
+        "api/src/main/java/org/openmrs/OrderAttributeType.java",
+        "api/src/main/java/org/openmrs/OrderFrequency.java",
+        "api/src/main/java/org/openmrs/OrderGroup.java",
+        "api/src/main/java/org/openmrs/OrderGroupAttribute.java",
+        "api/src/main/java/org/openmrs/OrderGroupAttributeType.java",
+        "api/src/main/java/org/openmrs/OrderSet.java",
+        "api/src/main/java/org/openmrs/OrderSetAttribute.java",
+        "api/src/main/java/org/openmrs/OrderSetAttributeType.java",
+        "api/src/main/java/org/openmrs/OrderSetMember.java",
+        "api/src/main/java/org/openmrs/OrderType.java",
+        "api/src/main/java/org/openmrs/Patient.java",
+        "api/src/main/java/org/openmrs/PatientIdentifier.java",
+        "api/src/main/java/org/openmrs/PatientIdentifierType.java",
+        "api/src/main/java/org/openmrs/PatientProgram.java",
+        "api/src/main/java/org/openmrs/PatientProgramAttribute.java",
+        "api/src/main/java/org/openmrs/PatientState.java",
+        "api/src/main/java/org/openmrs/Person.java",
+        "api/src/main/java/org/openmrs/PersonAddress.java",
+        "api/src/main/java/org/openmrs/PersonAttribute.java",
+        "api/src/main/java/org/openmrs/PersonAttributeType.java",
+        "api/src/main/java/org/openmrs/PersonName.java",
+        "api/src/main/java/org/openmrs/Privilege.java",
+        "api/src/main/java/org/openmrs/PrivilegeListener.java",
+        "api/src/main/java/org/openmrs/Program.java",
+        "api/src/main/java/org/openmrs/ProgramAttributeType.java",
+        "api/src/main/java/org/openmrs/ProgramWorkflow.java",
+        "api/src/main/java/org/openmrs/ProgramWorkflowState.java",
+        "api/src/main/java/org/openmrs/Provider.java",
+        "api/src/main/java/org/openmrs/ProviderAttribute.java",
+        "api/src/main/java/org/openmrs/ProviderAttributeType.java",
+        "api/src/main/java/org/openmrs/ProviderRole.java",
+        "api/src/main/java/org/openmrs/ReferralOrder.java",
+        "api/src/main/java/org/openmrs/Relationship.java",
+        "api/src/main/java/org/openmrs/RelationshipType.java",
+        "api/src/main/java/org/openmrs/Retireable.java",
+        "api/src/main/java/org/openmrs/Role.java",
+        "api/src/main/java/org/openmrs/ServiceOrder.java",
+        "api/src/main/java/org/openmrs/SimpleDosingInstructions.java",
+        "api/src/main/java/org/openmrs/TestOrder.java",
+        "api/src/main/java/org/openmrs/User.java",
+        "api/src/main/java/org/openmrs/UserSecurityState.java",
+        "api/src/main/java/org/openmrs/UserSessionListener.java",
+        "api/src/main/java/org/openmrs/Visit.java",
+        "api/src/main/java/org/openmrs/VisitAttribute.java",
+        "api/src/main/java/org/openmrs/VisitAttributeType.java",
+        "api/src/main/java/org/openmrs/VisitType.java",
+        "api/src/main/java/org/openmrs/Voidable.java",
+        "api/src/main/java/org/openmrs/package.html"
+      ],
+      "flat": true,
+      "inside": 0.23999999463558197,
+      "path": "api/src/main/java/org/openmrs",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 58
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 41
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/attribute"
+          },
+          "links": 38
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/customdatatype"
+          },
+          "links": 17
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/annotation"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/obs"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/layout"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "connection",
+        "database",
+        "message",
+        "file",
+        "update"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/util/AttributableDate.java",
+        "api/src/main/java/org/openmrs/util/CollectionUtil.java",
+        "api/src/main/java/org/openmrs/util/ConceptMapTypeComparator.java",
+        "api/src/main/java/org/openmrs/util/ConceptReferenceRangeUtility.java",
+        "api/src/main/java/org/openmrs/util/ConfigUtil.java",
+        "api/src/main/java/org/openmrs/util/CycleException.java",
+        "api/src/main/java/org/openmrs/util/DatabaseUpdateException.java",
+        "api/src/main/java/org/openmrs/util/DatabaseUpdater.java",
+        "api/src/main/java/org/openmrs/util/DatabaseUpdaterLiquibaseProvider.java",
+        "api/src/main/java/org/openmrs/util/DatabaseUtil.java",
+        "api/src/main/java/org/openmrs/util/DateUtil.java",
+        "api/src/main/java/org/openmrs/util/DoubleRange.java",
+        "api/src/main/java/org/openmrs/util/DrugsByNameComparator.java",
+        "api/src/main/java/org/openmrs/util/EnversAuditTableInitializer.java",
+        "api/src/main/java/org/openmrs/util/ExceptionUtil.java",
+        "api/src/main/java/org/openmrs/util/FormConstants.java",
+        "api/src/main/java/org/openmrs/util/FormUtil.java",
+        "api/src/main/java/org/openmrs/util/Format.java",
+        "api/src/main/java/org/openmrs/util/Graph.java",
+        "api/src/main/java/org/openmrs/util/HandlerUtil.java",
+        "api/src/main/java/org/openmrs/util/HttpClient.java",
+        "api/src/main/java/org/openmrs/util/HttpUrl.java",
+        "api/src/main/java/org/openmrs/util/InputRequiredException.java",
+        "api/src/main/java/org/openmrs/util/LocaleUtility.java",
+        "api/src/main/java/org/openmrs/util/LocationUtility.java",
+        "api/src/main/java/org/openmrs/util/MemoryAppender.java",
+        "api/src/main/java/org/openmrs/util/MetadataComparator.java",
+        "api/src/main/java/org/openmrs/util/NaturalStrings.java",
+        "api/src/main/java/org/openmrs/util/OpenmrsClassLoader.java",
+        "api/src/main/java/org/openmrs/util/OpenmrsClassScanner.java",
+        "api/src/main/java/org/openmrs/util/OpenmrsConstants.java",
+        "api/src/main/java/org/openmrs/util/OpenmrsDateFormat.java",
+        "api/src/main/java/org/openmrs/util/OpenmrsJacksonLocaleModule.java",
+        "api/src/main/java/org/openmrs/util/OpenmrsMemento.java",
+        "api/src/main/java/org/openmrs/util/OpenmrsSecurityManager.java",
+        "api/src/main/java/org/openmrs/util/OpenmrsThreadPoolHolder.java",
+        "api/src/main/java/org/openmrs/util/OpenmrsUtil.java",
+        "api/src/main/java/org/openmrs/util/PersonByNameComparator.java",
+        "api/src/main/java/org/openmrs/util/PrivilegeConstants.java",
+        "api/src/main/java/org/openmrs/util/ProviderByPersonNameComparator.java",
+        "api/src/main/java/org/openmrs/util/Reflect.java",
+        "api/src/main/java/org/openmrs/util/RoleConstants.java",
+        "api/src/main/java/org/openmrs/util/Security.java",
+        "api/src/main/java/org/openmrs/util/TestTypeFilter.java",
+        "api/src/main/java/org/openmrs/util/ThreadSafeCircularFifoQueue.java",
+        "api/src/main/java/org/openmrs/util/UpgradeUtil.java",
+        "api/src/main/java/org/openmrs/util/UserByNameComparator.java",
+        "api/src/main/java/org/openmrs/util/UuidUtil.java",
+        "api/src/main/java/org/openmrs/util/XmlUtils.java",
+        "api/src/main/java/org/openmrs/util/databasechange/AddConceptMapTypesChangeset.java",
+        "api/src/main/java/org/openmrs/util/databasechange/BooleanConceptChangeSet.java",
+        "api/src/main/java/org/openmrs/util/databasechange/CheckConceptReferenceRangeCriteriaChangeSet.java",
+        "api/src/main/java/org/openmrs/util/databasechange/CheckDrugOrderUnitAndFrequencyTextNotMappedToConcepts.java",
+        "api/src/main/java/org/openmrs/util/databasechange/ConceptValidatorChangeSet.java",
+        "api/src/main/java/org/openmrs/util/databasechange/ConvertOrderersToProviders.java",
+        "api/src/main/java/org/openmrs/util/databasechange/CreateCodedOrderFrequencyForDrugOrderFrequencyChangeset.java",
+        "api/src/main/java/org/openmrs/util/databasechange/CreateDiscontinueOrders.java",
+        "api/src/main/java/org/openmrs/util/databasechange/DisableTriggersChangeSet.java",
+        "api/src/main/java/org/openmrs/util/databasechange/DuplicateEncounterRoleNameChangeSet.java",
+        "api/src/main/java/org/openmrs/util/databasechange/DuplicateEncounterTypeNameChangeSet.java",
+        "api/src/main/java/org/openmrs/util/databasechange/DuplicateLocationAttributeTypeNameChangeSet.java",
+        "api/src/main/java/org/openmrs/util/databasechange/EnableTriggersChangeSet.java",
+        "api/src/main/java/org/openmrs/util/databasechange/EncryptSecretAnswersChangeSet.java",
+        "api/src/main/java/org/openmrs/util/databasechange/GenerateUuid.java",
+        "api/src/main/java/org/openmrs/util/databasechange/MigrateAllergiesChangeSet.java",
+        "api/src/main/java/org/openmrs/util/databasechange/MigrateConceptReferenceTermChangeSet.java",
+        "api/src/main/java/org/openmrs/util/databasechange/MigrateDrugOrderFrequencyToCodedOrderFrequencyChangeset.java",
+        "api/src/main/java/org/openmrs/util/databasechange/MigrateDrugOrderUnitsToCodedDoseUnitsChangeset.java",
+        "api/src/main/java/org/openmrs/util/databasechange/MoveDeletedHL7sChangeSet.java",
+        "api/src/main/java/org/openmrs/util/databasechange/ProgramValidatorChangeSet.java",
+        "api/src/main/java/org/openmrs/util/databasechange/SourceMySqldiffFile.java",
+        "api/src/main/java/org/openmrs/util/databasechange/UpdateCohortMemberIdsChangeset.java",
+        "api/src/main/java/org/openmrs/util/databasechange/UpdateLayoutAddressFormatChangeSet.java",
+        "api/src/main/java/org/openmrs/util/package.html"
+      ],
+      "flat": false,
+      "inside": 0.11999999731779099,
+      "path": "api/src/main/java/org/openmrs/util",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 40
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 36
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/propertyeditor"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/module"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/liquibase"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/annotation"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/hl7"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/scheduler"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/customdatatype"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/security"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/logging"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/patient"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "order",
+        "assignable",
+        "retired",
+        "concept",
+        "person"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/validator/AlertValidator.java",
+        "api/src/main/java/org/openmrs/validator/AllergyValidator.java",
+        "api/src/main/java/org/openmrs/validator/BaseAttributeTypeValidator.java",
+        "api/src/main/java/org/openmrs/validator/BaseAttributeValidator.java",
+        "api/src/main/java/org/openmrs/validator/BaseCustomizableValidator.java",
+        "api/src/main/java/org/openmrs/validator/CohortValidator.java",
+        "api/src/main/java/org/openmrs/validator/ConceptAttributeTypeValidator.java",
+        "api/src/main/java/org/openmrs/validator/ConceptClassValidator.java",
+        "api/src/main/java/org/openmrs/validator/ConceptDatatypeValidator.java",
+        "api/src/main/java/org/openmrs/validator/ConceptDrugValidator.java",
+        "api/src/main/java/org/openmrs/validator/ConceptMapTypeValidator.java",
+        "api/src/main/java/org/openmrs/validator/ConceptNameTagValidator.java",
+        "api/src/main/java/org/openmrs/validator/ConceptReferenceRangeValidator.java",
+        "api/src/main/java/org/openmrs/validator/ConceptReferenceTermValidator.java",
+        "api/src/main/java/org/openmrs/validator/ConceptSourceValidator.java",
+        "api/src/main/java/org/openmrs/validator/ConceptValidator.java",
+        "api/src/main/java/org/openmrs/validator/ConditionValidator.java",
+        "api/src/main/java/org/openmrs/validator/DiagnosisValidator.java",
+        "api/src/main/java/org/openmrs/validator/DrugOrderValidator.java",
+        "api/src/main/java/org/openmrs/validator/DrugValidator.java",
+        "api/src/main/java/org/openmrs/validator/EncounterRoleValidator.java",
+        "api/src/main/java/org/openmrs/validator/EncounterTypeValidator.java",
+        "api/src/main/java/org/openmrs/validator/EncounterValidator.java",
+        "api/src/main/java/org/openmrs/validator/FieldTypeValidator.java",
+        "api/src/main/java/org/openmrs/validator/FieldValidator.java",
+        "api/src/main/java/org/openmrs/validator/FormValidator.java",
+        "api/src/main/java/org/openmrs/validator/HL7SourceValidator.java",
+        "api/src/main/java/org/openmrs/validator/ImplementationIdValidator.java",
+        "api/src/main/java/org/openmrs/validator/LocationAttributeTypeValidator.java",
+        "api/src/main/java/org/openmrs/validator/LocationTagValidator.java",
+        "api/src/main/java/org/openmrs/validator/LocationValidator.java",
+        "api/src/main/java/org/openmrs/validator/ObsValidator.java",
+        "api/src/main/java/org/openmrs/validator/OrderFrequencyValidator.java",
+        "api/src/main/java/org/openmrs/validator/OrderTypeValidator.java",
+        "api/src/main/java/org/openmrs/validator/OrderValidator.java",
+        "api/src/main/java/org/openmrs/validator/PatientIdentifierTypeValidator.java",
+        "api/src/main/java/org/openmrs/validator/PatientIdentifierValidator.java",
+        "api/src/main/java/org/openmrs/validator/PatientProgramValidator.java",
+        "api/src/main/java/org/openmrs/validator/PatientValidator.java",
+        "api/src/main/java/org/openmrs/validator/PersonAddressValidator.java",
+        "api/src/main/java/org/openmrs/validator/PersonAttributeTypeValidator.java",
+        "api/src/main/java/org/openmrs/validator/PersonMergeLogValidator.java",
+        "api/src/main/java/org/openmrs/validator/PersonNameValidator.java",
+        "api/src/main/java/org/openmrs/validator/PersonValidator.java",
+        "api/src/main/java/org/openmrs/validator/PrivilegeValidator.java",
+        "api/src/main/java/org/openmrs/validator/ProgramValidator.java",
+        "api/src/main/java/org/openmrs/validator/ProviderAttributeTypeValidator.java",
+        "api/src/main/java/org/openmrs/validator/ProviderValidator.java",
+        "api/src/main/java/org/openmrs/validator/RelationshipTypeValidator.java",
+        "api/src/main/java/org/openmrs/validator/RelationshipValidator.java",
+        "api/src/main/java/org/openmrs/validator/RequireNameValidator.java",
+        "api/src/main/java/org/openmrs/validator/RoleValidator.java",
+        "api/src/main/java/org/openmrs/validator/SchedulerFormValidator.java",
+        "api/src/main/java/org/openmrs/validator/ServiceOrderValidator.java",
+        "api/src/main/java/org/openmrs/validator/StateConversionValidator.java",
+        "api/src/main/java/org/openmrs/validator/TestOrderValidator.java",
+        "api/src/main/java/org/openmrs/validator/UserSecurityStateValidator.java",
+        "api/src/main/java/org/openmrs/validator/UserValidator.java",
+        "api/src/main/java/org/openmrs/validator/ValidateUtil.java",
+        "api/src/main/java/org/openmrs/validator/VisitAttributeTypeValidator.java",
+        "api/src/main/java/org/openmrs/validator/VisitTypeValidator.java",
+        "api/src/main/java/org/openmrs/validator/VisitValidator.java"
+      ],
+      "flat": false,
+      "inside": 0.23999999463558197,
+      "path": "api/src/main/java/org/openmrs/validator",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 98
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 59
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 26
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/customdatatype"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/attribute"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/scheduler"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/parameter"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/messagesource"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/layout"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/patient"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/hl7"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/notification"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "request",
+        "response",
+        "servlet",
+        "url",
+        "logger"
+      ],
+      "across": [],
+      "files": [
+        "web/src/main/java/org/openmrs/OpenmrsCharacterEscapes.java",
+        "web/src/main/java/org/openmrs/module/web/ModuleResourcesServlet.java",
+        "web/src/main/java/org/openmrs/module/web/ModuleServlet.java",
+        "web/src/main/java/org/openmrs/module/web/OpenmrsJspServlet.java",
+        "web/src/main/java/org/openmrs/module/web/WebModuleUtil.java",
+        "web/src/main/java/org/openmrs/module/web/filter/ModuleFilter.java",
+        "web/src/main/java/org/openmrs/module/web/filter/ModuleFilterChain.java",
+        "web/src/main/java/org/openmrs/module/web/filter/ModuleFilterConfig.java",
+        "web/src/main/java/org/openmrs/module/web/filter/ModuleFilterDefinition.java",
+        "web/src/main/java/org/openmrs/module/web/filter/ModuleFilterMapping.java",
+        "web/src/main/java/org/openmrs/web/DispatcherServlet.java",
+        "web/src/main/java/org/openmrs/web/Listener.java",
+        "web/src/main/java/org/openmrs/web/OpenmrsBindingInitializer.java",
+        "web/src/main/java/org/openmrs/web/SessionTimeoutHttpSessionListener.java",
+        "web/src/main/java/org/openmrs/web/StaticDispatcherServlet.java",
+        "web/src/main/java/org/openmrs/web/StaticResourceDispatcher.java",
+        "web/src/main/java/org/openmrs/web/WebConfig.java",
+        "web/src/main/java/org/openmrs/web/WebConstants.java",
+        "web/src/main/java/org/openmrs/web/WebDaemon.java",
+        "web/src/main/java/org/openmrs/web/WebUtil.java",
+        "web/src/main/java/org/openmrs/web/controller/PseudoStaticContentController.java",
+        "web/src/main/java/org/openmrs/web/filter/CookieClearingFilter.java",
+        "web/src/main/java/org/openmrs/web/filter/GZIPFilter.java",
+        "web/src/main/java/org/openmrs/web/filter/GZIPRequestStream.java",
+        "web/src/main/java/org/openmrs/web/filter/GZIPRequestWrapper.java",
+        "web/src/main/java/org/openmrs/web/filter/GZIPResponseStream.java",
+        "web/src/main/java/org/openmrs/web/filter/GZIPResponseWrapper.java",
+        "web/src/main/java/org/openmrs/web/filter/JspClassLoaderFilter.java",
+        "web/src/main/java/org/openmrs/web/filter/OpenSessionInViewFilter.java",
+        "web/src/main/java/org/openmrs/web/filter/RepeatedSlashFilter.java",
+        "web/src/main/java/org/openmrs/web/filter/StartupFilter.java",
+        "web/src/main/java/org/openmrs/web/filter/TrailingSlashFilter.java",
+        "web/src/main/java/org/openmrs/web/filter/initialization/DatabaseDetective.java",
+        "web/src/main/java/org/openmrs/web/filter/initialization/InitializationFilter.java",
+        "web/src/main/java/org/openmrs/web/filter/initialization/InitializationWizardModel.java",
+        "web/src/main/java/org/openmrs/web/filter/initialization/TestInstallUtil.java",
+        "web/src/main/java/org/openmrs/web/filter/initialization/WizardTask.java",
+        "web/src/main/java/org/openmrs/web/filter/startuperror/StartupErrorFilter.java",
+        "web/src/main/java/org/openmrs/web/filter/startuperror/StartupErrorFilterModel.java",
+        "web/src/main/java/org/openmrs/web/filter/update/DatabaseUpdaterWrapper.java",
+        "web/src/main/java/org/openmrs/web/filter/update/UpdateFilter.java",
+        "web/src/main/java/org/openmrs/web/filter/update/UpdateFilterModel.java",
+        "web/src/main/java/org/openmrs/web/filter/util/CustomResourceLoader.java",
+        "web/src/main/java/org/openmrs/web/filter/util/ErrorMessageConstants.java",
+        "web/src/main/java/org/openmrs/web/filter/util/FilterUtil.java",
+        "web/src/main/java/org/openmrs/web/filter/util/LocalizationTool.java",
+        "web/src/main/java/org/openmrs/web/filter/util/SessionModelUtils.java",
+        "web/src/main/java/org/openmrs/web/security/AuthorizedUrlMatcher.java",
+        "web/src/main/java/org/openmrs/web/security/AuthorizedUrlMatchers.java",
+        "web/src/main/java/org/openmrs/web/security/OpenmrsAccessDeniedHandler.java",
+        "web/src/main/java/org/openmrs/web/security/OpenmrsAuthenticationTrustResolver.java",
+        "web/src/main/java/org/openmrs/web/security/OpenmrsAuthorizationFilter.java",
+        "web/src/main/java/org/openmrs/web/security/OpenmrsAuthorizationManager.java",
+        "web/src/main/java/org/openmrs/web/security/OpenmrsSecurityContextFilter.java",
+        "web/src/main/java/org/openmrs/web/security/RefreshableDelegatingFilterProxy.java",
+        "web/src/main/java/org/openmrs/web/security/WebSecurityConfig.java"
+      ],
+      "flat": false,
+      "inside": 0.3100000023841858,
+      "path": "web",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 60
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 36
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/propertyeditor"
+          },
+          "links": 33
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 25
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/module"
+          },
+          "links": 21
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/liquibase"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/scheduler"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/security"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/logging"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "patient",
+        "less",
+        "ttl",
+        "equiv",
+        "answering"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/logic/Duration.java",
+        "api/src/main/java/org/openmrs/logic/LogicContext.java",
+        "api/src/main/java/org/openmrs/logic/LogicCriteria.java",
+        "api/src/main/java/org/openmrs/logic/LogicException.java",
+        "api/src/main/java/org/openmrs/logic/LogicExpression.java",
+        "api/src/main/java/org/openmrs/logic/LogicService.java",
+        "api/src/main/java/org/openmrs/logic/LogicTransform.java",
+        "api/src/main/java/org/openmrs/logic/Rule.java",
+        "api/src/main/java/org/openmrs/logic/datasource/LogicDataSource.java",
+        "api/src/main/java/org/openmrs/logic/datasource/package.html",
+        "api/src/main/java/org/openmrs/logic/op/After.java",
+        "api/src/main/java/org/openmrs/logic/op/And.java",
+        "api/src/main/java/org/openmrs/logic/op/AsOf.java",
+        "api/src/main/java/org/openmrs/logic/op/Average.java",
+        "api/src/main/java/org/openmrs/logic/op/Before.java",
+        "api/src/main/java/org/openmrs/logic/op/ComparisonOperator.java",
+        "api/src/main/java/org/openmrs/logic/op/Contains.java",
+        "api/src/main/java/org/openmrs/logic/op/Count.java",
+        "api/src/main/java/org/openmrs/logic/op/Distinct.java",
+        "api/src/main/java/org/openmrs/logic/op/Equals.java",
+        "api/src/main/java/org/openmrs/logic/op/Exists.java",
+        "api/src/main/java/org/openmrs/logic/op/First.java",
+        "api/src/main/java/org/openmrs/logic/op/GreaterThan.java",
+        "api/src/main/java/org/openmrs/logic/op/GreaterThanEquals.java",
+        "api/src/main/java/org/openmrs/logic/op/In.java",
+        "api/src/main/java/org/openmrs/logic/op/Last.java",
+        "api/src/main/java/org/openmrs/logic/op/LessThan.java",
+        "api/src/main/java/org/openmrs/logic/op/LessThanEquals.java",
+        "api/src/main/java/org/openmrs/logic/op/LogicalOperator.java",
+        "api/src/main/java/org/openmrs/logic/op/Not.java",
+        "api/src/main/java/org/openmrs/logic/op/NotExists.java",
+        "api/src/main/java/org/openmrs/logic/op/Operand.java",
+        "api/src/main/java/org/openmrs/logic/op/Operator.java",
+        "api/src/main/java/org/openmrs/logic/op/Or.java",
+        "api/src/main/java/org/openmrs/logic/op/TransformOperator.java",
+        "api/src/main/java/org/openmrs/logic/op/Within.java",
+        "api/src/main/java/org/openmrs/logic/package.html",
+        "api/src/main/java/org/openmrs/logic/result/EmptyResult.java",
+        "api/src/main/java/org/openmrs/logic/result/ImmutableResultException.java",
+        "api/src/main/java/org/openmrs/logic/result/Result.java",
+        "api/src/main/java/org/openmrs/logic/rule/RuleParameterInfo.java"
+      ],
+      "flat": false,
+      "inside": 0.9100000262260437,
+      "path": "api/src/main/java/org/openmrs/logic",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "editor",
+        "concept",
+        "program",
+        "workflow",
+        "person"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/propertyeditor/CohortEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/ConceptAnswerEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/ConceptAnswersEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/ConceptAttributeTypeEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/ConceptClassEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/ConceptDatatypeEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/ConceptEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/ConceptMapTypeEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/ConceptNameEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/ConceptNumericEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/ConceptReferenceTermEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/ConceptSetsEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/ConceptSourceEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/DateOrDatetimeEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/DrugEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/EncounterEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/EncounterTypeEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/FormEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/LocationAttributeTypeEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/LocationEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/LocationTagEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/OpenmrsPropertyEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/OrderEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/PatientEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/PatientIdentifierTypeEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/PersonAttributeEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/PersonAttributeTypeEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/PersonEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/PrivilegeEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/ProgramEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/ProgramWorkflowEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/ProgramWorkflowStateEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/ProviderEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/RoleEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/UserEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/VisitEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/VisitTypeEditor.java",
+        "api/src/main/java/org/openmrs/propertyeditor/WorkflowCollectionEditor.java"
+      ],
+      "flat": false,
+      "inside": 0.17000000178813934,
+      "path": "api/src/main/java/org/openmrs/propertyeditor",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 45
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 41
+        }
+      ]
+    },
+    {
+      "about": [
+        "runr",
+        "job",
+        "recurring",
+        "logger",
+        "user"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/scheduler/LegacyTask.java",
+        "api/src/main/java/org/openmrs/scheduler/Mutex.java",
+        "api/src/main/java/org/openmrs/scheduler/RecurringTaskDetails.java",
+        "api/src/main/java/org/openmrs/scheduler/ScheduledWithLock.java",
+        "api/src/main/java/org/openmrs/scheduler/SchedulerConfig.java",
+        "api/src/main/java/org/openmrs/scheduler/SchedulerException.java",
+        "api/src/main/java/org/openmrs/scheduler/SchedulerService.java",
+        "api/src/main/java/org/openmrs/scheduler/SchedulerUtil.java",
+        "api/src/main/java/org/openmrs/scheduler/StatefulTask.java",
+        "api/src/main/java/org/openmrs/scheduler/Task.java",
+        "api/src/main/java/org/openmrs/scheduler/TaskContext.java",
+        "api/src/main/java/org/openmrs/scheduler/TaskData.java",
+        "api/src/main/java/org/openmrs/scheduler/TaskDefinition.java",
+        "api/src/main/java/org/openmrs/scheduler/TaskDetails.java",
+        "api/src/main/java/org/openmrs/scheduler/TaskException.java",
+        "api/src/main/java/org/openmrs/scheduler/TaskHandler.java",
+        "api/src/main/java/org/openmrs/scheduler/TaskProgress.java",
+        "api/src/main/java/org/openmrs/scheduler/TaskState.java",
+        "api/src/main/java/org/openmrs/scheduler/db/SchedulerDAO.java",
+        "api/src/main/java/org/openmrs/scheduler/db/hibernate/HibernateSchedulerDAO.java",
+        "api/src/main/java/org/openmrs/scheduler/jobrunr/JobRequestAdapter.java",
+        "api/src/main/java/org/openmrs/scheduler/jobrunr/JobRequestHandlerAdapter.java",
+        "api/src/main/java/org/openmrs/scheduler/jobrunr/JobRunrConfig.java",
+        "api/src/main/java/org/openmrs/scheduler/jobrunr/JobRunrRecurringTaskDetails.java",
+        "api/src/main/java/org/openmrs/scheduler/jobrunr/JobRunrSchedulerService.java",
+        "api/src/main/java/org/openmrs/scheduler/jobrunr/JobRunrServerLifecycle.java",
+        "api/src/main/java/org/openmrs/scheduler/jobrunr/JobRunrTaskContext.java",
+        "api/src/main/java/org/openmrs/scheduler/jobrunr/JobRunrTaskDetails.java",
+        "api/src/main/java/org/openmrs/scheduler/jobrunr/JobRunrTaskProgress.java",
+        "api/src/main/java/org/openmrs/scheduler/tasks/AbstractTask.java",
+        "api/src/main/java/org/openmrs/scheduler/tasks/AlertReminderTask.java",
+        "api/src/main/java/org/openmrs/scheduler/tasks/AutoCloseVisitsTask.java",
+        "api/src/main/java/org/openmrs/scheduler/tasks/AutoRetireUsersTask.java",
+        "api/src/main/java/org/openmrs/scheduler/tasks/CheckInternetConnectivityTask.java",
+        "api/src/main/java/org/openmrs/scheduler/tasks/HelloWorldTask.java",
+        "api/src/main/java/org/openmrs/scheduler/tasks/ProcessHL7InQueueTask.java",
+        "api/src/main/java/org/openmrs/scheduler/tasks/SendEmailTask.java",
+        "api/src/main/java/org/openmrs/scheduler/tasks/TestTask.java"
+      ],
+      "flat": false,
+      "inside": 0.5600000023841858,
+      "path": "api/src/main/java/org/openmrs/scheduler",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 18
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/notification"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/hl7"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "outbox",
+        "broker",
+        "resolvable",
+        "transaction",
+        "polling"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/event/AggregatedEntityEvent.java",
+        "api/src/main/java/org/openmrs/event/BaseEvent.java",
+        "api/src/main/java/org/openmrs/event/BaseSessionEvent.java",
+        "api/src/main/java/org/openmrs/event/CDCEvent.java",
+        "api/src/main/java/org/openmrs/event/CDCTransactionCompletedEvent.java",
+        "api/src/main/java/org/openmrs/event/CDCTransactionStartedEvent.java",
+        "api/src/main/java/org/openmrs/event/EntityEvent.java",
+        "api/src/main/java/org/openmrs/event/EventException.java",
+        "api/src/main/java/org/openmrs/event/EventPayload.java",
+        "api/src/main/java/org/openmrs/event/EventPublisher.java",
+        "api/src/main/java/org/openmrs/event/TransactionalEventAggregator.java",
+        "api/src/main/java/org/openmrs/event/broker/BrokerApplicationListenerMethodAdapter.java",
+        "api/src/main/java/org/openmrs/event/broker/BrokerEvent.java",
+        "api/src/main/java/org/openmrs/event/broker/BrokerEventListener.java",
+        "api/src/main/java/org/openmrs/event/broker/BrokerEventListenerFactory.java",
+        "api/src/main/java/org/openmrs/event/broker/BrokerIncomingEvent.java",
+        "api/src/main/java/org/openmrs/event/broker/BrokerOutgoingEvent.java",
+        "api/src/main/java/org/openmrs/event/outbox/OutboxEvent.java",
+        "api/src/main/java/org/openmrs/event/outbox/OutboxEventInterceptor.java",
+        "api/src/main/java/org/openmrs/event/outbox/OutboxEventListener.java",
+        "api/src/main/java/org/openmrs/event/outbox/OutboxEventRegistry.java",
+        "api/src/main/java/org/openmrs/event/outbox/OutboxEventService.java",
+        "api/src/main/java/org/openmrs/event/outbox/OutboxException.java",
+        "api/src/main/java/org/openmrs/event/outbox/OutboxExceptionEvent.java",
+        "api/src/main/java/org/openmrs/event/outbox/OutboxableEvent.java",
+        "api/src/main/java/org/openmrs/event/outbox/tasks/OutboxCleanupTaskData.java",
+        "api/src/main/java/org/openmrs/event/outbox/tasks/OutboxCleanupTaskHandler.java",
+        "api/src/main/java/org/openmrs/event/outbox/tasks/OutboxPollingTaskData.java",
+        "api/src/main/java/org/openmrs/event/outbox/tasks/OutboxPollingTaskHandler.java",
+        "api/src/main/java/org/openmrs/event/outbox/tasks/OutboxTaskSchedulerInitializer.java"
+      ],
+      "flat": false,
+      "inside": 0.6100000143051147,
+      "path": "api/src/main/java/org/openmrs/event",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/scheduler"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/serialization"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "descriptor",
+        "persisted",
+        "customizable",
+        "classname",
+        "downloadable"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/customdatatype/CustomDatatype.java",
+        "api/src/main/java/org/openmrs/customdatatype/CustomDatatypeException.java",
+        "api/src/main/java/org/openmrs/customdatatype/CustomDatatypeHandler.java",
+        "api/src/main/java/org/openmrs/customdatatype/CustomDatatypeUtil.java",
+        "api/src/main/java/org/openmrs/customdatatype/CustomValueDescriptor.java",
+        "api/src/main/java/org/openmrs/customdatatype/Customizable.java",
+        "api/src/main/java/org/openmrs/customdatatype/DownloadableDatatypeHandler.java",
+        "api/src/main/java/org/openmrs/customdatatype/InvalidCustomValueException.java",
+        "api/src/main/java/org/openmrs/customdatatype/NotYetPersistedException.java",
+        "api/src/main/java/org/openmrs/customdatatype/RepeatingCustomValueDescriptor.java",
+        "api/src/main/java/org/openmrs/customdatatype/SerializingCustomDatatype.java",
+        "api/src/main/java/org/openmrs/customdatatype/SingleCustomValue.java",
+        "api/src/main/java/org/openmrs/customdatatype/datatype/BaseMetadataDatatype.java",
+        "api/src/main/java/org/openmrs/customdatatype/datatype/BaseOpenmrsDatatype.java",
+        "api/src/main/java/org/openmrs/customdatatype/datatype/BooleanDatatype.java",
+        "api/src/main/java/org/openmrs/customdatatype/datatype/ConceptDatatype.java",
+        "api/src/main/java/org/openmrs/customdatatype/datatype/DateDatatype.java",
+        "api/src/main/java/org/openmrs/customdatatype/datatype/FloatDatatype.java",
+        "api/src/main/java/org/openmrs/customdatatype/datatype/FreeTextDatatype.java",
+        "api/src/main/java/org/openmrs/customdatatype/datatype/LocationDatatype.java",
+        "api/src/main/java/org/openmrs/customdatatype/datatype/LongFreeTextDatatype.java",
+        "api/src/main/java/org/openmrs/customdatatype/datatype/ProgramDatatype.java",
+        "api/src/main/java/org/openmrs/customdatatype/datatype/ProviderDatatype.java",
+        "api/src/main/java/org/openmrs/customdatatype/datatype/RegexValidatedTextDatatype.java",
+        "api/src/main/java/org/openmrs/customdatatype/datatype/SpecifiedTextOptionsDatatype.java"
+      ],
+      "flat": false,
+      "inside": 0.30000001192092896,
+      "path": "api/src/main/java/org/openmrs/customdatatype",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/attribute"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/validator"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/serialization"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "authentication",
+        "privilege",
+        "user",
+        "authenticated",
+        "authorize"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/security/Argon2WorkFactors.java",
+        "api/src/main/java/org/openmrs/security/AuthenticatedResultToken.java",
+        "api/src/main/java/org/openmrs/security/AuthenticationSchemeAuthenticationProvider.java",
+        "api/src/main/java/org/openmrs/security/Authorize.java",
+        "api/src/main/java/org/openmrs/security/CredentialsAuthenticationToken.java",
+        "api/src/main/java/org/openmrs/security/DomainObjectAuthorizationRule.java",
+        "api/src/main/java/org/openmrs/security/FilterPassPrivilegeCache.java",
+        "api/src/main/java/org/openmrs/security/LegacyContextAuthentication.java",
+        "api/src/main/java/org/openmrs/security/LegacyOpenmrsPasswordEncoder.java",
+        "api/src/main/java/org/openmrs/security/MaskedObject.java",
+        "api/src/main/java/org/openmrs/security/MissingPrivilegeRecorder.java",
+        "api/src/main/java/org/openmrs/security/NoContextPasswordEncoderFactory.java",
+        "api/src/main/java/org/openmrs/security/OpenmrsAuthenticationToken.java",
+        "api/src/main/java/org/openmrs/security/OpenmrsAuthorizationManagerFactory.java",
+        "api/src/main/java/org/openmrs/security/OpenmrsDelegatingPasswordEncoder.java",
+        "api/src/main/java/org/openmrs/security/OpenmrsPermissionEvaluator.java",
+        "api/src/main/java/org/openmrs/security/OpenmrsSecurityConfig.java",
+        "api/src/main/java/org/openmrs/security/PrivilegeCachingMethodSecurityExpressionHandler.java",
+        "api/src/main/java/org/openmrs/security/PrivilegeNamingAuthorizationManager.java",
+        "api/src/main/java/org/openmrs/security/UserKeyGenerator.java"
+      ],
+      "flat": false,
+      "inside": 0.3700000047683716,
+      "path": "api/src/main/java/org/openmrs/security",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 23
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "module",
+        "activator",
+        "path",
+        "logger",
+        "file"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/module/AdvicePoint.java",
+        "api/src/main/java/org/openmrs/module/BaseModuleActivator.java",
+        "api/src/main/java/org/openmrs/module/DaemonToken.java",
+        "api/src/main/java/org/openmrs/module/DaemonTokenAware.java",
+        "api/src/main/java/org/openmrs/module/Extension.java",
+        "api/src/main/java/org/openmrs/module/MandatoryModuleException.java",
+        "api/src/main/java/org/openmrs/module/Module.java",
+        "api/src/main/java/org/openmrs/module/ModuleActivator.java",
+        "api/src/main/java/org/openmrs/module/ModuleClassLoader.java",
+        "api/src/main/java/org/openmrs/module/ModuleConditionalResource.java",
+        "api/src/main/java/org/openmrs/module/ModuleConstants.java",
+        "api/src/main/java/org/openmrs/module/ModuleException.java",
+        "api/src/main/java/org/openmrs/module/ModuleFactory.java",
+        "api/src/main/java/org/openmrs/module/ModuleFileParser.java",
+        "api/src/main/java/org/openmrs/module/ModuleMustStartException.java",
+        "api/src/main/java/org/openmrs/module/ModuleUtil.java",
+        "api/src/main/java/org/openmrs/module/SqlDiffFileParser.java",
+        "api/src/main/java/org/openmrs/module/VersionComparator.java",
+        "api/src/main/java/org/openmrs/module/package.html"
+      ],
+      "flat": false,
+      "inside": 0.3199999928474426,
+      "path": "api/src/main/java/org/openmrs/module",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/customdatatype"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/messagesource"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "window",
+        "width",
+        "page",
+        "document",
+        "button"
+      ],
+      "across": [],
+      "files": [
+        "webapp/src/main/webapp/WEB-INF/csrfguard.js",
+        "webapp/src/main/webapp/WEB-INF/view/scripts/initialsetup.js",
+        "webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/js/jquery-ui-datepicker-i18n.js",
+        "webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/js/jquery-ui-timepicker-addon.js",
+        "webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/js/jquery-ui-timepicker-i18n.js",
+        "webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/js/jquery-ui-timepicker-month-year-patch.js",
+        "webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/js/jquery-ui.custom.min.js",
+        "webapp/src/main/webapp/WEB-INF/view/scripts/jquery-ui/js/openmrsSearch.js",
+        "webapp/src/main/webapp/WEB-INF/view/scripts/jquery/autocomplete/OpenmrsAutoComplete.js",
+        "webapp/src/main/webapp/WEB-INF/view/scripts/jquery/autocomplete/jquery.ui.autocomplete.autoSelect.js",
+        "webapp/src/main/webapp/WEB-INF/view/scripts/jquery/dataTables/js/jquery.dataTables.filteringDelay.js",
+        "webapp/src/main/webapp/WEB-INF/view/scripts/jquery/dataTables/js/jquery.dataTables.min.js",
+        "webapp/src/main/webapp/WEB-INF/view/scripts/jquery/highlight/jquery.highlight-3.js",
+        "webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jqModal/jqModal.js",
+        "webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/jquery.tree.min.js",
+        "webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/plugins/jquery.tree.checkbox.js",
+        "webapp/src/main/webapp/WEB-INF/view/scripts/jquery/jsTree/plugins/jquery.tree.themeroller.js",
+        "webapp/src/main/webapp/error.html",
+        "webapp/src/main/webapp/index.htm"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "webapp",
+      "uses": []
+    },
+    {
+      "about": [
+        "message",
+        "garbage",
+        "migrate",
+        "patient",
+        "cal"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/hl7/HL7Constants.java",
+        "api/src/main/java/org/openmrs/hl7/HL7InArchive.java",
+        "api/src/main/java/org/openmrs/hl7/HL7InError.java",
+        "api/src/main/java/org/openmrs/hl7/HL7InQueue.java",
+        "api/src/main/java/org/openmrs/hl7/HL7InQueueProcessor.java",
+        "api/src/main/java/org/openmrs/hl7/HL7QueueItem.java",
+        "api/src/main/java/org/openmrs/hl7/HL7Service.java",
+        "api/src/main/java/org/openmrs/hl7/HL7Source.java",
+        "api/src/main/java/org/openmrs/hl7/HL7Util.java",
+        "api/src/main/java/org/openmrs/hl7/Hl7InArchivesMigrateThread.java",
+        "api/src/main/java/org/openmrs/hl7/db/HL7DAO.java",
+        "api/src/main/java/org/openmrs/hl7/db/hibernate/HibernateHL7DAO.java",
+        "api/src/main/java/org/openmrs/hl7/db/package.html",
+        "api/src/main/java/org/openmrs/hl7/handler/ADTA28Handler.java",
+        "api/src/main/java/org/openmrs/hl7/handler/ORUR01Handler.java",
+        "api/src/main/java/org/openmrs/hl7/handler/ProposingConceptException.java",
+        "api/src/main/java/org/openmrs/hl7/impl/HL7ServiceImpl.java",
+        "api/src/main/java/org/openmrs/hl7/package.html"
+      ],
+      "flat": false,
+      "inside": 0.3499999940395355,
+      "path": "api/src/main/java/org/openmrs/hl7",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 36
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 25
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/validator"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/obs"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "database",
+        "log",
+        "change",
+        "liquibase",
+        "logger"
+      ],
+      "across": [
+        "api/src/main/java/liquibase",
+        "liquibase"
+      ],
+      "files": [
+        "api/src/main/java/liquibase/ext/change/core/InsertWithUuidDataChange.java",
+        "api/src/main/java/liquibase/ext/datatype/core/MySQLBooleanType.java",
+        "api/src/main/java/liquibase/ext/datatype/core/PostgreSQLBlobType.java",
+        "api/src/main/java/liquibase/ext/datatype/core/PostgreSQLUuidType.java",
+        "api/src/main/java/liquibase/ext/logging/slf4j/Slf4JLogService.java",
+        "api/src/main/java/liquibase/ext/logging/slf4j/Slf4JLogger.java",
+        "api/src/main/java/liquibase/ext/sqlgenerator/core/ModifyColumnChange.java",
+        "api/src/main/java/liquibase/ext/sqlgenerator/core/ModifyColumnGenerator.java",
+        "api/src/main/java/liquibase/ext/sqlgenerator/core/ModifyColumnStatement.java",
+        "liquibase/scripts/create_liquibase_snapshots.sh",
+        "liquibase/scripts/create_openmrs_database.sql",
+        "liquibase/scripts/drop_openmrs_schema.sql",
+        "liquibase/scripts/fix_liquibase_snapshots.sh",
+        "liquibase/src/main/java/org/openmrs/liquibase/AbstractSnapshotTuner.java",
+        "liquibase/src/main/java/org/openmrs/liquibase/CoreDataTuner.java",
+        "liquibase/src/main/java/org/openmrs/liquibase/Main.java",
+        "liquibase/src/main/java/org/openmrs/liquibase/SchemaOnlyTuner.java"
+      ],
+      "flat": false,
+      "inside": 0.8299999833106995,
+      "path": "api/src/main/java/liquibase",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "recipient",
+        "message",
+        "sender",
+        "user",
+        "subject"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/notification/Alert.java",
+        "api/src/main/java/org/openmrs/notification/AlertRecipient.java",
+        "api/src/main/java/org/openmrs/notification/AlertService.java",
+        "api/src/main/java/org/openmrs/notification/Message.java",
+        "api/src/main/java/org/openmrs/notification/MessageException.java",
+        "api/src/main/java/org/openmrs/notification/MessagePreparator.java",
+        "api/src/main/java/org/openmrs/notification/MessageSender.java",
+        "api/src/main/java/org/openmrs/notification/MessageService.java",
+        "api/src/main/java/org/openmrs/notification/NotificationConstants.java",
+        "api/src/main/java/org/openmrs/notification/Template.java",
+        "api/src/main/java/org/openmrs/notification/db/AlertDAO.java",
+        "api/src/main/java/org/openmrs/notification/db/hibernate/HibernateAlertDAO.java",
+        "api/src/main/java/org/openmrs/notification/impl/AlertServiceImpl.java",
+        "api/src/main/java/org/openmrs/notification/impl/MessageServiceImpl.java",
+        "api/src/main/java/org/openmrs/notification/mail/MailMessageSender.java",
+        "api/src/main/java/org/openmrs/notification/mail/velocity/VelocityMessagePreparator.java"
+      ],
+      "flat": false,
+      "inside": 0.38999998569488525,
+      "path": "api/src/main/java/org/openmrs/notification",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 15
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 5
+        }
+      ]
+    },
+    {
+      "about": [
+        "runtime",
+        "profile",
+        "authorized",
+        "logging",
+        "clazz"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/annotation/AddOnStartup.java",
+        "api/src/main/java/org/openmrs/annotation/AllowDirectAccess.java",
+        "api/src/main/java/org/openmrs/annotation/AllowEmptyStrings.java",
+        "api/src/main/java/org/openmrs/annotation/AllowLeadingOrTrailingWhitespace.java",
+        "api/src/main/java/org/openmrs/annotation/Authorized.java",
+        "api/src/main/java/org/openmrs/annotation/AuthorizedAnnotationAttributes.java",
+        "api/src/main/java/org/openmrs/annotation/DisableHandlers.java",
+        "api/src/main/java/org/openmrs/annotation/Handler.java",
+        "api/src/main/java/org/openmrs/annotation/HasAddOnStartupPrivileges.java",
+        "api/src/main/java/org/openmrs/annotation/Independent.java",
+        "api/src/main/java/org/openmrs/annotation/Logging.java",
+        "api/src/main/java/org/openmrs/annotation/OpenmrsProfile.java",
+        "api/src/main/java/org/openmrs/annotation/OpenmrsProfileExcludeFilter.java",
+        "api/src/main/java/org/openmrs/annotation/OpenmrsProfileIncludeFilter.java",
+        "api/src/main/java/org/openmrs/annotation/package.html"
+      ],
+      "flat": false,
+      "inside": 0.03999999910593033,
+      "path": "api/src/main/java/org/openmrs/annotation",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/module"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/aop"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "throwable",
+        "aop",
+        "authorization",
+        "retire",
+        "authenticated"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/aop/AOPConfig.java",
+        "api/src/main/java/org/openmrs/aop/AuthorizationAdvice.java",
+        "api/src/main/java/org/openmrs/aop/LoggingAdvice.java",
+        "api/src/main/java/org/openmrs/aop/OpenmrsServiceEventAdvice.java",
+        "api/src/main/java/org/openmrs/aop/ProxyFactoryBeanObjectTypePostProcessor.java",
+        "api/src/main/java/org/openmrs/aop/RequiredDataAdvice.java",
+        "api/src/main/java/org/openmrs/aop/event/PurgeServiceEvent.java",
+        "api/src/main/java/org/openmrs/aop/event/RetireServiceEvent.java",
+        "api/src/main/java/org/openmrs/aop/event/SaveServiceEvent.java",
+        "api/src/main/java/org/openmrs/aop/event/UnretireServiceEvent.java",
+        "api/src/main/java/org/openmrs/aop/event/UnvoidServiceEvent.java",
+        "api/src/main/java/org/openmrs/aop/event/VoidServiceEvent.java",
+        "api/src/main/java/org/openmrs/aop/package.html"
+      ],
+      "flat": false,
+      "inside": 0.10999999940395355,
+      "path": "api/src/main/java/org/openmrs/aop",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/event"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/annotation"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/validator"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/security"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "visit",
+        "patient",
+        "location",
+        "encounter",
+        "accession"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/parameter/ConceptSearchCriteria.java",
+        "api/src/main/java/org/openmrs/parameter/ConceptSearchCriteriaBuilder.java",
+        "api/src/main/java/org/openmrs/parameter/EncounterSearchCriteria.java",
+        "api/src/main/java/org/openmrs/parameter/EncounterSearchCriteriaBuilder.java",
+        "api/src/main/java/org/openmrs/parameter/LocationSearchCriteria.java",
+        "api/src/main/java/org/openmrs/parameter/MedicationDispenseCriteria.java",
+        "api/src/main/java/org/openmrs/parameter/MedicationDispenseCriteriaBuilder.java",
+        "api/src/main/java/org/openmrs/parameter/ObsSearchCriteria.java",
+        "api/src/main/java/org/openmrs/parameter/ObsSearchCriteriaBuilder.java",
+        "api/src/main/java/org/openmrs/parameter/OrderSearchCriteria.java",
+        "api/src/main/java/org/openmrs/parameter/OrderSearchCriteriaBuilder.java",
+        "api/src/main/java/org/openmrs/parameter/VisitSearchCriteria.java",
+        "api/src/main/java/org/openmrs/parameter/VisitSearchCriteriaBuilder.java"
+      ],
+      "flat": false,
+      "inside": 0.05999999865889549,
+      "path": "api/src/main/java/org/openmrs/parameter",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 48
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "job",
+        "github",
+        "branch",
+        "checkout",
+        "permission"
+      ],
+      "across": [],
+      "files": [
+        ".github/dependabot.yml",
+        ".github/workflows/backfill-image-variants.yaml",
+        ".github/workflows/build-2.x.yaml",
+        ".github/workflows/build.yaml",
+        ".github/workflows/claude-pr-review.yml",
+        ".github/workflows/codeql-analysis.yml",
+        ".github/workflows/dependency-check.yml",
+        ".github/workflows/release.yaml",
+        ".github/workflows/scorecard.yml",
+        ".github/workflows/stale.yml",
+        ".github/workflows/tx-pull.yml",
+        ".github/workflows/tx-push.yml"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": ".github",
+      "uses": []
+    },
+    {
+      "about": [
+        "storage",
+        "filename",
+        "mime",
+        "logger",
+        "stream"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/obs/ComplexData.java",
+        "api/src/main/java/org/openmrs/obs/ComplexObsHandler.java",
+        "api/src/main/java/org/openmrs/obs/SerializableComplexObsHandler.java",
+        "api/src/main/java/org/openmrs/obs/handler/AbstractHandler.java",
+        "api/src/main/java/org/openmrs/obs/handler/BinaryDataHandler.java",
+        "api/src/main/java/org/openmrs/obs/handler/BinaryStreamHandler.java",
+        "api/src/main/java/org/openmrs/obs/handler/ImageHandler.java",
+        "api/src/main/java/org/openmrs/obs/handler/MediaHandler.java",
+        "api/src/main/java/org/openmrs/obs/handler/TextHandler.java"
+      ],
+      "flat": false,
+      "inside": 0.28999999165534973,
+      "path": "api/src/main/java/org/openmrs/obs",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 15
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "port",
+        "omr",
+        "image",
+        "password",
+        "webapp"
+      ],
+      "across": [],
+      "files": [
+        "docker-compose.es.yml",
+        "docker-compose.grafana.yml",
+        "docker-compose.override.yml",
+        "docker-compose.yml",
+        "startup-dev.sh",
+        "startup-init.sh",
+        "startup.sh",
+        "wait-for-it.sh"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "",
+      "uses": []
+    },
+    {
+      "about": [
+        "message",
+        "mutable",
+        "resolvable",
+        "cached",
+        "stream"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/messagesource/MessageSourceService.java",
+        "api/src/main/java/org/openmrs/messagesource/MutableMessageSource.java",
+        "api/src/main/java/org/openmrs/messagesource/PresentationMessage.java",
+        "api/src/main/java/org/openmrs/messagesource/PresentationMessageMap.java",
+        "api/src/main/java/org/openmrs/messagesource/impl/CachedMessageSource.java",
+        "api/src/main/java/org/openmrs/messagesource/impl/DefaultMessageSourceServiceImpl.java",
+        "api/src/main/java/org/openmrs/messagesource/impl/MessageSourceServiceImpl.java",
+        "api/src/main/java/org/openmrs/messagesource/impl/MutableResourceBundleMessageSource.java"
+      ],
+      "flat": false,
+      "inside": 0.4399999976158142,
+      "path": "api/src/main/java/org/openmrs/messagesource",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/module"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "test",
+        "module",
+        "aop",
+        "activator",
+        "cache"
+      ],
+      "across": [],
+      "files": [
+        "test-suite/module/api/src/main/java/org/openmrs/module/testmodule/TestModuleActivator.java",
+        "test-suite/module/api/src/main/java/org/openmrs/module/testmodule/api/TestModuleAOPService.java",
+        "test-suite/module/api/src/main/java/org/openmrs/module/testmodule/api/TestModuleService.java",
+        "test-suite/module/api/src/main/java/org/openmrs/module/testmodule/api/TestModuleServiceNoInterface.java",
+        "test-suite/module/api/src/main/java/org/openmrs/module/testmodule/api/impl/TestModuleAOPServiceImpl.java",
+        "test-suite/module/api/src/main/java/org/openmrs/module/testmodule/api/impl/TestModuleServiceImpl.java",
+        "test-suite/module/api/src/main/resources/cache-api.yaml",
+        "test-suite/module/omod/src/main/java/org/openmrs/module/web/controller/TestModuleController.java"
+      ],
+      "flat": false,
+      "inside": 0.33000001311302185,
+      "path": "test-suite",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/module"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "serialization",
+        "module",
+        "bean",
+        "clazz",
+        "assignable"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/serialization/HibernateProxyModule.java",
+        "api/src/main/java/org/openmrs/serialization/JacksonConfig.java",
+        "api/src/main/java/org/openmrs/serialization/JacksonSerializer.java",
+        "api/src/main/java/org/openmrs/serialization/OpenmrsSerializer.java",
+        "api/src/main/java/org/openmrs/serialization/SerializationException.java",
+        "api/src/main/java/org/openmrs/serialization/SimpleXStreamSerializer.java",
+        "api/src/main/java/org/openmrs/serialization/UuidReferenceModule.java"
+      ],
+      "flat": false,
+      "inside": 0.1899999976158142,
+      "path": "api/src/main/java/org/openmrs/serialization",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "country",
+        "address",
+        "administration",
+        "serialization",
+        "logger"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/layout/LayoutSupport.java",
+        "api/src/main/java/org/openmrs/layout/LayoutTemplate.java",
+        "api/src/main/java/org/openmrs/layout/address/AddressSupport.java",
+        "api/src/main/java/org/openmrs/layout/address/AddressTemplate.java",
+        "api/src/main/java/org/openmrs/layout/name/NameSupport.java",
+        "api/src/main/java/org/openmrs/layout/name/NameTemplate.java"
+      ],
+      "flat": false,
+      "inside": 0.38999998569488525,
+      "path": "api/src/main/java/org/openmrs/layout",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/serialization"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "change",
+        "snapshot",
+        "update",
+        "log",
+        "file"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/liquibase/ChangeLogDetective.java",
+        "api/src/main/java/org/openmrs/liquibase/ChangeLogVersionFinder.java",
+        "api/src/main/java/org/openmrs/liquibase/ChangeLogVersions.java",
+        "api/src/main/java/org/openmrs/liquibase/ChangeSetExecutorCallback.java",
+        "api/src/main/java/org/openmrs/liquibase/LiquibaseProvider.java",
+        "api/src/main/java/org/openmrs/liquibase/OpenmrsClassLoaderResourceAccessor.java"
+      ],
+      "flat": false,
+      "inside": 0.14000000059604645,
+      "path": "api/src/main/java/org/openmrs/liquibase",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/module"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "log",
+        "logger",
+        "category",
+        "appender",
+        "memory"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/logging/LoggingConfigurationGlobalPropertyListener.java",
+        "api/src/main/java/org/openmrs/logging/MemoryAppender.java",
+        "api/src/main/java/org/openmrs/logging/OpenmrsConfigurationFactory.java",
+        "api/src/main/java/org/openmrs/logging/OpenmrsLoggingUtil.java",
+        "api/src/main/java/org/openmrs/logging/OpenmrsPropertyLookup.java"
+      ],
+      "flat": false,
+      "inside": 0.07000000029802322,
+      "path": "api/src/main/java/org/openmrs/logging",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 15
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "undecorated",
+        "hyphenated",
+        "unallowed",
+        "verhoeff",
+        "luhn"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/patient/IdentifierValidator.java",
+        "api/src/main/java/org/openmrs/patient/UnallowedIdentifierException.java",
+        "api/src/main/java/org/openmrs/patient/impl/BaseHyphenatedIdentifierValidator.java",
+        "api/src/main/java/org/openmrs/patient/impl/LuhnIdentifierValidator.java",
+        "api/src/main/java/org/openmrs/patient/impl/VerhoeffIdentifierValidator.java"
+      ],
+      "flat": false,
+      "inside": 0.3700000047683716,
+      "path": "api/src/main/java/org/openmrs/patient",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/api"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "owner",
+        "greatest",
+        "classname",
+        "descriptor"
+      ],
+      "across": [],
+      "files": [
+        "api/src/main/java/org/openmrs/attribute/Attribute.java",
+        "api/src/main/java/org/openmrs/attribute/AttributeType.java",
+        "api/src/main/java/org/openmrs/attribute/BaseAttribute.java",
+        "api/src/main/java/org/openmrs/attribute/BaseAttributeType.java"
+      ],
+      "flat": false,
+      "inside": 0.05999999865889549,
+      "path": "api/src/main/java/org/openmrs/attribute",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/customdatatype"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "api/src/main/java/org/openmrs"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "api/src/main/java/org/openmrs/util"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "loki",
+        "json",
+        "http",
+        "api",
+        "path"
+      ],
+      "across": [],
+      "files": [
+        "monitoring/grafana-dashboards.yaml",
+        "monitoring/grafana-datasources.yaml",
+        "monitoring/loki-config.yaml"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "monitoring",
+      "uses": []
+    }
+  ],
+  "files": 1008,
+  "layers": [
+    {
+      "apart": [
+        ".github",
+        "liquibase",
+        "monitoring",
+        "webapp"
+      ],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "module",
+              "test",
+              "api"
+            ],
+            "altitude": 20,
+            "files": 8,
+            "inside": 0.33000001311302185,
+            "path": "test-suite"
+          },
+          {
+            "about": [
+              "servlet",
+              "http",
+              "request"
+            ],
+            "altitude": 18,
+            "files": 56,
+            "inside": 0.3100000023841858,
+            "path": "web"
+          }
+        ],
+        [
+          {
+            "about": [
+              "concept",
+              "order",
+              "patient"
+            ],
+            "altitude": 30,
+            "files": 894,
+            "inside": 0.949999988079071,
+            "path": "api"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "api/src/main/java/org/openmrs/collection"
+      ],
+      "path": "api/src/main/java/org/openmrs",
+      "rows": [
+        [
+          {
+            "about": [
+              "appender",
+              "logging",
+              "logger"
+            ],
+            "altitude": 14,
+            "files": 5,
+            "inside": 0.07000000029802322,
+            "path": "api/src/main/java/org/openmrs/logging"
+          },
+          {
+            "about": [
+              "less",
+              "datasource"
+            ],
+            "altitude": 24,
+            "files": 41,
+            "inside": 0.9100000262260437,
+            "path": "api/src/main/java/org/openmrs/logic"
+          }
+        ],
+        [
+          {
+            "about": [
+              "patient",
+              "pit"
+            ],
+            "altitude": 15,
+            "files": 1,
+            "inside": 0.0,
+            "path": "api/src/main/java/org/openmrs/comparator"
+          }
+        ],
+        [
+          {
+            "about": [
+              "uhn",
+              "oru",
+              "ca"
+            ],
+            "altitude": 28,
+            "files": 18,
+            "inside": 0.3499999940395355,
+            "path": "api/src/main/java/org/openmrs/hl7"
+          }
+        ],
+        [
+          {
+            "about": [
+              "io",
+              "image",
+              "storage"
+            ],
+            "altitude": 12,
+            "files": 9,
+            "inside": 0.28999999165534973,
+            "path": "api/src/main/java/org/openmrs/obs"
+          }
+        ],
+        [
+          {
+            "about": [
+              "authentication",
+              "authorization",
+              "password"
+            ],
+            "altitude": 25,
+            "files": 20,
+            "inside": 0.3700000047683716,
+            "path": "api/src/main/java/org/openmrs/security"
+          }
+        ],
+        [
+          {
+            "about": [
+              "assignable",
+              "allergen",
+              "birthdate"
+            ],
+            "altitude": 22,
+            "files": 62,
+            "inside": 0.23999999463558197,
+            "path": "api/src/main/java/org/openmrs/validator"
+          }
+        ],
+        [
+          {
+            "about": [
+              "address",
+              "tokenized",
+              "xml"
+            ],
+            "altitude": 19,
+            "files": 6,
+            "inside": 0.38999998569488525,
+            "path": "api/src/main/java/org/openmrs/layout"
+          }
+        ],
+        [
+          {
+            "about": [
+              "order",
+              "drug",
+              "dose"
+            ],
+            "altitude": 58,
+            "files": 2,
+            "inside": 0.0,
+            "path": "api/src/main/java/org/openmrs/order"
+          }
+        ],
+        [
+          {
+            "about": [
+              "java",
+              "retention",
+              "profile"
+            ],
+            "altitude": 19,
+            "files": 15,
+            "inside": 0.03999999910593033,
+            "path": "api/src/main/java/org/openmrs/annotation"
+          }
+        ],
+        [
+          {
+            "about": [
+              "module",
+              "url",
+              "activator"
+            ],
+            "altitude": 24,
+            "files": 19,
+            "inside": 0.3199999928474426,
+            "path": "api/src/main/java/org/openmrs/module"
+          }
+        ],
+        [
+          {
+            "about": [
+              "change",
+              "liquibase",
+              "snapshot"
+            ],
+            "altitude": 22,
+            "files": 6,
+            "inside": 0.14000000059604645,
+            "path": "api/src/main/java/org/openmrs/liquibase"
+          }
+        ],
+        [
+          {
+            "about": [
+              "message",
+              "messagesource",
+              "mutable"
+            ],
+            "altitude": 28,
+            "files": 8,
+            "inside": 0.4399999976158142,
+            "path": "api/src/main/java/org/openmrs/messagesource"
+          }
+        ],
+        [
+          {
+            "about": [
+              "alert",
+              "recipient",
+              "user"
+            ],
+            "altitude": 35,
+            "files": 16,
+            "inside": 0.38999998569488525,
+            "path": "api/src/main/java/org/openmrs/notification"
+          }
+        ],
+        [
+          {
+            "about": [
+              "classname",
+              "owner",
+              "customizable"
+            ],
+            "altitude": 16,
+            "files": 4,
+            "inside": 0.05999999865889549,
+            "path": "api/src/main/java/org/openmrs/attribute"
+          }
+        ],
+        [
+          {
+            "about": [
+              "moved",
+              "person",
+              "death"
+            ],
+            "altitude": 53,
+            "files": 2,
+            "inside": 0.07000000029802322,
+            "path": "api/src/main/java/org/openmrs/person"
+          }
+        ],
+        [
+          {
+            "about": [
+              "job",
+              "recurring",
+              "runr"
+            ],
+            "altitude": 28,
+            "files": 38,
+            "inside": 0.5600000023841858,
+            "path": "api/src/main/java/org/openmrs/scheduler"
+          }
+        ],
+        [
+          {
+            "about": [
+              "undecorated",
+              "unallowed",
+              "verhoeff"
+            ],
+            "altitude": 16,
+            "files": 5,
+            "inside": 0.3700000047683716,
+            "path": "api/src/main/java/org/openmrs/patient"
+          }
+        ],
+        [
+          {
+            "about": [
+              "customdatatype",
+              "descriptor",
+              "clob"
+            ],
+            "altitude": 11,
+            "files": 25,
+            "inside": 0.30000001192092896,
+            "path": "api/src/main/java/org/openmrs/customdatatype"
+          }
+        ],
+        [
+          {
+            "about": [
+              "outbox",
+              "broker",
+              "transaction"
+            ],
+            "altitude": 26,
+            "files": 30,
+            "inside": 0.6100000143051147,
+            "path": "api/src/main/java/org/openmrs/event"
+          }
+        ],
+        [
+          {
+            "about": [
+              "editor",
+              "concept",
+              "propertyeditor"
+            ],
+            "altitude": 31,
+            "files": 38,
+            "inside": 0.17000000178813934,
+            "path": "api/src/main/java/org/openmrs/propertyeditor"
+          }
+        ],
+        [
+          {
+            "about": [
+              "form",
+              "diagnosis",
+              "locked"
+            ],
+            "altitude": 34,
+            "files": 266,
+            "inside": 0.3199999928474426,
+            "path": "api/src/main/java/org/openmrs/api"
+          }
+        ],
+        [
+          {
+            "about": [
+              "aop",
+              "pjp",
+              "advisor"
+            ],
+            "altitude": 19,
+            "files": 13,
+            "inside": 0.10999999940395355,
+            "path": "api/src/main/java/org/openmrs/aop"
+          },
+          {
+            "about": [
+              "visit",
+              "location",
+              "encounter"
+            ],
+            "altitude": 50,
+            "files": 13,
+            "inside": 0.05999999865889549,
+            "path": "api/src/main/java/org/openmrs/parameter"
+          },
+          {
+            "about": [
+              "jackson",
+              "serialization",
+              "fasterxml"
+            ],
+            "altitude": 13,
+            "files": 7,
+            "inside": 0.1899999976158142,
+            "path": "api/src/main/java/org/openmrs/serialization"
+          }
+        ],
+        [
+          {
+            "about": [
+              "connection",
+              "database",
+              "sql"
+            ],
+            "altitude": 22,
+            "files": 74,
+            "inside": 0.11999999731779099,
+            "path": "api/src/main/java/org/openmrs/util"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "api/src/main/java/org/openmrs/api",
+      "rows": [
+        [
+          {
+            "about": [
+              "storage",
+              "s3",
+              "path"
+            ],
+            "altitude": 13,
+            "files": 5,
+            "inside": 0.30000001192092896,
+            "path": "api/src/main/java/org/openmrs/api/storage"
+          }
+        ],
+        [
+          {
+            "about": [
+              "order",
+              "concept",
+              "transactional"
+            ],
+            "altitude": 38,
+            "files": 25,
+            "inside": 0.05000000074505806,
+            "path": "api/src/main/java/org/openmrs/api/impl"
+          },
+          {
+            "about": [
+              "stream",
+              "io",
+              "executor"
+            ],
+            "altitude": 11,
+            "files": 2,
+            "inside": 0.17000000178813934,
+            "path": "api/src/main/java/org/openmrs/api/stream"
+          }
+        ],
+        [
+          {
+            "about": [
+              "api",
+              "encounter",
+              "visit"
+            ],
+            "altitude": 42,
+            "files": 36,
+            "inside": 0.1599999964237213,
+            "path": "api/src/main/java/org/openmrs/api/handler"
+          }
+        ],
+        [
+          {
+            "about": [
+              "hibernate",
+              "database",
+              "persistence"
+            ],
+            "altitude": 31,
+            "files": 103,
+            "inside": 0.23999999463558197,
+            "path": "api/src/main/java/org/openmrs/api/db"
+          }
+        ],
+        [
+          {
+            "about": [
+              "authentication",
+              "user",
+              "authenticated"
+            ],
+            "altitude": 31,
+            "files": 13,
+            "inside": 0.07000000029802322,
+            "path": "api/src/main/java/org/openmrs/api/context"
+          }
+        ],
+        [
+          {
+            "about": [
+              "cache",
+              "transaction",
+              "invalidation"
+            ],
+            "altitude": 17,
+            "files": 9,
+            "inside": 0.1899999976158142,
+            "path": "api/src/main/java/org/openmrs/api/cache"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "web/src/main/java/org/openmrs/web/filter",
+      "rows": [
+        [
+          {
+            "about": [
+              "wizard",
+              "file",
+              "database"
+            ],
+            "altitude": 20,
+            "files": 5,
+            "inside": 0.10000000149011612,
+            "path": "web/src/main/java/org/openmrs/web/filter/initialization"
+          },
+          {
+            "about": [
+              "servlet",
+              "http",
+              "response"
+            ],
+            "altitude": 13,
+            "files": 2,
+            "inside": 0.20000000298023224,
+            "path": "web/src/main/java/org/openmrs/web/filter/startuperror"
+          }
+        ],
+        [
+          {
+            "about": [
+              "update",
+              "change",
+              "updater"
+            ],
+            "altitude": 22,
+            "files": 3,
+            "inside": 0.05999999865889549,
+            "path": "web/src/main/java/org/openmrs/web/filter/update"
+          }
+        ],
+        [
+          {
+            "about": [
+              "bundle",
+              "connection",
+              "filename"
+            ],
+            "altitude": 17,
+            "files": 5,
+            "inside": 0.05999999865889549,
+            "path": "web/src/main/java/org/openmrs/web/filter/util"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 4203,
+  "name": "openmrs-core",
+  "schema": "lexis.audit/1"
+}

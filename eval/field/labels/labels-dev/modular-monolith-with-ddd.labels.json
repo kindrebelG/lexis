@@ -1,0 +1,62 @@
+[
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "Separate bounded contexts map different models and schemas on purpose (Administration has _decision, src/Modules/Administration/Infrastructure/Domain/MeetingGroupProposals/MeetingGroupProposalEntityTypeConfiguration.cs:8 onward)."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "Each module's Autofac module registers its own context type (src/Modules/Payments/Infrastructure/Configuration/Authentication/AuthenticationModule.cs:6), intended wiring."
+ },
+ {
+  "id": 8,
+  "label": "true-useful",
+  "note": "Near-copy decorators exist (more than the two cited: one per module), and the BuildingBlocks one (src/BuildingBlocks/Infrastructure/DomainEventsDispatching/UnitOfWorkCommandHandlerDecorator.cs:5) is registered nowhere."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "Administration records a user's decision via IUserContext while Meetings applies the outcome without one (src/Modules/Administration/Application/MeetingGroupProposals/AcceptMeetingGroupProposal/AcceptMeetingGroupProposalCommandHandler.cs:7), an intended per-context difference."
+ },
+ {
+  "id": 10,
+  "label": "true-useful",
+  "note": "Five byte-for-byte equivalent plumbing DTOs (src/Modules/*/Infrastructure/Configuration/Processing/Inbox/InboxMessageDto.cs:3) with identical types could live in BuildingBlocks."
+ },
+ {
+  "id": 11,
+  "label": "true-useful",
+  "note": "Five identical outbox DTOs with identical types (src/Modules/*/Infrastructure/Configuration/Processing/Outbox/OutboxMessageDto.cs:3) are shared plumbing copied per module."
+ },
+ {
+  "id": 12,
+  "label": "true-idle",
+  "note": "Same-shaped repositories over each context's own Member and DbContext (src/Modules/Meetings/Infrastructure/Domain/Members/MemberRepository.cs:6), ordinary per-module persistence."
+ },
+ {
+  "id": 13,
+  "label": "true-idle",
+  "note": "The DTOs differ because only Administration's view and query expose decision fields (src/Modules/Meetings/Application/MeetingGroupProposals/GetMeetingGroupProposal/MeetingGroupProposalDto.cs:3), by design."
+ },
+ {
+  "id": 16,
+  "label": "true-useful",
+  "note": "Two identical SystemClock implementations sit in domain layers (src/Modules/Meetings/Domain/SharedKernel/SystemClock.cs:3 and Payments/Domain/SeedWork) and would belong in BuildingBlocks."
+ },
+ {
+  "id": 21,
+  "label": "true-idle",
+  "note": "A tiny per-context notification class differing only by a [JsonConstructor] attribute (src/Modules/Administration/Application/MeetingGroupProposals/AcceptMeetingGroupProposal/MeetingGroupProposalAcceptedNotification.cs:7)."
+ },
+ {
+  "id": 26,
+  "label": "true-idle",
+  "note": "Each bounded context owns its domain event over its own id type (src/Modules/Meetings/Domain/MeetingGroupProposals/Events/MeetingGroupProposalAcceptedDomainEvent.cs:5), intended and tiny."
+ },
+ {
+  "id": 31,
+  "label": "true-useful",
+  "note": "The five modules repeat dozens of Configuration/Processing, Quartz and EventsBus files (e.g. */Infrastructure/Configuration/AllConstructorFinder.cs:1), many identical apart from module name."
+ }
+]

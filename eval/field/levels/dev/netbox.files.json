@@ -1,0 +1,82 @@
+[
+ {
+  "id": 0,
+  "path": "netbox/core/filtersets.py"
+ },
+ {
+  "id": 1,
+  "path": "netbox/netbox/forms/filtersets.py"
+ },
+ {
+  "id": 2,
+  "path": "netbox/utilities/forms/fields/choices.py"
+ },
+ {
+  "id": 3,
+  "path": "netbox/tenancy/graphql/filters.py"
+ },
+ {
+  "id": 4,
+  "path": "netbox/extras/templatetags/custom_links.py"
+ },
+ {
+  "id": 5,
+  "path": "netbox/netbox/cli.py"
+ },
+ {
+  "id": 6,
+  "path": "netbox/core/models/jobs.py"
+ },
+ {
+  "id": 7,
+  "path": "netbox/utilities/jinja2.py"
+ },
+ {
+  "id": 8,
+  "path": "netbox/core/models/files.py"
+ },
+ {
+  "id": 9,
+  "path": "netbox/dcim/forms/common.py"
+ },
+ {
+  "id": 10,
+  "path": "netbox/netbox/ui/panels.py"
+ },
+ {
+  "id": 11,
+  "path": "netbox/utilities/views.py"
+ },
+ {
+  "id": 12,
+  "path": "netbox/users/graphql/types.py"
+ },
+ {
+  "id": 13,
+  "path": "netbox/utilities/forms/widgets/modifiers.py"
+ },
+ {
+  "id": 14,
+  "path": "netbox/extras/events.py"
+ },
+ {
+  "id": 15,
+  "path": "netbox/utilities/templatetags/plugins.py"
+ },
+ {
+  "id": 16,
+  "path": "netbox/dcim/api/serializers_/mixins.py"
+ },
+ {
+  "id": 17,
+  "path": "netbox/utilities/querysets.py"
+ },
+ {
+  "id": 18,
+  "path": "netbox/vpn/models/l2vpn.py"
+ },
+ {
+  "id": 19,
+  "path": "netbox/netbox/navigation/__init__.py"
+ }
+]

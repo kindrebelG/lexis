@@ -1,0 +1,802 @@
+{
+"dokploy-a-0": [
+"reversed",
+true
+],
+"dokploy-a-1": [
+"reversed",
+false
+],
+"dokploy-a-2": [
+"tangle",
+false
+],
+"dokploy-a-3": [
+"tangle",
+false
+],
+"dokploy-a-4": [
+"leak",
+false
+],
+"dokploy-a-5": [
+"leak",
+false
+],
+"dokploy-a-6": [
+"copied-type",
+false
+],
+"dokploy-a-7": [
+"copied-type",
+true
+],
+"dokploy-a-8": [
+"copied-directory",
+true
+],
+"dokploy-a-9": [
+"copied-directory",
+true
+],
+"dokploy-b-0": [
+"reversed",
+true
+],
+"dokploy-b-1": [
+"reversed",
+false
+],
+"dokploy-b-2": [
+"tangle",
+false
+],
+"dokploy-b-3": [
+"tangle",
+false
+],
+"dokploy-b-4": [
+"leak",
+false
+],
+"dokploy-b-5": [
+"leak",
+false
+],
+"dokploy-b-6": [
+"copied-type",
+false
+],
+"dokploy-b-7": [
+"copied-type",
+false
+],
+"dokploy-b-8": [
+"copied-directory",
+false
+],
+"dokploy-b-9": [
+"copied-directory",
+false
+],
+"pangolin-a-0": [
+"reversed",
+true
+],
+"pangolin-a-1": [
+"reversed",
+false
+],
+"pangolin-a-2": [
+"tangle",
+false
+],
+"pangolin-a-3": [
+"tangle",
+false
+],
+"pangolin-a-4": [
+"leak",
+true
+],
+"pangolin-a-5": [
+"leak",
+false
+],
+"pangolin-a-6": [
+"copied-type",
+false
+],
+"pangolin-a-7": [
+"copied-type",
+false
+],
+"pangolin-a-8": [
+"copied-directory",
+true
+],
+"pangolin-a-9": [
+"copied-directory",
+true
+],
+"pangolin-b-0": [
+"reversed",
+false
+],
+"pangolin-b-1": [
+"reversed",
+false
+],
+"pangolin-b-2": [
+"tangle",
+true
+],
+"pangolin-b-3": [
+"tangle",
+true
+],
+"pangolin-b-4": [
+"leak",
+false
+],
+"pangolin-b-5": [
+"leak",
+false
+],
+"pangolin-b-6": [
+"copied-type",
+false
+],
+"pangolin-b-7": [
+"copied-type",
+false
+],
+"pangolin-b-8": [
+"copied-directory",
+true
+],
+"pangolin-b-9": [
+"copied-directory",
+false
+],
+"OpenWA-a-0": [
+"reversed",
+true
+],
+"OpenWA-a-1": [
+"reversed",
+false
+],
+"OpenWA-a-2": [
+"tangle",
+true
+],
+"OpenWA-a-3": [
+"tangle",
+true
+],
+"OpenWA-a-4": [
+"leak",
+false
+],
+"OpenWA-a-5": [
+"leak",
+false
+],
+"OpenWA-a-6": [
+"copied-type",
+false
+],
+"OpenWA-a-7": [
+"copied-type",
+false
+],
+"OpenWA-a-8": [
+"copied-directory",
+true
+],
+"OpenWA-a-9": [
+"copied-directory",
+true
+],
+"OpenWA-b-0": [
+"reversed",
+true
+],
+"OpenWA-b-1": [
+"reversed",
+true
+],
+"OpenWA-b-2": [
+"tangle",
+false
+],
+"OpenWA-b-3": [
+"tangle",
+true
+],
+"OpenWA-b-4": [
+"leak",
+false
+],
+"OpenWA-b-5": [
+"leak",
+false
+],
+"OpenWA-b-6": [
+"copied-type",
+false
+],
+"OpenWA-b-7": [
+"copied-type",
+false
+],
+"OpenWA-b-8": [
+"copied-directory",
+true
+],
+"OpenWA-b-9": [
+"copied-directory",
+false
+],
+"nanobot-a-0": [
+"reversed",
+true
+],
+"nanobot-a-1": [
+"reversed",
+true
+],
+"nanobot-a-2": [
+"tangle",
+false
+],
+"nanobot-a-3": [
+"tangle",
+true
+],
+"nanobot-a-4": [
+"leak",
+false
+],
+"nanobot-a-5": [
+"leak",
+false
+],
+"nanobot-a-6": [
+"copied-type",
+false
+],
+"nanobot-a-7": [
+"copied-type",
+false
+],
+"nanobot-a-8": [
+"copied-directory",
+true
+],
+"nanobot-a-9": [
+"copied-directory",
+true
+],
+"nanobot-b-0": [
+"reversed",
+true
+],
+"nanobot-b-1": [
+"reversed",
+false
+],
+"nanobot-b-2": [
+"tangle",
+true
+],
+"nanobot-b-3": [
+"tangle",
+false
+],
+"nanobot-b-4": [
+"leak",
+false
+],
+"nanobot-b-5": [
+"leak",
+false
+],
+"nanobot-b-6": [
+"copied-type",
+false
+],
+"nanobot-b-7": [
+"copied-type",
+false
+],
+"nanobot-b-8": [
+"copied-directory",
+true
+],
+"nanobot-b-9": [
+"copied-directory",
+false
+],
+"QuantDinger-a-0": [
+"reversed",
+true
+],
+"QuantDinger-a-1": [
+"reversed",
+false
+],
+"QuantDinger-a-2": [
+"tangle",
+true
+],
+"QuantDinger-a-3": [
+"tangle",
+false
+],
+"QuantDinger-a-4": [
+"leak",
+false
+],
+"QuantDinger-a-5": [
+"leak",
+false
+],
+"QuantDinger-a-6": [
+"copied-type",
+false
+],
+"QuantDinger-a-7": [
+"copied-type",
+false
+],
+"QuantDinger-a-8": [
+"copied-directory",
+true
+],
+"QuantDinger-a-9": [
+"copied-directory",
+false
+],
+"QuantDinger-b-0": [
+"reversed",
+true
+],
+"QuantDinger-b-1": [
+"reversed",
+false
+],
+"QuantDinger-b-2": [
+"tangle",
+false
+],
+"QuantDinger-b-3": [
+"tangle",
+false
+],
+"QuantDinger-b-4": [
+"leak",
+false
+],
+"QuantDinger-b-5": [
+"leak",
+false
+],
+"QuantDinger-b-6": [
+"copied-type",
+false
+],
+"QuantDinger-b-7": [
+"copied-type",
+false
+],
+"QuantDinger-b-8": [
+"copied-directory",
+true
+],
+"QuantDinger-b-9": [
+"copied-directory",
+false
+],
+"PraisonAI-a-0": [
+"reversed",
+false
+],
+"PraisonAI-a-1": [
+"reversed",
+true
+],
+"PraisonAI-a-2": [
+"tangle",
+false
+],
+"PraisonAI-a-3": [
+"tangle",
+false
+],
+"PraisonAI-a-4": [
+"leak",
+false
+],
+"PraisonAI-a-5": [
+"leak",
+false
+],
+"PraisonAI-a-6": [
+"copied-type",
+false
+],
+"PraisonAI-a-7": [
+"copied-type",
+false
+],
+"PraisonAI-a-8": [
+"copied-directory",
+true
+],
+"PraisonAI-a-9": [
+"copied-directory",
+true
+],
+"PraisonAI-b-0": [
+"reversed",
+false
+],
+"PraisonAI-b-1": [
+"reversed",
+false
+],
+"PraisonAI-b-2": [
+"tangle",
+false
+],
+"PraisonAI-b-3": [
+"tangle",
+false
+],
+"PraisonAI-b-4": [
+"leak",
+false
+],
+"PraisonAI-b-5": [
+"leak",
+false
+],
+"PraisonAI-b-6": [
+"copied-type",
+false
+],
+"PraisonAI-b-7": [
+"copied-type",
+false
+],
+"PraisonAI-b-8": [
+"copied-directory",
+true
+],
+"PraisonAI-b-9": [
+"copied-directory",
+true
+],
+"YesPlayMusic-a-0": [
+"reversed",
+true
+],
+"YesPlayMusic-a-1": [
+"reversed",
+true
+],
+"YesPlayMusic-a-2": [
+"tangle",
+true
+],
+"YesPlayMusic-a-3": [
+"tangle",
+true
+],
+"YesPlayMusic-a-4": [
+"leak",
+true
+],
+"YesPlayMusic-a-5": [
+"leak",
+false
+],
+"YesPlayMusic-a-6": [
+"copied-type",
+false
+],
+"YesPlayMusic-a-7": [
+"copied-type",
+false
+],
+"YesPlayMusic-a-8": [
+"copied-directory",
+true
+],
+"YesPlayMusic-a-9": [
+"copied-directory",
+true
+],
+"YesPlayMusic-b-0": [
+"reversed",
+true
+],
+"YesPlayMusic-b-1": [
+"reversed",
+true
+],
+"YesPlayMusic-b-2": [
+"tangle",
+true
+],
+"YesPlayMusic-b-3": [
+"tangle",
+true
+],
+"YesPlayMusic-b-4": [
+"leak",
+true
+],
+"YesPlayMusic-b-5": [
+"leak",
+true
+],
+"YesPlayMusic-b-6": [
+"copied-type",
+false
+],
+"YesPlayMusic-b-7": [
+"copied-type",
+false
+],
+"YesPlayMusic-b-8": [
+"copied-directory",
+true
+],
+"YesPlayMusic-b-9": [
+"copied-directory",
+false
+],
+"pentagi-a-0": [
+"reversed",
+true
+],
+"pentagi-a-1": [
+"reversed",
+true
+],
+"pentagi-a-2": [
+"tangle",
+true
+],
+"pentagi-a-3": [
+"tangle",
+true
+],
+"pentagi-a-4": [
+"leak",
+false
+],
+"pentagi-a-5": [
+"leak",
+false
+],
+"pentagi-a-6": [
+"copied-type",
+false
+],
+"pentagi-a-7": [
+"copied-type",
+false
+],
+"pentagi-a-8": [
+"copied-directory",
+true
+],
+"pentagi-a-9": [
+"copied-directory",
+true
+],
+"pentagi-b-0": [
+"reversed",
+true
+],
+"pentagi-b-1": [
+"reversed",
+true
+],
+"pentagi-b-2": [
+"tangle",
+true
+],
+"pentagi-b-3": [
+"tangle",
+true
+],
+"pentagi-b-4": [
+"leak",
+false
+],
+"pentagi-b-5": [
+"leak",
+false
+],
+"pentagi-b-6": [
+"copied-type",
+false
+],
+"pentagi-b-7": [
+"copied-type",
+false
+],
+"pentagi-b-8": [
+"copied-directory",
+false
+],
+"pentagi-b-9": [
+"copied-directory",
+false
+],
+"coral-a-0": [
+"reversed",
+true
+],
+"coral-a-1": [
+"reversed",
+false
+],
+"coral-a-2": [
+"tangle",
+false
+],
+"coral-a-3": [
+"tangle",
+false
+],
+"coral-a-4": [
+"leak",
+true
+],
+"coral-a-5": [
+"leak",
+false
+],
+"coral-a-6": [
+"copied-type",
+true
+],
+"coral-a-7": [
+"copied-type",
+false
+],
+"coral-a-8": [
+"copied-directory",
+true
+],
+"coral-a-9": [
+"copied-directory",
+true
+],
+"coral-b-0": [
+"reversed",
+false
+],
+"coral-b-1": [
+"reversed",
+true
+],
+"coral-b-2": [
+"tangle",
+false
+],
+"coral-b-3": [
+"tangle",
+false
+],
+"coral-b-4": [
+"leak",
+false
+],
+"coral-b-5": [
+"leak",
+false
+],
+"coral-b-6": [
+"copied-type",
+false
+],
+"coral-b-7": [
+"copied-type",
+false
+],
+"coral-b-8": [
+"copied-directory",
+true
+],
+"coral-b-9": [
+"copied-directory",
+true
+],
+"Piik-a-0": [
+"reversed",
+true
+],
+"Piik-a-1": [
+"reversed",
+false
+],
+"Piik-a-2": [
+"tangle",
+true
+],
+"Piik-a-3": [
+"tangle",
+true
+],
+"Piik-a-4": [
+"leak",
+false
+],
+"Piik-a-5": [
+"leak",
+false
+],
+"Piik-a-6": [
+"copied-type",
+true
+],
+"Piik-a-7": [
+"copied-type",
+true
+],
+"Piik-a-8": [
+"copied-directory",
+true
+],
+"Piik-a-9": [
+"copied-directory",
+true
+],
+"Piik-b-0": [
+"reversed",
+true
+],
+"Piik-b-1": [
+"reversed",
+false
+],
+"Piik-b-2": [
+"tangle",
+true
+],
+"Piik-b-3": [
+"tangle",
+true
+],
+"Piik-b-4": [
+"leak",
+false
+],
+"Piik-b-5": [
+"leak",
+false
+],
+"Piik-b-6": [
+"copied-type",
+true
+],
+"Piik-b-7": [
+"copied-type",
+true
+],
+"Piik-b-8": [
+"copied-directory",
+true
+],
+"Piik-b-9": [
+"copied-directory",
+true
+]
+}

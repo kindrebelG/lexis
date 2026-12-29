@@ -1,0 +1,5833 @@
+{
+  "claims": [
+    {
+      "action": "Let each of them name the few things it needs of `Model`, and have app/App/ hand them in. Start with the one that needs least.",
+      "exhibits": [
+        {
+          "line": 9,
+          "path": "app/App/Model.php",
+          "text": "`Model` is taken by 8 of them"
+        },
+        {
+          "line": 5,
+          "path": "app/App/AppVersion.php",
+          "text": "`AppVersion` is taken by 5 of them"
+        },
+        {
+          "line": 12,
+          "path": "app/App/MailNotification.php",
+          "text": "`MailNotification` is taken by 3 of them"
+        }
+      ],
+      "kind": "hub",
+      "says": "goes both ways with 11 directories beside it: 39 links in, 39 out",
+      "subject": "app/App/",
+      "weight": 11.0
+    },
+    {
+      "action": "Let each of them name the few things it needs of `User`, and have app/Users/ hand them in. Start with the one that needs least.",
+      "exhibits": [
+        {
+          "line": 48,
+          "path": "app/Users/Models/User.php",
+          "text": "`User` is taken by 10 of them"
+        },
+        {
+          "line": 5,
+          "path": "app/Users/Models/OwnableInterface.php",
+          "text": "`OwnableInterface` is taken by 5 of them"
+        },
+        {
+          "line": 13,
+          "path": "app/Users/Models/HasCreatorAndUpdater.php",
+          "text": "`HasCreatorAndUpdater` is taken by 3 of them"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "app/Access/ reaches at least `query` through `user`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "app/Entities/ reaches at least `query` through `user`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "app/Settings/ reaches at least `getGuest` through `user`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "app/Activity/ reaches at least `query`, `whereIn` through `user`"
+        }
+      ],
+      "kind": "hub",
+      "says": "goes both ways with 10 directories beside it: 82 links in, 54 out",
+      "subject": "app/Users/",
+      "weight": 10.0
+    },
+    {
+      "action": "Let each of them name the few things it needs of `Entity`, and have app/Entities/ hand them in. Start with the one that needs least.",
+      "exhibits": [
+        {
+          "line": 55,
+          "path": "app/Entities/Models/Entity.php",
+          "text": "`Entity` is taken by 7 of them"
+        },
+        {
+          "line": 31,
+          "path": "app/Entities/Models/Page.php",
+          "text": "`Page` is taken by 7 of them"
+        },
+        {
+          "line": 14,
+          "path": "app/Entities/Queries/EntityQueries.php",
+          "text": "`EntityQueries` is taken by 5 of them"
+        }
+      ],
+      "kind": "hub",
+      "says": "goes both ways with 7 directories beside it: 123 links in, 97 out",
+      "subject": "app/Entities/",
+      "weight": 7.0
+    },
+    {
+      "action": "Hand these to app/Exceptions/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 5,
+          "path": "app/Exceptions/StoppedAuthenticationException.php",
+          "text": "uses `LoginService` of app/Access/LoginService.php"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by app/Access/ (30 links), but reaches back into it in at least 1 place",
+      "subject": "app/Exceptions/",
+      "weight": 30.0
+    },
+    {
+      "action": "Hand these to resources/js/services/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 2,
+          "path": "resources/js/services/components.ts",
+          "text": "uses `Component` of resources/js/components/component.js"
+        },
+        {
+          "line": 3,
+          "path": "resources/js/services/drawio.ts",
+          "text": "uses `ConfirmDialog` of resources/js/components/confirm-dialog.ts"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by resources/js/components/ (54 links), but reaches back into it in at least 2 places",
+      "subject": "resources/js/services/",
+      "weight": 27.0
+    },
+    {
+      "action": "Hand these to app/Permissions/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 5,
+          "path": "app/Permissions/PermissionsRepo.php",
+          "text": "uses `ActivityType` of app/Activity/ActivityType.php"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by app/Activity/ (16 links), but reaches back into it in at least 1 place",
+      "subject": "app/Permissions/",
+      "weight": 16.0
+    },
+    {
+      "action": "Hand these to resources/js/wysiwyg/lexical/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 48,
+          "path": "resources/js/wysiwyg/lexical/core/LexicalEditor.ts",
+          "text": "uses `EditorUiContext` of resources/js/wysiwyg/ui/framework/core.ts"
+        },
+        {
+          "line": 10,
+          "path": "resources/js/wysiwyg/lexical/link/LexicalMentionNode.ts",
+          "text": "uses `EditorDecoratorAdapter` of resources/js/wysiwyg/ui/framework/decorator.ts"
+        },
+        {
+          "line": 11,
+          "path": "resources/js/wysiwyg/lexical/rich-text/LexicalCodeBlockNode.ts",
+          "text": "uses `EditorDecoratorAdapter` of resources/js/wysiwyg/ui/framework/decorator.ts"
+        },
+        {
+          "line": 12,
+          "path": "resources/js/wysiwyg/lexical/rich-text/LexicalDetailsNode.ts",
+          "text": "uses `$showDetailsForm` of resources/js/wysiwyg/ui/defaults/forms/objects.ts"
+        },
+        {
+          "line": 11,
+          "path": "resources/js/wysiwyg/lexical/rich-text/LexicalDiagramNode.ts",
+          "text": "uses `EditorDecoratorAdapter` of resources/js/wysiwyg/ui/framework/decorator.ts"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by resources/js/wysiwyg/ui/ (41 links), but reaches back into it in at least 5 places",
+      "subject": "resources/js/wysiwyg/lexical/",
+      "weight": 8.199999809265137
+    },
+    {
+      "action": "Hand these to app/Entities/Models/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 5,
+          "path": "app/Entities/Models/Book.php",
+          "text": "uses `EntityCover` of app/Entities/Tools/EntityCover.php"
+        },
+        {
+          "line": 6,
+          "path": "app/Entities/Models/Book.php",
+          "text": "uses `EntityDefaultTemplate` of app/Entities/Tools/EntityDefaultTemplate.php"
+        },
+        {
+          "line": 5,
+          "path": "app/Entities/Models/Bookshelf.php",
+          "text": "uses `EntityCover` of app/Entities/Tools/EntityCover.php"
+        },
+        {
+          "line": 5,
+          "path": "app/Entities/Models/Chapter.php",
+          "text": "uses `EntityDefaultTemplate` of app/Entities/Tools/EntityDefaultTemplate.php"
+        },
+        {
+          "line": 5,
+          "path": "app/Entities/Models/ContainerTrait.php",
+          "text": "uses `EntityHtmlDescription` of app/Entities/Tools/EntityHtmlDescription.php"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "4 more"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by app/Entities/Tools/ (60 links), but reaches back into it in at least 9 places",
+      "subject": "app/Entities/Models/",
+      "weight": 6.670000076293945
+    },
+    {
+      "action": "Hand these to resources/js/wysiwyg/lexical/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 34,
+          "path": "resources/js/wysiwyg/lexical/clipboard/clipboard.ts",
+          "text": "uses `$getSingleSelectableNode` of resources/js/wysiwyg/utils/nodes.ts"
+        },
+        {
+          "line": 35,
+          "path": "resources/js/wysiwyg/lexical/clipboard/clipboard.ts",
+          "text": "uses `$createSingleNodeSelection`, `$selectSingleNode` of resources/js/wysiwyg/utils/selection.ts"
+        },
+        {
+          "line": 1,
+          "path": "resources/js/wysiwyg/lexical/core/nodes/common.ts",
+          "text": "uses `sizeToPixels` of resources/js/wysiwyg/utils/dom.ts"
+        },
+        {
+          "line": 38,
+          "path": "resources/js/wysiwyg/lexical/list/LexicalListItemNode.ts",
+          "text": "uses `el` of resources/js/wysiwyg/utils/dom.ts"
+        },
+        {
+          "line": 39,
+          "path": "resources/js/wysiwyg/lexical/list/LexicalListItemNode.ts",
+          "text": "uses `$escapeListAtItem` of resources/js/wysiwyg/utils/lists.ts"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "10 more"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by resources/js/wysiwyg/utils/ (81 links), but reaches back into it in at least 15 places",
+      "subject": "resources/js/wysiwyg/lexical/",
+      "weight": 5.400000095367432
+    },
+    {
+      "action": "Consider app/Entities/Tools/Cloner.php, app/Entities/Tools/HierarchyTransformer.php for app/Entities/Repos/: nothing in app/Entities/Tools/ would use app/Entities/Repos/ any more. Tried on the links only.",
+      "exhibits": [
+        {
+          "line": 12,
+          "path": "app/Entities/Tools/Cloner.php",
+          "text": "uses `BookRepo` of app/Entities/Repos/BookRepo.php, as does 1 other file of app/Entities/Tools/"
+        },
+        {
+          "line": 12,
+          "path": "app/Entities/Tools/HierarchyTransformer.php",
+          "text": "uses `BookshelfRepo` of app/Entities/Repos/BookshelfRepo.php"
+        },
+        {
+          "line": 13,
+          "path": "app/Entities/Tools/Cloner.php",
+          "text": "uses `ChapterRepo` of app/Entities/Repos/ChapterRepo.php"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 12 links from app/Entities/Repos/ to app/Entities/Tools/, at least 5 back",
+      "subject": "app/Entities/Repos/ and app/Entities/Tools/",
+      "weight": 5.0
+    },
+    {
+      "action": "resources/js/wysiwyg/ takes only `CodeEditor`, `EntitySelectorPopup`, `ImageManager` from resources/js/components/. Hand those in from outside, or give them a place below both.",
+      "exhibits": [
+        {
+          "line": 6,
+          "path": "resources/js/wysiwyg/utils/diagrams.ts",
+          "text": "uses `ImageManager` of resources/js/components/image-manager.js, as does 1 other file of resources/js/wysiwyg/"
+        },
+        {
+          "line": 12,
+          "path": "resources/js/wysiwyg/lexical/rich-text/LexicalCodeBlockNode.ts",
+          "text": "uses `CodeEditor` of resources/js/components/code-editor.js"
+        },
+        {
+          "line": 1,
+          "path": "resources/js/wysiwyg/utils/links.ts",
+          "text": "uses `EntitySelectorPopup` of resources/js/components/entity-selector-popup.ts"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 8 links from resources/js/components/ to resources/js/wysiwyg/, at least 4 back",
+      "subject": "resources/js/components/ and resources/js/wysiwyg/",
+      "weight": 4.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "div",
+        "href",
+        "button",
+        "icon",
+        "form"
+      ],
+      "across": [],
+      "files": [
+        "resources/views/api-docs/download.blade.php",
+        "resources/views/api-docs/index.blade.php",
+        "resources/views/api-docs/parts/endpoint-details.blade.php",
+        "resources/views/api-docs/parts/endpoint.blade.php",
+        "resources/views/api-docs/parts/getting-started.blade.php",
+        "resources/views/attachments/list.blade.php",
+        "resources/views/attachments/manager-edit-form.blade.php",
+        "resources/views/attachments/manager-link-form.blade.php",
+        "resources/views/attachments/manager-list.blade.php",
+        "resources/views/attachments/manager.blade.php",
+        "resources/views/auth/invite-set-password.blade.php",
+        "resources/views/auth/login-initiate.blade.php",
+        "resources/views/auth/login.blade.php",
+        "resources/views/auth/parts/login-form-ldap.blade.php",
+        "resources/views/auth/parts/login-form-oidc.blade.php",
+        "resources/views/auth/parts/login-form-saml2.blade.php",
+        "resources/views/auth/parts/login-form-standard.blade.php",
+        "resources/views/auth/parts/login-message.blade.php",
+        "resources/views/auth/parts/register-message.blade.php",
+        "resources/views/auth/passwords/email.blade.php",
+        "resources/views/auth/passwords/reset.blade.php",
+        "resources/views/auth/register-confirm-accept.blade.php",
+        "resources/views/auth/register-confirm-awaiting.blade.php",
+        "resources/views/auth/register-confirm.blade.php",
+        "resources/views/auth/register.blade.php",
+        "resources/views/auth/session-refresh.blade.php",
+        "resources/views/books/copy.blade.php",
+        "resources/views/books/create.blade.php",
+        "resources/views/books/delete.blade.php",
+        "resources/views/books/edit.blade.php",
+        "resources/views/books/index.blade.php",
+        "resources/views/books/parts/convert-to-shelf.blade.php",
+        "resources/views/books/parts/form.blade.php",
+        "resources/views/books/parts/index-sidebar-section-actions.blade.php",
+        "resources/views/books/parts/index-sidebar-section-new.blade.php",
+        "resources/views/books/parts/index-sidebar-section-popular.blade.php",
+        "resources/views/books/parts/index-sidebar-section-recents.blade.php",
+        "resources/views/books/parts/list-item.blade.php",
+        "resources/views/books/parts/list.blade.php",
+        "resources/views/books/parts/show-sidebar-section-actions.blade.php",
+        "resources/views/books/parts/show-sidebar-section-activity.blade.php",
+        "resources/views/books/parts/show-sidebar-section-details.blade.php",
+        "resources/views/books/parts/show-sidebar-section-shelves.blade.php",
+        "resources/views/books/parts/show-sidebar-section-tags.blade.php",
+        "resources/views/books/parts/sort-box-actions.blade.php",
+        "resources/views/books/parts/sort-box.blade.php",
+        "resources/views/books/permissions.blade.php",
+        "resources/views/books/references.blade.php",
+        "resources/views/books/show.blade.php",
+        "resources/views/books/sort.blade.php",
+        "resources/views/chapters/copy.blade.php",
+        "resources/views/chapters/create.blade.php",
+        "resources/views/chapters/delete.blade.php",
+        "resources/views/chapters/edit.blade.php",
+        "resources/views/chapters/move.blade.php",
+        "resources/views/chapters/parts/child-menu.blade.php",
+        "resources/views/chapters/parts/convert-to-book.blade.php",
+        "resources/views/chapters/parts/form.blade.php",
+        "resources/views/chapters/parts/list-item.blade.php",
+        "resources/views/chapters/parts/show-sidebar-section-actions.blade.php",
+        "resources/views/chapters/parts/show-sidebar-section-details.blade.php",
+        "resources/views/chapters/parts/show-sidebar-section-tags.blade.php",
+        "resources/views/chapters/permissions.blade.php",
+        "resources/views/chapters/references.blade.php",
+        "resources/views/chapters/show.blade.php",
+        "resources/views/comments/comment-branch.blade.php",
+        "resources/views/comments/comment.blade.php",
+        "resources/views/comments/comments.blade.php",
+        "resources/views/comments/create.blade.php",
+        "resources/views/common/activity-item.blade.php",
+        "resources/views/common/activity-list.blade.php",
+        "resources/views/common/confirm-dialog.blade.php",
+        "resources/views/common/dark-mode-toggle.blade.php",
+        "resources/views/common/detailed-listing-paginated.blade.php",
+        "resources/views/common/detailed-listing-with-more.blade.php",
+        "resources/views/common/loading-icon.blade.php",
+        "resources/views/common/sort.blade.php",
+        "resources/views/common/status-indicator.blade.php",
+        "resources/views/common/view-blocks.blade.php",
+        "resources/views/entities/body-tag-classes.blade.php",
+        "resources/views/entities/book-tree.blade.php",
+        "resources/views/entities/breadcrumb-listing.blade.php",
+        "resources/views/entities/breadcrumbs.blade.php",
+        "resources/views/entities/copy-considerations.blade.php",
+        "resources/views/entities/export-menu.blade.php",
+        "resources/views/entities/favourite-action.blade.php",
+        "resources/views/entities/grid-item.blade.php",
+        "resources/views/entities/icon-link.blade.php",
+        "resources/views/entities/list-basic.blade.php",
+        "resources/views/entities/list-item-basic.blade.php",
+        "resources/views/entities/list-item.blade.php",
+        "resources/views/entities/list.blade.php",
+        "resources/views/entities/meta.blade.php",
+        "resources/views/entities/references.blade.php",
+        "resources/views/entities/search-form.blade.php",
+        "resources/views/entities/search-results.blade.php",
+        "resources/views/entities/selector-popup.blade.php",
+        "resources/views/entities/selector.blade.php",
+        "resources/views/entities/sibling-navigation.blade.php",
+        "resources/views/entities/tag-list.blade.php",
+        "resources/views/entities/tag-manager-list.blade.php",
+        "resources/views/entities/tag-manager.blade.php",
+        "resources/views/entities/tag.blade.php",
+        "resources/views/entities/template-selector.blade.php",
+        "resources/views/entities/view-toggle.blade.php",
+        "resources/views/entities/watch-action.blade.php",
+        "resources/views/entities/watch-controls.blade.php",
+        "resources/views/errors/404.blade.php",
+        "resources/views/errors/500.blade.php",
+        "resources/views/errors/503.blade.php",
+        "resources/views/errors/debug.blade.php",
+        "resources/views/errors/parts/not-found-text.blade.php",
+        "resources/views/exports/book.blade.php",
+        "resources/views/exports/chapter.blade.php",
+        "resources/views/exports/import-show.blade.php",
+        "resources/views/exports/import.blade.php",
+        "resources/views/exports/page.blade.php",
+        "resources/views/exports/parts/book-contents-menu.blade.php",
+        "resources/views/exports/parts/chapter-contents-menu.blade.php",
+        "resources/views/exports/parts/chapter-item.blade.php",
+        "resources/views/exports/parts/custom-head.blade.php",
+        "resources/views/exports/parts/import-item.blade.php",
+        "resources/views/exports/parts/import.blade.php",
+        "resources/views/exports/parts/meta.blade.php",
+        "resources/views/exports/parts/page-item.blade.php",
+        "resources/views/exports/parts/styles.blade.php",
+        "resources/views/form/checkbox.blade.php",
+        "resources/views/form/custom-checkbox.blade.php",
+        "resources/views/form/date.blade.php",
+        "resources/views/form/description-html-input.blade.php",
+        "resources/views/form/editor-translations.blade.php",
+        "resources/views/form/entity-permissions-row.blade.php",
+        "resources/views/form/entity-permissions.blade.php",
+        "resources/views/form/errors.blade.php",
+        "resources/views/form/image-picker.blade.php",
+        "resources/views/form/number.blade.php",
+        "resources/views/form/page-picker.blade.php",
+        "resources/views/form/password.blade.php",
+        "resources/views/form/request-query-inputs.blade.php",
+        "resources/views/form/role-checkboxes.blade.php",
+        "resources/views/form/role-select.blade.php",
+        "resources/views/form/simple-dropzone.blade.php",
+        "resources/views/form/text.blade.php",
+        "resources/views/form/textarea.blade.php",
+        "resources/views/form/toggle-switch.blade.php",
+        "resources/views/form/user-mention-list.blade.php",
+        "resources/views/form/user-select-list.blade.php",
+        "resources/views/form/user-select.blade.php",
+        "resources/views/help/licenses.blade.php",
+        "resources/views/help/tinymce.blade.php",
+        "resources/views/help/wysiwyg.blade.php",
+        "resources/views/home/books.blade.php",
+        "resources/views/home/default.blade.php",
+        "resources/views/home/parts/configured-section-actions.blade.php",
+        "resources/views/home/parts/configured-section-recent-activity.blade.php",
+        "resources/views/home/parts/configured-section-recent-drafts.blade.php",
+        "resources/views/home/parts/configured-section-recently-updated-pages.blade.php",
+        "resources/views/home/parts/configured-section-recently-viewed-or-recent-books.blade.php",
+        "resources/views/home/parts/configured-section-top-favourites.blade.php",
+        "resources/views/home/parts/default-card-recent-activity.blade.php",
+        "resources/views/home/parts/default-card-recent-drafts.blade.php",
+        "resources/views/home/parts/default-card-recently-updated-pages.blade.php",
+        "resources/views/home/parts/default-card-recently-viewed-or-recent-books.blade.php",
+        "resources/views/home/parts/default-card-top-favourites.blade.php",
+        "resources/views/home/parts/expand-toggle.blade.php",
+        "resources/views/home/shelves.blade.php",
+        "resources/views/home/specific-page.blade.php",
+        "resources/views/layouts/base.blade.php",
+        "resources/views/layouts/export.blade.php",
+        "resources/views/layouts/parts/back-to-top.blade.php",
+        "resources/views/layouts/parts/base-body-end.blade.php",
+        "resources/views/layouts/parts/base-body-start.blade.php",
+        "resources/views/layouts/parts/custom-head.blade.php",
+        "resources/views/layouts/parts/custom-styles.blade.php",
+        "resources/views/layouts/parts/export-body-end.blade.php",
+        "resources/views/layouts/parts/export-body-start.blade.php",
+        "resources/views/layouts/parts/footer.blade.php",
+        "resources/views/layouts/parts/header-links-start.blade.php",
+        "resources/views/layouts/parts/header-links.blade.php",
+        "resources/views/layouts/parts/header-logo.blade.php",
+        "resources/views/layouts/parts/header-search.blade.php",
+        "resources/views/layouts/parts/header-user-menu.blade.php",
+        "resources/views/layouts/parts/header.blade.php",
+        "resources/views/layouts/parts/notifications.blade.php",
+        "resources/views/layouts/parts/skip-to-content.blade.php",
+        "resources/views/layouts/plain.blade.php",
+        "resources/views/layouts/simple.blade.php",
+        "resources/views/layouts/tri.blade.php",
+        "resources/views/mfa/backup-codes-generate.blade.php",
+        "resources/views/mfa/parts/setup-method-row.blade.php",
+        "resources/views/mfa/parts/verify-backup_codes.blade.php",
+        "resources/views/mfa/parts/verify-totp.blade.php",
+        "resources/views/mfa/setup.blade.php",
+        "resources/views/mfa/totp-generate.blade.php",
+        "resources/views/mfa/verify.blade.php",
+        "resources/views/misc/opensearch.blade.php",
+        "resources/views/misc/robots.blade.php",
+        "resources/views/pages/copy.blade.php",
+        "resources/views/pages/delete.blade.php",
+        "resources/views/pages/edit.blade.php",
+        "resources/views/pages/guest-create.blade.php",
+        "resources/views/pages/move.blade.php",
+        "resources/views/pages/parts/code-editor.blade.php",
+        "resources/views/pages/parts/editor-toolbar.blade.php",
+        "resources/views/pages/parts/editor-toolbox.blade.php",
+        "resources/views/pages/parts/form.blade.php",
+        "resources/views/pages/parts/image-manager-form.blade.php",
+        "resources/views/pages/parts/image-manager-list.blade.php",
+        "resources/views/pages/parts/image-manager.blade.php",
+        "resources/views/pages/parts/list-item.blade.php",
+        "resources/views/pages/parts/markdown-editor.blade.php",
+        "resources/views/pages/parts/page-display.blade.php",
+        "resources/views/pages/parts/pointer.blade.php",
+        "resources/views/pages/parts/revisions-index-row.blade.php",
+        "resources/views/pages/parts/show-sidebar-section-actions.blade.php",
+        "resources/views/pages/parts/show-sidebar-section-attachments.blade.php",
+        "resources/views/pages/parts/show-sidebar-section-details.blade.php",
+        "resources/views/pages/parts/show-sidebar-section-page-nav.blade.php",
+        "resources/views/pages/parts/show-sidebar-section-tags.blade.php",
+        "resources/views/pages/parts/template-manager-list.blade.php",
+        "resources/views/pages/parts/template-manager.blade.php",
+        "resources/views/pages/parts/toolbox-comments.blade.php",
+        "resources/views/pages/parts/toolbox-contents.blade.php",
+        "resources/views/pages/parts/wysiwyg-editor-tinymce.blade.php",
+        "resources/views/pages/parts/wysiwyg-editor.blade.php",
+        "resources/views/pages/permissions.blade.php",
+        "resources/views/pages/references.blade.php",
+        "resources/views/pages/revision.blade.php",
+        "resources/views/pages/revisions.blade.php",
+        "resources/views/pages/show.blade.php",
+        "resources/views/search/all.blade.php",
+        "resources/views/search/parts/boolean-filter.blade.php",
+        "resources/views/search/parts/date-filter.blade.php",
+        "resources/views/search/parts/entity-selector-list.blade.php",
+        "resources/views/search/parts/entity-suggestion-list.blade.php",
+        "resources/views/search/parts/term-list.blade.php",
+        "resources/views/search/parts/type-filter.blade.php",
+        "resources/views/settings/audit.blade.php",
+        "resources/views/settings/categories/customization.blade.php",
+        "resources/views/settings/categories/features.blade.php",
+        "resources/views/settings/categories/registration.blade.php",
+        "resources/views/settings/categories/sorting.blade.php",
+        "resources/views/settings/layout.blade.php",
+        "resources/views/settings/layouts/edit.blade.php",
+        "resources/views/settings/layouts/parts/block-column.blade.php",
+        "resources/views/settings/layouts/parts/block.blade.php",
+        "resources/views/settings/maintenance.blade.php",
+        "resources/views/settings/parts/footer-links.blade.php",
+        "resources/views/settings/parts/navbar.blade.php",
+        "resources/views/settings/parts/setting-color-picker.blade.php",
+        "resources/views/settings/parts/setting-color-scheme.blade.php",
+        "resources/views/settings/parts/table-user.blade.php",
+        "resources/views/settings/recycle-bin/destroy.blade.php",
+        "resources/views/settings/recycle-bin/index.blade.php",
+        "resources/views/settings/recycle-bin/parts/deletable-entity-list.blade.php",
+        "resources/views/settings/recycle-bin/parts/entity-display-item.blade.php",
+        "resources/views/settings/recycle-bin/parts/recycle-bin-list-item.blade.php",
+        "resources/views/settings/recycle-bin/restore.blade.php",
+        "resources/views/settings/roles/create.blade.php",
+        "resources/views/settings/roles/delete.blade.php",
+        "resources/views/settings/roles/edit.blade.php",
+        "resources/views/settings/roles/index.blade.php",
+        "resources/views/settings/roles/parts/asset-permissions-row.blade.php",
+        "resources/views/settings/roles/parts/checkbox.blade.php",
+        "resources/views/settings/roles/parts/form.blade.php",
+        "resources/views/settings/roles/parts/related-asset-permissions-row.blade.php",
+        "resources/views/settings/roles/parts/revisions-permissions-row.blade.php",
+        "resources/views/settings/roles/parts/roles-list-item.blade.php",
+        "resources/views/settings/sort-rules/create.blade.php",
+        "resources/views/settings/sort-rules/edit.blade.php",
+        "resources/views/settings/sort-rules/parts/form.blade.php",
+        "resources/views/settings/sort-rules/parts/operation.blade.php",
+        "resources/views/settings/sort-rules/parts/sort-rule-list-item.blade.php",
+        "resources/views/settings/webhooks/create.blade.php",
+        "resources/views/settings/webhooks/delete.blade.php",
+        "resources/views/settings/webhooks/edit.blade.php",
+        "resources/views/settings/webhooks/index.blade.php",
+        "resources/views/settings/webhooks/parts/form.blade.php",
+        "resources/views/settings/webhooks/parts/format-example.blade.php",
+        "resources/views/settings/webhooks/parts/webhooks-list-item.blade.php",
+        "resources/views/shelves/create.blade.php",
+        "resources/views/shelves/delete.blade.php",
+        "resources/views/shelves/edit.blade.php",
+        "resources/views/shelves/index.blade.php",
+        "resources/views/shelves/parts/form.blade.php",
+        "resources/views/shelves/parts/index-sidebar-section-actions.blade.php",
+        "resources/views/shelves/parts/index-sidebar-section-new.blade.php",
+        "resources/views/shelves/parts/index-sidebar-section-popular.blade.php",
+        "resources/views/shelves/parts/index-sidebar-section-recents.blade.php",
+        "resources/views/shelves/parts/list-item.blade.php",
+        "resources/views/shelves/parts/list.blade.php",
+        "resources/views/shelves/parts/shelf-sort-book-item.blade.php",
+        "resources/views/shelves/parts/show-sidebar-section-actions.blade.php",
+        "resources/views/shelves/parts/show-sidebar-section-activity.blade.php",
+        "resources/views/shelves/parts/show-sidebar-section-details.blade.php",
+        "resources/views/shelves/parts/show-sidebar-section-tags.blade.php",
+        "resources/views/shelves/permissions.blade.php",
+        "resources/views/shelves/references.blade.php",
+        "resources/views/shelves/show.blade.php",
+        "resources/views/tags/index.blade.php",
+        "resources/views/tags/parts/tags-list-item.blade.php",
+        "resources/views/users/account/auth.blade.php",
+        "resources/views/users/account/delete.blade.php",
+        "resources/views/users/account/interface.blade.php",
+        "resources/views/users/account/layout.blade.php",
+        "resources/views/users/account/notifications.blade.php",
+        "resources/views/users/account/parts/display-mode-option-row.blade.php",
+        "resources/views/users/account/parts/shortcut-control.blade.php",
+        "resources/views/users/account/profile.blade.php",
+        "resources/views/users/account/shortcuts.blade.php",
+        "resources/views/users/api-tokens/create.blade.php",
+        "resources/views/users/api-tokens/delete.blade.php",
+        "resources/views/users/api-tokens/edit.blade.php",
+        "resources/views/users/api-tokens/parts/form.blade.php",
+        "resources/views/users/api-tokens/parts/list.blade.php",
+        "resources/views/users/create.blade.php",
+        "resources/views/users/delete.blade.php",
+        "resources/views/users/edit.blade.php",
+        "resources/views/users/index.blade.php",
+        "resources/views/users/parts/form.blade.php",
+        "resources/views/users/parts/language-option-row.blade.php",
+        "resources/views/users/parts/users-list-item.blade.php",
+        "resources/views/users/profile.blade.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "resources/views",
+      "uses": []
+    },
+    {
+      "about": [
+        "editor",
+        "html",
+        "dom",
+        "document",
+        "style"
+      ],
+      "across": [],
+      "files": [
+        "resources/js/wysiwyg/api/api.ts",
+        "resources/js/wysiwyg/api/content.ts",
+        "resources/js/wysiwyg/api/ui.ts",
+        "resources/js/wysiwyg/index.ts",
+        "resources/js/wysiwyg/lexical/clipboard/clipboard.ts",
+        "resources/js/wysiwyg/lexical/clipboard/index.ts",
+        "resources/js/wysiwyg/lexical/core/LexicalCommands.ts",
+        "resources/js/wysiwyg/lexical/core/LexicalConstants.ts",
+        "resources/js/wysiwyg/lexical/core/LexicalEditor.ts",
+        "resources/js/wysiwyg/lexical/core/LexicalEditorState.ts",
+        "resources/js/wysiwyg/lexical/core/LexicalEvents.ts",
+        "resources/js/wysiwyg/lexical/core/LexicalGC.ts",
+        "resources/js/wysiwyg/lexical/core/LexicalMutations.ts",
+        "resources/js/wysiwyg/lexical/core/LexicalNode.ts",
+        "resources/js/wysiwyg/lexical/core/LexicalNormalization.ts",
+        "resources/js/wysiwyg/lexical/core/LexicalReconciler.ts",
+        "resources/js/wysiwyg/lexical/core/LexicalSelection.ts",
+        "resources/js/wysiwyg/lexical/core/LexicalUpdates.ts",
+        "resources/js/wysiwyg/lexical/core/LexicalUtils.ts",
+        "resources/js/wysiwyg/lexical/core/index.ts",
+        "resources/js/wysiwyg/lexical/core/nodes/ArtificialNode.ts",
+        "resources/js/wysiwyg/lexical/core/nodes/CommonBlockNode.ts",
+        "resources/js/wysiwyg/lexical/core/nodes/LexicalDecoratorNode.ts",
+        "resources/js/wysiwyg/lexical/core/nodes/LexicalElementNode.ts",
+        "resources/js/wysiwyg/lexical/core/nodes/LexicalLineBreakNode.ts",
+        "resources/js/wysiwyg/lexical/core/nodes/LexicalParagraphNode.ts",
+        "resources/js/wysiwyg/lexical/core/nodes/LexicalRootNode.ts",
+        "resources/js/wysiwyg/lexical/core/nodes/LexicalTabNode.ts",
+        "resources/js/wysiwyg/lexical/core/nodes/LexicalTextNode.ts",
+        "resources/js/wysiwyg/lexical/core/nodes/common.ts",
+        "resources/js/wysiwyg/lexical/core/shared/canUseDOM.ts",
+        "resources/js/wysiwyg/lexical/core/shared/caretFromPoint.ts",
+        "resources/js/wysiwyg/lexical/core/shared/environment.ts",
+        "resources/js/wysiwyg/lexical/core/shared/invariant.ts",
+        "resources/js/wysiwyg/lexical/core/shared/normalizeClassNames.ts",
+        "resources/js/wysiwyg/lexical/core/shared/simpleDiffWithCursor.ts",
+        "resources/js/wysiwyg/lexical/core/shared/warnOnlyOnce.ts",
+        "resources/js/wysiwyg/lexical/headless/index.ts",
+        "resources/js/wysiwyg/lexical/history/index.ts",
+        "resources/js/wysiwyg/lexical/html/index.ts",
+        "resources/js/wysiwyg/lexical/link/LexicalMentionNode.ts",
+        "resources/js/wysiwyg/lexical/link/index.ts",
+        "resources/js/wysiwyg/lexical/list/LexicalListItemNode.ts",
+        "resources/js/wysiwyg/lexical/list/LexicalListNode.ts",
+        "resources/js/wysiwyg/lexical/list/formatList.ts",
+        "resources/js/wysiwyg/lexical/list/index.ts",
+        "resources/js/wysiwyg/lexical/list/utils.ts",
+        "resources/js/wysiwyg/lexical/rich-text/LexicalCalloutNode.ts",
+        "resources/js/wysiwyg/lexical/rich-text/LexicalCodeBlockNode.ts",
+        "resources/js/wysiwyg/lexical/rich-text/LexicalDetailsNode.ts",
+        "resources/js/wysiwyg/lexical/rich-text/LexicalDiagramNode.ts",
+        "resources/js/wysiwyg/lexical/rich-text/LexicalHeadingNode.ts",
+        "resources/js/wysiwyg/lexical/rich-text/LexicalHorizontalRuleNode.ts",
+        "resources/js/wysiwyg/lexical/rich-text/LexicalImageNode.ts",
+        "resources/js/wysiwyg/lexical/rich-text/LexicalMediaNode.ts",
+        "resources/js/wysiwyg/lexical/rich-text/LexicalQuoteNode.ts",
+        "resources/js/wysiwyg/lexical/rich-text/index.ts",
+        "resources/js/wysiwyg/lexical/selection/constants.ts",
+        "resources/js/wysiwyg/lexical/selection/index.ts",
+        "resources/js/wysiwyg/lexical/selection/lexical-node.ts",
+        "resources/js/wysiwyg/lexical/selection/range-selection.ts",
+        "resources/js/wysiwyg/lexical/selection/utils.ts",
+        "resources/js/wysiwyg/lexical/table/LexicalCaptionNode.ts",
+        "resources/js/wysiwyg/lexical/table/LexicalTableCellNode.ts",
+        "resources/js/wysiwyg/lexical/table/LexicalTableCommands.ts",
+        "resources/js/wysiwyg/lexical/table/LexicalTableNode.ts",
+        "resources/js/wysiwyg/lexical/table/LexicalTableObserver.ts",
+        "resources/js/wysiwyg/lexical/table/LexicalTableRowNode.ts",
+        "resources/js/wysiwyg/lexical/table/LexicalTableSelection.ts",
+        "resources/js/wysiwyg/lexical/table/LexicalTableSelectionHelpers.ts",
+        "resources/js/wysiwyg/lexical/table/LexicalTableUtils.ts",
+        "resources/js/wysiwyg/lexical/table/constants.ts",
+        "resources/js/wysiwyg/lexical/table/index.ts",
+        "resources/js/wysiwyg/lexical/utils/index.ts",
+        "resources/js/wysiwyg/lexical/utils/markSelection.ts",
+        "resources/js/wysiwyg/lexical/utils/mergeRegister.ts",
+        "resources/js/wysiwyg/lexical/utils/positionNodeOnRange.ts",
+        "resources/js/wysiwyg/lexical/utils/px.ts",
+        "resources/js/wysiwyg/lexical/yjs/Bindings.ts",
+        "resources/js/wysiwyg/lexical/yjs/CollabDecoratorNode.ts",
+        "resources/js/wysiwyg/lexical/yjs/CollabElementNode.ts",
+        "resources/js/wysiwyg/lexical/yjs/CollabLineBreakNode.ts",
+        "resources/js/wysiwyg/lexical/yjs/CollabTextNode.ts",
+        "resources/js/wysiwyg/lexical/yjs/SyncCursors.ts",
+        "resources/js/wysiwyg/lexical/yjs/SyncEditorStates.ts",
+        "resources/js/wysiwyg/lexical/yjs/Utils.ts",
+        "resources/js/wysiwyg/lexical/yjs/index.ts",
+        "resources/js/wysiwyg/lexical/yjs/types.ts",
+        "resources/js/wysiwyg/nodes.ts",
+        "resources/js/wysiwyg/services/auto-links.ts",
+        "resources/js/wysiwyg/services/common-events.ts",
+        "resources/js/wysiwyg/services/drop-paste-handling.ts",
+        "resources/js/wysiwyg/services/keyboard-handling.ts",
+        "resources/js/wysiwyg/services/mentions.ts",
+        "resources/js/wysiwyg/services/mouse-handling.ts",
+        "resources/js/wysiwyg/services/selection-handling.ts",
+        "resources/js/wysiwyg/services/shortcuts.ts",
+        "resources/js/wysiwyg/ui/decorators/CodeBlockDecorator.ts",
+        "resources/js/wysiwyg/ui/decorators/DiagramDecorator.ts",
+        "resources/js/wysiwyg/ui/decorators/MentionDecorator.ts",
+        "resources/js/wysiwyg/ui/defaults/buttons/alignments.ts",
+        "resources/js/wysiwyg/ui/defaults/buttons/block-formats.ts",
+        "resources/js/wysiwyg/ui/defaults/buttons/controls.ts",
+        "resources/js/wysiwyg/ui/defaults/buttons/inline-formats.ts",
+        "resources/js/wysiwyg/ui/defaults/buttons/lists.ts",
+        "resources/js/wysiwyg/ui/defaults/buttons/objects.ts",
+        "resources/js/wysiwyg/ui/defaults/buttons/tables.ts",
+        "resources/js/wysiwyg/ui/defaults/forms/controls.ts",
+        "resources/js/wysiwyg/ui/defaults/forms/objects.ts",
+        "resources/js/wysiwyg/ui/defaults/forms/tables.ts",
+        "resources/js/wysiwyg/ui/defaults/modals.ts",
+        "resources/js/wysiwyg/ui/defaults/toolbars.ts",
+        "resources/js/wysiwyg/ui/framework/blocks/action-field.ts",
+        "resources/js/wysiwyg/ui/framework/blocks/button-with-menu.ts",
+        "resources/js/wysiwyg/ui/framework/blocks/color-button.ts",
+        "resources/js/wysiwyg/ui/framework/blocks/color-field.ts",
+        "resources/js/wysiwyg/ui/framework/blocks/color-picker.ts",
+        "resources/js/wysiwyg/ui/framework/blocks/dropdown-button.ts",
+        "resources/js/wysiwyg/ui/framework/blocks/external-content.ts",
+        "resources/js/wysiwyg/ui/framework/blocks/format-menu.ts",
+        "resources/js/wysiwyg/ui/framework/blocks/format-preview-button.ts",
+        "resources/js/wysiwyg/ui/framework/blocks/link-field.ts",
+        "resources/js/wysiwyg/ui/framework/blocks/menu-button.ts",
+        "resources/js/wysiwyg/ui/framework/blocks/overflow-container.ts",
+        "resources/js/wysiwyg/ui/framework/blocks/separator.ts",
+        "resources/js/wysiwyg/ui/framework/blocks/table-creator.ts",
+        "resources/js/wysiwyg/ui/framework/buttons.ts",
+        "resources/js/wysiwyg/ui/framework/core.ts",
+        "resources/js/wysiwyg/ui/framework/decorator.ts",
+        "resources/js/wysiwyg/ui/framework/forms.ts",
+        "resources/js/wysiwyg/ui/framework/helpers/dropdowns.ts",
+        "resources/js/wysiwyg/ui/framework/helpers/mouse-drag-tracker.ts",
+        "resources/js/wysiwyg/ui/framework/helpers/node-resizer.ts",
+        "resources/js/wysiwyg/ui/framework/helpers/table-resizer.ts",
+        "resources/js/wysiwyg/ui/framework/helpers/table-selection-handler.ts",
+        "resources/js/wysiwyg/ui/framework/helpers/task-list-handler.ts",
+        "resources/js/wysiwyg/ui/framework/manager.ts",
+        "resources/js/wysiwyg/ui/framework/modals.ts",
+        "resources/js/wysiwyg/ui/framework/toolbars.ts",
+        "resources/js/wysiwyg/ui/index.ts",
+        "resources/js/wysiwyg/utils/actions.ts",
+        "resources/js/wysiwyg/utils/details.ts",
+        "resources/js/wysiwyg/utils/diagrams.ts",
+        "resources/js/wysiwyg/utils/dom.ts",
+        "resources/js/wysiwyg/utils/formats.ts",
+        "resources/js/wysiwyg/utils/images.ts",
+        "resources/js/wysiwyg/utils/links.ts",
+        "resources/js/wysiwyg/utils/lists.ts",
+        "resources/js/wysiwyg/utils/node-clipboard.ts",
+        "resources/js/wysiwyg/utils/nodes.ts",
+        "resources/js/wysiwyg/utils/rtl.ts",
+        "resources/js/wysiwyg/utils/selection.ts",
+        "resources/js/wysiwyg/utils/table-copy-paste.ts",
+        "resources/js/wysiwyg/utils/table-map.ts",
+        "resources/js/wysiwyg/utils/tables.ts"
+      ],
+      "flat": false,
+      "inside": 0.9800000190734863,
+      "path": "resources/js/wysiwyg",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/js/services"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/js/components"
+          },
+          "links": 4
+        }
+      ]
+    },
+    {
+      "about": [
+        "table",
+        "role",
+        "php",
+        "admin",
+        "permission"
+      ],
+      "across": [],
+      "files": [
+        "database/migrations/2014_10_12_000000_create_users_table.php",
+        "database/migrations/2014_10_12_100000_create_password_resets_table.php",
+        "database/migrations/2015_07_12_114933_create_books_table.php",
+        "database/migrations/2015_07_12_190027_create_pages_table.php",
+        "database/migrations/2015_07_13_172121_create_images_table.php",
+        "database/migrations/2015_07_27_172342_create_chapters_table.php",
+        "database/migrations/2015_08_08_200447_add_users_to_entities.php",
+        "database/migrations/2015_08_09_093534_create_page_revisions_table.php",
+        "database/migrations/2015_08_16_142133_create_activities_table.php",
+        "database/migrations/2015_08_29_105422_add_roles_and_permissions.php",
+        "database/migrations/2015_08_30_125859_create_settings_table.php",
+        "database/migrations/2015_08_31_175240_add_search_indexes.php",
+        "database/migrations/2015_09_04_165821_create_social_accounts_table.php",
+        "database/migrations/2015_09_05_164707_add_email_confirmation_table.php",
+        "database/migrations/2015_11_21_145609_create_views_table.php",
+        "database/migrations/2015_11_26_221857_add_entity_indexes.php",
+        "database/migrations/2015_12_05_145049_fulltext_weighting.php",
+        "database/migrations/2015_12_07_195238_add_image_upload_types.php",
+        "database/migrations/2015_12_09_195748_add_user_avatars.php",
+        "database/migrations/2016_01_11_210908_add_external_auth_to_users.php",
+        "database/migrations/2016_02_25_184030_add_slug_to_revisions.php",
+        "database/migrations/2016_02_27_120329_update_permissions_and_roles.php",
+        "database/migrations/2016_02_28_084200_add_entity_access_controls.php",
+        "database/migrations/2016_03_09_203143_add_page_revision_types.php",
+        "database/migrations/2016_03_13_082138_add_page_drafts.php",
+        "database/migrations/2016_03_25_123157_add_markdown_support.php",
+        "database/migrations/2016_04_09_100730_add_view_permissions_to_roles.php",
+        "database/migrations/2016_04_20_192649_create_joint_permissions_table.php",
+        "database/migrations/2016_05_06_185215_create_tags_table.php",
+        "database/migrations/2016_07_07_181521_add_summary_to_page_revisions.php",
+        "database/migrations/2016_09_29_101449_remove_hidden_roles.php",
+        "database/migrations/2016_10_09_142037_create_attachments_table.php",
+        "database/migrations/2017_01_21_163556_create_cache_table.php",
+        "database/migrations/2017_01_21_163602_create_sessions_table.php",
+        "database/migrations/2017_03_19_091553_create_search_index_table.php",
+        "database/migrations/2017_04_20_185112_add_revision_counts.php",
+        "database/migrations/2017_07_02_152834_update_db_encoding_to_ut8mb4.php",
+        "database/migrations/2017_08_01_130541_create_comments_table.php",
+        "database/migrations/2017_08_29_102650_add_cover_image_display.php",
+        "database/migrations/2018_07_15_173514_add_role_external_auth_id.php",
+        "database/migrations/2018_08_04_115700_create_bookshelves_table.php",
+        "database/migrations/2019_07_07_112515_add_template_support.php",
+        "database/migrations/2019_08_17_140214_add_user_invites_table.php",
+        "database/migrations/2019_12_29_120917_add_api_auth.php",
+        "database/migrations/2020_08_04_111754_drop_joint_permissions_id.php",
+        "database/migrations/2020_08_04_131052_remove_role_name_field.php",
+        "database/migrations/2020_09_19_094251_add_activity_indexes.php",
+        "database/migrations/2020_09_27_210059_add_entity_soft_deletes.php",
+        "database/migrations/2020_09_27_210528_create_deletions_table.php",
+        "database/migrations/2020_11_07_232321_simplify_activities_table.php",
+        "database/migrations/2020_12_30_173528_add_owned_by_field_to_entities.php",
+        "database/migrations/2021_01_30_225441_add_settings_type_column.php",
+        "database/migrations/2021_03_08_215138_add_user_slug.php",
+        "database/migrations/2021_05_15_173110_create_favourites_table.php",
+        "database/migrations/2021_06_30_173111_create_mfa_values_table.php",
+        "database/migrations/2021_07_03_085038_add_mfa_enforced_to_roles_table.php",
+        "database/migrations/2021_08_28_161743_add_export_role_permission.php",
+        "database/migrations/2021_09_26_044614_add_activities_ip_column.php",
+        "database/migrations/2021_11_26_070438_add_index_for_user_ip.php",
+        "database/migrations/2021_12_07_111343_create_webhooks_table.php",
+        "database/migrations/2021_12_13_152024_create_jobs_table.php",
+        "database/migrations/2021_12_13_152120_create_failed_jobs_table.php",
+        "database/migrations/2022_01_03_154041_add_webhooks_timeout_error_columns.php",
+        "database/migrations/2022_04_17_101741_add_editor_change_field_and_permission.php",
+        "database/migrations/2022_04_25_140741_update_polymorphic_types.php",
+        "database/migrations/2022_07_16_170051_drop_joint_permission_type.php",
+        "database/migrations/2022_08_17_092941_create_references_table.php",
+        "database/migrations/2022_09_02_082910_fix_shelf_cover_image_types.php",
+        "database/migrations/2022_10_07_091406_flatten_entity_permissions_table.php",
+        "database/migrations/2022_10_08_104202_drop_entity_restricted_field.php",
+        "database/migrations/2023_01_24_104625_refactor_joint_permissions_storage.php",
+        "database/migrations/2023_01_28_141230_copy_color_settings_for_dark_mode.php",
+        "database/migrations/2023_02_20_093655_increase_attachments_path_length.php",
+        "database/migrations/2023_02_23_200227_add_updated_at_index_to_pages.php",
+        "database/migrations/2023_06_10_071823_remove_guest_user_secondary_roles.php",
+        "database/migrations/2023_06_25_181952_remove_bookshelf_create_entity_permissions.php",
+        "database/migrations/2023_07_25_124945_add_receive_notifications_role_permissions.php",
+        "database/migrations/2023_07_31_104430_create_watches_table.php",
+        "database/migrations/2023_08_21_174248_increase_cache_size.php",
+        "database/migrations/2023_12_02_104541_add_default_template_to_books.php",
+        "database/migrations/2023_12_17_140913_add_description_html_to_entities.php",
+        "database/migrations/2024_01_01_104542_add_default_template_to_chapters.php",
+        "database/migrations/2024_02_04_141358_add_views_updated_index.php",
+        "database/migrations/2024_05_04_154409_rename_activity_relation_columns.php",
+        "database/migrations/2024_09_29_140340_ensure_editor_value_set.php",
+        "database/migrations/2024_10_29_114420_add_import_role_permission.php",
+        "database/migrations/2024_11_02_160700_create_imports_table.php",
+        "database/migrations/2024_11_27_171039_add_instance_id_setting.php",
+        "database/migrations/2025_01_29_180933_create_sort_rules_table.php",
+        "database/migrations/2025_02_05_150842_add_sort_rule_id_to_books.php",
+        "database/migrations/2025_04_18_215145_add_content_refs_and_archived_to_comments.php",
+        "database/migrations/2025_09_02_111542_remove_unused_columns.php",
+        "database/migrations/2025_09_15_132850_create_entities_table.php",
+        "database/migrations/2025_09_15_134701_migrate_entity_data.php",
+        "database/migrations/2025_09_15_134751_update_entity_relation_columns.php",
+        "database/migrations/2025_09_15_134813_drop_old_entity_tables.php",
+        "database/migrations/2025_10_18_163331_clean_user_id_references.php",
+        "database/migrations/2025_10_22_134507_update_comments_relation_field_names.php",
+        "database/migrations/2025_11_23_161812_create_slug_history_table.php",
+        "database/migrations/2025_12_15_140219_create_mention_history_table.php",
+        "database/migrations/2025_12_19_103417_add_views_viewable_type_index.php",
+        "database/migrations/2026_04_19_141616_add_revision_view_all_permission.php",
+        "database/migrations/2026_07_27_201402_update_users_external_auth_id_collation.php",
+        "database/migrations/2026_10_10_130201_align_cache_and_jobs_schema_to_laravel.php",
+        "database/migrations/2026_11_01_111505_split_page_drafts_from_revisions.php",
+        "database/migrations/2026_11_01_114728_update_page_revisions_with_unique_numbers.php",
+        "database/migrations/2026_11_03_122945_set_default_editor_for_new_instances.php",
+        "database/migrations/2026_11_26_093045_rename_summary_to_changelog.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "database/migrations",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Permissions"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Uploads"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "entity",
+        "page",
+        "slug",
+        "permission",
+        "order"
+      ],
+      "across": [],
+      "files": [
+        "app/Entities/BreadcrumbsViewComposer.php",
+        "app/Entities/Controllers/BookApiController.php",
+        "app/Entities/Controllers/BookController.php",
+        "app/Entities/Controllers/BookshelfApiController.php",
+        "app/Entities/Controllers/BookshelfController.php",
+        "app/Entities/Controllers/ChapterApiController.php",
+        "app/Entities/Controllers/ChapterController.php",
+        "app/Entities/Controllers/PageApiController.php",
+        "app/Entities/Controllers/PageController.php",
+        "app/Entities/Controllers/PageRevisionApiController.php",
+        "app/Entities/Controllers/PageRevisionController.php",
+        "app/Entities/Controllers/PageTemplateController.php",
+        "app/Entities/Controllers/PageUpdateDraftController.php",
+        "app/Entities/Controllers/RecycleBinApiController.php",
+        "app/Entities/Controllers/RecycleBinController.php",
+        "app/Entities/EntityProvider.php",
+        "app/Entities/Models/Book.php",
+        "app/Entities/Models/BookChild.php",
+        "app/Entities/Models/Bookshelf.php",
+        "app/Entities/Models/Chapter.php",
+        "app/Entities/Models/ContainerTrait.php",
+        "app/Entities/Models/DeletableInterface.php",
+        "app/Entities/Models/Deletion.php",
+        "app/Entities/Models/Entity.php",
+        "app/Entities/Models/EntityContainerData.php",
+        "app/Entities/Models/EntityPageData.php",
+        "app/Entities/Models/EntityQueryBuilder.php",
+        "app/Entities/Models/EntityScope.php",
+        "app/Entities/Models/EntityTable.php",
+        "app/Entities/Models/HasCoverInterface.php",
+        "app/Entities/Models/HasDefaultTemplateInterface.php",
+        "app/Entities/Models/HasDescriptionInterface.php",
+        "app/Entities/Models/Page.php",
+        "app/Entities/Models/PageRevision.php",
+        "app/Entities/Models/PageUpdateDraft.php",
+        "app/Entities/Models/SlugHistory.php",
+        "app/Entities/Queries/BookQueries.php",
+        "app/Entities/Queries/BookshelfQueries.php",
+        "app/Entities/Queries/ChapterQueries.php",
+        "app/Entities/Queries/EntityQueries.php",
+        "app/Entities/Queries/PageQueries.php",
+        "app/Entities/Queries/PageRevisionQueries.php",
+        "app/Entities/Queries/PageUpdateDraftQueries.php",
+        "app/Entities/Queries/ProvidesEntityQueries.php",
+        "app/Entities/Queries/QueryPopular.php",
+        "app/Entities/Queries/QueryRecentlyViewed.php",
+        "app/Entities/Queries/QueryTopFavourites.php",
+        "app/Entities/Repos/BaseRepo.php",
+        "app/Entities/Repos/BookRepo.php",
+        "app/Entities/Repos/BookshelfRepo.php",
+        "app/Entities/Repos/ChapterRepo.php",
+        "app/Entities/Repos/DeletionRepo.php",
+        "app/Entities/Repos/PageRepo.php",
+        "app/Entities/Repos/PageUpdateDraftRepo.php",
+        "app/Entities/Repos/RevisionRepo.php",
+        "app/Entities/Tools/BookContents.php",
+        "app/Entities/Tools/Cloner.php",
+        "app/Entities/Tools/EntityCover.php",
+        "app/Entities/Tools/EntityDefaultTemplate.php",
+        "app/Entities/Tools/EntityHtmlDescription.php",
+        "app/Entities/Tools/EntityHydrator.php",
+        "app/Entities/Tools/HierarchyTransformer.php",
+        "app/Entities/Tools/Markdown/CheckboxConverter.php",
+        "app/Entities/Tools/Markdown/CustomDivConverter.php",
+        "app/Entities/Tools/Markdown/CustomImageConverter.php",
+        "app/Entities/Tools/Markdown/CustomListItemRenderer.php",
+        "app/Entities/Tools/Markdown/CustomParagraphConverter.php",
+        "app/Entities/Tools/Markdown/CustomStrikeThroughExtension.php",
+        "app/Entities/Tools/Markdown/CustomStrikethroughRenderer.php",
+        "app/Entities/Tools/Markdown/HtmlToMarkdown.php",
+        "app/Entities/Tools/Markdown/MarkdownToHtml.php",
+        "app/Entities/Tools/Markdown/SpacedTagFallbackConverter.php",
+        "app/Entities/Tools/MixedEntityListLoader.php",
+        "app/Entities/Tools/MixedEntityRequestHelper.php",
+        "app/Entities/Tools/NextPreviousContentLocator.php",
+        "app/Entities/Tools/PageContent.php",
+        "app/Entities/Tools/PageEditActivity.php",
+        "app/Entities/Tools/PageEditorData.php",
+        "app/Entities/Tools/PageEditorType.php",
+        "app/Entities/Tools/PageIncludeContent.php",
+        "app/Entities/Tools/PageIncludeParser.php",
+        "app/Entities/Tools/PageIncludeTag.php",
+        "app/Entities/Tools/ParentChanger.php",
+        "app/Entities/Tools/PermissionsUpdater.php",
+        "app/Entities/Tools/ShelfContext.php",
+        "app/Entities/Tools/SiblingFetcher.php",
+        "app/Entities/Tools/SlugGenerator.php",
+        "app/Entities/Tools/SlugHistory.php",
+        "app/Entities/Tools/TrashCan.php"
+      ],
+      "flat": false,
+      "inside": 0.4099999964237213,
+      "path": "app/Entities",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Activity"
+          },
+          "links": 38
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Permissions"
+          },
+          "links": 31
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Exceptions"
+          },
+          "links": 30
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Util"
+          },
+          "links": 28
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Uploads"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Users"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/App"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/References"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Sorting"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Search"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Theming"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Api"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "window",
+        "html",
+        "button",
+        "style",
+        "document"
+      ],
+      "across": [],
+      "files": [
+        "resources/js/components/add-remove-rows.js",
+        "resources/js/components/ajax-delete-row.ts",
+        "resources/js/components/ajax-form.js",
+        "resources/js/components/api-nav.ts",
+        "resources/js/components/attachments-list.js",
+        "resources/js/components/attachments.js",
+        "resources/js/components/auto-submit.js",
+        "resources/js/components/auto-suggest.js",
+        "resources/js/components/back-to-top.ts",
+        "resources/js/components/book-sort.js",
+        "resources/js/components/chapter-contents.js",
+        "resources/js/components/code-editor.js",
+        "resources/js/components/code-highlighter.js",
+        "resources/js/components/code-textarea.js",
+        "resources/js/components/collapsible.js",
+        "resources/js/components/component.js",
+        "resources/js/components/confirm-dialog.ts",
+        "resources/js/components/details-highlighter.js",
+        "resources/js/components/dropdown-search.js",
+        "resources/js/components/dropdown.ts",
+        "resources/js/components/dropzone.js",
+        "resources/js/components/editor-toolbox.ts",
+        "resources/js/components/entity-permissions.js",
+        "resources/js/components/entity-search.js",
+        "resources/js/components/entity-selector-popup.ts",
+        "resources/js/components/entity-selector.ts",
+        "resources/js/components/event-emit-select.js",
+        "resources/js/components/expand-toggle.js",
+        "resources/js/components/global-search.js",
+        "resources/js/components/header-mobile-toggle.js",
+        "resources/js/components/image-manager.js",
+        "resources/js/components/image-picker.js",
+        "resources/js/components/index.ts",
+        "resources/js/components/layout-editor.ts",
+        "resources/js/components/list-sort-control.js",
+        "resources/js/components/loading-button.ts",
+        "resources/js/components/markdown-editor.js",
+        "resources/js/components/new-user-password.js",
+        "resources/js/components/notification.js",
+        "resources/js/components/optional-input.js",
+        "resources/js/components/page-comment-reference.ts",
+        "resources/js/components/page-comment.ts",
+        "resources/js/components/page-comments.ts",
+        "resources/js/components/page-display.js",
+        "resources/js/components/page-editor.ts",
+        "resources/js/components/page-picker.js",
+        "resources/js/components/permissions-table.js",
+        "resources/js/components/pointer.ts",
+        "resources/js/components/popup.js",
+        "resources/js/components/setting-app-color-scheme.js",
+        "resources/js/components/setting-color-picker.js",
+        "resources/js/components/setting-homepage-control.js",
+        "resources/js/components/shelf-sort.js",
+        "resources/js/components/shortcut-input.js",
+        "resources/js/components/shortcuts.js",
+        "resources/js/components/sort-rule-manager.ts",
+        "resources/js/components/sortable-list.js",
+        "resources/js/components/submit-on-change.js",
+        "resources/js/components/tabs.ts",
+        "resources/js/components/tag-manager.js",
+        "resources/js/components/template-manager.js",
+        "resources/js/components/toggle-switch.ts",
+        "resources/js/components/toolbox-contents.ts",
+        "resources/js/components/tri-layout.ts",
+        "resources/js/components/user-select.js",
+        "resources/js/components/webhook-events.js",
+        "resources/js/components/wysiwyg-editor-tinymce.js",
+        "resources/js/components/wysiwyg-editor.js",
+        "resources/js/components/wysiwyg-input.ts"
+      ],
+      "flat": false,
+      "inside": 0.6700000166893005,
+      "path": "resources/js/components",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/js/services"
+          },
+          "links": 54
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/js/wysiwyg"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/js/markdown"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/js/wysiwyg-tinymce"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "user",
+        "redirect",
+        "login",
+        "email",
+        "message"
+      ],
+      "across": [],
+      "files": [
+        "app/Access/Controllers/ConfirmEmailController.php",
+        "app/Access/Controllers/ForgotPasswordController.php",
+        "app/Access/Controllers/HandlesPartialLogins.php",
+        "app/Access/Controllers/LoginController.php",
+        "app/Access/Controllers/MfaBackupCodesController.php",
+        "app/Access/Controllers/MfaController.php",
+        "app/Access/Controllers/MfaTotpController.php",
+        "app/Access/Controllers/OidcController.php",
+        "app/Access/Controllers/RegisterController.php",
+        "app/Access/Controllers/ResetPasswordController.php",
+        "app/Access/Controllers/Saml2Controller.php",
+        "app/Access/Controllers/SessionController.php",
+        "app/Access/Controllers/SocialController.php",
+        "app/Access/Controllers/ThrottlesLogins.php",
+        "app/Access/Controllers/UserInviteController.php",
+        "app/Access/EmailConfirmationService.php",
+        "app/Access/ExternalBaseUserProvider.php",
+        "app/Access/GroupSyncService.php",
+        "app/Access/Guards/AsyncExternalBaseSessionGuard.php",
+        "app/Access/Guards/ExternalBaseSessionGuard.php",
+        "app/Access/Guards/LdapSessionGuard.php",
+        "app/Access/Ldap.php",
+        "app/Access/LdapService.php",
+        "app/Access/LoginService.php",
+        "app/Access/Mfa/BackupCodeService.php",
+        "app/Access/Mfa/MfaSession.php",
+        "app/Access/Mfa/MfaValue.php",
+        "app/Access/Mfa/MfaVerificationLimiter.php",
+        "app/Access/Mfa/TotpService.php",
+        "app/Access/Mfa/TotpValidationRule.php",
+        "app/Access/Notifications/ConfirmEmailNotification.php",
+        "app/Access/Notifications/ResetPasswordNotification.php",
+        "app/Access/Notifications/UserInviteNotification.php",
+        "app/Access/Oidc/OidcAccessToken.php",
+        "app/Access/Oidc/OidcException.php",
+        "app/Access/Oidc/OidcIdToken.php",
+        "app/Access/Oidc/OidcInvalidKeyException.php",
+        "app/Access/Oidc/OidcInvalidTokenException.php",
+        "app/Access/Oidc/OidcIssuerDiscoveryException.php",
+        "app/Access/Oidc/OidcJwtSigningKey.php",
+        "app/Access/Oidc/OidcJwtWithClaims.php",
+        "app/Access/Oidc/OidcOAuthProvider.php",
+        "app/Access/Oidc/OidcProviderSettings.php",
+        "app/Access/Oidc/OidcService.php",
+        "app/Access/Oidc/OidcUserDetails.php",
+        "app/Access/Oidc/OidcUserinfoResponse.php",
+        "app/Access/Oidc/ProvidesClaims.php",
+        "app/Access/RegistrationService.php",
+        "app/Access/Saml2Service.php",
+        "app/Access/SocialAccount.php",
+        "app/Access/SocialAuthService.php",
+        "app/Access/SocialDriverManager.php",
+        "app/Access/UserInviteException.php",
+        "app/Access/UserInviteService.php",
+        "app/Access/UserTokenService.php"
+      ],
+      "flat": false,
+      "inside": 0.38999998569488525,
+      "path": "app/Access",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Exceptions"
+          },
+          "links": 42
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Users"
+          },
+          "links": 27
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Activity"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/App"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Theming"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Uploads"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Util"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Permissions"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "user",
+        "entity",
+        "activity",
+        "page",
+        "permission"
+      ],
+      "across": [],
+      "files": [
+        "app/Activity/ActivityQueries.php",
+        "app/Activity/ActivityType.php",
+        "app/Activity/CommentRepo.php",
+        "app/Activity/Controllers/AuditLogApiController.php",
+        "app/Activity/Controllers/AuditLogController.php",
+        "app/Activity/Controllers/CommentApiController.php",
+        "app/Activity/Controllers/CommentController.php",
+        "app/Activity/Controllers/FavouriteController.php",
+        "app/Activity/Controllers/TagApiController.php",
+        "app/Activity/Controllers/TagController.php",
+        "app/Activity/Controllers/WatchController.php",
+        "app/Activity/Controllers/WebhookController.php",
+        "app/Activity/DispatchWebhookJob.php",
+        "app/Activity/Models/Activity.php",
+        "app/Activity/Models/Comment.php",
+        "app/Activity/Models/Favouritable.php",
+        "app/Activity/Models/Favourite.php",
+        "app/Activity/Models/Loggable.php",
+        "app/Activity/Models/MentionHistory.php",
+        "app/Activity/Models/Tag.php",
+        "app/Activity/Models/View.php",
+        "app/Activity/Models/Viewable.php",
+        "app/Activity/Models/Watch.php",
+        "app/Activity/Models/Webhook.php",
+        "app/Activity/Models/WebhookTrackedEvent.php",
+        "app/Activity/Notifications/Handlers/BaseNotificationHandler.php",
+        "app/Activity/Notifications/Handlers/CommentCreationNotificationHandler.php",
+        "app/Activity/Notifications/Handlers/CommentMentionNotificationHandler.php",
+        "app/Activity/Notifications/Handlers/NotificationHandler.php",
+        "app/Activity/Notifications/Handlers/PageCreationNotificationHandler.php",
+        "app/Activity/Notifications/Handlers/PageUpdateNotificationHandler.php",
+        "app/Activity/Notifications/MessageParts/EntityLinkMessageLine.php",
+        "app/Activity/Notifications/MessageParts/EntityPathMessageLine.php",
+        "app/Activity/Notifications/MessageParts/LinkedMailMessageLine.php",
+        "app/Activity/Notifications/MessageParts/ListMessageLine.php",
+        "app/Activity/Notifications/Messages/BaseActivityNotification.php",
+        "app/Activity/Notifications/Messages/CommentCreationNotification.php",
+        "app/Activity/Notifications/Messages/CommentMentionNotification.php",
+        "app/Activity/Notifications/Messages/PageCreationNotification.php",
+        "app/Activity/Notifications/Messages/PageUpdateNotification.php",
+        "app/Activity/Notifications/NotificationManager.php",
+        "app/Activity/Queries/WebhooksAllPaginatedAndSorted.php",
+        "app/Activity/TagRepo.php",
+        "app/Activity/Tools/ActivityLogger.php",
+        "app/Activity/Tools/CommentTree.php",
+        "app/Activity/Tools/CommentTreeNode.php",
+        "app/Activity/Tools/EntityWatchers.php",
+        "app/Activity/Tools/IpFormatter.php",
+        "app/Activity/Tools/MentionParser.php",
+        "app/Activity/Tools/TagClassGenerator.php",
+        "app/Activity/Tools/UserEntityWatchOptions.php",
+        "app/Activity/Tools/WatchedParentDetails.php",
+        "app/Activity/Tools/WebhookFormatter.php",
+        "app/Activity/WatchLevels.php"
+      ],
+      "flat": false,
+      "inside": 0.33000001311302185,
+      "path": "app/Activity",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Entities"
+          },
+          "links": 44
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Permissions"
+          },
+          "links": 21
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Users"
+          },
+          "links": 19
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Util"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/App"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Settings"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Theming"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Exceptions"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Sorting"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Translation"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "view",
+        "shelve",
+        "user",
+        "page",
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "app/View/BaseViewBlock.php",
+        "app/View/LayoutController.php",
+        "app/View/SimpleViewBlock.php",
+        "app/View/ViewBlockDefaults.php",
+        "app/View/ViewBlockInterface.php",
+        "app/View/ViewBlockManager.php",
+        "app/View/ViewBlockPreferences.php",
+        "app/View/ViewBlocks/BooksIndexActions.php",
+        "app/View/ViewBlocks/BooksIndexNew.php",
+        "app/View/ViewBlocks/BooksIndexPopular.php",
+        "app/View/ViewBlocks/BooksIndexRecents.php",
+        "app/View/ViewBlocks/BooksShowActions.php",
+        "app/View/ViewBlocks/BooksShowActivity.php",
+        "app/View/ViewBlocks/BooksShowDetails.php",
+        "app/View/ViewBlocks/BooksShowSearchForm.php",
+        "app/View/ViewBlocks/BooksShowShelves.php",
+        "app/View/ViewBlocks/BooksShowTags.php",
+        "app/View/ViewBlocks/ChaptersShowActions.php",
+        "app/View/ViewBlocks/ChaptersShowBookTree.php",
+        "app/View/ViewBlocks/ChaptersShowDetails.php",
+        "app/View/ViewBlocks/ChaptersShowSearchForm.php",
+        "app/View/ViewBlocks/ChaptersShowTags.php",
+        "app/View/ViewBlocks/HomeActions.php",
+        "app/View/ViewBlocks/HomeRecentActivity.php",
+        "app/View/ViewBlocks/HomeRecentDrafts.php",
+        "app/View/ViewBlocks/HomeRecentlyUpdatedPages.php",
+        "app/View/ViewBlocks/HomeRecentlyViewedOrRecentBooks.php",
+        "app/View/ViewBlocks/HomeTopFavourites.php",
+        "app/View/ViewBlocks/PagesShowActions.php",
+        "app/View/ViewBlocks/PagesShowAttachments.php",
+        "app/View/ViewBlocks/PagesShowBookTree.php",
+        "app/View/ViewBlocks/PagesShowDetails.php",
+        "app/View/ViewBlocks/PagesShowPageNav.php",
+        "app/View/ViewBlocks/PagesShowTags.php",
+        "app/View/ViewBlocks/ShelvesIndexActions.php",
+        "app/View/ViewBlocks/ShelvesIndexNew.php",
+        "app/View/ViewBlocks/ShelvesIndexPopular.php",
+        "app/View/ViewBlocks/ShelvesIndexRecents.php",
+        "app/View/ViewBlocks/ShelvesShowActions.php",
+        "app/View/ViewBlocks/ShelvesShowActivity.php",
+        "app/View/ViewBlocks/ShelvesShowDetails.php",
+        "app/View/ViewBlocks/ShelvesShowTags.php"
+      ],
+      "flat": false,
+      "inside": 0.46000000834465027,
+      "path": "app/View",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Entities"
+          },
+          "links": 31
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Activity"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/References"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "message",
+        "api",
+        "user",
+        "response",
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "app/Exceptions/ApiAuthException.php",
+        "app/Exceptions/BookStackExceptionHandlerPage.php",
+        "app/Exceptions/ConfirmationEmailException.php",
+        "app/Exceptions/FileUploadException.php",
+        "app/Exceptions/Handler.php",
+        "app/Exceptions/HttpFetchException.php",
+        "app/Exceptions/ImageUploadException.php",
+        "app/Exceptions/JsonDebugException.php",
+        "app/Exceptions/LdapException.php",
+        "app/Exceptions/LoginAttemptEmailNeededException.php",
+        "app/Exceptions/LoginAttemptException.php",
+        "app/Exceptions/LoginAttemptInvalidUserException.php",
+        "app/Exceptions/MoveOperationException.php",
+        "app/Exceptions/NotFoundException.php",
+        "app/Exceptions/NotifyException.php",
+        "app/Exceptions/PdfExportException.php",
+        "app/Exceptions/PermissionsException.php",
+        "app/Exceptions/PrettyException.php",
+        "app/Exceptions/RevisionDeleteException.php",
+        "app/Exceptions/SamlException.php",
+        "app/Exceptions/ShowsApiExceptionMessage.php",
+        "app/Exceptions/SocialDriverNotConfigured.php",
+        "app/Exceptions/SocialSignInAccountNotUsed.php",
+        "app/Exceptions/SocialSignInException.php",
+        "app/Exceptions/StoppedAuthenticationException.php",
+        "app/Exceptions/ThemeException.php",
+        "app/Exceptions/UserRegistrationException.php",
+        "app/Exceptions/UserTokenExpiredException.php",
+        "app/Exceptions/UserTokenNotFoundException.php",
+        "app/Exceptions/UserUpdateException.php",
+        "app/Exceptions/ZipExportException.php",
+        "app/Exceptions/ZipImportException.php",
+        "app/Exceptions/ZipValidationException.php"
+      ],
+      "flat": false,
+      "inside": 0.14000000059604645,
+      "path": "app/Exceptions",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Access"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Users"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/App"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "file",
+        "html",
+        "intval",
+        "page",
+        "image"
+      ],
+      "across": [],
+      "files": [
+        "app/Exports/Controllers/BookExportApiController.php",
+        "app/Exports/Controllers/BookExportController.php",
+        "app/Exports/Controllers/ChapterExportApiController.php",
+        "app/Exports/Controllers/ChapterExportController.php",
+        "app/Exports/Controllers/ImportApiController.php",
+        "app/Exports/Controllers/ImportController.php",
+        "app/Exports/Controllers/PageExportApiController.php",
+        "app/Exports/Controllers/PageExportController.php",
+        "app/Exports/ExportFormatter.php",
+        "app/Exports/Import.php",
+        "app/Exports/ImportRepo.php",
+        "app/Exports/PdfGenerator.php",
+        "app/Exports/ZipExports/Models/ZipExportAttachment.php",
+        "app/Exports/ZipExports/Models/ZipExportBook.php",
+        "app/Exports/ZipExports/Models/ZipExportChapter.php",
+        "app/Exports/ZipExports/Models/ZipExportImage.php",
+        "app/Exports/ZipExports/Models/ZipExportModel.php",
+        "app/Exports/ZipExports/Models/ZipExportPage.php",
+        "app/Exports/ZipExports/Models/ZipExportTag.php",
+        "app/Exports/ZipExports/ZipExportBuilder.php",
+        "app/Exports/ZipExports/ZipExportFiles.php",
+        "app/Exports/ZipExports/ZipExportReader.php",
+        "app/Exports/ZipExports/ZipExportReferences.php",
+        "app/Exports/ZipExports/ZipExportValidator.php",
+        "app/Exports/ZipExports/ZipFileReferenceRule.php",
+        "app/Exports/ZipExports/ZipImportReferences.php",
+        "app/Exports/ZipExports/ZipImportRunner.php",
+        "app/Exports/ZipExports/ZipReferenceParser.php",
+        "app/Exports/ZipExports/ZipUniqueIdRule.php",
+        "app/Exports/ZipExports/ZipValidationHelper.php"
+      ],
+      "flat": false,
+      "inside": 0.4300000071525574,
+      "path": "app/Exports",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Entities"
+          },
+          "links": 44
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Uploads"
+          },
+          "links": 23
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Exceptions"
+          },
+          "links": 17
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Permissions"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/References"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Util"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/App"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Activity"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Users"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "request",
+        "response",
+        "redirect",
+        "header",
+        "user"
+      ],
+      "across": [],
+      "files": [
+        "app/Http/ApiController.php",
+        "app/Http/Controller.php",
+        "app/Http/DownloadResponseFactory.php",
+        "app/Http/HttpClientHistory.php",
+        "app/Http/HttpRequestService.php",
+        "app/Http/Kernel.php",
+        "app/Http/Middleware/ApiAuthenticate.php",
+        "app/Http/Middleware/ApplySecurityHeaders.php",
+        "app/Http/Middleware/Authenticate.php",
+        "app/Http/Middleware/AuthenticatedOrPendingMfa.php",
+        "app/Http/Middleware/CheckEmailConfirmed.php",
+        "app/Http/Middleware/CheckGuard.php",
+        "app/Http/Middleware/CheckUserHasPermission.php",
+        "app/Http/Middleware/ClearPerRequestCaches.php",
+        "app/Http/Middleware/EncryptCookies.php",
+        "app/Http/Middleware/Localization.php",
+        "app/Http/Middleware/PreventRequestForgery.php",
+        "app/Http/Middleware/PreventRequestsDuringMaintenance.php",
+        "app/Http/Middleware/PreventResponseCaching.php",
+        "app/Http/Middleware/RedirectIfAuthenticated.php",
+        "app/Http/Middleware/RunThemeActions.php",
+        "app/Http/Middleware/StartSessionExtended.php",
+        "app/Http/Middleware/StartSessionIfCookieExists.php",
+        "app/Http/Middleware/ThrottleApiRequests.php",
+        "app/Http/Middleware/TrimStrings.php",
+        "app/Http/Middleware/TrustHosts.php",
+        "app/Http/Middleware/TrustProxies.php",
+        "app/Http/RangeSupportedStream.php",
+        "app/Http/Request.php"
+      ],
+      "flat": false,
+      "inside": 0.05999999865889549,
+      "path": "app/Http",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Access"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Permissions"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Exceptions"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Util"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Users"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Activity"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/View"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/App"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Theming"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/App/Providers"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Api"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Translation"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "faker",
+        "sentence",
+        "entity",
+        "activity",
+        "slug"
+      ],
+      "across": [],
+      "files": [
+        "database/factories/Access/Mfa/MfaValueFactory.php",
+        "database/factories/Access/SocialAccountFactory.php",
+        "database/factories/Activity/Models/ActivityFactory.php",
+        "database/factories/Activity/Models/CommentFactory.php",
+        "database/factories/Activity/Models/FavouriteFactory.php",
+        "database/factories/Activity/Models/TagFactory.php",
+        "database/factories/Activity/Models/WatchFactory.php",
+        "database/factories/Activity/Models/WebhookFactory.php",
+        "database/factories/Activity/Models/WebhookTrackedEventFactory.php",
+        "database/factories/Api/ApiTokenFactory.php",
+        "database/factories/Entities/Models/BookFactory.php",
+        "database/factories/Entities/Models/BookshelfFactory.php",
+        "database/factories/Entities/Models/ChapterFactory.php",
+        "database/factories/Entities/Models/DeletionFactory.php",
+        "database/factories/Entities/Models/PageFactory.php",
+        "database/factories/Entities/Models/PageRevisionFactory.php",
+        "database/factories/Entities/Models/PageUpdateDraftFactory.php",
+        "database/factories/Entities/Models/SlugHistoryFactory.php",
+        "database/factories/Exports/ImportFactory.php",
+        "database/factories/Sorting/SortRuleFactory.php",
+        "database/factories/Uploads/AttachmentFactory.php",
+        "database/factories/Uploads/ImageFactory.php",
+        "database/factories/Users/Models/RoleFactory.php",
+        "database/factories/Users/Models/UserFactory.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "database/factories",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Users"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Entities"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Activity"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Sorting"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Api"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "html",
+        "uri",
+        "strtolower",
+        "path",
+        "document"
+      ],
+      "across": [],
+      "files": [
+        "app/Util/CspService.php",
+        "app/Util/DatabaseTransaction.php",
+        "app/Util/DateFormatter.php",
+        "app/Util/FilePathNormalizer.php",
+        "app/Util/HtmlContentFilter.php",
+        "app/Util/HtmlContentFilterConfig.php",
+        "app/Util/HtmlDescriptionFilter.php",
+        "app/Util/HtmlDocument.php",
+        "app/Util/HtmlNonceApplicator.php",
+        "app/Util/HtmlPurifier/ConfiguredHtmlPurifier.php",
+        "app/Util/HtmlPurifier/Filters/UriEnsureScheme.php",
+        "app/Util/HtmlPurifier/Filters/UriLimitFileProtocolToAnchors.php",
+        "app/Util/HtmlPurifier/Filters/UriMakeAbsolute.php",
+        "app/Util/HtmlPurifier/SftpUriScheme.php",
+        "app/Util/HtmlPurifier/SrcsetAttrDef.php",
+        "app/Util/HtmlToPlainText.php",
+        "app/Util/OutOfMemoryHandler.php",
+        "app/Util/SimpleListOptions.php",
+        "app/Util/SsrUrlValidator.php",
+        "app/Util/SvgIcon.php",
+        "app/Util/UrlComparison.php",
+        "app/Util/UrlFilter.php",
+        "app/Util/WebSafeMimeSniffer.php"
+      ],
+      "flat": false,
+      "inside": 0.14000000059604645,
+      "path": "app/Util",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Exceptions"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/App"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "tinymce",
+        "dom",
+        "tooltip",
+        "icon",
+        "button"
+      ],
+      "across": [],
+      "files": [
+        "public/libs/tinymce/plugins/advlist/plugin.min.js",
+        "public/libs/tinymce/plugins/anchor/plugin.min.js",
+        "public/libs/tinymce/plugins/autolink/plugin.min.js",
+        "public/libs/tinymce/plugins/autoresize/plugin.min.js",
+        "public/libs/tinymce/plugins/autosave/plugin.min.js",
+        "public/libs/tinymce/plugins/code/plugin.min.js",
+        "public/libs/tinymce/plugins/importcss/plugin.min.js",
+        "public/libs/tinymce/plugins/insertdatetime/plugin.min.js",
+        "public/libs/tinymce/plugins/nonbreaking/plugin.min.js",
+        "public/libs/tinymce/plugins/pagebreak/plugin.min.js",
+        "public/libs/tinymce/plugins/preview/plugin.min.js",
+        "public/libs/tinymce/plugins/save/plugin.min.js",
+        "public/libs/tinymce/plugins/visualblocks/plugin.min.js",
+        "public/libs/tinymce/skins/content/dark/content.js",
+        "public/libs/tinymce/skins/content/default/content.js",
+        "public/libs/tinymce/skins/content/document/content.js",
+        "public/libs/tinymce/skins/content/tinymce-5-dark/content.js",
+        "public/libs/tinymce/skins/content/tinymce-5/content.js",
+        "public/libs/tinymce/skins/content/writer/content.js",
+        "public/libs/tinymce/skins/ui/tinymce-5-dark/skin.shadowdom.js",
+        "public/libs/tinymce/skins/ui/tinymce-5/skin.shadowdom.js",
+        "public/libs/tinymce/tinymce.d.ts"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "public/libs",
+      "uses": []
+    },
+    {
+      "about": [
+        "storage",
+        "path",
+        "explode",
+        "php",
+        "server"
+      ],
+      "across": [],
+      "files": [
+        "app/Config/api.php",
+        "app/Config/app.php",
+        "app/Config/auth.php",
+        "app/Config/cache.php",
+        "app/Config/clockwork.php",
+        "app/Config/database.php",
+        "app/Config/debugbar.php",
+        "app/Config/exports.php",
+        "app/Config/filesystems.php",
+        "app/Config/hashing.php",
+        "app/Config/logging.php",
+        "app/Config/mail.php",
+        "app/Config/oidc.php",
+        "app/Config/queue.php",
+        "app/Config/saml2.php",
+        "app/Config/services.php",
+        "app/Config/session.php",
+        "app/Config/setting-defaults.php",
+        "app/Config/view.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "app/Config",
+      "uses": []
+    },
+    {
+      "about": [
+        "image",
+        "file",
+        "path",
+        "storage",
+        "page"
+      ],
+      "across": [],
+      "files": [
+        "app/Uploads/Attachment.php",
+        "app/Uploads/AttachmentService.php",
+        "app/Uploads/Controllers/AttachmentApiController.php",
+        "app/Uploads/Controllers/AttachmentController.php",
+        "app/Uploads/Controllers/DrawioImageController.php",
+        "app/Uploads/Controllers/GalleryImageController.php",
+        "app/Uploads/Controllers/ImageController.php",
+        "app/Uploads/Controllers/ImageGalleryApiController.php",
+        "app/Uploads/DataUri.php",
+        "app/Uploads/DataUriMimeRule.php",
+        "app/Uploads/FaviconHandler.php",
+        "app/Uploads/FileStorage.php",
+        "app/Uploads/Image.php",
+        "app/Uploads/ImageRepo.php",
+        "app/Uploads/ImageResizer.php",
+        "app/Uploads/ImageService.php",
+        "app/Uploads/ImageStorage.php",
+        "app/Uploads/ImageStorageDisk.php",
+        "app/Uploads/UserAvatars.php"
+      ],
+      "flat": false,
+      "inside": 0.2199999988079071,
+      "path": "app/Uploads",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Exceptions"
+          },
+          "links": 18
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Entities"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Permissions"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Util"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Users"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/App"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "editor",
+        "window",
+        "icon",
+        "html",
+        "button"
+      ],
+      "across": [],
+      "files": [
+        "resources/js/wysiwyg-tinymce/common-events.js",
+        "resources/js/wysiwyg-tinymce/config.js",
+        "resources/js/wysiwyg-tinymce/drop-paste-handling.js",
+        "resources/js/wysiwyg-tinymce/filters.js",
+        "resources/js/wysiwyg-tinymce/fixes.js",
+        "resources/js/wysiwyg-tinymce/icons.js",
+        "resources/js/wysiwyg-tinymce/plugin-codeeditor.js",
+        "resources/js/wysiwyg-tinymce/plugin-drawio.js",
+        "resources/js/wysiwyg-tinymce/plugins-about.js",
+        "resources/js/wysiwyg-tinymce/plugins-customhr.js",
+        "resources/js/wysiwyg-tinymce/plugins-details.js",
+        "resources/js/wysiwyg-tinymce/plugins-imagemanager.js",
+        "resources/js/wysiwyg-tinymce/plugins-stub.js",
+        "resources/js/wysiwyg-tinymce/plugins-table-additions.js",
+        "resources/js/wysiwyg-tinymce/plugins-tasklist.js",
+        "resources/js/wysiwyg-tinymce/scrolling.js",
+        "resources/js/wysiwyg-tinymce/shortcuts.js",
+        "resources/js/wysiwyg-tinymce/toolbars.js",
+        "resources/js/wysiwyg-tinymce/util.js"
+      ],
+      "flat": false,
+      "inside": 0.8199999928474426,
+      "path": "resources/js/wysiwyg-tinymce",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/js/services"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "comment",
+        "user",
+        "connection",
+        "email",
+        "database"
+      ],
+      "across": [],
+      "files": [
+        "app/Console/Commands/AssignSortRuleCommand.php",
+        "app/Console/Commands/CleanupImagesCommand.php",
+        "app/Console/Commands/ClearActivityCommand.php",
+        "app/Console/Commands/ClearRevisionsCommand.php",
+        "app/Console/Commands/ClearViewsCommand.php",
+        "app/Console/Commands/CopyShelfPermissionsCommand.php",
+        "app/Console/Commands/CreateAdminCommand.php",
+        "app/Console/Commands/DeleteUsersCommand.php",
+        "app/Console/Commands/HandlesSingleUser.php",
+        "app/Console/Commands/InstallModuleCommand.php",
+        "app/Console/Commands/RefreshAvatarCommand.php",
+        "app/Console/Commands/RegeneratePermissionsCommand.php",
+        "app/Console/Commands/RegenerateReferencesCommand.php",
+        "app/Console/Commands/RegenerateSearchCommand.php",
+        "app/Console/Commands/ResetMfaCommand.php",
+        "app/Console/Commands/UpdatePageEditorCommand.php",
+        "app/Console/Commands/UpdateUrlCommand.php",
+        "app/Console/Commands/UpgradeDatabaseEncodingCommand.php"
+      ],
+      "flat": false,
+      "inside": 0.05999999865889549,
+      "path": "app/Console/Commands",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Entities"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Users"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Theming"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Activity"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Uploads"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Sorting"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Util"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/References"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Permissions"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Search"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "user",
+        "order",
+        "permission",
+        "select",
+        "role"
+      ],
+      "across": [],
+      "files": [
+        "app/Users/Controllers/RoleApiController.php",
+        "app/Users/Controllers/RoleController.php",
+        "app/Users/Controllers/UserAccountController.php",
+        "app/Users/Controllers/UserApiController.php",
+        "app/Users/Controllers/UserController.php",
+        "app/Users/Controllers/UserPreferencesController.php",
+        "app/Users/Controllers/UserProfileController.php",
+        "app/Users/Controllers/UserSearchController.php",
+        "app/Users/Models/HasCreatorAndUpdater.php",
+        "app/Users/Models/OwnableInterface.php",
+        "app/Users/Models/Role.php",
+        "app/Users/Models/User.php",
+        "app/Users/Queries/RolesAllPaginatedAndSorted.php",
+        "app/Users/Queries/UserContentCounts.php",
+        "app/Users/Queries/UserRecentlyCreatedContent.php",
+        "app/Users/Queries/UsersAllPaginatedAndSorted.php",
+        "app/Users/UserRepo.php"
+      ],
+      "flat": false,
+      "inside": 0.11999999731779099,
+      "path": "app/Users",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Permissions"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Access"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Activity"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Exceptions"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Util"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Uploads"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Entities"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/App"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Settings"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Translation"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/View"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Api"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "link",
+        "quote",
+        "preg",
+        "url",
+        "entity"
+      ],
+      "across": [],
+      "files": [
+        "app/References/CrossLinkParser.php",
+        "app/References/ModelResolvers/AttachmentModelResolver.php",
+        "app/References/ModelResolvers/BookLinkModelResolver.php",
+        "app/References/ModelResolvers/BookshelfLinkModelResolver.php",
+        "app/References/ModelResolvers/ChapterLinkModelResolver.php",
+        "app/References/ModelResolvers/CrossLinkModelResolver.php",
+        "app/References/ModelResolvers/ImageModelResolver.php",
+        "app/References/ModelResolvers/PageLinkModelResolver.php",
+        "app/References/ModelResolvers/PagePermalinkModelResolver.php",
+        "app/References/Reference.php",
+        "app/References/ReferenceChangeContext.php",
+        "app/References/ReferenceController.php",
+        "app/References/ReferenceFetcher.php",
+        "app/References/ReferenceStore.php",
+        "app/References/ReferenceUpdater.php"
+      ],
+      "flat": false,
+      "inside": 0.23999999463558197,
+      "path": "app/References",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Entities"
+          },
+          "links": 22
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/App"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Uploads"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Util"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Permissions"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "document",
+        "html",
+        "window",
+        "style",
+        "message"
+      ],
+      "across": [],
+      "files": [
+        "resources/js/services/animations.ts",
+        "resources/js/services/clipboard.ts",
+        "resources/js/services/components.ts",
+        "resources/js/services/dates.ts",
+        "resources/js/services/dom.ts",
+        "resources/js/services/drawio.ts",
+        "resources/js/services/events.ts",
+        "resources/js/services/http.ts",
+        "resources/js/services/keyboard-navigation.ts",
+        "resources/js/services/multi-lists.ts",
+        "resources/js/services/store.ts",
+        "resources/js/services/text.ts",
+        "resources/js/services/translations.ts",
+        "resources/js/services/util.ts",
+        "resources/js/services/vdom.ts"
+      ],
+      "flat": false,
+      "inside": 0.07000000029802322,
+      "path": "resources/js/services",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/js/components"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "permission",
+        "role",
+        "entity",
+        "chapter",
+        "evaluator"
+      ],
+      "across": [],
+      "files": [
+        "app/Permissions/ContentPermissionApiController.php",
+        "app/Permissions/EntityPermissionEvaluator.php",
+        "app/Permissions/JointPermissionBuilder.php",
+        "app/Permissions/MassEntityPermissionEvaluator.php",
+        "app/Permissions/Models/EntityPermission.php",
+        "app/Permissions/Models/JointPermission.php",
+        "app/Permissions/Models/RolePermission.php",
+        "app/Permissions/Permission.php",
+        "app/Permissions/PermissionApplicator.php",
+        "app/Permissions/PermissionFormData.php",
+        "app/Permissions/PermissionStatus.php",
+        "app/Permissions/PermissionsController.php",
+        "app/Permissions/PermissionsRepo.php",
+        "app/Permissions/SimpleEntityData.php"
+      ],
+      "flat": false,
+      "inside": 0.10999999940395355,
+      "path": "app/Permissions",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Entities"
+          },
+          "links": 17
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Users"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/App"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Util"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Activity"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Exceptions"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "search",
+        "negated",
+        "entity",
+        "implode",
+        "explode"
+      ],
+      "across": [],
+      "files": [
+        "app/Search/Options/ExactSearchOption.php",
+        "app/Search/Options/FilterSearchOption.php",
+        "app/Search/Options/SearchOption.php",
+        "app/Search/Options/TagSearchOption.php",
+        "app/Search/Options/TermSearchOption.php",
+        "app/Search/SearchApiController.php",
+        "app/Search/SearchController.php",
+        "app/Search/SearchIndex.php",
+        "app/Search/SearchOptionSet.php",
+        "app/Search/SearchOptions.php",
+        "app/Search/SearchResultsFormatter.php",
+        "app/Search/SearchRunner.php",
+        "app/Search/SearchTerm.php",
+        "app/Search/SearchTextTokenizer.php"
+      ],
+      "flat": false,
+      "inside": 0.44999998807907104,
+      "path": "app/Search",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Entities"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Activity"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Util"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Users"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Permissions"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/App"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Api"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/ar/activities.php",
+        "lang/ar/auth.php",
+        "lang/ar/common.php",
+        "lang/ar/components.php",
+        "lang/ar/editor.php",
+        "lang/ar/entities.php",
+        "lang/ar/errors.php",
+        "lang/ar/notifications.php",
+        "lang/ar/pagination.php",
+        "lang/ar/passwords.php",
+        "lang/ar/preferences.php",
+        "lang/ar/settings.php",
+        "lang/ar/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/ar",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/bg/activities.php",
+        "lang/bg/auth.php",
+        "lang/bg/common.php",
+        "lang/bg/components.php",
+        "lang/bg/editor.php",
+        "lang/bg/entities.php",
+        "lang/bg/errors.php",
+        "lang/bg/notifications.php",
+        "lang/bg/pagination.php",
+        "lang/bg/passwords.php",
+        "lang/bg/preferences.php",
+        "lang/bg/settings.php",
+        "lang/bg/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/bg",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/bn/activities.php",
+        "lang/bn/auth.php",
+        "lang/bn/common.php",
+        "lang/bn/components.php",
+        "lang/bn/editor.php",
+        "lang/bn/entities.php",
+        "lang/bn/errors.php",
+        "lang/bn/notifications.php",
+        "lang/bn/pagination.php",
+        "lang/bn/passwords.php",
+        "lang/bn/preferences.php",
+        "lang/bn/settings.php",
+        "lang/bn/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/bn",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/bs/activities.php",
+        "lang/bs/auth.php",
+        "lang/bs/common.php",
+        "lang/bs/components.php",
+        "lang/bs/editor.php",
+        "lang/bs/entities.php",
+        "lang/bs/errors.php",
+        "lang/bs/notifications.php",
+        "lang/bs/pagination.php",
+        "lang/bs/passwords.php",
+        "lang/bs/preferences.php",
+        "lang/bs/settings.php",
+        "lang/bs/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/bs",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/ca/activities.php",
+        "lang/ca/auth.php",
+        "lang/ca/common.php",
+        "lang/ca/components.php",
+        "lang/ca/editor.php",
+        "lang/ca/entities.php",
+        "lang/ca/errors.php",
+        "lang/ca/notifications.php",
+        "lang/ca/pagination.php",
+        "lang/ca/passwords.php",
+        "lang/ca/preferences.php",
+        "lang/ca/settings.php",
+        "lang/ca/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/ca",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/cs/activities.php",
+        "lang/cs/auth.php",
+        "lang/cs/common.php",
+        "lang/cs/components.php",
+        "lang/cs/editor.php",
+        "lang/cs/entities.php",
+        "lang/cs/errors.php",
+        "lang/cs/notifications.php",
+        "lang/cs/pagination.php",
+        "lang/cs/passwords.php",
+        "lang/cs/preferences.php",
+        "lang/cs/settings.php",
+        "lang/cs/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/cs",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/cy/activities.php",
+        "lang/cy/auth.php",
+        "lang/cy/common.php",
+        "lang/cy/components.php",
+        "lang/cy/editor.php",
+        "lang/cy/entities.php",
+        "lang/cy/errors.php",
+        "lang/cy/notifications.php",
+        "lang/cy/pagination.php",
+        "lang/cy/passwords.php",
+        "lang/cy/preferences.php",
+        "lang/cy/settings.php",
+        "lang/cy/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/cy",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/da/activities.php",
+        "lang/da/auth.php",
+        "lang/da/common.php",
+        "lang/da/components.php",
+        "lang/da/editor.php",
+        "lang/da/entities.php",
+        "lang/da/errors.php",
+        "lang/da/notifications.php",
+        "lang/da/pagination.php",
+        "lang/da/passwords.php",
+        "lang/da/preferences.php",
+        "lang/da/settings.php",
+        "lang/da/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/da",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/de/activities.php",
+        "lang/de/auth.php",
+        "lang/de/common.php",
+        "lang/de/components.php",
+        "lang/de/editor.php",
+        "lang/de/entities.php",
+        "lang/de/errors.php",
+        "lang/de/notifications.php",
+        "lang/de/pagination.php",
+        "lang/de/passwords.php",
+        "lang/de/preferences.php",
+        "lang/de/settings.php",
+        "lang/de/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/de",
+      "uses": []
+    },
+    {
+      "about": [
+        "php",
+        "adresse",
+        "benutzer",
+        "erfolgreicher",
+        "hinweis"
+      ],
+      "across": [],
+      "files": [
+        "lang/de_informal/activities.php",
+        "lang/de_informal/auth.php",
+        "lang/de_informal/common.php",
+        "lang/de_informal/components.php",
+        "lang/de_informal/editor.php",
+        "lang/de_informal/entities.php",
+        "lang/de_informal/errors.php",
+        "lang/de_informal/notifications.php",
+        "lang/de_informal/pagination.php",
+        "lang/de_informal/passwords.php",
+        "lang/de_informal/preferences.php",
+        "lang/de_informal/settings.php",
+        "lang/de_informal/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/de_informal",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/el/activities.php",
+        "lang/el/auth.php",
+        "lang/el/common.php",
+        "lang/el/components.php",
+        "lang/el/editor.php",
+        "lang/el/entities.php",
+        "lang/el/errors.php",
+        "lang/el/notifications.php",
+        "lang/el/pagination.php",
+        "lang/el/passwords.php",
+        "lang/el/preferences.php",
+        "lang/el/settings.php",
+        "lang/el/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/el",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/en/activities.php",
+        "lang/en/auth.php",
+        "lang/en/common.php",
+        "lang/en/components.php",
+        "lang/en/editor.php",
+        "lang/en/entities.php",
+        "lang/en/errors.php",
+        "lang/en/notifications.php",
+        "lang/en/pagination.php",
+        "lang/en/passwords.php",
+        "lang/en/preferences.php",
+        "lang/en/settings.php",
+        "lang/en/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/en",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/es/activities.php",
+        "lang/es/auth.php",
+        "lang/es/common.php",
+        "lang/es/components.php",
+        "lang/es/editor.php",
+        "lang/es/entities.php",
+        "lang/es/errors.php",
+        "lang/es/notifications.php",
+        "lang/es/pagination.php",
+        "lang/es/passwords.php",
+        "lang/es/preferences.php",
+        "lang/es/settings.php",
+        "lang/es/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/es",
+      "uses": []
+    },
+    {
+      "about": [
+        "php",
+        "gina",
+        "propio",
+        "tulo"
+      ],
+      "across": [],
+      "files": [
+        "lang/es_AR/activities.php",
+        "lang/es_AR/auth.php",
+        "lang/es_AR/common.php",
+        "lang/es_AR/components.php",
+        "lang/es_AR/editor.php",
+        "lang/es_AR/entities.php",
+        "lang/es_AR/errors.php",
+        "lang/es_AR/notifications.php",
+        "lang/es_AR/pagination.php",
+        "lang/es_AR/passwords.php",
+        "lang/es_AR/preferences.php",
+        "lang/es_AR/settings.php",
+        "lang/es_AR/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/es_AR",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/et/activities.php",
+        "lang/et/auth.php",
+        "lang/et/common.php",
+        "lang/et/components.php",
+        "lang/et/editor.php",
+        "lang/et/entities.php",
+        "lang/et/errors.php",
+        "lang/et/notifications.php",
+        "lang/et/pagination.php",
+        "lang/et/passwords.php",
+        "lang/et/preferences.php",
+        "lang/et/settings.php",
+        "lang/et/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/et",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/eu/activities.php",
+        "lang/eu/auth.php",
+        "lang/eu/common.php",
+        "lang/eu/components.php",
+        "lang/eu/editor.php",
+        "lang/eu/entities.php",
+        "lang/eu/errors.php",
+        "lang/eu/notifications.php",
+        "lang/eu/pagination.php",
+        "lang/eu/passwords.php",
+        "lang/eu/preferences.php",
+        "lang/eu/settings.php",
+        "lang/eu/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/eu",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/fa/activities.php",
+        "lang/fa/auth.php",
+        "lang/fa/common.php",
+        "lang/fa/components.php",
+        "lang/fa/editor.php",
+        "lang/fa/entities.php",
+        "lang/fa/errors.php",
+        "lang/fa/notifications.php",
+        "lang/fa/pagination.php",
+        "lang/fa/passwords.php",
+        "lang/fa/preferences.php",
+        "lang/fa/settings.php",
+        "lang/fa/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/fa",
+      "uses": []
+    },
+    {
+      "about": [
+        "php",
+        "aiheuttaa",
+        "edelliseen",
+        "kirjautumisen",
+        "kym"
+      ],
+      "across": [],
+      "files": [
+        "lang/fi/activities.php",
+        "lang/fi/auth.php",
+        "lang/fi/common.php",
+        "lang/fi/components.php",
+        "lang/fi/editor.php",
+        "lang/fi/entities.php",
+        "lang/fi/errors.php",
+        "lang/fi/notifications.php",
+        "lang/fi/pagination.php",
+        "lang/fi/passwords.php",
+        "lang/fi/preferences.php",
+        "lang/fi/settings.php",
+        "lang/fi/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/fi",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/fr/activities.php",
+        "lang/fr/auth.php",
+        "lang/fr/common.php",
+        "lang/fr/components.php",
+        "lang/fr/editor.php",
+        "lang/fr/entities.php",
+        "lang/fr/errors.php",
+        "lang/fr/notifications.php",
+        "lang/fr/pagination.php",
+        "lang/fr/passwords.php",
+        "lang/fr/preferences.php",
+        "lang/fr/settings.php",
+        "lang/fr/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/fr",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/he/activities.php",
+        "lang/he/auth.php",
+        "lang/he/common.php",
+        "lang/he/components.php",
+        "lang/he/editor.php",
+        "lang/he/entities.php",
+        "lang/he/errors.php",
+        "lang/he/notifications.php",
+        "lang/he/pagination.php",
+        "lang/he/passwords.php",
+        "lang/he/preferences.php",
+        "lang/he/settings.php",
+        "lang/he/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/he",
+      "uses": []
+    },
+    {
+      "about": [
+        "php",
+        "koje",
+        "komentarima",
+        "obavijesti",
+        "posjedujem"
+      ],
+      "across": [],
+      "files": [
+        "lang/hr/activities.php",
+        "lang/hr/auth.php",
+        "lang/hr/common.php",
+        "lang/hr/components.php",
+        "lang/hr/editor.php",
+        "lang/hr/entities.php",
+        "lang/hr/errors.php",
+        "lang/hr/notifications.php",
+        "lang/hr/pagination.php",
+        "lang/hr/passwords.php",
+        "lang/hr/preferences.php",
+        "lang/hr/settings.php",
+        "lang/hr/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/hr",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/hu/activities.php",
+        "lang/hu/auth.php",
+        "lang/hu/common.php",
+        "lang/hu/components.php",
+        "lang/hu/editor.php",
+        "lang/hu/entities.php",
+        "lang/hu/errors.php",
+        "lang/hu/notifications.php",
+        "lang/hu/pagination.php",
+        "lang/hu/passwords.php",
+        "lang/hu/preferences.php",
+        "lang/hu/settings.php",
+        "lang/hu/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/hu",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/id/activities.php",
+        "lang/id/auth.php",
+        "lang/id/common.php",
+        "lang/id/components.php",
+        "lang/id/editor.php",
+        "lang/id/entities.php",
+        "lang/id/errors.php",
+        "lang/id/notifications.php",
+        "lang/id/pagination.php",
+        "lang/id/passwords.php",
+        "lang/id/preferences.php",
+        "lang/id/settings.php",
+        "lang/id/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/id",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/is/activities.php",
+        "lang/is/auth.php",
+        "lang/is/common.php",
+        "lang/is/components.php",
+        "lang/is/editor.php",
+        "lang/is/entities.php",
+        "lang/is/errors.php",
+        "lang/is/notifications.php",
+        "lang/is/pagination.php",
+        "lang/is/passwords.php",
+        "lang/is/preferences.php",
+        "lang/is/settings.php",
+        "lang/is/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/is",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/it/activities.php",
+        "lang/it/auth.php",
+        "lang/it/common.php",
+        "lang/it/components.php",
+        "lang/it/editor.php",
+        "lang/it/entities.php",
+        "lang/it/errors.php",
+        "lang/it/notifications.php",
+        "lang/it/pagination.php",
+        "lang/it/passwords.php",
+        "lang/it/preferences.php",
+        "lang/it/settings.php",
+        "lang/it/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/it",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/ja/activities.php",
+        "lang/ja/auth.php",
+        "lang/ja/common.php",
+        "lang/ja/components.php",
+        "lang/ja/editor.php",
+        "lang/ja/entities.php",
+        "lang/ja/errors.php",
+        "lang/ja/notifications.php",
+        "lang/ja/pagination.php",
+        "lang/ja/passwords.php",
+        "lang/ja/preferences.php",
+        "lang/ja/settings.php",
+        "lang/ja/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/ja",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/ka/activities.php",
+        "lang/ka/auth.php",
+        "lang/ka/common.php",
+        "lang/ka/components.php",
+        "lang/ka/editor.php",
+        "lang/ka/entities.php",
+        "lang/ka/errors.php",
+        "lang/ka/notifications.php",
+        "lang/ka/pagination.php",
+        "lang/ka/passwords.php",
+        "lang/ka/preferences.php",
+        "lang/ka/settings.php",
+        "lang/ka/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/ka",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/ko/activities.php",
+        "lang/ko/auth.php",
+        "lang/ko/common.php",
+        "lang/ko/components.php",
+        "lang/ko/editor.php",
+        "lang/ko/entities.php",
+        "lang/ko/errors.php",
+        "lang/ko/notifications.php",
+        "lang/ko/pagination.php",
+        "lang/ko/passwords.php",
+        "lang/ko/preferences.php",
+        "lang/ko/settings.php",
+        "lang/ko/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/ko",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/ku/activities.php",
+        "lang/ku/auth.php",
+        "lang/ku/common.php",
+        "lang/ku/components.php",
+        "lang/ku/editor.php",
+        "lang/ku/entities.php",
+        "lang/ku/errors.php",
+        "lang/ku/notifications.php",
+        "lang/ku/pagination.php",
+        "lang/ku/passwords.php",
+        "lang/ku/preferences.php",
+        "lang/ku/settings.php",
+        "lang/ku/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/ku",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/lt/activities.php",
+        "lang/lt/auth.php",
+        "lang/lt/common.php",
+        "lang/lt/components.php",
+        "lang/lt/editor.php",
+        "lang/lt/entities.php",
+        "lang/lt/errors.php",
+        "lang/lt/notifications.php",
+        "lang/lt/pagination.php",
+        "lang/lt/passwords.php",
+        "lang/lt/preferences.php",
+        "lang/lt/settings.php",
+        "lang/lt/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/lt",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/lv/activities.php",
+        "lang/lv/auth.php",
+        "lang/lv/common.php",
+        "lang/lv/components.php",
+        "lang/lv/editor.php",
+        "lang/lv/entities.php",
+        "lang/lv/errors.php",
+        "lang/lv/notifications.php",
+        "lang/lv/pagination.php",
+        "lang/lv/passwords.php",
+        "lang/lv/preferences.php",
+        "lang/lv/settings.php",
+        "lang/lv/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/lv",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/nb/activities.php",
+        "lang/nb/auth.php",
+        "lang/nb/common.php",
+        "lang/nb/components.php",
+        "lang/nb/editor.php",
+        "lang/nb/entities.php",
+        "lang/nb/errors.php",
+        "lang/nb/notifications.php",
+        "lang/nb/pagination.php",
+        "lang/nb/passwords.php",
+        "lang/nb/preferences.php",
+        "lang/nb/settings.php",
+        "lang/nb/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/nb",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/ne/activities.php",
+        "lang/ne/auth.php",
+        "lang/ne/common.php",
+        "lang/ne/components.php",
+        "lang/ne/editor.php",
+        "lang/ne/entities.php",
+        "lang/ne/errors.php",
+        "lang/ne/notifications.php",
+        "lang/ne/pagination.php",
+        "lang/ne/passwords.php",
+        "lang/ne/preferences.php",
+        "lang/ne/settings.php",
+        "lang/ne/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/ne",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/nl/activities.php",
+        "lang/nl/auth.php",
+        "lang/nl/common.php",
+        "lang/nl/components.php",
+        "lang/nl/editor.php",
+        "lang/nl/entities.php",
+        "lang/nl/errors.php",
+        "lang/nl/notifications.php",
+        "lang/nl/pagination.php",
+        "lang/nl/passwords.php",
+        "lang/nl/preferences.php",
+        "lang/nl/settings.php",
+        "lang/nl/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/nl",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/nn/activities.php",
+        "lang/nn/auth.php",
+        "lang/nn/common.php",
+        "lang/nn/components.php",
+        "lang/nn/editor.php",
+        "lang/nn/entities.php",
+        "lang/nn/errors.php",
+        "lang/nn/notifications.php",
+        "lang/nn/pagination.php",
+        "lang/nn/passwords.php",
+        "lang/nn/preferences.php",
+        "lang/nn/settings.php",
+        "lang/nn/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/nn",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/pl/activities.php",
+        "lang/pl/auth.php",
+        "lang/pl/common.php",
+        "lang/pl/components.php",
+        "lang/pl/editor.php",
+        "lang/pl/entities.php",
+        "lang/pl/errors.php",
+        "lang/pl/notifications.php",
+        "lang/pl/pagination.php",
+        "lang/pl/passwords.php",
+        "lang/pl/preferences.php",
+        "lang/pl/settings.php",
+        "lang/pl/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/pl",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/pt/activities.php",
+        "lang/pt/auth.php",
+        "lang/pt/common.php",
+        "lang/pt/components.php",
+        "lang/pt/editor.php",
+        "lang/pt/entities.php",
+        "lang/pt/errors.php",
+        "lang/pt/notifications.php",
+        "lang/pt/pagination.php",
+        "lang/pt/passwords.php",
+        "lang/pt/preferences.php",
+        "lang/pt/settings.php",
+        "lang/pt/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/pt",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/pt_BR/activities.php",
+        "lang/pt_BR/auth.php",
+        "lang/pt_BR/common.php",
+        "lang/pt_BR/components.php",
+        "lang/pt_BR/editor.php",
+        "lang/pt_BR/entities.php",
+        "lang/pt_BR/errors.php",
+        "lang/pt_BR/notifications.php",
+        "lang/pt_BR/pagination.php",
+        "lang/pt_BR/passwords.php",
+        "lang/pt_BR/preferences.php",
+        "lang/pt_BR/settings.php",
+        "lang/pt_BR/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/pt_BR",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/ro/activities.php",
+        "lang/ro/auth.php",
+        "lang/ro/common.php",
+        "lang/ro/components.php",
+        "lang/ro/editor.php",
+        "lang/ro/entities.php",
+        "lang/ro/errors.php",
+        "lang/ro/notifications.php",
+        "lang/ro/pagination.php",
+        "lang/ro/passwords.php",
+        "lang/ro/preferences.php",
+        "lang/ro/settings.php",
+        "lang/ro/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/ro",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/ru/activities.php",
+        "lang/ru/auth.php",
+        "lang/ru/common.php",
+        "lang/ru/components.php",
+        "lang/ru/editor.php",
+        "lang/ru/entities.php",
+        "lang/ru/errors.php",
+        "lang/ru/notifications.php",
+        "lang/ru/pagination.php",
+        "lang/ru/passwords.php",
+        "lang/ru/preferences.php",
+        "lang/ru/settings.php",
+        "lang/ru/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/ru",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/sk/activities.php",
+        "lang/sk/auth.php",
+        "lang/sk/common.php",
+        "lang/sk/components.php",
+        "lang/sk/editor.php",
+        "lang/sk/entities.php",
+        "lang/sk/errors.php",
+        "lang/sk/notifications.php",
+        "lang/sk/pagination.php",
+        "lang/sk/passwords.php",
+        "lang/sk/preferences.php",
+        "lang/sk/settings.php",
+        "lang/sk/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/sk",
+      "uses": []
+    },
+    {
+      "about": [
+        "php",
+        "iztek",
+        "polje",
+        "prazno",
+        "pustite"
+      ],
+      "across": [],
+      "files": [
+        "lang/sl/activities.php",
+        "lang/sl/auth.php",
+        "lang/sl/common.php",
+        "lang/sl/components.php",
+        "lang/sl/editor.php",
+        "lang/sl/entities.php",
+        "lang/sl/errors.php",
+        "lang/sl/notifications.php",
+        "lang/sl/pagination.php",
+        "lang/sl/passwords.php",
+        "lang/sl/preferences.php",
+        "lang/sl/settings.php",
+        "lang/sl/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/sl",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/sq/activities.php",
+        "lang/sq/auth.php",
+        "lang/sq/common.php",
+        "lang/sq/components.php",
+        "lang/sq/editor.php",
+        "lang/sq/entities.php",
+        "lang/sq/errors.php",
+        "lang/sq/notifications.php",
+        "lang/sq/pagination.php",
+        "lang/sq/passwords.php",
+        "lang/sq/preferences.php",
+        "lang/sq/settings.php",
+        "lang/sq/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/sq",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/sr/activities.php",
+        "lang/sr/auth.php",
+        "lang/sr/common.php",
+        "lang/sr/components.php",
+        "lang/sr/editor.php",
+        "lang/sr/entities.php",
+        "lang/sr/errors.php",
+        "lang/sr/notifications.php",
+        "lang/sr/pagination.php",
+        "lang/sr/passwords.php",
+        "lang/sr/preferences.php",
+        "lang/sr/settings.php",
+        "lang/sr/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/sr",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/sv/activities.php",
+        "lang/sv/auth.php",
+        "lang/sv/common.php",
+        "lang/sv/components.php",
+        "lang/sv/editor.php",
+        "lang/sv/entities.php",
+        "lang/sv/errors.php",
+        "lang/sv/notifications.php",
+        "lang/sv/pagination.php",
+        "lang/sv/passwords.php",
+        "lang/sv/preferences.php",
+        "lang/sv/settings.php",
+        "lang/sv/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/sv",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/th/activities.php",
+        "lang/th/auth.php",
+        "lang/th/common.php",
+        "lang/th/components.php",
+        "lang/th/editor.php",
+        "lang/th/entities.php",
+        "lang/th/errors.php",
+        "lang/th/notifications.php",
+        "lang/th/pagination.php",
+        "lang/th/passwords.php",
+        "lang/th/preferences.php",
+        "lang/th/settings.php",
+        "lang/th/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/th",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/tk/activities.php",
+        "lang/tk/auth.php",
+        "lang/tk/common.php",
+        "lang/tk/components.php",
+        "lang/tk/editor.php",
+        "lang/tk/entities.php",
+        "lang/tk/errors.php",
+        "lang/tk/notifications.php",
+        "lang/tk/pagination.php",
+        "lang/tk/passwords.php",
+        "lang/tk/preferences.php",
+        "lang/tk/settings.php",
+        "lang/tk/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/tk",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/tr/activities.php",
+        "lang/tr/auth.php",
+        "lang/tr/common.php",
+        "lang/tr/components.php",
+        "lang/tr/editor.php",
+        "lang/tr/entities.php",
+        "lang/tr/errors.php",
+        "lang/tr/notifications.php",
+        "lang/tr/pagination.php",
+        "lang/tr/passwords.php",
+        "lang/tr/preferences.php",
+        "lang/tr/settings.php",
+        "lang/tr/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/tr",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/uk/activities.php",
+        "lang/uk/auth.php",
+        "lang/uk/common.php",
+        "lang/uk/components.php",
+        "lang/uk/editor.php",
+        "lang/uk/entities.php",
+        "lang/uk/errors.php",
+        "lang/uk/notifications.php",
+        "lang/uk/pagination.php",
+        "lang/uk/passwords.php",
+        "lang/uk/preferences.php",
+        "lang/uk/settings.php",
+        "lang/uk/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/uk",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/uz/activities.php",
+        "lang/uz/auth.php",
+        "lang/uz/common.php",
+        "lang/uz/components.php",
+        "lang/uz/editor.php",
+        "lang/uz/entities.php",
+        "lang/uz/errors.php",
+        "lang/uz/notifications.php",
+        "lang/uz/pagination.php",
+        "lang/uz/passwords.php",
+        "lang/uz/preferences.php",
+        "lang/uz/settings.php",
+        "lang/uz/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/uz",
+      "uses": []
+    },
+    {
+      "about": [
+        "php",
+        "duy"
+      ],
+      "across": [],
+      "files": [
+        "lang/vi/activities.php",
+        "lang/vi/auth.php",
+        "lang/vi/common.php",
+        "lang/vi/components.php",
+        "lang/vi/editor.php",
+        "lang/vi/entities.php",
+        "lang/vi/errors.php",
+        "lang/vi/notifications.php",
+        "lang/vi/pagination.php",
+        "lang/vi/passwords.php",
+        "lang/vi/preferences.php",
+        "lang/vi/settings.php",
+        "lang/vi/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/vi",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/zh_CN/activities.php",
+        "lang/zh_CN/auth.php",
+        "lang/zh_CN/common.php",
+        "lang/zh_CN/components.php",
+        "lang/zh_CN/editor.php",
+        "lang/zh_CN/entities.php",
+        "lang/zh_CN/errors.php",
+        "lang/zh_CN/notifications.php",
+        "lang/zh_CN/pagination.php",
+        "lang/zh_CN/passwords.php",
+        "lang/zh_CN/preferences.php",
+        "lang/zh_CN/settings.php",
+        "lang/zh_CN/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/zh_CN",
+      "uses": []
+    },
+    {
+      "about": [
+        "php"
+      ],
+      "across": [],
+      "files": [
+        "lang/zh_TW/activities.php",
+        "lang/zh_TW/auth.php",
+        "lang/zh_TW/common.php",
+        "lang/zh_TW/components.php",
+        "lang/zh_TW/editor.php",
+        "lang/zh_TW/entities.php",
+        "lang/zh_TW/errors.php",
+        "lang/zh_TW/notifications.php",
+        "lang/zh_TW/pagination.php",
+        "lang/zh_TW/passwords.php",
+        "lang/zh_TW/preferences.php",
+        "lang/zh_TW/settings.php",
+        "lang/zh_TW/validation.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "lang/zh_TW",
+      "uses": []
+    },
+    {
+      "about": [
+        "editor",
+        "window",
+        "html",
+        "scroll",
+        "view"
+      ],
+      "across": [],
+      "files": [
+        "resources/js/markdown/actions.ts",
+        "resources/js/markdown/codemirror.ts",
+        "resources/js/markdown/common-events.ts",
+        "resources/js/markdown/display.ts",
+        "resources/js/markdown/dom-handlers.ts",
+        "resources/js/markdown/index.mts",
+        "resources/js/markdown/inputs/codemirror.ts",
+        "resources/js/markdown/inputs/interface.ts",
+        "resources/js/markdown/inputs/textarea.ts",
+        "resources/js/markdown/markdown.ts",
+        "resources/js/markdown/settings.ts",
+        "resources/js/markdown/shortcuts.ts"
+      ],
+      "flat": false,
+      "inside": 0.6800000071525574,
+      "path": "resources/js/markdown",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/js/services"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/js/components"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "resources/js"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "path",
+        "user",
+        "file",
+        "view",
+        "url"
+      ],
+      "across": [],
+      "files": [
+        "app/App/AppVersion.php",
+        "app/App/Application.php",
+        "app/App/HomeController.php",
+        "app/App/MailNotification.php",
+        "app/App/MetaController.php",
+        "app/App/Model.php",
+        "app/App/PwaManifestBuilder.php",
+        "app/App/SluggableInterface.php",
+        "app/App/SystemApiController.php",
+        "app/App/helpers.php"
+      ],
+      "flat": true,
+      "inside": 0.05000000074505806,
+      "path": "app/App",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Entities"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Users"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Permissions"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Util"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Uploads"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Settings"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Translation"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "user",
+        "category",
+        "test",
+        "image",
+        "json"
+      ],
+      "across": [],
+      "files": [
+        "app/Settings/AppSettingsStore.php",
+        "app/Settings/MaintenanceController.php",
+        "app/Settings/Setting.php",
+        "app/Settings/SettingController.php",
+        "app/Settings/SettingService.php",
+        "app/Settings/StatusController.php",
+        "app/Settings/TestEmailNotification.php",
+        "app/Settings/UserNotificationPreferences.php",
+        "app/Settings/UserShortcutMap.php"
+      ],
+      "flat": false,
+      "inside": 0.10000000149011612,
+      "path": "app/Settings",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Users"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/App"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Uploads"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Activity"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Permissions"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Entities"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/References"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "chapter",
+        "url",
+        "sorter",
+        "intval",
+        "page"
+      ],
+      "across": [],
+      "files": [
+        "app/Sorting/BookSortController.php",
+        "app/Sorting/BookSortMap.php",
+        "app/Sorting/BookSortMapItem.php",
+        "app/Sorting/BookSorter.php",
+        "app/Sorting/SortRule.php",
+        "app/Sorting/SortRuleController.php",
+        "app/Sorting/SortRuleOperation.php",
+        "app/Sorting/SortSetOperationComparisons.php",
+        "app/Sorting/SortUrl.php"
+      ],
+      "flat": false,
+      "inside": 0.2800000011920929,
+      "path": "app/Sorting",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Entities"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Activity"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Permissions"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Util"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "theme",
+        "path",
+        "file",
+        "folder",
+        "json"
+      ],
+      "across": [],
+      "files": [
+        "app/Theming/CustomHtmlHeadContentProvider.php",
+        "app/Theming/ThemeController.php",
+        "app/Theming/ThemeEvents.php",
+        "app/Theming/ThemeModule.php",
+        "app/Theming/ThemeModuleException.php",
+        "app/Theming/ThemeModuleManager.php",
+        "app/Theming/ThemeModuleZip.php",
+        "app/Theming/ThemeService.php",
+        "app/Theming/ThemeViews.php"
+      ],
+      "flat": false,
+      "inside": 0.23000000417232513,
+      "path": "app/Theming",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Util"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Exceptions"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Access"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "view",
+        "user",
+        "router",
+        "tweak",
+        "route"
+      ],
+      "across": [],
+      "files": [
+        "app/App/Providers/AppServiceProvider.php",
+        "app/App/Providers/AuthServiceProvider.php",
+        "app/App/Providers/EventServiceProvider.php",
+        "app/App/Providers/RouteServiceProvider.php",
+        "app/App/Providers/ThemeServiceProvider.php",
+        "app/App/Providers/TranslationServiceProvider.php",
+        "app/App/Providers/ValidationRuleServiceProvider.php",
+        "app/App/Providers/ViewTweaksServiceProvider.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app/App/Providers",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Access"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Entities"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Theming"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Util"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Activity"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/View"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Users"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Translation"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Exceptions"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Uploads"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Permissions"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Settings"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Api"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "api",
+        "request",
+        "explode",
+        "path",
+        "url"
+      ],
+      "across": [],
+      "files": [
+        "app/Api/ApiDocsController.php",
+        "app/Api/ApiDocsGenerator.php",
+        "app/Api/ApiEntityListFormatter.php",
+        "app/Api/ApiToken.php",
+        "app/Api/ApiTokenGuard.php",
+        "app/Api/ListingResponseBuilder.php",
+        "app/Api/UserApiTokenController.php"
+      ],
+      "flat": false,
+      "inside": 0.10999999940395355,
+      "path": "app/Api",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Entities"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Http"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Activity"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Users"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Permissions"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Access"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Exceptions"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/App"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "view",
+        "window",
+        "editor",
+        "language",
+        "compartment"
+      ],
+      "across": [],
+      "files": [
+        "resources/js/code/index.mjs",
+        "resources/js/code/languages.js",
+        "resources/js/code/legacy-modes.mjs",
+        "resources/js/code/setups.js",
+        "resources/js/code/simple-editor-interface.js",
+        "resources/js/code/themes.js",
+        "resources/js/code/views.js"
+      ],
+      "flat": false,
+      "inside": 0.75,
+      "path": "resources/js/code",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/js/services"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "bookstack",
+        "test",
+        "code",
+        "path",
+        "url"
+      ],
+      "across": [],
+      "files": [
+        "crowdin.yml",
+        "docker-compose.yml",
+        "eslint.config.mjs",
+        "jest.config.ts"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "",
+      "uses": []
+    },
+    {
+      "about": [
+        "rtl",
+        "language",
+        "guest",
+        "theme",
+        "message"
+      ],
+      "across": [],
+      "files": [
+        "app/Translation/FileLoader.php",
+        "app/Translation/LocaleDefinition.php",
+        "app/Translation/LocaleManager.php",
+        "app/Translation/MessageSelector.php"
+      ],
+      "flat": false,
+      "inside": 0.10000000149011612,
+      "path": "app/Translation",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Users"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "database",
+        "artisan",
+        "migrate",
+        "mysql",
+        "bookstack"
+      ],
+      "across": [],
+      "files": [
+        "dev/docker/db-testing/run.sh",
+        "dev/docker/entrypoint.app.sh",
+        "dev/docker/entrypoint.node.sh",
+        "dev/docker/init.db/01.sql"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "dev/docker",
+      "uses": []
+    },
+    {
+      "about": [
+        "seeder",
+        "role",
+        "chapter",
+        "editor",
+        "entity"
+      ],
+      "across": [],
+      "files": [
+        "database/seeders/DatabaseSeeder.php",
+        "database/seeders/DummyContentSeeder.php",
+        "database/seeders/LargeContentSeeder.php"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "database/seeders",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Entities"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Users"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Permissions"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Search"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/Api"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "http",
+        "window",
+        "code",
+        "path",
+        "url"
+      ],
+      "across": [],
+      "files": [
+        "resources/js/app.ts",
+        "resources/js/custom.d.ts",
+        "resources/js/global.d.ts"
+      ],
+      "flat": true,
+      "inside": 0.0,
+      "path": "resources/js",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/js/services"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/js/components"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "resources/js/code"
+          },
+          "links": 1
+        }
+      ]
+    }
+  ],
+  "files": 1993,
+  "layers": [
+    {
+      "apart": [
+        "bootstrap",
+        "dev",
+        "lang",
+        "resources"
+      ],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "table",
+              "database",
+              "blueprint"
+            ],
+            "altitude": 63,
+            "files": 135,
+            "inside": 0.0,
+            "path": "database"
+          },
+          {
+            "about": [
+              "dialog",
+              "menu",
+              "button"
+            ],
+            "altitude": 18,
+            "files": 23,
+            "inside": 0.0,
+            "path": "public"
+          },
+          {
+            "about": [
+              "route",
+              "post",
+              "api"
+            ],
+            "altitude": 23,
+            "files": 2,
+            "inside": 0.0,
+            "path": "routes"
+          }
+        ],
+        [
+          {
+            "about": [
+              "request",
+              "view",
+              "file"
+            ],
+            "altitude": 42,
+            "files": 530,
+            "inside": 0.9599999785423279,
+            "path": "app"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "app/Config"
+      ],
+      "path": "app",
+      "rows": [
+        [
+          {
+            "about": [
+              "console",
+              "editor",
+              "database"
+            ],
+            "altitude": 37,
+            "files": 19,
+            "inside": 0.05999999865889549,
+            "path": "app/Console"
+          },
+          {
+            "about": [
+              "font",
+              "file",
+              "dompdf"
+            ],
+            "altitude": 30,
+            "files": 30,
+            "inside": 0.4300000071525574,
+            "path": "app/Exports"
+          }
+        ],
+        [
+          {
+            "about": [
+              "search",
+              "negated",
+              "score"
+            ],
+            "altitude": 73,
+            "files": 14,
+            "inside": 0.44999998807907104,
+            "path": "app/Search"
+          },
+          {
+            "about": [
+              "sorter",
+              "moving",
+              "permissible"
+            ],
+            "altitude": 44,
+            "files": 9,
+            "inside": 0.2800000011920929,
+            "path": "app/Sorting"
+          }
+        ],
+        [
+          {
+            "about": [
+              "api",
+              "route",
+              "reflection"
+            ],
+            "altitude": 33,
+            "files": 7,
+            "inside": 0.10999999940395355,
+            "path": "app/Api"
+          }
+        ],
+        [
+          {
+            "about": [
+              "category",
+              "cache",
+              "test"
+            ],
+            "altitude": 41,
+            "files": 9,
+            "inside": 0.10000000149011612,
+            "path": "app/Settings"
+          }
+        ],
+        [
+          {
+            "about": [
+              "oidc",
+              "ldap",
+              "claim"
+            ],
+            "altitude": 40,
+            "files": 55,
+            "inside": 0.38999998569488525,
+            "path": "app/Access"
+          }
+        ],
+        [
+          {
+            "about": [
+              "view",
+              "location",
+              "shelve"
+            ],
+            "altitude": 75,
+            "files": 42,
+            "inside": 0.46000000834465027,
+            "path": "app/View"
+          }
+        ],
+        [
+          {
+            "about": [
+              "comment",
+              "webhook",
+              "loggable"
+            ],
+            "altitude": 47,
+            "files": 54,
+            "inside": 0.33000001311302185,
+            "path": "app/Activity"
+          },
+          {
+            "about": [
+              "link",
+              "preg",
+              "entity"
+            ],
+            "altitude": 48,
+            "files": 15,
+            "inside": 0.23999999463558197,
+            "path": "app/References"
+          }
+        ],
+        [
+          {
+            "about": [
+              "page",
+              "shelf",
+              "slug"
+            ],
+            "altitude": 50,
+            "files": 89,
+            "inside": 0.4099999964237213,
+            "path": "app/Entities"
+          }
+        ],
+        [
+          {
+            "about": [
+              "image",
+              "storage",
+              "attachment"
+            ],
+            "altitude": 18,
+            "files": 19,
+            "inside": 0.2199999988079071,
+            "path": "app/Uploads"
+          }
+        ],
+        [
+          {
+            "about": [
+              "socialite",
+              "homepage",
+              "router"
+            ],
+            "altitude": 36,
+            "files": 18,
+            "inside": 0.03999999910593033,
+            "path": "app/App"
+          }
+        ],
+        [
+          {
+            "about": [
+              "path",
+              "folder",
+              "directory"
+            ],
+            "altitude": 19,
+            "files": 9,
+            "inside": 0.23000000417232513,
+            "path": "app/Theming"
+          },
+          {
+            "about": [
+              "user",
+              "owner",
+              "profile"
+            ],
+            "altitude": 56,
+            "files": 17,
+            "inside": 0.11999999731779099,
+            "path": "app/Users"
+          }
+        ],
+        [
+          {
+            "about": [
+              "http",
+              "request",
+              "range"
+            ],
+            "altitude": 17,
+            "files": 29,
+            "inside": 0.05999999865889549,
+            "path": "app/Http"
+          }
+        ],
+        [
+          {
+            "about": [
+              "permission",
+              "role",
+              "joint"
+            ],
+            "altitude": 57,
+            "files": 14,
+            "inside": 0.10999999940395355,
+            "path": "app/Permissions"
+          },
+          {
+            "about": [
+              "rtl"
+            ],
+            "altitude": 41,
+            "files": 4,
+            "inside": 0.10000000149011612,
+            "path": "app/Translation"
+          }
+        ],
+        [
+          {
+            "about": [
+              "purifier",
+              "uri",
+              "url"
+            ],
+            "altitude": 17,
+            "files": 23,
+            "inside": 0.14000000059604645,
+            "path": "app/Util"
+          }
+        ],
+        [
+          {
+            "about": [
+              "message",
+              "code",
+              "subtitle"
+            ],
+            "altitude": 33,
+            "files": 33,
+            "inside": 0.14000000059604645,
+            "path": "app/Exceptions"
+          },
+          {
+            "about": [
+              "facade",
+              "theme",
+              "activity"
+            ],
+            "altitude": 57,
+            "files": 2,
+            "inside": 0.0,
+            "path": "app/Facades"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "resources/js",
+      "rows": [
+        [
+          {
+            "about": [
+              "view",
+              "code",
+              "compartment"
+            ],
+            "altitude": 47,
+            "files": 7,
+            "inside": 0.75,
+            "path": "resources/js/code"
+          },
+          {
+            "about": [
+              "button",
+              "search",
+              "form"
+            ],
+            "altitude": 26,
+            "files": 69,
+            "inside": 0.6700000166893005,
+            "path": "resources/js/components"
+          }
+        ],
+        [
+          {
+            "about": [
+              "range",
+              "image",
+              "codemirror"
+            ],
+            "altitude": 40,
+            "files": 12,
+            "inside": 0.6800000071525574,
+            "path": "resources/js/markdown"
+          },
+          {
+            "about": [
+              "table",
+              "anchor",
+              "dom"
+            ],
+            "altitude": 36,
+            "files": 155,
+            "inside": 0.9800000190734863,
+            "path": "resources/js/wysiwyg"
+          },
+          {
+            "about": [
+              "editor",
+              "tinymce",
+              "toolbar"
+            ],
+            "altitude": 35,
+            "files": 19,
+            "inside": 0.8199999928474426,
+            "path": "resources/js/wysiwyg-tinymce"
+          }
+        ],
+        [
+          {
+            "about": [
+              "response",
+              "url",
+              "request"
+            ],
+            "altitude": 14,
+            "files": 15,
+            "inside": 0.07000000029802322,
+            "path": "resources/js/services"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "resources/js/wysiwyg",
+      "rows": [
+        [
+          {
+            "about": [
+              "api",
+              "editor",
+              "toolbar"
+            ],
+            "altitude": 35,
+            "files": 3,
+            "inside": 0.2199999988079071,
+            "path": "resources/js/wysiwyg/api"
+          },
+          {
+            "about": [
+              "link",
+              "combo",
+              "selected"
+            ],
+            "altitude": 41,
+            "files": 8,
+            "inside": 0.0,
+            "path": "resources/js/wysiwyg/services"
+          }
+        ],
+        [
+          {
+            "about": [
+              "form",
+              "color",
+              "modal"
+            ],
+            "altitude": 31,
+            "files": 43,
+            "inside": 0.36000001430511475,
+            "path": "resources/js/wysiwyg/ui"
+          }
+        ],
+        [
+          {
+            "about": [
+              "table",
+              "width",
+              "clipboard"
+            ],
+            "altitude": 47,
+            "files": 15,
+            "inside": 0.09000000357627869,
+            "path": "resources/js/wysiwyg/utils"
+          }
+        ],
+        [
+          {
+            "about": [
+              "anchor",
+              "focus",
+              "collab"
+            ],
+            "altitude": 36,
+            "files": 84,
+            "inside": 0.6700000166893005,
+            "path": "resources/js/wysiwyg/lexical"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "app/Entities",
+      "rows": [
+        [
+          {
+            "about": [
+              "request",
+              "permission",
+              "response"
+            ],
+            "altitude": 42,
+            "files": 14,
+            "inside": 0.0,
+            "path": "app/Entities/Controllers"
+          }
+        ],
+        [
+          {
+            "about": [
+              "activity",
+              "trash",
+              "editor"
+            ],
+            "altitude": 47,
+            "files": 8,
+            "inside": 0.05000000074505806,
+            "path": "app/Entities/Repos"
+          }
+        ],
+        [
+          {
+            "about": [
+              "league",
+              "dom",
+              "document"
+            ],
+            "altitude": 51,
+            "files": 34,
+            "inside": 0.10999999940395355,
+            "path": "app/Entities/Tools"
+          }
+        ],
+        [
+          {
+            "about": [
+              "popular",
+              "select",
+              "user"
+            ],
+            "altitude": 67,
+            "files": 11,
+            "inside": 0.09000000357627869,
+            "path": "app/Entities/Queries"
+          }
+        ],
+        [
+          {
+            "about": [
+              "morph",
+              "eloquent",
+              "illuminate"
+            ],
+            "altitude": 59,
+            "files": 20,
+            "inside": 0.10999999940395355,
+            "path": "app/Entities/Models"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "resources/js/wysiwyg/lexical",
+      "rows": [
+        [
+          {
+            "about": [
+              "editor",
+              "headless"
+            ],
+            "altitude": 92,
+            "files": 1,
+            "inside": 0.0,
+            "path": "resources/js/wysiwyg/lexical/headless"
+          },
+          {
+            "about": [
+              "history"
+            ],
+            "altitude": 47,
+            "files": 1,
+            "inside": 0.0,
+            "path": "resources/js/wysiwyg/lexical/history"
+          },
+          {
+            "about": [
+              "link",
+              "user",
+              "url"
+            ],
+            "altitude": 30,
+            "files": 2,
+            "inside": 0.0,
+            "path": "resources/js/wysiwyg/lexical/link"
+          },
+          {
+            "about": [
+              "grandparent",
+              "checklist",
+              "theme"
+            ],
+            "altitude": 20,
+            "files": 5,
+            "inside": 0.25,
+            "path": "resources/js/wysiwyg/lexical/list"
+          },
+          {
+            "about": [
+              "media",
+              "alignment",
+              "heading"
+            ],
+            "altitude": 35,
+            "files": 10,
+            "inside": 0.0,
+            "path": "resources/js/wysiwyg/lexical/rich-text"
+          },
+          {
+            "about": [
+              "collab",
+              "binding",
+              "xml"
+            ],
+            "altitude": 9,
+            "files": 10,
+            "inside": 0.46000000834465027,
+            "path": "resources/js/wysiwyg/lexical/yjs"
+          }
+        ],
+        [
+          {
+            "about": [
+              "clipboard",
+              "json",
+              "window"
+            ],
+            "altitude": 33,
+            "files": 2,
+            "inside": 0.05000000074505806,
+            "path": "resources/js/wysiwyg/lexical/clipboard"
+          }
+        ],
+        [
+          {
+            "about": [
+              "artificial",
+              "continuous",
+              "dom"
+            ],
+            "altitude": 45,
+            "files": 1,
+            "inside": 0.0,
+            "path": "resources/js/wysiwyg/lexical/html"
+          }
+        ],
+        [
+          {
+            "about": [
+              "style",
+              "anchor",
+              "css"
+            ],
+            "altitude": 11,
+            "files": 5,
+            "inside": 0.18000000715255737,
+            "path": "resources/js/wysiwyg/lexical/selection"
+          }
+        ],
+        [
+          {
+            "about": [
+              "table",
+              "header",
+              "grid"
+            ],
+            "altitude": 52,
+            "files": 11,
+            "inside": 0.25,
+            "path": "resources/js/wysiwyg/lexical/table"
+          }
+        ],
+        [
+          {
+            "about": [
+              "file",
+              "px",
+              "repositioned"
+            ],
+            "altitude": 23,
+            "files": 5,
+            "inside": 0.15000000596046448,
+            "path": "resources/js/wysiwyg/lexical/utils"
+          }
+        ],
+        [
+          {
+            "about": [
+              "cache",
+              "align",
+              "untransformed"
+            ],
+            "altitude": 38,
+            "files": 31,
+            "inside": 0.30000001192092896,
+            "path": "resources/js/wysiwyg/lexical/core"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "app/Activity",
+      "rows": [
+        [
+          {
+            "about": [
+              "request",
+              "comment",
+              "api"
+            ],
+            "altitude": 32,
+            "files": 9,
+            "inside": 0.0,
+            "path": "app/Activity/Controllers"
+          },
+          {
+            "about": [
+              "message",
+              "user",
+              "page"
+            ],
+            "altitude": 50,
+            "files": 16,
+            "inside": 0.3199999928474426,
+            "path": "app/Activity/Notifications"
+          }
+        ],
+        [
+          {
+            "about": [
+              "webhook",
+              "paginated"
+            ],
+            "altitude": 44,
+            "files": 1,
+            "inside": 0.0,
+            "path": "app/Activity/Queries"
+          },
+          {
+            "about": [
+              "entity",
+              "ip",
+              "exploded"
+            ],
+            "altitude": 55,
+            "files": 10,
+            "inside": 0.05000000074505806,
+            "path": "app/Activity/Tools"
+          }
+        ],
+        [
+          {
+            "about": [
+              "joint",
+              "database",
+              "eloquent"
+            ],
+            "altitude": 47,
+            "files": 12,
+            "inside": 0.03999999910593033,
+            "path": "app/Activity/Models"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "resources/js/wysiwyg/ui",
+      "rows": [
+        [
+          {
+            "about": [
+              "user",
+              "code",
+              "select"
+            ],
+            "altitude": 53,
+            "files": 3,
+            "inside": 0.0,
+            "path": "resources/js/wysiwyg/ui/decorators"
+          },
+          {
+            "about": [
+              "button",
+              "editor",
+              "icon"
+            ],
+            "altitude": 33,
+            "files": 12,
+            "inside": 0.09000000357627869,
+            "path": "resources/js/wysiwyg/ui/defaults"
+          }
+        ],
+        [
+          {
+            "about": [
+              "dom",
+              "menu",
+              "toolbar"
+            ],
+            "altitude": 27,
+            "files": 27,
+            "inside": 0.25,
+            "path": "resources/js/wysiwyg/ui/framework"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "app/Access/Guards",
+        "app/Access/Notifications"
+      ],
+      "path": "app/Access",
+      "rows": [
+        [
+          {
+            "about": [
+              "login",
+              "social",
+              "request"
+            ],
+            "altitude": 35,
+            "files": 15,
+            "inside": 0.05999999865889549,
+            "path": "app/Access/Controllers"
+          }
+        ],
+        [
+          {
+            "about": [
+              "code",
+              "mfa",
+              "user"
+            ],
+            "altitude": 52,
+            "files": 6,
+            "inside": 0.05000000074505806,
+            "path": "app/Access/Mfa"
+          },
+          {
+            "about": [
+              "oidc",
+              "claim",
+              "client"
+            ],
+            "altitude": 30,
+            "files": 14,
+            "inside": 0.6399999856948853,
+            "path": "app/Access/Oidc"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "app/Users",
+      "rows": [
+        [
+          {
+            "about": [
+              "request",
+              "view",
+              "redirect"
+            ],
+            "altitude": 51,
+            "files": 8,
+            "inside": 0.0,
+            "path": "app/Users/Controllers"
+          }
+        ],
+        [
+          {
+            "about": [
+              "paginated",
+              "paginator",
+              "entity"
+            ],
+            "altitude": 86,
+            "files": 4,
+            "inside": 0.0,
+            "path": "app/Users/Queries"
+          }
+        ],
+        [
+          {
+            "about": [
+              "permission",
+              "role",
+              "avatar"
+            ],
+            "altitude": 45,
+            "files": 4,
+            "inside": 0.019999999552965164,
+            "path": "app/Users/Models"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "app/Activity/Notifications",
+      "rows": [
+        [
+          {
+            "about": [
+              "user",
+              "activity",
+              "comment"
+            ],
+            "altitude": 55,
+            "files": 6,
+            "inside": 0.09000000357627869,
+            "path": "app/Activity/Notifications/Handlers"
+          }
+        ],
+        [
+          {
+            "about": [
+              "page",
+              "mail",
+              "notifiable"
+            ],
+            "altitude": 49,
+            "files": 5,
+            "inside": 0.10999999940395355,
+            "path": "app/Activity/Notifications/Messages"
+          }
+        ],
+        [
+          {
+            "about": [
+              "entity",
+              "link",
+              "message"
+            ],
+            "altitude": 53,
+            "files": 4,
+            "inside": 0.07999999821186066,
+            "path": "app/Activity/Notifications/MessageParts"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 3260,
+  "name": "BookStack",
+  "schema": "lexis.audit/1"
+}

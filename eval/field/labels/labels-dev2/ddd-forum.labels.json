@@ -1,0 +1,27 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "src/shared/infra/http/graphql/server.ts:2-6 has shared infrastructure pulling forum use cases, repos and mappers."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "src/modules/forum/domain/post.ts:22 and services/postService.ts:8-12 make the domain depend on use-case errors and responses."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "public/app/src/shared/components/header/components/Header.tsx:6 and shared/infra/router/AuthenticatedRoute.tsx:4-8 depend on feature modules that also use shared."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "public/app/src/modules/forum/dtos/postDTO.ts:5 hand-copies the API contract of src/modules/forum/dtos/postDTO.ts:5 with nothing keeping them in step."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "src/modules/forum/dtos/commentDTO.ts:4 has wasUpvotedByMe/wasDownvotedByMe that the client copy lacks."
+ }
+]

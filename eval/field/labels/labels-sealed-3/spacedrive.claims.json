@@ -1,0 +1,305 @@
+[
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "packages/interface/src/components/ and packages/interface/src/routes/",
+  "says": "use each other: 37 links from packages/interface/src/routes/ to packages/interface/src/components/, at least 33 back",
+  "exhibits": [
+   {
+    "line": 35,
+    "path": "packages/interface/src/components/Inspector/variants/FileInspector.tsx",
+    "text": "uses `formatBytes`, `getDeviceIcon` of packages/interface/src/routes/explorer/utils.ts, as do 7 other files of packages/interface/src/components/"
+   },
+   {
+    "line": 27,
+    "path": "packages/interface/src/components/modals/ArchiveModal.tsx",
+    "text": "uses `usePlanPreviewStore` of packages/interface/src/routes/explorer/hooks/usePlanPreview.ts, as do 6 other files of packages/interface/src/components/"
+   },
+   {
+    "line": 32,
+    "path": "packages/interface/src/components/Inspector/variants/FileInspector.tsx",
+    "text": "uses `useOptionalExplorer` of packages/interface/src/routes/explorer/context.tsx, as do 4 other files of packages/interface/src/components/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "core/",
+  "says": "is used by apps/ (81 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 29,
+    "path": "core/src/infra/action/preflight.rs",
+    "text": "uses `Type` of apps/cli/src/domains/daemon/mod.rs"
+   },
+   {
+    "line": 25,
+    "path": "core/src/ops/layouts/mod.rs",
+    "text": "uses `get_sidebar` of apps/cli/src/domains/layouts/mod.rs"
+   }
+  ],
+  "action": "Hand these to core/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "packages/interface/src/hooks/",
+  "says": "is used by packages/interface/src/components/ (14 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "packages/interface/src/hooks/useExtensionKinds.ts",
+    "text": "uses `indexExtensionKinds` of packages/interface/src/components/QuickPreview/renderers.ts"
+   }
+  ],
+  "action": "Hand these to packages/interface/src/hooks/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "core/src/volume/",
+  "says": "is used by core/src/ops/ (24 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "core/src/volume/backend/cloud.rs",
+    "text": "uses `EntryKind` of core/src/ops/indexing/state.rs"
+   },
+   {
+    "line": 12,
+    "path": "core/src/volume/backend/local.rs",
+    "text": "uses `EntryKind` of core/src/ops/indexing/state.rs"
+   },
+   {
+    "line": 13,
+    "path": "core/src/volume/backend/mod.rs",
+    "text": "uses `EntryKind` of core/src/ops/indexing/state.rs"
+   }
+  ],
+  "action": "Hand these to core/src/volume/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 12,
+  "kind": "hub",
+  "subject": "core/src/domain/",
+  "says": "goes both ways with 5 directories beside it: 37 links in, 10 out",
+  "exhibits": [
+   {
+    "line": 166,
+    "path": "core/src/domain/resource.rs",
+    "text": "`EventEmitter` is taken by 3 of them"
+   },
+   {
+    "line": 20,
+    "path": "core/src/domain/volume.rs",
+    "text": "`VolumeFingerprint` is taken by 3 of them"
+   },
+   {
+    "line": 317,
+    "path": "core/src/domain/sidecar.rs",
+    "text": "`ContentSidecar` is taken by 2 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `EventEmitter`, and have core/src/domain/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 13,
+  "kind": "hub",
+  "subject": "core/src/infra/",
+  "says": "goes both ways with 4 directories beside it: 795 links in, 23 out",
+  "exhibits": [
+   {
+    "line": 87,
+    "path": "core/src/infra/event/mod.rs",
+    "text": "`Event` is taken by 4 of them"
+   },
+   {
+    "line": 650,
+    "path": "core/src/infra/event/mod.rs",
+    "text": "`EventBus` is taken by 4 of them"
+   },
+   {
+    "line": 491,
+    "path": "core/src/infra/sync/peer_log.rs",
+    "text": "`ChangeType` is taken by 3 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "core/src/volume/ reaches at least `Custom`, `VolumeAdded`, `VolumeMountChanged`, `VolumeRemoved`, `VolumeSpeedTested` and 2 more through `event`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "core/src/library/ reaches at least `Event`, `LibraryClosed`, `LibraryCreated`, `LibraryDeleted`, `LibraryLoadFailed` and 6 more through `event`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "core/src/ops/ reaches at least `ClientConsentRequested`, `ClientRegistered`, `ClientRevoked`, `ConfigChanged`, `Custom` and 12 more through `event`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "core/src/service/ reaches at least `Custom`, `Event`, `LibraryClosed`, `LibraryOpened`, `ProxyPairingConfirmationRequired` and 16 more through `event`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `Event`, and have core/src/infra/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 16,
+  "kind": "leak",
+  "subject": "core/src/volume/platform/ios.rs",
+  "says": "deals with storage itself; none of the 3 other business files in core/src/volume/platform/ does",
+  "exhibits": [
+   {
+    "line": 28,
+    "path": "core/src/volume/platform/ios.rs",
+    "text": "business: `IosVolumeInfo`, `resourceValuesForKeys`, `detect_volumes`, `from_primary_volume`, `fingerprint` and 18 more"
+   },
+   {
+    "line": 38,
+    "path": "core/src/volume/platform/ios.rs",
+    "text": "storage: `query_device_storage`, `disk_type`, `storage_info`, `test_storage_query`"
+   }
+  ],
+  "action": "Move what deals with storage out of core/src/volume/platform/, and hand this file the result."
+ },
+ {
+  "id": 17,
+  "kind": "written-twice",
+  "subject": "apps/, core/, packages/",
+  "says": "declare 10 of the same concepts, each for itself; 5 have begun to differ",
+  "exhibits": [
+   {
+    "line": 36,
+    "path": "core/src/ops/files/query/directory_listing.rs",
+    "text": "`DirectoryListingInput`: has also `default`, `serde`"
+   },
+   {
+    "line": 81,
+    "path": "core/src/ops/files/query/directory_listing.rs",
+    "text": "`DirectoryListingOutput`: has also `OverlaidRow`, `overlay`"
+   },
+   {
+    "line": 19,
+    "path": "core/src/ops/navigation/set.rs",
+    "text": "`SetNavigationFocusInput`: has also `default`, `serde`"
+   },
+   {
+    "line": 26,
+    "path": "packages/ts-client/src/subscriptionManager.ts",
+    "text": "`SubscriptionEntry`: lacks `EventFilter`, `filter`"
+   },
+   {
+    "line": 35,
+    "path": "packages/ts-client/src/subscriptionManager.ts",
+    "text": "`SubscriptionManager`: has also `Transport`, `eventTypes`, `initialCallback`, `log`, lacks `ReactNativeTransport`, `eventType`, `includes`, `keys` and 1 more"
+   },
+   {
+    "line": 65,
+    "path": "core/src/ops/files/query/directory_listing.rs",
+    "text": "`DirectorySortBy`: the same names"
+   },
+   {
+    "line": 12,
+    "path": "packages/interface/src/routes/overview/HeroStats.tsx",
+    "text": "`HeroStatsProps`: the same names"
+   },
+   {
+    "line": 50,
+    "path": "core/src/ops/search/media.rs",
+    "text": "`MediaSearchInput`: the same names"
+   },
+   {
+    "line": 46,
+    "path": "packages/ts-client/src/client.ts",
+    "text": "`SimpleEventEmitter`: the same names"
+   },
+   {
+    "line": 3,
+    "path": "packages/interface/src/stores/volumeIndexingStore.ts",
+    "text": "`VolumeIndexingState`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 20,
+  "kind": "written-twice",
+  "subject": "LibraryQuery",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 29,
+    "path": "core/src/cqrs.rs",
+    "text": "`CoreContext`, `Future`, `Input`, `Output`, `SessionContext`, `api` and 8 more"
+   },
+   {
+    "line": 70,
+    "path": "core/src/infra/query/mod.rs",
+    "text": "has also `Library`, `QueryError`, `QueryResult`, `_context` and 3 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 22,
+  "kind": "written-twice",
+  "subject": "AdapterInfo",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 15,
+    "path": "core/src/ops/adapters/list/query.rs",
+    "text": "`author`, `data_type`, `description`, `icon_svg`, `id`, `name` and 2 more"
+   },
+   {
+    "line": 31,
+    "path": "crates/archive/src/adapter/mod.rs",
+    "text": "has also `TrustTier`, `trust_tier`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 26,
+  "kind": "same-name-only",
+  "subject": "Layout",
+  "says": "means something else in each of 2 places",
+  "exhibits": [
+   {
+    "line": 16,
+    "path": "core/src/domain/layout.rs",
+    "text": "has `DateTime`, `Utc`, `Uuid`, `color`, `created_at`, `icon` and 4 more"
+   },
+   {
+    "line": 22,
+    "path": "core/src/ops/worktree_snapshot/repo.rs",
+    "text": "has `ObjectFormat`, `PathBuf`, `common_dir`, `git_dir`, `is_linked`, `object_format` and 2 more"
+   }
+  ],
+  "action": "Fine while they stay apart. Where they meet, say which one is meant."
+ },
+ {
+  "id": 27,
+  "kind": "same-name-only",
+  "subject": "Run",
+  "says": "means something else in each of 2 places",
+  "exhibits": [
+   {
+    "line": 111,
+    "path": "apps/native/preview/src/main.rs",
+    "text": "has `Duration`, `SceneEnv`, `Shot`, `env`, `scale`, `shots` and 1 more"
+   },
+   {
+    "line": 231,
+    "path": "core/src/ops/worktree_snapshot/capture.rs",
+    "text": "has `CaptureOptions`, `ChangeOrigin`, `EntryKey`, `FileChange`, `GitRunner`, `HashSet` and 28 more"
+   }
+  ],
+  "action": "Fine while they stay apart. Where they meet, say which one is meant."
+ }
+]

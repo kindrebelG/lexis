@@ -1,0 +1,265 @@
+[
+ {
+  "id": 0,
+  "kind": "hub",
+  "subject": "packages/lib/",
+  "says": "goes both ways with 7 directories beside it: 1302 links in, 374 out",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "packages/lib/constants/app.ts",
+    "text": "`NEXT_PUBLIC_WEBAPP_URL` is taken by 5 of them"
+   },
+   {
+    "line": 192,
+    "path": "packages/lib/errors/app-error.ts",
+    "text": "`AppError` is taken by 4 of them"
+   },
+   {
+    "line": 62,
+    "path": "packages/lib/constants/app.ts",
+    "text": "`IS_BILLING_ENABLED` is taken by 4 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `NEXT_PUBLIC_WEBAPP_URL`, and have packages/lib/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 1,
+  "kind": "hub",
+  "subject": "packages/lib/utils/",
+  "says": "goes both ways with 5 directories beside it: 359 links in, 75 out",
+  "exhibits": [
+   {
+    "line": 15,
+    "path": "packages/lib/utils/env.ts",
+    "text": "`env` is taken by 4 of them"
+   },
+   {
+    "line": 26,
+    "path": "packages/lib/utils/envelope-content.ts",
+    "text": "`getDataContentIds` is taken by 3 of them"
+   },
+   {
+    "line": 203,
+    "path": "packages/lib/utils/envelope.ts",
+    "text": "`mapSecondaryIdToDocumentId` is taken by 3 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "packages/lib/server-only/ reaches at least `DANGEROUS_BYPASS_RATE_LIMITS`, `NEXT_PRIVATE_TURNSTILE_SECRET_KEY` through `env`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `env`, and have packages/lib/utils/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 2,
+  "kind": "hub",
+  "subject": "apps/remix/app/components/general/",
+  "says": "goes both ways with 4 directories beside it: 77 links in, 87 out",
+  "exhibits": [
+   {
+    "line": 18,
+    "path": "apps/remix/app/components/general/admin-rules/admin-rule-last-match.tsx",
+    "text": "`AdminRuleLastMatch` is taken by 2 of them"
+   },
+   {
+    "line": 11,
+    "path": "apps/remix/app/components/general/admin-tag-type-badge.tsx",
+    "text": "`AdminTagTypeBadge` is taken by 2 of them"
+   },
+   {
+    "line": 40,
+    "path": "apps/remix/app/components/general/admin-rules/admin-organisations-multiselect-combobox.tsx",
+    "text": "`AdminOrganisationsMultiSelectCombobox` is taken by 1 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `AdminRuleLastMatch`, and have apps/remix/app/components/general/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "packages/",
+  "says": "is used by apps/ (1503 links), but reaches back into it in 3 places",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "packages/api/hono.ts",
+    "text": "uses `HonoEnv` of apps/remix/server/router.ts"
+   },
+   {
+    "line": 1,
+    "path": "packages/lib/universal/upload/put-file.ts",
+    "text": "uses `TUploadPdfResponse` of apps/remix/server/api/files/files.types.ts"
+   },
+   {
+    "line": 8,
+    "path": "packages/trpc/server/context.ts",
+    "text": "uses `HonoEnv` of apps/remix/server/router.ts"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "only types are taken: nothing breaks when it runs, but neither side can be read or moved alone"
+   }
+  ],
+  "action": "Hand these to packages/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "packages/lib/types/",
+  "says": "is used by packages/lib/server-only/ (118 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "packages/lib/types/fields.ts",
+    "text": "uses `getCompletedFieldsForToken` of packages/lib/server-only/field/get-completed-fields-for-token.ts"
+   }
+  ],
+  "action": "Move packages/lib/server-only/field/get-completed-fields-for-token.ts out of packages/lib/server-only/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "packages/lib/universal/",
+  "says": "is used by packages/lib/server-only/ (66 links), but reaches back into it in 2 places",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "packages/lib/universal/upload/put-file.server.ts",
+    "text": "uses `create-document-data` of packages/lib/server-only/document-data/create-document-data.ts"
+   },
+   {
+    "line": 9,
+    "path": "packages/lib/universal/upload/put-file.server.ts",
+    "text": "uses `normalizePdf` of packages/lib/server-only/pdf/normalize-pdf.ts"
+   }
+  ],
+  "action": "Move packages/lib/server-only/document-data/create-document-data.ts, packages/lib/server-only/pdf/normalize-pdf.ts out of packages/lib/server-only/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "packages/prisma/",
+  "says": "is used by packages/trpc/ (37 links), but reaches back into it in 2 places",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "packages/prisma/seed/large-team-seed.ts",
+    "text": "uses `createTeamMembers` of packages/trpc/server/team-router/create-team-members.ts"
+   },
+   {
+    "line": 1,
+    "path": "packages/prisma/seed/teams.ts",
+    "text": "uses `createTeamMembers` of packages/trpc/server/team-router/create-team-members.ts"
+   }
+  ],
+  "action": "Hand these to packages/prisma/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "packages/lib/server-only/envelope/",
+  "says": "is used by packages/lib/server-only/recipient/ (15 links), but reaches back into it in 2 places",
+  "exhibits": [
+   {
+    "line": 46,
+    "path": "packages/lib/server-only/envelope/create-envelope.ts",
+    "text": "uses `assignOmittedRecipientSigningOrders` of packages/lib/server-only/recipient/assign-omitted-recipient-signing-orders.ts"
+   },
+   {
+    "line": 17,
+    "path": "packages/lib/server-only/envelope/update-envelope.ts",
+    "text": "uses `recomputeNextReminderForEnvelope` of packages/lib/server-only/recipient/update-recipient-next-reminder.ts"
+   }
+  ],
+  "action": "Move only `assignOmittedRecipientSigningOrders`, `recomputeNextReminderForEnvelope` below both: the rest of packages/lib/server-only/recipient/assign-omitted-recipient-signing-orders.ts, packages/lib/server-only/recipient/update-recipient-next-reminder.ts is used where it is."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "packages/auth/server/lib/session/",
+  "says": "is used by packages/auth/server/lib/utils/ (5 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "packages/auth/server/lib/session/embed-session-restrictions.ts",
+    "text": "uses `getOptionalSession` of packages/auth/server/lib/utils/get-session.ts"
+   }
+  ],
+  "action": "Move packages/auth/server/lib/utils/get-session.ts out of packages/auth/server/lib/utils/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 10,
+  "kind": "entangled",
+  "subject": "packages/lib/constants/ and packages/lib/types/",
+  "says": "use each other: 9 links from packages/lib/constants/ to packages/lib/types/, 8 back",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "packages/lib/types/document-meta.ts",
+    "text": "uses `SUPPORTED_LANGUAGE_CODES` of packages/lib/constants/locales.ts, as does 1 other file of packages/lib/types/"
+   },
+   {
+    "line": 1,
+    "path": "packages/lib/types/document-meta.ts",
+    "text": "uses `VALID_DATE_FORMAT_VALUES` of packages/lib/constants/date-formats.ts"
+   },
+   {
+    "line": 2,
+    "path": "packages/lib/types/envelope-content-meta.ts",
+    "text": "uses `CONTENT_TEXT_MAX_LENGTH` of packages/lib/constants/envelope-content.ts"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 11,
+  "kind": "entangled",
+  "subject": "apps/remix/app/components/general/document-signing/ and apps/remix/app/components/general/envelope-signing/",
+  "says": "use each other: 6 links from apps/remix/app/components/general/envelope-signing/ to apps/remix/app/components/general/document-signing/, 5 back",
+  "exhibits": [
+   {
+    "line": 39,
+    "path": "apps/remix/app/components/general/document-signing/document-signing-page-view-v2.tsx",
+    "text": "uses `envelope-signer-form` of apps/remix/app/components/general/envelope-signing/envelope-signer-form.tsx"
+   },
+   {
+    "line": 40,
+    "path": "apps/remix/app/components/general/document-signing/document-signing-page-view-v2.tsx",
+    "text": "uses `envelope-signer-header` of apps/remix/app/components/general/envelope-signing/envelope-signer-header.tsx"
+   },
+   {
+    "line": 31,
+    "path": "apps/remix/app/components/general/document-signing/document-signing-page-view-v2.tsx",
+    "text": "uses `EnvelopeSignerPageRenderer` of apps/remix/app/components/general/envelope-signing/envelope-signer-page-renderer.tsx"
+   }
+  ],
+  "action": "Consider apps/remix/app/components/general/document-signing/document-signing-mobile-widget.tsx, apps/remix/app/components/general/document-signing/document-signing-page-view-v2.tsx for apps/remix/app/components/general/envelope-signing/: nothing in apps/remix/app/components/general/document-signing/ would use apps/remix/app/components/general/envelope-signing/ any more. Tried on the links only."
+ },
+ {
+  "id": 12,
+  "kind": "entangled",
+  "subject": "packages/lib/jobs/ and packages/lib/server-only/",
+  "says": "use each other: 14 links from packages/lib/server-only/ to packages/lib/jobs/, 4 back",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "packages/lib/jobs/definitions/emails/send-password-reset-success-email.handler.ts",
+    "text": "uses `sendResetPassword` of packages/lib/server-only/auth/send-reset-password.ts"
+   },
+   {
+    "line": 1,
+    "path": "packages/lib/jobs/definitions/internal/cancel-organisation-subscription.handler.ts",
+    "text": "uses `stripe` of packages/lib/server-only/stripe/index.ts"
+   },
+   {
+    "line": 1,
+    "path": "packages/lib/jobs/definitions/emails/send-team-deleted-email.handler.ts",
+    "text": "uses `sendTeamDeleteEmail` of packages/lib/server-only/team/delete-team.ts"
+   }
+  ],
+  "action": "packages/lib/jobs/ takes only `sendConfirmationToken`, `sendResetPassword`, `sendTeamDeleteEmail`, `stripe` from packages/lib/server-only/. Hand those in from outside, or give them a place below both."
+ }
+]

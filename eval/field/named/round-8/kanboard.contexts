@@ -1,0 +1,10 @@
+tasks: The task itself and what hangs off it: subtasks and time tracking, comments, attachments, tags, internal and external links, recurrence, duplication, bulk edits and import.
+board and workflow: The Kanban board and its structure: columns, swimlanes and categories, and moving work across them.
+projects and permissions: Project lifecycle, sharing, membership, custom roles and their restrictions, project files, overview and dashboard.
+users, groups and authentication: Accounts, groups, login backends (database, LDAP, OAuth, reverse proxy), 2FA, sessions, profiles and avatars.
+automatic actions: Event-triggered rules that change tasks.
+notifications: Email, web and webhook notifications about project events, and user preferences for them.
+search and filters: The query language, task and project filters, saved custom filters and autocomplete.
+activity and reporting: Activity stream, analytics charts, daily statistics, transitions, CSV exports, RSS and iCal feeds.
+plugins: Loading, installing and listing plugins.
+administration and settings: Application settings, currencies, localisation preferences and maintenance commands.

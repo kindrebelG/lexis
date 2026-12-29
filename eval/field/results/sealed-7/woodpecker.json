@@ -1,0 +1,3846 @@
+{
+  "areas": [
+    {
+      "across": [
+        [
+          "server/forge/addon",
+          4
+        ],
+        [
+          "server/forge/forgejo",
+          4
+        ],
+        [
+          "server/forge/gitea",
+          4
+        ],
+        [
+          "server/forge/github",
+          4
+        ],
+        [
+          "server/forge/gitlab",
+          4
+        ],
+        [
+          "server/store/datastore/migration",
+          4
+        ],
+        [
+          "server/forge/bitbucket",
+          3
+        ],
+        [
+          "server/forge/bitbucketdatacenter",
+          3
+        ],
+        [
+          "server/forge/common",
+          3
+        ],
+        [
+          "server/forge/types",
+          3
+        ],
+        [
+          "web/src/views/admin/forges",
+          3
+        ],
+        [
+          "server/forge",
+          2
+        ],
+        [
+          "server/forge/bitbucket/internal",
+          2
+        ],
+        [
+          "docs/docs/30-administration/10-configuration/12-forges",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.19/30-administration/10-configuration/12-forges",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.20/30-administration/10-configuration/12-forges",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.21/30-administration/10-configuration/12-forges",
+          1
+        ],
+        [
+          "server/api",
+          1
+        ],
+        [
+          "server/forge/bitbucketdatacenter/internal",
+          1
+        ],
+        [
+          "server/forge/setup",
+          1
+        ],
+        [
+          "server/model",
+          1
+        ],
+        [
+          "server/services/config",
+          1
+        ],
+        [
+          "server/store/datastore",
+          1
+        ],
+        [
+          "web/src/components/admin/settings/forges",
+          1
+        ],
+        [
+          "web/src/compositions",
+          1
+        ],
+        [
+          "web/src/lib",
+          1
+        ],
+        [
+          "web/src/lib/api/types",
+          1
+        ]
+      ],
+      "files": [
+        "docs/docs/30-administration/10-configuration/12-forges/_category_.yaml",
+        "docs/versioned_docs/version-3.19/30-administration/10-configuration/12-forges/_category_.yaml",
+        "docs/versioned_docs/version-3.20/30-administration/10-configuration/12-forges/_category_.yaml",
+        "docs/versioned_docs/version-3.21/30-administration/10-configuration/12-forges/_category_.yaml",
+        "server/api/forge.go",
+        "server/forge/addon/args.go",
+        "server/forge/addon/client.go",
+        "server/forge/addon/plugin.go",
+        "server/forge/addon/server.go",
+        "server/forge/bitbucket/bitbucket.go",
+        "server/forge/bitbucket/convert.go",
+        "server/forge/bitbucket/internal/client.go",
+        "server/forge/bitbucket/internal/types.go",
+        "server/forge/bitbucket/parse.go",
+        "server/forge/bitbucketdatacenter/bitbucketdatacenter.go",
+        "server/forge/bitbucketdatacenter/convert.go",
+        "server/forge/bitbucketdatacenter/internal/client.go",
+        "server/forge/bitbucketdatacenter/parse.go",
+        "server/forge/common/event_normalize.go",
+        "server/forge/common/status.go",
+        "server/forge/common/utils.go",
+        "server/forge/forge.go",
+        "server/forge/forgejo/forgejo.go",
+        "server/forge/forgejo/helper.go",
+        "server/forge/forgejo/parse.go",
+        "server/forge/forgejo/types.go",
+        "server/forge/gitea/gitea.go",
+        "server/forge/gitea/helper.go",
+        "server/forge/gitea/parse.go",
+        "server/forge/gitea/types.go",
+        "server/forge/github/convert.go",
+        "server/forge/github/github.go",
+        "server/forge/github/graphql.go",
+        "server/forge/github/parse.go",
+        "server/forge/gitlab/convert.go",
+        "server/forge/gitlab/gitlab.go",
+        "server/forge/gitlab/helper.go",
+        "server/forge/gitlab/status.go",
+        "server/forge/refresh.go",
+        "server/forge/setup/setup.go",
+        "server/forge/types/errors.go",
+        "server/forge/types/meta.go",
+        "server/forge/types/oauth.go",
+        "server/model/forge.go",
+        "server/services/config/forge.go",
+        "server/store/datastore/forge.go",
+        "server/store/datastore/migration/008_set_default_forge_id.go",
+        "server/store/datastore/migration/025_fix_zero_forge_id_ref.go",
+        "server/store/datastore/migration/026_fix_forge_columns.go",
+        "server/store/datastore/migration/029_fix_zero_forge_id_user_ref.go",
+        "web/src/components/admin/settings/forges/AdminForgeForm.vue",
+        "web/src/compositions/useForgeStore.ts",
+        "web/src/lib/api/types/forge.ts",
+        "web/src/lib/forgeDisplayName.ts",
+        "web/src/views/admin/forges/AdminForge.vue",
+        "web/src/views/admin/forges/AdminForgeCreate.vue",
+        "web/src/views/admin/forges/AdminForges.vue"
+      ],
+      "name": "forge"
+    },
+    {
+      "across": [
+        [
+          "docs/plugins/woodpecker-plugins/src",
+          5
+        ],
+        [
+          "docs",
+          3
+        ],
+        [
+          "docs/plugins/woodpecker-plugins/src/theme",
+          3
+        ],
+        [
+          "cmd/cli",
+          1
+        ],
+        [
+          "docs/docs/20-usage",
+          1
+        ],
+        [
+          "docs/docs/20-usage/51-plugins",
+          1
+        ],
+        [
+          "docs/docs/20-usage/72-extensions",
+          1
+        ],
+        [
+          "docs/docs/30-administration",
+          1
+        ],
+        [
+          "docs/docs/30-administration/05-installation",
+          1
+        ],
+        [
+          "docs/docs/30-administration/10-configuration",
+          1
+        ],
+        [
+          "docs/docs/30-administration/10-configuration/11-backends",
+          1
+        ],
+        [
+          "docs/docs/40-cli",
+          1
+        ],
+        [
+          "docs/docs/92-development",
+          1
+        ],
+        [
+          "docs/src/components",
+          1
+        ],
+        [
+          "docs/src/pages",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.19/20-usage",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.19/20-usage/51-plugins",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.19/20-usage/72-extensions",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.19/30-administration",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.19/30-administration/05-installation",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.19/30-administration/10-configuration",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.19/30-administration/10-configuration/11-backends",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.19/92-development",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.20/20-usage",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.20/20-usage/51-plugins",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.20/20-usage/72-extensions",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.20/30-administration",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.20/30-administration/05-installation",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.20/30-administration/10-configuration",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.20/30-administration/10-configuration/11-backends",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.20/40-cli",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.20/92-development",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.21/20-usage",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.21/20-usage/51-plugins",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.21/20-usage/72-extensions",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.21/30-administration",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.21/30-administration/05-installation",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.21/30-administration/10-configuration",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.21/30-administration/10-configuration/11-backends",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.21/40-cli",
+          1
+        ],
+        [
+          "docs/versioned_docs/version-3.21/92-development",
+          1
+        ],
+        [
+          "web/src/components/atomic",
+          1
+        ]
+      ],
+      "files": [
+        "cmd/cli/docs.go",
+        "docs/docs/20-usage/51-plugins/_category_.yaml",
+        "docs/docs/20-usage/72-extensions/_category_.yaml",
+        "docs/docs/20-usage/_category_.yaml",
+        "docs/docs/30-administration/05-installation/_category_.yaml",
+        "docs/docs/30-administration/10-configuration/11-backends/_category_.yaml",
+        "docs/docs/30-administration/10-configuration/_category_.yaml",
+        "docs/docs/30-administration/_category_.yaml",
+        "docs/docs/40-cli/_category_.yaml",
+        "docs/docs/92-development/_category_.yaml",
+        "docs/docusaurus.config.ts",
+        "docs/plugins/woodpecker-plugins/src/auth.ts",
+        "docs/plugins/woodpecker-plugins/src/index.ts",
+        "docs/plugins/woodpecker-plugins/src/markdown.ts",
+        "docs/plugins/woodpecker-plugins/src/release.ts",
+        "docs/plugins/woodpecker-plugins/src/theme/Icons.tsx",
+        "docs/plugins/woodpecker-plugins/src/theme/WoodpeckerPlugin.tsx",
+        "docs/plugins/woodpecker-plugins/src/theme/WoodpeckerPluginList.tsx",
+        "docs/plugins/woodpecker-plugins/src/types.ts",
+        "docs/pnpm-workspace.yaml",
+        "docs/sidebars.js",
+        "docs/src/components/HomepageFeatures.js",
+        "docs/src/pages/index.tsx",
+        "docs/versioned_docs/version-3.19/20-usage/51-plugins/_category_.yaml",
+        "docs/versioned_docs/version-3.19/20-usage/72-extensions/_category_.yaml",
+        "docs/versioned_docs/version-3.19/20-usage/_category_.yaml",
+        "docs/versioned_docs/version-3.19/30-administration/05-installation/_category_.yaml",
+        "docs/versioned_docs/version-3.19/30-administration/10-configuration/11-backends/_category_.yaml",
+        "docs/versioned_docs/version-3.19/30-administration/10-configuration/_category_.yaml",
+        "docs/versioned_docs/version-3.19/30-administration/_category_.yaml",
+        "docs/versioned_docs/version-3.19/92-development/_category_.yaml",
+        "docs/versioned_docs/version-3.20/20-usage/51-plugins/_category_.yaml",
+        "docs/versioned_docs/version-3.20/20-usage/72-extensions/_category_.yaml",
+        "docs/versioned_docs/version-3.20/20-usage/_category_.yaml",
+        "docs/versioned_docs/version-3.20/30-administration/05-installation/_category_.yaml",
+        "docs/versioned_docs/version-3.20/30-administration/10-configuration/11-backends/_category_.yaml",
+        "docs/versioned_docs/version-3.20/30-administration/10-configuration/_category_.yaml",
+        "docs/versioned_docs/version-3.20/30-administration/_category_.yaml",
+        "docs/versioned_docs/version-3.20/40-cli/_category_.yaml",
+        "docs/versioned_docs/version-3.20/92-development/_category_.yaml",
+        "docs/versioned_docs/version-3.21/20-usage/51-plugins/_category_.yaml",
+        "docs/versioned_docs/version-3.21/20-usage/72-extensions/_category_.yaml",
+        "docs/versioned_docs/version-3.21/20-usage/_category_.yaml",
+        "docs/versioned_docs/version-3.21/30-administration/05-installation/_category_.yaml",
+        "docs/versioned_docs/version-3.21/30-administration/10-configuration/11-backends/_category_.yaml",
+        "docs/versioned_docs/version-3.21/30-administration/10-configuration/_category_.yaml",
+        "docs/versioned_docs/version-3.21/30-administration/_category_.yaml",
+        "docs/versioned_docs/version-3.21/40-cli/_category_.yaml",
+        "docs/versioned_docs/version-3.21/92-development/_category_.yaml",
+        "web/src/components/atomic/DocsLink.vue"
+      ],
+      "name": "doc"
+    },
+    {
+      "across": [
+        [
+          "cmd/agent/core",
+          5
+        ],
+        [
+          "agent",
+          4
+        ],
+        [
+          "agent/rpc",
+          4
+        ],
+        [
+          "web/src/components/agent",
+          4
+        ],
+        [
+          "cmd/agent",
+          3
+        ],
+        [
+          "server/store/datastore/migration",
+          3
+        ],
+        [
+          "server/model",
+          2
+        ],
+        [
+          "server/store/datastore",
+          2
+        ],
+        [
+          "agent/log",
+          1
+        ],
+        [
+          "nfpm",
+          1
+        ],
+        [
+          "server/api",
+          1
+        ],
+        [
+          "server/router/middleware/session",
+          1
+        ],
+        [
+          "web/src/components/repo/pipeline",
+          1
+        ],
+        [
+          "web/src/lib/api/types",
+          1
+        ],
+        [
+          "web/src/views/admin",
+          1
+        ],
+        [
+          "web/src/views/org/settings",
+          1
+        ],
+        [
+          "web/src/views/user",
+          1
+        ],
+        [
+          "woodpecker-go/woodpecker",
+          1
+        ]
+      ],
+      "files": [
+        "agent/log/line_writer.go",
+        "agent/logger.go",
+        "agent/rpc/auth_client_grpc.go",
+        "agent/rpc/auth_interceptor.go",
+        "agent/rpc/client_grpc.go",
+        "agent/rpc/dial.go",
+        "agent/runner.go",
+        "agent/state.go",
+        "agent/tracer.go",
+        "cmd/agent/core/agent.go",
+        "cmd/agent/core/config.go",
+        "cmd/agent/core/flags.go",
+        "cmd/agent/core/health.go",
+        "cmd/agent/core/run.go",
+        "cmd/agent/dummy.go",
+        "cmd/agent/main.go",
+        "cmd/agent/man.go",
+        "nfpm/agent.yaml",
+        "server/api/agent.go",
+        "server/model/agent.go",
+        "server/model/agent_snapshot.go",
+        "server/router/middleware/session/agent.go",
+        "server/store/datastore/agent.go",
+        "server/store/datastore/agent_snapshot.go",
+        "server/store/datastore/migration/015_add_org_agents.go",
+        "server/store/datastore/migration/016_add_custom_labels_to_agent.go",
+        "server/store/datastore/migration/033_add_agent_token_hash.go",
+        "web/src/components/agent/AgentForm.vue",
+        "web/src/components/agent/AgentList.vue",
+        "web/src/components/agent/AgentManager.vue",
+        "web/src/components/agent/RequireOrgAgentsCheckbox.vue",
+        "web/src/components/repo/pipeline/PipelineWorkflowAgent.vue",
+        "web/src/lib/api/types/agent.ts",
+        "web/src/views/admin/AdminAgents.vue",
+        "web/src/views/org/settings/OrgAgents.vue",
+        "web/src/views/user/UserAgents.vue",
+        "woodpecker-go/woodpecker/agent.go"
+      ],
+      "name": "agent"
+    },
+    {
+      "across": [
+        [
+          "cli/org/registry",
+          6
+        ],
+        [
+          "cli/org/secret",
+          6
+        ],
+        [
+          "server/api",
+          3
+        ],
+        [
+          "web/src/views/org",
+          3
+        ],
+        [
+          "web/src/views/org/settings",
+          3
+        ],
+        [
+          "server/store/datastore/migration",
+          2
+        ],
+        [
+          "cli/admin/org",
+          1
+        ],
+        [
+          "cli/org",
+          1
+        ],
+        [
+          "server/model",
+          1
+        ],
+        [
+          "server/router/middleware/session",
+          1
+        ],
+        [
+          "server/services/permissions",
+          1
+        ],
+        [
+          "server/store/datastore",
+          1
+        ],
+        [
+          "web/src/lib/api/types",
+          1
+        ],
+        [
+          "web/src/views/admin",
+          1
+        ],
+        [
+          "woodpecker-go/woodpecker",
+          1
+        ]
+      ],
+      "files": [
+        "cli/admin/org/org_list.go",
+        "cli/org/org.go",
+        "cli/org/registry/registry.go",
+        "cli/org/registry/registry_add.go",
+        "cli/org/registry/registry_list.go",
+        "cli/org/registry/registry_rm.go",
+        "cli/org/registry/registry_set.go",
+        "cli/org/registry/registry_show.go",
+        "cli/org/secret/secret.go",
+        "cli/org/secret/secret_add.go",
+        "cli/org/secret/secret_list.go",
+        "cli/org/secret/secret_rm.go",
+        "cli/org/secret/secret_set.go",
+        "cli/org/secret/secret_show.go",
+        "server/api/org.go",
+        "server/api/org_registry.go",
+        "server/api/org_secret.go",
+        "server/model/org.go",
+        "server/router/middleware/session/org.go",
+        "server/services/permissions/orgs.go",
+        "server/store/datastore/migration/001_add_org_id.go",
+        "server/store/datastore/migration/018_fix_orgs_users_match.go",
+        "server/store/datastore/org.go",
+        "web/src/lib/api/types/org.ts",
+        "web/src/views/admin/AdminOrgs.vue",
+        "web/src/views/org/OrgDeprecatedRedirect.vue",
+        "web/src/views/org/OrgRepos.vue",
+        "web/src/views/org/OrgWrapper.vue",
+        "web/src/views/org/settings/OrgRegistries.vue",
+        "web/src/views/org/settings/OrgSecrets.vue",
+        "web/src/views/org/settings/OrgSettingsWrapper.vue",
+        "woodpecker-go/woodpecker/org.go"
+      ],
+      "name": "org"
+    },
+    {
+      "across": [
+        [
+          "server/badges",
+          4
+        ],
+        [
+          "web/src/components/atomic",
+          2
+        ],
+        [
+          "server/api",
+          1
+        ],
+        [
+          "server/badges/fonts",
+          1
+        ],
+        [
+          "web/src/views/repo/settings",
+          1
+        ]
+      ],
+      "files": [
+        "server/api/badge.go",
+        "server/badges/badges.go",
+        "server/badges/color.go",
+        "server/badges/drawer.go",
+        "server/badges/fonts/dejavusans.go",
+        "server/badges/style.go",
+        "web/src/components/atomic/Badge.vue",
+        "web/src/components/atomic/CountBadge.vue",
+        "web/src/views/repo/settings/Badge.vue"
+      ],
+      "name": "badge"
+    },
+    {
+      "across": [
+        [
+          "web/src/components/repo/pipeline",
+          2
+        ],
+        [
+          "pipeline/backend/types",
+          1
+        ],
+        [
+          "pipeline/runtime",
+          1
+        ],
+        [
+          "server/model",
+          1
+        ],
+        [
+          "server/pipeline",
+          1
+        ],
+        [
+          "server/router/middleware/session",
+          1
+        ],
+        [
+          "server/store/datastore",
+          1
+        ]
+      ],
+      "files": [
+        "pipeline/backend/types/step.go",
+        "pipeline/runtime/step.go",
+        "server/model/step.go",
+        "server/pipeline/step_status.go",
+        "server/router/middleware/session/step.go",
+        "server/store/datastore/step.go",
+        "web/src/components/repo/pipeline/PipelineStepDuration.vue",
+        "web/src/components/repo/pipeline/PipelineStepList.vue"
+      ],
+      "name": "step"
+    },
+    {
+      "across": [
+        [
+          "server/pipeline",
+          2
+        ],
+        [
+          "pipeline/frontend/yaml/types",
+          1
+        ],
+        [
+          "pipeline/runtime",
+          1
+        ],
+        [
+          "server/api",
+          1
+        ],
+        [
+          "server/model",
+          1
+        ],
+        [
+          "server/store/datastore",
+          1
+        ]
+      ],
+      "files": [
+        "pipeline/frontend/yaml/types/workflow.go",
+        "pipeline/runtime/workflow.go",
+        "server/api/workflow.go",
+        "server/model/workflow.go",
+        "server/pipeline/workflow_status.go",
+        "server/pipeline/workflows.go",
+        "server/store/datastore/workflow.go"
+      ],
+      "name": "workflow"
+    },
+    {
+      "across": [
+        [
+          "server/pipeline",
+          1
+        ],
+        [
+          "web/src/components/atomic",
+          1
+        ],
+        [
+          "web/src/components/pipeline-feed",
+          1
+        ],
+        [
+          "web/src/components/repo",
+          1
+        ],
+        [
+          "web/src/components/repo/pipeline",
+          1
+        ]
+      ],
+      "files": [
+        "server/pipeline/items.go",
+        "web/src/components/atomic/ListItem.vue",
+        "web/src/components/pipeline-feed/PipelineFeedItem.vue",
+        "web/src/components/repo/RepoItem.vue",
+        "web/src/components/repo/pipeline/PipelineItem.vue"
+      ],
+      "name": "item"
+    },
+    {
+      "across": [
+        [
+          "server/services/log/addon",
+          3
+        ],
+        [
+          "shared/logger",
+          1
+        ]
+      ],
+      "files": [
+        "server/services/log/addon/client.go",
+        "server/services/log/addon/plugin.go",
+        "server/services/log/addon/server.go",
+        "shared/logger/addon_logger.go"
+      ],
+      "name": "addon"
+    },
+    {
+      "across": [
+        [
+          "server/model",
+          1
+        ],
+        [
+          "server/store/datastore",
+          1
+        ],
+        [
+          "web/src/components/pipeline-feed",
+          1
+        ],
+        [
+          "web/src/compositions",
+          1
+        ]
+      ],
+      "files": [
+        "server/model/feed.go",
+        "server/store/datastore/feed.go",
+        "web/src/components/pipeline-feed/PipelineFeedSidebar.vue",
+        "web/src/compositions/usePipelineFeed.ts"
+      ],
+      "name": "feed"
+    },
+    {
+      "across": [
+        [
+          "web/src/views/repo",
+          2
+        ],
+        [
+          "server/model",
+          1
+        ],
+        [
+          "web/src/lib/api/types",
+          1
+        ]
+      ],
+      "files": [
+        "server/model/pull_request.go",
+        "web/src/lib/api/types/pull_request.ts",
+        "web/src/views/repo/RepoPullRequest.vue",
+        "web/src/views/repo/RepoPullRequests.vue"
+      ],
+      "name": "pull"
+    },
+    {
+      "across": [
+        [
+          "server/services/encryption",
+          4
+        ]
+      ],
+      "files": [
+        "server/services/encryption/tink.go",
+        "server/services/encryption/tink_builder.go",
+        "server/services/encryption/tink_keyset.go",
+        "server/services/encryption/tink_state.go"
+      ],
+      "name": "tink"
+    },
+    {
+      "across": [
+        [
+          "server/services/config",
+          1
+        ],
+        [
+          "server/services/registry",
+          1
+        ],
+        [
+          "server/services/secret",
+          1
+        ]
+      ],
+      "files": [
+        "server/services/config/combined.go",
+        "server/services/registry/combined.go",
+        "server/services/secret/combined.go"
+      ],
+      "name": "combined"
+    },
+    {
+      "across": [
+        [
+          "server/services/permissions",
+          2
+        ],
+        [
+          "server/store/datastore",
+          1
+        ]
+      ],
+      "files": [
+        "server/services/permissions/admins.go",
+        "server/services/permissions/repo_owners.go",
+        "server/store/datastore/permission.go"
+      ],
+      "name": "permission"
+    },
+    {
+      "across": [
+        [
+          "server/model",
+          1
+        ],
+        [
+          "server/store/datastore",
+          1
+        ],
+        [
+          "server/store/datastore/migration",
+          1
+        ]
+      ],
+      "files": [
+        "server/model/task.go",
+        "server/store/datastore/migration/002_task_data_type.go",
+        "server/store/datastore/task.go"
+      ],
+      "name": "task"
+    }
+  ],
+  "claims": [
+    {
+      "action": "Consider web/src/compositions/useApiClient.ts, web/src/compositions/useConfig.ts for web/src/store/: 1 link from web/src/store/ to web/src/compositions/ would be left. Tried on the links only.",
+      "exhibits": [
+        {
+          "line": 5,
+          "path": "web/src/store/pipelines.ts",
+          "text": "uses `useApiClient` of web/src/compositions/useApiClient.ts, as does 1 other file of web/src/store/"
+        },
+        {
+          "line": 6,
+          "path": "web/src/store/repos.ts",
+          "text": "uses `useConfig` of web/src/compositions/useConfig.ts"
+        },
+        {
+          "line": 7,
+          "path": "web/src/store/repos.ts",
+          "text": "uses `usePaginate` of web/src/compositions/usePaginate.ts"
+        }
+      ],
+      "hunch": false,
+      "kind": "entangled",
+      "says": "use each other: 4 links from web/src/compositions/ to web/src/store/, at least 4 back",
+      "subject": "web/src/compositions/ and web/src/store/",
+      "weight": 4.0
+    },
+    {
+      "action": "If they are kept as snapshots, leave them out with an `.ignore` file: every number here counts them too. If all are in use, make them one.",
+      "exhibits": [
+        {
+          "line": 1,
+          "path": "cli/admin/registry/registry_add.go",
+          "text": "cli/admin/ has 8 of them"
+        },
+        {
+          "line": 1,
+          "path": "cli/org/registry/registry_add.go",
+          "text": "cli/org/ has 8 of them"
+        },
+        {
+          "line": 1,
+          "path": "cli/repo/registry/registry_add.go",
+          "text": "cli/repo/ has 8 of them"
+        }
+      ],
+      "hunch": false,
+      "kind": "copied-directory",
+      "says": "3 directories hold nearly the same files: `registry/registry_add.go`, `registry/registry_list.go`, `registry/registry_set.go`, `registry/registry_show.go` and 4 more",
+      "subject": "cli/admin, cli/org and 1 more",
+      "weight": 16.0
+    },
+    {
+      "action": "If they are kept as snapshots, leave them out with an `.ignore` file: every number here counts them too. If all are in use, make them one.",
+      "exhibits": [
+        {
+          "line": 1,
+          "path": "server/forge/forgejo/helper.go",
+          "text": "server/forge/forgejo/ has 3 of them"
+        },
+        {
+          "line": 1,
+          "path": "server/forge/gitea/helper.go",
+          "text": "server/forge/gitea/ has 3 of them"
+        }
+      ],
+      "hunch": false,
+      "kind": "copied-directory",
+      "says": "2 directories hold nearly the same files: `helper.go`, `parse.go`, `types.go`",
+      "subject": "server/forge/forgejo, server/forge/gitea",
+      "weight": 3.0
+    },
+    {
+      "action": "Give each place its part: nothing would be left.",
+      "exhibits": [
+        {
+          "line": 537,
+          "path": "rpc/proto/woodpecker_grpc.pb.go",
+          "text": "only agent/rpc/ uses `NewWoodpeckerAuthClient`, `NewWoodpeckerClient`, `WoodpeckerAuthClient`, `WoodpeckerClient`"
+        },
+        {
+          "line": 579,
+          "path": "rpc/proto/woodpecker_grpc.pb.go",
+          "text": "only server/rpc/ uses `RegisterWoodpeckerAuthServer`, `RegisterWoodpeckerServer`, `UnimplementedWoodpeckerAuthServer`, `UnimplementedWoodpeckerServer`"
+        }
+      ],
+      "hunch": true,
+      "kind": "two-in-one",
+      "says": "holds 2 sets of names, each used by one place only and about something else",
+      "subject": "rpc/proto/woodpecker_grpc.pb.go",
+      "weight": 8.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "click",
+        "api",
+        "icon",
+        "router",
+        "page"
+      ],
+      "across": [],
+      "files": [
+        "web/src/App.vue",
+        "web/src/components/FileTree.vue",
+        "web/src/components/admin/settings/forges/AdminForgeForm.vue",
+        "web/src/components/admin/settings/queue/AdminQueueStats.vue",
+        "web/src/components/agent/AgentForm.vue",
+        "web/src/components/agent/AgentList.vue",
+        "web/src/components/agent/AgentManager.vue",
+        "web/src/components/agent/RequireOrgAgentsCheckbox.vue",
+        "web/src/components/atomic/Badge.vue",
+        "web/src/components/atomic/Button.vue",
+        "web/src/components/atomic/CountBadge.vue",
+        "web/src/components/atomic/DocsLink.vue",
+        "web/src/components/atomic/Error.vue",
+        "web/src/components/atomic/Icon.vue",
+        "web/src/components/atomic/IconButton.vue",
+        "web/src/components/atomic/ListItem.vue",
+        "web/src/components/atomic/RenderMarkdown.vue",
+        "web/src/components/atomic/SvgIcon.vue",
+        "web/src/components/atomic/SyntaxHighlight.ts",
+        "web/src/components/atomic/Warning.vue",
+        "web/src/components/form/Checkbox.vue",
+        "web/src/components/form/CheckboxesField.vue",
+        "web/src/components/form/InputField.vue",
+        "web/src/components/form/KeyValueEditor.vue",
+        "web/src/components/form/ListEditor.vue",
+        "web/src/components/form/NumberField.vue",
+        "web/src/components/form/RadioField.vue",
+        "web/src/components/form/SelectField.vue",
+        "web/src/components/form/TextField.vue",
+        "web/src/components/form/form.types.ts",
+        "web/src/components/layout/Container.vue",
+        "web/src/components/layout/Panel.vue",
+        "web/src/components/layout/Popup.vue",
+        "web/src/components/layout/Settings.vue",
+        "web/src/components/layout/header/ActivePipelines.vue",
+        "web/src/components/layout/header/Navbar.vue",
+        "web/src/components/layout/popups/DeployPipelinePopup.vue",
+        "web/src/components/layout/scaffold/Header.vue",
+        "web/src/components/layout/scaffold/Scaffold.vue",
+        "web/src/components/layout/scaffold/Tab.vue",
+        "web/src/components/layout/scaffold/Tabs.vue",
+        "web/src/components/pipeline-feed/PipelineFeedItem.vue",
+        "web/src/components/pipeline-feed/PipelineFeedSidebar.vue",
+        "web/src/components/registry/RegistryEdit.vue",
+        "web/src/components/registry/RegistryList.vue",
+        "web/src/components/repo/RepoItem.vue",
+        "web/src/components/repo/pipeline/PipelineItem.vue",
+        "web/src/components/repo/pipeline/PipelineList.vue",
+        "web/src/components/repo/pipeline/PipelineLog.vue",
+        "web/src/components/repo/pipeline/PipelineRunningIcon.vue",
+        "web/src/components/repo/pipeline/PipelineStatusIcon.vue",
+        "web/src/components/repo/pipeline/PipelineStepDuration.vue",
+        "web/src/components/repo/pipeline/PipelineStepList.vue",
+        "web/src/components/repo/pipeline/PipelineWorkflowAgent.vue",
+        "web/src/components/repo/pipeline/pipeline-status.ts",
+        "web/src/components/secrets/SecretEdit.vue",
+        "web/src/components/secrets/SecretList.vue",
+        "web/src/compositions/useApiClient.ts",
+        "web/src/compositions/useAsyncAction.ts",
+        "web/src/compositions/useAuthentication.ts",
+        "web/src/compositions/useConfig.ts",
+        "web/src/compositions/useDate.ts",
+        "web/src/compositions/useElapsedTime.ts",
+        "web/src/compositions/useEvents.ts",
+        "web/src/compositions/useFavicon.ts",
+        "web/src/compositions/useForgeStore.ts",
+        "web/src/compositions/useI18n.ts",
+        "web/src/compositions/useInjectProvide.ts",
+        "web/src/compositions/useInterval.ts",
+        "web/src/compositions/useNotifications.ts",
+        "web/src/compositions/usePaginate.ts",
+        "web/src/compositions/usePipeline.ts",
+        "web/src/compositions/usePipelineFeed.ts",
+        "web/src/compositions/useRepoSearch.ts",
+        "web/src/compositions/useRepos.ts",
+        "web/src/compositions/useRouteBack.ts",
+        "web/src/compositions/useTabs.ts",
+        "web/src/compositions/useTheme.ts",
+        "web/src/compositions/useUserConfig.ts",
+        "web/src/compositions/useVersion.ts",
+        "web/src/compositions/useWPTitle.ts",
+        "web/src/lib/api/client.ts",
+        "web/src/lib/api/index.ts",
+        "web/src/lib/api/types/agent.ts",
+        "web/src/lib/api/types/cron.ts",
+        "web/src/lib/api/types/forge.ts",
+        "web/src/lib/api/types/index.ts",
+        "web/src/lib/api/types/org.ts",
+        "web/src/lib/api/types/pipeline.ts",
+        "web/src/lib/api/types/pipelineConfig.ts",
+        "web/src/lib/api/types/pull_request.ts",
+        "web/src/lib/api/types/queue.ts",
+        "web/src/lib/api/types/registry.ts",
+        "web/src/lib/api/types/repo.ts",
+        "web/src/lib/api/types/secret.ts",
+        "web/src/lib/api/types/user.ts",
+        "web/src/lib/api/types/webhook.ts",
+        "web/src/lib/forgeDisplayName.ts",
+        "web/src/lib/pipeline.ts",
+        "web/src/lib/utils/index.ts",
+        "web/src/main.ts",
+        "web/src/router.ts",
+        "web/src/store/pipelines.ts",
+        "web/src/store/repos.ts",
+        "web/src/views/Login.vue",
+        "web/src/views/NotFound.vue",
+        "web/src/views/RepoAdd.vue",
+        "web/src/views/Repos.vue",
+        "web/src/views/RouterView.vue",
+        "web/src/views/admin/AdminAgents.vue",
+        "web/src/views/admin/AdminInfo.vue",
+        "web/src/views/admin/AdminOrgs.vue",
+        "web/src/views/admin/AdminQueue.vue",
+        "web/src/views/admin/AdminRegistries.vue",
+        "web/src/views/admin/AdminRepos.vue",
+        "web/src/views/admin/AdminSecrets.vue",
+        "web/src/views/admin/AdminSettingsWrapper.vue",
+        "web/src/views/admin/AdminUsers.vue",
+        "web/src/views/admin/forges/AdminForge.vue",
+        "web/src/views/admin/forges/AdminForgeCreate.vue",
+        "web/src/views/admin/forges/AdminForges.vue",
+        "web/src/views/cli/Auth.vue",
+        "web/src/views/org/OrgDeprecatedRedirect.vue",
+        "web/src/views/org/OrgRepos.vue",
+        "web/src/views/org/OrgWrapper.vue",
+        "web/src/views/org/settings/OrgAgents.vue",
+        "web/src/views/org/settings/OrgRegistries.vue",
+        "web/src/views/org/settings/OrgSecrets.vue",
+        "web/src/views/org/settings/OrgSettingsWrapper.vue",
+        "web/src/views/repo/RepoBranch.vue",
+        "web/src/views/repo/RepoBranches.vue",
+        "web/src/views/repo/RepoDeprecatedRedirect.vue",
+        "web/src/views/repo/RepoManualPipeline.vue",
+        "web/src/views/repo/RepoPipelines.vue",
+        "web/src/views/repo/RepoPullRequest.vue",
+        "web/src/views/repo/RepoPullRequests.vue",
+        "web/src/views/repo/RepoWrapper.vue",
+        "web/src/views/repo/pipeline/Pipeline.vue",
+        "web/src/views/repo/pipeline/PipelineChangedFiles.vue",
+        "web/src/views/repo/pipeline/PipelineConfig.vue",
+        "web/src/views/repo/pipeline/PipelineDebug.vue",
+        "web/src/views/repo/pipeline/PipelineErrors.vue",
+        "web/src/views/repo/pipeline/PipelineWrapper.vue",
+        "web/src/views/repo/settings/Actions.vue",
+        "web/src/views/repo/settings/Badge.vue",
+        "web/src/views/repo/settings/Crons.vue",
+        "web/src/views/repo/settings/Extensions.vue",
+        "web/src/views/repo/settings/General.vue",
+        "web/src/views/repo/settings/Registries.vue",
+        "web/src/views/repo/settings/RepoSettings.vue",
+        "web/src/views/repo/settings/Secrets.vue",
+        "web/src/views/user/UserAgents.vue",
+        "web/src/views/user/UserCLIAndAPI.vue",
+        "web/src/views/user/UserGeneral.vue",
+        "web/src/views/user/UserRegistries.vue",
+        "web/src/views/user/UserSecrets.vue",
+        "web/src/views/user/UserWrapper.vue",
+        "web/src/vite-env.d.ts"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "web/src",
+      "uses": []
+    },
+    {
+      "about": [
+        "workflow",
+        "yaml",
+        "workspace",
+        "image",
+        "network"
+      ],
+      "across": [
+        "pipeline",
+        "server/pipeline"
+      ],
+      "files": [
+        "pipeline/backend/backend.go",
+        "pipeline/backend/common/script.go",
+        "pipeline/backend/common/script_posix.go",
+        "pipeline/backend/common/script_win.go",
+        "pipeline/backend/docker/backend_options.go",
+        "pipeline/backend/docker/config.go",
+        "pipeline/backend/docker/convert.go",
+        "pipeline/backend/docker/convert_win.go",
+        "pipeline/backend/docker/docker.go",
+        "pipeline/backend/docker/errors.go",
+        "pipeline/backend/docker/flags.go",
+        "pipeline/backend/dummy/dummy.go",
+        "pipeline/backend/kubernetes/backend_options.go",
+        "pipeline/backend/kubernetes/flags.go",
+        "pipeline/backend/kubernetes/kubernetes.go",
+        "pipeline/backend/kubernetes/namespace.go",
+        "pipeline/backend/kubernetes/pod.go",
+        "pipeline/backend/kubernetes/secrets.go",
+        "pipeline/backend/kubernetes/service.go",
+        "pipeline/backend/kubernetes/utils.go",
+        "pipeline/backend/kubernetes/volume.go",
+        "pipeline/backend/local/clone.go",
+        "pipeline/backend/local/cmd_unix.go",
+        "pipeline/backend/local/cmd_win.go",
+        "pipeline/backend/local/command.go",
+        "pipeline/backend/local/const.go",
+        "pipeline/backend/local/csharp.go",
+        "pipeline/backend/local/errors.go",
+        "pipeline/backend/local/flags.go",
+        "pipeline/backend/local/local.go",
+        "pipeline/backend/local/plugin.go",
+        "pipeline/backend/types/auth.go",
+        "pipeline/backend/types/backend.go",
+        "pipeline/backend/types/config.go",
+        "pipeline/backend/types/conn.go",
+        "pipeline/backend/types/errors.go",
+        "pipeline/backend/types/network.go",
+        "pipeline/backend/types/secret.go",
+        "pipeline/backend/types/stage.go",
+        "pipeline/backend/types/state.go",
+        "pipeline/backend/types/step.go",
+        "pipeline/const.go",
+        "pipeline/errors/linter.go",
+        "pipeline/errors/pipeline.go",
+        "pipeline/errors/runtime.go",
+        "pipeline/frontend/builder/builder.go",
+        "pipeline/frontend/builder/types.go",
+        "pipeline/frontend/builder/utils.go",
+        "pipeline/frontend/metadata/const.go",
+        "pipeline/frontend/metadata/drone_compatibility.go",
+        "pipeline/frontend/metadata/environment.go",
+        "pipeline/frontend/metadata/substitution.go",
+        "pipeline/frontend/metadata/types.go",
+        "pipeline/frontend/yaml/compiler/compiler.go",
+        "pipeline/frontend/yaml/compiler/convert.go",
+        "pipeline/frontend/yaml/compiler/dag.go",
+        "pipeline/frontend/yaml/compiler/errors.go",
+        "pipeline/frontend/yaml/compiler/option.go",
+        "pipeline/frontend/yaml/compiler/settings/params.go",
+        "pipeline/frontend/yaml/constraint/constraint.go",
+        "pipeline/frontend/yaml/constraint/depends_on.go",
+        "pipeline/frontend/yaml/constraint/list.go",
+        "pipeline/frontend/yaml/constraint/map.go",
+        "pipeline/frontend/yaml/constraint/path.go",
+        "pipeline/frontend/yaml/constraint/skip.go",
+        "pipeline/frontend/yaml/linter/error.go",
+        "pipeline/frontend/yaml/linter/linter.go",
+        "pipeline/frontend/yaml/linter/option.go",
+        "pipeline/frontend/yaml/linter/schema/schema.go",
+        "pipeline/frontend/yaml/matrix/matrix.go",
+        "pipeline/frontend/yaml/parse.go",
+        "pipeline/frontend/yaml/types/base/int.go",
+        "pipeline/frontend/yaml/types/base/slice.go",
+        "pipeline/frontend/yaml/types/concurrency.go",
+        "pipeline/frontend/yaml/types/container.go",
+        "pipeline/frontend/yaml/types/container_list.go",
+        "pipeline/frontend/yaml/types/network.go",
+        "pipeline/frontend/yaml/types/volume.go",
+        "pipeline/frontend/yaml/types/workflow.go",
+        "pipeline/frontend/yaml/utils/image.go",
+        "pipeline/logging/logger.go",
+        "pipeline/runtime/option.go",
+        "pipeline/runtime/runtime.go",
+        "pipeline/runtime/shutdown.go",
+        "pipeline/runtime/step.go",
+        "pipeline/runtime/workflow.go",
+        "pipeline/shared/secrets_writer.go",
+        "pipeline/state/state.go",
+        "pipeline/tracing/tracer.go",
+        "pipeline/utils/copy_line_by_line.go",
+        "server/pipeline/approve.go",
+        "server/pipeline/cancel.go",
+        "server/pipeline/config.go",
+        "server/pipeline/create.go",
+        "server/pipeline/decline.go",
+        "server/pipeline/errors.go",
+        "server/pipeline/gated.go",
+        "server/pipeline/helper.go",
+        "server/pipeline/items.go",
+        "server/pipeline/metadata/metadata.go",
+        "server/pipeline/pipeline_status.go",
+        "server/pipeline/queue.go",
+        "server/pipeline/restart.go",
+        "server/pipeline/start.go",
+        "server/pipeline/status.go",
+        "server/pipeline/step_status.go",
+        "server/pipeline/workflow_status.go",
+        "server/pipeline/workflows.go"
+      ],
+      "flat": false,
+      "inside": 0.5899999737739563,
+      "path": "pipeline",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "server/model"
+          },
+          "links": 50
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/forge"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "server/store"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "shared/utils"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "cli"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "shared/httputil"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "client",
+        "tmpl",
+        "repo",
+        "secret",
+        "strconv"
+      ],
+      "across": [],
+      "files": [
+        "cli/admin/admin.go",
+        "cli/admin/loglevel/loglevel.go",
+        "cli/admin/org/org_list.go",
+        "cli/admin/registry/registry.go",
+        "cli/admin/registry/registry_add.go",
+        "cli/admin/registry/registry_list.go",
+        "cli/admin/registry/registry_rm.go",
+        "cli/admin/registry/registry_set.go",
+        "cli/admin/registry/registry_show.go",
+        "cli/admin/secret/secret.go",
+        "cli/admin/secret/secret_add.go",
+        "cli/admin/secret/secret_list.go",
+        "cli/admin/secret/secret_rm.go",
+        "cli/admin/secret/secret_set.go",
+        "cli/admin/secret/secret_show.go",
+        "cli/admin/user/user.go",
+        "cli/admin/user/user_add.go",
+        "cli/admin/user/user_list.go",
+        "cli/admin/user/user_rm.go",
+        "cli/admin/user/user_show.go",
+        "cli/common/flags.go",
+        "cli/common/hooks.go",
+        "cli/common/pipeline.go",
+        "cli/common/zerologger.go",
+        "cli/context/context.go",
+        "cli/exec/dummy.go",
+        "cli/exec/exec.go",
+        "cli/exec/flags.go",
+        "cli/exec/line.go",
+        "cli/exec/metadata.go",
+        "cli/info/info.go",
+        "cli/internal/config/config.go",
+        "cli/internal/config/context.go",
+        "cli/internal/util.go",
+        "cli/lint/lint.go",
+        "cli/lint/utils.go",
+        "cli/org/org.go",
+        "cli/org/registry/registry.go",
+        "cli/org/registry/registry_add.go",
+        "cli/org/registry/registry_list.go",
+        "cli/org/registry/registry_rm.go",
+        "cli/org/registry/registry_set.go",
+        "cli/org/registry/registry_show.go",
+        "cli/org/secret/secret.go",
+        "cli/org/secret/secret_add.go",
+        "cli/org/secret/secret_list.go",
+        "cli/org/secret/secret_rm.go",
+        "cli/org/secret/secret_set.go",
+        "cli/org/secret/secret_show.go",
+        "cli/output/output.go",
+        "cli/output/table.go",
+        "cli/pipeline/approve.go",
+        "cli/pipeline/create.go",
+        "cli/pipeline/decline.go",
+        "cli/pipeline/deploy/deploy.go",
+        "cli/pipeline/kill.go",
+        "cli/pipeline/last.go",
+        "cli/pipeline/list.go",
+        "cli/pipeline/log/log.go",
+        "cli/pipeline/log/log_purge.go",
+        "cli/pipeline/log/log_show.go",
+        "cli/pipeline/pipeline.go",
+        "cli/pipeline/ps.go",
+        "cli/pipeline/purge.go",
+        "cli/pipeline/queue.go",
+        "cli/pipeline/show.go",
+        "cli/pipeline/start.go",
+        "cli/pipeline/stop.go",
+        "cli/repo/cron/cron.go",
+        "cli/repo/cron/cron_add.go",
+        "cli/repo/cron/cron_list.go",
+        "cli/repo/cron/cron_rm.go",
+        "cli/repo/cron/cron_show.go",
+        "cli/repo/cron/cron_update.go",
+        "cli/repo/registry/registry.go",
+        "cli/repo/registry/registry_add.go",
+        "cli/repo/registry/registry_list.go",
+        "cli/repo/registry/registry_rm.go",
+        "cli/repo/registry/registry_set.go",
+        "cli/repo/registry/registry_show.go",
+        "cli/repo/repo.go",
+        "cli/repo/repo_add.go",
+        "cli/repo/repo_chown.go",
+        "cli/repo/repo_list.go",
+        "cli/repo/repo_repair.go",
+        "cli/repo/repo_rm.go",
+        "cli/repo/repo_show.go",
+        "cli/repo/repo_sync.go",
+        "cli/repo/repo_update.go",
+        "cli/repo/secret/secret.go",
+        "cli/repo/secret/secret_add.go",
+        "cli/repo/secret/secret_list.go",
+        "cli/repo/secret/secret_rm.go",
+        "cli/repo/secret/secret_set.go",
+        "cli/repo/secret/secret_show.go",
+        "cli/setup/setup.go",
+        "cli/setup/token_fetcher.go",
+        "cli/setup/ui/ask.go",
+        "cli/setup/ui/confirm.go",
+        "cli/update/command.go",
+        "cli/update/tar.go",
+        "cli/update/types.go",
+        "cli/update/updater.go"
+      ],
+      "flat": false,
+      "inside": 0.7200000286102295,
+      "path": "cli",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "woodpecker-go"
+          },
+          "links": 32
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pipeline"
+          },
+          "links": 23
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "shared/utils"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "shared/logger"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "shared/httputil"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "collapsible",
+        "link",
+        "div",
+        "icon",
+        "style"
+      ],
+      "across": [],
+      "files": [
+        "docs/docs/20-usage/51-plugins/_category_.yaml",
+        "docs/docs/20-usage/72-extensions/_category_.yaml",
+        "docs/docs/20-usage/_category_.yaml",
+        "docs/docs/30-administration/05-installation/_category_.yaml",
+        "docs/docs/30-administration/10-configuration/11-backends/_category_.yaml",
+        "docs/docs/30-administration/10-configuration/12-forges/_category_.yaml",
+        "docs/docs/30-administration/10-configuration/_category_.yaml",
+        "docs/docs/30-administration/_category_.yaml",
+        "docs/docs/40-cli/_category_.yaml",
+        "docs/docs/92-development/_category_.yaml",
+        "docs/docusaurus.config.ts",
+        "docs/plugins/woodpecker-plugins/src/auth.ts",
+        "docs/plugins/woodpecker-plugins/src/index.ts",
+        "docs/plugins/woodpecker-plugins/src/markdown.ts",
+        "docs/plugins/woodpecker-plugins/src/release.ts",
+        "docs/plugins/woodpecker-plugins/src/theme/Icons.tsx",
+        "docs/plugins/woodpecker-plugins/src/theme/WoodpeckerPlugin.tsx",
+        "docs/plugins/woodpecker-plugins/src/theme/WoodpeckerPluginList.tsx",
+        "docs/plugins/woodpecker-plugins/src/types.ts",
+        "docs/pnpm-workspace.yaml",
+        "docs/sidebars.js",
+        "docs/src/components/HomepageFeatures.js",
+        "docs/src/pages/index.tsx",
+        "docs/versioned_docs/version-3.19/20-usage/51-plugins/_category_.yaml",
+        "docs/versioned_docs/version-3.19/20-usage/72-extensions/_category_.yaml",
+        "docs/versioned_docs/version-3.19/20-usage/_category_.yaml",
+        "docs/versioned_docs/version-3.19/30-administration/05-installation/_category_.yaml",
+        "docs/versioned_docs/version-3.19/30-administration/10-configuration/11-backends/_category_.yaml",
+        "docs/versioned_docs/version-3.19/30-administration/10-configuration/12-forges/_category_.yaml",
+        "docs/versioned_docs/version-3.19/30-administration/10-configuration/_category_.yaml",
+        "docs/versioned_docs/version-3.19/30-administration/_category_.yaml",
+        "docs/versioned_docs/version-3.19/92-development/_category_.yaml",
+        "docs/versioned_docs/version-3.20/20-usage/51-plugins/_category_.yaml",
+        "docs/versioned_docs/version-3.20/20-usage/72-extensions/_category_.yaml",
+        "docs/versioned_docs/version-3.20/20-usage/_category_.yaml",
+        "docs/versioned_docs/version-3.20/30-administration/05-installation/_category_.yaml",
+        "docs/versioned_docs/version-3.20/30-administration/10-configuration/11-backends/_category_.yaml",
+        "docs/versioned_docs/version-3.20/30-administration/10-configuration/12-forges/_category_.yaml",
+        "docs/versioned_docs/version-3.20/30-administration/10-configuration/_category_.yaml",
+        "docs/versioned_docs/version-3.20/30-administration/_category_.yaml",
+        "docs/versioned_docs/version-3.20/40-cli/_category_.yaml",
+        "docs/versioned_docs/version-3.20/92-development/_category_.yaml",
+        "docs/versioned_docs/version-3.21/20-usage/51-plugins/_category_.yaml",
+        "docs/versioned_docs/version-3.21/20-usage/72-extensions/_category_.yaml",
+        "docs/versioned_docs/version-3.21/20-usage/_category_.yaml",
+        "docs/versioned_docs/version-3.21/30-administration/05-installation/_category_.yaml",
+        "docs/versioned_docs/version-3.21/30-administration/10-configuration/11-backends/_category_.yaml",
+        "docs/versioned_docs/version-3.21/30-administration/10-configuration/12-forges/_category_.yaml",
+        "docs/versioned_docs/version-3.21/30-administration/10-configuration/_category_.yaml",
+        "docs/versioned_docs/version-3.21/30-administration/_category_.yaml",
+        "docs/versioned_docs/version-3.21/40-cli/_category_.yaml",
+        "docs/versioned_docs/version-3.21/92-development/_category_.yaml"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "docs",
+      "uses": []
+    },
+    {
+      "about": [
+        "request",
+        "url",
+        "commit",
+        "branch",
+        "repo"
+      ],
+      "across": [],
+      "files": [
+        "server/forge/addon/args.go",
+        "server/forge/addon/client.go",
+        "server/forge/addon/plugin.go",
+        "server/forge/addon/server.go",
+        "server/forge/bitbucket/bitbucket.go",
+        "server/forge/bitbucket/convert.go",
+        "server/forge/bitbucket/internal/client.go",
+        "server/forge/bitbucket/internal/types.go",
+        "server/forge/bitbucket/parse.go",
+        "server/forge/bitbucketdatacenter/bitbucketdatacenter.go",
+        "server/forge/bitbucketdatacenter/convert.go",
+        "server/forge/bitbucketdatacenter/internal/client.go",
+        "server/forge/bitbucketdatacenter/parse.go",
+        "server/forge/common/event_normalize.go",
+        "server/forge/common/status.go",
+        "server/forge/common/utils.go",
+        "server/forge/forge.go",
+        "server/forge/forgejo/forgejo.go",
+        "server/forge/forgejo/helper.go",
+        "server/forge/forgejo/parse.go",
+        "server/forge/forgejo/types.go",
+        "server/forge/gitea/gitea.go",
+        "server/forge/gitea/helper.go",
+        "server/forge/gitea/parse.go",
+        "server/forge/gitea/types.go",
+        "server/forge/github/convert.go",
+        "server/forge/github/github.go",
+        "server/forge/github/graphql.go",
+        "server/forge/github/parse.go",
+        "server/forge/gitlab/convert.go",
+        "server/forge/gitlab/gitlab.go",
+        "server/forge/gitlab/helper.go",
+        "server/forge/gitlab/status.go",
+        "server/forge/refresh.go",
+        "server/forge/setup/setup.go",
+        "server/forge/types/errors.go",
+        "server/forge/types/meta.go",
+        "server/forge/types/oauth.go"
+      ],
+      "flat": false,
+      "inside": 0.4399999976158142,
+      "path": "server/forge",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "server/model"
+          },
+          "links": 62
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "shared/utils"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "server/store"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "shared/httputil"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "shared/logger"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "xormigrate",
+        "migration",
+        "xorm",
+        "migrate",
+        "errorf"
+      ],
+      "across": [],
+      "files": [
+        "server/store/datastore/migration/000_legacy_to_xormigrate.go",
+        "server/store/datastore/migration/001_add_org_id.go",
+        "server/store/datastore/migration/002_task_data_type.go",
+        "server/store/datastore/migration/003_config_data_type.go",
+        "server/store/datastore/migration/004_remove_secrets_plugin_only_col.go",
+        "server/store/datastore/migration/005_convert_to_new_pipeline_errors_format.go",
+        "server/store/datastore/migration/006_link_to_url.go",
+        "server/store/datastore/migration/007_clean_registry_pipeline.go",
+        "server/store/datastore/migration/008_set_default_forge_id.go",
+        "server/store/datastore/migration/009_unify_columns_tables.go",
+        "server/store/datastore/migration/010_registries_add_user.go",
+        "server/store/datastore/migration/011_cron_without_sec.go",
+        "server/store/datastore/migration/012_rename_start_end_time.go",
+        "server/store/datastore/migration/013_fix_v31_registries.go",
+        "server/store/datastore/migration/014_remove_old_migrations_of_v1.go",
+        "server/store/datastore/migration/015_add_org_agents.go",
+        "server/store/datastore/migration/016_add_custom_labels_to_agent.go",
+        "server/store/datastore/migration/017_split_trusted.go",
+        "server/store/datastore/migration/018_fix_orgs_users_match.go",
+        "server/store/datastore/migration/019_gated_to_require_approval.go",
+        "server/store/datastore/migration/020_remove_repo_netrc_only_trusted.go",
+        "server/store/datastore/migration/021_rename_token_fields.go",
+        "server/store/datastore/migration/022_set_new_defaults_for_require_approval.go",
+        "server/store/datastore/migration/023_remove_repo_scm.go",
+        "server/store/datastore/migration/025_fix_zero_forge_id_ref.go",
+        "server/store/datastore/migration/026_fix_forge_columns.go",
+        "server/store/datastore/migration/027_add_cron_field.go",
+        "server/store/datastore/migration/028_update_pipeline_structure_tags_releases.go",
+        "server/store/datastore/migration/029_fix_zero_forge_id_user_ref.go",
+        "server/store/datastore/migration/030_deduplicate_log_entries.go",
+        "server/store/datastore/migration/031_drop-024-migration-artifact.go",
+        "server/store/datastore/migration/032_remove_sqlite_legacy_inline_unique.go",
+        "server/store/datastore/migration/033_add_agent_token_hash.go",
+        "server/store/datastore/migration/common.go",
+        "server/store/datastore/migration/logger.go",
+        "server/store/datastore/migration/migration.go",
+        "server/store/datastore/migration/test-files/postgres.sql"
+      ],
+      "flat": false,
+      "inside": 0.699999988079071,
+      "path": "server/store/datastore/migration",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "server/model"
+          },
+          "links": 20
+        }
+      ]
+    },
+    {
+      "about": [
+        "repo",
+        "avatar",
+        "webhook",
+        "forge",
+        "pid"
+      ],
+      "across": [],
+      "files": [
+        "server/model/agent.go",
+        "server/model/agent_snapshot.go",
+        "server/model/commit.go",
+        "server/model/config.go",
+        "server/model/const.go",
+        "server/model/cron.go",
+        "server/model/environ.go",
+        "server/model/event.go",
+        "server/model/feed.go",
+        "server/model/forge.go",
+        "server/model/log.go",
+        "server/model/netrc.go",
+        "server/model/org.go",
+        "server/model/pagination.go",
+        "server/model/perm.go",
+        "server/model/pipeline.go",
+        "server/model/pull_request.go",
+        "server/model/queue.go",
+        "server/model/redirection.go",
+        "server/model/registry.go",
+        "server/model/repo.go",
+        "server/model/secret.go",
+        "server/model/server_config.go",
+        "server/model/step.go",
+        "server/model/task.go",
+        "server/model/team.go",
+        "server/model/user.go",
+        "server/model/workflow.go"
+      ],
+      "flat": false,
+      "inside": 0.07000000029802322,
+      "path": "server/model",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pipeline"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "gin",
+        "http",
+        "server",
+        "request",
+        "json"
+      ],
+      "across": [],
+      "files": [
+        "server/api/agent.go",
+        "server/api/badge.go",
+        "server/api/cron.go",
+        "server/api/debug/debug.go",
+        "server/api/forge.go",
+        "server/api/global_registry.go",
+        "server/api/global_secret.go",
+        "server/api/helper.go",
+        "server/api/hook.go",
+        "server/api/login.go",
+        "server/api/metrics/prometheus.go",
+        "server/api/org.go",
+        "server/api/org_registry.go",
+        "server/api/org_secret.go",
+        "server/api/pipeline.go",
+        "server/api/queue.go",
+        "server/api/registry.go",
+        "server/api/repo.go",
+        "server/api/repo_secret.go",
+        "server/api/signature_public_key.go",
+        "server/api/stream.go",
+        "server/api/user.go",
+        "server/api/users.go",
+        "server/api/workflow.go",
+        "server/api/z.go"
+      ],
+      "flat": false,
+      "inside": 0.10000000149011612,
+      "path": "server/api",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "server/model"
+          },
+          "links": 40
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/router"
+          },
+          "links": 31
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "server/store"
+          },
+          "links": 22
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pipeline"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/forge"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "shared/utils"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/badges"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "shared/httputil"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "storage",
+        "xorm",
+        "paginate",
+        "order",
+        "commit"
+      ],
+      "across": [],
+      "files": [
+        "server/store/datastore/agent.go",
+        "server/store/datastore/agent_snapshot.go",
+        "server/store/datastore/config.go",
+        "server/store/datastore/cron.go",
+        "server/store/datastore/engine.go",
+        "server/store/datastore/errors.go",
+        "server/store/datastore/feed.go",
+        "server/store/datastore/forge.go",
+        "server/store/datastore/helper.go",
+        "server/store/datastore/init.go",
+        "server/store/datastore/init_cgo.go",
+        "server/store/datastore/log.go",
+        "server/store/datastore/org.go",
+        "server/store/datastore/permission.go",
+        "server/store/datastore/pipeline.go",
+        "server/store/datastore/redirection.go",
+        "server/store/datastore/registry.go",
+        "server/store/datastore/repo.go",
+        "server/store/datastore/secret.go",
+        "server/store/datastore/server_config.go",
+        "server/store/datastore/step.go",
+        "server/store/datastore/task.go",
+        "server/store/datastore/user.go",
+        "server/store/datastore/workflow.go",
+        "server/store/datastore/xorm.go"
+      ],
+      "flat": true,
+      "inside": 0.36000001430511475,
+      "path": "server/store/datastore",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "server/model"
+          },
+          "links": 46
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "server/store"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "background",
+        "log",
+        "pinger",
+        "logger",
+        "msgf"
+      ],
+      "across": [],
+      "files": [
+        "cmd/agent/core/agent.go",
+        "cmd/agent/core/config.go",
+        "cmd/agent/core/flags.go",
+        "cmd/agent/core/health.go",
+        "cmd/agent/core/run.go",
+        "cmd/agent/dummy.go",
+        "cmd/agent/main.go",
+        "cmd/agent/man.go",
+        "cmd/cli/app.go",
+        "cmd/cli/docs.go",
+        "cmd/cli/main.go",
+        "cmd/cli/man.go",
+        "cmd/server/app.go",
+        "cmd/server/flags.go",
+        "cmd/server/grpc_server.go",
+        "cmd/server/health.go",
+        "cmd/server/main.go",
+        "cmd/server/man.go",
+        "cmd/server/openapi.go",
+        "cmd/server/openapi_json_gen.go",
+        "cmd/server/server.go",
+        "cmd/server/setup.go",
+        "cmd/shared/tools.go"
+      ],
+      "flat": false,
+      "inside": 0.23000000417232513,
+      "path": "cmd",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pipeline"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "agent"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "shared/utils"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "shared/logger"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/services/log"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/services/permissions"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/model"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/router"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "server/store"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "cli"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/forge"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "server/store/datastore"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/rpc"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/queue"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/scheduler"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/services/utils"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "agent",
+        "log",
+        "workflow",
+        "server",
+        "grpc"
+      ],
+      "across": [
+        "rpc",
+        "server/rpc"
+      ],
+      "files": [
+        "rpc/log_entry.go",
+        "rpc/peer.go",
+        "rpc/proto/generate.go",
+        "rpc/proto/version.go",
+        "rpc/proto/woodpecker.pb.go",
+        "rpc/proto/woodpecker_grpc.pb.go",
+        "rpc/types.go",
+        "server/rpc/auth_server.go",
+        "server/rpc/authorizer.go",
+        "server/rpc/errors.go",
+        "server/rpc/jwt_manager.go",
+        "server/rpc/rpc.go",
+        "server/rpc/sanitize.go",
+        "server/rpc/serve.go",
+        "server/rpc/server.go"
+      ],
+      "flat": false,
+      "inside": 0.4000000059604645,
+      "path": "server/rpc",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "server/model"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "pipeline"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "cli"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/forge"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "encryption",
+        "tink",
+        "client",
+        "aes",
+        "keyset"
+      ],
+      "across": [],
+      "files": [
+        "server/services/encryption/aes.go",
+        "server/services/encryption/aes_builder.go",
+        "server/services/encryption/aes_encryption.go",
+        "server/services/encryption/aes_state.go",
+        "server/services/encryption/constants.go",
+        "server/services/encryption/encryption.go",
+        "server/services/encryption/encryption_builder.go",
+        "server/services/encryption/key.go",
+        "server/services/encryption/no_encryption.go",
+        "server/services/encryption/service.go",
+        "server/services/encryption/tink.go",
+        "server/services/encryption/tink_builder.go",
+        "server/services/encryption/tink_keyset.go",
+        "server/services/encryption/tink_state.go",
+        "server/services/encryption/types/encryption.go"
+      ],
+      "flat": false,
+      "inside": 0.8100000023841858,
+      "path": "server/services/encryption",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "server/store"
+          },
+          "links": 5
+        }
+      ]
+    },
+    {
+      "about": [
+        "gin",
+        "request",
+        "server",
+        "http",
+        "strconv"
+      ],
+      "across": [],
+      "files": [
+        "server/router/api.go",
+        "server/router/middleware/header/header.go",
+        "server/router/middleware/logger.go",
+        "server/router/middleware/session/agent.go",
+        "server/router/middleware/session/org.go",
+        "server/router/middleware/session/pagination.go",
+        "server/router/middleware/session/pipeline.go",
+        "server/router/middleware/session/repo.go",
+        "server/router/middleware/session/step.go",
+        "server/router/middleware/session/user.go",
+        "server/router/middleware/store.go",
+        "server/router/middleware/token/token.go",
+        "server/router/middleware/version.go",
+        "server/router/router.go"
+      ],
+      "flat": false,
+      "inside": 0.1599999964237213,
+      "path": "server/router",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "server/api"
+          },
+          "links": 25
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "server/store"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/model"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "uri",
+        "client",
+        "addr",
+        "post",
+        "path"
+      ],
+      "across": [],
+      "files": [
+        "woodpecker-go/woodpecker/agent.go",
+        "woodpecker-go/woodpecker/client.go",
+        "woodpecker-go/woodpecker/const.go",
+        "woodpecker-go/woodpecker/global_registry.go",
+        "woodpecker-go/woodpecker/global_secret.go",
+        "woodpecker-go/woodpecker/httputil/useragent.go",
+        "woodpecker-go/woodpecker/interface.go",
+        "woodpecker-go/woodpecker/list_options.go",
+        "woodpecker-go/woodpecker/org.go",
+        "woodpecker-go/woodpecker/pipeline.go",
+        "woodpecker-go/woodpecker/queue.go",
+        "woodpecker-go/woodpecker/repo.go",
+        "woodpecker-go/woodpecker/types.go",
+        "woodpecker-go/woodpecker/user.go"
+      ],
+      "flat": false,
+      "inside": 0.3100000023841858,
+      "path": "woodpecker-go",
+      "uses": []
+    },
+    {
+      "about": [
+        "client",
+        "rpc",
+        "grpc",
+        "conn",
+        "runner"
+      ],
+      "across": [],
+      "files": [
+        "agent/log/line_writer.go",
+        "agent/logger.go",
+        "agent/rpc/auth_client_grpc.go",
+        "agent/rpc/auth_interceptor.go",
+        "agent/rpc/client_grpc.go",
+        "agent/rpc/dial.go",
+        "agent/runner.go",
+        "agent/state.go",
+        "agent/tracer.go"
+      ],
+      "flat": false,
+      "inside": 0.23999999463558197,
+      "path": "agent",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "pipeline"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/rpc"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "shared/utils"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "path",
+        "file",
+        "order",
+        "esbuild",
+        "jsonc"
+      ],
+      "across": [],
+      "files": [
+        "web/eslint.config.js",
+        "web/index.html",
+        "web/pnpm-lock.yaml",
+        "web/pnpm-workspace.yaml",
+        "web/vite.config.ts",
+        "web/web.go",
+        "web/web_external.go"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "web",
+      "uses": []
+    },
+    {
+      "about": [
+        "address",
+        "netrc",
+        "addr",
+        "repo",
+        "pipeline"
+      ],
+      "across": [],
+      "files": [
+        "server/services/registry/combined.go",
+        "server/services/registry/db.go",
+        "server/services/registry/filesystem.go",
+        "server/services/registry/http.go",
+        "server/services/registry/service.go",
+        "server/services/registry/with_extension.go"
+      ],
+      "flat": false,
+      "inside": 0.20000000298023224,
+      "path": "server/services/registry",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "server/model"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/services/utils"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "server/store"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "color",
+        "deja",
+        "gray",
+        "green",
+        "yellow"
+      ],
+      "across": [],
+      "files": [
+        "server/badges/badges.go",
+        "server/badges/color.go",
+        "server/badges/drawer.go",
+        "server/badges/fonts/dejavusans.go",
+        "server/badges/style.go"
+      ],
+      "flat": false,
+      "inside": 0.6700000166893005,
+      "path": "server/badges",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "server/model"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "log",
+        "rpc",
+        "json",
+        "file",
+        "server"
+      ],
+      "across": [],
+      "files": [
+        "server/services/log/addon/client.go",
+        "server/services/log/addon/plugin.go",
+        "server/services/log/addon/server.go",
+        "server/services/log/file/file.go",
+        "server/services/log/service.go"
+      ],
+      "flat": false,
+      "inside": 0.4699999988079071,
+      "path": "server/services/log",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "server/model"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "shared/logger"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "deduplicate",
+        "paginate",
+        "syscall",
+        "unlock",
+        "page"
+      ],
+      "across": [],
+      "files": [
+        "shared/utils/context.go",
+        "shared/utils/paginate.go",
+        "shared/utils/protected.go",
+        "shared/utils/slices.go",
+        "shared/utils/strings.go"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "shared/utils",
+      "uses": []
+    },
+    {
+      "about": [
+        "server",
+        "addlicense",
+        "bash",
+        "flake",
+        "gnumake"
+      ],
+      "across": [],
+      "files": [
+        "codecov.yaml",
+        "docker-compose.example.yaml",
+        "flake.nix",
+        "release-config.ts"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "",
+      "uses": []
+    },
+    {
+      "about": [
+        "amd64",
+        "apache",
+        "maintainer",
+        "homepage",
+        "linux"
+      ],
+      "across": [],
+      "files": [
+        "nfpm/agent.yaml",
+        "nfpm/cli.yaml",
+        "nfpm/server.yaml",
+        "nfpm/woodpecker-system-user.preinstall.sh"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "nfpm",
+      "uses": []
+    },
+    {
+      "about": [
+        "dep",
+        "agent",
+        "kicked",
+        "concurrency",
+        "memory"
+      ],
+      "across": [],
+      "files": [
+        "server/queue/concurrency.go",
+        "server/queue/fifo.go",
+        "server/queue/persistent.go",
+        "server/queue/queue.go"
+      ],
+      "flat": false,
+      "inside": 0.33000001311302185,
+      "path": "server/queue",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "server/model"
+          },
+          "links": 7
+        }
+      ]
+    },
+    {
+      "about": [
+        "forge",
+        "file",
+        "user",
+        "repo",
+        "pipeline"
+      ],
+      "across": [],
+      "files": [
+        "server/services/config/combined.go",
+        "server/services/config/forge.go",
+        "server/services/config/http.go",
+        "server/services/config/service.go"
+      ],
+      "flat": false,
+      "inside": 0.20000000298023224,
+      "path": "server/services/config",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "server/forge"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/model"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/services/utils"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "netrc",
+        "secret",
+        "repo",
+        "pipeline",
+        "http"
+      ],
+      "across": [],
+      "files": [
+        "server/services/secret/combined.go",
+        "server/services/secret/db.go",
+        "server/services/secret/http.go",
+        "server/services/secret/service.go"
+      ],
+      "flat": false,
+      "inside": 0.20000000298023224,
+      "path": "server/services/secret",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "server/model"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/services/utils"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "server/store"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "rpc",
+        "agent",
+        "pipeline",
+        "topic",
+        "pubsub"
+      ],
+      "across": [],
+      "files": [
+        "server/scheduler/filter.go",
+        "server/scheduler/impl.go",
+        "server/scheduler/scheduler.go"
+      ],
+      "flat": false,
+      "inside": 0.11999999731779099,
+      "path": "server/scheduler",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "server/model"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/queue"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "server/store"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "login",
+        "revoked",
+        "allowlist",
+        "team",
+        "unlock"
+      ],
+      "across": [],
+      "files": [
+        "server/services/permissions/admins.go",
+        "server/services/permissions/orgs.go",
+        "server/services/permissions/repo_owners.go"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "server/services/permissions",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "shared/utils"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/model"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "net",
+        "host",
+        "dial",
+        "port",
+        "network"
+      ],
+      "across": [],
+      "files": [
+        "server/services/utils/hostmatcher/hostmatcher.go",
+        "server/services/utils/hostmatcher/http.go",
+        "server/services/utils/http.go"
+      ],
+      "flat": false,
+      "inside": 0.27000001072883606,
+      "path": "server/services/utils",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "shared/httputil"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "log",
+        "persist",
+        "prune",
+        "driver",
+        "ping"
+      ],
+      "across": [],
+      "files": [
+        "server/store/common.go",
+        "server/store/context.go",
+        "server/store/store.go"
+      ],
+      "flat": true,
+      "inside": 0.009999999776482582,
+      "path": "server/store",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "server/model"
+          },
+          "links": 17
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server/api"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "http",
+        "response",
+        "header",
+        "host",
+        "url"
+      ],
+      "across": [],
+      "files": [
+        "shared/httputil/http_error.go",
+        "shared/httputil/httputil.go",
+        "shared/httputil/useragent.go"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "shared/httputil",
+      "uses": []
+    },
+    {
+      "about": [
+        "lvl",
+        "terminal",
+        "zerolog",
+        "logger",
+        "log"
+      ],
+      "across": [],
+      "files": [
+        "shared/logger/addon_logger.go",
+        "shared/logger/logger.go",
+        "shared/logger/terminal.go"
+      ],
+      "flat": false,
+      "inside": 0.10999999940395355,
+      "path": "shared/logger",
+      "uses": []
+    }
+  ],
+  "files": 753,
+  "layers": [
+    {
+      "apart": [
+        "docs",
+        "nfpm",
+        "web"
+      ],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "document",
+              "metric",
+              "getenv"
+            ],
+            "altitude": 15,
+            "files": 23,
+            "inside": 0.23000000417232513,
+            "path": "cmd"
+          }
+        ],
+        [
+          {
+            "about": [
+              "rpc",
+              "conn",
+              "workflow"
+            ],
+            "altitude": 18,
+            "files": 9,
+            "inside": 0.23999999463558197,
+            "path": "agent"
+          },
+          {
+            "about": [
+              "forge",
+              "ses",
+              "owner"
+            ],
+            "altitude": 24,
+            "files": 264,
+            "inside": 0.9100000262260437,
+            "path": "server"
+          }
+        ],
+        [
+          {
+            "about": [
+              "protoimpl",
+              "request",
+              "message"
+            ],
+            "altitude": 20,
+            "files": 7,
+            "inside": 0.14000000059604645,
+            "path": "rpc"
+          }
+        ],
+        [
+          {
+            "about": [
+              "tmpl",
+              "password",
+              "admin"
+            ],
+            "altitude": 16,
+            "files": 103,
+            "inside": 0.7200000286102295,
+            "path": "cli"
+          }
+        ],
+        [
+          {
+            "about": [
+              "pod",
+              "kube",
+              "compiler"
+            ],
+            "altitude": 16,
+            "files": 90,
+            "inside": 0.7300000190734863,
+            "path": "pipeline"
+          },
+          {
+            "about": [
+              "uri",
+              "path",
+              "address"
+            ],
+            "altitude": 28,
+            "files": 14,
+            "inside": 0.3100000023841858,
+            "path": "woodpecker-go"
+          }
+        ],
+        [
+          {
+            "about": [
+              "logger",
+              "addon",
+              "zerolog"
+            ],
+            "altitude": 11,
+            "files": 16,
+            "inside": 0.029999999329447746,
+            "path": "shared"
+          }
+        ],
+        [
+          {
+            "about": [],
+            "altitude": 17,
+            "files": 1,
+            "inside": 0.0,
+            "path": "version"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "server",
+      "rows": [
+        [
+          {
+            "about": [
+              "http",
+              "json",
+              "unprocessable"
+            ],
+            "altitude": 25,
+            "files": 25,
+            "inside": 0.10000000149011612,
+            "path": "server/api"
+          },
+          {
+            "about": [
+              "cache",
+              "forge",
+              "ttl"
+            ],
+            "altitude": 32,
+            "files": 1,
+            "inside": 0.0,
+            "path": "server/cache"
+          },
+          {
+            "about": [
+              "gauge",
+              "prometheus",
+              "metric"
+            ],
+            "altitude": 24,
+            "files": 1,
+            "inside": 0.0,
+            "path": "server/metric"
+          },
+          {
+            "about": [
+              "agent",
+              "jwt",
+              "workflow"
+            ],
+            "altitude": 24,
+            "files": 8,
+            "inside": 0.23999999463558197,
+            "path": "server/rpc"
+          },
+          {
+            "about": [
+              "poll",
+              "kick",
+              "score"
+            ],
+            "altitude": 28,
+            "files": 3,
+            "inside": 0.11999999731779099,
+            "path": "server/scheduler"
+          },
+          {
+            "about": [
+              "encryption",
+              "secret",
+              "tink"
+            ],
+            "altitude": 19,
+            "files": 44,
+            "inside": 0.47999998927116394,
+            "path": "server/services"
+          },
+          {
+            "about": [
+              "path",
+              "file",
+              "fs"
+            ],
+            "altitude": 9,
+            "files": 2,
+            "inside": 0.0,
+            "path": "server/web"
+          }
+        ],
+        [
+          {
+            "about": [
+              "color",
+              "drawer",
+              "subject"
+            ],
+            "altitude": 17,
+            "files": 5,
+            "inside": 0.6700000166893005,
+            "path": "server/badges"
+          },
+          {
+            "about": [
+              "project",
+              "xml",
+              "activity"
+            ],
+            "altitude": 19,
+            "files": 1,
+            "inside": 0.0,
+            "path": "server/ccmenu"
+          },
+          {
+            "about": [
+              "cron",
+              "branch",
+              "schedule"
+            ],
+            "altitude": 26,
+            "files": 1,
+            "inside": 0.0,
+            "path": "server/cron"
+          },
+          {
+            "about": [
+              "stream",
+              "log",
+              "logger"
+            ],
+            "altitude": 10,
+            "files": 2,
+            "inside": 0.14000000059604645,
+            "path": "server/logging"
+          },
+          {
+            "about": [
+              "topic",
+              "pubsub",
+              "message"
+            ],
+            "altitude": 24,
+            "files": 2,
+            "inside": 0.20000000298023224,
+            "path": "server/pubsub"
+          },
+          {
+            "about": [
+              "concurrency",
+              "dep",
+              "persistent"
+            ],
+            "altitude": 21,
+            "files": 4,
+            "inside": 0.33000001311302185,
+            "path": "server/queue"
+          },
+          {
+            "about": [
+              "api",
+              "post",
+              "router"
+            ],
+            "altitude": 25,
+            "files": 14,
+            "inside": 0.1599999964237213,
+            "path": "server/router"
+          }
+        ],
+        [
+          {
+            "about": [
+              "pipeline",
+              "yaml",
+              "compiler"
+            ],
+            "altitude": 27,
+            "files": 18,
+            "inside": 0.2199999988079071,
+            "path": "server/pipeline"
+          }
+        ],
+        [
+          {
+            "about": [
+              "response",
+              "page",
+              "client"
+            ],
+            "altitude": 26,
+            "files": 38,
+            "inside": 0.4399999976158142,
+            "path": "server/forge"
+          }
+        ],
+        [
+          {
+            "about": [
+              "ses",
+              "migration",
+              "datastore"
+            ],
+            "altitude": 21,
+            "files": 66,
+            "inside": 0.3400000035762787,
+            "path": "server/store"
+          }
+        ],
+        [
+          {
+            "about": [
+              "webhook",
+              "wel",
+              "approval"
+            ],
+            "altitude": 30,
+            "files": 28,
+            "inside": 0.07000000029802322,
+            "path": "server/model"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "web/src",
+      "rows": [
+        [
+          {
+            "about": [
+              "selected",
+              "router",
+              "panel"
+            ],
+            "altitude": 24,
+            "files": 53,
+            "inside": 0.009999999776482582,
+            "path": "web/src/views"
+          }
+        ],
+        [
+          {
+            "about": [
+              "icon",
+              "mdi",
+              "svg"
+            ],
+            "altitude": 16,
+            "files": 56,
+            "inside": 0.5199999809265137,
+            "path": "web/src/components"
+          }
+        ],
+        [
+          {
+            "about": [
+              "theme",
+              "favicon",
+              "user"
+            ],
+            "altitude": 25,
+            "files": 24,
+            "inside": 0.09000000357627869,
+            "path": "web/src/compositions"
+          },
+          {
+            "about": [
+              "pipeline",
+              "repo",
+              "workflow"
+            ],
+            "altitude": 36,
+            "files": 2,
+            "inside": 0.10000000149011612,
+            "path": "web/src/store"
+          }
+        ],
+        [
+          {
+            "about": [
+              "forge",
+              "post",
+              "request"
+            ],
+            "altitude": 33,
+            "files": 19,
+            "inside": 0.3700000047683716,
+            "path": "web/src/lib"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "cli",
+      "rows": [
+        [
+          {
+            "about": [
+              "admin",
+              "user",
+              "login"
+            ],
+            "altitude": 17,
+            "files": 20,
+            "inside": 0.05999999865889549,
+            "path": "cli/admin"
+          },
+          {
+            "about": [],
+            "altitude": 5,
+            "files": 1,
+            "inside": 0.0,
+            "path": "cli/context"
+          },
+          {
+            "about": [
+              "compiler",
+              "commit",
+              "yaml"
+            ],
+            "altitude": 14,
+            "files": 5,
+            "inside": 0.10000000149011612,
+            "path": "cli/exec"
+          },
+          {
+            "about": [
+              "tmpl",
+              "client"
+            ],
+            "altitude": 14,
+            "files": 1,
+            "inside": 0.0,
+            "path": "cli/info"
+          },
+          {
+            "about": [
+              "secret",
+              "password",
+              "hostname"
+            ],
+            "altitude": 18,
+            "files": 13,
+            "inside": 0.33000001311302185,
+            "path": "cli/org"
+          },
+          {
+            "about": [
+              "pipeline",
+              "purge",
+              "branch"
+            ],
+            "altitude": 18,
+            "files": 17,
+            "inside": 0.11999999731779099,
+            "path": "cli/pipeline"
+          },
+          {
+            "about": [
+              "cron",
+              "repo",
+              "chown"
+            ],
+            "altitude": 20,
+            "files": 27,
+            "inside": 0.23000000417232513,
+            "path": "cli/repo"
+          },
+          {
+            "about": [
+              "port",
+              "ui",
+              "gin"
+            ],
+            "altitude": 13,
+            "files": 4,
+            "inside": 0.75,
+            "path": "cli/setup"
+          }
+        ],
+        [
+          {
+            "about": [
+              "file",
+              "lint",
+              "linter"
+            ],
+            "altitude": 11,
+            "files": 2,
+            "inside": 0.09000000357627869,
+            "path": "cli/lint"
+          },
+          {
+            "about": [
+              "flusher",
+              "unicode",
+              "io"
+            ],
+            "altitude": 5,
+            "files": 2,
+            "inside": 0.0,
+            "path": "cli/output"
+          }
+        ],
+        [
+          {
+            "about": [
+              "directory",
+              "logger",
+              "path"
+            ],
+            "altitude": 10,
+            "files": 4,
+            "inside": 0.019999999552965164,
+            "path": "cli/common"
+          }
+        ],
+        [
+          {
+            "about": [
+              "keyring",
+              "git",
+              "message"
+            ],
+            "altitude": 10,
+            "files": 3,
+            "inside": 0.029999999329447746,
+            "path": "cli/internal"
+          },
+          {
+            "about": [
+              "response",
+              "download",
+              "msgf"
+            ],
+            "altitude": 11,
+            "files": 4,
+            "inside": 0.5,
+            "path": "cli/update"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "pipeline",
+      "rows": [
+        [
+          {
+            "about": [
+              "runtime",
+              "runner",
+              "fallout"
+            ],
+            "altitude": 15,
+            "files": 5,
+            "inside": 0.20999999344348907,
+            "path": "pipeline/runtime"
+          }
+        ],
+        [
+          {
+            "about": [
+              "yaml",
+              "dependency",
+              "dep"
+            ],
+            "altitude": 17,
+            "files": 35,
+            "inside": 0.5299999713897705,
+            "path": "pipeline/frontend"
+          },
+          {
+            "about": [
+              "logger",
+              "logging"
+            ],
+            "altitude": 9,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pipeline/logging"
+          },
+          {
+            "about": [
+              "tracer",
+              "tracing"
+            ],
+            "altitude": 6,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pipeline/tracing"
+          }
+        ],
+        [
+          {
+            "about": [
+              "file",
+              "pipeline",
+              "linter"
+            ],
+            "altitude": 14,
+            "files": 3,
+            "inside": 0.05000000074505806,
+            "path": "pipeline/errors"
+          },
+          {
+            "about": [
+              "workflow"
+            ],
+            "altitude": 30,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pipeline/state"
+          }
+        ],
+        [
+          {
+            "about": [
+              "pod",
+              "kube",
+              "client"
+            ],
+            "altitude": 16,
+            "files": 41,
+            "inside": 0.699999988079071,
+            "path": "pipeline/backend"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "pipeline/backend",
+      "rows": [
+        [
+          {
+            "about": [
+              "docker",
+              "client",
+              "driver"
+            ],
+            "altitude": 16,
+            "files": 7,
+            "inside": 0.3700000047683716,
+            "path": "pipeline/backend/docker"
+          },
+          {
+            "about": [
+              "kv",
+              "errorf",
+              "sleep"
+            ],
+            "altitude": 19,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pipeline/backend/dummy"
+          },
+          {
+            "about": [
+              "pod",
+              "kube",
+              "toleration"
+            ],
+            "altitude": 18,
+            "files": 9,
+            "inside": 0.5400000214576721,
+            "path": "pipeline/backend/kubernetes"
+          },
+          {
+            "about": [
+              "git",
+              "shell",
+              "os"
+            ],
+            "altitude": 11,
+            "files": 10,
+            "inside": 0.3700000047683716,
+            "path": "pipeline/backend/local"
+          }
+        ],
+        [
+          {
+            "about": [
+              "buffer",
+              "quote",
+              "tmpl"
+            ],
+            "altitude": 7,
+            "files": 3,
+            "inside": 0.4399999976158142,
+            "path": "pipeline/backend/common"
+          },
+          {
+            "about": [
+              "pipeline",
+              "conn",
+              "authentication"
+            ],
+            "altitude": 20,
+            "files": 10,
+            "inside": 0.14000000059604645,
+            "path": "pipeline/backend/types"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "server/forge",
+      "rows": [
+        [
+          {
+            "about": [
+              "errorf",
+              "bitbucket",
+              "commit"
+            ],
+            "altitude": 25,
+            "files": 4,
+            "inside": 0.20000000298023224,
+            "path": "server/forge/bitbucketdatacenter"
+          },
+          {
+            "about": [
+              "forgejo",
+              "oauth2",
+              "avatar"
+            ],
+            "altitude": 27,
+            "files": 4,
+            "inside": 0.17000000178813934,
+            "path": "server/forge/forgejo"
+          },
+          {
+            "about": [
+              "gitea",
+              "organization",
+              "msgf"
+            ],
+            "altitude": 26,
+            "files": 4,
+            "inside": 0.17000000178813934,
+            "path": "server/forge/gitea"
+          },
+          {
+            "about": [
+              "github",
+              "file",
+              "deployment"
+            ],
+            "altitude": 25,
+            "files": 4,
+            "inside": 0.14000000059604645,
+            "path": "server/forge/github"
+          },
+          {
+            "about": [
+              "gitlab",
+              "member",
+              "project"
+            ],
+            "altitude": 28,
+            "files": 4,
+            "inside": 0.20000000298023224,
+            "path": "server/forge/gitlab"
+          },
+          {
+            "about": [
+              "forge",
+              "authentication",
+              "secret"
+            ],
+            "altitude": 21,
+            "files": 1,
+            "inside": 0.0,
+            "path": "server/forge/setup"
+          }
+        ],
+        [
+          {
+            "about": [
+              "response",
+              "json",
+              "rpc"
+            ],
+            "altitude": 26,
+            "files": 4,
+            "inside": 0.28999999165534973,
+            "path": "server/forge/addon"
+          },
+          {
+            "about": [
+              "workspace",
+              "page",
+              "link"
+            ],
+            "altitude": 25,
+            "files": 5,
+            "inside": 0.3100000023841858,
+            "path": "server/forge/bitbucket"
+          }
+        ],
+        [
+          {
+            "about": [
+              "workflow",
+              "pipeline",
+              "user"
+            ],
+            "altitude": 24,
+            "files": 3,
+            "inside": 0.0,
+            "path": "server/forge/common"
+          },
+          {
+            "about": [],
+            "altitude": 16,
+            "files": 3,
+            "inside": 0.0,
+            "path": "server/forge/types"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "pipeline/frontend",
+      "rows": [
+        [
+          {
+            "about": [
+              "workflow",
+              "file",
+              "yaml"
+            ],
+            "altitude": 20,
+            "files": 3,
+            "inside": 0.15000000596046448,
+            "path": "pipeline/frontend/builder"
+          }
+        ],
+        [
+          {
+            "about": [
+              "commit",
+              "branch",
+              "strconv"
+            ],
+            "altitude": 24,
+            "files": 5,
+            "inside": 0.0,
+            "path": "pipeline/frontend/metadata"
+          },
+          {
+            "about": [
+              "linter",
+              "secret",
+              "network"
+            ],
+            "altitude": 15,
+            "files": 27,
+            "inside": 0.5099999904632568,
+            "path": "pipeline/frontend/yaml"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "pipeline/frontend/yaml",
+      "rows": [
+        [
+          {
+            "about": [
+              "compiler",
+              "secret",
+              "dag"
+            ],
+            "altitude": 16,
+            "files": 6,
+            "inside": 0.3100000023841858,
+            "path": "pipeline/frontend/yaml/compiler"
+          },
+          {
+            "about": [
+              "linter",
+              "lint",
+              "workflow"
+            ],
+            "altitude": 12,
+            "files": 4,
+            "inside": 0.23999999463558197,
+            "path": "pipeline/frontend/yaml/linter"
+          }
+        ],
+        [
+          {
+            "about": [
+              "constraint",
+              "dep",
+              "path"
+            ],
+            "altitude": 15,
+            "files": 6,
+            "inside": 0.25,
+            "path": "pipeline/frontend/yaml/constraint"
+          }
+        ],
+        [
+          {
+            "about": [
+              "network",
+              "concurrency",
+              "errorf"
+            ],
+            "altitude": 12,
+            "files": 8,
+            "inside": 0.36000001430511475,
+            "path": "pipeline/frontend/yaml/types"
+          }
+        ],
+        [
+          {
+            "about": [
+              "image",
+              "hostname",
+              "digested"
+            ],
+            "altitude": 29,
+            "files": 1,
+            "inside": 0.0,
+            "path": "pipeline/frontend/yaml/utils"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "server/services/encryption",
+        "server/services/environment",
+        "server/services/log",
+        "server/services/permissions"
+      ],
+      "path": "server/services",
+      "rows": [
+        [
+          {
+            "about": [
+              "file",
+              "forge",
+              "user"
+            ],
+            "altitude": 22,
+            "files": 4,
+            "inside": 0.20000000298023224,
+            "path": "server/services/config"
+          },
+          {
+            "about": [
+              "address",
+              "authentication",
+              "owner"
+            ],
+            "altitude": 25,
+            "files": 6,
+            "inside": 0.20000000298023224,
+            "path": "server/services/registry"
+          },
+          {
+            "about": [
+              "secret",
+              "netrc",
+              "organization"
+            ],
+            "altitude": 18,
+            "files": 4,
+            "inside": 0.20000000298023224,
+            "path": "server/services/secret"
+          }
+        ],
+        [
+          {
+            "about": [
+              "host",
+              "ip",
+              "net"
+            ],
+            "altitude": 14,
+            "files": 3,
+            "inside": 0.27000001072883606,
+            "path": "server/services/utils"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "cmd/server"
+      ],
+      "path": "cmd",
+      "rows": [
+        [
+          {
+            "about": [
+              "agent",
+              "grpc",
+              "client"
+            ],
+            "altitude": 16,
+            "files": 8,
+            "inside": 0.1899999976158142,
+            "path": "cmd/agent"
+          },
+          {
+            "about": [
+              "document"
+            ],
+            "altitude": 20,
+            "files": 4,
+            "inside": 0.3799999952316284,
+            "path": "cmd/cli"
+          }
+        ],
+        [
+          {
+            "about": [
+              "base64"
+            ],
+            "altitude": 0,
+            "files": 1,
+            "inside": 0.0,
+            "path": "cmd/shared"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 1796,
+  "name": "woodpecker",
+  "schema": "lexis.audit/1"
+}

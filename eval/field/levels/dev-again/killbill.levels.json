@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": false,
+  "why": "An exception class for subscription repair that only wraps error codes (line 24)."
+ },
+ {
+  "id": 1,
+  "level": 4,
+  "mixes": false,
+  "why": "Item holds invoice item proration, splitting and repair rules in billing terms (lines 152, 182)."
+ },
+ {
+  "id": 2,
+  "level": 1,
+  "mixes": false,
+  "why": "A SQL DAO interface for custom field updates with audit annotations (line 39)."
+ },
+ {
+  "id": 3,
+  "level": 4,
+  "mixes": false,
+  "why": "doCallSpecificOperationCallback (line 39) only says that this control operation creates a purchase with the payment context."
+ },
+ {
+  "id": 4,
+  "level": 3,
+  "mixes": false,
+  "why": "A builder for subscription attributes such as bundle, alignment dates and billing day (line 24)."
+ },
+ {
+  "id": 5,
+  "level": 4,
+  "mixes": false,
+  "why": "computeToBeBilledCapacityInArrear (line 115) is capacity tier pricing for usage billing."
+ },
+ {
+  "id": 6,
+  "level": 1,
+  "mixes": false,
+  "why": "Per-tenant overrides of bus event configuration lists (line 47), infrastructure settings with slight subject mention."
+ },
+ {
+  "id": 7,
+  "level": 1,
+  "mixes": false,
+  "why": "A persistence record for custom name-value fields with equality and table names (line 30)."
+ },
+ {
+  "id": 8,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic pagination over SQL DAOs with a count threshold and streaming results (line 75)."
+ },
+ {
+  "id": 9,
+  "level": 1,
+  "mixes": false,
+  "why": "Draws an ASCII tree of invoice item intervals for debugging (line 39), mostly generic tree layout."
+ },
+ {
+  "id": 10,
+  "level": 3,
+  "mixes": true,
+  "why": "PaymentProcessor applies transaction state and sanity rules (lines 232, 352) and also manages the retry notification queue iteration and connection draining (line 183)."
+ },
+ {
+  "id": 11,
+  "level": 0,
+  "mixes": false,
+  "why": "Guice AOP interceptor for profiling and read-only database routing (line 66)."
+ },
+ {
+  "id": 12,
+  "level": 3,
+  "mixes": false,
+  "why": "An API-user subscription event carrying event type, plan, phase and price list (line 21)."
+ },
+ {
+  "id": 13,
+  "level": 0,
+  "mixes": false,
+  "why": "A generic entity history record with change type and record IDs (line 29)."
+ },
+ {
+  "id": 14,
+  "level": 3,
+  "mixes": false,
+  "why": "Parks and unparks accounts for invoicing via a system tag (line 47)."
+ },
+ {
+  "id": 15,
+  "level": 1,
+  "mixes": false,
+  "why": "A call context carrying tenant, account, user and audit fields (line 34)."
+ },
+ {
+  "id": 16,
+  "level": 1,
+  "mixes": false,
+  "why": "Guice bindings for the billing API and blocking calculator (line 41)."
+ },
+ {
+  "id": 17,
+  "level": 4,
+  "mixes": false,
+  "why": "An interface of invoice, payment, chargeback, refund and credit operations (line 46)."
+ },
+ {
+  "id": 18,
+  "level": 0,
+  "mixes": false,
+  "why": "A generic paginated iterator wrapper (line 32)."
+ },
+ {
+  "id": 19,
+  "level": 0,
+  "mixes": false,
+  "why": "A method annotation marking the audit change type (line 41)."
+ }
+]

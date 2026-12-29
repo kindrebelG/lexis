@@ -1,0 +1,189 @@
+{
+ "repo": "ddd-forum",
+ "summary": "A Hacker-News-style forum written as a teaching example of DDD and clean architecture: an Express/Sequelize/Redis backend in src/ and a React/Redux client in public/app. The backend is split into two modules, users (identity, sessions) and forum (members, posts, comments, votes), each layered domain -> repos/mappers -> useCases -> controllers/routes, over a shared kernel (Result, Entity, AggregateRoot, DomainEvents) and shared infra. Forum depends on users (never the reverse), and reacts to user creation through a domain event. The main breaks in direction are the forum domain importing types from useCases, and shared/infra importing from both modules and holding their ORM models. Persistence is where most real complexity sits: repositories cascade saves and domain events fire from ORM hooks.",
+ "layers": [
+  [
+   "src/index.ts",
+   "src/shared/infra/http",
+   "src/modules/forum/infra",
+   "src/modules/forum/subscriptions",
+   "src/modules/forum/useCases",
+   "src/modules/forum/repos",
+   "src/modules/forum/mappers",
+   "src/modules/forum/domain",
+   "src/shared/domain",
+   "src/shared/core"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "users",
+   "paths": [
+    "src/modules/users/"
+   ],
+   "about": "accounts, credentials, login, JWT/refresh tokens in Redis, user deletion",
+   "basis": "directory"
+  },
+  {
+   "name": "forum",
+   "paths": [
+    "src/modules/forum/"
+   ],
+   "about": "members, posts, comments, voting, post/comment scores",
+   "basis": "directory"
+  },
+  {
+   "name": "web client: users",
+   "paths": [
+    "public/app/src/modules/users/"
+   ],
+   "about": "login/join/profile UI and auth client",
+   "basis": "directory"
+  },
+  {
+   "name": "web client: forum",
+   "paths": [
+    "public/app/src/modules/forum/",
+    "public/app/src/pages/"
+   ],
+   "about": "post lists, discussion threads, submitting and voting UI",
+   "basis": "my own reading"
+  }
+ ],
+ "shared": [
+  "src/shared/",
+  "src/config/",
+  "src/index.ts",
+  "public/app/src/shared/",
+  "public/app/src/config/"
+ ],
+ "findings": [
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/modules/forum/domain",
+    "src/modules/forum/useCases"
+   ],
+   "says": "The forum domain (the Post aggregate and PostService) imports its error and response types from the use-case layer, while the use cases import the domain. The domain cannot be compiled or reused without the application layer.",
+   "evidence": [
+    "src/modules/forum/domain/post.ts:22 imports EditPostErrors from ../useCases/post/editPost",
+    "src/modules/forum/domain/services/postService.ts:8 imports UpvotePostResponse from useCases",
+    "src/modules/forum/domain/services/postService.ts:9 DownvotePostResponse from useCases",
+    "src/modules/forum/domain/services/postService.ts:11 UpvoteCommentResponse from useCases",
+    "src/modules/forum/domain/services/postService.ts:12 DownvoteCommentResponse from useCases"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "src/modules/forum/repos/implementations/sequelizeCommentVotesRepo.ts",
+    "src/modules/forum/repos/implementations/sequelizePostVotesRepo.ts",
+    "src/modules/forum/repos/implementations/sequelizePostRepo.ts"
+   ],
+   "says": "Scoring rules (for example, the author's own vote on a comment does not count toward the post) live inside hand-written SQL strings that are built by interpolating ids. A business rule is hidden in the persistence adapter.",
+   "evidence": [
+    "src/modules/forum/repos/implementations/sequelizeCommentVotesRepo.ts:125 and CV.member_id != CM.member_id",
+    "src/modules/forum/repos/implementations/sequelizeCommentVotesRepo.ts:123 where P.post_id = \"${postId}\"",
+    "src/modules/forum/useCases/post/updatePostStats/UpdatePostStats.ts:52 relies on the ExcludingOP query for the rule",
+    "src/modules/forum/repos/implementations/sequelizePostRepo.ts:71 interpolated COUNT query"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "src/modules/forum/repos/implementations",
+    "src/modules/users/domain",
+    "src/modules/forum/domain",
+    "src/shared/infra/database/sequelize/hooks/index.ts"
+   ],
+   "says": "Domain events are dispatched from Sequelize model hooks, so whether an event fires depends on which rows the repository writes and in what order. PostRepo has to save child tables before the aggregate, with no transaction around them.",
+   "evidence": [
+    "src/shared/infra/database/sequelize/hooks/index.ts:8 DomainEvents.dispatchEventsForAggregate from an ORM hook",
+    "src/modules/forum/repos/implementations/sequelizePostRepo.ts:159 comment: save non-aggregate tables before the aggregate so events get dispatched",
+    "src/modules/forum/repos/implementations/sequelizePostRepo.ts:150 create, then saveComments/savePostVotes with manual delete on error"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/shared/infra/database/sequelize/models",
+    "src/shared/infra/http",
+    "src/modules/forum/",
+    "src/modules/users/"
+   ],
+   "says": "shared/ holds the ORM models, router, auth middleware instance and GraphQL server of specific modules, so the shared layer imports the modules that import it (post routes import shared/infra/http, which imports the users auth service).",
+   "evidence": [
+    "src/shared/infra/http/index.ts:2 imports authService from modules/users",
+    "src/shared/infra/http/api/v1.ts:4 imports forum routers",
+    "src/shared/infra/http/graphql/server.ts:5 imports memberRepo from modules/forum",
+    "src/shared/infra/database/sequelize/models/Post.ts:3 forum Post table defined in shared",
+    "src/modules/forum/infra/http/routes/post.ts:3 module routes import shared/infra/http"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "public/app/src/modules/forum/dtos",
+    "src/modules/forum/dtos",
+    "public/app/src/modules/users/dtos"
+   ],
+   "says": "The API DTOs are written by hand twice, once for the server and once for the client, and the two copies have already drifted: the client's CommentDTO lacks wasUpvotedByMe and wasDownvotedByMe.",
+   "evidence": [
+    "src/modules/forum/dtos/commentDTO.ts:14 wasUpvotedByMe on the server",
+    "public/app/src/modules/forum/dtos/commentDTO.ts:13 client version ends at points",
+    "src/modules/forum/dtos/postDTO.ts:5 PostDTO",
+    "public/app/src/modules/forum/dtos/postDTO.ts:5 second PostDTO"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "other",
+   "where": [
+    "src/shared/infra/http/graphql"
+   ],
+   "says": "The GraphQL server is a dead half-built second API: startGraphQLServer is never called, and its schema and resolvers disagree (the resolver is `posts`, the schema declares other queries).",
+   "evidence": [
+    "src/shared/infra/http/graphql/server.ts:48 exports startGraphQLServer, with no caller in src",
+    "src/shared/infra/http/graphql/server.ts:35 resolver posts",
+    "src/shared/infra/http/graphql/forum.ts:34 schema declares postById, popularPosts, recentPosts"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "src/modules/forum/domain -> src/modules/users/domain",
+   "why": "Member and MemberDetails reuse the UserId and UserName value objects. The dependency is one-way (users imports nothing from forum), a normal upstream/downstream link."
+  },
+  {
+   "where": "src/modules/forum/subscriptions/afterUserCreated.ts and useCases/members/createMember",
+   "why": "Forum reading the users repo and UserCreated event is the intended integration point that turns a user into a member."
+  },
+  {
+   "where": "src/modules/forum/useCases/*Controller.ts importing users/infra/http/models/decodedRequest",
+   "why": "Controllers only need the type of the authenticated request. It could move to shared, but it carries no behaviour."
+  },
+  {
+   "where": "src/modules/forum/repos (CommentRepo/PostRepo composing the vote repos)",
+   "why": "The repositories cascade saves because Post is the aggregate root and owns comments and votes. The composition is wired in one place (repos/index.ts)."
+  },
+  {
+   "where": "src/modules/forum/domain/commentVote.ts and postVote.ts, commentDetails.ts and postDetails.ts",
+   "why": "They look alike but belong to different entities with different keys and fields. Merging them would couple comments and posts for little gain."
+  },
+  {
+   "where": "src/modules/forum/useCases/* folders with many small files",
+   "why": "One folder per use case (DTO, errors, controller, use case, index wiring) is a deliberate vertical-slice convention."
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": true,
+  "why": "CreateRaindrop (line 32) builds the bookmark-save for a saved entry and performs the authenticated HTTP call and status check itself."
+ },
+ {
+  "id": 1,
+  "level": 3,
+  "mixes": true,
+  "why": "submitSubscription (line 22) mixes HTTP form handling with feed discovery and the one-versus-many subscription rules (line 86)."
+ },
+ {
+  "id": 2,
+  "level": 3,
+  "mixes": false,
+  "why": "Models Media RSS elements, their attachment MIME types and descriptions (line 15), with only XML tags and text conversion as machine detail."
+ },
+ {
+  "id": 3,
+  "level": 1,
+  "mixes": false,
+  "why": "oauth2Redirect (line 16) is login-flow web plumbing with nothing particular to feed reading."
+ },
+ {
+  "id": 4,
+  "level": 3,
+  "mixes": false,
+  "why": "markCategoryFeedAsRead (line 13) is the mark-a-category-feed-read workflow via named store calls inside a thin HTTP handler."
+ },
+ {
+  "id": 5,
+  "level": 2,
+  "mixes": true,
+  "why": "UpdateDocument (line 23) appends the entry as a bookmark block while building the Notion HTTP request and checking its status."
+ },
+ {
+  "id": 6,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic choice and integer-range validators (line 14) that would fit any product."
+ },
+ {
+  "id": 7,
+  "level": 2,
+  "mixes": false,
+  "why": "Run (line 25) is a channel-driven goroutine worker whose job is refreshing feeds (line 48) with metrics."
+ },
+ {
+  "id": 8,
+  "level": 3,
+  "mixes": false,
+  "why": "OPML Import and Export (line 75) carry rules on feeds, categories and skipped subscriptions through named store and parser calls."
+ },
+ {
+  "id": 9,
+  "level": 0,
+  "mixes": false,
+  "why": "A CI script checking conventional commit messages with git (line 28), unrelated to the product's subject."
+ },
+ {
+  "id": 10,
+  "level": 0,
+  "mixes": false,
+  "why": "A general HTTP client builder handling proxies, TLS and private-network guarding (line 174), with only a feed Accept header and ETag helpers as subject hints."
+ },
+ {
+  "id": 11,
+  "level": 2,
+  "mixes": true,
+  "why": "SaveLink (line 24) saves an entry URL to Cubox and performs the HTTP request and status check in the same method."
+ },
+ {
+  "id": 12,
+  "level": 1,
+  "mixes": false,
+  "why": "saveUser (line 18) is generic admin user creation in a web handler, with only the unread counters touching the product."
+ },
+ {
+  "id": 13,
+  "level": 2,
+  "mixes": false,
+  "why": "showCategoryFeedsPage (line 14) is half web-view plumbing and half categories with their feeds and counters."
+ },
+ {
+  "id": 14,
+  "level": 3,
+  "mixes": false,
+  "why": "showUnreadCategoryEntryPage (line 15) is mostly read/unread status and previous/next entry navigation rules (line 39)."
+ },
+ {
+  "id": 15,
+  "level": 1,
+  "mixes": false,
+  "why": "showAuthenticationPage (line 15) renders password and WebAuthn settings, generic account plumbing."
+ },
+ {
+  "id": 16,
+  "level": 2,
+  "mixes": false,
+  "why": "sharedEntries (line 14) queries entries having a share code, paginates them and renders a view."
+ },
+ {
+  "id": 17,
+  "level": 3,
+  "mixes": true,
+  "why": "GetNavMetadata (line 20) encodes unread, hidden-feed, error-feed and save-integration rules directly in SQL."
+ },
+ {
+  "id": 18,
+  "level": 0,
+  "mixes": false,
+  "why": "A Google OAuth2 provider doing token exchange and profile fetch (line 57), usable in any product."
+ },
+ {
+  "id": 19,
+  "level": 2,
+  "mixes": false,
+  "why": "bookmarklet (line 20) extracts a shared URL (line 43) and prefills the add-subscription page, half web plumbing."
+ }
+]

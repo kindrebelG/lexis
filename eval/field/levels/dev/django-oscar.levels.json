@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": true,
+  "why": "Wish list sharing and add-product rules sit beside ORM lookups, redirects and messages in the same methods (line 311)."
+ },
+ {
+  "id": 1,
+  "level": 1,
+  "mixes": false,
+  "why": "Almost all URL routing and view class loading, with only the names of customer features being subject (line 105)."
+ },
+ {
+  "id": 2,
+  "level": 2,
+  "mixes": true,
+  "why": "Range product add/remove workflows are handled together with request files, redirects and ORM aggregation (line 311)."
+ },
+ {
+  "id": 3,
+  "level": 2,
+  "mixes": true,
+  "why": "Checkout concepts (guest, shipping, billing, payment) are stored directly as session dictionary writes (line 86)."
+ },
+ {
+  "id": 4,
+  "level": 2,
+  "mixes": false,
+  "why": "A basket price rule and a range link sit beside a generic class loader (line 20)."
+ },
+ {
+  "id": 5,
+  "level": 0,
+  "mixes": false,
+  "why": "Forks a Django app by creating folders and files, which would suit any product (line 56)."
+ },
+ {
+  "id": 6,
+  "level": 2,
+  "mixes": true,
+  "why": "Registration and anonymous order access are done with ORM queries, authentication and session reads (line 104)."
+ },
+ {
+  "id": 7,
+  "level": 1,
+  "mixes": false,
+  "why": "Permission map and URL routing for the offers dashboard (line 65)."
+ },
+ {
+  "id": 8,
+  "level": 4,
+  "mixes": false,
+  "why": "Offer conditions on basket counts, coverage and value in the shop's own terms (line 44)."
+ },
+ {
+  "id": 9,
+  "level": 1,
+  "mixes": false,
+  "why": "Signal handlers that delete thumbnails and refresh a materialized category view (line 54)."
+ },
+ {
+  "id": 10,
+  "level": 1,
+  "mixes": false,
+  "why": "Django system checks for database vendor and settings, only lightly about the catalogue (line 34)."
+ },
+ {
+  "id": 11,
+  "level": 1,
+  "mixes": false,
+  "why": "Boilerplate registration of concrete analytics models (line 12)."
+ },
+ {
+  "id": 12,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic date-filtered report base classes and CSV response formatting (line 127)."
+ },
+ {
+  "id": 13,
+  "level": 1,
+  "mixes": false,
+  "why": "Admin views that edit, preview and send email templates (line 69)."
+ },
+ {
+  "id": 14,
+  "level": 2,
+  "mixes": true,
+  "why": "Product attribute rules such as parent inheritance and required values are interleaved with queryset caching and bulk writes (line 248)."
+ },
+ {
+  "id": 15,
+  "level": 3,
+  "mixes": true,
+  "why": "Payment source allocate, debit, refund and card masking are carried out in ORM models that save and create rows (line 158)."
+ },
+ {
+  "id": 16,
+  "level": 1,
+  "mixes": false,
+  "why": "Permission map and URL routing for the vouchers dashboard (line 74)."
+ },
+ {
+  "id": 17,
+  "level": 1,
+  "mixes": false,
+  "why": "Permission map and URL routing for the ranges dashboard (line 47)."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "mixes": false,
+  "why": "Boilerplate registration of concrete partner and stock models (line 12)."
+ },
+ {
+  "id": 19,
+  "level": 1,
+  "mixes": false,
+  "why": "Django admin list, search and read-only field configuration for baskets (line 49)."
+ }
+]

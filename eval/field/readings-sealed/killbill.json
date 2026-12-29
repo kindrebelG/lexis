@@ -1,0 +1,327 @@
+{
+ "repo": "killbill",
+ "summary": "Kill Bill is a subscription billing and payments platform split into Maven modules, one per business capability. Modules talk through interfaces in the api module (user APIs and internal APIs) and through bus and notification events; util supplies persistence, caching, security and also a few small domains. jaxrs is the REST layer on top, beatrix wires the event bus to external consumers, and profiles assemble deployables. Compile-time dependencies are very disciplined: business modules import only api and util. The refactoring pressure is inside modules (very large dispatcher, DAO and resource classes), in workflows that have leaked into REST resources, and in util being a grab bag.",
+ "layers": [
+  [
+   "profiles"
+  ],
+  [
+   "jaxrs",
+   "beatrix"
+  ],
+  [
+   "account",
+   "catalog",
+   "subscription",
+   "entitlement",
+   "junction",
+   "invoice",
+   "usage",
+   "payment",
+   "overdue",
+   "currency",
+   "tenant"
+  ],
+  [
+   "util"
+  ],
+  [
+   "api"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "account",
+   "paths": [
+    "account/"
+   ],
+   "about": "Accounts and account emails",
+   "basis": "documented"
+  },
+  {
+   "name": "catalog",
+   "paths": [
+    "catalog/"
+   ],
+   "about": "Products, plans, prices, rules, overrides",
+   "basis": "documented"
+  },
+  {
+   "name": "subscription",
+   "paths": [
+    "subscription/"
+   ],
+   "about": "Subscription event engine, alignment, plan changes",
+   "basis": "documented"
+  },
+  {
+   "name": "entitlement",
+   "paths": [
+    "entitlement/"
+   ],
+   "about": "Entitlement, bundles and blocking states",
+   "basis": "directory"
+  },
+  {
+   "name": "junction",
+   "paths": [
+    "junction/"
+   ],
+   "about": "Derives billing events from subscriptions and blocking states",
+   "basis": "directory"
+  },
+  {
+   "name": "invoice",
+   "paths": [
+    "invoice/"
+   ],
+   "about": "Invoice generation, items, credits, parent invoices",
+   "basis": "documented"
+  },
+  {
+   "name": "usage",
+   "paths": [
+    "usage/"
+   ],
+   "about": "Recording and querying rolled-up usage",
+   "basis": "documented"
+  },
+  {
+   "name": "payment",
+   "paths": [
+    "payment/"
+   ],
+   "about": "Payments, methods, gateway plugins, retries, state machines",
+   "basis": "documented"
+  },
+  {
+   "name": "overdue",
+   "paths": [
+    "overdue/"
+   ],
+   "about": "Dunning state machine",
+   "basis": "documented"
+  },
+  {
+   "name": "currency",
+   "paths": [
+    "currency/"
+   ],
+   "about": "Currency conversion plugin facade",
+   "basis": "directory"
+  },
+  {
+   "name": "tenant",
+   "paths": [
+    "tenant/"
+   ],
+   "about": "Tenants and per-tenant key/values",
+   "basis": "documented"
+  },
+  {
+   "name": "tags",
+   "paths": [
+    "util/src/main/java/org/killbill/billing/util/tag/"
+   ],
+   "about": "Tags, tag definitions and control tags",
+   "basis": "directory"
+  },
+  {
+   "name": "custom fields",
+   "paths": [
+    "util/src/main/java/org/killbill/billing/util/customfield/"
+   ],
+   "about": "Custom fields on any object",
+   "basis": "directory"
+  },
+  {
+   "name": "audit",
+   "paths": [
+    "util/src/main/java/org/killbill/billing/util/audit/"
+   ],
+   "about": "Audit log queries",
+   "basis": "directory"
+  },
+  {
+   "name": "security and RBAC",
+   "paths": [
+    "util/src/main/java/org/killbill/billing/util/security/"
+   ],
+   "about": "Shiro realms, permissions, security API",
+   "basis": "directory"
+  },
+  {
+   "name": "REST API",
+   "paths": [
+    "jaxrs/"
+   ],
+   "about": "HTTP resources and JSON DTOs",
+   "basis": "directory"
+  },
+  {
+   "name": "external bus",
+   "paths": [
+    "beatrix/"
+   ],
+   "about": "Turns internal events into external notifications",
+   "basis": "my own reading"
+  }
+ ],
+ "shared": [
+  "api/",
+  "util/",
+  "profiles/"
+ ],
+ "findings": [
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/AccountResource.java"
+   ],
+   "says": "Business workflows live in the REST resource: closing an account (tag, cancel, write off or adjust, block, purge notification queues) and paying all invoices (allocating an amount across invoices, crediting the remainder).",
+   "evidence": [
+    "jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/AccountResource.java:452 closeAccount",
+    "jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/AccountResource.java:510 removes future notifications from every queue",
+    "jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/AccountResource.java:837 payAllInvoices",
+    "jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/AccountResource.java:890 allocation loop over unpaid invoices"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "invoice/src/main/java/org/killbill/billing/invoice/dao/DefaultInvoiceDao.java",
+    "invoice/src/main/java/org/killbill/billing/invoice/dao/CBADao.java"
+   ],
+   "says": "The invoice DAO decides business rules (refund and adjustment handling, credit balance application, building the charge and credit invoices for child-to-parent transfer) as well as persisting and posting events.",
+   "evidence": [
+    "invoice/src/main/java/org/killbill/billing/invoice/dao/DefaultInvoiceDao.java:806 createRefund with validation and adjustments",
+    "invoice/src/main/java/org/killbill/billing/invoice/dao/DefaultInvoiceDao.java:1527 constructs ExternalChargeInvoiceItem inside the DAO",
+    "invoice/src/main/java/org/killbill/billing/invoice/dao/DefaultInvoiceDao.java:1548 constructs CreditAdjInvoiceItem",
+    "invoice/src/main/java/org/killbill/billing/invoice/dao/DefaultInvoiceDao.java:1634 CBALogicWrapper"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java"
+   ],
+   "says": "One 1500-line class covers bus-event intake, account locking, dry-run previews, plugin call orchestration, commit, future-notification scheduling and parent/child invoicing.",
+   "evidence": [
+    "invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java:200 subscription start handling",
+    "invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java:526 dry-run upcoming invoice",
+    "invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java:670 generate, call plugins and commit",
+    "invoice/src/main/java/org/killbill/billing/invoice/InvoiceDispatcher.java:1340 parent invoice generation"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "util/src/main/java/org/killbill/billing/util/",
+    "util/src/main/java/org/killbill/billing/util/tag/",
+    "util/src/main/java/org/killbill/billing/util/customfield/",
+    "util/src/main/java/org/killbill/billing/util/security/",
+    "util/src/main/java/org/killbill/billing/util/audit/",
+    "util/src/main/java/org/killbill/billing/util/nodes/"
+   ],
+   "says": "util mixes real infrastructure (DAO framework, cache, config, glue) with whole domains that have their own APIs and tables: tags, custom fields, audit, security users and cluster nodes.",
+   "evidence": [
+    "util/src/main/resources/org/killbill/billing/util/ddl.sql:4 custom_fields table",
+    "util/src/main/resources/org/killbill/billing/util/ddl.sql:96 tags table",
+    "util/src/main/resources/org/killbill/billing/util/ddl.sql:264 users table",
+    "util/src/main/java/org/killbill/billing/util/tag/api/DefaultTagUserApi.java:59 full user API implemented in util"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "payment/src/main/java/org/killbill/billing/payment/core/ProcessorBase.java",
+    "payment/src/main/java/org/killbill/billing/payment/core/"
+   ],
+   "says": "Every core payment processor takes InvoiceInternalApi only to hand it to ProcessorBase, which stores it and nothing in core reads it: a dead dependency from the payment engine on invoicing.",
+   "evidence": [
+    "payment/src/main/java/org/killbill/billing/payment/core/ProcessorBase.java:67 protected field invoiceApi",
+    "payment/src/main/java/org/killbill/billing/payment/core/ProcessorBase.java:83 assigned; no other use under payment/core",
+    "payment/src/main/java/org/killbill/billing/payment/core/PaymentProcessor.java:86 constructor requires InvoiceInternalApi"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "jaxrs/src/main/java/org/killbill/billing/jaxrs/json/OverdueJson.java",
+    "jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/OverdueResource.java"
+   ],
+   "says": "The REST layer imports the overdue module's concrete config classes, unlike its use of api interfaces for other domains.",
+   "evidence": [
+    "jaxrs/src/main/java/org/killbill/billing/jaxrs/json/OverdueJson.java:26 imports overdue.config.DefaultDuration",
+    "jaxrs/src/main/java/org/killbill/billing/jaxrs/json/OverdueJson.java:27 imports DefaultOverdueConfig",
+    "jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/OverdueResource.java:43 imports DefaultOverdueConfig"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-abstraction",
+   "where": [
+    "jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/SubscriptionResource.java"
+   ],
+   "says": "The HTTP resource embeds the call-completion event handler that encodes which billing and payment events to wait for given account control tags.",
+   "evidence": [
+    "jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/SubscriptionResource.java:788 CompletionUserRequestEntitlement",
+    "jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/SubscriptionResource.java:810 AUTO_INVOICING_OFF rule",
+    "jaxrs/src/main/java/org/killbill/billing/jaxrs/resources/SubscriptionResource.java:838 AUTO_PAY_OFF rule"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "beatrix/src/main/java/org/killbill/billing/beatrix/extbus/BeatrixListener.java",
+    "entitlement/src/main/java/org/killbill/billing/entitlement/api/DefaultEntitlementApi.java"
+   ],
+   "says": "Entitlement state names are constants on an implementation class, so other code must import DefaultEntitlementApi to interpret a blocking state.",
+   "evidence": [
+    "beatrix/src/main/java/org/killbill/billing/beatrix/extbus/BeatrixListener.java:30 imports DefaultEntitlementApi",
+    "entitlement/src/main/java/org/killbill/billing/entitlement/dao/ProxyBlockingStateDao.java:367 DAO also reads DefaultEntitlementApi.ENT_STATE_CANCELLED"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "api/",
+   "why": "A large shared interface module that every module depends on looks like a hub, but it is mostly contracts and keeps business modules free of compile-time dependencies on each other."
+  },
+  {
+   "where": "util/src/main/java/org/killbill/billing/util/glue/",
+   "why": "util imports internal API interfaces for wiring modules; these point at api, not at implementations."
+  },
+  {
+   "where": "payment/src/main/java/org/killbill/billing/payment/invoice/InvoicePaymentControlPluginApi.java",
+   "why": "Payment calling invoice is confined to a control plugin adapter that records attempts through InvoiceInternalApi; invoice does not import payment implementation."
+  },
+  {
+   "where": "profiles/",
+   "why": "Imports every module's Guice module: that is the composition root, and killpay extends the killbill module rather than copying it."
+  },
+  {
+   "where": "subscription/, entitlement/, junction/",
+   "why": "Three modules around one subscription concept separate billing engine, access/blocking and billing-event derivation, and communicate through api."
+  },
+  {
+   "where": "util/src/main/java/org/killbill/billing/util/dao/",
+   "why": "Looks up accounts and tenants tables by name from util, but only to map ids to record ids for multi-tenancy."
+  }
+ ]
+}

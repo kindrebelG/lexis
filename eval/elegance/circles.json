@@ -1,0 +1,1170 @@
+{
+ "all": [
+  {
+   "repo": "bevy-ecs",
+   "story": "One crate built around World. World and its views, queries and commands each span several files that refer to one another. Four of the 16 links are in-file tests building a World. One link is the tool's mistake.",
+   "verdict": "deliberate and fine",
+   "cheapestFix": "No source change is worth it. Have the tool leave out #[cfg(test)] code, which drops 4 of these 16 links. The rest is one connected model inside one crate, so splitting files would not let any part build or be reused alone.",
+   "links": [
+    {
+     "n": 1,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "Ready-made entity commands take EntityWorldMut, which itself hands out EntityCommands. A command and its target refer to each other."
+    },
+    {
+     "n": 2,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "The cursor returns the iterator defined beside it, and the iterator advances the cursor."
+    },
+    {
+     "n": 3,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "World's safe method wraps the unsafe version on UnsafeWorldCell, which is a view of World."
+    },
+    {
+     "n": 4,
+     "real": true,
+     "cause": "test or example code",
+     "harm": "none",
+     "why": "A test in resource.rs creates a World. World itself uses resources."
+    },
+    {
+     "n": 5,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "Query returns its iterator type. Query, QueryState and the iterators are one feature."
+    },
+    {
+     "n": 6,
+     "real": true,
+     "cause": "test or example code",
+     "harm": "none",
+     "why": "A test calls World::new()."
+    },
+    {
+     "n": 7,
+     "real": false,
+     "cause": "other",
+     "harm": "none",
+     "why": "self is &EntityHashSet, so len() is the set's own. RelationshipSourceCollection is not imported in entity_fetch.rs. Matched by name only."
+    },
+    {
+     "n": 8,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "Query's IntoIterator names the item type alias declared with the query data traits."
+    },
+    {
+     "n": 9,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "A QueryState method is bounded by a query data trait. Both are parts of the query system."
+    },
+    {
+     "n": 10,
+     "real": true,
+     "cause": "test or example code",
+     "harm": "none",
+     "why": "A test in spawn_batch.rs inspects World's entity allocator."
+    },
+    {
+     "n": 11,
+     "real": true,
+     "cause": "test or example code",
+     "harm": "none",
+     "why": "A test calls spawn_empty().id() on EntityWorldMut."
+    },
+    {
+     "n": 12,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "The observer system wrapper forwards to the IntoSystem trait in system/mod.rs."
+    },
+    {
+     "n": 13,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "Query::single_inner requires the marker trait declared with the other query data traits."
+    },
+    {
+     "n": 14,
+     "real": true,
+     "cause": "big central type used by its own parts",
+     "harm": "minor",
+     "why": "Triggering observers takes DeferredWorld, a view of World, so the event code cannot stand without the World."
+    },
+    {
+     "n": 15,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "Unique slice and unique vec convert into each other, like slice and Vec."
+    },
+    {
+     "n": 16,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "A method on UniqueEntityIter's slice form reads the iterator defined in entity_set.rs."
+    }
+   ],
+   "evidence": [
+    "world/mod.rs:98 `pub struct World`; world/mod.rs:32-66 imports nearly every subsystem (bundle, component, observer, query, schedule, storage, system)",
+    "world/mod.rs is 4849 lines; the tool counts World as the most used wrong-way target (133)",
+    "world/entity_access/world_mut.rs:19 imports system::EntityCommands, and :1972 returns it; system/commands/entity_command.rs:278-281 takes EntityWorldMut",
+    "query/state.rs:14 imports system::Query while system/query.rs returns the query iterators",
+    "tests are behind #[cfg(test)]: resource.rs:215, relationship/mod.rs:795, system/observer_system.rs:49, world/spawn_batch.rs:127",
+    "world/unsafe_world_cell.rs:1 describes itself as types allowing disjoint mutable access to a World",
+    "lib.rs:59-60 re-exports bevy_ptr and bevy_utils: lower pieces that could stand alone are already separate crates",
+    "No comment about module cycles or layering found in the source search"
+   ]
+  },
+  {
+   "repo": "moody-alpha",
+   "story": "One App struct that about 113 files extend with methods. Plain constants (gesture places, command ids, widths) sit in files that also reach App, so central tables and features refer back to each other. The loops look accidental, and most do little harm.",
+   "verdict": "mostly debt",
+   "cheapestFix": "Move the `impl App` block in gestures/mod.rs (lines 374-467) into app/, leaving the gesture tables free of App (7 of the 16 links are these places). Then move command id constants into one file that imports nothing (4 more). Both are moves with no behaviour change; App itself stays one big type.",
+   "links": [
+    {
+     "n": 1,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "BOARD_CONTROL_IN is a plain constant, but gestures/mod.rs also implements App, so the table depends on the whole app."
+    },
+    {
+     "n": 2,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "The command list names an id constant that lives in the editor's trackpad file, via the TRACKPAD_LAYOUT re-export."
+    },
+    {
+     "n": 3,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "The keymap names a command id kept in the mixer window's UI file."
+    },
+    {
+     "n": 4,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "The editor state holds the press enum declared in press.rs, which works on that state."
+    },
+    {
+     "n": 5,
+     "real": true,
+     "cause": "big central type used by its own parts",
+     "harm": "real",
+     "why": "Row layout is an App method, so deleting automation points cannot be tested or changed without the whole App and its session view."
+    },
+    {
+     "n": 6,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "The mixer layout takes a width constant from audio.rs, which also implements App and imports mixer."
+    },
+    {
+     "n": 7,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "A gesture place constant, in a table that reaches App through gestures/mod.rs."
+    },
+    {
+     "n": 8,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "The same gesture place pattern, for the editor."
+    },
+    {
+     "n": 9,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "A context menu lists a command id that lives in the media panel's UI file."
+    },
+    {
+     "n": 10,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "The mixer compares against a gesture place constant."
+    },
+    {
+     "n": 11,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "The same gesture place pattern."
+    },
+    {
+     "n": 12,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "new_map is an editor method, in maps.rs, that reads the editor state declared in editor/mod.rs."
+    },
+    {
+     "n": 13,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "The panel uses the GRIP gesture place."
+    },
+    {
+     "n": 14,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "Lane hit testing returns Target, an enum declared in the context menu file, which implements App."
+    },
+    {
+     "n": 15,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "The menu table names a command id kept in the panel window file."
+    },
+    {
+     "n": 16,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "The context code uses a gesture place constant."
+    }
+   ],
+   "evidence": [
+    "app/mod.rs:314 `pub struct App`; app/mod.rs is 1803 lines; 113 files in moody-ui/src contain `impl ... App`",
+    "gestures/mod.rs:26 `use crate::app::App` and :374 `impl App`; it is the only crate:: import found in gestures/",
+    "gestures/mod.rs:136 `struct Place` is defined in the same file as that impl",
+    "editor/mod.rs:49-51 re-exports trackpad constants; commands.rs:511 uses crate::editor::TRACKPAD_LAYOUT",
+    "takes.rs:215 `track_rows` is an App method; automation.rs:571 calls it",
+    "app/mod.rs:573 App holds `editor: crate::editor::EditorPanel`",
+    "gestures/mod.rs:1-33 explains the single gesture table by design; it does not mention dependencies",
+    "docs/ARCHITECTURE.md section 3 states layering between crates only; moody-ui is one row, with no rule for its modules"
+   ]
+  },
+  {
+   "repo": "rustls",
+   "story": "One crate where protocol pieces call both ways: version-specific handshakes return to the shared one, suite lists gather their own submodules. A few low files also name higher ones (errors and message types), which ties the message layer to crypto, verification and client code.",
+   "verdict": "mostly fine, some debt",
+   "cheapestFix": "Move small shared types down into a leaf file: KeyExchangeAlgorithm (and its list) out of msgs/handshake.rs, Side and Protocol out of common_state.rs, DigitallySignedStruct out of verify.rs. This cuts several back links, but it would not remove most loops: state machine and suite list loops remain, harmlessly.",
+   "links": [
+    {
+     "n": 1,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "The shared server handshake hands off to TLS 1.3, which returns to hs states on retry. One state machine."
+    },
+    {
+     "n": 2,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "Side is a two-value enum in common_state.rs, which also holds QUIC state."
+    },
+    {
+     "n": 3,
+     "real": true,
+     "cause": "convenience shortcut",
+     "harm": "none",
+     "why": "The provider's mod.rs lists its suites while the suite files use things from that parent."
+    },
+    {
+     "n": 4,
+     "real": true,
+     "cause": "lower layer knows a higher one",
+     "harm": "minor",
+     "why": "QUIC drives the connection core, but the core's CommonState holds quic::Quic, so the core is not free of QUIC."
+    },
+    {
+     "n": 5,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "The signed struct is a wire type kept in verify.rs; msgs/handshake.rs imports it back."
+    },
+    {
+     "n": 6,
+     "real": true,
+     "cause": "convenience shortcut",
+     "harm": "none",
+     "why": "A client constructor builds the core, while conn.rs names ClientConnection in an either-side enum."
+    },
+    {
+     "n": 7,
+     "real": true,
+     "cause": "other",
+     "harm": "none",
+     "why": "Compression caching uses a wire payload type, the normal direction. The loop closes elsewhere in the crate."
+    },
+    {
+     "n": 8,
+     "real": true,
+     "cause": "lower layer knows a higher one",
+     "harm": "minor",
+     "why": "Saved sessions encode a certificate chain. The same persist.rs in msgs imports client and verifier types."
+    },
+    {
+     "n": 9,
+     "real": true,
+     "cause": "lower layer knows a higher one",
+     "harm": "minor",
+     "why": "The client builds a wire type, the right way round; msgs/handshake.rs reaching up to crypto and verify makes it a loop."
+    },
+    {
+     "n": 10,
+     "real": true,
+     "cause": "lower layer knows a higher one",
+     "harm": "minor",
+     "why": "Server state holds an extensions type from msgs, which itself depends on crypto and verify."
+    },
+    {
+     "n": 11,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "A byte-writing helper in the codec. The codec uses error.rs, which imports handshake types, which use crypto."
+    },
+    {
+     "n": 12,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "A two-item constant sits in the 3266-line handshake file, so the builder leans on all of it."
+    },
+    {
+     "n": 13,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "The suite enum holds the TLS 1.2 struct, which refers back to the enum and shared suite fields."
+    },
+    {
+     "n": 14,
+     "real": true,
+     "cause": "convenience shortcut",
+     "harm": "none",
+     "why": "A list of all suites in the parent of the files defining them."
+    },
+    {
+     "n": 15,
+     "real": true,
+     "cause": "convenience shortcut",
+     "harm": "none",
+     "why": "The same suite list, for the other provider."
+    },
+    {
+     "n": 16,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "A method on the suite enum reads a field of its TLS 1.2 variant."
+    }
+   ],
+   "evidence": [
+    "msgs/message/mod.rs:163 author comment: `// Bit of a layering violation, but OK.`",
+    "error.rs:12 imports msgs::handshake::{EchConfigPayload, KeyExchangeAlgorithm}; msgs/codec.rs:5 imports error",
+    "msgs/handshake.rs:13 imports crypto::ActiveKeyExchange, :34 verify::DigitallySignedStruct; the file is 3266 lines",
+    "msgs/persist.rs:7 imports client::ResolvesClientCert, :18 tls13::Tls13CipherSuite, :19 verify::ServerCertVerifier",
+    "crypto/mod.rs:57 re-exports msgs::handshake::KeyExchangeAlgorithm, so the public crypto type is defined in the message layer",
+    "common_state.rs:61 `pub(crate) quic: quic::Quic`; :978 `pub enum Side`",
+    "conn.rs:45 `Client(crate::client::ClientConnection)` inside conn.rs's Connection enum",
+    "server/hs.rs:516-550 dispatches to tls13/tls12; server/tls13.rs:9 imports hs and :234 builds hs::ExpectClientHello"
+   ]
+  },
+  {
+   "repo": "vibeos",
+   "story": "One kernel crate where the scheduler, per-CPU block, interrupts, sync primitives and process layer call each other. Many flagged links are a module split across files (virtio transport and PCI, channel and its GC). A few are real upward knowledge: the scheduler holds process-layer types and interrupt setup names the scheduler.",
+   "verdict": "mostly fine, some debt",
+   "cheapestFix": "No single change removes most loops. The best small ones: let sched register its own reschedule IPI through irq::register (drops irq/mod.rs:57), and move kernel_virt_to_phys into mm/layout.rs. The bigger one is hiding proc::UserThread from sched behind a small trait (address space, enter user mode).",
+   "links": [
+    {
+     "n": 1,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "WaitQueue::wait_locked asks the scheduler for the running thread. A blocking primitive cannot exist without a scheduler, and threads in turn use wait queues."
+    },
+    {
+     "n": 2,
+     "real": true,
+     "cause": "lower layer knows a higher one",
+     "harm": "real",
+     "why": "The scheduler's Thread stores Arc<proc::UserThread>, and sched also calls proc::enter_user. The scheduler cannot be tested, reused or redesigned without the process and object layers."
+    },
+    {
+     "n": 3,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "balance.rs is a private child of sched and calls CpuSched::publish. This is file splitting only."
+    },
+    {
+     "n": 4,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "initrd implements the Node trait declared in fs/mod.rs, which also holds the VFS that uses the filesystem. Moving the traits to their own file is tidiness."
+    },
+    {
+     "n": 5,
+     "real": true,
+     "cause": "test or example code",
+     "harm": "none",
+     "why": "Display::new is used in lfb.rs only inside its test module (import at 347, call at 479). The line-1 attribution is the whole file, not the driver code."
+    },
+    {
+     "n": 6,
+     "real": true,
+     "cause": "other",
+     "harm": "none",
+     "why": "Transport::setup_queue reads ring addresses from the Virtqueue it builds. This is an ordinary downward call, flagged only because of a distant cycle through other modules."
+    },
+    {
+     "n": 7,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "A one-line address translation lives in mm/mod.rs, so the child vm.rs reaches up to its parent. Moving it to mm/layout.rs would let the address code stand alone."
+    },
+    {
+     "n": 8,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "virtio::init in mod.rs probes PciTransport, while pci.rs takes VirtioError from the same mod.rs. An error.rs would only be tidier."
+    },
+    {
+     "n": 9,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "Transport is an enum over MMIO and PCI buses. pci.rs imports Bus, Transport and interrupt constants back from transport.rs."
+    },
+    {
+     "n": 10,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "channel/gc.rs is the private garbage collector for Channel and works on its internals by design."
+    },
+    {
+     "n": 11,
+     "real": true,
+     "cause": "lower layer knows a higher one",
+     "harm": "minor",
+     "why": "The arm64 interrupt vector calls the scheduler's preemption point directly. The arch code cannot be built without sched, though a kernel entry path normally does this."
+    },
+    {
+     "n": 12,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "Dropping a Transport shuts down the PCI device. It is the same enum and variant pair as link 9."
+    },
+    {
+     "n": 13,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "proc/spawn.rs is a child of proc and builds a Process."
+    },
+    {
+     "n": 14,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "Signal waiting blocks the current thread. Signals and the scheduler need each other."
+    },
+    {
+     "n": 15,
+     "real": true,
+     "cause": "lower layer knows a higher one",
+     "harm": "minor",
+     "why": "PerCpu embeds the scheduler's CpuSched by value, while sched uses percpu heavily. The per-CPU base cannot be taken without the scheduler. Embedding keeps layout and access simple and fast."
+    },
+    {
+     "n": 16,
+     "real": true,
+     "cause": "lower layer knows a higher one",
+     "harm": "minor",
+     "why": "irq::init installs a closure calling sched::ipi_reschedule, and sched imports irq. The interrupt layer cannot be tested alone, and register() already exists to invert this."
+    }
+   ],
+   "evidence": [
+    "kernel/src/sched/thread.rs:58-59: 'Process-layer state of a user thread (None for kernel threads)' with user: Option<Arc<crate::proc::UserThread>>",
+    "kernel/src/sched/mod.rs:388 takes Arc<crate::proc::UserThread>; sched/mod.rs:641 calls crate::proc::enter_user()",
+    "kernel/src/irq/mod.rs:55-59 registers |_, _| crate::sched::ipi_reschedule(); sched/mod.rs:85 uses crate::irq",
+    "kernel/src/percpu.rs:13 and :35 embed crate::sched::CpuSched",
+    "CLAUDE.md, Kernel architecture: 'Small monolithic kernel'; 'Kernel threads and user threads share one `Thread` type.'",
+    "CLAUDE.md, Conventions: 'Modules small and named after what they own.' I saw no written module layering rule in the sections and searches I checked.",
+    "kernel/src/drivers/lfb.rs:479 is the only Display::new call there, inside mod tests (line 343)"
+   ]
+  },
+  {
+   "repo": "salsa",
+   "story": "An incremental engine inside one crate. Ingredients, the per-thread query stack, the runtime and the memo table are one machine split into files. Most flagged links are a child module using its parent's type. A few shared types live in the module that happens to produce them.",
+   "verdict": "mostly fine, some debt",
+   "cheapestFix": "Move VerifyResult (in function/maybe_changed_after.rs) next to the Ingredient trait in ingredient.rs, so input, interned and tracked_struct stop importing the function module. Doing the same for SyncGuard and SyncOwner would free runtime from function. This removes a visible group of loops, not the majority.",
+   "links": [
+    {
+     "n": 1,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "ZalsaLocal owns the QueryStack and lends it to a closure. active_query.rs in turn uses the edge and revision types from zalsa_local.rs."
+    },
+    {
+     "n": 2,
+     "real": true,
+     "cause": "lower layer knows a higher one",
+     "harm": "minor",
+     "why": "Runtime's lock transfer takes SyncGuard, an alias for a mutex guard over function/sync's table of SyncState. The deadlock logic cannot change or be tested apart from that table's type."
+    },
+    {
+     "n": 3,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "Each active query frame holds the IdentityMap of tracked structs it created."
+    },
+    {
+     "n": 4,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "Runtime calls into its private child dependency_graph, which takes WaitResult back from runtime.rs. This is a parent and child module."
+    },
+    {
+     "n": 5,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "Same parent and child pair: block_on delegates to DependencyGraph."
+    },
+    {
+     "n": 6,
+     "real": true,
+     "cause": "big central type used by its own parts",
+     "harm": "none",
+     "why": "Memo<C> is generic over the Configuration trait declared in the parent function.rs, which also manages memos."
+    },
+    {
+     "n": 7,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "table/memo/storage.rs is the private storage half of the memo table and imports its entry types from the parent."
+    },
+    {
+     "n": 8,
+     "real": true,
+     "cause": "big central type used by its own parts",
+     "harm": "none",
+     "why": "fetch.rs is one impl block of IngredientImpl and calls its helper in function.rs."
+    },
+    {
+     "n": 9,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "Interned ingredients must return VerifyResult to satisfy the Ingredient trait, yet the type is defined inside the function ingredient's validation code."
+    },
+    {
+     "n": 10,
+     "real": true,
+     "cause": "other",
+     "harm": "none",
+     "why": "Runtime owns the Table as a field. The direction is natural; the circle arises from other parts of table reaching back through memo and zalsa types."
+    },
+    {
+     "n": 11,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "specify_context reads the top ActiveQuery on the stack that ZalsaLocal owns."
+    },
+    {
+     "n": 12,
+     "real": true,
+     "cause": "convenience shortcut",
+     "harm": "none",
+     "why": "DatabaseKeyIndex is a plain id pair. It joins the cycle because key.rs also carries methods and Debug code that look up ingredients through zalsa and the attached database."
+    },
+    {
+     "n": 13,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "Same as link 9 for tracked structs: a trait-wide result type lives under function/."
+    },
+    {
+     "n": 14,
+     "real": true,
+     "cause": "big central type used by its own parts",
+     "harm": "none",
+     "why": "specify.rs extends IngredientImpl and needs the parent's Configuration trait."
+    },
+    {
+     "n": 15,
+     "real": true,
+     "cause": "big central type used by its own parts",
+     "harm": "none",
+     "why": "fetch.rs is a child of function and is bound by Configuration."
+    },
+    {
+     "n": 16,
+     "real": true,
+     "cause": "lower layer knows a higher one",
+     "harm": "minor",
+     "why": "The memo table returns ErasedMemo, a type owned by function/memo.rs, which itself builds on the table. Table storage cannot be separated or tested without the function module."
+    }
+   ],
+   "evidence": [
+    "ingredient.rs:5 imports crate::function::{FunctionIngredientRef, VerifyResult}; ingredient.rs:42 returns VerifyResult from the trait",
+    "function.rs re-exports VerifyResult, ErasedMemo, SyncGuard and SyncOwner for use outside the module",
+    "function/sync.rs:17: pub(crate) type SyncGuard<'me> = MutexGuard<'me, HashTable<SyncState>>",
+    "runtime.rs:5 use crate::function::{SyncGuard, SyncOwner}; runtime/dependency_graph.rs:6 does the same",
+    "table/memo.rs:7 use crate::function::ErasedMemo",
+    "key.rs:3-5 imports attach, function::VerifyResult and zalsa",
+    "I saw no author comment about module cycles in the searches run; Rust allows them freely within one crate"
+   ]
+  },
+  {
+   "repo": "trio",
+   "story": "The run loop in _core/_run.py (3139 lines) owns Task and Runner. Helpers split out beside it (parking lot, traps, I/O managers, generated public functions) name those types, mostly only in annotations, while _run imports the helpers. The authors know and order imports deliberately.",
+   "verdict": "mostly fine, some debt",
+   "cheapestFix": "Nothing is needed for 11 of the 16: they are annotation-only and have no runtime import of the target, so the tool could ignore or mark TYPE_CHECKING imports. In code, moving Task into its own _core/_task.py would redirect the most used target, though Task would still name Runner and Nursery in types.",
+   "links": [
+    {
+     "n": 1,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "Shared wake_all helper annotates its argument with the Windows AFDWaiters. The import is under TYPE_CHECKING only."
+    },
+    {
+     "n": 2,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "Generated wrapper for a Runner method annotates its TrioToken return type, imported under TYPE_CHECKING."
+    },
+    {
+     "n": 3,
+     "real": true,
+     "cause": "big central type used by its own parts",
+     "harm": "none",
+     "why": "ParkingLot parks Tasks. Task is imported for annotations only; runtime calls go through the _core namespace."
+    },
+    {
+     "n": 4,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "A trap primitive split out of the run loop takes a Task. The annotation import is under TYPE_CHECKING, and _run imports the trap message classes."
+    },
+    {
+     "n": 5,
+     "real": true,
+     "cause": "big central type used by its own parts",
+     "harm": "none",
+     "why": "Breaker registry is keyed by Task; annotation only."
+    },
+    {
+     "n": 6,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "Same helper as link 1 for EpollWaiters; annotation only."
+    },
+    {
+     "n": 7,
+     "real": true,
+     "cause": "big central type used by its own parts",
+     "harm": "none",
+     "why": "ParkingLot's fields are typed by Task. The reverse edge is the odder one: the run loop breaks parking lots on task exit (_run.py:2023-2027)."
+    },
+    {
+     "n": 8,
+     "real": true,
+     "cause": "big central type used by its own parts",
+     "harm": "none",
+     "why": "unpark returns a list of Tasks; annotation only."
+    },
+    {
+     "n": 9,
+     "real": true,
+     "cause": "lower layer knows a higher one",
+     "harm": "minor",
+     "why": "EntryQueue's system task reads current_task().parent_nursery, while Runner creates and drives EntryQueue. The queue cannot be exercised without a running trio."
+    },
+    {
+     "n": 10,
+     "real": true,
+     "cause": "lower layer knows a higher one",
+     "harm": "minor",
+     "why": "The same line calls current_task through the _core namespace at run time, which avoids an import of _run but not the dependency."
+    },
+    {
+     "n": 11,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "minor",
+     "why": "The kqueue manager does isinstance checks on _core.Task at run time, imports _public from _run, and is imported by the bottom of _run. Import order matters for anyone rearranging these files."
+    },
+    {
+     "n": 12,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "Autogenerated public wrapper imports Task from _run, and _run star-imports the wrappers at its last line."
+    },
+    {
+     "n": 13,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "A tiny thread-local holder declares runner and task types, imported under TYPE_CHECKING."
+    },
+    {
+     "n": 14,
+     "real": true,
+     "cause": "big central type used by its own parts",
+     "harm": "none",
+     "why": "Module-level dict annotated with Task keys; annotation only."
+    },
+    {
+     "n": 15,
+     "real": true,
+     "cause": "big central type used by its own parts",
+     "harm": "none",
+     "why": "The async generator hooks are a part of Runner split into a file and take it as a parameter. The module also reads _run.GLOBAL_RUN_CONTEXT."
+    },
+    {
+     "n": 16,
+     "real": true,
+     "cause": "callback or interface",
+     "harm": "none",
+     "why": "The Instrument interface names Task in its hooks, and the run loop calls those hooks. The import is deliberately type-only."
+    }
+   ],
+   "evidence": [
+    "_core/__init__.py:64: '# Has to come after _run to resolve a circular import'",
+    "_abc.py:14: '# both of these introduce circular imports if outside a TYPE_CHECKING guard'",
+    "__init__.py:21: '# must be imported early to avoid circular import'",
+    "_core/_traps.py:33, 38, 44: 'Not exported in the trio._core namespace, but imported directly by _run.'",
+    "_core/_run.py:3099-3139 imports the I/O managers and generated modules at the bottom of the file",
+    "_core/_run.py:2023-2027 breaks parking lots associated with the exiting task",
+    "_core/_parking_lot.py:85-88, _core/_run_context.py:6-7 and _core/_io_common.py:10-12 import these types under TYPE_CHECKING only",
+    "_tools/gen_exports.py:318-339 generates the wrapper modules from _run.py and the I/O managers"
+   ]
+  },
+  {
+   "repo": "barrierkit",
+   "links": [
+    {
+     "n": 1,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "Tool group style defaults read WindowToolbarStyle, an enum declared in the 3756-line titlebar.rs, and titlebar uses styles. Moving the enum down would free it, though the style also reads titlebar and compact state."
+    },
+    {
+     "n": 2,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "ns_color is a small colour converter in platform/macos/mod.rs, the parent that also declares blur. Normal Rust parent and child sharing."
+    },
+    {
+     "n": 3,
+     "real": true,
+     "cause": "other",
+     "harm": "none",
+     "why": "FontPicker is a button and takes a ButtonStyle. That is the right direction. It counts as a loop only through long indirect paths back from button styling."
+    },
+    {
+     "n": 4,
+     "real": true,
+     "cause": "lower layer knows a higher one",
+     "harm": "minor",
+     "why": "Focus-ring logic (layer 1) asks views/feedback (layer 2) whether a sheet is open, so every control that draws focus pulls in the sheet and alert module. The authors list this exception."
+    },
+    {
+     "n": 5,
+     "real": true,
+     "cause": "test or example code",
+     "harm": "none",
+     "why": "A cfg(test) accessibility test in scroll.rs builds a CollectionView. Not shipped code."
+    },
+    {
+     "n": 6,
+     "real": true,
+     "cause": "big central type used by its own parts",
+     "harm": "none",
+     "why": "scroll/position.rs is a child module adding methods to ScrollController, which scroll.rs declares. Splitting one type's impl across files."
+    },
+    {
+     "n": 7,
+     "real": true,
+     "cause": "convenience shortcut",
+     "harm": "minor",
+     "why": "menu offers pop_up_centered by calling buttons::open_menu_under, while buttons is built on menu. The helper could live in menu."
+    },
+    {
+     "n": 8,
+     "real": true,
+     "cause": "convenience shortcut",
+     "harm": "minor",
+     "why": "The .alert() modifier calls Alert from views. modifiers.rs also holds SafeAreaInsets, which lower modules use, so it is both a facade and a home for basic types."
+    },
+    {
+     "n": 9,
+     "real": true,
+     "cause": "other",
+     "harm": "minor",
+     "why": "The menu's palette search row embeds SearchField, while text controls sit on the same menu and popover machinery. The two cannot be taken apart."
+    },
+    {
+     "n": 10,
+     "real": true,
+     "cause": "test or example code",
+     "harm": "none",
+     "why": "A test in patterns/settings.rs builds a form Section. The loop exists because views/form uses patterns::settings::PageLink."
+    },
+    {
+     "n": 11,
+     "real": true,
+     "cause": "lower layer knows a higher one",
+     "harm": "minor",
+     "why": "Same place as link 4: the OpenSheets context type lives in views/feedback.rs but is read by interaction, compact, titlebar, traffic and the platform code."
+    },
+    {
+     "n": 12,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "The general popover opener used by menus lives in popup_button.rs, a control built on menu. Changing menu opening means editing a button's file."
+    },
+    {
+     "n": 13,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "ShapeStyle is declared in styles.rs, the parent that declares and re-exports each style submodule."
+    },
+    {
+     "n": 14,
+     "real": true,
+     "cause": "big central type used by its own parts",
+     "harm": "none",
+     "why": "desktop.rs and popup.rs are both impl Runtime blocks. close_surface closes its popups."
+    },
+    {
+     "n": 15,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "minor",
+     "why": "platform/backdrop uses the tiny leaf element helper from glass.rs, a higher module that itself declares platform backdrops."
+    },
+    {
+     "n": 16,
+     "real": true,
+     "cause": "lower layer knows a higher one",
+     "harm": "minor",
+     "why": "main_menu lists app's UNDO/REDO actions, and app/undo uses main_menu::use_menu_enabled. The authors declare app cross-cutting, so this is allowed by design."
+    }
+   ],
+   "story": "One large crate with documented layers. Rust allows module cycles, so small shared items stayed where first written (titlebar, popup_button, views/feedback). Some loops are ordinary parent-child splits or tests; others are upward shortcuts the authors list as exceptions to their own layer rule.",
+   "verdict": "mostly fine, some debt",
+   "cheapestFix": "Move a few small shared items down: OpenSheets to environment.rs, WindowToolbarStyle to compact.rs or styles, open_popover_menu(_closing) into menu, SafeAreaInsets to layout, PageLink into views. These are moves plus import edits. How many of the loops they remove was not measured.",
+   "evidence": [
+    "docs/barrierkit/03-layers.md:60 'A layer uses only the layers below it. Exceptions in the code: buttons, compact, elements, interaction, modifiers, sidebar, text_editor, titlebar and traffic use parts of views ... views::form uses patterns::settings::PageLink'",
+    "docs/barrierkit/03-layers.md:66 'app is cross-cutting: every layer may use it'",
+    "docs/barrierkit/03-layers.md:68 'platform runs every window, so it calls into what it hosts'",
+    "docs/decisions.md:50 ADR 0047: 'bk is one crate in four layers ... A layer uses only the layers below it'",
+    "crates/bk/src/interaction.rs:115 calls crate::views::feedback::OpenSheets::any()",
+    "crates/bk/src/views/form.rs:20 use crate::patterns::settings::PageLink",
+    "crates/bk/src/modifiers.rs:320 pub struct SafeAreaInsets",
+    "crates/bk/src/scroll.rs:1000 #[cfg(test)] mod accessibility_actions",
+    "crates/bk/src/scroll/position.rs:119 impl ScrollController (also scroll.rs:104)"
+   ]
+  },
+  {
+   "repo": "Go text/template",
+   "links": [
+    {
+     "n": 1,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "index uses indirect, a small reflect helper kept in exec.go; exec.go in turn calls funcs.go. Same package."
+    },
+    {
+     "n": 2,
+     "real": true,
+     "cause": "big central type used by its own parts",
+     "harm": "none",
+     "why": "findFunction reads the template's shared function table and lock in common, declared in template.go."
+    },
+    {
+     "n": 3,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "length uses indirect from exec.go."
+    },
+    {
+     "n": 4,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "The truth builtin must agree with how if and with judge truth, so it uses exec.go's isTrue."
+    },
+    {
+     "n": 5,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "Escaper argument formatting reuses the executor's printableValue so printing behaves the same."
+    },
+    {
+     "n": 6,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "eq uses indirectInterface, a small helper in exec.go."
+    },
+    {
+     "n": 7,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "index uses indirectInterface from exec.go."
+    },
+    {
+     "n": 8,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "slice uses indirect from exec.go."
+    },
+    {
+     "n": 9,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "lt uses indirectInterface from exec.go."
+    },
+    {
+     "n": 10,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "call uses indirectInterface from exec.go."
+    },
+    {
+     "n": 11,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "goodFunc compares against errorType, a reflect type variable declared in exec.go."
+    },
+    {
+     "n": 12,
+     "real": true,
+     "cause": "big central type used by its own parts",
+     "harm": "none",
+     "why": "common holds an option struct declared in option.go, which defines the Option method on Template."
+    },
+    {
+     "n": 13,
+     "real": true,
+     "cause": "big central type used by its own parts",
+     "harm": "none",
+     "why": "findFunction takes a *Template; template.go also uses funcs.go to register functions."
+    },
+    {
+     "n": 14,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "slice uses indirectInterface from exec.go."
+    },
+    {
+     "n": 15,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "prepareArg uses canBeNil from exec.go."
+    },
+    {
+     "n": 16,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "truth uses indirectInterface from exec.go."
+    }
+   ],
+   "story": "One Go package split by topic. The builtin functions and the executor call each other, and a few reflect helpers happen to sit in exec.go. Go compiles the package as one unit, so file loops affect neither build nor reuse.",
+   "verdict": "deliberate and fine",
+   "cheapestFix": "Optional tidiness: move indirect, indirectInterface, isTrue, canBeNil, printableValue and errorType into a new value.go. That covers 13 of the 16 sampled links; the other 3 concern Template and can stay.",
+   "evidence": [
+    "funcs.go:39-63 builtins() lists the functions; funcs.go:131 findFunction takes *Template",
+    "exec.go:672 calls findFunction, exec.go:790 goodFunc, exec.go:807 truth, exec.go:870 safeCall",
+    "exec.go:1076 indirect, exec.go:1089 indirectInterface, exec.go:764 errorType",
+    "template.go:181-182 calls addValueFuncs and addFuncs from funcs.go",
+    "funcs.go:36-38 the comment explains why builtins is a function (linker dead code, initialization); no comment about file layering was found by searching for cycle or depend"
+   ]
+  },
+  {
+   "repo": "Go database/sql",
+   "links": [
+    {
+     "n": 1,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "NullInt64.Scan uses the package's one conversion routine. The loop comes from convert.go using types declared in sql.go."
+    },
+    {
+     "n": 2,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "NullString.Scan calls convertAssign."
+    },
+    {
+     "n": 3,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "queryDC converts caller arguments to driver values through convert.go."
+    },
+    {
+     "n": 4,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "resultFromStatement converts arguments; the converter takes sql.go's driverStmt."
+    },
+    {
+     "n": 5,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "NullFloat64.Scan calls convertAssign."
+    },
+    {
+     "n": 6,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "NullTime.Scan calls convertAssign."
+    },
+    {
+     "n": 7,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "rowsiFromStatement converts arguments through convert.go."
+    },
+    {
+     "n": 8,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "execDC converts arguments through convert.go."
+    },
+    {
+     "n": 9,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "NullInt16.Scan calls convertAssign."
+    },
+    {
+     "n": 10,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "Null[T].Value uses callValuerValue, the nil-pointer-safe Valuer call."
+    },
+    {
+     "n": 11,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "NullBool.Scan calls convertAssign."
+    },
+    {
+     "n": 12,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "The context adapter reads the public TxOptions type declared in sql.go, while sql.go calls the adapter."
+    },
+    {
+     "n": 13,
+     "real": true,
+     "cause": "shared basics kept in a high-level file",
+     "harm": "none",
+     "why": "LevelDefault is a public constant in sql.go."
+    },
+    {
+     "n": 14,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "minor",
+     "why": "Scanning calls convertAssignRows, which also builds and rewires Rows internals for cursor values. Changing Rows fields or cancel handling means editing convert.go."
+    },
+    {
+     "n": 15,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "NullByte.Scan calls convertAssign."
+    },
+    {
+     "n": 16,
+     "real": true,
+     "cause": "one idea in several files",
+     "harm": "none",
+     "why": "NullInt32.Scan calls convertAssign."
+    }
+   ],
+   "story": "One package with a large sql.go and helper files for conversion and context handling. The helpers work on types sql.go declares, and sql.go calls them. Go compiles it as one unit. The only real knot is cursor scanning, where conversion writes Rows internals.",
+   "verdict": "deliberate and fine",
+   "cheapestFix": "Optional: move the Null* types into null.go, which sql.go does not appear to need (not fully checked). That covers 9 of the 16 sampled links. The argument and row conversion loops would remain and are not worth breaking.",
+   "evidence": [
+    "convert.go:5 '// Type conversions for Scan.'",
+    "convert.go:111 driverArgsConnLocked takes *driverStmt, declared at sql.go:716",
+    "convert.go:247 convertAssignRows takes *Rows, declared at sql.go:2934",
+    "convert.go:380 authors' comment: 'This is hazardous and not really correct' on overwriting a user's *Rows",
+    "convert.go:222 //go:linkname convertAssign: outside packages depend on it, signature must not change",
+    "sql.go:3618 withLock and sql.go:168 TxOptions live in sql.go"
+   ]
+  }
+ ],
+ "lit": "**Bottom line:** cycles are associated with more defects and change, mostly in Java, and part of the raw effect is size. The evidence is observational. It does not show that breaking a cycle improves anything, or that every cycle is debt.\n\n**Evidence**\n- Cycles are common: about 45% of Java applications large enough to have one had a cycle of 100+ classes, about 10% one of 1,000+. https://nzjohng.github.io/publications/theses/melton2016.pdf\n- Strongest defect result found (17 Java applications, controlling for lines of code and fan-in/out): classes in cycles had 58% more defects. Larger cycles, central positions and cycles crossing more modules were worse. https://www.insead.edu/sites/insead/files/assets/faculty-personal-site/manuel-sosa/documents/sosa_mihm_browning_MSOM2013.pdf\n- Size matters (31 Java systems): cyclic dependency significantly predicted change in 39.7% of tests without size control, but 12.2% (small files) to 29.1% (large) within size groups. This is how often the effect was significant, not how big it was. https://darius-sas.github.io/research/thesis/dissertation.pdf\n- Defects concentrate in and around cycles (abstract seen only in search results). https://www.sciencedirect.com/science/article/abs/pii/S0164121213001878\n- Cycles relate to change, but neither package position nor subtype knowledge separated harmful from harmless ones (search summary only). https://hal.archives-ouvertes.fr/hal-01203525\n- Most package cycles stay within one branch of the package tree; the authors suggest these may not be critical (search summary only). https://mro.massey.ac.nz/handle/10179/5465\n- A large cyclic \"core\" is the usual architecture across 1,286 releases; its size varies widely. This describes structure, not harm. https://dash.harvard.edu/bitstream/handle/1/10646422/baldwin%2cmaccormack%2crusnak_hidden-structure.pdf?sequence=3\n- One firm: higher architectural complexity (core-periphery measures) went with about 3x defect density and 50% lower productivity. https://dspace.mit.edu/handle/1721.1/79551\n\n**Language rules (facts, not proof of harm)**\n- Go forbids direct or indirect package import cycles. https://go.dev/ref/spec\n- Cargo disallows dependency cycles, except through dev-dependencies. https://doc.rust-lang.org/cargo/reference/resolver.html\n- Hardware tools allow recursive instantiation when elaboration can finish (https://docs.amd.com/r/en-US/ug901-vivado-synthesis/Recursive-Component-Instantiation); a guarded self-instance example: https://sources.debian.org/src/verilator/5.032-1/test_regress/t/t_recursive_module_bug.v\n\n**Opinion**\n- Martin's Acyclic Dependencies Principle: no cycles between packages or components. https://en.wikipedia.org/wiki/Acyclic_dependencies_principle\n- Commenters note Rust permits cycles between modules in a crate and debate restricting them. https://news.ycombinator.com/item?id=44929804\n- I found no prominent, citable authority arguing that cycles inside one compilation unit don't matter.\n\n**My inference, for the table**\n- Cycles within a crate, or among files of one Go package, are weaker warning signs than cycles across architectural boundaries.\n- Judge by cycle size, how many modules it spans, which files are central, and whether those files change or break often.\n- Mutually recursive types or parent/child links can be reasonable. A large cycle spanning unrelated subsystems is a better debt candidate.\n- Hardware's lack of these cycles may reflect that a module hierarchy must elaborate to a finite tree. It says nothing about signal feedback, and does not show that software cycles are bad.\n\n**Limits**\n- I found no study of this in Rust, and did not search thoroughly for Go, Python or TypeScript.\n- I could not open Lakos's book (levelization), so I make no claim from it.\n- I could not read full Oyetoyan papers (publisher or bot blocks) or the MacCormack and Sturtevant 2016 journal article.\n",
+ "check": "**Checked:** 35 links across all nine repos, both ends opened (bevy 6, moody 4, rustls 3, vibeos 5, salsa 3, trio 4, barrierkit 4, text/template 3, database/sql 3). Nothing was run.\n\n**Agreement:** real 35/35 (including bevy #7 as false: `self.len()` on `&EntityHashSet`, world/entity_fetch.rs, `fetch_ref` at :393). Cause 33/35. Harm 31/35. I found no \"none\" link that should be harmful.\n\n**Corrections** (paths are under /home/me/.cache/lexis/site/src/):\n- moody #5, harm real -> minor. moody-alpha/crates/moody-ui/src/automation.rs:567 `delete_auto_points` is itself an `impl App` method (:64), calling `track_rows`, another App method (takes.rs:215). This is one type split across files, which salsa #8 and others rate \"none\". \"Cannot be tested without App\" is equally true of the caller.\n- vibeOS #2, harm real -> minor. The link holds (vibeos/kernel/src/sched/thread.rs:59, sched/mod.rs:641), but it has the same shape as rustls #4 (CommonState holds `quic::Quic`), rated minor. No build or behaviour harm was shown.\n- trio #9, harm minor -> none. trio/src/trio/_core/_entry_queue.py (`run_cb`, :58) is a run-loop part calling into the run loop, like `_asyncgens.install_hooks` (#15), rated none.\n- rustls #8, cause \"lower layer knows higher\" -> other, harm minor -> none. msgs/persist.rs:388 `encode` calling `CertificateChain` encode (msgs/handshake.rs:1697) points the normal way. The upward imports are persist.rs:7 and :19, which are different links. #9 and #10 look like the same mislabel (not rechecked).\n- rustls #11, cause \"shared basics in a high-level file\" -> lower layer knows higher. `put_u64` is already in a low file (msgs/codec.rs:196). The loop comes from codec.rs:5 -> error.rs:12 -> msgs::handshake.\n- vibeOS #5 note: the tests in vibeos/kernel/src/drivers/lfb.rs:342 are behind `cfg(feature = \"selftest\")`, not `cfg(test)`. A tool that only skips `cfg(test)` would keep this link.\n- database/sql fix: convert.go only mentions `Null*` in a comment (:65), and I saw no non-method, non-comment use in sql.go. This supports the `null.go` claim.\n- Confirmed: moody's gestures/ has no `crate::` reference besides mod.rs:26, so the proposed move is sound.\n\n**Verdicts:** I would change one. moody-alpha, \"mostly debt\" -> \"mostly fine, some debt\". Its sample is mostly constants kept in higher files. The same cause is rated \"none\" in text/template and mostly \"minor\" or \"none\" elsewhere, and all of it sits inside one crate. Its only \"real\" harm (#5) does not hold. The `impl App` inside gestures/mod.rs:374 is real debt and cheap to fix, comparable to rustls or barrierkit. The other eight verdicts are fair. The one bias I saw is that moody was judged more harshly than the admired projects for the same pattern. barrierkit was treated even-handedly.\n\n**Harmful vs harmless (under 80 words):**\nNo sampled link showed demonstrated harm. Harmless: parent and child, one type split across files, tests, inside one compile unit. Worth fixing: a lower part (scheduler, gesture table, error type, message codec) names a higher one, so you cannot test, reuse or change it alone, and a small move or interface would cut it. The loop itself is not the test."
+}

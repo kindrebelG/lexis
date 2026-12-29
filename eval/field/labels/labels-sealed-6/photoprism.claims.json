@@ -1,0 +1,566 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "internal/auth/ and internal/entity/",
+  "says": "use each other: 21 links from internal/entity/ to internal/auth/, at least 17 back",
+  "exhibits": [
+   {
+    "line": 62,
+    "path": "internal/auth/oauth/code.go",
+    "text": "uses `AuthCode`, `DeleteExpiredAuthCodes`, `FindAuthCode` of internal/entity/auth_code.go, as do 2 other files of internal/auth/"
+   },
+   {
+    "line": 71,
+    "path": "internal/auth/oauth/grant.go",
+    "text": "uses `NewSession`, `Session` of internal/entity/auth_session.go, as do 2 other files of internal/auth/"
+   },
+   {
+    "line": 13,
+    "path": "internal/auth/session/session_delete.go",
+    "text": "uses `FindSession` of internal/entity/auth_session_cache.go, as does 1 other file of internal/auth/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "internal/auth/ and internal/config/",
+  "says": "use each other: 16 links from internal/config/ to internal/auth/, at least 7 back",
+  "exhibits": [
+   {
+    "line": 53,
+    "path": "internal/auth/jwt/manager.go",
+    "text": "uses `Config` of internal/config/config.go, as do 4 other files of internal/auth/"
+   },
+   {
+    "line": 14,
+    "path": "internal/auth/oidc/register.go",
+    "text": "uses `ClientType` of internal/config/client_config.go"
+   },
+   {
+    "line": 10,
+    "path": "internal/auth/oidc/register.go",
+    "text": "uses `Register` of internal/config/extensions.go"
+   }
+  ],
+  "action": "internal/auth/ takes only `ClientType`, `Config`, `Register`, `Values` from internal/config/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "internal/config/ and internal/service/",
+  "says": "use each other: 8 links from internal/config/ to internal/service/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 49,
+    "path": "internal/service/cluster/node/bootstrap.go",
+    "text": "uses `Config` of internal/config/config.go, as do 3 other files of internal/service/"
+   },
+   {
+    "line": 565,
+    "path": "internal/service/cluster/node/bootstrap.go",
+    "text": "uses `ValidateClusterDatabaseUpdate` of internal/config/config_cluster.go"
+   },
+   {
+    "line": 43,
+    "path": "internal/service/cluster/node/bootstrap.go",
+    "text": "uses `Register` of internal/config/extensions.go"
+   }
+  ],
+  "action": "internal/service/ takes only `Config`, `Register`, `ValidateClusterDatabaseUpdate` from internal/config/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 3,
+  "kind": "entangled",
+  "subject": "frontend/src/app/ and frontend/src/common/",
+  "says": "use each other: 6 links from frontend/src/common/ to frontend/src/app/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "frontend/src/app/session.js",
+    "text": "uses `Config` of frontend/src/common/config.js"
+   },
+   {
+    "line": 47,
+    "path": "frontend/src/app/routes.js",
+    "text": "uses `$gettext`, `$pgettext` of frontend/src/common/gettext.js"
+   },
+   {
+    "line": 2,
+    "path": "frontend/src/app/session.js",
+    "text": "uses `Session` of frontend/src/common/session.js"
+   }
+  ],
+  "action": "frontend/src/app/ takes only `$gettext`, `$pgettext`, `Config`, `Session`, `getAppStorage` from frontend/src/common/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 4,
+  "kind": "entangled",
+  "subject": "frontend/src/common/ and frontend/src/options/",
+  "says": "use each other: 6 links from frontend/src/common/ to frontend/src/options/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "frontend/src/options/auth.js",
+    "text": "uses `$gettext` of frontend/src/common/gettext.js, as do 2 other files of frontend/src/options/"
+   },
+   {
+    "line": 362,
+    "path": "frontend/src/options/options.js",
+    "text": "uses `Animated`, `Audio`, `Document` and 5 more of frontend/src/common/media.js"
+   }
+  ],
+  "action": "Consider frontend/src/common/gettext.js for frontend/src/options/: 1 link from frontend/src/options/ to frontend/src/common/ would be left. Tried on the links only."
+ },
+ {
+  "id": 5,
+  "kind": "entangled",
+  "subject": "internal/entity/ and internal/service/",
+  "says": "use each other: 7 links from internal/entity/ to internal/service/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 33,
+    "path": "internal/service/cluster/registry/client.go",
+    "text": "uses `Client`, `FindClientByNodeUUID`, `FindClientByUID` and 2 more of internal/entity/auth_client.go"
+   },
+   {
+    "line": 99,
+    "path": "internal/service/cluster/registry/client.go",
+    "text": "uses `ClientData`, `ClientDatabase` of internal/entity/auth_client_data.go"
+   },
+   {
+    "line": 20,
+    "path": "internal/service/cluster/registry/response.go",
+    "text": "uses `Session` of internal/entity/auth_session.go"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 6,
+  "kind": "entangled",
+  "subject": "pkg/clean/ and pkg/txt/",
+  "says": "use each other: 13 links from pkg/clean/ to pkg/txt/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "pkg/txt/report/display.go",
+    "text": "uses `Display` of pkg/clean/display.go, as does 1 other file of pkg/txt/"
+   },
+   {
+    "line": 89,
+    "path": "pkg/txt/report/json.go",
+    "text": "uses `JSONEscape` of pkg/clean/json_escape.go"
+   },
+   {
+    "line": 32,
+    "path": "pkg/txt/report/render.go",
+    "text": "uses `Log` of pkg/clean/log.go"
+   }
+  ],
+  "action": "pkg/txt/ takes only `Display`, `JSONEscape`, `Log` from pkg/clean/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "internal/ai/",
+  "says": "is used by internal/api/ (19 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 72,
+    "path": "internal/ai/vision/api_request.go",
+    "text": "uses `Register`, `Unregister` of internal/api/download/register.go"
+   }
+  ],
+  "action": "Hand these to internal/ai/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "internal/config/",
+  "says": "is used by internal/api/ (15 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 515,
+    "path": "internal/config/config.go",
+    "text": "uses `AllowedPaths` of internal/api/download/paths.go"
+   }
+  ],
+  "action": "Move internal/api/download/paths.go out of internal/api/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "internal/config/",
+  "says": "is used by internal/photoprism/ (13 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 31,
+    "path": "internal/config/customize/import.go",
+    "text": "uses `RootPath` of internal/photoprism/filename.go"
+   }
+  ],
+  "action": "Hand these to internal/config/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 10,
+  "kind": "against-the-grain",
+  "subject": "internal/ai/",
+  "says": "is used by internal/entity/ (37 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 326,
+    "path": "internal/ai/vision/label_normalizer.go",
+    "text": "uses `Db` of internal/entity/db.go"
+   },
+   {
+    "line": 341,
+    "path": "internal/ai/vision/label_normalizer.go",
+    "text": "uses `FindLabel` of internal/entity/label_cache.go"
+   },
+   {
+    "line": 24,
+    "path": "internal/ai/vision/labels_prepared.go",
+    "text": "uses `Src` of internal/entity/src.go"
+   }
+  ],
+  "action": "Hand these to internal/ai/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 11,
+  "kind": "against-the-grain",
+  "subject": "internal/entity/",
+  "says": "is used by internal/config/ (11 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 109,
+    "path": "internal/entity/auth_user_settings.go",
+    "text": "uses `Settings` of internal/config/customize/settings.go"
+   }
+  ],
+  "action": "Hand these to internal/entity/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 12,
+  "kind": "against-the-grain",
+  "subject": "frontend/src/common/",
+  "says": "is used by frontend/src/model/ (50 links), but reaches back into it in at least 5 places",
+  "exhibits": [
+   {
+    "line": 30,
+    "path": "frontend/src/common/config.js",
+    "text": "uses `Photo` of frontend/src/model/photo.js"
+   },
+   {
+    "line": 38,
+    "path": "frontend/src/common/session.js",
+    "text": "uses `User` of frontend/src/model/user.js"
+   },
+   {
+    "line": 7,
+    "path": "frontend/src/common/typeahead-cache.js",
+    "text": "uses `Album` of frontend/src/model/album.js"
+   },
+   {
+    "line": 8,
+    "path": "frontend/src/common/typeahead-cache.js",
+    "text": "uses `Label` of frontend/src/model/label.js"
+   },
+   {
+    "line": 9,
+    "path": "frontend/src/common/typeahead-cache.js",
+    "text": "uses `Subject` of frontend/src/model/subject.js"
+   }
+  ],
+  "action": "Hand these to frontend/src/common/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 13,
+  "kind": "against-the-grain",
+  "subject": "internal/thumb/",
+  "says": "is used by internal/photoprism/ (8 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 103,
+    "path": "internal/thumb/avatar/user.go",
+    "text": "uses `MediaFile`, `NewMediaFile` of internal/photoprism/mediafile.go"
+   }
+  ],
+  "action": "Hand these to internal/thumb/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 14,
+  "kind": "against-the-grain",
+  "subject": "internal/thumb/",
+  "says": "is used by internal/config/ (7 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 93,
+    "path": "internal/thumb/avatar/user.go",
+    "text": "uses `Config` of internal/config/config.go"
+   }
+  ],
+  "action": "Hand these to internal/thumb/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 15,
+  "kind": "against-the-grain",
+  "subject": "internal/thumb/",
+  "says": "is used by internal/entity/ (7 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 32,
+    "path": "internal/thumb/avatar/user.go",
+    "text": "uses `User` of internal/entity/auth_user.go"
+   }
+  ],
+  "action": "Hand these to internal/thumb/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 16,
+  "kind": "against-the-grain",
+  "subject": "internal/api/",
+  "says": "is used by internal/server/ (92 links), but reaches back into it in at least 16 places",
+  "exhibits": [
+   {
+    "line": 29,
+    "path": "internal/api/api_auth_jwt.go",
+    "text": "uses `Auth` of internal/server/limiter/auth.go"
+   },
+   {
+    "line": 442,
+    "path": "internal/api/auth_tokens.go",
+    "text": "uses `Auth` of internal/server/limiter/auth.go"
+   },
+   {
+    "line": 69,
+    "path": "internal/api/cluster_nodes_register.go",
+    "text": "uses `AbortJSON` of internal/server/limiter/abort.go"
+   },
+   {
+    "line": 82,
+    "path": "internal/api/download.go",
+    "text": "uses `AbortJSON` of internal/server/limiter/abort.go"
+   },
+   {
+    "line": 63,
+    "path": "internal/api/download_policy.go",
+    "text": "uses `AbortRetryJSON` of internal/server/limiter/abort.go"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "11 more"
+   }
+  ],
+  "action": "Hand these to internal/api/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 17,
+  "kind": "written-twice",
+  "subject": "Subject",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 26,
+    "path": "internal/entity/subject.go",
+    "text": "`CreatedAt`, `DeletedAt`, `FileCount`, `PhotoCount`, `SubjAbout`, `SubjAlias` and 18 more"
+   },
+   {
+    "line": 6,
+    "path": "internal/entity/search/subjects_results.go",
+    "text": "has also `MarkerSrc`, `MarkerUID`, lacks `CreatedAt`, `DeletedAt`, `SubjAbout`, `SubjBio` and 3 more"
+   },
+   {
+    "line": 10,
+    "path": "internal/form/subject.go",
+    "text": "lacks `CreatedAt`, `DeletedAt`, `FileCount`, `PhotoCount` and 5 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 18,
+  "kind": "written-twice",
+  "subject": "UserDetails",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "internal/entity/auth_user_details.go",
+    "text": "`AvatarURL`, `BirthDay`, `BirthMonth`, `BirthYear`, `CellID`, `CreatedAt` and 30 more"
+   },
+   {
+    "line": 4,
+    "path": "internal/form/user_details.go",
+    "text": "lacks `AvatarURL`, `CellID`, `CreatedAt`, `IdURL` and 8 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 19,
+  "kind": "written-twice",
+  "subject": "Album",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "internal/entity/search/albums_results.go",
+    "text": "`AlbumCaption`, `AlbumCategory`, `AlbumCountry`, `AlbumDay`, `AlbumDescription`, `AlbumFavorite` and 25 more"
+   },
+   {
+    "line": 62,
+    "path": "internal/entity/album.go",
+    "text": "has also `CreatedBy`, `PhotoAlbums`, `Photos`, `PublishedAt`, lacks `LinkCount`, `PhotoCount`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 20,
+  "kind": "written-twice",
+  "subject": "Model",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 26,
+    "path": "internal/ai/nsfw/model.go",
+    "text": "`CPUFallback`, `Channels`, `DynamicAdvancedSession`, `ModelInfo`, `ModelName`, `Provider` and 23 more"
+   },
+   {
+    "line": 29,
+    "path": "internal/ai/classify/model.go",
+    "text": "has also `canonicalOrder`, `labelPath`, `labels`, lacks `Reduction`, `defaultThreshold`, `neutralClassIndex`, `reduction` and 1 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 21,
+  "kind": "written-twice",
+  "subject": "Label",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "internal/entity/search/labels_results.go",
+    "text": "`CreatedAt`, `CustomSlug`, `DeletedAt`, `ID`, `LabelDescription`, `LabelFavorite` and 12 more"
+   },
+   {
+    "line": 33,
+    "path": "internal/entity/label.go",
+    "text": "has also `Label`, `LabelCategories`, `New`, `PublishedAt`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 22,
+  "kind": "many-concerns",
+  "subject": "internal/api/cluster_nodes_register.go",
+  "says": "920 lines, used by at least 3 files: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 44,
+    "path": "internal/api/cluster_nodes_register.go",
+    "text": "business: `ClusterNodesRegister`, `gin`, `POST`, `Portal`, `limiter` and 41 more"
+   },
+   {
+    "line": 61,
+    "path": "internal/api/cluster_nodes_register.go",
+    "text": "storage: `CacheControl`, `CacheControlNoStore`, `RotateDatabase`, `Database`, `NodeDatabase` and 8 more"
+   },
+   {
+    "line": 78,
+    "path": "internal/api/cluster_nodes_register.go",
+    "text": "security: `acl`, `RegisterSecrets`, `Credentials`, `EnsureCredentials`, `RotateSecret` and 14 more"
+   },
+   {
+    "line": 47,
+    "path": "internal/api/cluster_nodes_register.go",
+    "text": "the network: `header`, `Header`, `ClientIP`, `clientIp`, `DNSLabel` and 28 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 23,
+  "kind": "many-concerns",
+  "subject": "internal/service/cluster/node/bootstrap.go",
+  "says": "816 lines, used by at least 2 files: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 50,
+    "path": "internal/service/cluster/node/bootstrap.go",
+    "text": "business: `role`, `Portal`, `RoleInstance`, `RoleService`, `PortalUrl` and 35 more"
+   },
+   {
+    "line": 220,
+    "path": "internal/service/cluster/node/bootstrap.go",
+    "text": "storage: `ShouldAutoRotateDatabase`, `wantRotateDatabase`, `RotateDatabase`, `persistRegistration`, `Database` and 11 more"
+   },
+   {
+    "line": 83,
+    "path": "internal/service/cluster/node/bootstrap.go",
+    "text": "security: `NodeClientSecret`, `resolveNodeOIDCClient`, `ClusterOIDC`, `OIDCClient`, `secret` and 17 more"
+   },
+   {
+    "line": 81,
+    "path": "internal/service/cluster/node/bootstrap.go",
+    "text": "the network: `PortalUrl`, `portalURL`, `url`, `Host`, `RedactedOptionUrl` and 28 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 24,
+  "kind": "many-concerns",
+  "subject": "frontend/src/common/session.js",
+  "says": "968 lines, used by at least 1 file: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 42,
+    "path": "frontend/src/common/session.js",
+    "text": "business: `PublicSessionID`, `Session`, `sessionStorage`, `userJson`, `user` and 26 more"
+   },
+   {
+    "line": 60,
+    "path": "frontend/src/common/session.js",
+    "text": "storage: `resolveStorageNamespace`, `storageNamespace`, `storage`, `storageKey`, `localStorage` and 6 more"
+   },
+   {
+    "line": 44,
+    "path": "frontend/src/common/session.js",
+    "text": "security: `LoginPage`, `LoginRedirectKey`, `LogoutSignalKey`, `OidcAttemptKey`, `LoginRedirectAttemptKey` and 30 more"
+   },
+   {
+    "line": 41,
+    "path": "frontend/src/common/session.js",
+    "text": "the network: `RequestHeader`, `baseUri`, `uri`, `getEmail`, `Email` and 22 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 25,
+  "kind": "two-in-one",
+  "subject": "frontend/src/common/sort.js",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 123,
+    "path": "frontend/src/common/sort.js",
+    "text": "only frontend/src/component/sort/ uses `canonicalOrder`, `formatOrder`, `naturalSuffix`, `selectSort` and 4 more"
+   },
+   {
+    "line": 32,
+    "path": "frontend/src/common/sort.js",
+    "text": "only frontend/src/page/ uses `albumOptions`, `labelOptions`, `photoSortKeys`, `resolveSort` and 1 more"
+   }
+  ],
+  "action": "Give each place its part. 3 other names are used in several places and can stay."
+ }
+]

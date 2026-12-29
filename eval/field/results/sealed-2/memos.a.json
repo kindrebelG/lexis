@@ -1,0 +1,2296 @@
+{
+  "claims": [
+    {
+      "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest.",
+      "exhibits": [
+        {
+          "line": 38,
+          "path": "core/instancesetting/convert.go",
+          "text": "business: `InstanceSettingKey_TAGS`, `GetTagsSetting`, `InstanceSetting_TagsSetting`, `TagsSetting`, `InstanceSetting_TagsSetting_` and 33 more"
+        },
+        {
+          "line": 34,
+          "path": "core/instancesetting/convert.go",
+          "text": "storage: `InstanceSettingKey_STORAGE`, `GetStorageSetting`, `InstanceSetting_StorageSetting`, `StorageSetting`, `InstanceSetting_StorageSetting_` and 21 more"
+        },
+        {
+          "line": 100,
+          "path": "core/instancesetting/convert.go",
+          "text": "the network: `UploadBytes`, `Endpoint`, `InsecureSkipTlsVerify`, `Email`, `InstanceSetting_NotificationSetting_EmailSetting` and 11 more"
+        },
+        {
+          "line": 220,
+          "path": "core/instancesetting/convert.go",
+          "text": "the cloud: `InstanceSetting_StorageSetting_S3Config`, `Bucket`, `StorageS3Config`, `GetS3Config`, `s3Config` and 4 more"
+        }
+      ],
+      "kind": "many-concerns",
+      "says": "471 lines, used by at least 6 files: speaks of the business and of storage, the network, the cloud",
+      "subject": "core/instancesetting/convert.go",
+      "weight": 38.0
+    },
+    {
+      "action": "Let each of them name the few things it needs of `ROUTES`, and have web/src/router/ hand them in. Start with the one that needs least.",
+      "exhibits": [
+        {
+          "line": 4,
+          "path": "web/src/router/routes.ts",
+          "text": "`ROUTES` is taken by 6 of them"
+        },
+        {
+          "line": 49,
+          "path": "web/src/router/routes.ts",
+          "text": "`resolveCollectionRoute` is taken by 4 of them"
+        },
+        {
+          "line": 73,
+          "path": "web/src/router/routes.ts",
+          "text": "`collectionPathForLocation` is taken by 2 of them"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "web/src/layouts/ reaches at least `MAP` through `routes`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "web/src/contexts/ reaches at least `EXPLORE`, `HOME` through `routes`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "web/src/pages/ reaches at least `AUTH`, `AUTH_SIGNUP`, `EXPLORE`, `HOME` through `routes`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "web/src/utils/ reaches at least `ABOUT`, `AUTH`, `AUTH_CALLBACK`, `EXPLORE` through `routes`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "web/src/lib/ reaches at least `ARCHIVED`, `CALENDAR`, `EXPLORE`, `HOME`, `MAP` through `routes`"
+        }
+      ],
+      "kind": "hub",
+      "says": "goes both ways with 6 directories beside it: 36 links in, 17 out",
+      "subject": "web/src/router/",
+      "weight": 6.0
+    },
+    {
+      "action": "Hand these to web/src/hooks/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 5,
+          "path": "web/src/hooks/useAttachmentLibrary.ts",
+          "text": "uses `getAttachmentMetadata`, `isAudioAttachment`, `isImageAttachment` and 1 more of web/src/components/MemoMetadata/Attachment/attachmentHelpers.ts"
+        },
+        {
+          "line": 2,
+          "path": "web/src/hooks/useDateFilterNavigation.ts",
+          "text": "uses `useLocation` of web/src/components/MemoEditor/edit/hooks/useLocation.ts"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by web/src/components/ (119 links), but reaches back into it in at least 2 places",
+      "subject": "web/src/hooks/",
+      "weight": 59.5
+    },
+    {
+      "action": "Hand these to web/src/contexts/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 2,
+          "path": "web/src/contexts/AppSidebarContext.tsx",
+          "text": "uses `useLocation` of web/src/components/MemoEditor/edit/hooks/useLocation.ts"
+        },
+        {
+          "line": 3,
+          "path": "web/src/contexts/AppSidebarContext.tsx",
+          "text": "uses `MemoParentStatus` of web/src/components/MemoParentPlaceholder.tsx"
+        },
+        {
+          "line": 4,
+          "path": "web/src/contexts/GlobalMemoEditorContext.tsx",
+          "text": "uses `getSidebarRouteKind` of web/src/components/AppSidebar/routes.ts"
+        },
+        {
+          "line": 5,
+          "path": "web/src/contexts/GlobalMemoEditorContext.tsx",
+          "text": "uses `MemoEditor`, `preloadMemoEditing` of web/src/components/MemoEditor/MemoEditor.tsx"
+        },
+        {
+          "line": 6,
+          "path": "web/src/contexts/GlobalMemoEditorContext.tsx",
+          "text": "uses `stopHandledEscape` of web/src/components/MemoEditor/dialog.ts"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "5 more"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by web/src/components/ (68 links), but reaches back into it in at least 10 places",
+      "subject": "web/src/contexts/",
+      "weight": 6.800000190734863
+    },
+    {
+      "action": "Move web/src/components/MemoView/navigation.ts out of web/src/components/MemoView/: what is taken needs nothing else in there.",
+      "exhibits": [
+        {
+          "line": 4,
+          "path": "web/src/components/MemoMetadata/Relation/RelationRow.tsx",
+          "text": "uses `createMemoNavigationState` of web/src/components/MemoView/navigation.ts"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by web/src/components/MemoView/ (5 links), but reaches back into it in at least 1 place",
+      "subject": "web/src/components/MemoMetadata/",
+      "weight": 5.0
+    },
+    {
+      "action": "No small change settles this. Treat them as one module, or give what both need a place of its own.",
+      "exhibits": [
+        {
+          "line": 1,
+          "path": "web/src/hooks/useCurrentUser.ts",
+          "text": "uses `useAuth` of web/src/contexts/AuthContext.tsx, as do 6 other files of web/src/hooks/"
+        },
+        {
+          "line": 3,
+          "path": "web/src/hooks/useDateFilterNavigation.ts",
+          "text": "uses `replaceFiltersByFactor`, `stringifyFilters`, `useMemoFilterContext` of web/src/contexts/MemoFilterContext.tsx, as do 2 other files of web/src/hooks/"
+        },
+        {
+          "line": 4,
+          "path": "web/src/hooks/useFilteredMemoStats.ts",
+          "text": "uses `MemoTimeBasis`, `useView` of web/src/contexts/ViewContext.tsx, as do 2 other files of web/src/hooks/"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 14 links from web/src/contexts/ to web/src/hooks/, at least 14 back",
+      "subject": "web/src/contexts/ and web/src/hooks/",
+      "weight": 14.0
+    },
+    {
+      "action": "web/src/utils/ takes only `absolutifyLink`, `clearReadingCopy`, `getPendingFileUrl`, `parseMemoAst`, `visitWithSource` from web/src/lib/. Hand those in from outside, or give them a place below both.",
+      "exhibits": [
+        {
+          "line": 2,
+          "path": "web/src/utils/managed-attachment.ts",
+          "text": "uses `parseMemoAst`, `visitWithSource` of web/src/lib/memo-ast.ts, as do 2 other files of web/src/utils/"
+        },
+        {
+          "line": 1,
+          "path": "web/src/utils/sso.ts",
+          "text": "uses `absolutifyLink` of web/src/lib/browser.ts"
+        },
+        {
+          "line": 1,
+          "path": "web/src/utils/attachment.ts",
+          "text": "uses `getPendingFileUrl` of web/src/lib/offline/pending-files.ts"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 6 links from web/src/lib/ to web/src/utils/, at least 6 back",
+      "subject": "web/src/lib/ and web/src/utils/",
+      "weight": 6.0
+    },
+    {
+      "action": "Give each place its part: nothing would be left.",
+      "exhibits": [
+        {
+          "line": 147,
+          "path": "web/src/components/MemoEditor/edit/types/components.ts",
+          "text": "only web/src/components/MemoEditor/edit/Toolbar/ uses `AudienceMenuProps`, `EditorToolbarProps`, `InsertMenuProps`"
+        },
+        {
+          "line": 117,
+          "path": "web/src/components/MemoEditor/edit/types/components.ts",
+          "text": "only web/src/components/MemoEditor/edit/components/ uses `AudioRecorderPanelProps`, `EditorContentProps`, `EditorMetadataProps`, `FocusModeExitButtonProps`"
+        }
+      ],
+      "kind": "two-in-one",
+      "says": "holds 2 sets of names, each used by one place only and about something else",
+      "subject": "web/src/components/MemoEditor/edit/types/components.ts",
+      "weight": 7.0
+    },
+    {
+      "action": "Give each place its part. 2 other names are used in several places and can stay.",
+      "exhibits": [
+        {
+          "line": 75,
+          "path": "web/src/lib/offline/reading-copy.ts",
+          "text": "only web/src/components/Settings/ uses `canKeepReadingCopy`, `measureReadingCopy`, `subscribeReadingCopy`"
+        },
+        {
+          "line": 255,
+          "path": "web/src/lib/offline/reading-copy.ts",
+          "text": "only web/src/contexts/ uses `loadSnapshot`, `saveSnapshot`, `setReadingCopyUser`, `updateSnapshotTags`"
+        }
+      ],
+      "kind": "two-in-one",
+      "says": "holds 2 sets of names, each used by one place only and about something else",
+      "subject": "web/src/lib/offline/reading-copy.ts",
+      "weight": 7.0
+    },
+    {
+      "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home.",
+      "exhibits": [
+        {
+          "line": 10,
+          "path": "store/db/postgres/executor.go",
+          "text": "`dbExecutor`: the same names"
+        },
+        {
+          "line": 16,
+          "path": "store/db/postgres/user_delete.go",
+          "text": "`deleteUserTargetSet`: the same names"
+        },
+        {
+          "line": 188,
+          "path": "store/db/postgres/memo_attachment.go",
+          "text": "`memoUpdateExecer`: the same names"
+        }
+      ],
+      "kind": "written-twice",
+      "says": "declare 3 of the same concepts, each for itself; all have the same names inside",
+      "subject": "store/db/mysql/, store/db/postgres/, store/db/sqlite/",
+      "weight": 50.0
+    },
+    {
+      "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same.",
+      "exhibits": [
+        {
+          "line": 15,
+          "path": "store/db/postgres/user_identity.go",
+          "text": "`Context`, `QueryRowContext`, `Row`, `any`, `args`, `context` and 3 more"
+        },
+        {
+          "line": 15,
+          "path": "store/db/sqlite/user_identity.go",
+          "text": "the same names"
+        }
+      ],
+      "kind": "written-twice",
+      "says": "is written down in 2 places, with the same names inside",
+      "subject": "rowQuerier",
+      "weight": 9.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "div",
+        "click",
+        "map",
+        "icon",
+        "popup"
+      ],
+      "across": [],
+      "files": [
+        "web/src/App.tsx",
+        "web/src/auth-state.ts",
+        "web/src/components/AboutLandscape.tsx",
+        "web/src/components/ActivityCalendar/CalendarCell.tsx",
+        "web/src/components/ActivityCalendar/MonthCalendar.tsx",
+        "web/src/components/ActivityCalendar/cellStyles.ts",
+        "web/src/components/ActivityCalendar/index.ts",
+        "web/src/components/ActivityCalendar/monthDays.ts",
+        "web/src/components/ActivityCalendar/types.ts",
+        "web/src/components/ActivityCalendar/utils.ts",
+        "web/src/components/AppSidebar/AppSidebar.tsx",
+        "web/src/components/AppSidebar/CommonSidebarContent.tsx",
+        "web/src/components/AppSidebar/QuickFindDialog.tsx",
+        "web/src/components/AppSidebar/SidebarAccount.tsx",
+        "web/src/components/AppSidebar/SidebarResizeHandle.tsx",
+        "web/src/components/AppSidebar/SidebarRow.tsx",
+        "web/src/components/AppSidebar/SidebarSection.tsx",
+        "web/src/components/AppSidebar/SidebarSectionHeader.tsx",
+        "web/src/components/AppSidebar/SpaceSwitcher.tsx",
+        "web/src/components/AppSidebar/SyncStatus.tsx",
+        "web/src/components/AppSidebar/TagsSection.tsx",
+        "web/src/components/AppSidebar/ViewsSection.tsx",
+        "web/src/components/AppSidebar/index.ts",
+        "web/src/components/AppSidebar/routes.ts",
+        "web/src/components/AppSidebar/sidebar-layout.ts",
+        "web/src/components/AppSidebar/useSidebarWidth.ts",
+        "web/src/components/AttachmentLibrary/AttachmentFileRows.tsx",
+        "web/src/components/AttachmentLibrary/AttachmentLibraryEmptyState.tsx",
+        "web/src/components/AttachmentLibrary/AttachmentLibraryPrimitives.tsx",
+        "web/src/components/AttachmentLibrary/AttachmentLibraryStates.tsx",
+        "web/src/components/AttachmentLibrary/AttachmentLibraryToolbar.tsx",
+        "web/src/components/AttachmentLibrary/AttachmentMediaGrid.tsx",
+        "web/src/components/AttachmentLibrary/index.ts",
+        "web/src/components/AttachmentLibrary/useLibraryBlur.ts",
+        "web/src/components/AuthFooter.tsx",
+        "web/src/components/AuthNotice.tsx",
+        "web/src/components/AuthPageLayout.tsx",
+        "web/src/components/BlurToggle.tsx",
+        "web/src/components/CalendarView/CalendarDayCell.tsx",
+        "web/src/components/CalendarView/CalendarGrid.tsx",
+        "web/src/components/CalendarView/CalendarHeader.tsx",
+        "web/src/components/CalendarView/CalendarLink.tsx",
+        "web/src/components/CalendarView/CalendarView.tsx",
+        "web/src/components/CalendarView/CalendarYear.tsx",
+        "web/src/components/CalendarView/dayModel.ts",
+        "web/src/components/CalendarView/index.ts",
+        "web/src/components/CalendarView/paths.ts",
+        "web/src/components/CalendarView/useMonthMemos.ts",
+        "web/src/components/ChallengeWidget.tsx",
+        "web/src/components/ChangeMemberPasswordDialog.tsx",
+        "web/src/components/ClampedSection.tsx",
+        "web/src/components/ColumnGrid/ColumnGrid.tsx",
+        "web/src/components/ColumnGrid/ColumnGridContext.tsx",
+        "web/src/components/ColumnGrid/index.ts",
+        "web/src/components/ConfirmDialog/index.tsx",
+        "web/src/components/CreateAccessTokenDialog.tsx",
+        "web/src/components/CreateIdentityProviderDialog.tsx",
+        "web/src/components/CreateSpaceDialog.tsx",
+        "web/src/components/CreateUserDialog.tsx",
+        "web/src/components/CreateWebhookDialog.tsx",
+        "web/src/components/CredentialFields.tsx",
+        "web/src/components/CustomIcon.tsx",
+        "web/src/components/CustomIconPicker.tsx",
+        "web/src/components/DateTimeInput.tsx",
+        "web/src/components/DrawingSheet/DrawingFrame.tsx",
+        "web/src/components/DrawingSheet/DrawingSheet.tsx",
+        "web/src/components/DrawingSheet/DrawingViewer.tsx",
+        "web/src/components/DrawingSheet/drawing.ts",
+        "web/src/components/DrawingSheet/index.ts",
+        "web/src/components/DrawingSheet/useCanvasTheme.ts",
+        "web/src/components/ErrorBoundary.tsx",
+        "web/src/components/IdentityLabel.tsx",
+        "web/src/components/IdentityProviderButtons.tsx",
+        "web/src/components/Inbox/InboxRow.tsx",
+        "web/src/components/Inbox/MemoCommentRow.tsx",
+        "web/src/components/Inbox/MemoMentionRow.tsx",
+        "web/src/components/Inbox/SpaceInvitationRow.tsx",
+        "web/src/components/LearnMore.tsx",
+        "web/src/components/LocalePicker.tsx",
+        "web/src/components/LocaleSelect.tsx",
+        "web/src/components/MapView/MapCanvas.tsx",
+        "web/src/components/MapView/MapView.tsx",
+        "web/src/components/MapView/model.ts",
+        "web/src/components/MapView/useMapMemos.ts",
+        "web/src/components/MapView/useMapPins.ts",
+        "web/src/components/MediaMetadataDetails.tsx",
+        "web/src/components/MemoActionMenu/MemoActionMenu.tsx",
+        "web/src/components/MemoActionMenu/MemoShareImageDialog.tsx",
+        "web/src/components/MemoActionMenu/MemoShareImagePreview.tsx",
+        "web/src/components/MemoActionMenu/hooks.ts",
+        "web/src/components/MemoActionMenu/index.ts",
+        "web/src/components/MemoActionMenu/memoShareImage.ts",
+        "web/src/components/MemoActionMenu/memoShareImagePreviewModel.ts",
+        "web/src/components/MemoActionMenu/types.ts",
+        "web/src/components/MemoActionMenu/useMemoContextMenu.ts",
+        "web/src/components/MemoCommentSection.tsx",
+        "web/src/components/MemoDetailSidebar/MemoDetailSidebar.tsx",
+        "web/src/components/MemoDetailSidebar/MemoOutline.tsx",
+        "web/src/components/MemoDetailSidebar/MemoSharePanel.tsx",
+        "web/src/components/MemoDetailSidebar/index.ts",
+        "web/src/components/MemoDisplaySettingMenu.tsx",
+        "web/src/components/MemoEditor/MemoEditor.tsx",
+        "web/src/components/MemoEditor/MemoMarkdown.tsx",
+        "web/src/components/MemoEditor/dialog.ts",
+        "web/src/components/MemoEditor/edit/EditSession.tsx",
+        "web/src/components/MemoEditor/edit/Editor.tsx",
+        "web/src/components/MemoEditor/edit/Toolbar/AudienceMenu.tsx",
+        "web/src/components/MemoEditor/edit/Toolbar/EditorToolbar.tsx",
+        "web/src/components/MemoEditor/edit/Toolbar/InsertMenu.tsx",
+        "web/src/components/MemoEditor/edit/Toolbar/index.ts",
+        "web/src/components/MemoEditor/edit/components/AudioRecorderPanel.tsx",
+        "web/src/components/MemoEditor/edit/components/DraftTime.tsx",
+        "web/src/components/MemoEditor/edit/components/EditorContent.tsx",
+        "web/src/components/MemoEditor/edit/components/EditorMetadata.tsx",
+        "web/src/components/MemoEditor/edit/components/EditorSuggestions.tsx",
+        "web/src/components/MemoEditor/edit/components/FocusModeFrame.tsx",
+        "web/src/components/MemoEditor/edit/components/TimestampPopover.tsx",
+        "web/src/components/MemoEditor/edit/components/VoiceWaveform.tsx",
+        "web/src/components/MemoEditor/edit/components/index.ts",
+        "web/src/components/MemoEditor/edit/controller.ts",
+        "web/src/components/MemoEditor/edit/draftKey.ts",
+        "web/src/components/MemoEditor/edit/extensions.ts",
+        "web/src/components/MemoEditor/edit/hooks/index.ts",
+        "web/src/components/MemoEditor/edit/hooks/useAttachmentTranscription.ts",
+        "web/src/components/MemoEditor/edit/hooks/useAudioRecorder.ts",
+        "web/src/components/MemoEditor/edit/hooks/useAudioWaveform.ts",
+        "web/src/components/MemoEditor/edit/hooks/useAutoSave.ts",
+        "web/src/components/MemoEditor/edit/hooks/useBlobUrls.ts",
+        "web/src/components/MemoEditor/edit/hooks/useDrawing.ts",
+        "web/src/components/MemoEditor/edit/hooks/useFileUpload.ts",
+        "web/src/components/MemoEditor/edit/hooks/useFocusMode.ts",
+        "web/src/components/MemoEditor/edit/hooks/useInlineImageUpload.ts",
+        "web/src/components/MemoEditor/edit/hooks/useLinkMemo.ts",
+        "web/src/components/MemoEditor/edit/hooks/useLocation.ts",
+        "web/src/components/MemoEditor/edit/hooks/useMemoInit.ts",
+        "web/src/components/MemoEditor/edit/hooks/useMemoSave.ts",
+        "web/src/components/MemoEditor/edit/hooks/useTagSuggestions.ts",
+        "web/src/components/MemoEditor/edit/initialState.ts",
+        "web/src/components/MemoEditor/edit/services/cacheService.ts",
+        "web/src/components/MemoEditor/edit/services/errorService.ts",
+        "web/src/components/MemoEditor/edit/services/index.ts",
+        "web/src/components/MemoEditor/edit/services/mediaMetadataService.ts",
+        "web/src/components/MemoEditor/edit/services/memoService.ts",
+        "web/src/components/MemoEditor/edit/services/transcriptionService.ts",
+        "web/src/components/MemoEditor/edit/services/uploadService.ts",
+        "web/src/components/MemoEditor/edit/services/validationService.ts",
+        "web/src/components/MemoEditor/edit/state/actions.ts",
+        "web/src/components/MemoEditor/edit/state/context.tsx",
+        "web/src/components/MemoEditor/edit/state/index.ts",
+        "web/src/components/MemoEditor/edit/state/reducer.ts",
+        "web/src/components/MemoEditor/edit/state/types.ts",
+        "web/src/components/MemoEditor/edit/types/attachment.ts",
+        "web/src/components/MemoEditor/edit/types/components.ts",
+        "web/src/components/MemoEditor/edit/types/editorController.ts",
+        "web/src/components/MemoEditor/edit/types/index.ts",
+        "web/src/components/MemoEditor/edit/types/insertMenu.ts",
+        "web/src/components/MemoEditor/edit/uploadAnchors.ts",
+        "web/src/components/MemoEditor/edit/utils/attachmentOrder.ts",
+        "web/src/components/MemoEditor/edit/utils/deriveDefaultCreateTime.ts",
+        "web/src/components/MemoEditor/index.ts",
+        "web/src/components/MemoEditor/useMemoDecorations.ts",
+        "web/src/components/MemoEditor/view/LinkMetadataCard.tsx",
+        "web/src/components/MemoEditor/view/MemoContentView.tsx",
+        "web/src/components/MemoEditor/view/headings.ts",
+        "web/src/components/MemoEditor/view/linkCards.ts",
+        "web/src/components/MemoEditor/view/useSearchMatchHighlight.ts",
+        "web/src/components/MemoEditor/view/useTagNavigation.ts",
+        "web/src/components/MemoFilters.tsx",
+        "web/src/components/MemoMetadata/Attachment/AttachmentCard.tsx",
+        "web/src/components/MemoMetadata/Attachment/AttachmentFilename.tsx",
+        "web/src/components/MemoMetadata/Attachment/AttachmentListEditor.tsx",
+        "web/src/components/MemoMetadata/Attachment/AttachmentListView.tsx",
+        "web/src/components/MemoMetadata/Attachment/AudioAttachmentItem.tsx",
+        "web/src/components/MemoMetadata/Attachment/attachmentHelpers.ts",
+        "web/src/components/MemoMetadata/Attachment/attachmentVisualClasses.ts",
+        "web/src/components/MemoMetadata/Attachment/index.ts",
+        "web/src/components/MemoMetadata/Attachment/useDragReorder.ts",
+        "web/src/components/MemoMetadata/Attachment/visualGalleryLayout.ts",
+        "web/src/components/MemoMetadata/Location/LocationDialog.tsx",
+        "web/src/components/MemoMetadata/Location/LocationDisplayEditor.tsx",
+        "web/src/components/MemoMetadata/Location/LocationDisplayView.tsx",
+        "web/src/components/MemoMetadata/Location/index.ts",
+        "web/src/components/MemoMetadata/Location/locationHelpers.ts",
+        "web/src/components/MemoMetadata/MemoMetadataRows.tsx",
+        "web/src/components/MemoMetadata/MetadataSection.tsx",
+        "web/src/components/MemoMetadata/Relation/LinkMemoDialog.tsx",
+        "web/src/components/MemoMetadata/Relation/RelationListEditor.tsx",
+        "web/src/components/MemoMetadata/Relation/RelationRow.tsx",
+        "web/src/components/MemoMetadata/Relation/RelationRows.tsx",
+        "web/src/components/MemoMetadata/Relation/index.ts",
+        "web/src/components/MemoMetadata/Relation/relationHelpers.ts",
+        "web/src/components/MemoMetadata/Relation/useResolvedRelationMemos.ts",
+        "web/src/components/MemoMetadata/index.ts",
+        "web/src/components/MemoPanel/MemoPanel.tsx",
+        "web/src/components/MemoPanel/MemoPanelList.tsx",
+        "web/src/components/MemoPanel/index.ts",
+        "web/src/components/MemoParentPlaceholder.tsx",
+        "web/src/components/MemoPreview/MemoPreview.tsx",
+        "web/src/components/MemoPreview/index.ts",
+        "web/src/components/MemoReactionListView/MemoReactionListView.tsx",
+        "web/src/components/MemoReactionListView/ReactionSelector.tsx",
+        "web/src/components/MemoReactionListView/ReactionView.tsx",
+        "web/src/components/MemoReactionListView/hooks.ts",
+        "web/src/components/MemoReactionListView/index.ts",
+        "web/src/components/MemoSnippet.tsx",
+        "web/src/components/MemoView/MemoView.tsx",
+        "web/src/components/MemoView/MemoViewContext.tsx",
+        "web/src/components/MemoView/components/MemoBody.tsx",
+        "web/src/components/MemoView/components/MemoCommentListView.tsx",
+        "web/src/components/MemoView/components/MemoHeader.tsx",
+        "web/src/components/MemoView/components/MemoParentStripView.tsx",
+        "web/src/components/MemoView/components/MemoPinnedMark.tsx",
+        "web/src/components/MemoView/components/MemoSpaceBadge.tsx",
+        "web/src/components/MemoView/components/SpoilerOverlay.tsx",
+        "web/src/components/MemoView/components/SyncFailureNotice.tsx",
+        "web/src/components/MemoView/components/index.ts",
+        "web/src/components/MemoView/constants.ts",
+        "web/src/components/MemoView/hooks/index.ts",
+        "web/src/components/MemoView/hooks/useImagePreview.ts",
+        "web/src/components/MemoView/hooks/useMemoHandlers.ts",
+        "web/src/components/MemoView/index.ts",
+        "web/src/components/MemoView/navigation.ts",
+        "web/src/components/MemoView/types.ts",
+        "web/src/components/MemoViewIcon.tsx",
+        "web/src/components/MemosLogo.tsx",
+        "web/src/components/MemosMark.tsx",
+        "web/src/components/MotionPhotoPlayer.tsx",
+        "web/src/components/MotionPhotoPreview.tsx",
+        "web/src/components/OfflineUnavailable.tsx",
+        "web/src/components/OutboxDiscardDialog.tsx",
+        "web/src/components/PagedMemoList/EmptyLine.tsx",
+        "web/src/components/PagedMemoList/MemoBatchEditDialog.tsx",
+        "web/src/components/PagedMemoList/MemoListError.tsx",
+        "web/src/components/PagedMemoList/MemoSelection.tsx",
+        "web/src/components/PagedMemoList/MemoSelectionContext.ts",
+        "web/src/components/PagedMemoList/PagedMemoList.tsx",
+        "web/src/components/PagedMemoList/index.ts",
+        "web/src/components/PagedMemoList/memoCardHeight.ts",
+        "web/src/components/PasswordSignInForm.tsx",
+        "web/src/components/Placeholder/InkIllustration.tsx",
+        "web/src/components/Placeholder/index.tsx",
+        "web/src/components/PreviewImageDialog.tsx",
+        "web/src/components/RelativeTime.tsx",
+        "web/src/components/ServerUnreachable.tsx",
+        "web/src/components/Settings/AISection.tsx",
+        "web/src/components/Settings/AccessTokenSection.tsx",
+        "web/src/components/Settings/ConfigurationSection.tsx",
+        "web/src/components/Settings/EditorSection.tsx",
+        "web/src/components/Settings/InfoChip.tsx",
+        "web/src/components/Settings/InstanceSection.tsx",
+        "web/src/components/Settings/InviteSpaceMemberDialog.tsx",
+        "web/src/components/Settings/JoinedSpacesList.tsx",
+        "web/src/components/Settings/LinkedIdentitySection.tsx",
+        "web/src/components/Settings/ManagedByConfigurationChip.tsx",
+        "web/src/components/Settings/MemberSection.tsx",
+        "web/src/components/Settings/MemoExportSection.tsx",
+        "web/src/components/Settings/MyAccountSection.tsx",
+        "web/src/components/Settings/NotificationSection.tsx",
+        "web/src/components/Settings/OfflineSection.tsx",
+        "web/src/components/Settings/PlaygroundSource.tsx",
+        "web/src/components/Settings/PreferencesSection.tsx",
+        "web/src/components/Settings/ResourceStatsSection.tsx",
+        "web/src/components/Settings/SSOSection.tsx",
+        "web/src/components/Settings/SemanticSearchPlayground.tsx",
+        "web/src/components/Settings/SettingGroup.tsx",
+        "web/src/components/Settings/SettingList.tsx",
+        "web/src/components/Settings/SettingSection.tsx",
+        "web/src/components/Settings/SettingTable.tsx",
+        "web/src/components/Settings/SpacesSection.tsx",
+        "web/src/components/Settings/StorageSection.tsx",
+        "web/src/components/Settings/TagRuleForm.tsx",
+        "web/src/components/Settings/TagSuggestionsPlayground.tsx",
+        "web/src/components/Settings/TagsSection.tsx",
+        "web/src/components/Settings/TranscriptionPlayground.tsx",
+        "web/src/components/Settings/UsageLimitDialog.tsx",
+        "web/src/components/Settings/UsageLimitsSection.tsx",
+        "web/src/components/Settings/UsageSection.tsx",
+        "web/src/components/Settings/UserStatsSection.tsx",
+        "web/src/components/Settings/WebhookSection.tsx",
+        "web/src/components/Settings/settingSections.ts",
+        "web/src/components/Settings/sso-display.ts",
+        "web/src/components/Settings/usageLimitValues.ts",
+        "web/src/components/Settings/useExportMemos.ts",
+        "web/src/components/Settings/useInstanceSettingUpdater.ts",
+        "web/src/components/SpaceIcon.tsx",
+        "web/src/components/SpaceIconPicker.tsx",
+        "web/src/components/SpaceRoleBadge.tsx",
+        "web/src/components/StatisticsView/MonthNavigator.tsx",
+        "web/src/components/StatisticsView/StatisticsView.tsx",
+        "web/src/components/StatisticsView/index.ts",
+        "web/src/components/TagTree.tsx",
+        "web/src/components/ThemeSelect.tsx",
+        "web/src/components/UpdateAccountDialog.tsx",
+        "web/src/components/UpdateCustomizedProfileDialog.tsx",
+        "web/src/components/UserAvatar.tsx",
+        "web/src/components/UserMenu.tsx",
+        "web/src/components/VideoPoster.tsx",
+        "web/src/components/VisibilityIcon.tsx",
+        "web/src/components/WelcomeGuide/WelcomeGuideDialog.tsx",
+        "web/src/components/WelcomeGuide/index.ts",
+        "web/src/components/WelcomeGuide/scenes.tsx",
+        "web/src/components/WelcomeGuide/usePlayback.ts",
+        "web/src/components/WelcomeGuide/useWelcomeGuide.ts",
+        "web/src/components/kit/SquareDiv.tsx",
+        "web/src/components/map/BasemapLayer.tsx",
+        "web/src/components/map/LazyLocationPicker.tsx",
+        "web/src/components/map/LocationPicker.tsx",
+        "web/src/components/map/index.ts",
+        "web/src/components/map/map-utils.tsx",
+        "web/src/components/map/positron.ts",
+        "web/src/components/map/types.ts",
+        "web/src/components/map/useReverseGeocoding.ts",
+        "web/src/connect.ts",
+        "web/src/contexts/AppSidebarContext.tsx",
+        "web/src/contexts/AuthContext.tsx",
+        "web/src/contexts/GlobalMemoEditorContext.tsx",
+        "web/src/contexts/InstanceContext.tsx",
+        "web/src/contexts/MemoBlurContext.tsx",
+        "web/src/contexts/MemoFilterContext.tsx",
+        "web/src/contexts/MentionResolutionContext.tsx",
+        "web/src/contexts/NewMemoContext.tsx",
+        "web/src/contexts/SpaceContext.tsx",
+        "web/src/contexts/ViewContext.tsx",
+        "web/src/hooks/index.ts",
+        "web/src/hooks/useAIQueries.ts",
+        "web/src/hooks/useAppUpdate.ts",
+        "web/src/hooks/useAsyncEffect.ts",
+        "web/src/hooks/useAttachmentLibrary.ts",
+        "web/src/hooks/useAttachmentQueries.ts",
+        "web/src/hooks/useCanManageMemo.ts",
+        "web/src/hooks/useConfigurationQueries.ts",
+        "web/src/hooks/useCurrentUser.ts",
+        "web/src/hooks/useDateFilterNavigation.ts",
+        "web/src/hooks/useDebouncedEffect.ts",
+        "web/src/hooks/useDelayedFlag.ts",
+        "web/src/hooks/useDevicePreferences.ts",
+        "web/src/hooks/useDialog.ts",
+        "web/src/hooks/useFieldErrors.ts",
+        "web/src/hooks/useFilteredMemoStats.ts",
+        "web/src/hooks/useIdentityProviderQueries.ts",
+        "web/src/hooks/useImageRetryOnReconnect.ts",
+        "web/src/hooks/useInstanceQueries.ts",
+        "web/src/hooks/useLiveMemoRefresh.ts",
+        "web/src/hooks/useLoading.ts",
+        "web/src/hooks/useLocalStorage.ts",
+        "web/src/hooks/useMediaQuery.ts",
+        "web/src/hooks/useMemoDetailError.ts",
+        "web/src/hooks/useMemoFilters.ts",
+        "web/src/hooks/useMemoQueries.ts",
+        "web/src/hooks/useMemoShareQueries.ts",
+        "web/src/hooks/useMemoSorting.ts",
+        "web/src/hooks/useMemoSuggestions.ts",
+        "web/src/hooks/useNavigateTo.ts",
+        "web/src/hooks/useNearViewport.ts",
+        "web/src/hooks/useOutbox.ts",
+        "web/src/hooks/useOverflowTitle.ts",
+        "web/src/hooks/useReachability.ts",
+        "web/src/hooks/useReactionQueries.ts",
+        "web/src/hooks/useResolvedTheme.ts",
+        "web/src/hooks/useSourceMode.ts",
+        "web/src/hooks/useSpaceQueries.ts",
+        "web/src/hooks/useTagSettings.ts",
+        "web/src/hooks/useTokenRefreshOnFocus.ts",
+        "web/src/hooks/useUnreadInbox.ts",
+        "web/src/hooks/useUsageLimitQueries.ts",
+        "web/src/hooks/useUserLocale.ts",
+        "web/src/hooks/useUserQueries.ts",
+        "web/src/hooks/useUserTheme.ts",
+        "web/src/i18n.ts",
+        "web/src/layouts/MainLayout.tsx",
+        "web/src/layouts/RootLayout.tsx",
+        "web/src/lib/attachment-upload.ts",
+        "web/src/lib/branding.ts",
+        "web/src/lib/browser.ts",
+        "web/src/lib/calendar-utils.ts",
+        "web/src/lib/cel-filter.ts",
+        "web/src/lib/code-highlight.ts",
+        "web/src/lib/color.ts",
+        "web/src/lib/constants.ts",
+        "web/src/lib/context-suggestions.ts",
+        "web/src/lib/custom-icons.ts",
+        "web/src/lib/device-preferences.ts",
+        "web/src/lib/emoji.ts",
+        "web/src/lib/error.ts",
+        "web/src/lib/html-sanitize-schema.ts",
+        "web/src/lib/markdownStyles.ts",
+        "web/src/lib/memo-ast.ts",
+        "web/src/lib/memo-blur.ts",
+        "web/src/lib/memo-collection.ts",
+        "web/src/lib/memo-comments.ts",
+        "web/src/lib/memo-export.ts",
+        "web/src/lib/memo-label.ts",
+        "web/src/lib/memo-markdown.ts",
+        "web/src/lib/memo-suggestions.ts",
+        "web/src/lib/memo-views.ts",
+        "web/src/lib/offline/db.ts",
+        "web/src/lib/offline/drafts.ts",
+        "web/src/lib/offline/ids.ts",
+        "web/src/lib/offline/limits.ts",
+        "web/src/lib/offline/outbox-drain.ts",
+        "web/src/lib/offline/outbox.ts",
+        "web/src/lib/offline/pending-files.ts",
+        "web/src/lib/offline/reachability.ts",
+        "web/src/lib/offline/reading-copy.ts",
+        "web/src/lib/offline/register-sw.ts",
+        "web/src/lib/query-client.ts",
+        "web/src/lib/release-version.ts",
+        "web/src/lib/resource-names.ts",
+        "web/src/lib/sanitized-html.ts",
+        "web/src/lib/space-display.ts",
+        "web/src/lib/space-emoji.ts",
+        "web/src/lib/suggestion-expression.ts",
+        "web/src/lib/tag-suggestions.ts",
+        "web/src/lib/tag.ts",
+        "web/src/lib/toast.ts",
+        "web/src/lib/url-policy.ts",
+        "web/src/lib/utils.ts",
+        "web/src/main.tsx",
+        "web/src/pages/About.tsx",
+        "web/src/pages/Archived.tsx",
+        "web/src/pages/Attachments.tsx",
+        "web/src/pages/AuthCallback.tsx",
+        "web/src/pages/Calendar.tsx",
+        "web/src/pages/Home.tsx",
+        "web/src/pages/Inboxes.tsx",
+        "web/src/pages/Map.tsx",
+        "web/src/pages/MemoDetail.tsx",
+        "web/src/pages/MemoViews.tsx",
+        "web/src/pages/NotFound.tsx",
+        "web/src/pages/PermissionDenied.tsx",
+        "web/src/pages/Setting.tsx",
+        "web/src/pages/SignIn.tsx",
+        "web/src/pages/SignUp.tsx",
+        "web/src/router/LegacyProfileRedirect.tsx",
+        "web/src/router/SpaceRoute.tsx",
+        "web/src/router/guards.tsx",
+        "web/src/router/index.tsx",
+        "web/src/router/routes.ts",
+        "web/src/sw/sw.ts",
+        "web/src/types/common.d.ts",
+        "web/src/types/common.ts",
+        "web/src/types/i18n.d.ts",
+        "web/src/types/modules/setting.d.ts",
+        "web/src/types/proto/google/api/annotations_pb.ts",
+        "web/src/types/proto/google/api/client_pb.ts",
+        "web/src/types/proto/google/api/field_behavior_pb.ts",
+        "web/src/types/proto/google/api/http_pb.ts",
+        "web/src/types/proto/google/api/httpbody_pb.ts",
+        "web/src/types/proto/google/api/launch_stage_pb.ts",
+        "web/src/types/proto/google/api/resource_pb.ts",
+        "web/src/types/proto/google/type/color_pb.ts",
+        "web/src/types/relative-time-element.d.ts",
+        "web/src/types/statistics.ts",
+        "web/src/types/view.d.ts",
+        "web/src/utils/attachment.ts",
+        "web/src/utils/auth-redirect.ts",
+        "web/src/utils/format.ts",
+        "web/src/utils/i18n.ts",
+        "web/src/utils/lazy.ts",
+        "web/src/utils/managed-attachment.ts",
+        "web/src/utils/markdown-manipulation.ts",
+        "web/src/utils/markdown-task-actions.ts",
+        "web/src/utils/media-item.ts",
+        "web/src/utils/media-metadata.ts",
+        "web/src/utils/memo.ts",
+        "web/src/utils/oauth.ts",
+        "web/src/utils/platform.ts",
+        "web/src/utils/redirect-safety.ts",
+        "web/src/utils/search-match.ts",
+        "web/src/utils/sso.ts",
+        "web/src/utils/tag-grammar.ts",
+        "web/src/utils/theme.ts",
+        "web/src/utils/user.ts",
+        "web/src/utils/username.ts"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "web/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "store"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "sql",
+        "delete",
+        "list",
+        "user",
+        "actor"
+      ],
+      "across": [],
+      "files": [
+        "store/attachment.go",
+        "store/attachment_delete.go",
+        "store/auth_config.go",
+        "store/cache.go",
+        "store/cache/cache.go",
+        "store/common.go",
+        "store/configuration_state.go",
+        "store/custom_icon.go",
+        "store/db/db.go",
+        "store/db/mysql/attachment.go",
+        "store/db/mysql/attachment_delete.go",
+        "store/db/mysql/auth_config.go",
+        "store/db/mysql/common.go",
+        "store/db/mysql/executor.go",
+        "store/db/mysql/idp.go",
+        "store/db/mysql/inbox.go",
+        "store/db/mysql/instance_setting.go",
+        "store/db/mysql/memo.go",
+        "store/db/mysql/memo_access.go",
+        "store/db/mysql/memo_attachment.go",
+        "store/db/mysql/memo_comment.go",
+        "store/db/mysql/memo_delete_policy.go",
+        "store/db/mysql/memo_embedding.go",
+        "store/db/mysql/memo_policy.go",
+        "store/db/mysql/memo_relation.go",
+        "store/db/mysql/memo_relation_policy.go",
+        "store/db/mysql/memo_share.go",
+        "store/db/mysql/mysql.go",
+        "store/db/mysql/reaction.go",
+        "store/db/mysql/reaction_policy.go",
+        "store/db/mysql/space.go",
+        "store/db/mysql/space_delete.go",
+        "store/db/mysql/user.go",
+        "store/db/mysql/user_delete.go",
+        "store/db/mysql/user_identity.go",
+        "store/db/mysql/user_setting.go",
+        "store/db/postgres/attachment.go",
+        "store/db/postgres/attachment_delete.go",
+        "store/db/postgres/auth_config.go",
+        "store/db/postgres/common.go",
+        "store/db/postgres/executor.go",
+        "store/db/postgres/idp.go",
+        "store/db/postgres/inbox.go",
+        "store/db/postgres/instance_setting.go",
+        "store/db/postgres/memo.go",
+        "store/db/postgres/memo_access.go",
+        "store/db/postgres/memo_attachment.go",
+        "store/db/postgres/memo_comment.go",
+        "store/db/postgres/memo_delete_policy.go",
+        "store/db/postgres/memo_embedding.go",
+        "store/db/postgres/memo_policy.go",
+        "store/db/postgres/memo_relation.go",
+        "store/db/postgres/memo_relation_policy.go",
+        "store/db/postgres/memo_share.go",
+        "store/db/postgres/postgres.go",
+        "store/db/postgres/reaction.go",
+        "store/db/postgres/reaction_policy.go",
+        "store/db/postgres/space.go",
+        "store/db/postgres/space_delete.go",
+        "store/db/postgres/user.go",
+        "store/db/postgres/user_delete.go",
+        "store/db/postgres/user_identity.go",
+        "store/db/postgres/user_setting.go",
+        "store/db/sqlite/attachment.go",
+        "store/db/sqlite/attachment_delete.go",
+        "store/db/sqlite/auth_config.go",
+        "store/db/sqlite/common.go",
+        "store/db/sqlite/executor.go",
+        "store/db/sqlite/functions.go",
+        "store/db/sqlite/idp.go",
+        "store/db/sqlite/inbox.go",
+        "store/db/sqlite/instance_setting.go",
+        "store/db/sqlite/memo.go",
+        "store/db/sqlite/memo_access.go",
+        "store/db/sqlite/memo_attachment.go",
+        "store/db/sqlite/memo_comment.go",
+        "store/db/sqlite/memo_delete_policy.go",
+        "store/db/sqlite/memo_embedding.go",
+        "store/db/sqlite/memo_policy.go",
+        "store/db/sqlite/memo_relation.go",
+        "store/db/sqlite/memo_relation_policy.go",
+        "store/db/sqlite/memo_share.go",
+        "store/db/sqlite/reaction.go",
+        "store/db/sqlite/reaction_policy.go",
+        "store/db/sqlite/space.go",
+        "store/db/sqlite/space_delete.go",
+        "store/db/sqlite/sqlite.go",
+        "store/db/sqlite/user.go",
+        "store/db/sqlite/user_delete.go",
+        "store/db/sqlite/user_identity.go",
+        "store/db/sqlite/user_setting.go",
+        "store/doc.go",
+        "store/driver.go",
+        "store/email.go",
+        "store/idp.go",
+        "store/inbox.go",
+        "store/instance_setting.go",
+        "store/memo.go",
+        "store/memo_attachment.go",
+        "store/memo_comment.go",
+        "store/memo_delete_policy.go",
+        "store/memo_embedding.go",
+        "store/memo_relation.go",
+        "store/memo_share.go",
+        "store/memo_view_icon.go",
+        "store/migration/mysql/26.10/00__add_creator_indexes.sql",
+        "store/migration/mysql/26.11/00__add_attachment_memo_index.sql",
+        "store/migration/mysql/26.12/00__add_memo_embedding.sql",
+        "store/migration/mysql/26.12/01__add_space_member_sort_order.sql",
+        "store/migration/mysql/LATEST.sql",
+        "store/migration/postgres/26.10/00__add_creator_indexes.sql",
+        "store/migration/postgres/26.11/00__add_attachment_memo_index.sql",
+        "store/migration/postgres/26.12/00__add_memo_embedding.sql",
+        "store/migration/postgres/26.12/01__add_space_member_sort_order.sql",
+        "store/migration/postgres/LATEST.sql",
+        "store/migration/sqlite/26.10/00__add_creator_indexes.sql",
+        "store/migration/sqlite/26.11/00__add_attachment_memo_index.sql",
+        "store/migration/sqlite/26.12/00__add_memo_embedding.sql",
+        "store/migration/sqlite/26.12/01__add_space_member_sort_order.sql",
+        "store/migration/sqlite/LATEST.sql",
+        "store/migrator.go",
+        "store/reaction.go",
+        "store/reaction_policy.go",
+        "store/schema_version.go",
+        "store/seed/sqlite/01__dump.sql",
+        "store/space.go",
+        "store/space_icon.go",
+        "store/storage.go",
+        "store/store.go",
+        "store/transaction.go",
+        "store/usage_limit.go",
+        "store/user.go",
+        "store/user_delete.go",
+        "store/user_identity.go",
+        "store/user_setting.go",
+        "store/user_unique.go"
+      ],
+      "flat": false,
+      "inside": 0.6600000262260437,
+      "path": "store",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "filter"
+          },
+          "links": 15
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "internal"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "provider"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "markdown"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "api",
+        "user",
+        "request",
+        "errorf",
+        "unauthenticated"
+      ],
+      "across": [],
+      "files": [
+        "server/api/acl_config.go",
+        "server/api/ai_service.go",
+        "server/api/ai_service_converters.go",
+        "server/api/ai_service_embedding.go",
+        "server/api/ai_service_failures.go",
+        "server/api/ai_service_providers.go",
+        "server/api/ai_service_tags.go",
+        "server/api/api.go",
+        "server/api/attachment_media_metadata.go",
+        "server/api/attachment_motion.go",
+        "server/api/attachment_service.go",
+        "server/api/attachment_service_image.go",
+        "server/api/attachment_service_replace.go",
+        "server/api/attachment_service_storage.go",
+        "server/api/attachment_upload.go",
+        "server/api/auth_service.go",
+        "server/api/auth_service_session.go",
+        "server/api/auth_service_sso.go",
+        "server/api/authz.go",
+        "server/api/common.go",
+        "server/api/connect_handler.go",
+        "server/api/connect_interceptors.go",
+        "server/api/connect_services.go",
+        "server/api/filter_access.go",
+        "server/api/gateway_route_resolver.go",
+        "server/api/header_carrier.go",
+        "server/api/idp_service.go",
+        "server/api/instance_service.go",
+        "server/api/instance_service_ai.go",
+        "server/api/instance_service_configuration.go",
+        "server/api/instance_service_converters.go",
+        "server/api/instance_service_usage_limits.go",
+        "server/api/instance_service_validation.go",
+        "server/api/instance_stats.go",
+        "server/api/memo_access.go",
+        "server/api/memo_attachment_service.go",
+        "server/api/memo_batch_helpers.go",
+        "server/api/memo_create_helpers.go",
+        "server/api/memo_mention_helpers.go",
+        "server/api/memo_relation_service.go",
+        "server/api/memo_service.go",
+        "server/api/memo_service_comments.go",
+        "server/api/memo_service_converter.go",
+        "server/api/memo_service_filter.go",
+        "server/api/memo_service_link_metadata.go",
+        "server/api/memo_service_query.go",
+        "server/api/memo_service_semantic_search.go",
+        "server/api/memo_service_webhooks.go",
+        "server/api/memo_share_service.go",
+        "server/api/memo_update_helpers.go",
+        "server/api/memo_view_icon.go",
+        "server/api/notification_email.go",
+        "server/api/ratelimit.go",
+        "server/api/reaction_service.go",
+        "server/api/resource_name.go",
+        "server/api/space_service.go",
+        "server/api/space_service_converters.go",
+        "server/api/space_service_notifications.go",
+        "server/api/sse_handler.go",
+        "server/api/sse_hub.go",
+        "server/api/sso_username.go",
+        "server/api/upload_session.go",
+        "server/api/usage_limit.go",
+        "server/api/user_resource_name.go",
+        "server/api/user_service.go",
+        "server/api/user_service_access_tokens.go",
+        "server/api/user_service_converters.go",
+        "server/api/user_service_filter.go",
+        "server/api/user_service_identities.go",
+        "server/api/user_service_memo_export.go",
+        "server/api/user_service_memo_import.go",
+        "server/api/user_service_memo_transfer.go",
+        "server/api/user_service_memo_views.go",
+        "server/api/user_service_notifications.go",
+        "server/api/user_service_settings.go",
+        "server/api/user_service_stats.go",
+        "server/api/user_service_usage.go",
+        "server/api/user_service_webhooks.go",
+        "server/auth/authenticator.go",
+        "server/auth/context.go",
+        "server/auth/extract.go",
+        "server/auth/token.go",
+        "server/cors.go",
+        "server/doc.go",
+        "server/fileserver/fileserver.go",
+        "server/fileserver/memo_export.go",
+        "server/frontend/frontend.go",
+        "server/mcp/adapter.go",
+        "server/mcp/catalog.go",
+        "server/mcp/openapi.go",
+        "server/mcp/origin.go",
+        "server/mcp/result.go",
+        "server/mcp/service.go",
+        "server/mcp/validation.go",
+        "server/server.go"
+      ],
+      "flat": false,
+      "inside": 0.47999998927116394,
+      "path": "server",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "store"
+          },
+          "links": 132
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "core"
+          },
+          "links": 52
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "internal"
+          },
+          "links": 43
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "provider"
+          },
+          "links": 27
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "filter"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "markdown"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "proto"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "user",
+        "errorf",
+        "path",
+        "message",
+        "sha256"
+      ],
+      "across": [],
+      "files": [
+        "core/access/memo.go",
+        "core/access/memo_resolve.go",
+        "core/configuration/apply.go",
+        "core/configuration/configuration.go",
+        "core/configuration/decode.go",
+        "core/configuration/diff.go",
+        "core/configuration/guard.go",
+        "core/configuration/plan.go",
+        "core/configuration/render.go",
+        "core/configuration/resources.go",
+        "core/configuration/schema.go",
+        "core/identityprovider/convert.go",
+        "core/identityprovider/identityprovider.go",
+        "core/instancesetting/convert.go",
+        "core/instancesetting/instancesetting.go",
+        "core/memoembedding/index.go",
+        "core/memoembedding/memoembedding.go",
+        "core/memoembedding/runner.go",
+        "core/memoexport/doc.go",
+        "core/memoexport/format.go",
+        "core/memoexport/path.go",
+        "core/memoexport/reader.go",
+        "core/memoexport/validate.go",
+        "core/memoexport/writer.go",
+        "core/memopayload/runner.go",
+        "core/notification/email.go",
+        "core/usagelimit/usagelimit.go",
+        "core/user/user.go"
+      ],
+      "flat": false,
+      "inside": 0.25,
+      "path": "core",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "store"
+          },
+          "links": 33
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "internal"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "provider"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "markdown"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "byte",
+        "net",
+        "header",
+        "host",
+        "addr"
+      ],
+      "across": [],
+      "files": [
+        "internal/clientip/clientip.go",
+        "internal/email/client.go",
+        "internal/email/config.go",
+        "internal/email/doc.go",
+        "internal/email/email.go",
+        "internal/email/message.go",
+        "internal/httphandler/httphandler.go",
+        "internal/identifier/resource_name.go",
+        "internal/identifier/username.go",
+        "internal/imagelimit/imagelimit.go",
+        "internal/jpegicc/jpegicc.go",
+        "internal/linkmeta/html_meta.go",
+        "internal/linkmeta/html_meta_extract.go",
+        "internal/linkmeta/http_getter.go",
+        "internal/linkmeta/util.go",
+        "internal/motionphoto/motionphoto.go",
+        "internal/motionphoto/reader.go",
+        "internal/profile/profile.go",
+        "internal/random/random.go",
+        "internal/ratelimit/ratelimit.go",
+        "internal/testutil/fakes3/server.go",
+        "internal/testutil/image.go",
+        "internal/testutil/motionphoto.go",
+        "internal/version/version.go",
+        "internal/webhook/validate.go",
+        "internal/webhook/webhook.go"
+      ],
+      "flat": false,
+      "inside": 0.1599999964237213,
+      "path": "internal",
+      "uses": []
+    },
+    {
+      "about": [
+        "http",
+        "client",
+        "request",
+        "response",
+        "gemini"
+      ],
+      "across": [],
+      "files": [
+        "provider/ai/ai.go",
+        "provider/ai/audio/webm.go",
+        "provider/ai/audiollm/audiollm.go",
+        "provider/ai/audiollm/gemini/gemini.go",
+        "provider/ai/audiollm/options.go",
+        "provider/ai/catalog.go",
+        "provider/ai/clients.go",
+        "provider/ai/embed.go",
+        "provider/ai/errors.go",
+        "provider/ai/failure.go",
+        "provider/ai/models.go",
+        "provider/ai/resolver.go",
+        "provider/ai/setting.go",
+        "provider/ai/stt/deepseek/deepseek.go",
+        "provider/ai/stt/openai/openai.go",
+        "provider/ai/stt/options.go",
+        "provider/ai/stt/stt.go",
+        "provider/ai/suggest_tags.go",
+        "provider/ai/text.go",
+        "provider/idp/idp.go",
+        "provider/idp/oauth2/oauth2.go",
+        "provider/storage/driver.go",
+        "provider/storage/s3/s3.go"
+      ],
+      "flat": false,
+      "inside": 0.5299999713897705,
+      "path": "provider",
+      "uses": []
+    },
+    {
+      "about": [
+        "ast",
+        "goldmark",
+        "utf8",
+        "byte",
+        "document"
+      ],
+      "across": [],
+      "files": [
+        "markdown/ast/gfm_email.go",
+        "markdown/ast/highlight.go",
+        "markdown/ast/math.go",
+        "markdown/ast/mention.go",
+        "markdown/ast/tag.go",
+        "markdown/doc.go",
+        "markdown/extensions/gfm.go",
+        "markdown/extensions/highlight.go",
+        "markdown/extensions/mention.go",
+        "markdown/extensions/tag.go",
+        "markdown/link_reference.go",
+        "markdown/markdown.go",
+        "markdown/parser/emoji.go",
+        "markdown/parser/gfm_email.go",
+        "markdown/parser/highlight.go",
+        "markdown/parser/math.go",
+        "markdown/parser/mention.go",
+        "markdown/parser/tag.go",
+        "markdown/parser/tagdata/main.go",
+        "markdown/renderer/markdown_renderer.go"
+      ],
+      "flat": false,
+      "inside": 0.8299999833106995,
+      "path": "markdown",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "internal"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "memo",
+        "git",
+        "grep",
+        "test",
+        "image"
+      ],
+      "across": [
+        "scripts",
+        "web/scripts"
+      ],
+      "files": [
+        "scripts/build.sh",
+        "scripts/compose.yaml",
+        "scripts/entrypoint.sh",
+        "scripts/entrypoint_test.sh",
+        "scripts/install.sh",
+        "scripts/release_smoke_test.sh",
+        "scripts/release_version.sh",
+        "web/scripts/generate-tag-unicode-data.mjs"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "scripts",
+      "uses": []
+    },
+    {
+      "about": [
+        "neq",
+        "dialect",
+        "sql",
+        "list",
+        "field"
+      ],
+      "across": [],
+      "files": [
+        "filter/doc.go",
+        "filter/engine.go",
+        "filter/helpers.go",
+        "filter/ir.go",
+        "filter/parser.go",
+        "filter/render.go",
+        "filter/schema.go"
+      ],
+      "flat": false,
+      "inside": 0.3700000047683716,
+      "path": "filter",
+      "uses": []
+    },
+    {
+      "about": [
+        "dayj",
+        "esbuild",
+        "lodash",
+        "leaflet",
+        "test"
+      ],
+      "across": [],
+      "files": [
+        "web/index.html",
+        "web/pnpm-lock.yaml",
+        "web/pnpm-workspace.yaml",
+        "web/vite.config.mts",
+        "web/vitest.config.mts"
+      ],
+      "flat": true,
+      "inside": 0.0,
+      "path": "web",
+      "uses": []
+    },
+    {
+      "about": [
+        "errorf",
+        "cobra",
+        "logger",
+        "viper",
+        "migrate"
+      ],
+      "across": [],
+      "files": [
+        "cmd/memos/config.go",
+        "cmd/memos/log.go",
+        "cmd/memos/main.go"
+      ],
+      "flat": false,
+      "inside": 0.1599999964237213,
+      "path": "cmd",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "core"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "internal"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "store"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "server"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "googleapis",
+        "file",
+        "community",
+        "ecosystem",
+        "gnostic"
+      ],
+      "across": [],
+      "files": [
+        "proto/buf.gen.yaml",
+        "proto/buf.yaml",
+        "proto/openapi_embed.go"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "proto",
+      "uses": []
+    }
+  ],
+  "files": 829,
+  "layers": [
+    {
+      "apart": [
+        "scripts"
+      ],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "plan",
+              "profile",
+              "slog"
+            ],
+            "altitude": 45,
+            "files": 3,
+            "inside": 0.1599999964237213,
+            "path": "cmd"
+          },
+          {
+            "about": [
+              "icon",
+              "div",
+              "editor"
+            ],
+            "altitude": 41,
+            "files": 481,
+            "inside": 1.0,
+            "path": "web"
+          }
+        ],
+        [
+          {
+            "about": [
+              "api",
+              "request",
+              "attachment"
+            ],
+            "altitude": 48,
+            "files": 95,
+            "inside": 0.47999998927116394,
+            "path": "server"
+          }
+        ],
+        [
+          {
+            "about": [
+              "message",
+              "protoreflect",
+              "storepb"
+            ],
+            "altitude": 49,
+            "files": 28,
+            "inside": 0.25,
+            "path": "core"
+          },
+          {
+            "about": [
+              "buffer",
+              "apiyaml",
+              "go"
+            ],
+            "altitude": 12,
+            "files": 3,
+            "inside": 0.0,
+            "path": "proto"
+          }
+        ],
+        [
+          {
+            "about": [
+              "transaction",
+              "delete",
+              "database"
+            ],
+            "altitude": 61,
+            "files": 136,
+            "inside": 0.6600000262260437,
+            "path": "store"
+          }
+        ],
+        [
+          {
+            "about": [
+              "field",
+              "dialect",
+              "cel"
+            ],
+            "altitude": 66,
+            "files": 7,
+            "inside": 0.3700000047683716,
+            "path": "filter"
+          },
+          {
+            "about": [
+              "gast",
+              "ast",
+              "tag"
+            ],
+            "altitude": 39,
+            "files": 20,
+            "inside": 0.8299999833106995,
+            "path": "markdown"
+          },
+          {
+            "about": [
+              "client",
+              "ai",
+              "endpoint"
+            ],
+            "altitude": 14,
+            "files": 23,
+            "inside": 0.5299999713897705,
+            "path": "provider"
+          }
+        ],
+        [
+          {
+            "about": [
+              "url",
+              "ip",
+              "address"
+            ],
+            "altitude": 16,
+            "files": 26,
+            "inside": 0.1599999964237213,
+            "path": "internal"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "web/src",
+      "rows": [
+        [
+          {
+            "about": [
+              "comment",
+              "icon",
+              "form"
+            ],
+            "altitude": 45,
+            "files": 15,
+            "inside": 0.0,
+            "path": "web/src/pages"
+          }
+        ],
+        [
+          {
+            "about": [
+              "width",
+              "sidebar",
+              "div"
+            ],
+            "altitude": 25,
+            "files": 2,
+            "inside": 0.0,
+            "path": "web/src/layouts"
+          }
+        ],
+        [
+          {
+            "about": [
+              "click",
+              "drawing",
+              "tooltip"
+            ],
+            "altitude": 42,
+            "files": 310,
+            "inside": 0.4399999976158142,
+            "path": "web/src/components"
+          }
+        ],
+        [
+          {
+            "about": [
+              "route",
+              "path",
+              "location"
+            ],
+            "altitude": 27,
+            "files": 5,
+            "inside": 0.10999999940395355,
+            "path": "web/src/router"
+          }
+        ],
+        [
+          {
+            "about": [
+              "update",
+              "sse",
+              "list"
+            ],
+            "altitude": 65,
+            "files": 45,
+            "inside": 0.10999999940395355,
+            "path": "web/src/hooks"
+          }
+        ],
+        [
+          {
+            "about": [
+              "message",
+              "google",
+              "api"
+            ],
+            "altitude": 29,
+            "files": 15,
+            "inside": 0.28999999165534973,
+            "path": "web/src/types"
+          }
+        ],
+        [
+          {
+            "about": [
+              "user",
+              "account",
+              "react"
+            ],
+            "altitude": 63,
+            "files": 10,
+            "inside": 0.019999999552965164,
+            "path": "web/src/contexts"
+          }
+        ],
+        [
+          {
+            "about": [
+              "outbox",
+              "tag",
+              "transaction"
+            ],
+            "altitude": 46,
+            "files": 46,
+            "inside": 0.07999999821186066,
+            "path": "web/src/lib"
+          },
+          {
+            "about": [
+              "attachment",
+              "theme",
+              "url"
+            ],
+            "altitude": 39,
+            "files": 20,
+            "inside": 0.019999999552965164,
+            "path": "web/src/utils"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "web/src/components/Inbox"
+      ],
+      "path": "web/src/components",
+      "rows": [
+        [
+          {
+            "about": [
+              "attachment",
+              "tab",
+              "blur"
+            ],
+            "altitude": 43,
+            "files": 8,
+            "inside": 0.23999999463558197,
+            "path": "web/src/components/AttachmentLibrary"
+          },
+          {
+            "about": [
+              "menu",
+              "blob",
+              "client"
+            ],
+            "altitude": 36,
+            "files": 9,
+            "inside": 0.23000000417232513,
+            "path": "web/src/components/MemoActionMenu"
+          },
+          {
+            "about": [
+              "heading",
+              "slug",
+              "link"
+            ],
+            "altitude": 41,
+            "files": 4,
+            "inside": 0.10000000149011612,
+            "path": "web/src/components/MemoDetailSidebar"
+          },
+          {
+            "about": [
+              "navigator",
+              "tooltip",
+              "chevron"
+            ],
+            "altitude": 14,
+            "files": 3,
+            "inside": 0.17000000178813934,
+            "path": "web/src/components/StatisticsView"
+          },
+          {
+            "about": [
+              "icon",
+              "page",
+              "dwell"
+            ],
+            "altitude": 31,
+            "files": 5,
+            "inside": 0.1899999976158142,
+            "path": "web/src/components/WelcomeGuide"
+          }
+        ],
+        [
+          {
+            "about": [
+              "excerpt",
+              "author",
+              "slim"
+            ],
+            "altitude": 41,
+            "files": 10,
+            "inside": 0.20999999344348907,
+            "path": "web/src/components/CalendarView"
+          }
+        ],
+        [
+          {
+            "about": [
+              "face",
+              "viewport",
+              "location"
+            ],
+            "altitude": 44,
+            "files": 5,
+            "inside": 0.17000000178813934,
+            "path": "web/src/components/MapView"
+          }
+        ],
+        [
+          {
+            "about": [
+              "panel",
+              "persisted",
+              "subtitle"
+            ],
+            "altitude": 38,
+            "files": 3,
+            "inside": 0.09000000357627869,
+            "path": "web/src/components/MemoPanel"
+          }
+        ],
+        [
+          {
+            "about": [
+              "sidebar",
+              "route",
+              "space"
+            ],
+            "altitude": 29,
+            "files": 16,
+            "inside": 0.20999999344348907,
+            "path": "web/src/components/AppSidebar"
+          }
+        ],
+        [
+          {
+            "about": [
+              "brush",
+              "rect",
+              "spoiler"
+            ],
+            "altitude": 49,
+            "files": 18,
+            "inside": 0.23999999463558197,
+            "path": "web/src/components/MemoView"
+          },
+          {
+            "about": [
+              "field",
+              "storage",
+              "ai"
+            ],
+            "altitude": 43,
+            "files": 40,
+            "inside": 0.3199999928474426,
+            "path": "web/src/components/Settings"
+          }
+        ],
+        [
+          {
+            "about": [
+              "reaction",
+              "emoji",
+              "list"
+            ],
+            "altitude": 60,
+            "files": 5,
+            "inside": 0.36000001430511475,
+            "path": "web/src/components/MemoReactionListView"
+          },
+          {
+            "about": [
+              "audience",
+              "paged",
+              "moving"
+            ],
+            "altitude": 48,
+            "files": 8,
+            "inside": 0.12999999523162842,
+            "path": "web/src/components/PagedMemoList"
+          }
+        ],
+        [
+          {
+            "about": [
+              "grid",
+              "untrapped",
+              "relayout"
+            ],
+            "altitude": 20,
+            "files": 3,
+            "inside": 0.4300000071525574,
+            "path": "web/src/components/ColumnGrid"
+          },
+          {
+            "about": [
+              "dialog",
+              "alert",
+              "react"
+            ],
+            "altitude": 0,
+            "files": 1,
+            "inside": 0.0,
+            "path": "web/src/components/ConfirmDialog"
+          },
+          {
+            "about": [
+              "ink",
+              "path",
+              "scene"
+            ],
+            "altitude": 29,
+            "files": 2,
+            "inside": 0.25,
+            "path": "web/src/components/Placeholder"
+          }
+        ],
+        [
+          {
+            "about": [
+              "editor",
+              "file",
+              "suggestion"
+            ],
+            "altitude": 50,
+            "files": 66,
+            "inside": 0.4399999976158142,
+            "path": "web/src/components/MemoEditor"
+          }
+        ],
+        [
+          {
+            "about": [
+              "activity",
+              "chip"
+            ],
+            "altitude": 27,
+            "files": 7,
+            "inside": 0.4099999964237213,
+            "path": "web/src/components/ActivityCalendar"
+          },
+          {
+            "about": [
+              "drag",
+              "gallery",
+              "reorder"
+            ],
+            "altitude": 42,
+            "files": 25,
+            "inside": 0.4399999976158142,
+            "path": "web/src/components/MemoMetadata"
+          }
+        ],
+        [
+          {
+            "about": [
+              "drawing",
+              "canvas",
+              "background"
+            ],
+            "altitude": 33,
+            "files": 6,
+            "inside": 0.27000001072883606,
+            "path": "web/src/components/DrawingSheet"
+          },
+          {
+            "about": [
+              "blurred",
+              "div"
+            ],
+            "altitude": 69,
+            "files": 2,
+            "inside": 0.09000000357627869,
+            "path": "web/src/components/MemoPreview"
+          },
+          {
+            "about": [
+              "map",
+              "positron",
+              "latlng"
+            ],
+            "altitude": 38,
+            "files": 8,
+            "inside": 0.33000001311302185,
+            "path": "web/src/components/map"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "server",
+      "rows": [
+        [
+          {
+            "about": [
+              "attachment",
+              "thumbnail",
+              "http"
+            ],
+            "altitude": 30,
+            "files": 2,
+            "inside": 0.10000000149011612,
+            "path": "server/fileserver"
+          },
+          {
+            "about": [
+              "json",
+              "mcp",
+              "api"
+            ],
+            "altitude": 18,
+            "files": 7,
+            "inside": 0.6299999952316284,
+            "path": "server/mcp"
+          }
+        ],
+        [
+          {
+            "about": [
+              "space",
+              "memo",
+              "apipb"
+            ],
+            "altitude": 52,
+            "files": 78,
+            "inside": 0.46000000834465027,
+            "path": "server/api"
+          }
+        ],
+        [
+          {
+            "about": [
+              "claim",
+              "authentication",
+              "user"
+            ],
+            "altitude": 58,
+            "files": 4,
+            "inside": 0.1899999976158142,
+            "path": "server/auth"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "web/src/components/MemoEditor/edit",
+      "rows": [
+        [
+          {
+            "about": [
+              "menu",
+              "space",
+              "location"
+            ],
+            "altitude": 32,
+            "files": 4,
+            "inside": 0.1599999964237213,
+            "path": "web/src/components/MemoEditor/edit/Toolbar"
+          },
+          {
+            "about": [
+              "suggestion",
+              "div",
+              "button"
+            ],
+            "altitude": 46,
+            "files": 9,
+            "inside": 0.10999999940395355,
+            "path": "web/src/components/MemoEditor/edit/components"
+          }
+        ],
+        [
+          {
+            "about": [
+              "request",
+              "blob",
+              "toast"
+            ],
+            "altitude": 46,
+            "files": 15,
+            "inside": 0.10999999940395355,
+            "path": "web/src/components/MemoEditor/edit/hooks"
+          }
+        ],
+        [
+          {
+            "about": [
+              "update",
+              "width",
+              "height"
+            ],
+            "altitude": 51,
+            "files": 8,
+            "inside": 0.15000000596046448,
+            "path": "web/src/components/MemoEditor/edit/services"
+          }
+        ],
+        [
+          {
+            "about": [
+              "editor",
+              "ui",
+              "snapshot"
+            ],
+            "altitude": 70,
+            "files": 5,
+            "inside": 0.30000001192092896,
+            "path": "web/src/components/MemoEditor/edit/state"
+          },
+          {
+            "about": [
+              "order",
+              "map",
+              "uploaded"
+            ],
+            "altitude": 73,
+            "files": 2,
+            "inside": 0.0,
+            "path": "web/src/components/MemoEditor/edit/utils"
+          }
+        ],
+        [
+          {
+            "about": [
+              "file",
+              "category",
+              "media"
+            ],
+            "altitude": 44,
+            "files": 5,
+            "inside": 0.019999999552965164,
+            "path": "web/src/components/MemoEditor/edit/types"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "markdown",
+      "rows": [
+        [
+          {
+            "about": [
+              "link",
+              "linkify",
+              "transformer"
+            ],
+            "altitude": 13,
+            "files": 4,
+            "inside": 0.20999999344348907,
+            "path": "markdown/extensions"
+          },
+          {
+            "about": [
+              "buffer",
+              "depth",
+              "list"
+            ],
+            "altitude": 26,
+            "files": 1,
+            "inside": 0.0,
+            "path": "markdown/renderer"
+          }
+        ],
+        [
+          {
+            "about": [
+              "emoji",
+              "unicode",
+              "field"
+            ],
+            "altitude": 51,
+            "files": 7,
+            "inside": 0.17000000178813934,
+            "path": "markdown/parser"
+          }
+        ],
+        [
+          {
+            "about": [
+              "gast",
+              "tag",
+              "email"
+            ],
+            "altitude": 66,
+            "files": 5,
+            "inside": 0.0,
+            "path": "markdown/ast"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "core/access",
+        "core/memoembedding",
+        "core/memoexport"
+      ],
+      "path": "core",
+      "rows": [
+        [
+          {
+            "about": [
+              "resource",
+              "path",
+              "message"
+            ],
+            "altitude": 54,
+            "files": 9,
+            "inside": 0.2800000011920929,
+            "path": "core/configuration"
+          }
+        ],
+        [
+          {
+            "about": [
+              "oauth2",
+              "url",
+              "authentication"
+            ],
+            "altitude": 18,
+            "files": 2,
+            "inside": 0.0,
+            "path": "core/identityprovider"
+          },
+          {
+            "about": [
+              "storage",
+              "s3",
+              "ai"
+            ],
+            "altitude": 17,
+            "files": 2,
+            "inside": 0.0,
+            "path": "core/instancesetting"
+          },
+          {
+            "about": [
+              "role",
+              "password",
+              "user"
+            ],
+            "altitude": 54,
+            "files": 1,
+            "inside": 0.0,
+            "path": "core/user"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "provider/ai",
+      "rows": [
+        [
+          {
+            "about": [
+              "filename",
+              "stt",
+              "language"
+            ],
+            "altitude": 16,
+            "files": 4,
+            "inside": 0.20999999344348907,
+            "path": "provider/ai/stt"
+          }
+        ],
+        [
+          {
+            "about": [
+              "genai",
+              "audiollm",
+              "gemini"
+            ],
+            "altitude": 7,
+            "files": 3,
+            "inside": 0.25,
+            "path": "provider/ai/audiollm"
+          }
+        ],
+        [
+          {
+            "about": [
+              "sample",
+              "opus",
+              "wav"
+            ],
+            "altitude": 5,
+            "files": 1,
+            "inside": 0.0,
+            "path": "provider/ai/audio"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 3239,
+  "name": "memos",
+  "schema": "lexis.audit/1"
+}

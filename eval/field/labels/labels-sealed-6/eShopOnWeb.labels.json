@@ -1,0 +1,12 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "PublicApi/AuthEndpoints/AuthenticateEndpoint.UserInfo.cs:5 is an apparently unused drifted copy of BlazorShared/Authorization/UserInfo.cs:5 (which has Token)."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "src/PublicApi/AuthEndpoints/AuthenticateEndpoint.ClaimValue.cs:3 duplicates src/BlazorShared/Authorization/ClaimValue.cs:3, differing only in string.Empty defaults."
+ }
+]

@@ -1,0 +1,4889 @@
+{
+  "areas": [
+    {
+      "across": [
+        [
+          "db/migrate",
+          43
+        ],
+        [
+          "app/models/concerns/edition",
+          29
+        ],
+        [
+          "app/services",
+          20
+        ],
+        [
+          "app/models",
+          15
+        ],
+        [
+          "db/data_migration",
+          15
+        ],
+        [
+          "app/controllers/admin",
+          14
+        ],
+        [
+          "app/components/admin/editions",
+          9
+        ],
+        [
+          "app/models/concerns/edition/scopes",
+          9
+        ],
+        [
+          "app/models/concerns/standard_edition",
+          8
+        ],
+        [
+          "features/step_definitions",
+          7
+        ],
+        [
+          "app/components/admin/edition_images",
+          3
+        ],
+        [
+          "app/components/admin/editions/show",
+          3
+        ],
+        [
+          "app/helpers/admin",
+          3
+        ],
+        [
+          "app/sidekiq",
+          3
+        ],
+        [
+          "lib/whitehall/authority/rules",
+          2
+        ],
+        [
+          "app/assets/javascripts/admin/views",
+          1
+        ],
+        [
+          "app/models/admin",
+          1
+        ],
+        [
+          "app/models/standard_edition",
+          1
+        ],
+        [
+          "app/presenters/publishing_api",
+          1
+        ],
+        [
+          "app/presenters/publishing_api/payload_builder",
+          1
+        ],
+        [
+          "app/services/service_listeners",
+          1
+        ],
+        [
+          "app/services/standard_edition",
+          1
+        ],
+        [
+          "app/services/standard_edition_migrator",
+          1
+        ],
+        [
+          "config/initializers",
+          1
+        ],
+        [
+          "features/support",
+          1
+        ],
+        [
+          "lib/data_hygiene",
+          1
+        ],
+        [
+          "lib/govspeak",
+          1
+        ],
+        [
+          "script",
+          1
+        ]
+      ],
+      "files": [
+        "app/assets/javascripts/admin/views/edition-form.js",
+        "app/components/admin/edition_images/image_card_component.rb",
+        "app/components/admin/edition_images/image_upload_component.rb",
+        "app/components/admin/edition_images/lead_image_card_component.rb",
+        "app/components/admin/editions/audit_trail_entry_component.rb",
+        "app/components/admin/editions/document_history_tab_component.rb",
+        "app/components/admin/editions/document_type_change_summary.rb",
+        "app/components/admin/editions/editorial_remark_component.rb",
+        "app/components/admin/editions/first_published_at_component.rb",
+        "app/components/admin/editions/history_mode_form_controls.rb",
+        "app/components/admin/editions/host_content_update_event_component.rb",
+        "app/components/admin/editions/language_select_form_control.rb",
+        "app/components/admin/editions/show/preview_component.rb",
+        "app/components/admin/editions/show/sidebar_actions_component.rb",
+        "app/components/admin/editions/show/translations.rb",
+        "app/components/admin/editions/tags_component.rb",
+        "app/controllers/admin/edition_access_limited_controller.rb",
+        "app/controllers/admin/edition_change_notes_controller.rb",
+        "app/controllers/admin/edition_document_history_controller.rb",
+        "app/controllers/admin/edition_images_controller.rb",
+        "app/controllers/admin/edition_tags_controller.rb",
+        "app/controllers/admin/edition_translations_controller.rb",
+        "app/controllers/admin/edition_unpublishing_controller.rb",
+        "app/controllers/admin/edition_workflow_controller.rb",
+        "app/controllers/admin/edition_world_tags_controller.rb",
+        "app/controllers/admin/editions_controller.rb",
+        "app/controllers/admin/generic_editions_controller.rb",
+        "app/controllers/admin/standard_edition_navigations_controller.rb",
+        "app/controllers/admin/standard_edition_translations_controller.rb",
+        "app/controllers/admin/standard_editions_controller.rb",
+        "app/helpers/admin/edition_actions_helper.rb",
+        "app/helpers/admin/edition_routes_helper.rb",
+        "app/helpers/admin/editions_helper.rb",
+        "app/models/admin/edition_filter.rb",
+        "app/models/concerns/edition/active_editors.rb",
+        "app/models/concerns/edition/alternative_format_provider.rb",
+        "app/models/concerns/edition/appointment.rb",
+        "app/models/concerns/edition/base_permission_methods.rb",
+        "app/models/concerns/edition/featurable.rb",
+        "app/models/concerns/edition/has_document_collections.rb",
+        "app/models/concerns/edition/has_opening_and_closing_dates.rb",
+        "app/models/concerns/edition/identifiable.rb",
+        "app/models/concerns/edition/images.rb",
+        "app/models/concerns/edition/limited_access.rb",
+        "app/models/concerns/edition/national_applicability.rb",
+        "app/models/concerns/edition/null_attachables.rb",
+        "app/models/concerns/edition/null_images.rb",
+        "app/models/concerns/edition/null_world_locations.rb",
+        "app/models/concerns/edition/organisations.rb",
+        "app/models/concerns/edition/publishing.rb",
+        "app/models/concerns/edition/related_documents.rb",
+        "app/models/concerns/edition/role_appointments.rb",
+        "app/models/concerns/edition/roles.rb",
+        "app/models/concerns/edition/scopes.rb",
+        "app/models/concerns/edition/scopes/filterable_by_author.rb",
+        "app/models/concerns/edition/scopes/filterable_by_broken_links.rb",
+        "app/models/concerns/edition/scopes/filterable_by_date.rb",
+        "app/models/concerns/edition/scopes/filterable_by_invalid.rb",
+        "app/models/concerns/edition/scopes/filterable_by_type.rb",
+        "app/models/concerns/edition/scopes/filterable_by_world_location.rb",
+        "app/models/concerns/edition/scopes/findable_by_organisation.rb",
+        "app/models/concerns/edition/scopes/orderable.rb",
+        "app/models/concerns/edition/scopes/searchable_by_title.rb",
+        "app/models/concerns/edition/social_media_accounts.rb",
+        "app/models/concerns/edition/statistical_data_sets.rb",
+        "app/models/concerns/edition/taggable_organisations.rb",
+        "app/models/concerns/edition/topical_events.rb",
+        "app/models/concerns/edition/traits.rb",
+        "app/models/concerns/edition/translatable.rb",
+        "app/models/concerns/edition/workflow.rb",
+        "app/models/concerns/edition/world_locations.rb",
+        "app/models/concerns/edition/worldwide_organisations.rb",
+        "app/models/concerns/standard_edition/child_document.rb",
+        "app/models/concerns/standard_edition/has_block_content.rb",
+        "app/models/concerns/standard_edition/has_navigation.rb",
+        "app/models/concerns/standard_edition/lead_image.rb",
+        "app/models/concerns/standard_edition/parent_document.rb",
+        "app/models/concerns/standard_edition/publishing_prerequisites.rb",
+        "app/models/concerns/standard_edition/tab_form.rb",
+        "app/models/concerns/standard_edition/taxon.rb",
+        "app/models/edition.rb",
+        "app/models/edition_author.rb",
+        "app/models/edition_dependency.rb",
+        "app/models/edition_lead_image.rb",
+        "app/models/edition_link.rb",
+        "app/models/edition_organisation.rb",
+        "app/models/edition_relation.rb",
+        "app/models/edition_role.rb",
+        "app/models/edition_role_appointment.rb",
+        "app/models/edition_statistical_data_set.rb",
+        "app/models/edition_world_location.rb",
+        "app/models/edition_worldwide_organisation.rb",
+        "app/models/navigation_edition.rb",
+        "app/models/recent_edition_opening.rb",
+        "app/models/standard_edition.rb",
+        "app/models/standard_edition/block_content.rb",
+        "app/presenters/publishing_api/payload_builder/standard_edition_images.rb",
+        "app/presenters/publishing_api/standard_edition_presenter.rb",
+        "app/services/draft_edition_updater.rb",
+        "app/services/edition_auth_bypass_asset_propagator.rb",
+        "app/services/edition_auth_bypass_revoker.rb",
+        "app/services/edition_auth_bypass_updater.rb",
+        "app/services/edition_deleter.rb",
+        "app/services/edition_force_publisher.rb",
+        "app/services/edition_force_scheduler.rb",
+        "app/services/edition_publisher.rb",
+        "app/services/edition_scheduler.rb",
+        "app/services/edition_service.rb",
+        "app/services/edition_service_coordinator.rb",
+        "app/services/edition_taxon_link_patcher.rb",
+        "app/services/edition_taxons_fetcher.rb",
+        "app/services/edition_unpublisher.rb",
+        "app/services/edition_unscheduler.rb",
+        "app/services/edition_unwithdrawer.rb",
+        "app/services/edition_withdrawer.rb",
+        "app/services/edition_world_taxon_link_patcher.rb",
+        "app/services/scheduled_edition_publisher.rb",
+        "app/services/service_listeners/edition_dependencies_populator.rb",
+        "app/services/standard_edition/hygiene_enforcer.rb",
+        "app/services/standard_edition_migrator.rb",
+        "app/services/standard_edition_migrator/base_recipe.rb",
+        "app/sidekiq/revalidate_edition_batch_job.rb",
+        "app/sidekiq/revalidate_editions_scheduler_job.rb",
+        "app/sidekiq/standard_edition_migrator_job.rb",
+        "config/initializers/edition_services.rb",
+        "db/data_migration/20230503074940_restore_deleted_edition.rb",
+        "db/data_migration/20230504091401_change_edition_withdrawal_date.rb",
+        "db/data_migration/20230816152924_remove_orphaned_edition_search_index_records.rb",
+        "db/data_migration/20230817121124_remove_orphaned_edition_search_index_records_two.rb",
+        "db/data_migration/20230927101500_migrate_unpublished_draft_editions_to_unpublished_state.rb",
+        "db/data_migration/20231025091943_backfill_edition_lead_images.rb",
+        "db/data_migration/20240815164440_remove_orphaned_edition_roles.rb",
+        "db/data_migration/20251205154118_fix_up_org_ordering_in_standard_editions.rb",
+        "db/data_migration/20260209092318_backfill_image_usage_on_deleted_editions.rb",
+        "db/data_migration/20260216110353_copy_slug_from_documents_to_editions.rb",
+        "db/data_migration/20260303120000_fix_documents_with_superseded_latest_editions.rb",
+        "db/data_migration/20260409100353_copy_slug_from_documents_to_edition_slug_override.rb",
+        "db/data_migration/20260505152712_backfill_slug_from_title_on_post_publication_editions.rb",
+        "db/data_migration/20260813130045_clear_auth_bypass_id_for_post_publication_editions.rb",
+        "db/data_migration/20261023120000_migrate_submitted_and_rejected_unpublished_editions.rb",
+        "db/migrate/20230307101416_add_mapped_specialist_topic_content_id_to_edition.rb",
+        "db/migrate/20230711090830_add_taxonomy_topic_email_override_to_editions.rb",
+        "db/migrate/20231030075543_create_edition_lead_images.rb",
+        "db/migrate/20231219154010_add_edition_roles.rb",
+        "db/migrate/20231227134311_add_edition_id_to_worldwide_offices.rb",
+        "db/migrate/20231228163205_add_logo_formatted_name_to_editions.rb",
+        "db/migrate/20240103112519_add_analytics_identifier_to_editions.rb",
+        "db/migrate/20240229163850_create_edition_editionable_worldwide_organisations.rb",
+        "db/migrate/20240418133820_remove_mapped_specialist_topic_content_id_from_editions.rb",
+        "db/migrate/20240501173819_add_visual_editor_to_editions.rb",
+        "db/migrate/20240520155856_add_index_to_editions_updated_at.rb",
+        "db/migrate/20240628082636_create_content_block_editions.rb",
+        "db/migrate/20240701080000_migrate_worldwide_organisations_to_editions.rb",
+        "db/migrate/20240716141505_create_content_block_edition_authors.rb",
+        "db/migrate/20240718152824_add_latest_edition_state_to_content_block_documents.rb",
+        "db/migrate/20240723101442_rename_edition_editionable_worldwide_organisations.rb",
+        "db/migrate/20240725144121_add_latest_edition_info_to_content_block_documents.rb",
+        "db/migrate/20240730134237_add_state_to_content_block_editions.rb",
+        "db/migrate/20240731143537_create_content_block_edition_organisations.rb",
+        "db/migrate/20240822112802_add_governments_foreign_key_to_editions.rb",
+        "db/migrate/20240829130419_add_scheduled_publication_to_content_block_edition.rb",
+        "db/migrate/20241111142527_add_instructions_to_publishers_to_content_block_editions.rb",
+        "db/migrate/20250106111536_add_title_to_content_block_editions.rb",
+        "db/migrate/20250121102923_add_internal_change_note_to_content_block_editions.rb",
+        "db/migrate/20250122155447_add_change_note_and_major_change_to_content_block_editions.rb",
+        "db/migrate/20250129095918_change_content_block_edition_change_note_fields_to_text.rb",
+        "db/migrate/20250220131003_add_fulltext_index_to_content_block_editions.rb",
+        "db/migrate/20250303152823_add_edition_id_to_link_checker_api_reports.rb",
+        "db/migrate/20250314093959_drop_edition_policies_table.rb",
+        "db/migrate/20250314094300_remove_relevant_to_local_government_column_from_editions.rb",
+        "db/migrate/20250314094940_make_edition_id_unique_on_link_checker_api_reports.rb",
+        "db/migrate/20250610095041_add_flexible_page_content_to_editions.rb",
+        "db/migrate/20250708124941_add_revalidated_at_timestamp_to_editions.rb",
+        "db/migrate/20260107120715_create_edition_links_table.rb",
+        "db/migrate/20260107195134_remove_news_article_type_id_from_editions.rb",
+        "db/migrate/20260205110846_add_slug_to_editions_table.rb",
+        "db/migrate/20260401151804_add_slug_override_to_editions.rb",
+        "db/migrate/20260414101848_add_slug_from_title_to_editions.rb",
+        "db/migrate/20260424093745_add_index_to_editions_slug_override.rb",
+        "db/migrate/20260603141011_add_access_limiting_to_editions.rb",
+        "db/migrate/20260603143138_allow_null_auth_bypass_id_on_editions.rb",
+        "db/migrate/20260722120000_remove_access_limited_from_editions.rb",
+        "db/migrate/20261113094429_create_navigation_and_navigation_edition.rb",
+        "features/step_definitions/edition_update_slug_steps.rb",
+        "features/step_definitions/most_recent_editions_steps.rb",
+        "features/step_definitions/standard_edition_featurings_steps.rb",
+        "features/step_definitions/standard_edition_navigation_steps.rb",
+        "features/step_definitions/standard_edition_parent_child_steps.rb",
+        "features/step_definitions/standard_edition_read_only_steps.rb",
+        "features/step_definitions/standard_edition_steps.rb",
+        "features/support/edition_filtering_helper.rb",
+        "lib/data_hygiene/edition_not_unpublished.rb",
+        "lib/govspeak/dependable_editions_extractor.rb",
+        "lib/whitehall/authority/rules/edition_rules.rb",
+        "lib/whitehall/authority/rules/standard_edition_rules.rb",
+        "script/benchmark_edition_search.rb"
+      ],
+      "name": "edition"
+    },
+    {
+      "across": [
+        [
+          "app/presenters/publishing_api",
+          37
+        ],
+        [
+          "app/presenters/publishing_api/payload_builder",
+          25
+        ],
+        [
+          "app/sidekiq",
+          14
+        ],
+        [
+          "app/helpers/presenters/publishing_api",
+          5
+        ],
+        [
+          "app/services/service_listeners",
+          3
+        ],
+        [
+          "config/initializers",
+          2
+        ],
+        [
+          "lib",
+          2
+        ],
+        [
+          "lib/data_hygiene",
+          2
+        ],
+        [
+          "lib/tasks",
+          2
+        ],
+        [
+          "lib/whitehall",
+          2
+        ],
+        [
+          "app/presenters",
+          1
+        ],
+        [
+          "features/step_definitions",
+          1
+        ],
+        [
+          "features/support",
+          1
+        ],
+        [
+          "lib/collectors",
+          1
+        ],
+        [
+          "lib/taxonomy",
+          1
+        ],
+        [
+          "lib/whitehall/publishing_api",
+          1
+        ]
+      ],
+      "files": [
+        "app/helpers/presenters/publishing_api/default_news_image_helper.rb",
+        "app/helpers/presenters/publishing_api/featured_documents_helper.rb",
+        "app/helpers/presenters/publishing_api/nation_applicability_helper.rb",
+        "app/helpers/presenters/publishing_api/payload_headings_helper.rb",
+        "app/helpers/presenters/publishing_api/update_type_helper.rb",
+        "app/presenters/publishing_api/base_item_presenter.rb",
+        "app/presenters/publishing_api/call_for_evidence_presenter.rb",
+        "app/presenters/publishing_api/consultation_presenter.rb",
+        "app/presenters/publishing_api/contact_presenter.rb",
+        "app/presenters/publishing_api/corporate_information_page_presenter.rb",
+        "app/presenters/publishing_api/detailed_guide_presenter.rb",
+        "app/presenters/publishing_api/document_collection_presenter.rb",
+        "app/presenters/publishing_api/embassies_index_presenter.rb",
+        "app/presenters/publishing_api/fatality_notice_presenter.rb",
+        "app/presenters/publishing_api/government_presenter.rb",
+        "app/presenters/publishing_api/historical_account_presenter.rb",
+        "app/presenters/publishing_api/historical_accounts_index_presenter.rb",
+        "app/presenters/publishing_api/how_government_works_enable_reshuffle_presenter.rb",
+        "app/presenters/publishing_api/how_government_works_presenter.rb",
+        "app/presenters/publishing_api/html_attachment_presenter.rb",
+        "app/presenters/publishing_api/ministers_index_enable_reshuffle_presenter.rb",
+        "app/presenters/publishing_api/ministers_index_presenter.rb",
+        "app/presenters/publishing_api/navigation_presenter.rb",
+        "app/presenters/publishing_api/operational_field_presenter.rb",
+        "app/presenters/publishing_api/operational_fields_index_presenter.rb",
+        "app/presenters/publishing_api/organisation_presenter.rb",
+        "app/presenters/publishing_api/organisations_index_presenter.rb",
+        "app/presenters/publishing_api/payload_builder/access_limitation.rb",
+        "app/presenters/publishing_api/payload_builder/analytics_identifier.rb",
+        "app/presenters/publishing_api/payload_builder/attachments.rb",
+        "app/presenters/publishing_api/payload_builder/block_content.rb",
+        "app/presenters/publishing_api/payload_builder/change_history.rb",
+        "app/presenters/publishing_api/payload_builder/configurable_document_links.rb",
+        "app/presenters/publishing_api/payload_builder/corporate_information_page.rb",
+        "app/presenters/publishing_api/payload_builder/documents.rb",
+        "app/presenters/publishing_api/payload_builder/emphasised_organisations.rb",
+        "app/presenters/publishing_api/payload_builder/external_url.rb",
+        "app/presenters/publishing_api/payload_builder/features.rb",
+        "app/presenters/publishing_api/payload_builder/first_public_at.rb",
+        "app/presenters/publishing_api/payload_builder/first_published_at.rb",
+        "app/presenters/publishing_api/payload_builder/headings.rb",
+        "app/presenters/publishing_api/payload_builder/last_edited_by_editor_id.rb",
+        "app/presenters/publishing_api/payload_builder/links.rb",
+        "app/presenters/publishing_api/payload_builder/national_applicability.rb",
+        "app/presenters/publishing_api/payload_builder/people.rb",
+        "app/presenters/publishing_api/payload_builder/political_details.rb",
+        "app/presenters/publishing_api/payload_builder/polymorphic_path.rb",
+        "app/presenters/publishing_api/payload_builder/public_document_path.rb",
+        "app/presenters/publishing_api/payload_builder/roles.rb",
+        "app/presenters/publishing_api/payload_builder/routes.rb",
+        "app/presenters/publishing_api/payload_builder/tag_details.rb",
+        "app/presenters/publishing_api/payload_builder/topical_events.rb",
+        "app/presenters/publishing_api/person_presenter.rb",
+        "app/presenters/publishing_api/policy_group_presenter.rb",
+        "app/presenters/publishing_api/publication_presenter.rb",
+        "app/presenters/publishing_api/publish_intent_presenter.rb",
+        "app/presenters/publishing_api/role_appointment_presenter.rb",
+        "app/presenters/publishing_api/role_presenter.rb",
+        "app/presenters/publishing_api/speech_presenter.rb",
+        "app/presenters/publishing_api/statistical_data_set_presenter.rb",
+        "app/presenters/publishing_api/statistics_announcement_presenter.rb",
+        "app/presenters/publishing_api/world_index_presenter.rb",
+        "app/presenters/publishing_api/world_location_news_presenter.rb",
+        "app/presenters/publishing_api/world_location_presenter.rb",
+        "app/presenters/publishing_api/worldwide_office_presenter.rb",
+        "app/presenters/publishing_api/worldwide_organisation_page_presenter.rb",
+        "app/presenters/publishing_api/worldwide_organisation_presenter.rb",
+        "app/presenters/publishing_api_presenters.rb",
+        "app/services/service_listeners/publishing_api_associated_documents.rb",
+        "app/services/service_listeners/publishing_api_navigation.rb",
+        "app/services/service_listeners/publishing_api_pusher.rb",
+        "app/sidekiq/patch_links_publishing_api_job.rb",
+        "app/sidekiq/present_page_to_publishing_api_job.rb",
+        "app/sidekiq/publishing_api_discard_draft_job.rb",
+        "app/sidekiq/publishing_api_document_republishing_job.rb",
+        "app/sidekiq/publishing_api_draft_update_job.rb",
+        "app/sidekiq/publishing_api_gone_job.rb",
+        "app/sidekiq/publishing_api_job.rb",
+        "app/sidekiq/publishing_api_links_job.rb",
+        "app/sidekiq/publishing_api_redirect_job.rb",
+        "app/sidekiq/publishing_api_schedule_job.rb",
+        "app/sidekiq/publishing_api_unpublishing_job.rb",
+        "app/sidekiq/publishing_api_unschedule_job.rb",
+        "app/sidekiq/publishing_api_withdrawal_job.rb",
+        "app/sidekiq/scheduled_publishing_job.rb",
+        "config/initializers/govuk_publishing_components.rb",
+        "config/initializers/publishing_api.rb",
+        "features/step_definitions/force_publishing_steps.rb",
+        "features/support/publishing_api.rb",
+        "lib/collectors/scheduled_publishing_collector.rb",
+        "lib/data_hygiene/publishing_api_document_republisher.rb",
+        "lib/data_hygiene/publishing_api_html_attachment_redirector.rb",
+        "lib/present_page_to_publishing_api.rb",
+        "lib/publishes_to_publishing_api.rb",
+        "lib/tasks/publishing_api.rake",
+        "lib/tasks/scheduled_publishing.rake",
+        "lib/taxonomy/publishing_api_adapter.rb",
+        "lib/whitehall/publishing_api.rb",
+        "lib/whitehall/publishing_api/redirect.rb",
+        "lib/whitehall/publishing_app.rb"
+      ],
+      "name": "publishing"
+    },
+    {
+      "across": [
+        [
+          "db/migrate",
+          19
+        ],
+        [
+          "app/models",
+          9
+        ],
+        [
+          "app/controllers/admin",
+          7
+        ],
+        [
+          "db/data_migration",
+          6
+        ],
+        [
+          "app/helpers/admin",
+          2
+        ],
+        [
+          "features/step_definitions",
+          2
+        ],
+        [
+          "lib/data_hygiene",
+          2
+        ],
+        [
+          "app/assets/javascripts/admin/views",
+          1
+        ],
+        [
+          "app/components/admin/organisations/show",
+          1
+        ],
+        [
+          "app/components/admin/worldwide_organisation_pages/index",
+          1
+        ],
+        [
+          "app/controllers/concerns",
+          1
+        ],
+        [
+          "app/helpers",
+          1
+        ],
+        [
+          "app/models/concerns/organisation",
+          1
+        ],
+        [
+          "app/services/service_listeners",
+          1
+        ],
+        [
+          "config",
+          1
+        ],
+        [
+          "features/support",
+          1
+        ],
+        [
+          "lib/whitehall",
+          1
+        ],
+        [
+          "lib/whitehall/authority/rules",
+          1
+        ]
+      ],
+      "files": [
+        "app/assets/javascripts/admin/views/organisation-form.js",
+        "app/components/admin/organisations/show/summary_list_component.rb",
+        "app/components/admin/worldwide_organisation_pages/index/summary_card_component.rb",
+        "app/controllers/admin/organisation_people_controller.rb",
+        "app/controllers/admin/organisation_translations_controller.rb",
+        "app/controllers/admin/organisations_about_controller.rb",
+        "app/controllers/admin/organisations_controller.rb",
+        "app/controllers/admin/worldwide_organisation_page_translations_controller.rb",
+        "app/controllers/admin/worldwide_organisation_pages_controller.rb",
+        "app/controllers/admin/worldwide_organisations_controller.rb",
+        "app/controllers/concerns/organisations_concern.rb",
+        "app/helpers/admin/organisation_helper.rb",
+        "app/helpers/admin/worldwide_organisations_helper.rb",
+        "app/helpers/organisation_helper.rb",
+        "app/models/access_limiting_organisation.rb",
+        "app/models/concerns/organisation/organisation_type_concern.rb",
+        "app/models/organisation.rb",
+        "app/models/organisation_brand_colour.rb",
+        "app/models/organisation_logo_type.rb",
+        "app/models/organisation_role.rb",
+        "app/models/organisation_type.rb",
+        "app/models/statistics_announcement_organisation.rb",
+        "app/models/worldwide_organisation.rb",
+        "app/models/worldwide_organisation_page.rb",
+        "app/services/service_listeners/featurable_organisation_republisher.rb",
+        "config/worldwide_tagging_organisations.yml",
+        "db/data_migration/20230424100641_add_initial_worldwide_organisation_audits.rb",
+        "db/data_migration/20230518160200_reinstate_independent_agricultural_appeals_panel_organisation.rb",
+        "db/data_migration/20240201110922_populate_missing_worldwide_organisation_unpublishing.rb",
+        "db/data_migration/20240712162940_remove_organisation_link_for_minister_for_disabled_people_health_work_role.rb",
+        "db/data_migration/20260310122314_clear_stuck_worldwide_organisation_default_news_image_field.rb",
+        "db/data_migration/20260317080737_remove_duplicated_worldwide_organisations_from_world_news_stories.rb",
+        "db/migrate/20230428141937_add_default_access_and_opening_times_to_worldwide_organisation.rb",
+        "db/migrate/20230504163453_remove_services_from_worldwide_organisation_translations.rb",
+        "db/migrate/20230505150919_copy_access_and_opening_times_to_worldwide_organisations_and_offices.rb",
+        "db/migrate/20230822071629_remove_default_access_and_opening_times_from_worldwide_organisations.rb",
+        "db/migrate/20231025154359_add_featured_image_data_ref_to_organisations.rb",
+        "db/migrate/20231031222012_remove_default_news_organisation_image_data_from_organisations.rb",
+        "db/migrate/20231107102144_remove_default_news_organisation_image_data_from_worldwide_organisations.rb",
+        "db/migrate/20231130160710_drop_default_news_organisation_image_data.rb",
+        "db/migrate/20240325104416_create_worldwide_organisation_pages.rb",
+        "db/migrate/20240410133547_add_content_id_to_worldwide_organisation_pages.rb",
+        "db/migrate/20240412103303_add_worldwide_organisation_page_translations_table.rb",
+        "db/migrate/20240422091946_remove_worldwide_organisation_page_fields.rb",
+        "db/migrate/20240530154757_rename_all_organisation_about_us_pages_bulk_content_type.rb",
+        "db/migrate/20240618123401_add_organisation_id_to_republishing_event.rb",
+        "db/migrate/20240718091749_remove_non_editionable_worldwide_organisations.rb",
+        "db/migrate/20240723115422_rename_editionable_worldwide_organisation_polymorphic_relationships.rb",
+        "db/migrate/20241220143730_remove_important_board_members_from_organisations.rb",
+        "db/migrate/20260527105725_create_access_limiting_organisation.rb",
+        "db/migrate/20260714120000_backfill_access_limiting_organisations.rb",
+        "features/step_definitions/organisation_steps.rb",
+        "features/step_definitions/worldwide_organisation_steps.rb",
+        "features/support/organisation_test_helper.rb",
+        "lib/data_hygiene/bulk_organisation_updater.rb",
+        "lib/data_hygiene/organisation_reslugger.rb",
+        "lib/whitehall/authority/rules/organisation_rules.rb",
+        "lib/whitehall/whip_organisation.rb"
+      ],
+      "name": "organisation"
+    },
+    {
+      "across": [
+        [
+          "app/assets/javascripts/admin/analytics-modules",
+          7
+        ],
+        [
+          "app/sidekiq",
+          7
+        ],
+        [
+          "app/assets/javascripts/admin/modules",
+          6
+        ],
+        [
+          "db/data_migration",
+          6
+        ],
+        [
+          "db/migrate",
+          5
+        ],
+        [
+          "app/services/asset_manager",
+          4
+        ],
+        [
+          "app/assets/javascripts",
+          3
+        ],
+        [
+          "app/assets/javascripts/components",
+          3
+        ],
+        [
+          "app/assets/javascripts/admin",
+          2
+        ],
+        [
+          "app/assets/javascripts/admin/views",
+          2
+        ],
+        [
+          "app/services/service_listeners",
+          2
+        ],
+        [
+          "app/assets/config",
+          1
+        ],
+        [
+          "app/models",
+          1
+        ],
+        [
+          "config/initializers",
+          1
+        ],
+        [
+          "features/support",
+          1
+        ],
+        [
+          "lib",
+          1
+        ],
+        [
+          "lib/tasks",
+          1
+        ],
+        [
+          "lib/whitehall",
+          1
+        ]
+      ],
+      "files": [
+        "app/assets/config/manifest.js",
+        "app/assets/javascripts/admin/analytics-modules/ga4-button-setup.js",
+        "app/assets/javascripts/admin/analytics-modules/ga4-finder-setup.js",
+        "app/assets/javascripts/admin/analytics-modules/ga4-form-setup.js",
+        "app/assets/javascripts/admin/analytics-modules/ga4-index-section-setup.js",
+        "app/assets/javascripts/admin/analytics-modules/ga4-paste-tracker.js",
+        "app/assets/javascripts/admin/analytics-modules/ga4-search-results-setup.js",
+        "app/assets/javascripts/admin/analytics-modules/ga4-search-setup.js",
+        "app/assets/javascripts/admin/domain-config.js",
+        "app/assets/javascripts/admin/modules/cachebust-link.js",
+        "app/assets/javascripts/admin/modules/image-processing-checker.js",
+        "app/assets/javascripts/admin/modules/locale-switcher.js",
+        "app/assets/javascripts/admin/modules/navbar-toggle.js",
+        "app/assets/javascripts/admin/modules/paste-html-to-govspeak.js",
+        "app/assets/javascripts/admin/modules/prevent-multiple-form-submissions.js",
+        "app/assets/javascripts/admin/stop-scripts-nomodule.js",
+        "app/assets/javascripts/admin/views/broken-links-report.js",
+        "app/assets/javascripts/admin/views/unpublish-display-conditions.js",
+        "app/assets/javascripts/application.js",
+        "app/assets/javascripts/components/govspeak-editor.js",
+        "app/assets/javascripts/components/image-cropper.js",
+        "app/assets/javascripts/components/miller-columns.js",
+        "app/assets/javascripts/es6-components.js",
+        "app/assets/javascripts/test-dependencies.js",
+        "app/models/asset.rb",
+        "app/services/asset_manager/asset_deleter.rb",
+        "app/services/asset_manager/asset_updater.rb",
+        "app/services/asset_manager/attachment_updater.rb",
+        "app/services/asset_manager/service_helper.rb",
+        "app/services/service_listeners/attachment_asset_publisher.rb",
+        "app/services/service_listeners/draft_attachment_asset_discarder.rb",
+        "app/sidekiq/asset_manager_attachment_metadata_job.rb",
+        "app/sidekiq/asset_manager_attachment_redirect_url_update_job.rb",
+        "app/sidekiq/asset_manager_create_asset_job.rb",
+        "app/sidekiq/asset_manager_delete_asset_job.rb",
+        "app/sidekiq/asset_manager_update_asset_job.rb",
+        "app/sidekiq/delete_attachment_asset_job.rb",
+        "app/sidekiq/publish_attachment_asset_job.rb",
+        "config/initializers/assets.rb",
+        "db/data_migration/20250708070143_remove_thumbnail_assets.rb",
+        "db/data_migration/20250819124719_fix_up_orphaned_assets.rb",
+        "db/data_migration/20250915164800_fix_up_orphaned_assets.rb",
+        "db/data_migration/20250916083556_fix_up_orphaned_asset.rb",
+        "db/data_migration/20260812133443_backfill_access_limiting_ids_on_public_attachment_assets.rb",
+        "db/data_migration/20261208120000_publish_stuck_speech_and_fatality_notice_image_assets.rb",
+        "db/migrate/20230629135717_create_assets.rb",
+        "db/migrate/20230726110128_add_polymorphic_relationship_to_assets.rb",
+        "db/migrate/20230906151938_add_filename_to_assets.rb",
+        "db/migrate/20230926100313_remove_uploaded_to_asset_manager_at_from_attachment_data.rb",
+        "db/migrate/20240102114732_add_asset_manager_id_index_to_assets_table.rb",
+        "features/support/asset_manager_helper.rb",
+        "lib/asset_manager_access_limitation.rb",
+        "lib/tasks/assets.rake",
+        "lib/whitehall/asset_manager_storage.rb"
+      ],
+      "name": "asset"
+    },
+    {
+      "across": [
+        [
+          "app/controllers/admin",
+          7
+        ],
+        [
+          "app/models",
+          7
+        ],
+        [
+          "db/migrate",
+          5
+        ],
+        [
+          "db/data_migration",
+          4
+        ],
+        [
+          "features/step_definitions",
+          4
+        ],
+        [
+          "app/helpers/admin",
+          3
+        ],
+        [
+          "features/support",
+          2
+        ],
+        [
+          "lib/whitehall/authority/rules",
+          2
+        ],
+        [
+          "app/assets/javascripts/admin/modules",
+          1
+        ],
+        [
+          "app/components/admin/features",
+          1
+        ],
+        [
+          "app/controllers",
+          1
+        ],
+        [
+          "app/controllers/concerns",
+          1
+        ],
+        [
+          "app/decorators/document/paginated_timeline",
+          1
+        ],
+        [
+          "app/helpers",
+          1
+        ],
+        [
+          "app/models/document",
+          1
+        ],
+        [
+          "app/models/document_collection_non_whitehall_link",
+          1
+        ],
+        [
+          "app/presenters",
+          1
+        ],
+        [
+          "app/queries/document",
+          1
+        ],
+        [
+          "app/sidekiq",
+          1
+        ],
+        [
+          "app/uploaders",
+          1
+        ],
+        [
+          "config/initializers",
+          1
+        ],
+        [
+          "lib/data_hygiene",
+          1
+        ]
+      ],
+      "files": [
+        "app/assets/javascripts/admin/modules/document-history-paginator.js",
+        "app/components/admin/features/featured_documents_table_component.rb",
+        "app/controllers/admin/document_collection_email_subscriptions_controller.rb",
+        "app/controllers/admin/document_collection_group_document_search_controller.rb",
+        "app/controllers/admin/document_collection_group_memberships_controller.rb",
+        "app/controllers/admin/document_collection_groups_controller.rb",
+        "app/controllers/admin/document_collections_controller.rb",
+        "app/controllers/admin/documents_controller.rb",
+        "app/controllers/admin/new_document_controller.rb",
+        "app/controllers/concerns/document_types_concern.rb",
+        "app/controllers/document_list_export_request_controller.rb",
+        "app/decorators/document/paginated_timeline/version_decorator.rb",
+        "app/helpers/admin/document_collection_email_override_helper.rb",
+        "app/helpers/admin/document_collection_group_memberships_helper.rb",
+        "app/helpers/admin/new_document_helper.rb",
+        "app/helpers/document_helper.rb",
+        "app/models/configurable_document_type.rb",
+        "app/models/document.rb",
+        "app/models/document/paginated_timeline.rb",
+        "app/models/document_collection.rb",
+        "app/models/document_collection_group.rb",
+        "app/models/document_collection_group_membership.rb",
+        "app/models/document_collection_non_whitehall_link.rb",
+        "app/models/document_collection_non_whitehall_link/govuk_url.rb",
+        "app/models/document_history.rb",
+        "app/presenters/document_list_export_presenter.rb",
+        "app/queries/document/paginated_timeline_query.rb",
+        "app/sidekiq/document_list_export_job.rb",
+        "app/uploaders/response_document_uploader.rb",
+        "config/initializers/configurable_document_type.rb",
+        "db/data_migration/20231219193828_backfill_documents_with_blank_slugs.rb",
+        "db/data_migration/20240312153326_unpublish_unpublished_documents.rb",
+        "db/data_migration/20251110155447_redirect_armed_forces_covenant_documents_to_finder.rb",
+        "db/data_migration/20260522114307_backfill_parent_document_url_for_non_editionable_attachables.rb",
+        "db/migrate/20230915163657_add_index_for_document_content_ids.rb",
+        "db/migrate/20240627142613_create_content_block_documents.rb",
+        "db/migrate/20241015123028_add_content_id_alias_to_content_block_documents.rb",
+        "db/migrate/20250106160308_change_title_to_sluggable_string_on_content_block_documents.rb",
+        "db/migrate/20260413155934_remove_slug_from_documents.rb",
+        "features/step_definitions/document_collection_steps.rb",
+        "features/step_definitions/document_steps.rb",
+        "features/step_definitions/unpublishing_published_documents_steps.rb",
+        "features/step_definitions/unwithdrawing_withdrawn_documents_steps.rb",
+        "features/support/configurable_document_type_helper.rb",
+        "features/support/document_helper.rb",
+        "lib/data_hygiene/deleted_document_restorer.rb",
+        "lib/whitehall/authority/rules/configurable_document_type_rules.rb",
+        "lib/whitehall/authority/rules/document_rules.rb"
+      ],
+      "name": "document"
+    },
+    {
+      "across": [
+        [
+          "features/step_definitions",
+          45
+        ]
+      ],
+      "files": [
+        "features/step_definitions/admin_activity_steps.rb",
+        "features/step_definitions/admin_broken_link_reporting_steps.rb",
+        "features/step_definitions/admin_dashboard_steps.rb",
+        "features/step_definitions/admin_excluded_nations_steps.rb",
+        "features/step_definitions/admin_history_pagination_steps.rb",
+        "features/step_definitions/admin_limit_access_steps.rb",
+        "features/step_definitions/admin_statistical_data_sets_steps.rb",
+        "features/step_definitions/admin_statistics_announcements_steps.rb",
+        "features/step_definitions/admin_world_locations_steps.rb",
+        "features/step_definitions/attachment_steps.rb",
+        "features/step_definitions/bulk_republishing_content_steps.rb",
+        "features/step_definitions/cabinet_ministers_steps.rb",
+        "features/step_definitions/call_for_evidence_steps.rb",
+        "features/step_definitions/consultation_steps.rb",
+        "features/step_definitions/content_block_update_steps.rb",
+        "features/step_definitions/destroy_draft_steps.rb",
+        "features/step_definitions/detailed_guide_steps.rb",
+        "features/step_definitions/editorial_remarks.rb",
+        "features/step_definitions/fatalities_steps.rb",
+        "features/step_definitions/field_of_operation_steps.rb",
+        "features/step_definitions/government_steps.rb",
+        "features/step_definitions/image_steps.rb",
+        "features/step_definitions/new_tagging_workflow_steps.rb",
+        "features/step_definitions/person_steps.rb",
+        "features/step_definitions/policy_group_steps.rb",
+        "features/step_definitions/policy_steps.rb",
+        "features/step_definitions/previously_published_steps.rb",
+        "features/step_definitions/promotional_features_steps.rb",
+        "features/step_definitions/publication_steps.rb",
+        "features/step_definitions/republishing_content_steps.rb.rb",
+        "features/step_definitions/retagging_content_steps.rb",
+        "features/step_definitions/review_reminder_steps.rb",
+        "features/step_definitions/role_steps.rb",
+        "features/step_definitions/session_steps.rb",
+        "features/step_definitions/sitewide_settings_steps.rb",
+        "features/step_definitions/speech_steps.rb",
+        "features/step_definitions/statistical_data_set_steps.rb",
+        "features/step_definitions/tagging_steps.rb",
+        "features/step_definitions/time_steps.rb",
+        "features/step_definitions/translated_content_steps.rb",
+        "features/step_definitions/upload_steps.rb",
+        "features/step_definitions/user_steps.rb",
+        "features/step_definitions/viewing_published_statistical_data_sets_steps.rb",
+        "features/step_definitions/world_location_news_steps.rb",
+        "features/step_definitions/world_location_steps.rb"
+      ],
+      "name": "step"
+    },
+    {
+      "across": [
+        [
+          "app/models",
+          18
+        ],
+        [
+          "app/controllers/admin",
+          3
+        ],
+        [
+          "db/data_migration",
+          2
+        ],
+        [
+          "db/migrate",
+          2
+        ],
+        [
+          "app/helpers/admin",
+          1
+        ],
+        [
+          "app/presenters",
+          1
+        ],
+        [
+          "features/support",
+          1
+        ],
+        [
+          "lib/data_hygiene",
+          1
+        ],
+        [
+          "lib/whitehall/authority/rules",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/role_appointments_controller.rb",
+        "app/controllers/admin/role_translations_controller.rb",
+        "app/controllers/admin/roles_controller.rb",
+        "app/helpers/admin/roles_helper.rb",
+        "app/models/ambassador_role.rb",
+        "app/models/board_member_role.rb",
+        "app/models/chief_professional_officer_role.rb",
+        "app/models/chief_scientific_advisor_role.rb",
+        "app/models/deputy_head_of_mission_role.rb",
+        "app/models/governor_role.rb",
+        "app/models/high_commissioner_role.rb",
+        "app/models/historical_account_role.rb",
+        "app/models/judge_role.rb",
+        "app/models/military_role.rb",
+        "app/models/ministerial_role.rb",
+        "app/models/role.rb",
+        "app/models/role_appointment.rb",
+        "app/models/role_attends_cabinet_type.rb",
+        "app/models/role_payment_type.rb",
+        "app/models/special_representative_role.rb",
+        "app/models/traffic_commissioner_role.rb",
+        "app/models/worldwide_office_staff_role.rb",
+        "app/presenters/role_type_presenter.rb",
+        "db/data_migration/20240704092457_merge_roles_for_minister_for_disabled_people_health_work.rb",
+        "db/data_migration/20260903100458_role_appointment_update.rb",
+        "db/migrate/20230118130656_remove_role_appointment_for_speech.rb",
+        "db/migrate/20231127120936_change_role_appointments_order_column_name.rb",
+        "features/support/role_appointments_helper.rb",
+        "lib/data_hygiene/role_reslugger.rb",
+        "lib/whitehall/authority/rules/role_rules.rb"
+      ],
+      "name": "role"
+    },
+    {
+      "across": [
+        [
+          "features/support",
+          29
+        ]
+      ],
+      "files": [
+        "features/support/admin_broken_links_reporting_helper.rb",
+        "features/support/admin_taxonomy_helper.rb",
+        "features/support/attachment_helper.rb",
+        "features/support/capybara.rb",
+        "features/support/contact_helper.rb",
+        "features/support/datetime_field_helper.rb",
+        "features/support/env.rb",
+        "features/support/factory_bot.rb",
+        "features/support/fatalities_helper.rb",
+        "features/support/gds_sso_helper.rb",
+        "features/support/governments_helper.rb",
+        "features/support/govuk_test.rb",
+        "features/support/i18n_helpers.rb",
+        "features/support/images_helper.rb",
+        "features/support/javascript.rb",
+        "features/support/link_checker_api_helper.rb",
+        "features/support/mocha.rb",
+        "features/support/path_helper.rb",
+        "features/support/person_helper.rb",
+        "features/support/preview_design_system.rb",
+        "features/support/record_identifier.rb",
+        "features/support/retrospective_stub.rb",
+        "features/support/routes_helper.rb",
+        "features/support/sidekiq.rb",
+        "features/support/specialist_sector_helper.rb",
+        "features/support/timecop.rb",
+        "features/support/unpublishing_helpers.rb",
+        "features/support/webmock.rb",
+        "features/support/whitehall.rb"
+      ],
+      "name": "support"
+    },
+    {
+      "across": [
+        [
+          "lib/tasks",
+          14
+        ],
+        [
+          "lib/tasks/attachments",
+          5
+        ],
+        [
+          "config",
+          1
+        ]
+      ],
+      "files": [
+        "config/i18n-tasks.yml",
+        "lib/tasks/analyse_component_usage.rake",
+        "lib/tasks/attachments/republish_attachments.rake",
+        "lib/tasks/attachments/republish_docs_with_attachments.rake",
+        "lib/tasks/attachments/republish_draft_html_attachments_associated_with_responses.rake",
+        "lib/tasks/attachments/republish_historically_political_html_attachments.rake",
+        "lib/tasks/attachments/republish_nation_applicable_html_attachments.rake",
+        "lib/tasks/cucumber.rake",
+        "lib/tasks/data_hygiene.rake",
+        "lib/tasks/data_migrator.rake",
+        "lib/tasks/election.rake",
+        "lib/tasks/jasmine.rake",
+        "lib/tasks/lint.rake",
+        "lib/tasks/publisher_notifications.rake",
+        "lib/tasks/reporting.rake",
+        "lib/tasks/reslugging.rake",
+        "lib/tasks/send_review_reminders.rake",
+        "lib/tasks/set_taxonomy_topic_email_override.rake",
+        "lib/tasks/sidekiq_queues_stats.rake",
+        "lib/tasks/taxonomy.rake"
+      ],
+      "name": "task"
+    },
+    {
+      "across": [
+        [
+          "db/migrate",
+          14
+        ],
+        [
+          "db/data_migration",
+          3
+        ],
+        [
+          "app/models",
+          2
+        ]
+      ],
+      "files": [
+        "app/models/host_content_update_event.rb",
+        "app/models/republishing_event.rb",
+        "db/data_migration/20230411085954_restore_coronation_topical_event.rb",
+        "db/data_migration/20261102120000_clear_dates_on_topical_event_offsite_links.rb",
+        "db/data_migration/20261126130000_delete_legacy_topical_event_offsite_link_parents.rb",
+        "db/migrate/20231023164158_add_featured_image_data_ref_to_topical_events.rb",
+        "db/migrate/20231026145623_remove_topical_event_logo_field.rb",
+        "db/migrate/20231027134216_drop_featured_image_id_from_topical_events.rb",
+        "db/migrate/20240509112004_create_republishing_events.rb",
+        "db/migrate/20240521084537_add_content_id_to_republishing_events.rb",
+        "db/migrate/20240521150403_add_bulk_and_bulk_content_type_to_republishing_events.rb",
+        "db/migrate/20240529093425_make_republishing_events_bulk_false_by_default.rb",
+        "db/migrate/20240529103123_make_republishing_events_bulk_nil_by_default.rb",
+        "db/migrate/20240617110912_add_content_type_to_republishing_events.rb",
+        "db/migrate/20240618164903_add_content_ids_to_republishing_events.rb",
+        "db/migrate/20250226161012_add_event_details_to_versions.rb",
+        "db/migrate/20260708150116_replace_twitter_with_x_on_topical_events.rb",
+        "db/migrate/20261126120000_drop_legacy_topical_event_tables.rb",
+        "db/migrate/20261126140000_drop_topical_event_id_from_features.rb"
+      ],
+      "name": "event"
+    },
+    {
+      "across": [
+        [
+          "app/models/concerns",
+          12
+        ],
+        [
+          "app/controllers/concerns",
+          3
+        ]
+      ],
+      "files": [
+        "app/controllers/concerns/historic_content_concern.rb",
+        "app/controllers/concerns/permissions_checker_concern.rb",
+        "app/controllers/concerns/translation_controller_concern.rb",
+        "app/models/concerns/asset_data.rb",
+        "app/models/concerns/asset_deletion_behaviour.rb",
+        "app/models/concerns/attachable.rb",
+        "app/models/concerns/audit_trail.rb",
+        "app/models/concerns/date_validation.rb",
+        "app/models/concerns/featurable.rb",
+        "app/models/concerns/featured_link.rb",
+        "app/models/concerns/has_corporate_information_page_type.rb",
+        "app/models/concerns/image_kind.rb",
+        "app/models/concerns/replaceable.rb",
+        "app/models/concerns/reshuffle_mode.rb",
+        "app/models/concerns/user_orderable.rb"
+      ],
+      "name": "concern"
+    },
+    {
+      "across": [
+        [
+          "app/models",
+          8
+        ],
+        [
+          "app/controllers/admin",
+          2
+        ],
+        [
+          "db/migrate",
+          2
+        ],
+        [
+          "app/helpers/admin",
+          1
+        ],
+        [
+          "db/data_migration",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/consultation_responses_controller.rb",
+        "app/controllers/admin/consultations_controller.rb",
+        "app/helpers/admin/consultations_helper.rb",
+        "app/models/consultation.rb",
+        "app/models/consultation_outcome.rb",
+        "app/models/consultation_participation.rb",
+        "app/models/consultation_public_feedback.rb",
+        "app/models/consultation_reminder.rb",
+        "app/models/consultation_response.rb",
+        "app/models/consultation_response_form.rb",
+        "app/models/consultation_response_form_data.rb",
+        "db/data_migration/20250123152100_retroactively_accept_consultation_principles.rb",
+        "db/migrate/20230614144148_rename_responses_to_consultation_responses.rb",
+        "db/migrate/20230616164227_rename_attachable_types_from_responses_to_consultation_responses.rb"
+      ],
+      "name": "consultation"
+    },
+    {
+      "across": [
+        [
+          "app/views/components/docs",
+          13
+        ]
+      ],
+      "files": [
+        "app/views/components/docs/child_of_banner.yml",
+        "app/views/components/docs/datetime_fields.yml",
+        "app/views/components/docs/govspeak_editor.yml",
+        "app/views/components/docs/image_cropper.yml",
+        "app/views/components/docs/inset_prompt.yml",
+        "app/views/components/docs/miller_columns.yml",
+        "app/views/components/docs/secondary_navigation.yml",
+        "app/views/components/docs/single_image_upload.yml",
+        "app/views/components/docs/sub_navigation.yml",
+        "app/views/components/docs/summary_card.yml",
+        "app/views/components/docs/summary_card_list.yml",
+        "app/views/components/docs/translated_input.yml",
+        "app/views/components/docs/translated_textarea.yml"
+      ],
+      "name": "doc"
+    },
+    {
+      "across": [
+        [
+          "app/controllers/admin",
+          5
+        ],
+        [
+          "app/models",
+          3
+        ],
+        [
+          "db/data_migration",
+          2
+        ],
+        [
+          "app/helpers/admin",
+          1
+        ],
+        [
+          "app/models/admin",
+          1
+        ],
+        [
+          "db/migrate",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/statistics_announcement_date_changes_controller.rb",
+        "app/controllers/admin/statistics_announcement_publications_controller.rb",
+        "app/controllers/admin/statistics_announcement_tags_controller.rb",
+        "app/controllers/admin/statistics_announcement_unpublishings_controller.rb",
+        "app/controllers/admin/statistics_announcements_controller.rb",
+        "app/helpers/admin/statistics_announcements_helper.rb",
+        "app/models/admin/statistics_announcement_filter.rb",
+        "app/models/statistics_announcement.rb",
+        "app/models/statistics_announcement_date.rb",
+        "app/models/statistics_announcement_date_change.rb",
+        "db/data_migration/20240625140000_redirect_published_statistics_announcements.rb",
+        "db/data_migration/20260220165943_unpublish_statistics_announcements.rb",
+        "db/migrate/20230824075602_add_current_release_date_to_statistics_announcments.rb"
+      ],
+      "name": "statistic"
+    },
+    {
+      "across": [
+        [
+          "db/data_migration",
+          3
+        ],
+        [
+          "app/models/link_checker_api_report",
+          2
+        ],
+        [
+          "app/sidekiq",
+          2
+        ],
+        [
+          "db/migrate",
+          2
+        ],
+        [
+          "app/controllers/admin",
+          1
+        ],
+        [
+          "app/models",
+          1
+        ],
+        [
+          "app/validators",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/link_check_reports_controller.rb",
+        "app/models/link_checker_api_report.rb",
+        "app/models/link_checker_api_report/link.rb",
+        "app/models/link_checker_api_report/update_from_batch_report.rb",
+        "app/sidekiq/revalidate_link_check_report_job.rb",
+        "app/sidekiq/revalidate_old_link_check_reports_job.rb",
+        "app/validators/link_check_report_validator.rb",
+        "db/data_migration/20250303102938_remove_old_link_check_reports.rb",
+        "db/data_migration/20250303155753_migrate_link_check_report_ids.rb",
+        "db/data_migration/20250305103700_remove_old_link_checker_reports.rb",
+        "db/migrate/20231212165213_remove_financial_reports.rb",
+        "db/migrate/20250305141844_remove_link_reportable_fields_from_link_checker_api_reports.rb"
+      ],
+      "name": "report"
+    },
+    {
+      "across": [
+        [
+          "app/controllers/admin",
+          3
+        ],
+        [
+          "app/models",
+          3
+        ],
+        [
+          "db/migrate",
+          2
+        ],
+        [
+          "app/components/admin/social_media_accounts/index",
+          1
+        ],
+        [
+          "app/presenters",
+          1
+        ],
+        [
+          "db/data_migration",
+          1
+        ]
+      ],
+      "files": [
+        "app/components/admin/social_media_accounts/index/summary_card_component.rb",
+        "app/controllers/admin/editionable_social_media_accounts_controller.rb",
+        "app/controllers/admin/historical_accounts_controller.rb",
+        "app/controllers/admin/social_media_accounts_controller.rb",
+        "app/models/historical_account.rb",
+        "app/models/social_media_account.rb",
+        "app/models/social_media_account_translation.rb",
+        "app/presenters/editionable_social_media_accounts_index_presenter.rb",
+        "db/data_migration/20230823130609_remove_non_prime_minister_historical_accounts.rb",
+        "db/migrate/20230119093902_add_content_id_to_historical_accounts.rb",
+        "db/migrate/20250108102234_add_ordering_to_social_media_accounts.rb"
+      ],
+      "name": "account"
+    },
+    {
+      "across": [
+        [
+          "lib/whitehall/authority/rules",
+          8
+        ],
+        [
+          "lib/whitehall/authority",
+          2
+        ],
+        [
+          "lib/whitehall",
+          1
+        ]
+      ],
+      "files": [
+        "lib/whitehall/authority.rb",
+        "lib/whitehall/authority/enforcer.rb",
+        "lib/whitehall/authority/errors.rb",
+        "lib/whitehall/authority/rules/fatality_notice_rules.rb",
+        "lib/whitehall/authority/rules/government_rules.rb",
+        "lib/whitehall/authority/rules/miscellaneous_rules.rb",
+        "lib/whitehall/authority/rules/object_rules.rb",
+        "lib/whitehall/authority/rules/person_rules.rb",
+        "lib/whitehall/authority/rules/policy_group_rules.rb",
+        "lib/whitehall/authority/rules/social_media_account_rules.rb",
+        "lib/whitehall/authority/rules/statistics_announcement_rules.rb"
+      ],
+      "name": "authority"
+    },
+    {
+      "across": [
+        [
+          "app/models",
+          7
+        ],
+        [
+          "app/controllers/admin",
+          2
+        ],
+        [
+          "app/helpers/admin",
+          1
+        ],
+        [
+          "db/migrate",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/call_for_evidence_responses_controller.rb",
+        "app/controllers/admin/calls_for_evidence_controller.rb",
+        "app/helpers/admin/calls_for_evidence_helper.rb",
+        "app/models/call_for_evidence.rb",
+        "app/models/call_for_evidence_outcome.rb",
+        "app/models/call_for_evidence_participation.rb",
+        "app/models/call_for_evidence_reminder.rb",
+        "app/models/call_for_evidence_response.rb",
+        "app/models/call_for_evidence_response_form.rb",
+        "app/models/call_for_evidence_response_form_data.rb",
+        "db/migrate/20230617100117_add_call_for_evidence_response_schemas.rb"
+      ],
+      "name": "evidence"
+    },
+    {
+      "across": [
+        [
+          "app/models",
+          3
+        ],
+        [
+          "app/controllers/admin",
+          2
+        ],
+        [
+          "app/helpers/admin",
+          1
+        ],
+        [
+          "app/validators",
+          1
+        ],
+        [
+          "db/data_migration",
+          1
+        ],
+        [
+          "db/migrate",
+          1
+        ],
+        [
+          "lib/govspeak",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/contact_translations_controller.rb",
+        "app/controllers/admin/contacts_controller.rb",
+        "app/helpers/admin/contacts_helper.rb",
+        "app/models/contact.rb",
+        "app/models/contact_number.rb",
+        "app/models/contact_type.rb",
+        "app/validators/govspeak_contact_embed_validator.rb",
+        "db/data_migration/20250624133403_update_contact_ids.rb",
+        "db/migrate/20240605104148_remove_contact_latitude_longitude.rb",
+        "lib/govspeak/contacts_extractor.rb"
+      ],
+      "name": "contact"
+    },
+    {
+      "across": [
+        [
+          "db/migrate",
+          8
+        ],
+        [
+          "app/models/link_checker_api_report",
+          2
+        ]
+      ],
+      "files": [
+        "app/models/link_checker_api_report/create_from_batch_report.rb",
+        "app/models/link_checker_api_report/create_noop_batch_report.rb",
+        "db/migrate/20230621120551_create_call_for_evidence_response_table.rb",
+        "db/migrate/20230703131507_create_review_reminders.rb",
+        "db/migrate/20231023110956_create_featured_image_data.rb",
+        "db/migrate/20231102101641_create_features.rb",
+        "db/migrate/20240723132913_create_content_block_versions.rb",
+        "db/migrate/20260626080000_create_access_limiting_individuals.rb",
+        "db/migrate/20260916110000_create_parent_child_relationships_table.rb",
+        "db/migrate/20261117145933_create_navigation_items.rb"
+      ],
+      "name": "create"
+    },
+    {
+      "across": [
+        [
+          "app/models",
+          4
+        ],
+        [
+          "app/controllers/admin",
+          2
+        ],
+        [
+          "app/helpers/admin",
+          1
+        ],
+        [
+          "db/migrate",
+          1
+        ],
+        [
+          "lib/taxonomy",
+          1
+        ],
+        [
+          "lib/whitehall/authority/rules",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/world_location_news_controller.rb",
+        "app/controllers/admin/world_location_news_translations_controller.rb",
+        "app/helpers/admin/world_location_helper.rb",
+        "app/models/user_world_location.rb",
+        "app/models/world_location.rb",
+        "app/models/world_location_news.rb",
+        "app/models/world_taxonomy_tag_form.rb",
+        "db/migrate/20230503092623_add_access_and_opening_times_to_world_offices.rb",
+        "lib/taxonomy/world_taxonomy.rb",
+        "lib/whitehall/authority/rules/world_location_news_rules.rb"
+      ],
+      "name": "world"
+    },
+    {
+      "across": [
+        [
+          "app/models",
+          3
+        ],
+        [
+          "app/controllers/admin",
+          2
+        ],
+        [
+          "db/data_migration",
+          2
+        ],
+        [
+          "app/components/admin/worldwide_offices/index",
+          1
+        ],
+        [
+          "db/migrate",
+          1
+        ]
+      ],
+      "files": [
+        "app/components/admin/worldwide_offices/index/office_summary_card_component.rb",
+        "app/controllers/admin/worldwide_office_translations_controller.rb",
+        "app/controllers/admin/worldwide_offices_controller.rb",
+        "app/models/worldwide_office.rb",
+        "app/models/worldwide_office_type.rb",
+        "app/models/worldwide_office_worldwide_service.rb",
+        "db/data_migration/20230518113916_generate_content_ids_for_worldwide_offices.rb",
+        "db/data_migration/20230918174022_restore_default_access_and_opening_times_to_worldwide_offices.rb",
+        "db/migrate/20230515120104_add_content_id_to_worldwide_offices.rb"
+      ],
+      "name": "office"
+    },
+    {
+      "across": [
+        [
+          "db/data_migration",
+          5
+        ],
+        [
+          "app/models",
+          2
+        ],
+        [
+          "app/controllers/admin",
+          1
+        ],
+        [
+          "db/migrate",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/publications_controller.rb",
+        "app/models/publication.rb",
+        "app/models/publication_type.rb",
+        "db/data_migration/20240709092200_republish_stats_publications_for_political_orgs.rb",
+        "db/data_migration/20260813082328_republish_publications_rfc_192.rb",
+        "db/data_migration/20260813111026_republish_html_publications_rfc_192.rb",
+        "db/data_migration/20261014120000_attribute_rfc_192_publication_slug_fixes.rb",
+        "db/data_migration/20261221120000_delete_unknown_type_publications.rb",
+        "db/migrate/20250801063927_remove_force_publication_attempts.rb"
+      ],
+      "name": "publication"
+    },
+    {
+      "across": [
+        [
+          "db/data_migration",
+          7
+        ],
+        [
+          "app/models",
+          1
+        ]
+      ],
+      "files": [
+        "app/models/embassy.rb",
+        "db/data_migration/20230515143400_remove_central_african_republic_embassy_special_case.rb",
+        "db/data_migration/20230516122000_remove_liechtenstein_embassy_special_case.rb",
+        "db/data_migration/20230516155100_remove_macao_embassy_special_case.rb",
+        "db/data_migration/20230516155500_remove_marshall_islands_embassy_special_case.rb",
+        "db/data_migration/20230516161000_remove_micronesia_embassy_special_case.rb",
+        "db/data_migration/20230516164100_remove_new_caledonia_embassy_special_case.rb",
+        "db/data_migration/20230516171800_remove_st_martin_embassy_special_case.rb"
+      ],
+      "name": "embassy"
+    },
+    {
+      "across": [
+        [
+          "app/models",
+          3
+        ],
+        [
+          "db/migrate",
+          3
+        ],
+        [
+          "app/controllers/admin",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/promotional_feature_items_controller.rb",
+        "app/models/home_page_list_item.rb",
+        "app/models/navigation_item.rb",
+        "app/models/promotional_feature_item.rb",
+        "db/migrate/20230110161456_remove_double_width_from_promotional_feature_items.rb",
+        "db/migrate/20230111131609_add_youtube_video_alt_text_to_promotional_feature_items.rb",
+        "db/migrate/20261201161251_add_position_to_navigation_items.rb"
+      ],
+      "name": "item"
+    },
+    {
+      "across": [
+        [
+          "app/controllers/admin",
+          3
+        ],
+        [
+          "app/helpers/admin",
+          1
+        ],
+        [
+          "app/models",
+          1
+        ],
+        [
+          "db/migrate",
+          1
+        ],
+        [
+          "lib/data_hygiene",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/people_controller.rb",
+        "app/controllers/admin/person_images_controller.rb",
+        "app/controllers/admin/person_translations_controller.rb",
+        "app/helpers/admin/person_helper.rb",
+        "app/models/person.rb",
+        "db/migrate/20231115133746_remove_carrier_wave_image_from_people.rb",
+        "lib/data_hygiene/person_reslugger.rb"
+      ],
+      "name": "person"
+    },
+    {
+      "across": [
+        [
+          "db/data_migration",
+          4
+        ],
+        [
+          "db/migrate",
+          2
+        ],
+        [
+          "app/models",
+          1
+        ]
+      ],
+      "files": [
+        "app/models/image_usage.rb",
+        "db/data_migration/20260126122318_backfill_image_usage.rb",
+        "db/data_migration/20260204102318_backfill_image_usage_rerun.rb",
+        "db/data_migration/20260210122312_update_history_page_images_to_sidebar_usage.rb",
+        "db/data_migration/20260225122212_update_news_articles_images_to_lead_usage.rb",
+        "db/migrate/20260126093916_add_usage_to_images.rb",
+        "db/migrate/20260209095802_change_usage_null_on_images.rb"
+      ],
+      "name": "usage"
+    },
+    {
+      "across": [
+        [
+          "lib/address_formatter",
+          3
+        ],
+        [
+          "config",
+          1
+        ],
+        [
+          "config/initializers",
+          1
+        ],
+        [
+          "lib",
+          1
+        ]
+      ],
+      "files": [
+        "config/address_formats.yml",
+        "config/initializers/address_formats.rb",
+        "lib/address_formatter.rb",
+        "lib/address_formatter/formatter.rb",
+        "lib/address_formatter/json.rb",
+        "lib/address_formatter/text.rb"
+      ],
+      "name": "address"
+    },
+    {
+      "across": [
+        [
+          "app/controllers",
+          1
+        ],
+        [
+          "app/helpers",
+          1
+        ],
+        [
+          "app/mailers",
+          1
+        ],
+        [
+          "app/models",
+          1
+        ],
+        [
+          "config",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/application_controller.rb",
+        "app/helpers/application_helper.rb",
+        "app/mailers/application_mailer.rb",
+        "app/models/application_record.rb",
+        "config/application.rb"
+      ],
+      "name": "application"
+    },
+    {
+      "across": [
+        [
+          "app/models",
+          2
+        ],
+        [
+          "app/controllers/admin",
+          1
+        ],
+        [
+          "app/helpers/admin",
+          1
+        ],
+        [
+          "db/data_migration",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/corporate_information_pages_controller.rb",
+        "app/helpers/admin/corporate_information_pages_helper.rb",
+        "app/models/corporate_information_page.rb",
+        "app/models/corporate_information_page_type.rb",
+        "db/data_migration/20260514130725_set_all_slug_related_columns_for_corporate_information_pages_to_null.rb"
+      ],
+      "name": "corporate"
+    },
+    {
+      "across": [
+        [
+          "app/models",
+          2
+        ],
+        [
+          "app/components/admin",
+          1
+        ],
+        [
+          "app/uploaders",
+          1
+        ],
+        [
+          "db/migrate",
+          1
+        ]
+      ],
+      "files": [
+        "app/components/admin/currently_featured_tab_component.rb",
+        "app/models/featured_image_data.rb",
+        "app/models/featured_link_translation.rb",
+        "app/uploaders/featured_image_uploader.rb",
+        "db/migrate/20231027095017_make_featured_image_data_polymorphic.rb"
+      ],
+      "name": "featured"
+    },
+    {
+      "across": [
+        [
+          "lib/taxonomy",
+          4
+        ],
+        [
+          "app/models",
+          1
+        ]
+      ],
+      "files": [
+        "app/models/taxonomy_tag_form.rb",
+        "lib/taxonomy/redis_cache_adapter.rb",
+        "lib/taxonomy/taxon.rb",
+        "lib/taxonomy/topic_taxonomy.rb",
+        "lib/taxonomy/tree.rb"
+      ],
+      "name": "taxonomy"
+    },
+    {
+      "across": [
+        [
+          "app/controllers/admin",
+          1
+        ],
+        [
+          "app/presenters",
+          1
+        ],
+        [
+          "config/initializers",
+          1
+        ],
+        [
+          "lib/kubernetes",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/emergency_banner_controller.rb",
+        "app/presenters/emergency_banner_presenter.rb",
+        "config/initializers/emergency_banner_configmap.rb",
+        "lib/kubernetes/emergency_banner_configmap_client.rb"
+      ],
+      "name": "emergency"
+    },
+    {
+      "across": [
+        [
+          "db/migrate",
+          2
+        ],
+        [
+          "config",
+          1
+        ],
+        [
+          "lib/whitehall",
+          1
+        ]
+      ],
+      "files": [
+        "config/image_kinds.yml",
+        "db/migrate/20241105092100_add_image_kind_to_image_data.rb",
+        "db/migrate/20260204131415_drop_default_for_image_kind_from_image_data.rb",
+        "lib/whitehall/image_kinds.rb"
+      ],
+      "name": "kind"
+    },
+    {
+      "across": [
+        [
+          "app/controllers/admin",
+          1
+        ],
+        [
+          "app/models",
+          1
+        ],
+        [
+          "app/sidekiq",
+          1
+        ],
+        [
+          "db/migrate",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/review_reminders_controller.rb",
+        "app/models/review_reminder.rb",
+        "app/sidekiq/review_reminder_notifier_job.rb",
+        "db/migrate/20230808144847_add_index_to_review_reminder_fields.rb"
+      ],
+      "name": "reminder"
+    },
+    {
+      "across": [
+        [
+          "db/data_migration",
+          2
+        ],
+        [
+          "app/models",
+          1
+        ],
+        [
+          "app/validators",
+          1
+        ]
+      ],
+      "files": [
+        "app/models/social_media_service.rb",
+        "app/validators/social_media_links_validator.rb",
+        "db/data_migration/20250715095706_add_threads_bluesky_social_services.rb",
+        "db/data_migration/20250723151139_re_add_academy_for_social_justice_historical_orgs.rb"
+      ],
+      "name": "social"
+    },
+    {
+      "across": [
+        [
+          "app/controllers/admin",
+          1
+        ],
+        [
+          "app/helpers/admin",
+          1
+        ],
+        [
+          "app/models",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/activity_controller.rb",
+        "app/helpers/admin/activity_helper.rb",
+        "app/models/activity_feed.rb"
+      ],
+      "name": "activity"
+    },
+    {
+      "across": [
+        [
+          "app/controllers/admin",
+          1
+        ],
+        [
+          "app/services",
+          1
+        ],
+        [
+          "app/sidekiq",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/authors_controller.rb",
+        "app/services/author_notifier_service.rb",
+        "app/sidekiq/author_notifier_job.rb"
+      ],
+      "name": "author"
+    },
+    {
+      "across": [
+        [
+          "app/controllers/admin",
+          1
+        ],
+        [
+          "app/models",
+          1
+        ],
+        [
+          "app/services/service_listeners",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/editorial_remarks_controller.rb",
+        "app/models/editorial_remark.rb",
+        "app/services/service_listeners/editorial_remarker.rb"
+      ],
+      "name": "editorial"
+    },
+    {
+      "across": [
+        [
+          "app/models",
+          2
+        ],
+        [
+          "app/controllers/admin",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/fatality_notices_controller.rb",
+        "app/models/fatality_notice.rb",
+        "app/models/fatality_notice_casualty.rb"
+      ],
+      "name": "fatality"
+    },
+    {
+      "across": [
+        [
+          "app/models",
+          2
+        ],
+        [
+          "app/controllers/admin",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/policy_groups_controller.rb",
+        "app/models/policy_group.rb",
+        "app/models/policy_group_dependency.rb"
+      ],
+      "name": "group"
+    },
+    {
+      "across": [
+        [
+          "app/controllers/admin",
+          1
+        ],
+        [
+          "app/helpers",
+          1
+        ],
+        [
+          "app/models",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/detailed_guides_controller.rb",
+        "app/helpers/component_guide_helper.rb",
+        "app/models/detailed_guide.rb"
+      ],
+      "name": "guide"
+    },
+    {
+      "across": [
+        [
+          "app/models",
+          2
+        ],
+        [
+          "app/validators",
+          1
+        ]
+      ],
+      "files": [
+        "app/models/nation.rb",
+        "app/models/nation_inapplicability.rb",
+        "app/validators/nation_applicability_validator.rb"
+      ],
+      "name": "nation"
+    },
+    {
+      "across": [
+        [
+          "app/models",
+          2
+        ],
+        [
+          "app/controllers/admin",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/promotional_features_controller.rb",
+        "app/models/promotional_feature.rb",
+        "app/models/promotional_feature_link.rb"
+      ],
+      "name": "promotional"
+    },
+    {
+      "across": [
+        [
+          "app/controllers/admin",
+          2
+        ],
+        [
+          "app/helpers/admin",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/bulk_republishing_controller.rb",
+        "app/controllers/admin/republishing_controller.rb",
+        "app/helpers/admin/republishing_helper.rb"
+      ],
+      "name": "republishing"
+    },
+    {
+      "across": [
+        [
+          "app/models",
+          2
+        ],
+        [
+          "app/controllers/admin",
+          1
+        ]
+      ],
+      "files": [
+        "app/controllers/admin/speeches_controller.rb",
+        "app/models/speech.rb",
+        "app/models/speech_type.rb"
+      ],
+      "name": "speech"
+    }
+  ],
+  "claims": [
+    {
+      "action": "No small change settles this. Treat them as one module, or give what both need a place of its own.",
+      "exhibits": [
+        {
+          "line": 170,
+          "path": "lib/data_hygiene/bulk_organisation_updater.rb",
+          "text": "uses `PublishingApiDocumentRepublishingJob` of app/sidekiq/publishing_api_document_republishing_job.rb, as do 7 other files of lib/"
+        },
+        {
+          "line": 46,
+          "path": "lib/data_hygiene/publishing_api_html_attachment_redirector.rb",
+          "text": "uses `HtmlAttachment` of app/models/html_attachment.rb, as do 4 other files of lib/"
+        },
+        {
+          "line": 55,
+          "path": "lib/data_hygiene/publishing_api_html_attachment_redirector.rb",
+          "text": "uses `PublishingApiRedirectJob` of app/sidekiq/publishing_api_redirect_job.rb, as do 2 other files of lib/"
+        }
+      ],
+      "hunch": false,
+      "kind": "entangled",
+      "says": "use each other: 77 links from app/ to lib/, at least 45 back",
+      "subject": "app/ and lib/",
+      "weight": 45.0
+    },
+    {
+      "action": "No small change settles this. Treat them as one module, or give what both need a place of its own.",
+      "exhibits": [
+        {
+          "line": 44,
+          "path": "app/presenters/publishing_api/how_government_works_presenter.rb",
+          "text": "uses `MinisterialRole` of app/models/ministerial_role.rb, as do 2 other files of app/presenters/"
+        },
+        {
+          "line": 73,
+          "path": "app/presenters/publishing_api/embassies_index_presenter.rb",
+          "text": "uses `WorldLocation` of app/models/world_location.rb, as does 1 other file of app/presenters/"
+        },
+        {
+          "line": 35,
+          "path": "app/presenters/role_type_presenter.rb",
+          "text": "uses `AmbassadorRole` of app/models/ambassador_role.rb"
+        }
+      ],
+      "hunch": false,
+      "kind": "entangled",
+      "says": "use each other: 42 links from app/models/ to app/presenters/, at least 28 back",
+      "subject": "app/models/ and app/presenters/",
+      "weight": 28.0
+    },
+    {
+      "action": "No small change settles this. Treat them as one module, or give what both need a place of its own.",
+      "exhibits": [
+        {
+          "line": 18,
+          "path": "app/sidekiq/asset_manager_attachment_metadata_job.rb",
+          "text": "uses `AssetNotFound` of app/services/asset_manager/service_helper.rb, as do 3 other files of app/sidekiq/"
+        },
+        {
+          "line": 6,
+          "path": "app/sidekiq/asset_manager_delete_asset_job.rb",
+          "text": "uses `AssetDeleter` of app/services/asset_manager/asset_deleter.rb, as do 2 other files of app/sidekiq/"
+        },
+        {
+          "line": 9,
+          "path": "app/sidekiq/asset_manager_attachment_redirect_url_update_job.rb",
+          "text": "uses `AssetUpdater` of app/services/asset_manager/asset_updater.rb, as do 2 other files of app/sidekiq/"
+        }
+      ],
+      "hunch": false,
+      "kind": "entangled",
+      "says": "use each other: 16 links from app/services/ to app/sidekiq/, at least 15 back",
+      "subject": "app/services/ and app/sidekiq/",
+      "weight": 15.0
+    },
+    {
+      "action": "Move app/services/standard_edition/hygiene_enforcer.rb out of app/services/: what is taken needs nothing else in there.",
+      "exhibits": [
+        {
+          "line": 55,
+          "path": "app/models/standard_edition.rb",
+          "text": "uses `HygieneEnforcer` of app/services/standard_edition/hygiene_enforcer.rb"
+        }
+      ],
+      "hunch": false,
+      "kind": "against-the-grain",
+      "says": "is used by app/services/ (9 links), but reaches back into it in at least 1 place",
+      "subject": "app/models/",
+      "weight": 9.0
+    },
+    {
+      "action": "Hand these to app/sidekiq/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 5,
+          "path": "app/sidekiq/asset_manager_attachment_redirect_url_update_job.rb",
+          "text": "uses `AttachmentData` of app/models/attachment_data.rb"
+        },
+        {
+          "line": 13,
+          "path": "app/sidekiq/publishing_api_unpublishing_job.rb",
+          "text": "uses `UnpublishingReason` of app/models/unpublishing_reason.rb"
+        },
+        {
+          "line": 21,
+          "path": "app/sidekiq/revalidate_link_check_report_job.rb",
+          "text": "uses `LinkCheckerApiReport` of app/models/link_checker_api_report.rb"
+        },
+        {
+          "line": 3,
+          "path": "app/sidekiq/review_reminder_notifier_job.rb",
+          "text": "uses `ReviewReminder` of app/models/review_reminder.rb"
+        }
+      ],
+      "hunch": false,
+      "kind": "against-the-grain",
+      "says": "is used by app/models/ (22 links), but reaches back into it in at least 4 places",
+      "subject": "app/sidekiq/",
+      "weight": 5.5
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "order",
+        "add",
+        "edition",
+        "foreign",
+        "create"
+      ],
+      "across": [],
+      "files": [
+        "app/models/access_limiting_individual.rb",
+        "app/models/access_limiting_organisation.rb",
+        "app/models/activity_feed.rb",
+        "app/models/admin/edition_filter.rb",
+        "app/models/admin/statistics_announcement_filter.rb",
+        "app/models/ambassador_role.rb",
+        "app/models/application_record.rb",
+        "app/models/asset.rb",
+        "app/models/attachment.rb",
+        "app/models/attachment_data.rb",
+        "app/models/attachment_source.rb",
+        "app/models/board_member_role.rb",
+        "app/models/call_for_evidence.rb",
+        "app/models/call_for_evidence_outcome.rb",
+        "app/models/call_for_evidence_participation.rb",
+        "app/models/call_for_evidence_reminder.rb",
+        "app/models/call_for_evidence_response.rb",
+        "app/models/call_for_evidence_response_form.rb",
+        "app/models/call_for_evidence_response_form_data.rb",
+        "app/models/chief_professional_officer_role.rb",
+        "app/models/chief_scientific_advisor_role.rb",
+        "app/models/concerns/asset_data.rb",
+        "app/models/concerns/asset_deletion_behaviour.rb",
+        "app/models/concerns/attachable.rb",
+        "app/models/concerns/audit_trail.rb",
+        "app/models/concerns/date_validation.rb",
+        "app/models/concerns/edition/active_editors.rb",
+        "app/models/concerns/edition/alternative_format_provider.rb",
+        "app/models/concerns/edition/appointment.rb",
+        "app/models/concerns/edition/base_permission_methods.rb",
+        "app/models/concerns/edition/featurable.rb",
+        "app/models/concerns/edition/has_document_collections.rb",
+        "app/models/concerns/edition/has_opening_and_closing_dates.rb",
+        "app/models/concerns/edition/identifiable.rb",
+        "app/models/concerns/edition/images.rb",
+        "app/models/concerns/edition/limited_access.rb",
+        "app/models/concerns/edition/national_applicability.rb",
+        "app/models/concerns/edition/null_attachables.rb",
+        "app/models/concerns/edition/null_images.rb",
+        "app/models/concerns/edition/null_world_locations.rb",
+        "app/models/concerns/edition/organisations.rb",
+        "app/models/concerns/edition/publishing.rb",
+        "app/models/concerns/edition/related_documents.rb",
+        "app/models/concerns/edition/role_appointments.rb",
+        "app/models/concerns/edition/roles.rb",
+        "app/models/concerns/edition/scopes.rb",
+        "app/models/concerns/edition/scopes/filterable_by_author.rb",
+        "app/models/concerns/edition/scopes/filterable_by_broken_links.rb",
+        "app/models/concerns/edition/scopes/filterable_by_date.rb",
+        "app/models/concerns/edition/scopes/filterable_by_invalid.rb",
+        "app/models/concerns/edition/scopes/filterable_by_type.rb",
+        "app/models/concerns/edition/scopes/filterable_by_world_location.rb",
+        "app/models/concerns/edition/scopes/findable_by_organisation.rb",
+        "app/models/concerns/edition/scopes/orderable.rb",
+        "app/models/concerns/edition/scopes/searchable_by_title.rb",
+        "app/models/concerns/edition/social_media_accounts.rb",
+        "app/models/concerns/edition/statistical_data_sets.rb",
+        "app/models/concerns/edition/taggable_organisations.rb",
+        "app/models/concerns/edition/topical_events.rb",
+        "app/models/concerns/edition/traits.rb",
+        "app/models/concerns/edition/translatable.rb",
+        "app/models/concerns/edition/workflow.rb",
+        "app/models/concerns/edition/world_locations.rb",
+        "app/models/concerns/edition/worldwide_organisations.rb",
+        "app/models/concerns/featurable.rb",
+        "app/models/concerns/featured_link.rb",
+        "app/models/concerns/has_corporate_information_page_type.rb",
+        "app/models/concerns/image_kind.rb",
+        "app/models/concerns/organisation/organisation_type_concern.rb",
+        "app/models/concerns/replaceable.rb",
+        "app/models/concerns/reshuffle_mode.rb",
+        "app/models/concerns/standard_edition/child_document.rb",
+        "app/models/concerns/standard_edition/has_block_content.rb",
+        "app/models/concerns/standard_edition/has_navigation.rb",
+        "app/models/concerns/standard_edition/lead_image.rb",
+        "app/models/concerns/standard_edition/parent_document.rb",
+        "app/models/concerns/standard_edition/publishing_prerequisites.rb",
+        "app/models/concerns/standard_edition/tab_form.rb",
+        "app/models/concerns/standard_edition/taxon.rb",
+        "app/models/concerns/user_orderable.rb",
+        "app/models/configurable_content_blocks/base_block.rb",
+        "app/models/configurable_content_blocks/default_array.rb",
+        "app/models/configurable_content_blocks/default_checkboxes.rb",
+        "app/models/configurable_content_blocks/default_date.rb",
+        "app/models/configurable_content_blocks/default_object.rb",
+        "app/models/configurable_content_blocks/default_select.rb",
+        "app/models/configurable_content_blocks/default_string.rb",
+        "app/models/configurable_content_blocks/default_textarea.rb",
+        "app/models/configurable_content_blocks/govspeak.rb",
+        "app/models/configurable_content_blocks/ordered_select_with_search_tagging.rb",
+        "app/models/configurable_content_blocks/path.rb",
+        "app/models/configurable_content_blocks/select_with_search_tagging.rb",
+        "app/models/configurable_document_type.rb",
+        "app/models/consultation.rb",
+        "app/models/consultation_outcome.rb",
+        "app/models/consultation_participation.rb",
+        "app/models/consultation_public_feedback.rb",
+        "app/models/consultation_reminder.rb",
+        "app/models/consultation_response.rb",
+        "app/models/consultation_response_form.rb",
+        "app/models/consultation_response_form_data.rb",
+        "app/models/contact.rb",
+        "app/models/contact_number.rb",
+        "app/models/contact_type.rb",
+        "app/models/corporate_information_page.rb",
+        "app/models/corporate_information_page_type.rb",
+        "app/models/current.rb",
+        "app/models/data_migration_record.rb",
+        "app/models/deputy_head_of_mission_role.rb",
+        "app/models/detailed_guide.rb",
+        "app/models/document.rb",
+        "app/models/document/paginated_timeline.rb",
+        "app/models/document_collection.rb",
+        "app/models/document_collection_group.rb",
+        "app/models/document_collection_group_membership.rb",
+        "app/models/document_collection_non_whitehall_link.rb",
+        "app/models/document_collection_non_whitehall_link/govuk_url.rb",
+        "app/models/document_history.rb",
+        "app/models/edition.rb",
+        "app/models/edition_author.rb",
+        "app/models/edition_dependency.rb",
+        "app/models/edition_lead_image.rb",
+        "app/models/edition_link.rb",
+        "app/models/edition_organisation.rb",
+        "app/models/edition_relation.rb",
+        "app/models/edition_role.rb",
+        "app/models/edition_role_appointment.rb",
+        "app/models/edition_statistical_data_set.rb",
+        "app/models/edition_world_location.rb",
+        "app/models/edition_worldwide_organisation.rb",
+        "app/models/editorial_remark.rb",
+        "app/models/embassy.rb",
+        "app/models/external_attachment.rb",
+        "app/models/fatality_notice.rb",
+        "app/models/fatality_notice_casualty.rb",
+        "app/models/feature.rb",
+        "app/models/feature_list.rb",
+        "app/models/featured_image_data.rb",
+        "app/models/featured_link_translation.rb",
+        "app/models/file_attachment.rb",
+        "app/models/government.rb",
+        "app/models/governor_role.rb",
+        "app/models/govspeak_content.rb",
+        "app/models/high_commissioner_role.rb",
+        "app/models/historical_account.rb",
+        "app/models/historical_account_role.rb",
+        "app/models/home_page_list.rb",
+        "app/models/home_page_list_item.rb",
+        "app/models/host_content_update_event.rb",
+        "app/models/html_attachment.rb",
+        "app/models/image.rb",
+        "app/models/image_data.rb",
+        "app/models/image_usage.rb",
+        "app/models/judge_role.rb",
+        "app/models/link_checker_api_report.rb",
+        "app/models/link_checker_api_report/create_from_batch_report.rb",
+        "app/models/link_checker_api_report/create_noop_batch_report.rb",
+        "app/models/link_checker_api_report/link.rb",
+        "app/models/link_checker_api_report/update_from_batch_report.rb",
+        "app/models/military_role.rb",
+        "app/models/ministerial_role.rb",
+        "app/models/nation.rb",
+        "app/models/nation_inapplicability.rb",
+        "app/models/navigation.rb",
+        "app/models/navigation_edition.rb",
+        "app/models/navigation_item.rb",
+        "app/models/offsite_link.rb",
+        "app/models/offsite_link_parent.rb",
+        "app/models/operational_field.rb",
+        "app/models/organisation.rb",
+        "app/models/organisation_brand_colour.rb",
+        "app/models/organisation_logo_type.rb",
+        "app/models/organisation_role.rb",
+        "app/models/organisation_type.rb",
+        "app/models/organisational_relationship.rb",
+        "app/models/parent_child_relationship.rb",
+        "app/models/person.rb",
+        "app/models/policy_group.rb",
+        "app/models/policy_group_dependency.rb",
+        "app/models/political_party.rb",
+        "app/models/promotional_feature.rb",
+        "app/models/promotional_feature_item.rb",
+        "app/models/promotional_feature_link.rb",
+        "app/models/publication.rb",
+        "app/models/publication_type.rb",
+        "app/models/recent_edition_opening.rb",
+        "app/models/related_mainstream.rb",
+        "app/models/republishing_event.rb",
+        "app/models/review_reminder.rb",
+        "app/models/role.rb",
+        "app/models/role_appointment.rb",
+        "app/models/role_attends_cabinet_type.rb",
+        "app/models/role_payment_type.rb",
+        "app/models/sitewide_setting.rb",
+        "app/models/social_media_account.rb",
+        "app/models/social_media_account_translation.rb",
+        "app/models/social_media_service.rb",
+        "app/models/special_representative_role.rb",
+        "app/models/speech.rb",
+        "app/models/speech_type.rb",
+        "app/models/standard_edition.rb",
+        "app/models/standard_edition/block_content.rb",
+        "app/models/statistical_data_set.rb",
+        "app/models/statistics_announcement.rb",
+        "app/models/statistics_announcement_date.rb",
+        "app/models/statistics_announcement_date_change.rb",
+        "app/models/statistics_announcement_organisation.rb",
+        "app/models/taxonomy_tag_form.rb",
+        "app/models/traffic_commissioner_role.rb",
+        "app/models/unpublishing.rb",
+        "app/models/unpublishing_reason.rb",
+        "app/models/upload.rb",
+        "app/models/user.rb",
+        "app/models/user_orderable_extension.rb",
+        "app/models/user_world_location.rb",
+        "app/models/version.rb",
+        "app/models/whitehall_error.rb",
+        "app/models/world_location.rb",
+        "app/models/world_location_news.rb",
+        "app/models/world_taxonomy_tag_form.rb",
+        "app/models/worldwide_office.rb",
+        "app/models/worldwide_office_staff_role.rb",
+        "app/models/worldwide_office_type.rb",
+        "app/models/worldwide_office_worldwide_service.rb",
+        "app/models/worldwide_organisation.rb",
+        "app/models/worldwide_organisation_page.rb",
+        "app/models/worldwide_service.rb",
+        "app/models/worldwide_service_type.rb"
+      ],
+      "flat": false,
+      "inside": 0.3499999940395355,
+      "path": "app/models",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/presenters/publishing_api"
+          },
+          "links": 41
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/validators"
+          },
+          "links": 32
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/sidekiq"
+          },
+          "links": 22
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/whitehall"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/uploaders"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/whitehall/authority"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/mailers"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/govspeak"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/presenters"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/taxonomy"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/whitehall/decorators"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "migration",
+        "change",
+        "add",
+        "remove",
+        "image"
+      ],
+      "across": [],
+      "files": [
+        "db/migrate/20230110161456_remove_double_width_from_promotional_feature_items.rb",
+        "db/migrate/20230111131609_add_youtube_video_alt_text_to_promotional_feature_items.rb",
+        "db/migrate/20230118130656_remove_role_appointment_for_speech.rb",
+        "db/migrate/20230119093902_add_content_id_to_historical_accounts.rb",
+        "db/migrate/20230214162401_drop_computed_html_columns_from_govspeak_content.rb",
+        "db/migrate/20230307101416_add_mapped_specialist_topic_content_id_to_edition.rb",
+        "db/migrate/20230428141937_add_default_access_and_opening_times_to_worldwide_organisation.rb",
+        "db/migrate/20230503092623_add_access_and_opening_times_to_world_offices.rb",
+        "db/migrate/20230504163453_remove_services_from_worldwide_organisation_translations.rb",
+        "db/migrate/20230505150919_copy_access_and_opening_times_to_worldwide_organisations_and_offices.rb",
+        "db/migrate/20230505165312_drop_access_and_opening_times.rb",
+        "db/migrate/20230515120104_add_content_id_to_worldwide_offices.rb",
+        "db/migrate/20230614144148_rename_responses_to_consultation_responses.rb",
+        "db/migrate/20230616164227_rename_attachable_types_from_responses_to_consultation_responses.rb",
+        "db/migrate/20230617100117_add_call_for_evidence_response_schemas.rb",
+        "db/migrate/20230621120551_create_call_for_evidence_response_table.rb",
+        "db/migrate/20230629135717_create_assets.rb",
+        "db/migrate/20230703131507_create_review_reminders.rb",
+        "db/migrate/20230711090830_add_taxonomy_topic_email_override_to_editions.rb",
+        "db/migrate/20230726110128_add_polymorphic_relationship_to_assets.rb",
+        "db/migrate/20230804105900_change_review_at_datetime_to_date.rb",
+        "db/migrate/20230808144847_add_index_to_review_reminder_fields.rb",
+        "db/migrate/20230822071629_remove_default_access_and_opening_times_from_worldwide_organisations.rb",
+        "db/migrate/20230824075602_add_current_release_date_to_statistics_announcments.rb",
+        "db/migrate/20230831161457_add_use_non_legacy_endpoints_to_attachment_data_and_image_data.rb",
+        "db/migrate/20230906151938_add_filename_to_assets.rb",
+        "db/migrate/20230915163657_add_index_for_document_content_ids.rb",
+        "db/migrate/20230921160331_remove_use_non_legacy_endpoints_from_attachment_data.rb",
+        "db/migrate/20230926100313_remove_uploaded_to_asset_manager_at_from_attachment_data.rb",
+        "db/migrate/20231016170633_remove_use_non_legacy_endpoints_from_image_data.rb",
+        "db/migrate/20231020151031_drop_present_at_unpublishing_column_from_attachments.rb",
+        "db/migrate/20231023110956_create_featured_image_data.rb",
+        "db/migrate/20231023164158_add_featured_image_data_ref_to_topical_events.rb",
+        "db/migrate/20231025154359_add_featured_image_data_ref_to_organisations.rb",
+        "db/migrate/20231026145623_remove_topical_event_logo_field.rb",
+        "db/migrate/20231027095017_make_featured_image_data_polymorphic.rb",
+        "db/migrate/20231027134216_drop_featured_image_id_from_topical_events.rb",
+        "db/migrate/20231030075543_create_edition_lead_images.rb",
+        "db/migrate/20231031222012_remove_default_news_organisation_image_data_from_organisations.rb",
+        "db/migrate/20231102101641_create_features.rb",
+        "db/migrate/20231107102144_remove_default_news_organisation_image_data_from_worldwide_organisations.rb",
+        "db/migrate/20231115133746_remove_carrier_wave_image_from_people.rb",
+        "db/migrate/20231127120936_change_role_appointments_order_column_name.rb",
+        "db/migrate/20231130160710_drop_default_news_organisation_image_data.rb",
+        "db/migrate/20231207151841_remove_carrierwave_image_from_features.rb",
+        "db/migrate/20231212102233_remove_carrierwave_image_from_take_part_pages.rb",
+        "db/migrate/20231212165213_remove_financial_reports.rb",
+        "db/migrate/20231219154010_add_edition_roles.rb",
+        "db/migrate/20231227134311_add_edition_id_to_worldwide_offices.rb",
+        "db/migrate/20231228163205_add_logo_formatted_name_to_editions.rb",
+        "db/migrate/20240102114732_add_asset_manager_id_index_to_assets_table.rb",
+        "db/migrate/20240103112519_add_analytics_identifier_to_editions.rb",
+        "db/migrate/20240229163850_create_edition_editionable_worldwide_organisations.rb",
+        "db/migrate/20240307145552_drop_specialist_sectors_table.rb",
+        "db/migrate/20240325104416_create_worldwide_organisation_pages.rb",
+        "db/migrate/20240410133547_add_content_id_to_worldwide_organisation_pages.rb",
+        "db/migrate/20240412103303_add_worldwide_organisation_page_translations_table.rb",
+        "db/migrate/20240418133820_remove_mapped_specialist_topic_content_id_from_editions.rb",
+        "db/migrate/20240422091946_remove_worldwide_organisation_page_fields.rb",
+        "db/migrate/20240501173819_add_visual_editor_to_editions.rb",
+        "db/migrate/20240503090316_add_visual_editor_to_attachments.rb",
+        "db/migrate/20240509112004_create_republishing_events.rb",
+        "db/migrate/20240520155856_add_index_to_editions_updated_at.rb",
+        "db/migrate/20240521084537_add_content_id_to_republishing_events.rb",
+        "db/migrate/20240521150403_add_bulk_and_bulk_content_type_to_republishing_events.rb",
+        "db/migrate/20240529093425_make_republishing_events_bulk_false_by_default.rb",
+        "db/migrate/20240529103123_make_republishing_events_bulk_nil_by_default.rb",
+        "db/migrate/20240530154757_rename_all_organisation_about_us_pages_bulk_content_type.rb",
+        "db/migrate/20240605104148_remove_contact_latitude_longitude.rb",
+        "db/migrate/20240617110912_add_content_type_to_republishing_events.rb",
+        "db/migrate/20240618123401_add_organisation_id_to_republishing_event.rb",
+        "db/migrate/20240618164903_add_content_ids_to_republishing_events.rb",
+        "db/migrate/20240627142613_create_content_block_documents.rb",
+        "db/migrate/20240628082636_create_content_block_editions.rb",
+        "db/migrate/20240701080000_migrate_worldwide_organisations_to_editions.rb",
+        "db/migrate/20240716141505_create_content_block_edition_authors.rb",
+        "db/migrate/20240718091749_remove_non_editionable_worldwide_organisations.rb",
+        "db/migrate/20240718152824_add_latest_edition_state_to_content_block_documents.rb",
+        "db/migrate/20240723101442_rename_edition_editionable_worldwide_organisations.rb",
+        "db/migrate/20240723115422_rename_editionable_worldwide_organisation_polymorphic_relationships.rb",
+        "db/migrate/20240723132913_create_content_block_versions.rb",
+        "db/migrate/20240724094936_rename_content_block_relations.rb",
+        "db/migrate/20240725144121_add_latest_edition_info_to_content_block_documents.rb",
+        "db/migrate/20240730134237_add_state_to_content_block_editions.rb",
+        "db/migrate/20240731143537_create_content_block_edition_organisations.rb",
+        "db/migrate/20240822112802_add_governments_foreign_key_to_editions.rb",
+        "db/migrate/20240829130419_add_scheduled_publication_to_content_block_edition.rb",
+        "db/migrate/20240902102908_add_state_to_content_block_versions.rb",
+        "db/migrate/20241015123028_add_content_id_alias_to_content_block_documents.rb",
+        "db/migrate/20241105092100_add_image_kind_to_image_data.rb",
+        "db/migrate/20241111142527_add_instructions_to_publishers_to_content_block_editions.rb",
+        "db/migrate/20241220143730_remove_important_board_members_from_organisations.rb",
+        "db/migrate/20250106111536_add_title_to_content_block_editions.rb",
+        "db/migrate/20250106160308_change_title_to_sluggable_string_on_content_block_documents.rb",
+        "db/migrate/20250108102234_add_ordering_to_social_media_accounts.rb",
+        "db/migrate/20250121102923_add_internal_change_note_to_content_block_editions.rb",
+        "db/migrate/20250122155447_add_change_note_and_major_change_to_content_block_editions.rb",
+        "db/migrate/20250124165847_add_field_diffs_to_content_block_versions.rb",
+        "db/migrate/20250129095918_change_content_block_edition_change_note_fields_to_text.rb",
+        "db/migrate/20250220131003_add_fulltext_index_to_content_block_editions.rb",
+        "db/migrate/20250226161012_add_event_details_to_versions.rb",
+        "db/migrate/20250228111735_change_object_name_column_to_object_title.rb",
+        "db/migrate/20250303152823_add_edition_id_to_link_checker_api_reports.rb",
+        "db/migrate/20250305141844_remove_link_reportable_fields_from_link_checker_api_reports.rb",
+        "db/migrate/20250314093959_drop_edition_policies_table.rb",
+        "db/migrate/20250314094300_remove_relevant_to_local_government_column_from_editions.rb",
+        "db/migrate/20250314094940_make_edition_id_unique_on_link_checker_api_reports.rb",
+        "db/migrate/20250317152446_add_check_dangers_to_link.rb",
+        "db/migrate/20250319130617_add_deleted_at_to_content_blocks.rb",
+        "db/migrate/20250508154529_drop_take_part_pages_table.rb",
+        "db/migrate/20250610095041_add_flexible_page_content_to_editions.rb",
+        "db/migrate/20250708124941_add_revalidated_at_timestamp_to_editions.rb",
+        "db/migrate/20250801063927_remove_force_publication_attempts.rb",
+        "db/migrate/20250818145027_rename_flexible_page_columns.rb",
+        "db/migrate/20250828073712_remove_visual_editor_fields.rb",
+        "db/migrate/20251001125325_drop_content_block_manager_tables.rb",
+        "db/migrate/20251027103851_add_fields_to_image_data.rb",
+        "db/migrate/20251118085108_remove_alt_text_from_images.rb",
+        "db/migrate/20260107120715_create_edition_links_table.rb",
+        "db/migrate/20260107195134_remove_news_article_type_id_from_editions.rb",
+        "db/migrate/20260121113213_add_offsite_link_parents.rb",
+        "db/migrate/20260121122256_add_data_migration_for_offsite_link_parents.rb",
+        "db/migrate/20260121164145_drop_parent_type_and_parent_id_from_offsite_links.rb",
+        "db/migrate/20260126093916_add_usage_to_images.rb",
+        "db/migrate/20260204131415_drop_default_for_image_kind_from_image_data.rb",
+        "db/migrate/20260205110846_add_slug_to_editions_table.rb",
+        "db/migrate/20260209095802_change_usage_null_on_images.rb",
+        "db/migrate/20260401151804_add_slug_override_to_editions.rb",
+        "db/migrate/20260413155934_remove_slug_from_documents.rb",
+        "db/migrate/20260414101848_add_slug_from_title_to_editions.rb",
+        "db/migrate/20260424093745_add_index_to_editions_slug_override.rb",
+        "db/migrate/20260503161913_set_slug_to_slug_override_when_slug_override_present.rb",
+        "db/migrate/20260527105725_create_access_limiting_organisation.rb",
+        "db/migrate/20260603141011_add_access_limiting_to_editions.rb",
+        "db/migrate/20260603143138_allow_null_auth_bypass_id_on_editions.rb",
+        "db/migrate/20260604120000_default_access_limited_to_false.rb",
+        "db/migrate/20260626080000_create_access_limiting_individuals.rb",
+        "db/migrate/20260708150116_replace_twitter_with_x_on_topical_events.rb",
+        "db/migrate/20260714120000_backfill_access_limiting_organisations.rb",
+        "db/migrate/20260722120000_remove_access_limited_from_editions.rb",
+        "db/migrate/20260727133017_add_deleted_to_image.rb",
+        "db/migrate/20260916110000_create_parent_child_relationships_table.rb",
+        "db/migrate/20261113094429_create_navigation_and_navigation_edition.rb",
+        "db/migrate/20261117145933_create_navigation_items.rb",
+        "db/migrate/20261126120000_drop_legacy_topical_event_tables.rb",
+        "db/migrate/20261126140000_drop_topical_event_id_from_features.rb",
+        "db/migrate/20261201161251_add_position_to_navigation_items.rb",
+        "db/migrate/20261216100000_add_index_to_versions_whodunnit.rb",
+        "db/migrate/20261216100100_add_index_to_versions_created_at.rb"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "db/migrate",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 25
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/presenters/publishing_api"
+          },
+          "links": 4
+        }
+      ]
+    },
+    {
+      "about": [
+        "admin",
+        "redirect",
+        "permission",
+        "create",
+        "path"
+      ],
+      "across": [],
+      "files": [
+        "app/controllers/admin/accessibility_statement_controller.rb",
+        "app/controllers/admin/activity_controller.rb",
+        "app/controllers/admin/attachments_controller.rb",
+        "app/controllers/admin/authors_controller.rb",
+        "app/controllers/admin/base_controller.rb",
+        "app/controllers/admin/bookmarklets_controller.rb",
+        "app/controllers/admin/bulk_republishing_controller.rb",
+        "app/controllers/admin/cabinet_ministers_controller.rb",
+        "app/controllers/admin/call_for_evidence_responses_controller.rb",
+        "app/controllers/admin/calls_for_evidence_controller.rb",
+        "app/controllers/admin/consultation_responses_controller.rb",
+        "app/controllers/admin/consultations_controller.rb",
+        "app/controllers/admin/contact_translations_controller.rb",
+        "app/controllers/admin/contacts_controller.rb",
+        "app/controllers/admin/corporate_information_pages_controller.rb",
+        "app/controllers/admin/dashboard_controller.rb",
+        "app/controllers/admin/detailed_guides_controller.rb",
+        "app/controllers/admin/document_collection_email_subscriptions_controller.rb",
+        "app/controllers/admin/document_collection_group_document_search_controller.rb",
+        "app/controllers/admin/document_collection_group_memberships_controller.rb",
+        "app/controllers/admin/document_collection_groups_controller.rb",
+        "app/controllers/admin/document_collections_controller.rb",
+        "app/controllers/admin/documents_controller.rb",
+        "app/controllers/admin/edition_access_limited_controller.rb",
+        "app/controllers/admin/edition_change_notes_controller.rb",
+        "app/controllers/admin/edition_document_history_controller.rb",
+        "app/controllers/admin/edition_images_controller.rb",
+        "app/controllers/admin/edition_tags_controller.rb",
+        "app/controllers/admin/edition_translations_controller.rb",
+        "app/controllers/admin/edition_unpublishing_controller.rb",
+        "app/controllers/admin/edition_workflow_controller.rb",
+        "app/controllers/admin/edition_world_tags_controller.rb",
+        "app/controllers/admin/editionable_social_media_accounts_controller.rb",
+        "app/controllers/admin/editions_controller.rb",
+        "app/controllers/admin/editorial_remarks_controller.rb",
+        "app/controllers/admin/emergency_banner_controller.rb",
+        "app/controllers/admin/errors_controller.rb",
+        "app/controllers/admin/external_attachments_controller.rb",
+        "app/controllers/admin/fatality_notices_controller.rb",
+        "app/controllers/admin/feature_lists_controller.rb",
+        "app/controllers/admin/features_controller.rb",
+        "app/controllers/admin/file_attachments_controller.rb",
+        "app/controllers/admin/generic_editions_controller.rb",
+        "app/controllers/admin/governments_controller.rb",
+        "app/controllers/admin/historical_accounts_controller.rb",
+        "app/controllers/admin/home_page_list_controller.rb",
+        "app/controllers/admin/html_attachments_controller.rb",
+        "app/controllers/admin/link_check_reports_controller.rb",
+        "app/controllers/admin/link_checker_api_controller.rb",
+        "app/controllers/admin/more_controller.rb",
+        "app/controllers/admin/new_document_controller.rb",
+        "app/controllers/admin/offsite_links_controller.rb",
+        "app/controllers/admin/operational_fields_controller.rb",
+        "app/controllers/admin/organisation_people_controller.rb",
+        "app/controllers/admin/organisation_translations_controller.rb",
+        "app/controllers/admin/organisations_about_controller.rb",
+        "app/controllers/admin/organisations_controller.rb",
+        "app/controllers/admin/people_controller.rb",
+        "app/controllers/admin/person_images_controller.rb",
+        "app/controllers/admin/person_translations_controller.rb",
+        "app/controllers/admin/policy_groups_controller.rb",
+        "app/controllers/admin/preview_controller.rb",
+        "app/controllers/admin/promotional_feature_items_controller.rb",
+        "app/controllers/admin/promotional_features_controller.rb",
+        "app/controllers/admin/publications_controller.rb",
+        "app/controllers/admin/republishing_controller.rb",
+        "app/controllers/admin/retagging_controller.rb",
+        "app/controllers/admin/review_reminders_controller.rb",
+        "app/controllers/admin/role_appointments_controller.rb",
+        "app/controllers/admin/role_translations_controller.rb",
+        "app/controllers/admin/roles_controller.rb",
+        "app/controllers/admin/sitewide_settings_controller.rb",
+        "app/controllers/admin/social_media_accounts_controller.rb",
+        "app/controllers/admin/speeches_controller.rb",
+        "app/controllers/admin/standard_edition_navigations_controller.rb",
+        "app/controllers/admin/standard_edition_translations_controller.rb",
+        "app/controllers/admin/standard_editions_controller.rb",
+        "app/controllers/admin/statistical_data_sets_controller.rb",
+        "app/controllers/admin/statistics_announcement_date_changes_controller.rb",
+        "app/controllers/admin/statistics_announcement_publications_controller.rb",
+        "app/controllers/admin/statistics_announcement_tags_controller.rb",
+        "app/controllers/admin/statistics_announcement_unpublishings_controller.rb",
+        "app/controllers/admin/statistics_announcements_controller.rb",
+        "app/controllers/admin/uploads_controller.rb",
+        "app/controllers/admin/users_controller.rb",
+        "app/controllers/admin/whats_new_controller.rb",
+        "app/controllers/admin/world_location_news_controller.rb",
+        "app/controllers/admin/world_location_news_translations_controller.rb",
+        "app/controllers/admin/worldwide_office_translations_controller.rb",
+        "app/controllers/admin/worldwide_offices_controller.rb",
+        "app/controllers/admin/worldwide_organisation_page_translations_controller.rb",
+        "app/controllers/admin/worldwide_organisation_pages_controller.rb",
+        "app/controllers/admin/worldwide_organisations_controller.rb",
+        "app/controllers/application_controller.rb",
+        "app/controllers/concerns/document_types_concern.rb",
+        "app/controllers/concerns/historic_content_concern.rb",
+        "app/controllers/concerns/organisations_concern.rb",
+        "app/controllers/concerns/permissions_checker_concern.rb",
+        "app/controllers/concerns/translation_controller_concern.rb",
+        "app/controllers/document_list_export_request_controller.rb"
+      ],
+      "flat": false,
+      "inside": 0.36000001430511475,
+      "path": "app/controllers",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 96
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib"
+          },
+          "links": 17
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/sidekiq"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/services"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/whitehall/authority"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/whitehall"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/presenters"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/taxonomy"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services/service_listeners"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/components"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/data_hygiene"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/mailers"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "slug",
+        "edition",
+        "location",
+        "api",
+        "office"
+      ],
+      "across": [],
+      "files": [
+        "db/data_migration/20230104104917_reslug_her_majesty_to_his_majesty.rb",
+        "db/data_migration/20230327100627_reslug_dit_to_dbt.rb",
+        "db/data_migration/20230411085954_restore_coronation_topical_event.rb",
+        "db/data_migration/20230424100641_add_initial_worldwide_organisation_audits.rb",
+        "db/data_migration/20230503074940_restore_deleted_edition.rb",
+        "db/data_migration/20230504091401_change_edition_withdrawal_date.rb",
+        "db/data_migration/20230505140632_reinstate_deleted_html_attachments.rb",
+        "db/data_migration/20230515143400_remove_central_african_republic_embassy_special_case.rb",
+        "db/data_migration/20230515144500_remove_french_polynesia_special_case.rb",
+        "db/data_migration/20230516122000_remove_liechtenstein_embassy_special_case.rb",
+        "db/data_migration/20230516155100_remove_macao_embassy_special_case.rb",
+        "db/data_migration/20230516155500_remove_marshall_islands_embassy_special_case.rb",
+        "db/data_migration/20230516161000_remove_micronesia_embassy_special_case.rb",
+        "db/data_migration/20230516164100_remove_new_caledonia_embassy_special_case.rb",
+        "db/data_migration/20230516171800_remove_st_martin_embassy_special_case.rb",
+        "db/data_migration/20230518113916_generate_content_ids_for_worldwide_offices.rb",
+        "db/data_migration/20230518160200_reinstate_independent_agricultural_appeals_panel_organisation.rb",
+        "db/data_migration/20230816152924_remove_orphaned_edition_search_index_records.rb",
+        "db/data_migration/20230817104012_backfill_current_release_date_id.rb",
+        "db/data_migration/20230817121124_remove_orphaned_edition_search_index_records_two.rb",
+        "db/data_migration/20230823130609_remove_non_prime_minister_historical_accounts.rb",
+        "db/data_migration/20230918174022_restore_default_access_and_opening_times_to_worldwide_offices.rb",
+        "db/data_migration/20230927101500_migrate_unpublished_draft_editions_to_unpublished_state.rb",
+        "db/data_migration/20231025091943_backfill_edition_lead_images.rb",
+        "db/data_migration/20231115101909_remove_svg_lead_images.rb",
+        "db/data_migration/20231219193828_backfill_documents_with_blank_slugs.rb",
+        "db/data_migration/20240201110922_populate_missing_worldwide_organisation_unpublishing.rb",
+        "db/data_migration/20240312153326_unpublish_unpublished_documents.rb",
+        "db/data_migration/20240416120548_rename_micronesia.rb",
+        "db/data_migration/20240625140000_redirect_published_statistics_announcements.rb",
+        "db/data_migration/20240701102938_fix_data_migration_timestamps.rb",
+        "db/data_migration/20240704092457_merge_roles_for_minister_for_disabled_people_health_work.rb",
+        "db/data_migration/20240709092200_republish_stats_publications_for_political_orgs.rb",
+        "db/data_migration/20240710112590_redirect_international_delegation_news_pages.rb",
+        "db/data_migration/20240712162940_remove_organisation_link_for_minister_for_disabled_people_health_work_role.rb",
+        "db/data_migration/20240815164440_remove_orphaned_edition_roles.rb",
+        "db/data_migration/20241217115246_convert_text_columns_to_utf8mb4.rb",
+        "db/data_migration/20250123152100_retroactively_accept_consultation_principles.rb",
+        "db/data_migration/20250303102938_remove_old_link_check_reports.rb",
+        "db/data_migration/20250303155753_migrate_link_check_report_ids.rb",
+        "db/data_migration/20250304132946_fix_data_migration_timestamps_again.rb",
+        "db/data_migration/20250305103700_remove_old_link_checker_reports.rb",
+        "db/data_migration/20250403114600_fix_bad_attachment_data_mime_types.rb",
+        "db/data_migration/20250423111600_fix_foreign_language_only_html_attachment_locales.rb",
+        "db/data_migration/20250624133403_update_contact_ids.rb",
+        "db/data_migration/20250708070143_remove_thumbnail_assets.rb",
+        "db/data_migration/20250710125956_rename_czech_republic_to_czechia.rb",
+        "db/data_migration/20250715095706_add_threads_bluesky_social_services.rb",
+        "db/data_migration/20250723151139_re_add_academy_for_social_justice_historical_orgs.rb",
+        "db/data_migration/20250819124719_fix_up_orphaned_assets.rb",
+        "db/data_migration/20250915164800_fix_up_orphaned_assets.rb",
+        "db/data_migration/20250916083556_fix_up_orphaned_asset.rb",
+        "db/data_migration/20250919172300_recognise_palestine.rb",
+        "db/data_migration/20250923152852_remove_palestine_from_jerusalem_consulate.rb",
+        "db/data_migration/20251013160736_remove_invalid_alt_texts.rb",
+        "db/data_migration/20251031152539_unpublish_and_redirect_design_decisions_collection.rb",
+        "db/data_migration/20251110155447_redirect_armed_forces_covenant_documents_to_finder.rb",
+        "db/data_migration/20251121110455_revert_reslugs.rb",
+        "db/data_migration/20251205154118_fix_up_org_ordering_in_standard_editions.rb",
+        "db/data_migration/20260126122318_backfill_image_usage.rb",
+        "db/data_migration/20260204102318_backfill_image_usage_rerun.rb",
+        "db/data_migration/20260209092318_backfill_image_usage_on_deleted_editions.rb",
+        "db/data_migration/20260210122312_update_history_page_images_to_sidebar_usage.rb",
+        "db/data_migration/20260211162823_delete_orphaned_news_articles.rb",
+        "db/data_migration/20260216110353_copy_slug_from_documents_to_editions.rb",
+        "db/data_migration/20260220165943_unpublish_statistics_announcements.rb",
+        "db/data_migration/20260225122212_update_news_articles_images_to_lead_usage.rb",
+        "db/data_migration/20260303120000_fix_documents_with_superseded_latest_editions.rb",
+        "db/data_migration/20260310122314_clear_stuck_worldwide_organisation_default_news_image_field.rb",
+        "db/data_migration/20260317080737_remove_duplicated_worldwide_organisations_from_world_news_stories.rb",
+        "db/data_migration/20260409100353_copy_slug_from_documents_to_edition_slug_override.rb",
+        "db/data_migration/20260410101603_remove_redundant_scheduled_jobs.rb",
+        "db/data_migration/20260414111505_generate_slug_from_title.rb",
+        "db/data_migration/20260428113433_rename_landing_pages_to_plan_for_change_landing_pages.rb",
+        "db/data_migration/20260505152712_backfill_slug_from_title_on_post_publication_editions.rb",
+        "db/data_migration/20260514130725_set_all_slug_related_columns_for_corporate_information_pages_to_null.rb",
+        "db/data_migration/20260522114307_backfill_parent_document_url_for_non_editionable_attachables.rb",
+        "db/data_migration/20260603143000_backfill_access_limiting_from_access_limited.rb",
+        "db/data_migration/20260706153219_replace_twitter_with_x.rb",
+        "db/data_migration/20260811121500_delete_plan_for_change_landing_pages.rb",
+        "db/data_migration/20260812133443_backfill_access_limiting_ids_on_public_attachment_assets.rb",
+        "db/data_migration/20260813082328_republish_publications_rfc_192.rb",
+        "db/data_migration/20260813111026_republish_html_publications_rfc_192.rb",
+        "db/data_migration/20260813130045_clear_auth_bypass_id_for_post_publication_editions.rb",
+        "db/data_migration/20260902100121_rename_nauru.rb",
+        "db/data_migration/20260903100458_role_appointment_update.rb",
+        "db/data_migration/20261002120000_set_locale_on_non_english_response_html_attachments.rb",
+        "db/data_migration/20261014120000_attribute_rfc_192_publication_slug_fixes.rb",
+        "db/data_migration/20261023120000_migrate_submitted_and_rejected_unpublished_editions.rb",
+        "db/data_migration/20261102120000_clear_dates_on_topical_event_offsite_links.rb",
+        "db/data_migration/20261119164828_rename_bonaire_st_eustatius.rb",
+        "db/data_migration/20261119165529_rename_st_maarten.rb",
+        "db/data_migration/20261119165538_rename_bahamas.rb",
+        "db/data_migration/20261126130000_delete_legacy_topical_event_offsite_link_parents.rb",
+        "db/data_migration/20261208120000_publish_stuck_speech_and_fatality_notice_image_assets.rb",
+        "db/data_migration/20261221120000_delete_unknown_type_publications.rb"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "db/data_migration",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 77
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/whitehall"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services/asset_manager"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/sidekiq"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/data_hygiene"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/services"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "click",
+        "create",
+        "admin",
+        "button",
+        "path"
+      ],
+      "across": [],
+      "files": [
+        "features/step_definitions/admin_activity_steps.rb",
+        "features/step_definitions/admin_broken_link_reporting_steps.rb",
+        "features/step_definitions/admin_dashboard_steps.rb",
+        "features/step_definitions/admin_excluded_nations_steps.rb",
+        "features/step_definitions/admin_history_pagination_steps.rb",
+        "features/step_definitions/admin_limit_access_steps.rb",
+        "features/step_definitions/admin_statistical_data_sets_steps.rb",
+        "features/step_definitions/admin_statistics_announcements_steps.rb",
+        "features/step_definitions/admin_world_locations_steps.rb",
+        "features/step_definitions/attachment_steps.rb",
+        "features/step_definitions/bulk_republishing_content_steps.rb",
+        "features/step_definitions/cabinet_ministers_steps.rb",
+        "features/step_definitions/call_for_evidence_steps.rb",
+        "features/step_definitions/consultation_steps.rb",
+        "features/step_definitions/content_block_update_steps.rb",
+        "features/step_definitions/destroy_draft_steps.rb",
+        "features/step_definitions/detailed_guide_steps.rb",
+        "features/step_definitions/document_collection_steps.rb",
+        "features/step_definitions/document_steps.rb",
+        "features/step_definitions/edition_update_slug_steps.rb",
+        "features/step_definitions/editorial_remarks.rb",
+        "features/step_definitions/fatalities_steps.rb",
+        "features/step_definitions/field_of_operation_steps.rb",
+        "features/step_definitions/force_publishing_steps.rb",
+        "features/step_definitions/government_steps.rb",
+        "features/step_definitions/image_steps.rb",
+        "features/step_definitions/most_recent_editions_steps.rb",
+        "features/step_definitions/new_tagging_workflow_steps.rb",
+        "features/step_definitions/organisation_steps.rb",
+        "features/step_definitions/person_steps.rb",
+        "features/step_definitions/policy_group_steps.rb",
+        "features/step_definitions/policy_steps.rb",
+        "features/step_definitions/previously_published_steps.rb",
+        "features/step_definitions/promotional_features_steps.rb",
+        "features/step_definitions/publication_steps.rb",
+        "features/step_definitions/republishing_content_steps.rb.rb",
+        "features/step_definitions/retagging_content_steps.rb",
+        "features/step_definitions/review_reminder_steps.rb",
+        "features/step_definitions/role_steps.rb",
+        "features/step_definitions/session_steps.rb",
+        "features/step_definitions/sitewide_settings_steps.rb",
+        "features/step_definitions/speech_steps.rb",
+        "features/step_definitions/standard_edition_featurings_steps.rb",
+        "features/step_definitions/standard_edition_navigation_steps.rb",
+        "features/step_definitions/standard_edition_parent_child_steps.rb",
+        "features/step_definitions/standard_edition_read_only_steps.rb",
+        "features/step_definitions/standard_edition_steps.rb",
+        "features/step_definitions/statistical_data_set_steps.rb",
+        "features/step_definitions/tagging_steps.rb",
+        "features/step_definitions/time_steps.rb",
+        "features/step_definitions/translated_content_steps.rb",
+        "features/step_definitions/unpublishing_published_documents_steps.rb",
+        "features/step_definitions/unwithdrawing_withdrawn_documents_steps.rb",
+        "features/step_definitions/upload_steps.rb",
+        "features/step_definitions/user_steps.rb",
+        "features/step_definitions/viewing_published_statistical_data_sets_steps.rb",
+        "features/step_definitions/world_location_news_steps.rb",
+        "features/step_definitions/world_location_steps.rb",
+        "features/step_definitions/worldwide_organisation_steps.rb",
+        "features/support/admin_broken_links_reporting_helper.rb",
+        "features/support/admin_taxonomy_helper.rb",
+        "features/support/asset_manager_helper.rb",
+        "features/support/attachment_helper.rb",
+        "features/support/capybara.rb",
+        "features/support/configurable_document_type_helper.rb",
+        "features/support/contact_helper.rb",
+        "features/support/datetime_field_helper.rb",
+        "features/support/document_helper.rb",
+        "features/support/edition_filtering_helper.rb",
+        "features/support/env.rb",
+        "features/support/factory_bot.rb",
+        "features/support/fatalities_helper.rb",
+        "features/support/gds_sso_helper.rb",
+        "features/support/governments_helper.rb",
+        "features/support/govuk_test.rb",
+        "features/support/i18n_helpers.rb",
+        "features/support/images_helper.rb",
+        "features/support/javascript.rb",
+        "features/support/link_checker_api_helper.rb",
+        "features/support/mocha.rb",
+        "features/support/organisation_test_helper.rb",
+        "features/support/path_helper.rb",
+        "features/support/person_helper.rb",
+        "features/support/preview_design_system.rb",
+        "features/support/publishing_api.rb",
+        "features/support/record_identifier.rb",
+        "features/support/retrospective_stub.rb",
+        "features/support/role_appointments_helper.rb",
+        "features/support/routes_helper.rb",
+        "features/support/sidekiq.rb",
+        "features/support/specialist_sector_helper.rb",
+        "features/support/timecop.rb",
+        "features/support/unpublishing_helpers.rb",
+        "features/support/webmock.rb",
+        "features/support/whitehall.rb"
+      ],
+      "flat": false,
+      "inside": 0.03999999910593033,
+      "path": "features",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 40
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/controllers"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/services"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/validators"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/uploaders"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "rendering",
+        "document",
+        "link",
+        "path",
+        "frontend"
+      ],
+      "across": [
+        "app/presenters/publishing_api",
+        "lib/whitehall/publishing_api"
+      ],
+      "files": [
+        "app/presenters/publishing_api/base_item_presenter.rb",
+        "app/presenters/publishing_api/call_for_evidence_presenter.rb",
+        "app/presenters/publishing_api/consultation_presenter.rb",
+        "app/presenters/publishing_api/contact_presenter.rb",
+        "app/presenters/publishing_api/corporate_information_page_presenter.rb",
+        "app/presenters/publishing_api/detailed_guide_presenter.rb",
+        "app/presenters/publishing_api/document_collection_presenter.rb",
+        "app/presenters/publishing_api/embassies_index_presenter.rb",
+        "app/presenters/publishing_api/fatality_notice_presenter.rb",
+        "app/presenters/publishing_api/government_presenter.rb",
+        "app/presenters/publishing_api/historical_account_presenter.rb",
+        "app/presenters/publishing_api/historical_accounts_index_presenter.rb",
+        "app/presenters/publishing_api/how_government_works_enable_reshuffle_presenter.rb",
+        "app/presenters/publishing_api/how_government_works_presenter.rb",
+        "app/presenters/publishing_api/html_attachment_presenter.rb",
+        "app/presenters/publishing_api/ministers_index_enable_reshuffle_presenter.rb",
+        "app/presenters/publishing_api/ministers_index_presenter.rb",
+        "app/presenters/publishing_api/navigation_presenter.rb",
+        "app/presenters/publishing_api/operational_field_presenter.rb",
+        "app/presenters/publishing_api/operational_fields_index_presenter.rb",
+        "app/presenters/publishing_api/organisation_presenter.rb",
+        "app/presenters/publishing_api/organisations_index_presenter.rb",
+        "app/presenters/publishing_api/payload_builder/access_limitation.rb",
+        "app/presenters/publishing_api/payload_builder/analytics_identifier.rb",
+        "app/presenters/publishing_api/payload_builder/attachments.rb",
+        "app/presenters/publishing_api/payload_builder/block_content.rb",
+        "app/presenters/publishing_api/payload_builder/change_history.rb",
+        "app/presenters/publishing_api/payload_builder/configurable_document_links.rb",
+        "app/presenters/publishing_api/payload_builder/corporate_information_page.rb",
+        "app/presenters/publishing_api/payload_builder/documents.rb",
+        "app/presenters/publishing_api/payload_builder/emphasised_organisations.rb",
+        "app/presenters/publishing_api/payload_builder/external_url.rb",
+        "app/presenters/publishing_api/payload_builder/features.rb",
+        "app/presenters/publishing_api/payload_builder/first_public_at.rb",
+        "app/presenters/publishing_api/payload_builder/first_published_at.rb",
+        "app/presenters/publishing_api/payload_builder/headings.rb",
+        "app/presenters/publishing_api/payload_builder/last_edited_by_editor_id.rb",
+        "app/presenters/publishing_api/payload_builder/links.rb",
+        "app/presenters/publishing_api/payload_builder/national_applicability.rb",
+        "app/presenters/publishing_api/payload_builder/people.rb",
+        "app/presenters/publishing_api/payload_builder/political_details.rb",
+        "app/presenters/publishing_api/payload_builder/polymorphic_path.rb",
+        "app/presenters/publishing_api/payload_builder/public_document_path.rb",
+        "app/presenters/publishing_api/payload_builder/roles.rb",
+        "app/presenters/publishing_api/payload_builder/routes.rb",
+        "app/presenters/publishing_api/payload_builder/standard_edition_images.rb",
+        "app/presenters/publishing_api/payload_builder/tag_details.rb",
+        "app/presenters/publishing_api/payload_builder/topical_events.rb",
+        "app/presenters/publishing_api/person_presenter.rb",
+        "app/presenters/publishing_api/policy_group_presenter.rb",
+        "app/presenters/publishing_api/publication_presenter.rb",
+        "app/presenters/publishing_api/publish_intent_presenter.rb",
+        "app/presenters/publishing_api/role_appointment_presenter.rb",
+        "app/presenters/publishing_api/role_presenter.rb",
+        "app/presenters/publishing_api/speech_presenter.rb",
+        "app/presenters/publishing_api/standard_edition_presenter.rb",
+        "app/presenters/publishing_api/statistical_data_set_presenter.rb",
+        "app/presenters/publishing_api/statistics_announcement_presenter.rb",
+        "app/presenters/publishing_api/world_index_presenter.rb",
+        "app/presenters/publishing_api/world_location_news_presenter.rb",
+        "app/presenters/publishing_api/world_location_presenter.rb",
+        "app/presenters/publishing_api/worldwide_office_presenter.rb",
+        "app/presenters/publishing_api/worldwide_organisation_page_presenter.rb",
+        "app/presenters/publishing_api/worldwide_organisation_presenter.rb",
+        "lib/whitehall/publishing_api/redirect.rb"
+      ],
+      "flat": false,
+      "inside": 0.7400000095367432,
+      "path": "app/presenters/publishing_api",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/whitehall"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "file",
+        "test",
+        "request",
+        "default",
+        "cache"
+      ],
+      "across": [],
+      "files": [
+        "config/address_formats.yml",
+        "config/application.rb",
+        "config/boot.rb",
+        "config/ci.rb",
+        "config/cucumber.yml",
+        "config/database.yml",
+        "config/environment.rb",
+        "config/environments/development.rb",
+        "config/environments/production.rb",
+        "config/environments/test.rb",
+        "config/features.rb",
+        "config/i18n-tasks.yml",
+        "config/image_kinds.yml",
+        "config/initializers/address_formats.rb",
+        "config/initializers/assets.rb",
+        "config/initializers/better_errors.rb",
+        "config/initializers/cache_max_age.rb",
+        "config/initializers/carrierwave.rb",
+        "config/initializers/carrierwave_patch.rb",
+        "config/initializers/configurable_document_type.rb",
+        "config/initializers/content_security_policy.rb",
+        "config/initializers/content_store.rb",
+        "config/initializers/cookies_serializer.rb",
+        "config/initializers/dartsass.rb",
+        "config/initializers/edition_services.rb",
+        "config/initializers/emergency_banner_configmap.rb",
+        "config/initializers/filter_parameter_logging.rb",
+        "config/initializers/formats.rb",
+        "config/initializers/friendly_id.rb",
+        "config/initializers/govuk_errors.rb",
+        "config/initializers/govuk_publishing_components.rb",
+        "config/initializers/i18n.rb",
+        "config/initializers/inflections.rb",
+        "config/initializers/inline_svg.rb",
+        "config/initializers/link_checker_api.rb",
+        "config/initializers/mail_recipient_interceptor.rb",
+        "config/initializers/max_lengths.rb",
+        "config/initializers/mime_types.rb",
+        "config/initializers/patches.rb",
+        "config/initializers/prometheus.rb",
+        "config/initializers/publishing_api.rb",
+        "config/initializers/secrets_to_credentials.rb",
+        "config/initializers/session_store.rb",
+        "config/initializers/strong_migrations.rb",
+        "config/initializers/wrap_parameters.rb",
+        "config/languages.yml",
+        "config/locales/cy.yml",
+        "config/locales/en.yml",
+        "config/locales/en/admin/maintenance_banner.yml",
+        "config/locales/en/admin/whats_new.yml",
+        "config/locales/en/errors.yml",
+        "config/puma.rb",
+        "config/routes.rb",
+        "config/schedule.rb",
+        "config/secrets.yml",
+        "config/sidekiq.yml",
+        "config/spring.rb",
+        "config/unicorn.rb",
+        "config/worldwide_tagging_organisations.yml"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "config",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services/service_listeners"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/sidekiq"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/uploaders"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/address_formatter"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "path",
+        "href",
+        "url",
+        "page",
+        "link"
+      ],
+      "across": [],
+      "files": [
+        "app/helpers/admin/activity_helper.rb",
+        "app/helpers/admin/attachable_helper.rb",
+        "app/helpers/admin/base_path_helper.rb",
+        "app/helpers/admin/calls_for_evidence_helper.rb",
+        "app/helpers/admin/consultations_helper.rb",
+        "app/helpers/admin/contacts_helper.rb",
+        "app/helpers/admin/content_data_routes_helper.rb",
+        "app/helpers/admin/corporate_information_pages_helper.rb",
+        "app/helpers/admin/dashboard_helper.rb",
+        "app/helpers/admin/definition_list_helper.rb",
+        "app/helpers/admin/document_collection_email_override_helper.rb",
+        "app/helpers/admin/document_collection_group_memberships_helper.rb",
+        "app/helpers/admin/edition_actions_helper.rb",
+        "app/helpers/admin/edition_routes_helper.rb",
+        "app/helpers/admin/editions_helper.rb",
+        "app/helpers/admin/features_helper.rb",
+        "app/helpers/admin/header_helper.rb",
+        "app/helpers/admin/icon_helper.rb",
+        "app/helpers/admin/javascript_helper.rb",
+        "app/helpers/admin/lead_image_helper.rb",
+        "app/helpers/admin/locale_helper.rb",
+        "app/helpers/admin/miller_columns_helper.rb",
+        "app/helpers/admin/new_document_helper.rb",
+        "app/helpers/admin/offsite_links_helper.rb",
+        "app/helpers/admin/organisation_helper.rb",
+        "app/helpers/admin/pagination_helper.rb",
+        "app/helpers/admin/person_helper.rb",
+        "app/helpers/admin/republishing_helper.rb",
+        "app/helpers/admin/roles_helper.rb",
+        "app/helpers/admin/sidebar_helper.rb",
+        "app/helpers/admin/statistics_announcements_helper.rb",
+        "app/helpers/admin/tabbed_nav_helper.rb",
+        "app/helpers/admin/taggable_content_helper.rb",
+        "app/helpers/admin/url_helper.rb",
+        "app/helpers/admin/url_options_helper.rb",
+        "app/helpers/admin/user_helper.rb",
+        "app/helpers/admin/world_location_helper.rb",
+        "app/helpers/admin/worldwide_organisations_helper.rb",
+        "app/helpers/application_helper.rb",
+        "app/helpers/attachments_helper.rb",
+        "app/helpers/component_guide_helper.rb",
+        "app/helpers/document_helper.rb",
+        "app/helpers/errors_helper.rb",
+        "app/helpers/govspeak_helper.rb",
+        "app/helpers/organisation_helper.rb",
+        "app/helpers/pluralize_helper.rb",
+        "app/helpers/presenters/publishing_api/default_news_image_helper.rb",
+        "app/helpers/presenters/publishing_api/featured_documents_helper.rb",
+        "app/helpers/presenters/publishing_api/nation_applicability_helper.rb",
+        "app/helpers/presenters/publishing_api/payload_headings_helper.rb",
+        "app/helpers/presenters/publishing_api/update_type_helper.rb",
+        "app/helpers/translation_helper.rb"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app/helpers",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 39
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/services"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/controllers"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/validators"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/whitehall"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/presenters"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/address_formatter"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/govspeak"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "sidekiq",
+        "api",
+        "publishing",
+        "constantize",
+        "logger"
+      ],
+      "across": [],
+      "files": [
+        "app/sidekiq/asset_manager_attachment_metadata_job.rb",
+        "app/sidekiq/asset_manager_attachment_redirect_url_update_job.rb",
+        "app/sidekiq/asset_manager_create_asset_job.rb",
+        "app/sidekiq/asset_manager_delete_asset_job.rb",
+        "app/sidekiq/asset_manager_update_asset_job.rb",
+        "app/sidekiq/author_notifier_job.rb",
+        "app/sidekiq/delete_attachment_asset_job.rb",
+        "app/sidekiq/document_list_export_job.rb",
+        "app/sidekiq/find_and_replace_job.rb",
+        "app/sidekiq/job_base.rb",
+        "app/sidekiq/patch_links_publishing_api_job.rb",
+        "app/sidekiq/present_page_to_publishing_api_job.rb",
+        "app/sidekiq/publish_attachment_asset_job.rb",
+        "app/sidekiq/publishing_api_discard_draft_job.rb",
+        "app/sidekiq/publishing_api_document_republishing_job.rb",
+        "app/sidekiq/publishing_api_draft_update_job.rb",
+        "app/sidekiq/publishing_api_gone_job.rb",
+        "app/sidekiq/publishing_api_job.rb",
+        "app/sidekiq/publishing_api_links_job.rb",
+        "app/sidekiq/publishing_api_redirect_job.rb",
+        "app/sidekiq/publishing_api_schedule_job.rb",
+        "app/sidekiq/publishing_api_unpublishing_job.rb",
+        "app/sidekiq/publishing_api_unschedule_job.rb",
+        "app/sidekiq/publishing_api_withdrawal_job.rb",
+        "app/sidekiq/remove_dangerous_links_job.rb",
+        "app/sidekiq/revalidate_edition_batch_job.rb",
+        "app/sidekiq/revalidate_editions_scheduler_job.rb",
+        "app/sidekiq/revalidate_link_check_report_job.rb",
+        "app/sidekiq/revalidate_old_link_check_reports_job.rb",
+        "app/sidekiq/review_reminder_notifier_job.rb",
+        "app/sidekiq/scheduled_publishing_job.rb",
+        "app/sidekiq/standard_edition_migrator_job.rb"
+      ],
+      "flat": false,
+      "inside": 0.25,
+      "path": "app/sidekiq",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services/asset_manager"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/services"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/mailers"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/presenters/publishing_api"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services/service_listeners"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/whitehall"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/presenters"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "window",
+        "govuk",
+        "add",
+        "remove",
+        "dataset"
+      ],
+      "across": [],
+      "files": [
+        "app/assets/config/manifest.js",
+        "app/assets/javascripts/admin/analytics-modules/ga4-button-setup.js",
+        "app/assets/javascripts/admin/analytics-modules/ga4-finder-setup.js",
+        "app/assets/javascripts/admin/analytics-modules/ga4-form-setup.js",
+        "app/assets/javascripts/admin/analytics-modules/ga4-index-section-setup.js",
+        "app/assets/javascripts/admin/analytics-modules/ga4-paste-tracker.js",
+        "app/assets/javascripts/admin/analytics-modules/ga4-search-results-setup.js",
+        "app/assets/javascripts/admin/analytics-modules/ga4-search-setup.js",
+        "app/assets/javascripts/admin/domain-config.js",
+        "app/assets/javascripts/admin/modules/cachebust-link.js",
+        "app/assets/javascripts/admin/modules/document-history-paginator.js",
+        "app/assets/javascripts/admin/modules/image-processing-checker.js",
+        "app/assets/javascripts/admin/modules/locale-switcher.js",
+        "app/assets/javascripts/admin/modules/navbar-toggle.js",
+        "app/assets/javascripts/admin/modules/paste-html-to-govspeak.js",
+        "app/assets/javascripts/admin/modules/prevent-multiple-form-submissions.js",
+        "app/assets/javascripts/admin/stop-scripts-nomodule.js",
+        "app/assets/javascripts/admin/views/broken-links-report.js",
+        "app/assets/javascripts/admin/views/edition-form.js",
+        "app/assets/javascripts/admin/views/organisation-form.js",
+        "app/assets/javascripts/admin/views/unpublish-display-conditions.js",
+        "app/assets/javascripts/application.js",
+        "app/assets/javascripts/components/govspeak-editor.js",
+        "app/assets/javascripts/components/image-cropper.js",
+        "app/assets/javascripts/components/miller-columns.js",
+        "app/assets/javascripts/es6-components.js",
+        "app/assets/javascripts/test-dependencies.js"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "app/assets",
+      "uses": []
+    },
+    {
+      "about": [
+        "admin",
+        "href",
+        "edition",
+        "destructive",
+        "form"
+      ],
+      "across": [],
+      "files": [
+        "app/components/admin/currently_featured_tab_component.rb",
+        "app/components/admin/edition_images/image_card_component.rb",
+        "app/components/admin/edition_images/image_upload_component.rb",
+        "app/components/admin/edition_images/lead_image_card_component.rb",
+        "app/components/admin/editions/audit_trail_entry_component.rb",
+        "app/components/admin/editions/document_history_tab_component.rb",
+        "app/components/admin/editions/document_type_change_summary.rb",
+        "app/components/admin/editions/editorial_remark_component.rb",
+        "app/components/admin/editions/first_published_at_component.rb",
+        "app/components/admin/editions/history_mode_form_controls.rb",
+        "app/components/admin/editions/host_content_update_event_component.rb",
+        "app/components/admin/editions/language_select_form_control.rb",
+        "app/components/admin/editions/show/preview_component.rb",
+        "app/components/admin/editions/show/sidebar_actions_component.rb",
+        "app/components/admin/editions/show/translations.rb",
+        "app/components/admin/editions/tags_component.rb",
+        "app/components/admin/error_summary_component.rb",
+        "app/components/admin/features/featured_documents_table_component.rb",
+        "app/components/admin/flash_alert_component.rb",
+        "app/components/admin/flash_message_component.rb",
+        "app/components/admin/flash_notice_component.rb",
+        "app/components/admin/organisations/show/summary_list_component.rb",
+        "app/components/admin/social_media_accounts/index/summary_card_component.rb",
+        "app/components/admin/worldwide_offices/index/office_summary_card_component.rb",
+        "app/components/admin/worldwide_organisation_pages/index/summary_card_component.rb"
+      ],
+      "flat": false,
+      "inside": 0.5400000214576721,
+      "path": "app/components",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/whitehall/authority"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "edition",
+        "transition",
+        "api",
+        "publishing",
+        "participle"
+      ],
+      "across": [],
+      "files": [
+        "app/services/author_notifier_service.rb",
+        "app/services/bulk_republisher.rb",
+        "app/services/draft_edition_updater.rb",
+        "app/services/draft_translation_updater.rb",
+        "app/services/edition_auth_bypass_asset_propagator.rb",
+        "app/services/edition_auth_bypass_revoker.rb",
+        "app/services/edition_auth_bypass_updater.rb",
+        "app/services/edition_deleter.rb",
+        "app/services/edition_force_publisher.rb",
+        "app/services/edition_force_scheduler.rb",
+        "app/services/edition_publisher.rb",
+        "app/services/edition_scheduler.rb",
+        "app/services/edition_service.rb",
+        "app/services/edition_service_coordinator.rb",
+        "app/services/edition_taxon_link_patcher.rb",
+        "app/services/edition_taxons_fetcher.rb",
+        "app/services/edition_unpublisher.rb",
+        "app/services/edition_unscheduler.rb",
+        "app/services/edition_unwithdrawer.rb",
+        "app/services/edition_withdrawer.rb",
+        "app/services/edition_world_taxon_link_patcher.rb",
+        "app/services/link_checker_api_service.rb",
+        "app/services/scheduled_edition_publisher.rb",
+        "app/services/standard_edition_migrator.rb"
+      ],
+      "flat": true,
+      "inside": 0.4099999964237213,
+      "path": "app/services",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/sidekiq"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/taxonomy"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/whitehall"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/presenters/publishing_api"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services/service_listeners"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/mailers"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "publishing",
+        "republishing",
+        "api",
+        "pluck",
+        "attachment"
+      ],
+      "across": [],
+      "files": [
+        "lib/tasks/analyse_component_usage.rake",
+        "lib/tasks/assets.rake",
+        "lib/tasks/attachments/republish_attachments.rake",
+        "lib/tasks/attachments/republish_docs_with_attachments.rake",
+        "lib/tasks/attachments/republish_draft_html_attachments_associated_with_responses.rake",
+        "lib/tasks/attachments/republish_historically_political_html_attachments.rake",
+        "lib/tasks/attachments/republish_nation_applicable_html_attachments.rake",
+        "lib/tasks/cucumber.rake",
+        "lib/tasks/data_hygiene.rake",
+        "lib/tasks/data_migrator.rake",
+        "lib/tasks/election.rake",
+        "lib/tasks/jasmine.rake",
+        "lib/tasks/lint.rake",
+        "lib/tasks/publisher_notifications.rake",
+        "lib/tasks/publishing_api.rake",
+        "lib/tasks/reporting.rake",
+        "lib/tasks/reslugging.rake",
+        "lib/tasks/scheduled_publishing.rake",
+        "lib/tasks/send_review_reminders.rake",
+        "lib/tasks/set_taxonomy_topic_email_override.rake",
+        "lib/tasks/sidekiq_queues_stats.rake",
+        "lib/tasks/taxonomy.rake"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "lib/tasks",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 18
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/sidekiq"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/data_hygiene"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/whitehall"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/taxonomy"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "api",
+        "publishing",
+        "persisted",
+        "policy",
+        "yaml"
+      ],
+      "across": [],
+      "files": [
+        "lib/active_record_like_interface.rb",
+        "lib/address_formatter.rb",
+        "lib/analytics_identifier_populator.rb",
+        "lib/asset_manager_access_limitation.rb",
+        "lib/dependable.rb",
+        "lib/has_content_id.rb",
+        "lib/locale.rb",
+        "lib/localised_model.rb",
+        "lib/mail_recipient_interceptor.rb",
+        "lib/political_content_identifier.rb",
+        "lib/present_page_to_publishing_api.rb",
+        "lib/publishes_to_publishing_api.rb",
+        "lib/s3_file_handler.rb",
+        "lib/services.rb",
+        "lib/strips_whitespace.rb",
+        "lib/tab_pane_state.rb",
+        "lib/translatable_model.rb",
+        "lib/whitehall.rb"
+      ],
+      "flat": true,
+      "inside": 0.07999999821186066,
+      "path": "lib",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/whitehall"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/presenters/publishing_api"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "app/services"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "subject",
+        "gds",
+        "editor",
+        "departmental",
+        "organisation"
+      ],
+      "across": [],
+      "files": [
+        "lib/whitehall/authority/enforcer.rb",
+        "lib/whitehall/authority/errors.rb",
+        "lib/whitehall/authority/rules/configurable_document_type_rules.rb",
+        "lib/whitehall/authority/rules/document_rules.rb",
+        "lib/whitehall/authority/rules/edition_rules.rb",
+        "lib/whitehall/authority/rules/fatality_notice_rules.rb",
+        "lib/whitehall/authority/rules/government_rules.rb",
+        "lib/whitehall/authority/rules/miscellaneous_rules.rb",
+        "lib/whitehall/authority/rules/object_rules.rb",
+        "lib/whitehall/authority/rules/organisation_rules.rb",
+        "lib/whitehall/authority/rules/person_rules.rb",
+        "lib/whitehall/authority/rules/policy_group_rules.rb",
+        "lib/whitehall/authority/rules/role_rules.rb",
+        "lib/whitehall/authority/rules/social_media_account_rules.rb",
+        "lib/whitehall/authority/rules/standard_edition_rules.rb",
+        "lib/whitehall/authority/rules/statistics_announcement_rules.rb",
+        "lib/whitehall/authority/rules/world_location_news_rules.rb"
+      ],
+      "flat": false,
+      "inside": 0.33000001311302185,
+      "path": "lib/whitehall/authority",
+      "uses": []
+    },
+    {
+      "about": [
+        "add",
+        "message",
+        "uri",
+        "http",
+        "host"
+      ],
+      "across": [],
+      "files": [
+        "app/validators/attachment_validator.rb",
+        "app/validators/gov_uk_url_format_validator.rb",
+        "app/validators/gov_uk_url_validator.rb",
+        "app/validators/govspeak_contact_embed_validator.rb",
+        "app/validators/internal_path_links_validator.rb",
+        "app/validators/link_check_report_validator.rb",
+        "app/validators/nation_applicability_validator.rb",
+        "app/validators/no_footnotes_in_govspeak_validator.rb",
+        "app/validators/safe_html_validator.rb",
+        "app/validators/schema_validator.rb",
+        "app/validators/social_media_links_validator.rb",
+        "app/validators/taxon_validator.rb",
+        "app/validators/unmodifiable_validator.rb",
+        "app/validators/uri_validator.rb"
+      ],
+      "flat": false,
+      "inside": 0.029999999329447746,
+      "path": "app/validators",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/govspeak"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "accessibility",
+        "default",
+        "http",
+        "focusable",
+        "focus"
+      ],
+      "across": [],
+      "files": [
+        "app/views/components/docs/child_of_banner.yml",
+        "app/views/components/docs/datetime_fields.yml",
+        "app/views/components/docs/govspeak_editor.yml",
+        "app/views/components/docs/image_cropper.yml",
+        "app/views/components/docs/inset_prompt.yml",
+        "app/views/components/docs/miller_columns.yml",
+        "app/views/components/docs/secondary_navigation.yml",
+        "app/views/components/docs/single_image_upload.yml",
+        "app/views/components/docs/sub_navigation.yml",
+        "app/views/components/docs/summary_card.yml",
+        "app/views/components/docs/summary_card_list.yml",
+        "app/views/components/docs/translated_input.yml",
+        "app/views/components/docs/translated_textarea.yml"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "app/views",
+      "uses": []
+    },
+    {
+      "about": [
+        "edition",
+        "attachment",
+        "call",
+        "attachable",
+        "publisher"
+      ],
+      "across": [],
+      "files": [
+        "app/services/service_listeners/attachment_asset_publisher.rb",
+        "app/services/service_listeners/attachment_dependency_populator.rb",
+        "app/services/service_listeners/attachment_redirect_url_updater.rb",
+        "app/services/service_listeners/attachment_updater.rb",
+        "app/services/service_listeners/draft_attachment_asset_discarder.rb",
+        "app/services/service_listeners/edition_dependencies_populator.rb",
+        "app/services/service_listeners/editorial_remarker.rb",
+        "app/services/service_listeners/featurable_organisation_republisher.rb",
+        "app/services/service_listeners/publishing_api_associated_documents.rb",
+        "app/services/service_listeners/publishing_api_navigation.rb",
+        "app/services/service_listeners/publishing_api_pusher.rb"
+      ],
+      "flat": false,
+      "inside": 0.12999999523162842,
+      "path": "app/services/service_listeners",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/sidekiq"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/whitehall"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/govspeak"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "path",
+        "file",
+        "autoload",
+        "filename",
+        "migration"
+      ],
+      "across": [],
+      "files": [
+        "lib/whitehall/admin_link_lookup.rb",
+        "lib/whitehall/asset_manager_storage.rb",
+        "lib/whitehall/authority.rb",
+        "lib/whitehall/data_migration.rb",
+        "lib/whitehall/data_migrator.rb",
+        "lib/whitehall/decorators.rb",
+        "lib/whitehall/image_kinds.rb",
+        "lib/whitehall/publishing_api.rb",
+        "lib/whitehall/publishing_app.rb",
+        "lib/whitehall/rendering_app.rb",
+        "lib/whitehall/whip_organisation.rb"
+      ],
+      "flat": true,
+      "inside": 0.019999999552965164,
+      "path": "lib/whitehall",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/sidekiq"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/whitehall/decorators"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "slug",
+        "standard",
+        "reslugger",
+        "document",
+        "api"
+      ],
+      "across": [],
+      "files": [
+        "lib/data_hygiene/bulk_organisation_updater.rb",
+        "lib/data_hygiene/change_note_not_found.rb",
+        "lib/data_hygiene/deleted_document_restorer.rb",
+        "lib/data_hygiene/edition_not_unpublished.rb",
+        "lib/data_hygiene/html_attachments_not_found.rb",
+        "lib/data_hygiene/organisation_reslugger.rb",
+        "lib/data_hygiene/person_reslugger.rb",
+        "lib/data_hygiene/publishing_api_document_republisher.rb",
+        "lib/data_hygiene/publishing_api_html_attachment_redirector.rb",
+        "lib/data_hygiene/role_reslugger.rb"
+      ],
+      "flat": false,
+      "inside": 0.11999999731779099,
+      "path": "lib/data_hygiene",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/whitehall"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/sidekiq"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "uploader",
+        "file",
+        "carrier",
+        "wave",
+        "allowlist"
+      ],
+      "across": [],
+      "files": [
+        "app/uploaders/attachment_uploader.rb",
+        "app/uploaders/featured_image_uploader.rb",
+        "app/uploaders/image_uploader.rb",
+        "app/uploaders/logo_uploader.rb",
+        "app/uploaders/response_document_uploader.rb",
+        "app/uploaders/storage/attachment_storage.rb",
+        "app/uploaders/storage/default_storage.rb",
+        "app/uploaders/whitehall_uploader.rb"
+      ],
+      "flat": false,
+      "inside": 0.3799999952316284,
+      "path": "app/uploaders",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/sidekiq"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/whitehall"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "slug",
+        "admin",
+        "advisor",
+        "scientific",
+        "secretary"
+      ],
+      "across": [],
+      "files": [
+        "app/presenters/document_list_export_presenter.rb",
+        "app/presenters/editionable_social_media_accounts_index_presenter.rb",
+        "app/presenters/emergency_banner_presenter.rb",
+        "app/presenters/publishing_api_presenters.rb",
+        "app/presenters/role_type_presenter.rb",
+        "app/presenters/use_slug_as_param.rb"
+      ],
+      "flat": true,
+      "inside": 0.0,
+      "path": "app/presenters",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 17
+        }
+      ]
+    },
+    {
+      "about": [
+        "taxon",
+        "redis",
+        "tap",
+        "cache",
+        "branch"
+      ],
+      "across": [],
+      "files": [
+        "lib/taxonomy/publishing_api_adapter.rb",
+        "lib/taxonomy/redis_cache_adapter.rb",
+        "lib/taxonomy/taxon.rb",
+        "lib/taxonomy/topic_taxonomy.rb",
+        "lib/taxonomy/tree.rb",
+        "lib/taxonomy/world_taxonomy.rb"
+      ],
+      "flat": false,
+      "inside": 0.4000000059604645,
+      "path": "lib/taxonomy",
+      "uses": []
+    },
+    {
+      "about": [
+        "asset",
+        "call",
+        "updater",
+        "gds",
+        "http"
+      ],
+      "across": [],
+      "files": [
+        "app/services/asset_manager/asset_deleter.rb",
+        "app/services/asset_manager/asset_updater.rb",
+        "app/services/asset_manager/attachment_updater.rb",
+        "app/services/asset_manager/service_helper.rb"
+      ],
+      "flat": false,
+      "inside": 0.05000000074505806,
+      "path": "app/services/asset_manager",
+      "uses": []
+    },
+    {
+      "about": [
+        "address",
+        "gsub",
+        "country",
+        "adr",
+        "erb"
+      ],
+      "across": [],
+      "files": [
+        "lib/address_formatter/formatter.rb",
+        "lib/address_formatter/h_card.rb",
+        "lib/address_formatter/json.rb",
+        "lib/address_formatter/text.rb"
+      ],
+      "flat": false,
+      "inside": 0.6700000166893005,
+      "path": "lib/address_formatter",
+      "uses": []
+    },
+    {
+      "about": [
+        "cip",
+        "extractor",
+        "contact",
+        "govspeak",
+        "uniq"
+      ],
+      "across": [],
+      "files": [
+        "lib/govspeak/contacts_extractor.rb",
+        "lib/govspeak/dependable_editions_extractor.rb",
+        "lib/govspeak/embedded_content_patterns.rb",
+        "lib/govspeak/orphaned_heading_error.rb"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "lib/govspeak",
+      "uses": []
+    },
+    {
+      "about": [
+        "default",
+        "duplicable",
+        "paginatable",
+        "kaminari",
+        "json"
+      ],
+      "across": [
+        "app/decorators",
+        "lib/whitehall/decorators"
+      ],
+      "files": [
+        "app/decorators/document/paginated_timeline/version_decorator.rb",
+        "lib/whitehall/decorators/collection_decorator.rb",
+        "lib/whitehall/decorators/decorator.rb",
+        "lib/whitehall/decorators/delegate_instance_methods_of.rb"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "lib/whitehall/decorators",
+      "uses": []
+    },
+    {
+      "about": [
+        "mailer",
+        "mail",
+        "upcoming",
+        "reminder",
+        "recipient"
+      ],
+      "across": [],
+      "files": [
+        "app/mailers/application_mailer.rb",
+        "app/mailers/mail_notifications.rb",
+        "app/mailers/multi_notifications.rb"
+      ],
+      "flat": false,
+      "inside": 0.30000001192092896,
+      "path": "app/mailers",
+      "uses": []
+    }
+  ],
+  "files": 1122,
+  "layers": [
+    {
+      "apart": [],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "locality",
+              "postal",
+              "ltr"
+            ],
+            "altitude": 33,
+            "files": 59,
+            "inside": 0.0,
+            "path": "config"
+          },
+          {
+            "about": [
+              "database",
+              "change",
+              "migration"
+            ],
+            "altitude": 36,
+            "files": 247,
+            "inside": 0.0,
+            "path": "db"
+          },
+          {
+            "about": [
+              "click",
+              "page",
+              "button"
+            ],
+            "altitude": 39,
+            "files": 95,
+            "inside": 0.03999999910593033,
+            "path": "features"
+          },
+          {
+            "about": [
+              "user",
+              "benchmark",
+              "warmup"
+            ],
+            "altitude": 25,
+            "files": 1,
+            "inside": 0.0,
+            "path": "script"
+          }
+        ],
+        [
+          {
+            "about": [
+              "url",
+              "form",
+              "permission"
+            ],
+            "altitude": 33,
+            "files": 616,
+            "inside": 0.75,
+            "path": "app"
+          }
+        ],
+        [
+          {
+            "about": [
+              "taxon",
+              "actor",
+              "political"
+            ],
+            "altitude": 32,
+            "files": 103,
+            "inside": 0.20999999344348907,
+            "path": "lib"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "app/assets",
+        "app/views"
+      ],
+      "path": "app",
+      "rows": [
+        [
+          {
+            "about": [
+              "path",
+              "nav",
+              "tab"
+            ],
+            "altitude": 32,
+            "files": 52,
+            "inside": 0.0,
+            "path": "app/helpers"
+          },
+          {
+            "about": [
+              "sql",
+              "page",
+              "paginated"
+            ],
+            "altitude": 18,
+            "files": 1,
+            "inside": 0.0,
+            "path": "app/queries"
+          }
+        ],
+        [
+          {
+            "about": [
+              "redirect",
+              "permission",
+              "announcement"
+            ],
+            "altitude": 36,
+            "files": 100,
+            "inside": 0.36000001430511475,
+            "path": "app/controllers"
+          }
+        ],
+        [
+          {
+            "about": [
+              "card",
+              "socialable",
+              "enforcer"
+            ],
+            "altitude": 28,
+            "files": 25,
+            "inside": 0.5400000214576721,
+            "path": "app/components"
+          },
+          {
+            "about": [
+              "taxon",
+              "recipe",
+              "transition"
+            ],
+            "altitude": 35,
+            "files": 42,
+            "inside": 0.2800000011920929,
+            "path": "app/services"
+          }
+        ],
+        [
+          {
+            "about": [
+              "slug",
+              "uploaded",
+              "mainstream"
+            ],
+            "altitude": 35,
+            "files": 228,
+            "inside": 0.3499999940395355,
+            "path": "app/models"
+          }
+        ],
+        [
+          {
+            "about": [
+              "edition",
+              "actor"
+            ],
+            "altitude": 41,
+            "files": 1,
+            "inside": 0.0,
+            "path": "app/decorators"
+          },
+          {
+            "about": [
+              "file",
+              "uploader",
+              "storage"
+            ],
+            "altitude": 17,
+            "files": 8,
+            "inside": 0.3799999952316284,
+            "path": "app/uploaders"
+          },
+          {
+            "about": [
+              "host",
+              "hoc",
+              "uri"
+            ],
+            "altitude": 24,
+            "files": 14,
+            "inside": 0.029999999329447746,
+            "path": "app/validators"
+          }
+        ],
+        [
+          {
+            "about": [
+              "sidekiq",
+              "asset",
+              "assetable"
+            ],
+            "altitude": 28,
+            "files": 32,
+            "inside": 0.25,
+            "path": "app/sidekiq"
+          }
+        ],
+        [
+          {
+            "about": [
+              "address",
+              "mailer",
+              "consultation"
+            ],
+            "altitude": 45,
+            "files": 3,
+            "inside": 0.30000001192092896,
+            "path": "app/mailers"
+          },
+          {
+            "about": [
+              "link",
+              "corporate",
+              "rendering"
+            ],
+            "altitude": 38,
+            "files": 70,
+            "inside": 0.6700000166893005,
+            "path": "app/presenters"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "app/models/admin",
+        "app/models/link_checker_api_report"
+      ],
+      "path": "app/models",
+      "rows": [
+        [
+          {
+            "about": [
+              "edition",
+              "organisation",
+              "attachment"
+            ],
+            "altitude": 34,
+            "files": 59,
+            "inside": 0.019999999552965164,
+            "path": "app/models/concerns"
+          }
+        ],
+        [
+          {
+            "about": [
+              "standard"
+            ],
+            "altitude": 13,
+            "files": 1,
+            "inside": 0.0,
+            "path": "app/models/standard_edition"
+          }
+        ],
+        [
+          {
+            "about": [
+              "default",
+              "select",
+              "form"
+            ],
+            "altitude": 19,
+            "files": 12,
+            "inside": 0.4099999964237213,
+            "path": "app/models/configurable_content_blocks"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "lib/address_formatter",
+        "lib/govspeak",
+        "lib/patches"
+      ],
+      "path": "lib",
+      "rows": [
+        [
+          {
+            "about": [
+              "political",
+              "post",
+              "person"
+            ],
+            "altitude": 39,
+            "files": 22,
+            "inside": 0.0,
+            "path": "lib/tasks"
+          }
+        ],
+        [
+          {
+            "about": [
+              "organisation",
+              "hygiene",
+              "organization"
+            ],
+            "altitude": 38,
+            "files": 10,
+            "inside": 0.11999999731779099,
+            "path": "lib/data_hygiene"
+          },
+          {
+            "about": [
+              "taxon",
+              "taxonomy",
+              "branch"
+            ],
+            "altitude": 31,
+            "files": 6,
+            "inside": 0.4000000059604645,
+            "path": "lib/taxonomy"
+          }
+        ],
+        [
+          {
+            "about": [
+              "actor",
+              "subject",
+              "gds"
+            ],
+            "altitude": 29,
+            "files": 32,
+            "inside": 0.11999999731779099,
+            "path": "lib/whitehall"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 1371,
+  "name": "whitehall",
+  "schema": "lexis.audit/1"
+}

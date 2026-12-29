@@ -1,0 +1,1645 @@
+{
+  "claims": [],
+  "contexts": [
+    {
+      "about": [
+        "div",
+        "window",
+        "button",
+        "onclick",
+        "onunmount"
+      ],
+      "across": [],
+      "files": [
+        "ui/src/apiPreview/apiPreviewModal.js",
+        "ui/src/apiPreview/docsAuthRefresh.js",
+        "ui/src/apiPreview/docsAuthWithOAuth2.js",
+        "ui/src/apiPreview/docsAuthWithOTP.js",
+        "ui/src/apiPreview/docsAuthWithPassword.js",
+        "ui/src/apiPreview/docsBatch.js",
+        "ui/src/apiPreview/docsCreate.js",
+        "ui/src/apiPreview/docsDelete.js",
+        "ui/src/apiPreview/docsEmailChange.js",
+        "ui/src/apiPreview/docsList.js",
+        "ui/src/apiPreview/docsListAuthMethods.js",
+        "ui/src/apiPreview/docsPasswordReset.js",
+        "ui/src/apiPreview/docsRealtime.js",
+        "ui/src/apiPreview/docsUpdate.js",
+        "ui/src/apiPreview/docsVerification.js",
+        "ui/src/apiPreview/docsView.js",
+        "ui/src/apiPreview/expandInfo.js",
+        "ui/src/apiPreview/fieldsInfo.js",
+        "ui/src/apiPreview/filterSyntax.js",
+        "ui/src/auth/pageConfirmEmailChange.js",
+        "ui/src/auth/pageConfirmPasswordReset.js",
+        "ui/src/auth/pageConfirmVerification.js",
+        "ui/src/auth/pageInstaller.js",
+        "ui/src/auth/pageOAuth2RedirectFailure.js",
+        "ui/src/auth/pageOAuth2RedirectSuccess.js",
+        "ui/src/auth/pageRequestSuperuserPasswordReset.js",
+        "ui/src/auth/pageSuperuserLogin.js",
+        "ui/src/base/appHeader.js",
+        "ui/src/base/autoAccordionOpenOnError.js",
+        "ui/src/base/codeBlock.js",
+        "ui/src/base/codeBlockTabs.js",
+        "ui/src/base/codeEditor.js",
+        "ui/src/base/colorPicker.js",
+        "ui/src/base/confirm.js",
+        "ui/src/base/copyButton.js",
+        "ui/src/base/credits.js",
+        "ui/src/base/dragline.js",
+        "ui/src/base/dropdownKeyboardNav.js",
+        "ui/src/base/erd.js",
+        "ui/src/base/fieldSettings.js",
+        "ui/src/base/filePreviewModal.js",
+        "ui/src/base/formattedDate.js",
+        "ui/src/base/leaflet.js",
+        "ui/src/base/modal.js",
+        "ui/src/base/pageSidebar.js",
+        "ui/src/base/refreshButton.js",
+        "ui/src/base/ruleField.js",
+        "ui/src/base/s3ConfigFields.js",
+        "ui/src/base/s3Test.js",
+        "ui/src/base/searchHistoryButton.js",
+        "ui/src/base/searchbar.js",
+        "ui/src/base/select.js",
+        "ui/src/base/slide.js",
+        "ui/src/base/sortable.js",
+        "ui/src/base/tinymce.js",
+        "ui/src/base/toast.js",
+        "ui/src/base/tooltip.js",
+        "ui/src/base/uploadedFileThumb.js",
+        "ui/src/collections/addCollectionFieldButton.js",
+        "ui/src/collections/autocomplete.utils.js",
+        "ui/src/collections/collectionAuthOptionsTab.js",
+        "ui/src/collections/collectionChangesConfirmationModal.js",
+        "ui/src/collections/collectionFieldsTab.js",
+        "ui/src/collections/collectionRulesTab.js",
+        "ui/src/collections/collectionUpsertModal.js",
+        "ui/src/collections/collectionViewQueryTab.js",
+        "ui/src/collections/collectionsOverviewModal.js",
+        "ui/src/collections/collectionsSidebar.js",
+        "ui/src/collections/emailTemplateAccordion.js",
+        "ui/src/collections/indexUpsertModal.js",
+        "ui/src/collections/mfaAccordion.js",
+        "ui/src/collections/oauth2/appleOptions.js",
+        "ui/src/collections/oauth2/larkOptions.js",
+        "ui/src/collections/oauth2/microsoftOptions.js",
+        "ui/src/collections/oauth2/oidcOptions.js",
+        "ui/src/collections/oauth2/selfhostOptions.js",
+        "ui/src/collections/oauth2Accordion.js",
+        "ui/src/collections/otpAccordion.js",
+        "ui/src/collections/pageCollections.js",
+        "ui/src/collections/passwordAuthAccordion.js",
+        "ui/src/collections/providerPickerModal.js",
+        "ui/src/collections/providerSettingsModal.js",
+        "ui/src/collections/tokenOptionsAccordion.js",
+        "ui/src/fields/autodate/init.js",
+        "ui/src/fields/autodate/onrecordduplicate.js",
+        "ui/src/fields/autodate/settings.js",
+        "ui/src/fields/autodate/view.js",
+        "ui/src/fields/bool/init.js",
+        "ui/src/fields/bool/input.js",
+        "ui/src/fields/bool/settings.js",
+        "ui/src/fields/bool/view.js",
+        "ui/src/fields/date/init.js",
+        "ui/src/fields/date/input.js",
+        "ui/src/fields/date/settings.js",
+        "ui/src/fields/date/view.js",
+        "ui/src/fields/editor/init.js",
+        "ui/src/fields/editor/input.js",
+        "ui/src/fields/editor/settings.js",
+        "ui/src/fields/editor/view.js",
+        "ui/src/fields/email/init.js",
+        "ui/src/fields/email/input.js",
+        "ui/src/fields/email/settings.js",
+        "ui/src/fields/email/view.js",
+        "ui/src/fields/file/init.js",
+        "ui/src/fields/file/input.js",
+        "ui/src/fields/file/onrecordduplicate.js",
+        "ui/src/fields/file/onrecordsave.js",
+        "ui/src/fields/file/settings.js",
+        "ui/src/fields/file/view.js",
+        "ui/src/fields/geoPoint/init.js",
+        "ui/src/fields/geoPoint/input.js",
+        "ui/src/fields/geoPoint/settings.js",
+        "ui/src/fields/geoPoint/view.js",
+        "ui/src/fields/json/init.js",
+        "ui/src/fields/json/input.js",
+        "ui/src/fields/json/onrecordsave.js",
+        "ui/src/fields/json/settings.js",
+        "ui/src/fields/json/view.js",
+        "ui/src/fields/number/init.js",
+        "ui/src/fields/number/input.js",
+        "ui/src/fields/number/settings.js",
+        "ui/src/fields/number/view.js",
+        "ui/src/fields/password/init.js",
+        "ui/src/fields/password/settings.js",
+        "ui/src/fields/relation/init.js",
+        "ui/src/fields/relation/input.js",
+        "ui/src/fields/relation/settings.js",
+        "ui/src/fields/relation/view.js",
+        "ui/src/fields/select/init.js",
+        "ui/src/fields/select/input.js",
+        "ui/src/fields/select/settings.js",
+        "ui/src/fields/select/view.js",
+        "ui/src/fields/text/init.js",
+        "ui/src/fields/text/input.js",
+        "ui/src/fields/text/settings.js",
+        "ui/src/fields/text/view.js",
+        "ui/src/fields/url/init.js",
+        "ui/src/fields/url/input.js",
+        "ui/src/fields/url/settings.js",
+        "ui/src/fields/url/view.js",
+        "ui/src/logs/defaultLogLevels.js",
+        "ui/src/logs/logLevel.js",
+        "ui/src/logs/logPreviewModal.js",
+        "ui/src/logs/logsChart.js",
+        "ui/src/logs/logsList.js",
+        "ui/src/logs/logsSettingsModal.js",
+        "ui/src/logs/pageLogs.js",
+        "ui/src/main.js",
+        "ui/src/mimeTypes.js",
+        "ui/src/pb.js",
+        "ui/src/records/recordFilePickerModal.js",
+        "ui/src/records/recordFileThumb.js",
+        "ui/src/records/recordImpersonateModal.js",
+        "ui/src/records/recordPreviewModal.js",
+        "ui/src/records/recordSummary.js",
+        "ui/src/records/recordUpsertModal.js",
+        "ui/src/records/recordsList.js",
+        "ui/src/records/recordsPickerModal.js",
+        "ui/src/records/recordsSearchbar.js",
+        "ui/src/router.js",
+        "ui/src/settings/application/batchAccordion.js",
+        "ui/src/settings/application/pageApplicationSettings.js",
+        "ui/src/settings/application/rateLimitAccordion.js",
+        "ui/src/settings/application/rateLimitInfoModal.js",
+        "ui/src/settings/application/superuserAccordion.js",
+        "ui/src/settings/application/trustedProxyAccordion.js",
+        "ui/src/settings/backups/backupCreateModal.js",
+        "ui/src/settings/backups/backupRestoreModal.js",
+        "ui/src/settings/backups/backupUploadButton.js",
+        "ui/src/settings/backups/backupsForm.js",
+        "ui/src/settings/backups/backupsList.js",
+        "ui/src/settings/backups/pageBackupsSettings.js",
+        "ui/src/settings/crons/cronsList.js",
+        "ui/src/settings/crons/pageCronsSettings.js",
+        "ui/src/settings/mail/mailTestModal.js",
+        "ui/src/settings/mail/pageMailSettings.js",
+        "ui/src/settings/settingsSidebar.js",
+        "ui/src/settings/sql/pageSQLConsole.js",
+        "ui/src/settings/storage/pageStorageSettings.js",
+        "ui/src/settings/sync/collectionsDiffTable.js",
+        "ui/src/settings/sync/importCollectionsReviewModal.js",
+        "ui/src/settings/sync/pageExportCollections.js",
+        "ui/src/settings/sync/pageImportCollections.js",
+        "ui/src/store.js",
+        "ui/src/utils.js"
+      ],
+      "flat": false,
+      "inside": 0.9800000190734863,
+      "path": "ui/src",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": ""
+          },
+          "links": 4
+        }
+      ]
+    },
+    {
+      "about": [
+        "record",
+        "dbx",
+        "select",
+        "cached",
+        "presentable"
+      ],
+      "across": [],
+      "files": [
+        "core/app.go",
+        "core/auth_origin_model.go",
+        "core/auth_origin_query.go",
+        "core/backup.go",
+        "core/backup_create.go",
+        "core/backup_restore.go",
+        "core/base.go",
+        "core/collection_import.go",
+        "core/collection_model.go",
+        "core/collection_model_auth_options.go",
+        "core/collection_model_auth_templates.go",
+        "core/collection_model_base_options.go",
+        "core/collection_model_view_options.go",
+        "core/collection_query.go",
+        "core/collection_record_table_sync.go",
+        "core/collection_validate.go",
+        "core/db.go",
+        "core/db_builder.go",
+        "core/db_connect.go",
+        "core/db_connect_nodefaultdriver.go",
+        "core/db_model.go",
+        "core/db_retry.go",
+        "core/db_table.go",
+        "core/db_tx.go",
+        "core/event_request.go",
+        "core/event_request_batch.go",
+        "core/events.go",
+        "core/external_auth_model.go",
+        "core/external_auth_query.go",
+        "core/field.go",
+        "core/field_autodate.go",
+        "core/field_bool.go",
+        "core/field_date.go",
+        "core/field_editor.go",
+        "core/field_email.go",
+        "core/field_file.go",
+        "core/field_geo_point.go",
+        "core/field_json.go",
+        "core/field_number.go",
+        "core/field_password.go",
+        "core/field_relation.go",
+        "core/field_select.go",
+        "core/field_text.go",
+        "core/field_url.go",
+        "core/fields_list.go",
+        "core/log_model.go",
+        "core/log_printer.go",
+        "core/log_query.go",
+        "core/mfa_model.go",
+        "core/mfa_query.go",
+        "core/migrations_list.go",
+        "core/migrations_runner.go",
+        "core/notify_watcher.go",
+        "core/otp_model.go",
+        "core/otp_query.go",
+        "core/record_field_resolver.go",
+        "core/record_field_resolver_replace_expr.go",
+        "core/record_field_resolver_runner.go",
+        "core/record_model.go",
+        "core/record_model_auth.go",
+        "core/record_model_superusers.go",
+        "core/record_proxy.go",
+        "core/record_query.go",
+        "core/record_query_expand.go",
+        "core/record_tokens.go",
+        "core/settings_model.go",
+        "core/settings_query.go",
+        "core/syscall.go",
+        "core/syscall_wasm.go",
+        "core/system_alert.go",
+        "core/validators/db.go",
+        "core/validators/equal.go",
+        "core/validators/file.go",
+        "core/validators/string.go",
+        "core/validators/validators.go",
+        "core/view.go"
+      ],
+      "flat": false,
+      "inside": 0.4099999964237213,
+      "path": "core",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/types"
+          },
+          "links": 31
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/security"
+          },
+          "links": 16
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/hook"
+          },
+          "links": 16
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/dbutils"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/search"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/filesystem"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/mailer"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/auth"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/router"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/osutils"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/subscriptions"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/cron"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "request",
+        "http",
+        "api",
+        "auth",
+        "record"
+      ],
+      "across": [],
+      "files": [
+        "apis/api_error_aliases.go",
+        "apis/backup.go",
+        "apis/backup_create.go",
+        "apis/backup_upload.go",
+        "apis/base.go",
+        "apis/batch.go",
+        "apis/collection.go",
+        "apis/collection_import.go",
+        "apis/cron.go",
+        "apis/extensions.go",
+        "apis/file.go",
+        "apis/health.go",
+        "apis/installer.go",
+        "apis/logs.go",
+        "apis/middlewares.go",
+        "apis/middlewares_body_limit.go",
+        "apis/middlewares_cors.go",
+        "apis/middlewares_gzip.go",
+        "apis/middlewares_rate_limit.go",
+        "apis/realtime.go",
+        "apis/record_auth.go",
+        "apis/record_auth_email_change_confirm.go",
+        "apis/record_auth_email_change_request.go",
+        "apis/record_auth_impersonate.go",
+        "apis/record_auth_methods.go",
+        "apis/record_auth_otp_request.go",
+        "apis/record_auth_password_reset_confirm.go",
+        "apis/record_auth_password_reset_request.go",
+        "apis/record_auth_refresh.go",
+        "apis/record_auth_verification_confirm.go",
+        "apis/record_auth_verification_request.go",
+        "apis/record_auth_with_oauth2.go",
+        "apis/record_auth_with_oauth2_redirect.go",
+        "apis/record_auth_with_otp.go",
+        "apis/record_auth_with_password.go",
+        "apis/record_crud.go",
+        "apis/record_helpers.go",
+        "apis/serve.go",
+        "apis/settings.go",
+        "apis/sql.go"
+      ],
+      "flat": false,
+      "inside": 0.3100000023841858,
+      "path": "apis",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "core"
+          },
+          "links": 113
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/router"
+          },
+          "links": 23
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/security"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/search"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/hook"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/filesystem"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "mails"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/auth"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/types"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/dbutils"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/osutils"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/subscriptions"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/cron"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/picker"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "pkce",
+        "logo",
+        "oauth2",
+        "order",
+        "user"
+      ],
+      "across": [],
+      "files": [
+        "tools/auth/apple.go",
+        "tools/auth/auth.go",
+        "tools/auth/base_provider.go",
+        "tools/auth/bitbucket.go",
+        "tools/auth/box.go",
+        "tools/auth/discord.go",
+        "tools/auth/facebook.go",
+        "tools/auth/gitea.go",
+        "tools/auth/gitee.go",
+        "tools/auth/github.go",
+        "tools/auth/gitlab.go",
+        "tools/auth/google.go",
+        "tools/auth/instagram.go",
+        "tools/auth/internal/jwk/jwk.go",
+        "tools/auth/kakao.go",
+        "tools/auth/lark.go",
+        "tools/auth/linear.go",
+        "tools/auth/livechat.go",
+        "tools/auth/mailcow.go",
+        "tools/auth/microsoft.go",
+        "tools/auth/monday.go",
+        "tools/auth/notion.go",
+        "tools/auth/oidc.go",
+        "tools/auth/patreon.go",
+        "tools/auth/planningcenter.go",
+        "tools/auth/spotify.go",
+        "tools/auth/strava.go",
+        "tools/auth/trakt.go",
+        "tools/auth/twitch.go",
+        "tools/auth/twitter.go",
+        "tools/auth/vk.go",
+        "tools/auth/wakatime.go",
+        "tools/auth/yandex.go"
+      ],
+      "flat": false,
+      "inside": 0.6200000047683716,
+      "path": "tools/auth",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/types"
+          },
+          "links": 31
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/security"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "http",
+        "request",
+        "response",
+        "url",
+        "strconv"
+      ],
+      "across": [],
+      "files": [
+        "tools/filesystem/blob/bucket.go",
+        "tools/filesystem/blob/driver.go",
+        "tools/filesystem/blob/hex.go",
+        "tools/filesystem/blob/reader.go",
+        "tools/filesystem/blob/writer.go",
+        "tools/filesystem/file.go",
+        "tools/filesystem/filesystem.go",
+        "tools/filesystem/internal/fileblob/attrs.go",
+        "tools/filesystem/internal/fileblob/fileblob.go",
+        "tools/filesystem/internal/s3blob/s3/copy_object.go",
+        "tools/filesystem/internal/s3blob/s3/delete_object.go",
+        "tools/filesystem/internal/s3blob/s3/error.go",
+        "tools/filesystem/internal/s3blob/s3/get_object.go",
+        "tools/filesystem/internal/s3blob/s3/head_object.go",
+        "tools/filesystem/internal/s3blob/s3/list_objects.go",
+        "tools/filesystem/internal/s3blob/s3/s3.go",
+        "tools/filesystem/internal/s3blob/s3/uploader.go",
+        "tools/filesystem/internal/s3blob/s3blob.go"
+      ],
+      "flat": false,
+      "inside": 0.5600000023841858,
+      "path": "tools/filesystem",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/hook"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/security"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "file",
+        "filepath",
+        "runtime",
+        "path",
+        "request"
+      ],
+      "across": [],
+      "files": [
+        "plugins/ghupdate/ghupdate.go",
+        "plugins/ghupdate/release.go",
+        "plugins/jsvm/binds.go",
+        "plugins/jsvm/form_data.go",
+        "plugins/jsvm/internal/types/types.go",
+        "plugins/jsvm/jsvm.go",
+        "plugins/jsvm/mapper.go",
+        "plugins/jsvm/pool.go",
+        "plugins/migratecmd/automigrate.go",
+        "plugins/migratecmd/migratecmd.go",
+        "plugins/migratecmd/templates.go",
+        "plugins/update/release.go",
+        "plugins/update/update.go"
+      ],
+      "flat": false,
+      "inside": 0.09000000357627869,
+      "path": "plugins",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "core"
+          },
+          "links": 35
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "apis"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/security"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/types"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/filesystem"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/osutils"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/router"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "mails"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/mailer"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/hook"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "migration",
+        "auth",
+        "email",
+        "otp",
+        "superuser"
+      ],
+      "across": [],
+      "files": [
+        "migrations/1640988000_aux_init.go",
+        "migrations/1640988000_init.go",
+        "migrations/1717233556_v0.23_migrate.go",
+        "migrations/1717233557_v0.23_migrate2.go",
+        "migrations/1717233558_v0.23_migrate3.go",
+        "migrations/1717233559_v0.23_migrate4.go",
+        "migrations/1763020353_update_default_auth_alert_templates.go",
+        "migrations/1778828400_normalize_indexes.go"
+      ],
+      "flat": false,
+      "inside": 0.03999999910593033,
+      "path": "migrations",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "core"
+          },
+          "links": 47
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/types"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/security"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/dbutils"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "http",
+        "request",
+        "memory",
+        "route",
+        "api"
+      ],
+      "across": [],
+      "files": [
+        "tools/router/buffer_with_file.go",
+        "tools/router/error.go",
+        "tools/router/event.go",
+        "tools/router/group.go",
+        "tools/router/rereadable_read_closer.go",
+        "tools/router/route.go",
+        "tools/router/router.go",
+        "tools/router/unmarshal_request_data.go"
+      ],
+      "flat": false,
+      "inside": 0.18000000715255737,
+      "path": "tools/router",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/hook"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/filesystem"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/picker"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "dbx",
+        "errorf",
+        "strconv",
+        "fexpr",
+        "rowid"
+      ],
+      "across": [],
+      "files": [
+        "tools/search/filter.go",
+        "tools/search/identifier_macros.go",
+        "tools/search/multi_match_subquery.go",
+        "tools/search/provider.go",
+        "tools/search/simple_field_resolver.go",
+        "tools/search/sort.go",
+        "tools/search/token_functions.go"
+      ],
+      "flat": false,
+      "inside": 0.27000001072883606,
+      "path": "tools/search",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/types"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/security"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/dbutils"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "driver",
+        "json",
+        "utf8",
+        "jsontext",
+        "errorf"
+      ],
+      "across": [],
+      "files": [
+        "tools/types/datetime.go",
+        "tools/types/geo_point.go",
+        "tools/types/json_array.go",
+        "tools/types/json_map.go",
+        "tools/types/json_raw.go",
+        "tools/types/types.go"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "tools/types",
+      "uses": []
+    },
+    {
+      "about": [
+        "base64",
+        "encoding",
+        "aes",
+        "nonce",
+        "quest"
+      ],
+      "across": [],
+      "files": [
+        "tools/security/crypto.go",
+        "tools/security/encrypt.go",
+        "tools/security/jwt.go",
+        "tools/security/random.go",
+        "tools/security/random_by_regex.go"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "tools/security",
+      "uses": []
+    },
+    {
+      "about": [
+        "nonescape",
+        "placehodler",
+        "sender",
+        "autodate",
+        "alert"
+      ],
+      "across": [],
+      "files": [
+        "mails/base.go",
+        "mails/record.go",
+        "mails/templates/html_content.go",
+        "mails/templates/layout.go"
+      ],
+      "flat": false,
+      "inside": 0.1899999976158142,
+      "path": "mails",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "core"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/mailer"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "bcc",
+        "mime",
+        "mailer",
+        "subject",
+        "address"
+      ],
+      "across": [],
+      "files": [
+        "tools/mailer/html2text.go",
+        "tools/mailer/mailer.go",
+        "tools/mailer/sendmail.go",
+        "tools/mailer/smtp.go"
+      ],
+      "flat": false,
+      "inside": 0.1899999976158142,
+      "path": "tools/mailer",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/hook"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/security"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "charset",
+        "embed",
+        "pocket"
+      ],
+      "across": [],
+      "files": [
+        "ui/embed.go",
+        "ui/embed_no_ui.go",
+        "ui/index.html",
+        "ui/vite.config.js"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "ui",
+      "uses": []
+    },
+    {
+      "about": [
+        "tinymce",
+        "dom",
+        "focus",
+        "bookmark",
+        "chromium"
+      ],
+      "across": [],
+      "files": [
+        "ui/public/libs/tinymce/plugins/autolink/plugin.min.js",
+        "ui/public/libs/tinymce/plugins/autoresize/plugin.min.js",
+        "ui/public/libs/tinymce/plugins/code/plugin.min.js",
+        "ui/public/libs/tinymce/skins/content/default/content.js"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "ui/public",
+      "uses": []
+    },
+    {
+      "about": [
+        "modernc",
+        "dep",
+        "path",
+        "asasalint",
+        "asciicheck"
+      ],
+      "across": [],
+      "files": [
+        "golangci.yml",
+        "modernc_versions_check.go",
+        "pocketbase.go"
+      ],
+      "flat": true,
+      "inside": 0.12999999523162842,
+      "path": "",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "core"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/hook"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/osutils"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "schedule",
+        "cron",
+        "errorf",
+        "ticker",
+        "mux"
+      ],
+      "across": [],
+      "files": [
+        "tools/cron/cron.go",
+        "tools/cron/job.go",
+        "tools/cron/schedule.go"
+      ],
+      "flat": false,
+      "inside": 0.5,
+      "path": "tools/cron",
+      "uses": []
+    },
+    {
+      "about": [
+        "submatch",
+        "compile",
+        "collate",
+        "tokenizer",
+        "select"
+      ],
+      "across": [],
+      "files": [
+        "tools/dbutils/index.go",
+        "tools/dbutils/json.go",
+        "tools/dbutils/select.go"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "tools/dbutils",
+      "uses": []
+    },
+    {
+      "about": [
+        "tagger",
+        "pseudorandom",
+        "unlock",
+        "lock"
+      ],
+      "across": [],
+      "files": [
+        "tools/hook/event.go",
+        "tools/hook/hook.go",
+        "tools/hook/tagged.go"
+      ],
+      "flat": false,
+      "inside": 0.019999999552965164,
+      "path": "tools/hook",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/security"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "rollback",
+        "moved",
+        "bufio",
+        "goo",
+        "prompt"
+      ],
+      "across": [],
+      "files": [
+        "tools/osutils/cmd.go",
+        "tools/osutils/dir.go",
+        "tools/osutils/run.go"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "tools/osutils",
+      "uses": []
+    },
+    {
+      "about": [
+        "modifer",
+        "tokenizer",
+        "errorf",
+        "excerpt",
+        "utf8"
+      ],
+      "across": [],
+      "files": [
+        "tools/picker/excerpt_modifier.go",
+        "tools/picker/modifiers.go",
+        "tools/picker/pick.go"
+      ],
+      "flat": false,
+      "inside": 0.25,
+      "path": "tools/picker",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/search"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "client",
+        "message",
+        "unsubscribe",
+        "broker",
+        "snakecase"
+      ],
+      "across": [],
+      "files": [
+        "tools/subscriptions/broker.go",
+        "tools/subscriptions/client.go",
+        "tools/subscriptions/message.go"
+      ],
+      "flat": false,
+      "inside": 0.20000000298023224,
+      "path": "tools/subscriptions",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "tools/security"
+          },
+          "links": 1
+        }
+      ]
+    }
+  ],
+  "files": 453,
+  "layers": [
+    {
+      "apart": [
+        "ui"
+      ],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "superuser",
+              "cobra",
+              "color"
+            ],
+            "altitude": 14,
+            "files": 2,
+            "inside": 0.0,
+            "path": "cmd"
+          },
+          {
+            "about": [
+              "directory",
+              "persistent",
+              "automigrate"
+            ],
+            "altitude": 7,
+            "files": 1,
+            "inside": 0.0,
+            "path": "examples"
+          },
+          {
+            "about": [
+              "transaction",
+              "migrate",
+              "owner"
+            ],
+            "altitude": 14,
+            "files": 8,
+            "inside": 0.03999999910593033,
+            "path": "migrations"
+          }
+        ],
+        [
+          {
+            "about": [
+              "vm",
+              "goja",
+              "executor"
+            ],
+            "altitude": 12,
+            "files": 13,
+            "inside": 0.09000000357627869,
+            "path": "plugins"
+          }
+        ],
+        [
+          {
+            "about": [
+              "request",
+              "api",
+              "redirect"
+            ],
+            "altitude": 17,
+            "files": 40,
+            "inside": 0.3100000023841858,
+            "path": "apis"
+          }
+        ],
+        [
+          {
+            "about": [
+              "form",
+              "password",
+              "apple"
+            ],
+            "altitude": 18,
+            "files": 2,
+            "inside": 0.0,
+            "path": "forms"
+          },
+          {
+            "about": [
+              "mail",
+              "mailer",
+              "message"
+            ],
+            "altitude": 22,
+            "files": 4,
+            "inside": 0.1899999976158142,
+            "path": "mails"
+          }
+        ],
+        [
+          {
+            "about": [
+              "dbx",
+              "database",
+              "nonconcurrent"
+            ],
+            "altitude": 16,
+            "files": 76,
+            "inside": 0.4099999964237213,
+            "path": "core"
+          }
+        ],
+        [
+          {
+            "about": [
+              "user",
+              "url",
+              "page"
+            ],
+            "altitude": 14,
+            "files": 111,
+            "inside": 0.4399999976158142,
+            "path": "tools"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "ui/src/apiPreview",
+        "ui/src/auth",
+        "ui/src/logs",
+        "ui/src/settings"
+      ],
+      "path": "ui/src",
+      "rows": [
+        [
+          {
+            "about": [
+              "tab",
+              "oauth2",
+              "accordion"
+            ],
+            "altitude": 13,
+            "files": 25,
+            "inside": 0.4099999964237213,
+            "path": "ui/src/collections"
+          },
+          {
+            "about": [
+              "record",
+              "selected",
+              "password"
+            ],
+            "altitude": 15,
+            "files": 9,
+            "inside": 0.0,
+            "path": "ui/src/records"
+          }
+        ],
+        [
+          {
+            "about": [
+              "window",
+              "editor",
+              "toast"
+            ],
+            "altitude": 13,
+            "files": 31,
+            "inside": 0.0,
+            "path": "ui/src/base"
+          },
+          {
+            "about": [
+              "select",
+              "ui",
+              "onchange"
+            ],
+            "altitude": 11,
+            "files": 57,
+            "inside": 0.75,
+            "path": "ui/src/fields"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "tools/archive"
+      ],
+      "path": "tools",
+      "rows": [
+        [
+          {
+            "about": [
+              "user",
+              "email",
+              "avatar"
+            ],
+            "altitude": 19,
+            "files": 33,
+            "inside": 0.6200000047683716,
+            "path": "tools/auth"
+          },
+          {
+            "about": [
+              "cron",
+              "schedule",
+              "ticker"
+            ],
+            "altitude": 30,
+            "files": 3,
+            "inside": 0.5,
+            "path": "tools/cron"
+          },
+          {
+            "about": [
+              "log",
+              "slog",
+              "logger"
+            ],
+            "altitude": 17,
+            "files": 2,
+            "inside": 0.20000000298023224,
+            "path": "tools/logger"
+          },
+          {
+            "about": [
+              "smtp",
+              "address",
+              "mailer"
+            ],
+            "altitude": 17,
+            "files": 4,
+            "inside": 0.1899999976158142,
+            "path": "tools/mailer"
+          },
+          {
+            "about": [
+              "directory",
+              "os",
+              "osutil"
+            ],
+            "altitude": 7,
+            "files": 3,
+            "inside": 0.0,
+            "path": "tools/osutils"
+          },
+          {
+            "about": [
+              "route",
+              "router",
+              "api"
+            ],
+            "altitude": 11,
+            "files": 8,
+            "inside": 0.18000000715255737,
+            "path": "tools/router"
+          },
+          {
+            "about": [
+              "client",
+              "subscription",
+              "broker"
+            ],
+            "altitude": 21,
+            "files": 3,
+            "inside": 0.20000000298023224,
+            "path": "tools/subscriptions"
+          },
+          {
+            "about": [
+              "filename",
+              "tpl",
+              "cache"
+            ],
+            "altitude": 7,
+            "files": 2,
+            "inside": 0.33000001311302185,
+            "path": "tools/template"
+          }
+        ],
+        [
+          {
+            "about": [
+              "s3",
+              "drv",
+              "blob"
+            ],
+            "altitude": 10,
+            "files": 18,
+            "inside": 0.5600000023841858,
+            "path": "tools/filesystem"
+          },
+          {
+            "about": [
+              "excerpt",
+              "picker",
+              "modifer"
+            ],
+            "altitude": 11,
+            "files": 3,
+            "inside": 0.25,
+            "path": "tools/picker"
+          }
+        ],
+        [
+          {
+            "about": [
+              "tagger"
+            ],
+            "altitude": 10,
+            "files": 3,
+            "inside": 0.019999999552965164,
+            "path": "tools/hook"
+          },
+          {
+            "about": [
+              "dbx",
+              "fexpr",
+              "database"
+            ],
+            "altitude": 11,
+            "files": 7,
+            "inside": 0.27000001072883606,
+            "path": "tools/search"
+          }
+        ],
+        [
+          {
+            "about": [
+              "dbutil",
+              "collate",
+              "select"
+            ],
+            "altitude": 4,
+            "files": 3,
+            "inside": 0.0,
+            "path": "tools/dbutils"
+          },
+          {
+            "about": [
+              "inflector",
+              "unicode",
+              "singularize"
+            ],
+            "altitude": 13,
+            "files": 2,
+            "inside": 0.0,
+            "path": "tools/inflector"
+          },
+          {
+            "about": [
+              "cached"
+            ],
+            "altitude": 8,
+            "files": 1,
+            "inside": 0.0,
+            "path": "tools/list"
+          },
+          {
+            "about": [],
+            "altitude": 7,
+            "files": 1,
+            "inside": 0.0,
+            "path": "tools/routine"
+          },
+          {
+            "about": [
+              "jwt",
+              "cipher",
+              "claim"
+            ],
+            "altitude": 10,
+            "files": 5,
+            "inside": 0.0,
+            "path": "tools/security"
+          },
+          {
+            "about": [
+              "json",
+              "geo",
+              "lon"
+            ],
+            "altitude": 14,
+            "files": 6,
+            "inside": 0.0,
+            "path": "tools/types"
+          }
+        ],
+        [
+          {
+            "about": [
+              "lock",
+              "unlock"
+            ],
+            "altitude": 12,
+            "files": 1,
+            "inside": 0.0,
+            "path": "tools/store"
+          },
+          {
+            "about": [
+              "tokenizer",
+              "quote",
+              "cutset"
+            ],
+            "altitude": 10,
+            "files": 1,
+            "inside": 0.0,
+            "path": "tools/tokenizer"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 1276,
+  "name": "pocketbase",
+  "schema": "lexis.audit/1"
+}

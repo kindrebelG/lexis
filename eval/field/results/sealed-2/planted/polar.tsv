@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+polar	reversed	0	found	server/polar/kit | server/polar/kit/repository/base.py :: server/polar/kit/repository/base.py
+polar	reversed	1	found	server/polar/meter | server/polar/meter/aggregation.py :: server/polar/meter/aggregation.py
+polar	reversed	2	found	server/polar/models | server/polar/models/meter_reducer.py :: server/polar/models/meter_reducer.py
+polar	reversed	3	found	server/polar/models | server/polar/models/reducer_bucket.py :: server/polar/models/reducer_bucket.py
+polar	reversed	4	found	server/polar/models | server/polar/models/email_log.py :: server/polar/models/email_log.py
+polar	reversed	5	found	server/polar/kit | server/polar/kit/schemas.py :: server/polar/kit/schemas.py
+polar	tangle	0	found	server/polar/webhook | server/polar/models :: server/polar/models/order.py, server/polar/models/subscription.py, server/polar/models/webhook_endpoint.py
+polar	tangle	1	found	server/polar/merchant_migration | server/polar/customer :: server/polar/customer/repository.py, server/polar/customer/schemas/customer.py
+polar	tangle	2	found	server/polar/member | server/polar/models :: server/polar/models/customer.py, server/polar/models/member.py, server/polar/models/webhook_endpoint.py
+polar	tangle	3	found	clients/apps/web/src/components/Landing/features | clients/apps/web/src/components/Landing/graphics :: clients/apps/web/src/components/Landing/graphics/ConcentricDraw.tsx, clients/apps/web/src/components/Landing/graphics/CreditArc.tsx, clients/apps/web/src/components/Landing/graphics/CycleArrow.tsx, clients/apps/web/src/components/Landing/graphics/GaugeSweep.tsx, clients/apps/web/src/components/La
+polar	tangle	4	found	server/polar/merchant_migration | server/polar/customer :: server/polar/customer/repository.py, server/polar/customer/schemas/customer.py
+polar	tangle	5	found	clients/apps/web/src/components/Subscriptions | clients/apps/web/src/components/Events :: clients/apps/web/src/components/Events/EventDetailFields.tsx, clients/apps/web/src/components/Events/EventDetailPanel.tsx, clients/apps/web/src/components/Events/EventTimestamp.tsx, clients/apps/web/src/components/Events/timestampFormat.ts
+polar	leak	0	found	sdk/typescript/src/2026-04/services/benefit_grants.ts :: sdk/typescript/src/2026-04/services/benefit_grants.ts
+polar	leak	1	found	server/packages/sdk/src/polar_sdk/v2026_04/services/event_types.py :: server/packages/sdk/src/polar_sdk/v2026_04/services/event_types.py
+polar	leak	2	found	sdk/typescript/src/2026-04/services/customer_portal/orders.ts :: sdk/typescript/src/2026-04/services/customer_portal/orders.ts
+polar	leak	3	found	server/packages/sdk/src/polar_sdk/v2027_01/services/metrics.py :: server/packages/sdk/src/polar_sdk/v2027_01/services/metrics.py
+polar	leak	4	missed	sdk/cli-commands/src/customers/get_state_external.ts :: sdk/cli-commands/src/customers/get_state_external.ts
+polar	leak	5	found	sdk/cli-commands/src/customer_meters/list.ts :: sdk/cli-commands/src/customer_meters/list.ts
+polar	copied-type	0	found	LogfireBlockingScheduler :: server/load_tests/scenarios/scheduler.py
+polar	copied-type	1	found	ExternalEventRepository :: server/polar/backoffice/platforms/repository.py
+polar	copied-type	2	found	CustomFieldDataInputMixin :: server/polar/models/data.py
+polar	copied-type	3	missed	ClaimState :: clients/apps/web/src/app/(main)/dashboard/[organization]/(header)/customers/[customerId]/useClaimAgent.ts
+polar	copied-type	4	missed	PolarEndpoints :: clients/apps/web/src/app/(main)/dashboard/[organization]/(header)/products/types.ts
+polar	copied-type	5	missed	SourceAdapter :: server/polar/backoffice/users/views/base.py
+polar	copied-directory	0	found	clients/packages/config/src/schema_v2 :: clients/packages/config/src/schema_v2/benefit.ts, clients/packages/config/src/schema_v2/builder.ts, clients/packages/config/src/schema_v2/config.ts, clients/packages/config/src/schema_v2/customField.ts, clients/packages/config/src/schema_v2/deprecation.ts, clients/packages/config/src/schema_v2/event.ts, clients/packages/config/src/schema_v2/external-id.ts, 
+polar	copied-directory	1	found	server/polar/backoffice/organizations_v2/views/sections_v2 :: server/polar/backoffice/organizations_v2/views/sections_v2/__init__.py, server/polar/backoffice/organizations_v2/views/sections_v2/_shared.py, server/polar/backoffice/organizations_v2/views/sections_v2/account_section.py, server/polar/backoffice/organizations_v2/views/sections_v2/files_section.py, server/polar/backoffice/organizations_v
+polar	copied-directory	2	found	server/polar/integrations/slack_v2 :: server/polar/integrations/slack_v2/__init__.py, server/polar/integrations/slack_v2/auth.py, server/polar/integrations/slack_v2/client.py, server/polar/integrations/slack_v2/endpoints.py, server/polar/integrations/slack_v2/manifest.py, server/polar/integrations/slack_v2/payload.py, server/polar/integrations/slack_v2/repository.py, server/polar/integrations/slac
+polar	copied-directory	3	found	server/scripts/linters_v2 :: server/scripts/linters_v2/__init__.py, server/scripts/linters_v2/__main__.py, server/scripts/linters_v2/base.py, server/scripts/linters_v2/dry_run.py, server/scripts/linters_v2/frontend_url.py, server/scripts/linters_v2/hash_secret.py, server/scripts/linters_v2/org_scope.py, server/scripts/linters_v2/repository_session.py, server/scripts/linters_v2/subquery.py, server/
+polar	copied-directory	4	found	clients/apps/web/src/components/Brand/posters/story_v2 :: clients/apps/web/src/components/Brand/posters/story_v2/ActInvoice.tsx, clients/apps/web/src/components/Brand/posters/story_v2/ActPrice.tsx, clients/apps/web/src/components/Brand/posters/story_v2/ActSettle.tsx, clients/apps/web/src/components/Brand/posters/story_v2/ActSignal.tsx, clients/apps/web/src/components/Brand/posters/story_v2/ActUnde
+polar	copied-directory	5	found	server/polar/catalog_v2 :: server/polar/catalog_v2/__init__.py, server/polar/catalog_v2/auth.py, server/polar/catalog_v2/copy.py, server/polar/catalog_v2/endpoints.py, server/polar/catalog_v2/publish.py, server/polar/catalog_v2/repository.py, server/polar/catalog_v2/schemas.py, server/polar/catalog_v2/service.py
+polar	harmless	0	CHANGED	against-the-grain server/polar/models/; written-twice sdk/python/src/polar/v2026_04/, sdk/python/src/polar/v2027_01/

@@ -1,0 +1,21 @@
+OAuth 2.0 & OpenID Connect: OAuth2/OIDC endpoints, grants, token issuance, protocol mappers, JOSE and discovery.
+SAML: SAML protocol, its object model and parsers (saml-core) and SP adapters.
+Verifiable credentials (OID4VC): Issuing and verifying verifiable credentials (OID4VCI/OID4VP, SD-JWT, mdoc).
+Authentication flows & login: Authentication flows, authenticators, required actions, action tokens and login pages.
+Credentials & MFA: Credential models, password policy and hashing, OTP, WebAuthn and recovery codes.
+User sessions & login failures: User and authentication sessions, offline sessions, single-use objects, revocation and brute-force tracking.
+Identity brokering & social login: Delegating login to external OIDC, SAML, social and workload identity providers.
+User federation: LDAP, Kerberos, SSSD and Ipatuura user storage, synchronisation and mappers.
+Users, groups, roles & user profile: User, group and role management, declarative user profile and consents.
+Organizations: Organizations, their members, domains, invitations and linked identity providers.
+Clients, client scopes & client policies: Client and client-scope administration, client registration, client policies and profiles.
+Realm administration: Realm settings and realm-level configuration.
+Authorization services & admin permissions: Authorization services (resources, scopes, policies, UMA, AuthZEN) and fine-grained admin permissions.
+Events & audit: Login and admin events, their storage and listeners.
+Workflows: Administrative workflows that act on resources over time.
+SCIM provisioning: SCIM API for provisioning users and groups.
+Shared signals (SSF): Shared Signals Framework transmitter and security events.
+Keys, certificates & crypto: Realm keys, key providers, certificates, truststores, vaults and crypto providers.
+Themes, localization & email: Theme resolution, localisation, message bundles and outgoing email.
+Import, export & migration: Realm import and export, partial import and data model migration.
+Kubernetes operator: Kubernetes operator that deploys Keycloak and imports realms.

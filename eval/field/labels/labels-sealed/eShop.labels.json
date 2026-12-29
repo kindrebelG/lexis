@@ -1,0 +1,47 @@
+[
+ {
+  "id": 0,
+  "label": "false",
+  "note": "Events reaches back far more than once: OrderShippedDomainEvent.cs:5 and OrderCancelledDomainEvent.cs:5 use Order, OrderStatusChangedToPaidDomainEvent.cs:10 uses OrderItem (namespaces hidden by GlobalUsings.cs)."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "Per-service contracts and models are intentional in this microservice sample (WebApp's OrderStatusChangedToAwaitingValidationIntegrationEvent.cs:5 keeps only the fields it consumes)."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "HybridApp/Services/CatalogService.cs:8 is a near-copy of the shared ICatalogService implementation, differing by api-version and source-generated JSON, although HybridApp references WebAppComponents."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "Identity.API/Models/ConsentViewModels/ConsentInputModel.cs:3 duplicates Quickstart/Consent/ConsentInputModel.cs:7, and views use only the Quickstart namespace (Views/_ViewImports.cshtml:1), leaving dead copies."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "Generated EF migrations for two databases, differing by schema (Ordering.Infrastructure/Migrations/20231026091055_Outbox.cs:16)."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "Separate client apps each keep their own DTO (ClientApp/Models/Catalog/CatalogItem.cs:3, WebAppComponents/Catalog/CatalogItem.cs:3)."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "Required MAUI Android boilerplate in two apps (Platforms/Android/MainApplication.cs:7)."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "Server and client each declare a tiny wire contract (Catalog.API/Model/CatalogFacets.cs:5)."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "One-line integration event declared per consuming service by design (Webhooks.API/IntegrationEvents/OrderStatusChangedToPaidIntegrationEvent.cs:3)."
+ }
+]

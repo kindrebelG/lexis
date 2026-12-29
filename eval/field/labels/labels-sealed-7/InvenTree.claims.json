@@ -1,0 +1,421 @@
+[
+ {
+  "id": 0,
+  "kind": "grab-bag",
+  "subject": "src/backend/InvenTree/common/models.py",
+  "says": "4153 lines, used by at least 56 files: 69 functions and classes in 31 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 3809,
+    "path": "src/backend/InvenTree/common/models.py",
+    "text": "email: `EmailMessage`, `EmailStatus`, `EmailDirection`, `EmailThread` and 1 more"
+   },
+   {
+    "line": 1682,
+    "path": "src/backend/InvenTree/common/models.py",
+    "text": "message: `WebhookMessage`, `NotificationMessage`, `EmailMessage`, `log_email_messages`"
+   },
+   {
+    "line": 2084,
+    "path": "src/backend/InvenTree/common/models.py",
+    "text": "model: `ModelChoices`, `InvenTreeCustomUserStateModel`, `ModelChoices`, `ModelChoices`"
+   },
+   {
+    "line": 218,
+    "path": "src/backend/InvenTree/common/models.py",
+    "text": "setting: `SettingsManager`, `BaseInvenTreeSetting`, `InvenTreeSetting`, `InvenTreeUserSetting`"
+   },
+   {
+    "line": 3263,
+    "path": "src/backend/InvenTree/common/models.py",
+    "text": "note: `Note`, `rename_notes_image`, `NotesImage`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 1,
+  "kind": "grab-bag",
+  "subject": "src/backend/InvenTree/InvenTree/helpers.py",
+  "says": "1354 lines, used by at least 69 files: 48 functions and classes in 30 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 175,
+    "path": "src/backend/InvenTree/InvenTree/helpers.py",
+    "text": "url: `getMediaUrl`, `_get_filesystem_base_url`, `get_media_url`, `getStaticUrl` and 2 more"
+   },
+   {
+    "line": 290,
+    "path": "src/backend/InvenTree/InvenTree/helpers.py",
+    "text": "image: `TestIfImage`, `getBlankImage`, `getLogoImage`, `TestIfImageURL`"
+   },
+   {
+    "line": 127,
+    "path": "src/backend/InvenTree/InvenTree/helpers.py",
+    "text": "test: `generateTestKey`, `TestIfImage`, `TestIfImageURL`"
+   },
+   {
+    "line": 316,
+    "path": "src/backend/InvenTree/InvenTree/helpers.py",
+    "text": "file: `checkStaticFile`, `DownloadFile`"
+   },
+   {
+    "line": 175,
+    "path": "src/backend/InvenTree/InvenTree/helpers.py",
+    "text": "media: `getMediaUrl`, `get_media_url`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 2,
+  "kind": "grab-bag",
+  "subject": "src/backend/InvenTree/users/models.py",
+  "says": "979 lines, used by at least 16 files: 23 functions and classes in 15 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 44,
+    "path": "src/backend/InvenTree/users/models.py",
+    "text": "user: `user_model_str`, `UserProfile`, `UserType`, `create_or_update_user_profile`"
+   },
+   {
+    "line": 534,
+    "path": "src/backend/InvenTree/users/models.py",
+    "text": "owner: `Owner`, `create_owner`, `delete_owner`"
+   },
+   {
+    "line": 94,
+    "path": "src/backend/InvenTree/users/models.py",
+    "text": "api: `ApiToken`, `api_token_notification`"
+   },
+   {
+    "line": 390,
+    "path": "src/backend/InvenTree/users/models.py",
+    "text": "email: `check_email_warning`, `verify_email_on_password_reset`"
+   },
+   {
+    "line": 736,
+    "path": "src/backend/InvenTree/users/models.py",
+    "text": "profile: `UserProfile`, `create_or_update_user_profile`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "src/backend/InvenTree/plugin/_internal/",
+  "says": "is used by src/backend/InvenTree/plugin/base/ (39 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 500,
+    "path": "src/backend/InvenTree/plugin/_internal/registry.py",
+    "text": "uses `trigger_event` of src/backend/InvenTree/plugin/base/event/events.py"
+   }
+  ],
+  "action": "Move src/backend/InvenTree/plugin/base/event/events.py out of src/backend/InvenTree/plugin/base/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "src/backend/InvenTree/plugin/base/",
+  "says": "is used by src/backend/InvenTree/plugin/builtin/ (15 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 27,
+    "path": "src/backend/InvenTree/plugin/base/label/label.py",
+    "text": "uses `InvenTreeUINotifications`, `core_notifications` of src/backend/InvenTree/plugin/builtin/integration/core_notifications.py"
+   }
+  ],
+  "action": "Move src/backend/InvenTree/plugin/builtin/integration/core_notifications.py out of src/backend/InvenTree/plugin/builtin/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "src/frontend/src/hooks/",
+  "says": "is used by src/frontend/src/forms/ (12 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "src/frontend/src/hooks/UseStockAdjustActions.tsx",
+    "text": "uses `useAddStockItem`, `useAssignStockItem`, `useChangeStockBatchCode` and 7 more of src/frontend/src/forms/StockForms.tsx"
+   }
+  ],
+  "action": "Hand these to src/frontend/src/hooks/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "src/frontend/src/states/",
+  "says": "is used by src/frontend/src/functions/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "src/frontend/src/states/UserState.tsx",
+    "text": "uses `clearCsrfCookie` of src/frontend/src/functions/auth.tsx"
+   }
+  ],
+  "action": "Hand these to src/frontend/src/states/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 7,
+  "kind": "hub",
+  "subject": "src/backend/InvenTree/InvenTree/",
+  "says": "goes both ways with 12 directories beside it: 262 links in, 97 out",
+  "exhibits": [
+   {
+    "line": 297,
+    "path": "src/backend/InvenTree/InvenTree/filters.py",
+    "text": "`SEARCH_ORDER_FILTER` is taken by 10 of them"
+   },
+   {
+    "line": 384,
+    "path": "src/backend/InvenTree/InvenTree/tasks.py",
+    "text": "`offload_task` is taken by 10 of them"
+   },
+   {
+    "line": 290,
+    "path": "src/backend/InvenTree/InvenTree/mixins.py",
+    "text": "`ListCreateAPI` is taken by 8 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `SEARCH_ORDER_FILTER`, and have src/backend/InvenTree/InvenTree/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 8,
+  "kind": "hub",
+  "subject": "src/backend/InvenTree/part/",
+  "says": "goes both ways with 10 directories beside it: 29 links in, 35 out",
+  "exhibits": [
+   {
+    "line": 477,
+    "path": "src/backend/InvenTree/part/models.py",
+    "text": "`Part` is taken by 10 of them"
+   },
+   {
+    "line": 77,
+    "path": "src/backend/InvenTree/part/models.py",
+    "text": "`PartCategory` is taken by 3 of them"
+   },
+   {
+    "line": 2945,
+    "path": "src/backend/InvenTree/part/models.py",
+    "text": "`BomItem` is taken by 2 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/backend/InvenTree/audit/ reaches at least `refresh_from_db` through `part`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/backend/InvenTree/common/ reaches at least `attachments`, `create_attachment`, `objects` through `part`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/backend/InvenTree/company/ reaches at least `IPN`, `active`, `id`, `schedule_pricing_update`, `units` through `part`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/backend/InvenTree/order/ reaches at least `SKU`, `assembly`, `default_location`, `full_name`, `get_latest_serial_number` and 7 more through `part`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/backend/InvenTree/pricing/ reaches at least `DoesNotExist`, `assembly`, `get_ancestors`, `get_bom_items`, `get_descendants` and 10 more through `part`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `Part`, and have src/backend/InvenTree/part/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 9,
+  "kind": "hub",
+  "subject": "src/frontend/src/components/",
+  "says": "goes both ways with 7 directories beside it: 571 links in, 218 out",
+  "exhibits": [
+   {
+    "line": 45,
+    "path": "src/frontend/src/components/items/ActionDropdown.tsx",
+    "text": "`ActionDropdown` is taken by 3 of them"
+   },
+   {
+    "line": 10,
+    "path": "src/frontend/src/components/items/ApiIcon.tsx",
+    "text": "`ApiIcon` is taken by 3 of them"
+   },
+   {
+    "line": 16,
+    "path": "src/frontend/src/components/render/Part.tsx",
+    "text": "`RenderPart` is taken by 3 of them"
+   }
+  ],
+  "action": "Nothing in it is taken by most of them. See whether what they take and what puts them together are two things that share src/frontend/src/components/."
+ },
+ {
+  "id": 10,
+  "kind": "hub",
+  "subject": "src/backend/InvenTree/common/",
+  "says": "goes both ways with 6 directories beside it: 61 links in, 28 out",
+  "exhibits": [
+   {
+    "line": 42,
+    "path": "src/backend/InvenTree/common/settings.py",
+    "text": "`get_global_setting` is taken by 4 of them"
+   },
+   {
+    "line": 3685,
+    "path": "src/backend/InvenTree/common/models.py",
+    "text": "`DataOutput` is taken by 3 of them"
+   },
+   {
+    "line": 1298,
+    "path": "src/backend/InvenTree/common/models.py",
+    "text": "`InvenTreeSetting` is taken by 3 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `get_global_setting`, and have src/backend/InvenTree/common/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 11,
+  "kind": "hub",
+  "subject": "src/backend/InvenTree/plugin/",
+  "says": "goes both ways with 5 directories beside it: 20 links in, 35 out",
+  "exhibits": [
+   {
+    "line": 59,
+    "path": "src/backend/InvenTree/plugin/_internal/base.py",
+    "text": "`PluginMixinEnum` is taken by 5 of them"
+   },
+   {
+    "line": 147,
+    "path": "src/backend/InvenTree/plugin/base/event/events.py",
+    "text": "`trigger_event` is taken by 3 of them"
+   },
+   {
+    "line": 109,
+    "path": "src/backend/InvenTree/plugin/base/event/events.py",
+    "text": "`batch_events` is taken by 2 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/backend/InvenTree/machine/ reaches at least `MACHINE` through `pluginmixinenum`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/backend/InvenTree/order/ reaches at least `VALIDATION` through `pluginmixinenum`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/backend/InvenTree/stock/ reaches at least `VALIDATION` through `pluginmixinenum`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/backend/InvenTree/generic/ reaches at least `STATE_TRANSITION`, `VALIDATION` through `pluginmixinenum`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/backend/InvenTree/report/ reaches at least `LABELS`, `REPORT` through `pluginmixinenum`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `PluginMixinEnum`, and have src/backend/InvenTree/plugin/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 12,
+  "kind": "hub",
+  "subject": "src/backend/InvenTree/audit/",
+  "says": "goes both ways with 4 directories beside it: 11 links in, 8 out",
+  "exhibits": [
+   {
+    "line": 87,
+    "path": "src/backend/InvenTree/audit/helpers.py",
+    "text": "`audited_update` is taken by 3 of them"
+   },
+   {
+    "line": 344,
+    "path": "src/backend/InvenTree/audit/helpers.py",
+    "text": "`audit_event` is taken by 2 of them"
+   },
+   {
+    "line": 64,
+    "path": "src/backend/InvenTree/audit/helpers.py",
+    "text": "`copy_related_cache` is taken by 2 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `audited_update`, and have src/backend/InvenTree/audit/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 13,
+  "kind": "hub",
+  "subject": "src/backend/InvenTree/report/",
+  "says": "goes both ways with 4 directories beside it: 4 links in, 6 out",
+  "exhibits": [
+   {
+    "line": 15,
+    "path": "src/backend/InvenTree/report/mixins.py",
+    "text": "`report_attribute` is taken by 4 of them"
+   },
+   {
+    "line": 55,
+    "path": "src/backend/InvenTree/report/mixins.py",
+    "text": "`BaseReportContext` is taken by 3 of them"
+   },
+   {
+    "line": 59,
+    "path": "src/backend/InvenTree/report/mixins.py",
+    "text": "`InvenTreeReportMixin` is taken by 3 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `report_attribute`, and have src/backend/InvenTree/report/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 14,
+  "kind": "written-twice",
+  "subject": "AdminTest",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 435,
+    "path": "src/backend/InvenTree/machine/tests.py",
+    "text": "`AdminTestCase`, `MachineConfig`, `helper`, `model`, `test_admin`"
+   },
+   {
+    "line": 1382,
+    "path": "src/backend/InvenTree/report/tests.py",
+    "text": "has also `ReportTemplate`, lacks `MachineConfig`"
+   },
+   {
+    "line": 2109,
+    "path": "src/backend/InvenTree/stock/tests.py",
+    "text": "has also `StockLocationType`, lacks `MachineConfig`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 15,
+  "kind": "two-in-one",
+  "subject": "src/frontend/src/forms/CommonForms.tsx",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 84,
+    "path": "src/frontend/src/forms/CommonForms.tsx",
+    "text": "only src/frontend/src/tables/general/ uses `extraLineItemFields`, `useParameterFields`, `useParameterTemplateFields`"
+   },
+   {
+    "line": 76,
+    "path": "src/frontend/src/forms/CommonForms.tsx",
+    "text": "only src/frontend/src/tables/settings/ uses `customUnitsFields`, `selectionEntryFields`, `selectionListFields`"
+   }
+  ],
+  "action": "Give each place its part. 2 other names are used in several places and can stay."
+ }
+]

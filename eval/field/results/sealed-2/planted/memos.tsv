@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+memos	reversed	0	missed	internal | internal/email/client.go :: internal/email/client.go
+memos	reversed	1	found	web/src/components/MemoEditor/edit/services | web/src/components/MemoEditor/edit/services/mediaMetadataService.ts :: web/src/components/MemoEditor/edit/services/mediaMetadataService.ts
+memos	reversed	2	missed	proto | proto/gen/api/apiconnect/instance_service.connect.go :: proto/gen/api/apiconnect/instance_service.connect.go
+memos	reversed	3	missed	web/src/types | web/src/types/proto/api/user_service_pb.ts :: web/src/types/proto/api/user_service_pb.ts
+memos	reversed	4	missed	web/src/utils | web/src/utils/i18n.ts :: web/src/utils/i18n.ts
+memos	reversed	5	missed	internal | internal/email/client.go :: internal/email/client.go
+memos	tangle	0	found	web/src/hooks | web/src/utils :: web/src/utils/attachment.ts, web/src/utils/i18n.ts, web/src/utils/media-item.ts, web/src/utils/theme.ts, web/src/utils/user.ts
+memos	tangle	1	missed	proto | internal :: internal/email/client.go, internal/httphandler/httphandler.go
+memos	tangle	2	missed	proto | internal :: internal/email/client.go, internal/httphandler/httphandler.go
+memos	tangle	3	missed	web/src/hooks | web/src/types :: web/src/types/proto/api/ai_service_pb.ts, web/src/types/proto/api/attachment_service_pb.ts, web/src/types/proto/api/idp_service_pb.ts, web/src/types/proto/api/instance_service_pb.ts, web/src/types/proto/api/memo_service_pb.ts, web/src/types/proto/api/space_service_pb.ts
+memos	tangle	4	missed	proto | internal :: internal/email/client.go, internal/httphandler/httphandler.go
+memos	tangle	5	missed	proto | store :: store/attachment.go, store/idp.go, store/instance_setting.go, store/memo.go, store/memo_share.go, store/space.go
+memos	leak	0	found	provider/ai/embed.go :: provider/ai/embed.go
+memos	leak	1	found	web/src/components/MemoView/components/MemoHeader.tsx :: web/src/components/MemoView/components/MemoHeader.tsx
+memos	leak	2	found	markdown/ast/highlight.go :: markdown/ast/highlight.go
+memos	leak	3	found	web/src/components/MemoEditor/view/headings.ts :: web/src/components/MemoEditor/view/headings.ts
+memos	leak	4	missed	web/src/contexts/NewMemoContext.tsx :: web/src/contexts/NewMemoContext.tsx
+memos	leak	5	found	server/mcp/service.go :: server/mcp/service.go
+memos	copied-type	0	missed	ErrorInfo :: web/src/components/AppSidebar/error.ts
+memos	copied-type	1	found	MemoShare :: filter/memo_share.go
+memos	copied-type	2	missed	RouteKey :: web/src/components/DrawingSheet/routes.ts
+memos	copied-type	3	found	VisualGalleryCell :: web/src/components/DrawingSheet/visualGalleryLayout.ts
+memos	copied-type	4	missed	ValueExpr :: provider/idp/oauth2/ir.go
+memos	copied-type	5	missed	VideoPreviewMediaItem :: web/src/components/MemoEditor/view/media-item.ts
+memos	copied-directory	0	found	web/src/components/MemoEditor/edit_v2 :: web/src/components/MemoEditor/edit_v2/EditSession.tsx, web/src/components/MemoEditor/edit_v2/Editor.tsx, web/src/components/MemoEditor/edit_v2/controller.ts, web/src/components/MemoEditor/edit_v2/draftKey.ts, web/src/components/MemoEditor/edit_v2/extensions.ts, web/src/components/MemoEditor/edit_v2/initialState.ts, web/src/components/MemoEditor/edit_v2/uplo
+memos	copied-directory	1	found	web/src/components/map_v2 :: web/src/components/map_v2/BasemapLayer.tsx, web/src/components/map_v2/LazyLocationPicker.tsx, web/src/components/map_v2/LocationPicker.tsx, web/src/components/map_v2/index.ts, web/src/components/map_v2/map-utils.tsx, web/src/components/map_v2/positron.ts, web/src/components/map_v2/types.ts, web/src/components/map_v2/useReverseGeocoding.ts
+memos	copied-directory	2	found	markdown/ast_v2 :: markdown/ast_v2/gfm_email.go, markdown/ast_v2/highlight.go, markdown/ast_v2/math.go, markdown/ast_v2/mention.go, markdown/ast_v2/tag.go
+memos	copied-directory	3	found	web/src/components/MapView_v2 :: web/src/components/MapView_v2/MapCanvas.tsx, web/src/components/MapView_v2/MapView.tsx, web/src/components/MapView_v2/model.ts, web/src/components/MapView_v2/useMapMemos.ts, web/src/components/MapView_v2/useMapPins.ts
+memos	copied-directory	4	found	web/src/components/ActivityCalendar_v2 :: web/src/components/ActivityCalendar_v2/CalendarCell.tsx, web/src/components/ActivityCalendar_v2/MonthCalendar.tsx, web/src/components/ActivityCalendar_v2/cellStyles.ts, web/src/components/ActivityCalendar_v2/index.ts, web/src/components/ActivityCalendar_v2/monthDays.ts, web/src/components/ActivityCalendar_v2/types.ts, web/src/components/ActivityCalendar_v2
+memos	copied-directory	5	found	store_v2 :: store_v2/attachment.go, store_v2/attachment_delete.go, store_v2/auth_config.go, store_v2/cache.go, store_v2/common.go, store_v2/configuration_state.go, store_v2/custom_icon.go, store_v2/doc.go, store_v2/driver.go, store_v2/email.go, store_v2/idp.go, store_v2/inbox.go, store_v2/instance_setting.go, store_v2/memo.go, store_v2/memo_attachment.go, store_v2/memo_comment.go, store_v2/memo_de
+memos	harmless	0	same	

@@ -1,0 +1,62 @@
+[
+ {
+  "id": 4,
+  "label": "false",
+  "note": "packages/coss-ui/src/components/avatar.tsx:3-17 (likewise checkbox.tsx, select.tsx) defines its own component on @base-ui and imports only @coss/ui, so no link back to packages/ui exists."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "packages/platform/atoms/lib/useLocale.ts:4 does import hooks/useAtomsContext, but it is a single trivial context accessor."
+ },
+ {
+  "id": 22,
+  "label": "true-useful",
+  "note": "packages/trpc/server/routers/viewer/bookings/get.handler.ts:94-460 builds Kysely/Prisma queries in the handler, although the '2 of 29 others' count is understated (confirm.handler.ts:62, find.handler.ts:16, getBookingAttendees.handler.ts:11 also query directly)."
+ },
+ {
+  "id": 25,
+  "label": "true-useful",
+  "note": "packages/lib/http-error.ts:1 and apps/web/lib/core/http/error/http-error.ts:1 are near-identical HttpError classes that have drifted (data field), among other real copies."
+ },
+ {
+  "id": 29,
+  "label": "true-useful",
+  "note": "ScheduleListItem.tsx:23 and getScheduleListItemData.ts:1 declare the same Schedule shape (timeZone optionality differs), though AvailabilitySettings.tsx:54 is a different concept (one availability row)."
+ },
+ {
+  "id": 33,
+  "label": "false",
+  "note": "Each GetOptions is a handler-local argument type over its own TGetInputSchema and context, e.g. availability/schedule/get.handler.ts:7 vs bookings/get.handler.ts:28."
+ },
+ {
+  "id": 34,
+  "label": "true-useful",
+  "note": "packages/features/webhooks/lib/sendPayload.ts:50 repeats OOOEntryPayloadType from dto/types.ts:502 field for field."
+ },
+ {
+  "id": 35,
+  "label": "true-useful",
+  "note": "apps/web/modules/users/views/users-edit-view.tsx:10 repeats the User interface of UserForm.tsx:17 verbatim and passes it to that form."
+ },
+ {
+  "id": 43,
+  "label": "true-useful",
+  "note": "apps/web/modules/onboarding/personal/_components/OnboardingCard.tsx:5 is a diverged, apparently unimported copy of components/OnboardingCard.tsx:9."
+ },
+ {
+  "id": 44,
+  "label": "true-useful",
+  "note": "sendPayload.ts:36 repeats BookingNoShowUpdatedPayload from dto/types.ts:488 exactly."
+ },
+ {
+  "id": 46,
+  "label": "true-idle",
+  "note": "Both are small e2e test-support types (oauth-client-helpers.ts:26, oauth-client-owner-crud.e2e.ts:21)."
+ },
+ {
+  "id": 48,
+  "label": "true-idle",
+  "note": "apiKeys/create.schema.ts:3 and availability/schedule/create.schema.ts:3 are unrelated per-route schema types by convention."
+ }
+]

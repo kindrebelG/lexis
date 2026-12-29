@@ -1,0 +1,82 @@
+[
+ {
+  "id": 0,
+  "path": "apps/remix/app/utils/nonce.ts"
+ },
+ {
+  "id": 1,
+  "path": "apps/remix/app/components/dialogs/claim-delete-dialog.tsx"
+ },
+ {
+  "id": 2,
+  "path": "packages/trpc/server/envelope-router/envelope-fields/delete-envelope-field.ts"
+ },
+ {
+  "id": 3,
+  "path": "packages/ui/components/field/envelope-field-group-bar.tsx"
+ },
+ {
+  "id": 4,
+  "path": "packages/trpc/server/enterprise-router/find-organisation-emails.ts"
+ },
+ {
+  "id": 5,
+  "path": "packages/lib/jobs/definitions/emails/send-document-deleted-emails.ts"
+ },
+ {
+  "id": 6,
+  "path": "packages/ui/primitives/signature-pad/signature-pad-upload.tsx"
+ },
+ {
+  "id": 7,
+  "path": "packages/ui/primitives/document-flow/field-items-advanced-settings/name-field.tsx"
+ },
+ {
+  "id": 8,
+  "path": "apps/remix/app/components/dialogs/sign-field-initials-dialog.tsx"
+ },
+ {
+  "id": 9,
+  "path": "packages/trpc/server/enterprise-router/update-organisation-email.ts"
+ },
+ {
+  "id": 10,
+  "path": "packages/lib/server-only/template/get-template-by-direct-link-token.ts"
+ },
+ {
+  "id": 11,
+  "path": "packages/trpc/server/envelope-router/router.ts"
+ },
+ {
+  "id": 12,
+  "path": "apps/remix/app/components/dialogs/document-preferences-reset-dialog.tsx"
+ },
+ {
+  "id": 13,
+  "path": "apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.certificates.tsx"
+ },
+ {
+  "id": 14,
+  "path": "apps/remix/app/components/tables/team-groups-table.tsx"
+ },
+ {
+  "id": 15,
+  "path": "apps/remix/app/utils/toast-error-messages.ts"
+ },
+ {
+  "id": 16,
+  "path": "apps/remix/app/components/forms/2fa/view-recovery-codes-dialog.tsx"
+ },
+ {
+  "id": 17,
+  "path": "packages/email/templates/organisation-invite.tsx"
+ },
+ {
+  "id": 18,
+  "path": "packages/lib/universal/content-renderer/content-renderer.ts"
+ },
+ {
+  "id": 19,
+  "path": "packages/lib/server-only/field/lock-field-for-signing.ts"
+ }
+]

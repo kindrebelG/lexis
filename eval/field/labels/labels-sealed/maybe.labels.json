@@ -1,0 +1,12 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "Mutual use exists (lib/money.rb:33 defaults to ExchangeRate) but is routine in one Rails app, and moving currency.rb would not end app/'s use of lib/ (app/models/loan.rb:13 uses Money)."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "Models enqueue jobs and jobs call models, the standard Rails pattern (app/models/import.rb:62, app/jobs/data_cache_clear_job.rb:6)."
+ }
+]

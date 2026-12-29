@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+pocketbase	reversed	0	found	core | core/field_bool.go :: core/field_bool.go
+pocketbase	reversed	1	found	tools/types | tools/types/datetime.go :: tools/types/datetime.go
+pocketbase	reversed	2	missed	forms | forms/test_email_send.go :: forms/test_email_send.go
+pocketbase	reversed	3	found	tools | tools/security/jwt.go :: tools/security/jwt.go
+pocketbase	reversed	4	missed	forms | forms/test_email_send.go :: forms/test_email_send.go
+pocketbase	reversed	5	found	core | core/field_number.go :: core/field_number.go
+pocketbase	tangle	0	found	tools/auth | tools/types :: tools/types/datetime.go
+pocketbase	tangle	1	found	tools/auth | tools/types :: tools/types/datetime.go
+pocketbase	tangle	2	found	tools/auth | tools/types :: tools/types/datetime.go
+pocketbase	tangle	3	found	tools/auth | tools/types :: tools/types/datetime.go
+pocketbase	tangle	4	found	tools/auth | tools/types :: tools/types/datetime.go
+pocketbase	tangle	5	found	tools/auth | tools/types :: tools/types/datetime.go
+pocketbase	leak	0	missed	tools/filesystem/internal/s3blob/s3/copy_object.go :: tools/filesystem/internal/s3blob/s3/copy_object.go
+pocketbase	leak	1	found	tools/auth/microsoft.go :: tools/auth/microsoft.go
+pocketbase	leak	2	missed	tools/filesystem/blob/reader.go :: tools/filesystem/blob/reader.go
+pocketbase	leak	3	found	tools/auth/notion.go :: tools/auth/notion.go
+pocketbase	leak	4	missed	tools/filesystem/internal/s3blob/s3/get_object.go :: tools/filesystem/internal/s3blob/s3/get_object.go
+pocketbase	leak	5	found	tools/auth/google.go :: tools/auth/google.go
+pocketbase	copied-type	0	found	TableInfoRow :: tools/store/db_table.go
+pocketbase	copied-type	1	missed	ModifierFactoryFunc :: tools/logger/modifiers.go
+pocketbase	copied-type	2	found	TableInfoRow :: tools/logger/db_table.go
+pocketbase	copied-type	3	missed	TaggedHook :: forms/tagged.go
+pocketbase	copied-type	4	missed	TaggedHook :: cmd/tagged.go
+pocketbase	copied-type	5	missed	GetObjectResponse :: tools/filesystem/blob/get_object.go
+pocketbase	copied-directory	0	found	core/validators_v2 :: core/validators_v2/db.go, core/validators_v2/equal.go, core/validators_v2/file.go, core/validators_v2/string.go, core/validators_v2/validators.go
+pocketbase	copied-directory	1	found	core/validators_v2 :: core/validators_v2/db.go, core/validators_v2/equal.go, core/validators_v2/file.go, core/validators_v2/string.go, core/validators_v2/validators.go
+pocketbase	copied-directory	2	found	apis_v2 :: apis_v2/api_error_aliases.go, apis_v2/backup.go, apis_v2/backup_create.go, apis_v2/backup_upload.go, apis_v2/base.go, apis_v2/batch.go, apis_v2/collection.go, apis_v2/collection_import.go, apis_v2/cron.go, apis_v2/extensions.go, apis_v2/file.go, apis_v2/health.go, apis_v2/installer.go, apis_v2/logs.go, apis_v2/middlewares.go, apis_v2/middlewares_body_limit.go, apis_v2/middlewares_cors.g
+pocketbase	copied-directory	3	found	tools/auth_v2 :: tools/auth_v2/apple.go, tools/auth_v2/auth.go, tools/auth_v2/base_provider.go, tools/auth_v2/bitbucket.go, tools/auth_v2/box.go, tools/auth_v2/discord.go, tools/auth_v2/facebook.go, tools/auth_v2/gitea.go, tools/auth_v2/gitee.go, tools/auth_v2/github.go, tools/auth_v2/gitlab.go, tools/auth_v2/google.go, tools/auth_v2/instagram.go, tools/auth_v2/kakao.go, tools/auth_v2/lark.go, too
+pocketbase	copied-directory	4	found	tools/filesystem/blob_v2 :: tools/filesystem/blob_v2/bucket.go, tools/filesystem/blob_v2/driver.go, tools/filesystem/blob_v2/hex.go, tools/filesystem/blob_v2/reader.go, tools/filesystem/blob_v2/writer.go
+pocketbase	copied-directory	5	found	tools/filesystem/blob_v2 :: tools/filesystem/blob_v2/bucket.go, tools/filesystem/blob_v2/driver.go, tools/filesystem/blob_v2/hex.go, tools/filesystem/blob_v2/reader.go, tools/filesystem/blob_v2/writer.go
+pocketbase	harmless	0	same	

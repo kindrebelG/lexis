@@ -1,0 +1,285 @@
+[
+ {
+  "id": 0,
+  "kind": "leak",
+  "subject": "crates/utils/src/settings/mod.rs",
+  "says": "deals with storage itself; 1 of the 12 other business files in crates/utils/src/ does",
+  "exhibits": [
+   {
+    "line": 14,
+    "path": "crates/utils/src/settings/mod.rs",
+    "text": "storage: `CONNECTION_OPTIONS`, `get_database_url`, `connection`, `database`, `get_database_url_with_options` and 4 more"
+   }
+  ],
+  "action": "Move what deals with storage out of crates/utils/src/settings/, and hand this file the result."
+ },
+ {
+  "id": 1,
+  "kind": "against-the-grain",
+  "subject": "crates/db_schema/",
+  "says": "is used by crates/db_views/ (305 links), but reaches back into it in 2 places",
+  "exhibits": [
+   {
+    "line": 21,
+    "path": "crates/db_schema/src/impls/actor_language.rs",
+    "text": "uses `local_site` of crates/db_views/post/src/db_perf/mod.rs"
+   },
+   {
+    "line": 4,
+    "path": "crates/db_schema/src/impls/local_site.rs",
+    "text": "uses `local_site` of crates/db_views/post/src/db_perf/mod.rs"
+   }
+  ],
+  "action": "Hand these to crates/db_schema/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "crates/db_schema/",
+  "says": "is used by crates/apub/ (186 links), but reaches back into it in 2 places",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "crates/db_schema/src/impls/private_message.rs",
+    "text": "uses `private_message` of crates/apub/objects/src/objects/private_message.rs"
+   },
+   {
+    "line": 3,
+    "path": "crates/db_schema/src/source/private_message.rs",
+    "text": "uses `private_message` of crates/apub/objects/src/objects/private_message.rs"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "only types are taken: nothing breaks when it runs, but neither side can be read or moved alone"
+   }
+  ],
+  "action": "Hand these to crates/db_schema/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "crates/db_views/",
+  "says": "is used by crates/apub/ (45 links), but reaches back into it in 4 places",
+  "exhibits": [
+   {
+    "line": 26,
+    "path": "crates/db_views/notification/src/impls.rs",
+    "text": "uses `private_message` of crates/apub/objects/src/objects/private_message.rs"
+   },
+   {
+    "line": 20,
+    "path": "crates/db_views/notification_sql/src/lib.rs",
+    "text": "uses `private_message` of crates/apub/objects/src/objects/private_message.rs"
+   },
+   {
+    "line": 8,
+    "path": "crates/db_views/private_message/src/impls.rs",
+    "text": "uses `private_message` of crates/apub/objects/src/objects/private_message.rs"
+   },
+   {
+    "line": 31,
+    "path": "crates/db_views/report_combined_sql/src/lib.rs",
+    "text": "uses `private_message` of crates/apub/objects/src/objects/private_message.rs"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "only types are taken: nothing breaks when it runs, but neither side can be read or moved alone"
+   }
+  ],
+  "action": "Hand these to crates/db_views/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "crates/api/",
+  "says": "is used by crates/apub/ (132 links), but reaches back into it in 13 places",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "crates/api/api/src/federation/fetcher.rs",
+    "text": "uses `ApubCommunity` of crates/apub/objects/src/objects/community.rs"
+   },
+   {
+    "line": 10,
+    "path": "crates/api/api/src/federation/fetcher.rs",
+    "text": "uses `ApubMultiCommunity` of crates/apub/objects/src/objects/multi_community.rs"
+   },
+   {
+    "line": 1,
+    "path": "crates/api/api/src/federation/fetcher.rs",
+    "text": "uses `ApubPerson` of crates/apub/objects/src/objects/person.rs"
+   },
+   {
+    "line": 1,
+    "path": "crates/api/api/src/federation/mod.rs",
+    "text": "uses `ApubPerson` of crates/apub/objects/src/objects/person.rs"
+   },
+   {
+    "line": 9,
+    "path": "crates/api/api/src/federation/resolve_object.rs",
+    "text": "uses `SearchableObjects`, `UserOrCommunity` of crates/apub/objects/src/objects/mod.rs"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "8 more"
+   }
+  ],
+  "action": "Hand these to crates/api/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "crates/apub/activities/src/protocol/",
+  "says": "is used by crates/apub/activities/src/deletion/ (7 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "crates/apub/activities/src/protocol/deletion/delete.rs",
+    "text": "uses `DeletableObjects` of crates/apub/activities/src/deletion/mod.rs"
+   }
+  ],
+  "action": "Move crates/apub/activities/src/deletion/mod.rs out of crates/apub/activities/src/deletion/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "crates/api/",
+  "says": "is used by crates/routes/ (25 links), but reaches back into it in 4 places",
+  "exhibits": [
+   {
+    "line": 172,
+    "path": "crates/api/routes/src/lib.rs",
+    "text": "uses `delete_community_banner`, `delete_community_icon`, `delete_image` and 5 more of crates/routes/src/images/delete.rs"
+   },
+   {
+    "line": 181,
+    "path": "crates/api/routes/src/lib.rs",
+    "text": "uses `get_image`, `image_proxy` of crates/routes/src/images/download.rs"
+   },
+   {
+    "line": 182,
+    "path": "crates/api/routes/src/lib.rs",
+    "text": "uses `pictrs_health` of crates/routes/src/images/mod.rs"
+   },
+   {
+    "line": 184,
+    "path": "crates/api/routes/src/lib.rs",
+    "text": "uses `upload_community_banner`, `upload_community_icon`, `upload_image` and 4 more of crates/routes/src/images/upload.rs"
+   }
+  ],
+  "action": "Hand these to crates/api/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "crates/apub/send/",
+  "says": "is used by crates/apub/objects/ (6 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "crates/apub/send/src/util.rs",
+    "text": "uses `SiteOrMultiOrCommunityOrUser` of crates/apub/objects/src/objects/mod.rs"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "only types are taken: nothing breaks when it runs, but neither side can be read or moved alone"
+   }
+  ],
+  "action": "Hand these to crates/apub/send/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 8,
+  "kind": "entangled",
+  "subject": "crates/apub/objects/src/objects/ and crates/apub/objects/src/utils/",
+  "says": "use each other: 28 links from crates/apub/objects/src/objects/ to crates/apub/objects/src/utils/, 11 back",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "crates/apub/objects/src/utils/functions.rs",
+    "text": "uses `ApubPerson` of crates/apub/objects/src/objects/person.rs, as do 3 other files of crates/apub/objects/src/utils/"
+   },
+   {
+    "line": 3,
+    "path": "crates/apub/objects/src/utils/functions.rs",
+    "text": "uses `ApubCommunity` of crates/apub/objects/src/objects/community.rs, as do 2 other files of crates/apub/objects/src/utils/"
+   },
+   {
+    "line": 3,
+    "path": "crates/apub/objects/src/utils/functions.rs",
+    "text": "uses `ApubSite` of crates/apub/objects/src/objects/instance.rs, as does 1 other file of crates/apub/objects/src/utils/"
+   }
+  ],
+  "action": "crates/apub/objects/src/utils/ takes only `ApubCommunity`, `ApubPerson`, `ApubSite`, `SearchableObjects`, `UserOrCommunity` from crates/apub/objects/src/objects/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 9,
+  "kind": "entangled",
+  "subject": "crates/apub/objects/src/objects/ and crates/apub/objects/src/protocol/",
+  "says": "use each other: 18 links from crates/apub/objects/src/protocol/ to crates/apub/objects/src/objects/, 6 back",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "crates/apub/objects/src/objects/community.rs",
+    "text": "uses `Group` of crates/apub/objects/src/protocol/group.rs"
+   },
+   {
+    "line": 2,
+    "path": "crates/apub/objects/src/objects/multi_community_collection.rs",
+    "text": "uses `FeedCollection` of crates/apub/objects/src/protocol/multi_community.rs"
+   },
+   {
+    "line": 3,
+    "path": "crates/apub/objects/src/objects/post.rs",
+    "text": "uses `Attachment`, `Page`, `PageType` of crates/apub/objects/src/protocol/page.rs"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 10,
+  "kind": "entangled",
+  "subject": "crates/apub/objects/src/protocol/ and crates/apub/objects/src/utils/",
+  "says": "use each other: 9 links from crates/apub/objects/src/protocol/ to crates/apub/objects/src/utils/, 4 back",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "crates/apub/objects/src/utils/functions.rs",
+    "text": "uses `Group` of crates/apub/objects/src/protocol/group.rs, as does 1 other file of crates/apub/objects/src/utils/"
+   },
+   {
+    "line": 4,
+    "path": "crates/apub/objects/src/utils/functions.rs",
+    "text": "uses `Attachment` of crates/apub/objects/src/protocol/page.rs"
+   },
+   {
+    "line": 3,
+    "path": "crates/apub/objects/src/utils/mentions.rs",
+    "text": "uses `Mention` of crates/apub/objects/src/protocol/tags.rs"
+   }
+  ],
+  "action": "Consider crates/apub/objects/src/utils/protocol.rs, crates/apub/objects/src/utils/test.rs for crates/apub/objects/src/protocol/: nothing in crates/apub/objects/src/protocol/ would use crates/apub/objects/src/utils/ any more. Tried on the links only."
+ },
+ {
+  "id": 11,
+  "kind": "same-name-only",
+  "subject": "Delete",
+  "says": "means something else in each of 2 places",
+  "exhibits": [
+   {
+    "line": 28,
+    "path": "crates/apub/activities/src/protocol/deletion/delete.rs",
+    "text": "has `ApubCommunity`, `ApubPerson`, `DeleteType`, `IdOrNestedObject`, `ObjectId`, `Tombstone` and 16 more"
+   },
+   {
+    "line": 17,
+    "path": "crates/diesel_utils/src/traits.rs",
+    "text": "has `DeleteStatement`, `HasTable`, `IntoUpdateTarget`, `T`, `Table`, `WhereClause`"
+   }
+  ],
+  "action": "Fine while they stay apart. Where they meet, say which one is meant."
+ }
+]

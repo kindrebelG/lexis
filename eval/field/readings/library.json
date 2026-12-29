@@ -1,0 +1,158 @@
+{
+ "repo": "library",
+ "summary": "A DDD sample of a public library: patrons place, cancel, check out and return holds on books at branches. It is a modular monolith with two documented bounded contexts, a CRUD catalogue and a hexagonal lending context, plus a small commons kernel. Inside lending the sub-packages (book, patron, dailysheet, patronprofile, librarybranch) use model / application / infrastructure / web layers, with adapters depending inward on the model. Lending depends on catalogue (ids, book type, one event) and both depend on commons; ArchUnit tests guard those directions. The top-level boundaries are clean; the weak ones are inside lending, where book and patron depend on each other in every layer and dailysheet/patronprofile share tables. The two contexts are started as sibling Spring contexts, which appears to cut the only event link between them.",
+ "layers": [
+  [
+   "src/main/java/io/pillopl/library/LibraryApplication.java"
+  ],
+  [
+   "src/main/java/io/pillopl/library/catalogue",
+   "src/main/java/io/pillopl/library/lending"
+  ],
+  [
+   "src/main/java/io/pillopl/library/commons"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "catalogue",
+   "paths": [
+    "src/main/java/io/pillopl/library/catalogue/"
+   ],
+   "about": "CRUD registry of books and book instances; announces new instances",
+   "basis": "documented"
+  },
+  {
+   "name": "lending",
+   "paths": [
+    "src/main/java/io/pillopl/library/lending/"
+   ],
+   "about": "Holds, checkouts, patron rules, daily expiry/overdue sheets and patron profile views",
+   "basis": "documented"
+  }
+ ],
+ "shared": [
+  "src/main/java/io/pillopl/library/commons/",
+  "src/main/java/io/pillopl/library/LibraryApplication.java",
+  "src/main/resources/"
+ ],
+ "findings": [
+  {
+   "kind": "tangle",
+   "where": [
+    "src/main/java/io/pillopl/library/lending/book",
+    "src/main/java/io/pillopl/library/lending/patron"
+   ],
+   "says": "book and patron are not real modules: book's model consumes patron's events and PatronId, while patron's model takes AvailableBook/BookOnHold and book's infrastructure implements ports declared in patron's application layer. Either merge them as one model or move the events and query ports to a place both can depend on.",
+   "evidence": [
+    "src/main/java/io/pillopl/library/lending/book/model/BookOnHold.java:7 imports PatronEvent.BookCheckedOut (also lines 8-11)",
+    "src/main/java/io/pillopl/library/lending/book/model/AvailableBook.java:7 imports PatronEvent.BookPlacedOnHold",
+    "src/main/java/io/pillopl/library/lending/patron/model/Patron.java:4 imports book.model.AvailableBook and BookOnHold",
+    "src/main/java/io/pillopl/library/lending/patron/model/PlacingOnHoldPolicy.java:3 imports AvailableBook",
+    "src/main/java/io/pillopl/library/lending/book/infrastructure/BookDatabaseRepository.java:7 imports patron.application.hold.FindAvailableBook"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "other",
+   "where": [
+    "src/main/java/io/pillopl/library/LibraryApplication.java",
+    "src/main/java/io/pillopl/library/lending/book/application/CreateAvailableBookOnInstanceAddedEventHandler.java"
+   ],
+   "says": "Catalogue and lending run as sibling Spring application contexts, but their integration is a Spring application event, which propagates to parents and not to siblings. A book instance added in catalogue appears never to become an AvailableBook in lending.",
+   "evidence": [
+    "src/main/java/io/pillopl/library/LibraryApplication.java:18 .child(LendingConfig.class)",
+    "src/main/java/io/pillopl/library/LibraryApplication.java:19 .sibling(CatalogueConfiguration.class)",
+    "src/main/java/io/pillopl/library/commons/events/publisher/JustForwardDomainEventPublisher.java:15 publishes through the local ApplicationEventPublisher",
+    "src/main/java/io/pillopl/library/lending/book/application/CreateAvailableBookOnInstanceAddedEventHandler.java:20 listens for the catalogue event in the lending context"
+   ],
+   "worth": "high",
+   "confidence": "medium"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "src/main/java/io/pillopl/library/lending/dailysheet/infrastructure/SheetsReadModel.java",
+    "src/main/java/io/pillopl/library/lending/patronprofile/infrastructure/PatronProfileReadModel.java",
+    "src/main/resources/create_sheets_db.sql"
+   ],
+   "says": "The holds_sheet/checkouts_sheet read model is written by dailysheet and queried directly by patronprofile, each with its own notion of an active hold (status column in one, three null timestamps in the other). The two packages are one read model split by consumer.",
+   "evidence": [
+    "src/main/java/io/pillopl/library/lending/dailysheet/infrastructure/SheetsReadModel.java:53 current holds selected by status = ACTIVE",
+    "src/main/java/io/pillopl/library/lending/patronprofile/infrastructure/PatronProfileReadModel.java:46 current holds selected by null timestamps on the same table",
+    "src/main/java/io/pillopl/library/lending/patronprofile/infrastructure/PatronProfileReadModel.java:58 reads checkouts_sheet",
+    "src/main/java/io/pillopl/library/lending/dailysheet/infrastructure/SheetsReadModel.java:141 writes checkouts_sheet"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "src/main/java/io/pillopl/library/lending/patronprofile/web/PatronProfileController.java"
+   ],
+   "says": "The patronprofile web package is both the read-side profile view and the command entry point for placing and cancelling holds, so a read-model package drives patron use cases. The hold commands belong in a web adapter of patron.",
+   "evidence": [
+    "src/main/java/io/pillopl/library/lending/patronprofile/web/PatronProfileController.java:52 injects PlacingOnHold",
+    "src/main/java/io/pillopl/library/lending/patronprofile/web/PatronProfileController.java:100 POST places a hold",
+    "src/main/java/io/pillopl/library/lending/patronprofile/web/PatronProfileController.java:116 DELETE cancels a hold"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "other",
+   "where": [
+    "src/main/java/io/pillopl/library/lending/dailysheet/infrastructure/SheetsReadModel.java"
+   ],
+   "says": "The projection has drifted from its contract: the cancel handler lacks @EventListener so cancellations never reach the sheet, and the fallback insert names a column that does not exist in the schema.",
+   "evidence": [
+    "src/main/java/io/pillopl/library/lending/dailysheet/infrastructure/SheetsReadModel.java:113 handle(BookHoldCanceled) has only @Override, unlike lines 90, 122, 131, 158",
+    "src/main/java/io/pillopl/library/lending/dailysheet/infrastructure/SheetsReadModel.java:176 inserts checked_out_till",
+    "src/main/resources/create_sheets_db.sql:10 column is checkout_till"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/main/java/io/pillopl/library/lending/dailysheet/model/HoldsToExpireSheet.java"
+   ],
+   "says": "A model class carries a Spring @EventListener, against the project's own rule that lending model code does not depend on Spring. The annotation does nothing useful on this value object.",
+   "evidence": [
+    "src/main/java/io/pillopl/library/lending/dailysheet/model/HoldsToExpireSheet.java:8 imports org.springframework.context.event.EventListener",
+    "src/main/java/io/pillopl/library/lending/dailysheet/model/HoldsToExpireSheet.java:16 @EventListener on toStreamOfEvents"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "src/main/java/io/pillopl/library/catalogue/",
+   "why": "Domain objects, SQL and wiring sit together in one flat package, but the README deliberately chooses a CRUD local architecture for this context."
+  },
+  {
+   "where": "src/main/java/io/pillopl/library/lending/ -> src/main/java/io/pillopl/library/catalogue/",
+   "why": "Lending uses catalogue's BookId, BookType and BookInstanceAddedToCatalogue in one direction only, and ModularArchitectureTest forbids the reverse."
+  },
+  {
+   "where": "src/main/java/io/pillopl/library/lending/patron/model/PatronEvent.java",
+   "why": "One long file of nested event classes, but they are one aggregate's event family and read best together."
+  },
+  {
+   "where": "src/main/java/io/pillopl/library/lending/book/infrastructure/BookDatabaseRepository.java",
+   "why": "Long SQL plus type switching, but it is purely the persistence adapter for the three book states; no business rules live there."
+  },
+  {
+   "where": "src/main/java/io/pillopl/library/lending/patron/infrastructure/PatronsDatabaseRepository.java",
+   "why": "A repository that also publishes domain events looks mixed, but the README documents events-in-repositories as the chosen design."
+  },
+  {
+   "where": "src/main/java/io/pillopl/library/catalogue/CatalogueDatabaseConfig.java and src/main/java/io/pillopl/library/lending/LendingDatabaseConfig.java",
+   "why": "Near-identical datasource beans are intentional: each context owns its own database."
+  }
+ ]
+}

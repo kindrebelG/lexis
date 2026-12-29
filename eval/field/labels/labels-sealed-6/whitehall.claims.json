@@ -1,0 +1,117 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "app/ and lib/",
+  "says": "use each other: 77 links from app/ to lib/, at least 45 back",
+  "exhibits": [
+   {
+    "line": 170,
+    "path": "lib/data_hygiene/bulk_organisation_updater.rb",
+    "text": "uses `PublishingApiDocumentRepublishingJob` of app/sidekiq/publishing_api_document_republishing_job.rb, as do 7 other files of lib/"
+   },
+   {
+    "line": 46,
+    "path": "lib/data_hygiene/publishing_api_html_attachment_redirector.rb",
+    "text": "uses `HtmlAttachment` of app/models/html_attachment.rb, as do 4 other files of lib/"
+   },
+   {
+    "line": 55,
+    "path": "lib/data_hygiene/publishing_api_html_attachment_redirector.rb",
+    "text": "uses `PublishingApiRedirectJob` of app/sidekiq/publishing_api_redirect_job.rb, as do 2 other files of lib/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "app/models/ and app/presenters/",
+  "says": "use each other: 42 links from app/models/ to app/presenters/, at least 28 back",
+  "exhibits": [
+   {
+    "line": 44,
+    "path": "app/presenters/publishing_api/how_government_works_presenter.rb",
+    "text": "uses `MinisterialRole` of app/models/ministerial_role.rb, as do 2 other files of app/presenters/"
+   },
+   {
+    "line": 73,
+    "path": "app/presenters/publishing_api/embassies_index_presenter.rb",
+    "text": "uses `WorldLocation` of app/models/world_location.rb, as does 1 other file of app/presenters/"
+   },
+   {
+    "line": 35,
+    "path": "app/presenters/role_type_presenter.rb",
+    "text": "uses `AmbassadorRole` of app/models/ambassador_role.rb"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "app/services/ and app/sidekiq/",
+  "says": "use each other: 16 links from app/services/ to app/sidekiq/, at least 15 back",
+  "exhibits": [
+   {
+    "line": 18,
+    "path": "app/sidekiq/asset_manager_attachment_metadata_job.rb",
+    "text": "uses `AssetNotFound` of app/services/asset_manager/service_helper.rb, as do 3 other files of app/sidekiq/"
+   },
+   {
+    "line": 6,
+    "path": "app/sidekiq/asset_manager_delete_asset_job.rb",
+    "text": "uses `AssetDeleter` of app/services/asset_manager/asset_deleter.rb, as do 2 other files of app/sidekiq/"
+   },
+   {
+    "line": 9,
+    "path": "app/sidekiq/asset_manager_attachment_redirect_url_update_job.rb",
+    "text": "uses `AssetUpdater` of app/services/asset_manager/asset_updater.rb, as do 2 other files of app/sidekiq/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "app/models/",
+  "says": "is used by app/services/ (9 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 55,
+    "path": "app/models/standard_edition.rb",
+    "text": "uses `HygieneEnforcer` of app/services/standard_edition/hygiene_enforcer.rb"
+   }
+  ],
+  "action": "Move app/services/standard_edition/hygiene_enforcer.rb out of app/services/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "app/sidekiq/",
+  "says": "is used by app/models/ (22 links), but reaches back into it in at least 4 places",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "app/sidekiq/asset_manager_attachment_redirect_url_update_job.rb",
+    "text": "uses `AttachmentData` of app/models/attachment_data.rb"
+   },
+   {
+    "line": 13,
+    "path": "app/sidekiq/publishing_api_unpublishing_job.rb",
+    "text": "uses `UnpublishingReason` of app/models/unpublishing_reason.rb"
+   },
+   {
+    "line": 21,
+    "path": "app/sidekiq/revalidate_link_check_report_job.rb",
+    "text": "uses `LinkCheckerApiReport` of app/models/link_checker_api_report.rb"
+   },
+   {
+    "line": 3,
+    "path": "app/sidekiq/review_reminder_notifier_job.rb",
+    "text": "uses `ReviewReminder` of app/models/review_reminder.rb"
+   }
+  ],
+  "action": "Hand these to app/sidekiq/ from outside, or move what it takes below both."
+ }
+]

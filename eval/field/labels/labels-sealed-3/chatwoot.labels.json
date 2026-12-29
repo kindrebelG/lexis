@@ -1,0 +1,62 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "lib code using ActiveRecord models (lib/captain/base_task_service.rb:35) is ordinary Rails wiring."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "Jobs querying models and models enqueueing jobs (app/jobs/data_exports/cleanup_job.rb:5) is standard Rails."
+ },
+ {
+  "id": 9,
+  "label": "false",
+  "note": "app/javascript/dashboard/store/index.js:58 imports captainInboxes from './captain/inboxes', a store module, not the routes Index.vue."
+ },
+ {
+  "id": 11,
+  "label": "true-useful",
+  "note": "app/javascript/widget/helpers/campaignTimer.js:1 imports the store that itself imports campaignTimer (store/modules/campaign.js:2), a real cycle."
+ },
+ {
+  "id": 13,
+  "label": "true-useful",
+  "note": "Shared data such as languages lives under components/ and is imported by the store (store/modules/accounts.js:8) and composables."
+ },
+ {
+  "id": 15,
+  "label": "true-idle",
+  "note": "composables/ is a shared layer meant to be widely used (523 in, 29 out), and useAlert at composables/index.js:22 is a plain toast emitter."
+ },
+ {
+  "id": 17,
+  "label": "false",
+  "note": "automationHelper.js:243-440 is all one subject, automation/macro rule editing, split here only by which directory imports it (useAutomation.js:6-11 vs AutomationRuleForm.vue:12-16)."
+ },
+ {
+  "id": 20,
+  "label": "true-idle",
+  "note": "google/ and notion/authorizations_controller.rb:1 are intentional per-provider subclasses of OauthAuthorizationController."
+ },
+ {
+  "id": 21,
+  "label": "true-idle",
+  "note": "The Freshdesk and Intercom classes are per-provider subclasses or configs of shared bases (intercom/placeholder_inbox_builder.rb:1)."
+ },
+ {
+  "id": 23,
+  "label": "true-idle",
+  "note": "Both ContactsPageJob classes are 3-line shells including the shared DataImports::ContactsPageJob (line 2)."
+ },
+ {
+  "id": 24,
+  "label": "true-idle",
+  "note": "Both ConversationsPageJob classes are 3-line shells including the shared DataImports::ConversationsPageJob (line 2)."
+ },
+ {
+  "id": 25,
+  "label": "true-idle",
+  "note": "app/controllers/application_controller.rb:1 and super_admin/application_controller.rb:7 are deliberately distinct namespaced bases."
+ }
+]

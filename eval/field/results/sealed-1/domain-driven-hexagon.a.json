@@ -1,0 +1,436 @@
+{
+  "claims": [],
+  "contexts": [
+    {
+      "about": [
+        "page",
+        "request",
+        "correlation",
+        "paginated",
+        "logger"
+      ],
+      "files": [
+        "src/libs/api/api-error.response.ts",
+        "src/libs/api/graphql/paginated.graphql-response.base.ts",
+        "src/libs/api/id.response.dto.ts",
+        "src/libs/api/paginated-query.request.dto.ts",
+        "src/libs/api/paginated.response.base.ts",
+        "src/libs/api/response.base.ts",
+        "src/libs/application/context/AppRequestContext.ts",
+        "src/libs/application/context/ContextInterceptor.ts",
+        "src/libs/application/interceptors/exception.interceptor.ts",
+        "src/libs/db/sql-repository.base.ts",
+        "src/libs/ddd/aggregate-root.base.ts",
+        "src/libs/ddd/command.base.ts",
+        "src/libs/ddd/domain-event.base.ts",
+        "src/libs/ddd/entity.base.ts",
+        "src/libs/ddd/index.ts",
+        "src/libs/ddd/mapper.interface.ts",
+        "src/libs/ddd/query.base.ts",
+        "src/libs/ddd/repository.port.ts",
+        "src/libs/ddd/value-object.base.ts",
+        "src/libs/decorators/final.decorator.ts",
+        "src/libs/decorators/frozen.decorator.ts",
+        "src/libs/decorators/index.ts",
+        "src/libs/exceptions/exception.base.ts",
+        "src/libs/exceptions/exception.codes.ts",
+        "src/libs/exceptions/exceptions.ts",
+        "src/libs/exceptions/index.ts",
+        "src/libs/guard.ts",
+        "src/libs/ports/logger.port.ts",
+        "src/libs/types/deep-partial.type.ts",
+        "src/libs/types/index.ts",
+        "src/libs/types/mutable.type.ts",
+        "src/libs/types/non-function-properties.type.ts",
+        "src/libs/types/object-literal.type.ts",
+        "src/libs/types/require-one.type.ts",
+        "src/libs/utils/convert-props-to-object.util.ts",
+        "src/libs/utils/dotenv.ts",
+        "src/libs/utils/index.ts"
+      ],
+      "flat": false,
+      "inside": 0.5299999713897705,
+      "path": "src/libs",
+      "uses": []
+    },
+    {
+      "about": [
+        "user",
+        "postal",
+        "country",
+        "street",
+        "email"
+      ],
+      "files": [
+        "src/modules/user/commands/create-user/create-user.cli.controller.ts",
+        "src/modules/user/commands/create-user/create-user.command.ts",
+        "src/modules/user/commands/create-user/create-user.http.controller.ts",
+        "src/modules/user/commands/create-user/create-user.message.controller.ts",
+        "src/modules/user/commands/create-user/create-user.request.dto.ts",
+        "src/modules/user/commands/create-user/create-user.service.ts",
+        "src/modules/user/commands/create-user/graphql-example/create-user.graphql-resolver.ts",
+        "src/modules/user/commands/create-user/graphql-example/dtos/create-user.gql-request.dto.ts",
+        "src/modules/user/commands/create-user/graphql-example/dtos/id.gql-response.dto.ts",
+        "src/modules/user/commands/delete-user/delete-user.http-controller.ts",
+        "src/modules/user/commands/delete-user/delete-user.service.ts",
+        "src/modules/user/database/user.repository.port.ts",
+        "src/modules/user/database/user.repository.ts",
+        "src/modules/user/domain/events/user-address-updated.domain-event.ts",
+        "src/modules/user/domain/events/user-created.domain-event.ts",
+        "src/modules/user/domain/events/user-deleted.domain-event.ts",
+        "src/modules/user/domain/events/user-role-changed.domain-event.ts",
+        "src/modules/user/domain/user.entity.ts",
+        "src/modules/user/domain/user.errors.ts",
+        "src/modules/user/domain/user.types.ts",
+        "src/modules/user/domain/value-objects/address.value-object.ts",
+        "src/modules/user/dtos/graphql/user.graphql-response.dto.ts",
+        "src/modules/user/dtos/graphql/user.paginated-gql-response.dto.ts",
+        "src/modules/user/dtos/user.paginated.response.dto.ts",
+        "src/modules/user/dtos/user.response.dto.ts",
+        "src/modules/user/queries/find-users/find-users.graphql-resolver.ts",
+        "src/modules/user/queries/find-users/find-users.http.controller.ts",
+        "src/modules/user/queries/find-users/find-users.query-handler.ts",
+        "src/modules/user/queries/find-users/find-users.request.dto.ts",
+        "src/modules/user/user.di-tokens.ts",
+        "src/modules/user/user.mapper.ts",
+        "src/modules/user/user.module.ts"
+      ],
+      "flat": false,
+      "inside": 0.5899999737739563,
+      "path": "src/modules/user",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/libs"
+          },
+          "links": 36
+        }
+      ]
+    },
+    {
+      "about": [
+        "migrator",
+        "constraint",
+        "varying",
+        "path",
+        "log"
+      ],
+      "files": [
+        "database/getMigrator.ts",
+        "database/migrate.ts",
+        "database/migrations/2022.10.07T13.49.19.users.sql",
+        "database/migrations/2022.10.07T13.49.54.wallets.sql",
+        "database/migrations/down/2022.10.07T13.49.19.users.sql",
+        "database/migrations/down/2022.10.07T13.49.54.wallets.sql",
+        "database/seed.ts",
+        "database/seeds/users.seed.sql",
+        "database/seeds/wallets.seed.sql"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "database",
+      "uses": []
+    },
+    {
+      "about": [
+        "wallet",
+        "balance",
+        "mapper",
+        "user",
+        "amount"
+      ],
+      "files": [
+        "src/modules/wallet/application/event-handlers/create-wallet-when-user-is-created.domain-event-handler.ts",
+        "src/modules/wallet/database/wallet.repository.port.ts",
+        "src/modules/wallet/database/wallet.repository.ts",
+        "src/modules/wallet/domain/events/wallet-created.domain-event.ts",
+        "src/modules/wallet/domain/wallet.entity.ts",
+        "src/modules/wallet/domain/wallet.errors.ts",
+        "src/modules/wallet/wallet.di-tokens.ts",
+        "src/modules/wallet/wallet.mapper.ts",
+        "src/modules/wallet/wallet.module.ts"
+      ],
+      "flat": false,
+      "inside": 0.6000000238418579,
+      "path": "src/modules/wallet",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/libs"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/modules/user"
+          },
+          "links": 1
+        }
+      ]
+    }
+  ],
+  "files": 92,
+  "layers": [
+    {
+      "apart": [],
+      "path": "src",
+      "rows": [
+        [
+          {
+            "about": [
+              "user",
+              "address",
+              "role"
+            ],
+            "altitude": 68,
+            "files": 41,
+            "inside": 0.6000000238418579,
+            "path": "src/modules"
+          }
+        ],
+        [
+          {
+            "about": [
+              "database",
+              "host",
+              "route"
+            ],
+            "altitude": 29,
+            "files": 2,
+            "inside": 0.0,
+            "path": "src/configs"
+          }
+        ],
+        [
+          {
+            "about": [
+              "request",
+              "paginated",
+              "transaction"
+            ],
+            "altitude": 28,
+            "files": 37,
+            "inside": 0.5299999713897705,
+            "path": "src/libs"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src/libs/decorators"
+      ],
+      "path": "src/libs",
+      "rows": [
+        [
+          {
+            "about": [
+              "sql",
+              "database",
+              "zod"
+            ],
+            "altitude": 14,
+            "files": 1,
+            "inside": 0.0,
+            "path": "src/libs/db"
+          },
+          {
+            "about": [
+              "path"
+            ],
+            "altitude": 0,
+            "files": 3,
+            "inside": 0.17000000178813934,
+            "path": "src/libs/utils"
+          }
+        ],
+        [
+          {
+            "about": [
+              "mutable"
+            ],
+            "altitude": 0,
+            "files": 6,
+            "inside": 0.8299999833106995,
+            "path": "src/libs/types"
+          }
+        ],
+        [
+          {
+            "about": [
+              "api",
+              "response",
+              "paginated"
+            ],
+            "altitude": 28,
+            "files": 6,
+            "inside": 0.07000000029802322,
+            "path": "src/libs/api"
+          }
+        ],
+        [
+          {
+            "about": [
+              "order",
+              "primitive",
+              "user"
+            ],
+            "altitude": 51,
+            "files": 9,
+            "inside": 0.20000000298023224,
+            "path": "src/libs/ddd"
+          }
+        ],
+        [
+          {
+            "about": [
+              "request",
+              "connection",
+              "transaction"
+            ],
+            "altitude": 13,
+            "files": 3,
+            "inside": 0.18000000715255737,
+            "path": "src/libs/application"
+          },
+          {
+            "about": [
+              "server",
+              "correlation"
+            ],
+            "altitude": 60,
+            "files": 4,
+            "inside": 0.2800000011920929,
+            "path": "src/libs/exceptions"
+          },
+          {
+            "about": [
+              "port",
+              "logger",
+              "message"
+            ],
+            "altitude": 24,
+            "files": 1,
+            "inside": 0.0,
+            "path": "src/libs/ports"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "src/modules/user",
+      "rows": [
+        [
+          {
+            "about": [
+              "message",
+              "gql",
+              "http"
+            ],
+            "altitude": 55,
+            "files": 11,
+            "inside": 0.25999999046325684,
+            "path": "src/modules/user/commands"
+          },
+          {
+            "about": [
+              "page",
+              "request",
+              "route"
+            ],
+            "altitude": 68,
+            "files": 4,
+            "inside": 0.15000000596046448,
+            "path": "src/modules/user/queries"
+          }
+        ],
+        [
+          {
+            "about": [
+              "user",
+              "port",
+              "database"
+            ],
+            "altitude": 68,
+            "files": 2,
+            "inside": 0.07000000029802322,
+            "path": "src/modules/user/database"
+          },
+          {
+            "about": [
+              "response",
+              "graphql",
+              "api"
+            ],
+            "altitude": 46,
+            "files": 4,
+            "inside": 0.2199999988079071,
+            "path": "src/modules/user/dtos"
+          }
+        ],
+        [
+          {
+            "about": [
+              "address",
+              "role",
+              "postal"
+            ],
+            "altitude": 79,
+            "files": 8,
+            "inside": 0.2800000011920929,
+            "path": "src/modules/user/domain"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "src/modules/wallet",
+      "rows": [
+        [
+          {
+            "about": [
+              "user"
+            ],
+            "altitude": 90,
+            "files": 1,
+            "inside": 0.0,
+            "path": "src/modules/wallet/application"
+          }
+        ],
+        [
+          {
+            "about": [
+              "database",
+              "port",
+              "mapper"
+            ],
+            "altitude": 67,
+            "files": 2,
+            "inside": 0.10999999940395355,
+            "path": "src/modules/wallet/database"
+          }
+        ],
+        [
+          {
+            "about": [
+              "balance",
+              "amount"
+            ],
+            "altitude": 100,
+            "files": 3,
+            "inside": 0.18000000715255737,
+            "path": "src/modules/wallet/domain"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 185,
+  "name": "domain-driven-hexagon",
+  "schema": "lexis.audit/1"
+}

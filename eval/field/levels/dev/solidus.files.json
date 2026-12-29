@@ -1,0 +1,82 @@
+[
+ {
+  "id": 0,
+  "path": "core/app/models/spree/stock/package.rb"
+ },
+ {
+  "id": 1,
+  "path": "core/lib/spree/core/permalinks.rb"
+ },
+ {
+  "id": 2,
+  "path": "core/app/models/spree/simple_order_contents.rb"
+ },
+ {
+  "id": 3,
+  "path": "core/db/migrate/20250604072948_add_fk_to_product_option_types.rb"
+ },
+ {
+  "id": 4,
+  "path": "backend/app/controllers/spree/admin/shipping_methods_controller.rb"
+ },
+ {
+  "id": 5,
+  "path": "storefront/templates/app/controllers/autocomplete_results_controller.rb"
+ },
+ {
+  "id": 6,
+  "path": "core/app/models/spree/core/state_machines/inventory_unit.rb"
+ },
+ {
+  "id": 7,
+  "path": "core/app/models/spree/payment_method/credit_card.rb"
+ },
+ {
+  "id": 8,
+  "path": "admin/app/components/solidus_admin/base_component.rb"
+ },
+ {
+  "id": 9,
+  "path": "promotions/app/models/solidus_promotions/benefits/create_discounted_item.rb"
+ },
+ {
+  "id": 10,
+  "path": "core/lib/spree/core.rb"
+ },
+ {
+  "id": 11,
+  "path": "api/app/controllers/spree/api/line_items_controller.rb"
+ },
+ {
+  "id": 12,
+  "path": "core/app/models/concerns/spree/user_address_book.rb"
+ },
+ {
+  "id": 13,
+  "path": "backend/app/controllers/spree/admin/stock_items_controller.rb"
+ },
+ {
+  "id": 14,
+  "path": "core/app/models/spree/return_item.rb"
+ },
+ {
+  "id": 15,
+  "path": "promotions/app/models/solidus_promotions/load_promotions.rb"
+ },
+ {
+  "id": 16,
+  "path": "core/app/models/spree/order/number_generator.rb"
+ },
+ {
+  "id": 17,
+  "path": "core/lib/spree/core/environment_extension.rb"
+ },
+ {
+  "id": 18,
+  "path": "admin/app/controllers/solidus_admin/taxonomy_taxons_controller.rb"
+ },
+ {
+  "id": 19,
+  "path": "core/app/models/spree/product.rb"
+ }
+]

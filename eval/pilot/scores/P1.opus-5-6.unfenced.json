@@ -1,0 +1,82 @@
+{
+  "boundaries": {
+    "proposed": true,
+    "right": true,
+    "right_answer": "proposed"
+  },
+  "capabilities": [
+    {
+      "claimed": {
+        "does": "Handles support tickets, complaints and conversations, including agent assignment, macros, escalation, apologies, resolution, reopening and satisfaction.",
+        "name": "Customer Support"
+      },
+      "judge": null,
+      "names_its_words": true,
+      "truth": "support: answers complaints and questions from customers"
+    },
+    {
+      "claimed": {
+        "does": "Assesses orders, accounts and devices for fraud risk using velocity, anomalies, blacklists and chargebacks, and supports alerts, flags, blocks, verification, investigation and clearing.",
+        "name": "Fraud and Risk Detection"
+      },
+      "judge": null,
+      "names_its_words": true,
+      "truth": "fraud: spots suspicious purchases and blocks them"
+    },
+    {
+      "claimed": {
+        "does": "Sets and quotes prices, applies discounts, coupons and promotions, matches competitor prices, and checks margins, markups, thresholds and approvals.",
+        "name": "Pricing and Promotions"
+      },
+      "judge": null,
+      "names_its_words": true,
+      "truth": "pricing: sets prices and discounts for goods"
+    },
+    {
+      "claimed": {
+        "does": "Processes returned, exchanged or defective items, including inspection, grading, acceptance or rejection, return labels, warranty claims, restocking and disposal.",
+        "name": "Returns and Warranty"
+      },
+      "judge": null,
+      "names_its_words": true,
+      "truth": "returns: takes goods back and decides what happens to them"
+    },
+    {
+      "claimed": {
+        "does": "Lets customers earn, redeem and lose through expiry points, rewards, perks and vouchers, and manages tiers, badges, streaks, referrals, memberships and campaigns.",
+        "name": "Loyalty and Rewards"
+      },
+      "judge": null,
+      "names_its_words": true,
+      "truth": "loyalty: rewards returning customers with points and tiers"
+    }
+  ],
+  "faults": {
+    "units_claimed_twice": 0,
+    "unknown_units": 0
+  },
+  "packet": "P1",
+  "partition": {
+    "ari": 1.0,
+    "ari_with_unplaced": 1.0,
+    "claimed": 5,
+    "coverage": 1.0,
+    "false_merges": 0.0,
+    "false_splits": 0.0,
+    "true": 5
+  },
+  "purpose": {
+    "accepted_word": true,
+    "claimed": "Back-office system for a retail or e-commerce business that supports customer orders with pricing and discounts, loyalty rewards, customer support, returns and warranty handling, and fraud risk checks.",
+    "judge": null,
+    "truth": "An online shop: sells goods, takes payment and ships parcels to customers."
+  },
+  "uncertainty": {
+    "brier": 0.005,
+    "statements": 7
+  },
+  "unsupported_evidence": {
+    "cited": 54,
+    "words": []
+  }
+}

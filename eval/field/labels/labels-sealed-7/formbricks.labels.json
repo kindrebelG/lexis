@@ -1,0 +1,257 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "Both directions are real; modules/ imports app/ contracts, e.g. apps/web/modules/mcp/tools/schemas.ts:25 takes v3 survey schemas from app/api/v3."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "Cycle is real both ways: apps/web/modules/auth/lib/mcp-grant-token-claim.ts:7 imports mcp grant code and apps/web/modules/mcp/auth-oauth.ts:12 imports auth."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "Cycle is real (apps/web/modules/survey/formbricks-file/read.ts:7, import/core/lane.ts:2), though the action's 'takes only' list omits exportFormbricksFile used at import/excel-export/lane.ts:14."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "The shared UI kit imports brand-kit domain logic (apps/web/modules/ui/components/preview-survey/index.tsx:16) while brand-kits uses ui/."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "apps/web/modules/ee/analysis/api/lib/cube-client.ts:12-16 imports lib/ helpers and lib/run-chart-query.ts:3 imports cube-client back."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "Hooks reading a component context and toast (apps/web/modules/ee/workflows/hooks/use-append-workflow-step.ts:12) is ordinary React wiring within one feature."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "Back links from lib/ are mostly types declared in the store (apps/web/modules/ee/workflows/lib/analytics.ts:2), normal inside one feature."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "The bridge dispatches commands into lib and lib uses the bridge's host and timers, per the documented design (packages/sdk-core/src/bridge/commands.ts:1-17)."
+ },
+ {
+  "id": 8,
+  "label": "true-useful",
+  "note": "authzed/ reaches into authorization/ only for schema-drift helpers (apps/web/lib/authzed/api-key.ts:5), a small movable piece that closes a cycle."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "The back links are better-auth configuration composing account-deletion hooks (apps/web/modules/auth/lib/auth.ts:11), intended wiring."
+ },
+ {
+  "id": 10,
+  "label": "true-idle",
+  "note": "segments/ is a subfolder of the same contacts feature and shares its directory lookups and query keys (apps/web/modules/ee/contacts/segments/lib/helper.ts:13)."
+ },
+ {
+  "id": 11,
+  "label": "false",
+  "note": "packages/types/surveys/test-fixtures/copied-options-fixtures.ts:2 imports TSurvey/ZSurvey from '../types' (packages/types/surveys/types.ts), not from apps/web."
+ },
+ {
+  "id": 12,
+  "label": "true-useful",
+  "note": "The public v3 API takes schemas and serializers from the internal API (apps/web/app/api/v3/brand-kits/lib/schemas.ts:2) while internal depends on v3."
+ },
+ {
+  "id": 13,
+  "label": "true-useful",
+  "note": "apps/web/modules/survey/import/core/read-upload.ts:18 makes core depend on the qsf format that itself builds on core."
+ },
+ {
+  "id": 14,
+  "label": "true-idle",
+  "note": "The back edge is a deliberate, commented and test-guarded dynamic import (apps/web/lingodotdev/language.ts:7-11)."
+ },
+ {
+  "id": 15,
+  "label": "true-useful",
+  "note": "UI primitives import survey-editor components (apps/web/modules/ui/components/background-styling-card/survey-bg-selector-tab.tsx:6)."
+ },
+ {
+  "id": 16,
+  "label": "true-useful",
+  "note": "apps/web/modules/ee/analysis/lib/run-chart-query.ts:5-10 pulls data-shaping helpers out of charts/, which depends on lib/."
+ },
+ {
+  "id": 17,
+  "label": "true-useful",
+  "note": "apps/web/modules/ui/components/rating-response/index.tsx:2 takes RatingSmiley from the analysis feature."
+ },
+ {
+  "id": 18,
+  "label": "true-useful",
+  "note": "apps/web/modules/brand-kits/components/editor/styling-panels.tsx:14 reuses a survey-editor component while survey/ depends on brand-kits."
+ },
+ {
+  "id": 19,
+  "label": "true-useful",
+  "note": "apps/web/modules/survey/import/core/read-upload.ts:11-17 makes core depend on the document format that builds on core."
+ },
+ {
+  "id": 20,
+  "label": "true-useful",
+  "note": "The base lib/ imports feature modules in many places, e.g. apps/web/lib/organization/service.ts:33 calls ee billing."
+ },
+ {
+  "id": 21,
+  "label": "true-useful",
+  "note": "apps/web/modules/ee/analysis/lib/dashboard-reads.ts:9-17 depends on dashboards/lib, which depends on analysis/lib."
+ },
+ {
+  "id": 22,
+  "label": "true-useful",
+  "note": "A ui/ component calls the auth feature's sign-out hook (apps/web/modules/ui/components/client-logout/index.tsx:4)."
+ },
+ {
+  "id": 23,
+  "label": "true-useful",
+  "note": "API-key authentication imports its lookup from an organization settings screen's folder (apps/web/modules/api/lib/api-key-auth.ts:7)."
+ },
+ {
+  "id": 24,
+  "label": "true-useful",
+  "note": "The shared editor in ui/ imports embedded-data domain labelling (apps/web/modules/ui/components/editor/components/recall-source.tsx:7)."
+ },
+ {
+  "id": 25,
+  "label": "true-idle",
+  "note": "Duplicating a chart onto a dashboard naturally uses dashboard schemas and services (apps/web/app/api/v3/charts/lib/duplicate-operations.ts:3)."
+ },
+ {
+  "id": 26,
+  "label": "true-idle",
+  "note": "src/index.ts and render.ts are the package's barrel and renderer over the react-email templates folder (packages/email/src/lib/render.ts:2)."
+ },
+ {
+  "id": 27,
+  "label": "true-idle",
+  "note": "Source scoping consulting the pure survey visibility policy is expected, and survey/ takes mostly types back (apps/web/lib/authorization/source-scope.ts:3)."
+ },
+ {
+  "id": 28,
+  "label": "true-useful",
+  "note": "API routes import business logic from UI route-tree folders (apps/web/app/api/internal/workspaces/lib/operations.ts:9)."
+ },
+ {
+  "id": 29,
+  "label": "true-idle",
+  "note": "A single cache-invalidation call after a CSS change is ordinary wiring (apps/web/modules/custom-css/lib/service.ts:17)."
+ },
+ {
+  "id": 30,
+  "label": "true-idle",
+  "note": "The Excel translation path reuses the translation feature's path setter and lock check (apps/web/modules/survey/translations-excel/apply.ts:6)."
+ },
+ {
+  "id": 31,
+  "label": "true-idle",
+  "note": "Setup and event-listener orchestration in the legacy SDK wiring survey triggers is expected (packages/js-core/src/lib/common/event-listeners.ts:3)."
+ },
+ {
+  "id": 32,
+  "label": "true-useful",
+  "note": "A lib/ node registry imports React inspector forms from components/ (apps/web/modules/ee/workflows/lib/node-registry.ts:10-20)."
+ },
+ {
+  "id": 33,
+  "label": "false",
+  "note": "apps/web/lib/utils/recall.ts:15 imports getElementsFromBlocks from modules/survey/lib/client-utils (its own definition), not from lib/survey/utils."
+ },
+ {
+  "id": 34,
+  "label": "true-idle",
+  "note": "A types file taking a few CSV limit constants is trivial (apps/web/modules/ee/contacts/types/contact.ts:4)."
+ },
+ {
+  "id": 35,
+  "label": "true-idle",
+  "note": "A storage error presenter calling a UI toast helper is ordinary wiring (apps/web/modules/storage/file-upload-error.tsx:6)."
+ },
+ {
+  "id": 36,
+  "label": "true-useful",
+  "note": "apps/web/modules/survey/import/core/read-upload.ts:1 depends on excel-export/read, which itself imports import/ helpers (excel-export/read.ts:2)."
+ },
+ {
+  "id": 37,
+  "label": "true-useful",
+  "note": "A ui/ banner imports the upsell feature's UsageMeter (apps/web/modules/ui/components/limits-reached-banner/index.tsx:9)."
+ },
+ {
+  "id": 38,
+  "label": "true-idle",
+  "note": "ee/ is the enterprise-licence directory, so two-way traffic with sibling modules is by design (apps/web/modules/ee/audit-logs/types/audit-log.ts:3)."
+ },
+ {
+  "id": 39,
+  "label": "true-idle",
+  "note": "packages/sdk-core/README.md:4 says sdk-core was split from js-core, which stays as it is until 7.0, so the divergence is intended."
+ },
+ {
+  "id": 40,
+  "label": "true-idle",
+  "note": "The js-core copy (packages/js-core/src/types/survey.ts:5) is the legacy SDK's frozen view of packages/types/formbricks-surveys.ts:75 (sdk-core/README.md:4)."
+ },
+ {
+  "id": 41,
+  "label": "true-useful",
+  "note": "apps/web/modules/ui/components/card/index.tsx:4 carries a copy of integration-card's props that it only destructures and discards."
+ },
+ {
+  "id": 42,
+  "label": "true-useful",
+  "note": "The client hand-copies the server type, differing only by the kind the route adds (apps/web/app/api/(internal)/surveys/[surveyId]/export/lib/handle-export.ts:184)."
+ },
+ {
+  "id": 43,
+  "label": "true-useful",
+  "note": "Condition evaluation is duplicated between apps/web/lib/surveyLogic/utils.ts:366 and packages/surveys/src/lib/logic.ts:321 with identical types."
+ },
+ {
+  "id": 44,
+  "label": "true-useful",
+  "note": "The type and its transformPrismaSurvey are copied between apps/web/lib/survey/utils.ts:31 and modules/survey/lib/utils.ts:9."
+ },
+ {
+  "id": 45,
+  "label": "true-idle",
+  "note": "A four-field prop shape repeated in two sibling contact components is trivially small (apps/web/modules/ee/contacts/components/edit-contact-attributes-modal.tsx:28)."
+ },
+ {
+  "id": 46,
+  "label": "true-idle",
+  "note": "An upgrade/migration runtime running SQL is by design (apps/web/lib/upgrade/online/runtime.ts:47), and sibling projection.ts:26 also uses prisma, so it is not unique."
+ },
+ {
+  "id": 47,
+  "label": "true-idle",
+  "note": "The split is as listed, but these are Zod schemas, their derived types and validators of one validation-rule contract (packages/types/surveys/validation-rules.ts:16)."
+ },
+ {
+  "id": 48,
+  "label": "true-idle",
+  "note": "A small general utils file whose helpers serve different component folders of one package (packages/surveys/src/lib/utils.ts:71)."
+ },
+ {
+  "id": 49,
+  "label": "true-idle",
+  "note": "Both sets are retention display formatting, cohesive in one display.ts (apps/web/modules/ee/data-retention/lib/display.ts:54)."
+ },
+ {
+  "id": 50,
+  "label": "false",
+  "note": "modules/embedded-data/settings/components also uses both sets (users of apps/web/modules/embedded-data/settings/lib/library-field.ts:74 and :182), so neither has one user and something is left."
+ }
+]

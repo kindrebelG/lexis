@@ -1,0 +1,28 @@
+{
+  "boundaries": {
+    "proposed": false,
+    "right": true,
+    "right_answer": "cannot-tell"
+  },
+  "capabilities": null,
+  "faults": {
+    "units_claimed_twice": 0,
+    "unknown_units": 0
+  },
+  "packet": "P3",
+  "partition": null,
+  "purpose": {
+    "accepted_word": true,
+    "claimed": "A cargo shipping (probably ocean freight) booking system that manages sailing/voyage capacity, including shipper and contract allotments, reservations, overbooking, and deposits, along with tariff/rate-based quotations.",
+    "judge": null,
+    "truth": "Part of a system: sells cargo space on voyages."
+  },
+  "uncertainty": {
+    "brier": 0.038,
+    "statements": 2
+  },
+  "unsupported_evidence": {
+    "cited": 0,
+    "words": []
+  }
+}

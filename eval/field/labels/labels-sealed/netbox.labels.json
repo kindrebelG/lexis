@@ -1,0 +1,62 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "netbox/netbox/settings.py:82 is the Django settings module, so holding every configuration matter is by design."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "netbox/utilities/rqworker.py:189 is Redis/RQ infrastructure whose whole job is Redis; the '2 of 62' count is understated (counters.py:96, querysets.py:64 also do storage)."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "netbox/utilities/ltree.py:1 is deliberately the DB-level migration/trigger module; the sibling count is understated (counters.py:96)."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "Base framework package netbox/netbox imports feature apps back (netbox/netbox/forms/mixins.py, netbox/netbox/object_actions.py import core/extras/users models), a real two-way coupling, though the cited generic views are ordinary use."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "dcim is the central domain app and cross-app GraphQL type references such as netbox/circuits/graphql/types.py:97 are inherent wiring."
+ },
+ {
+  "id": 8,
+  "label": "true-useful",
+  "note": "Low-level utilities reaches into core models (netbox/utilities/tables.py:6, permissions.py:102, jinja2.py:69), a layering inversion."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "Only two small constants are taken (netbox/utilities/permissions.py:9, querysets.py:7)."
+ },
+ {
+  "id": 10,
+  "label": "true-idle",
+  "note": "netbox/extras/lookups.py:123 is a documented INET-casting variant of netbox/ipam/lookups.py:50, a few lines long."
+ },
+ {
+  "id": 11,
+  "label": "true-idle",
+  "note": "The difference is intentional and documented (netbox/extras/lookups.py:112; ipam/lookups.py:96 strips the mask)."
+ },
+ {
+  "id": 12,
+  "label": "true-idle",
+  "note": "Trivial UI action classes differing only in template path (netbox/dcim/object_actions.py:11, virtualization/object_actions.py:10)."
+ },
+ {
+  "id": 13,
+  "label": "true-idle",
+  "note": "Parallel base types for device versus VM components by design (netbox/dcim/graphql/types.py:175, virtualization/graphql/types.py:49)."
+ },
+ {
+  "id": 14,
+  "label": "true-idle",
+  "note": "netbox/dcim/graphql/types.py:779 is the GraphQL type of ModuleBay, netbox/dcim/models/modules.py:37 a different model; the clash follows the <Model>Type naming convention."
+ }
+]

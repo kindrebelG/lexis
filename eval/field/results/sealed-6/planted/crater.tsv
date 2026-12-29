@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+crater	reversed	0	found	app/Http/Requests | app/Http/Requests/NotesRequest.php :: app/Http/Requests/NotesRequest.php
+crater	reversed	1	found	app/Http/Requests | app/Http/Requests/GetSettingRequest.php :: app/Http/Requests/GetSettingRequest.php
+crater	reversed	2	found	app/Http/Requests | app/Http/Requests/UploadModuleRequest.php :: app/Http/Requests/UploadModuleRequest.php
+crater	reversed	3	found	app/Http/Requests | app/Http/Requests/Customer/CustomerProfileRequest.php :: app/Http/Requests/Customer/CustomerProfileRequest.php
+crater	reversed	4	found	app/Http/Requests | app/Http/Requests/PaymentMethodRequest.php :: app/Http/Requests/PaymentMethodRequest.php
+crater	reversed	5	found	app/Http/Requests | app/Http/Requests/CustomerRequest.php :: app/Http/Requests/CustomerRequest.php
+crater	tangle	0	found	app/Http | app/Rules :: app/Rules/Backup/PathToZip.php, app/Rules/Base64Mime.php, app/Rules/RelationNotExist.php
+crater	tangle	1	found	app/Http | app/Rules :: app/Rules/Backup/PathToZip.php, app/Rules/Base64Mime.php, app/Rules/RelationNotExist.php
+crater	tangle	2	found	app/Http/Controllers | app/Http/Resources :: app/Http/Resources/ExchangeRateProviderResource.php, app/Http/Resources/FileDiskResource.php, app/Http/Resources/ItemResource.php, app/Http/Resources/ModuleResource.php, app/Http/Resources/NoteResource.php, app/Http/Resources/RoleResource.php
+crater	tangle	3	found	app/Http | app/Services :: app/Services/Module/ModuleFacade.php, app/Services/SerialNumberFormatter.php
+crater	tangle	4	found	app/Http | app/Services :: app/Services/Module/ModuleFacade.php, app/Services/SerialNumberFormatter.php
+crater	tangle	5	found	app/Http/Controllers | app/Http/Resources :: app/Http/Resources/ExchangeRateProviderResource.php, app/Http/Resources/FileDiskResource.php, app/Http/Resources/ItemResource.php, app/Http/Resources/ModuleResource.php, app/Http/Resources/NoteResource.php, app/Http/Resources/RoleResource.php
+crater	leak	0	missed	app/Http/Controllers/V1/Admin/Modules/DisableModuleController.php :: app/Http/Controllers/V1/Admin/Modules/DisableModuleController.php
+crater	leak	1	found	app/Http/Resources/TaxCollection.php :: app/Http/Resources/TaxCollection.php
+crater	leak	2	missed	app/Http/Controllers/V1/Admin/Update/UnzipUpdateController.php :: app/Http/Controllers/V1/Admin/Update/UnzipUpdateController.php
+crater	leak	3	missed	app/Http/Controllers/V1/Admin/Report/CustomerSalesReportController.php :: app/Http/Controllers/V1/Admin/Report/CustomerSalesReportController.php
+crater	leak	4	missed	app/Http/Controllers/V1/Admin/Estimate/SendEstimatePreviewController.php :: app/Http/Controllers/V1/Admin/Estimate/SendEstimatePreviewController.php
+crater	leak	5	found	app/Http/Resources/Customer/InvoiceCollection.php :: app/Http/Resources/Customer/InvoiceCollection.php
+crater	copied-type	0	found	DropboxServiceProvider :: app/Http/Controllers/V1/Installation/DropboxServiceProvider.php
+crater	copied-type	1	found	TaxTypeFactory :: app/Http/Controllers/V1/Admin/Item/TaxTypeFactory.php
+crater	copied-type	2	found	PaymentMethodFactory :: app/Http/Controllers/V1/Admin/Config/PaymentMethodFactory.php
+crater	copied-type	3	missed	MailEnvironmentRequest :: app/Http/Requests/Customer/MailEnvironmentRequest.php
+crater	copied-type	4	found	EventServiceProvider :: app/Rules/EventServiceProvider.php
+crater	copied-type	5	found	ViewServiceProvider :: app/Traits/ViewServiceProvider.php
+crater	copied-directory	0	found	app/Http/Controllers/V1/Admin/Update_v2 :: app/Http/Controllers/V1/Admin/Update_v2/CheckVersionController.php, app/Http/Controllers/V1/Admin/Update_v2/CopyFilesController.php, app/Http/Controllers/V1/Admin/Update_v2/DeleteFilesController.php, app/Http/Controllers/V1/Admin/Update_v2/DownloadUpdateController.php, app/Http/Controllers/V1/Admin/Update_v2/FinishUpdateController.php, app/Http/Controller
+crater	copied-directory	1	found	app/Console/Commands_v2 :: app/Console/Commands_v2/CheckEstimateStatus.php, app/Console/Commands_v2/CheckInvoiceStatus.php, app/Console/Commands_v2/CreateTemplateCommand.php, app/Console/Commands_v2/InstallModuleCommand.php, app/Console/Commands_v2/ResetApp.php, app/Console/Commands_v2/UpdateCommand.php
+crater	copied-directory	2	found	app/Http/Controllers/V1/Installation_v2 :: app/Http/Controllers/V1/Installation_v2/AppDomainController.php, app/Http/Controllers/V1/Installation_v2/DatabaseConfigurationController.php, app/Http/Controllers/V1/Installation_v2/FilePermissionsController.php, app/Http/Controllers/V1/Installation_v2/FinishController.php, app/Http/Controllers/V1/Installation_v2/LoginController.php, app/Http/Controllers/
+crater	copied-directory	3	found	app/Console/Commands_v2 :: app/Console/Commands_v2/CheckEstimateStatus.php, app/Console/Commands_v2/CheckInvoiceStatus.php, app/Console/Commands_v2/CreateTemplateCommand.php, app/Console/Commands_v2/InstallModuleCommand.php, app/Console/Commands_v2/ResetApp.php, app/Console/Commands_v2/UpdateCommand.php
+crater	copied-directory	4	found	app/Http/Controllers/V1/Admin/Settings_v2 :: app/Http/Controllers/V1/Admin/Settings_v2/CompanyController.php, app/Http/Controllers/V1/Admin/Settings_v2/CompanyCurrencyCheckTransactionsController.php, app/Http/Controllers/V1/Admin/Settings_v2/DiskController.php, app/Http/Controllers/V1/Admin/Settings_v2/GetCompanyMailConfigurationController.php, app/Http/Controllers/V1/Admin/Settings_v2/GetCompanyS
+crater	copied-directory	5	found	app/Http/Controllers/V1/Admin/Modules_v2 :: app/Http/Controllers/V1/Admin/Modules_v2/ApiTokenController.php, app/Http/Controllers/V1/Admin/Modules_v2/CompleteModuleInstallationController.php, app/Http/Controllers/V1/Admin/Modules_v2/CopyModuleController.php, app/Http/Controllers/V1/Admin/Modules_v2/DisableModuleController.php, app/Http/Controllers/V1/Admin/Modules_v2/DownloadModuleController.php, 
+crater	harmless	0	same	

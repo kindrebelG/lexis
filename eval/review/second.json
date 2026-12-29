@@ -1,0 +1,782 @@
+[
+ {
+  "repo": "cortex",
+  "commit": "c32b3331085aadb60dc5fe99bca7ef542afd724c",
+  "code": 1,
+  "subject": "Ingester: remove legacy head fallback in metadata queries (#8018) (#8018)",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "0257a919a891478782e473acfef7daaea4cccd01",
+  "code": 1,
+  "subject": "Distributor: do not export per-type sample counters that are always 0 (#8001)",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "1df15b8b26cf9ba28c751331ef058f08fa2247d2",
+  "code": 1,
+  "subject": "fix(ring): skip readonly ingesters when assigning ring tokens (#7946)",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "0afc28f5b0979e4138067577eea7e395c6d4ee9b",
+  "code": 5,
+  "subject": "per tenant close_idle_tsdb_timeout (#7813)",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "82f153853a224a883c114217e0a4385dcc307641",
+  "code": 2,
+  "subject": "docs: use the -limits.* names of the deprecated querier lookback flags (#7945)",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "d823d6380b03b0957cd7282f806e5b75f2498353",
+  "code": 8,
+  "subject": "Ingester: convert global limits to local using actual ring ownership (#7954)",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "39f2a48553cf3024763dd72d2efd383ddb036361",
+  "code": 1,
+  "subject": "docs: remove wrong documentation on querier.split-queries-by-interval (#7939)",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "87f7d46773f285511d9a6ab1810cc6983bb53703",
+  "code": 2,
+  "subject": "perf(ingester): defer label presence matchers on head postings cache miss (#8038)",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "e12c48fa94bf7971a7321a693f45760b2f902bc9",
+  "code": 2,
+  "subject": "ring: honor the heartbeat timeout in shuffle-sharding subrings (#7976)",
+  "findings": []
+ },
+ {
+  "repo": "cortex",
+  "commit": "f6916ba66b929d637c28263e03c401396e61f868",
+  "code": 1,
+  "subject": "fix(distributor): prevent panic on push after shutdown (#7964)",
+  "findings": []
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "d7b9a6176ab4e279465ba3ee09922cde2b74de47",
+  "code": 48,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": []
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "db5abeec05378e98a3fcba224892f9ad6d11c3e8",
+  "code": 1,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": []
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "ea7a45de6af20b2254a493a47e303b8b50114011",
+  "code": 33,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": []
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "7a887a4e4a5d4222d8300afb382c1ebcb0f948ce",
+  "code": 59,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": [
+   {
+    "line": 7,
+    "matter": "type",
+    "path": "lib/sidebars/admin/organizations/menus/scope_menu.rb",
+    "says": "the new type `ScopeMenu` is much like `ScopeMenu` at lib/sidebars/organizations/menus/scope_menu.rb:6: 17 of its 27 names are there too (`active_routes`, `avatar`, `avatar_url`, `context`, `entity_id`, `id` and 11 more)"
+   }
+  ]
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "70867a68ddc5c31aaeda023050e36c67b626a68a",
+  "code": 34,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": [
+   {
+    "line": 194,
+    "matter": "direction",
+    "path": "app/models/ci/job_artifact.rb",
+    "says": "now uses `JobArtifactAccess` of app/policies/authz/job_artifact_access.rb. Until now app/policies/ used app/models/ 3 times, and the other way never"
+   },
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "app/policies/authz/job_artifact_access_policy.rb",
+    "says": "a new file, 83% the same as app/policies/ci/job_artifact_policy.rb"
+   }
+  ]
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "a0ae96804279bf85f786c788c7b2d90ebc3ce88a",
+  "code": 45,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": []
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "c22d2ad2427efda0125434fa2768a7246032fbbf",
+  "code": 36,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": [
+   {
+    "line": 30,
+    "matter": "machine",
+    "path": "app/workers/ci/catalog/resources/process_sync_events_worker.rb",
+    "says": "now speaks of `Database`, as no file beside it does (3 there)"
+   },
+   {
+    "line": 1,
+    "matter": "copy",
+    "path": "app/services/database/process_sync_events_service.rb",
+    "says": "a new file, 73% the same as app/services/ci/process_sync_events_service.rb"
+   }
+  ]
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "4d25d51356d8d855381ab9ab90b56cb63a338075",
+  "code": 35,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": [
+   {
+    "line": 225,
+    "matter": "type",
+    "path": "lib/gitlab/config/entry/validators.rb",
+    "says": "the new type `StringValidator` is much like `SameProjectAssociationValidator` at app/validators/same_project_association_validator.rb:15: 8 of its 12 names are there too (`ActiveModel`, `add`, `attribute`, `EachValidator`, `errors`, `record` and 2 more)"
+   }
+  ]
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "029dbb02f0c3ad08a1f27598b1e6965aff833f97",
+  "code": 38,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": []
+ },
+ {
+  "repo": "gitlabhq",
+  "commit": "7fbb443cc4606d52454c6b432bcd5d35c7d9e19f",
+  "code": 15,
+  "subject": "Add latest changes from gitlab-org/gitlab@master",
+  "findings": []
+ },
+ {
+  "repo": "hatchet",
+  "commit": "d304d1da93a5abee60fbf8a883cae3462b9d45c2",
+  "code": 10,
+  "subject": "feat(dashboard): lay out large DAGs in a web worker, add DAG stories (#5835)",
+  "findings": []
+ },
+ {
+  "repo": "hatchet",
+  "commit": "d16965ee97c1027065c02ca9c53a6d8608a5f6d2",
+  "code": 6,
+  "subject": "ci: parallelize long test suites and reuse server builds (#5842)",
+  "findings": []
+ },
+ {
+  "repo": "hatchet",
+  "commit": "c92d1b5ee6aae065bf539ad0a401171242d3de52",
+  "code": 3,
+  "subject": "chore(deps-dev): bump the npm-dev-deps group across 2 directories with 20 updates (#5866)",
+  "findings": []
+ },
+ {
+  "repo": "hatchet",
+  "commit": "b50ab6d83c3b0ecdfbad6eada01a6c0ba6114650",
+  "code": 17,
+  "subject": "fix: add ephemeral column to tokens table to disable email alerts, change default host for",
+  "findings": []
+ },
+ {
+  "repo": "hatchet",
+  "commit": "a73c76f369d0a284a96444c5270a3ff06459bd92",
+  "code": 18,
+  "subject": "fix: add partition pruning to ListTaskMetas (#5893)",
+  "findings": [
+   {
+    "line": 30,
+    "matter": "machine",
+    "path": "internal/services/controllers/task/controller.go",
+    "says": "now takes in `pgx`; 0 of the 13 files beside it do"
+   },
+   {
+    "line": 1,
+    "matter": "machine",
+    "path": "internal/services/shared/tasktypes/v1/olap.go",
+    "says": "now takes in `pgx`; 1 of the 5 files beside it do"
+   },
+   {
+    "line": 1753,
+    "matter": "type",
+    "path": "pkg/repository/sqlcv1/tasks-overwrite.go",
+    "says": "the new type `ListTaskMetasRow` is much like `engineSpanEvent` at internal/services/controllers/olap/engine_spans.go:20: 13 of its 17 names are there too (`ActionID`, `AdditionalMetadata`, `IsDagOrchestrator`, `DisplayName`, `ExternalID`, `InsertedAt` and 7 more)"
+   }
+  ]
+ },
+ {
+  "repo": "hatchet",
+  "commit": "0f17e77fed15988752695a6557837108d288e6b4",
+  "code": 3,
+  "subject": "fix(engine): stop parenting task controller cron jobs under a single unbounded trace (#477",
+  "findings": []
+ },
+ {
+  "repo": "hatchet",
+  "commit": "64be1d9a4b5c8241daabaf1ea86399a4e584281a",
+  "code": 8,
+  "subject": "feat(engine): record which conditions resolved a durable wait (#5714)",
+  "findings": []
+ },
+ {
+  "repo": "hatchet",
+  "commit": "04aad36173d6ff78d69fcfe1e30e2dddc1f8af80",
+  "code": 41,
+  "subject": "chore(frontend): enable no-explicit-any and no-unsafe-* lint rules (#5783)",
+  "findings": []
+ },
+ {
+  "repo": "hatchet",
+  "commit": "8f2fc8223acd2500cc53a7f0ac36ad5956ed3c60",
+  "code": 41,
+  "subject": "feat(engine): enable the replay / cancel operator by default (#5888)",
+  "findings": []
+ },
+ {
+  "repo": "hatchet",
+  "commit": "98130106986055a48e0f09f0ba130e2c3e41bdbf",
+  "code": 2,
+  "subject": "fix(api): allow non-map json bodies for incoming webhooks (lists, strings, ints) (#5901)",
+  "findings": []
+ },
+ {
+  "repo": "influxdb",
+  "commit": "8236c0a2e71201a969a1f5ff841bc1549f8c73ab",
+  "code": 1,
+  "subject": "chore: update version in Cargo.toml to 3.10.0-nightly (#27142)",
+  "findings": []
+ },
+ {
+  "repo": "influxdb",
+  "commit": "d28e26e048401c53cbb98cf2d6ab0cf1e98048ca",
+  "code": 1,
+  "subject": "chore(install_influxdb): update to 3.11.1 for default version installed (#27584)",
+  "findings": []
+ },
+ {
+  "repo": "influxdb",
+  "commit": "2f2b70a4e3a2208231714ab4909b10983afffc77",
+  "code": 2,
+  "subject": "chore: backporting gen1 lookback guard (#27237) (#27238)",
+  "findings": []
+ },
+ {
+  "repo": "influxdb",
+  "commit": "92133efbcaec9c3b6eba49bd0789b207ccd90371",
+  "code": 1,
+  "subject": "fix(influxdb3_server): panic when truncate at middle of utf8 str (#27212)",
+  "findings": []
+ },
+ {
+  "repo": "influxdb",
+  "commit": "bab3d0b0bab7e79bacc8bef19e146a5f6da47036",
+  "code": 1,
+  "subject": "fix: ignore wasmtime 41.0.4 security advisories in cargo-deny (#27350)",
+  "findings": []
+ },
+ {
+  "repo": "influxdb",
+  "commit": "f7810e5bea516ea4e13a1463e8c7e236dc019371",
+  "code": 10,
+  "subject": "chore: sync oss 2026-06-10 (#27493)",
+  "findings": []
+ },
+ {
+  "repo": "influxdb",
+  "commit": "20dbd4aff9f49dcfed1659a43269e9bbe8a54fc0",
+  "code": 3,
+  "subject": "chore: add cli_params test to verify influxdb3-core.conf; adjust options (#27118)",
+  "findings": []
+ },
+ {
+  "repo": "influxdb",
+  "commit": "2a8d742c11d6e1dd69a2c55c27210c383f3c2c02",
+  "code": 1,
+  "subject": "fix: restore main version to 3.10.0-nightly (#27300)",
+  "findings": []
+ },
+ {
+  "repo": "influxdb",
+  "commit": "bd7b7988dda8af6af705e47a7de3a830fa9c3141",
+  "code": 1,
+  "subject": "fix: delete snapshot checkpoints in background task (#2281) (#27159)",
+  "findings": []
+ },
+ {
+  "repo": "influxdb",
+  "commit": "185688a5a813016c0d26ec10abbad2ca770670ed",
+  "code": 2,
+  "subject": "fix(py_api): bind WAL RecordBatch columns by name for PE plugins (#27714)",
+  "findings": []
+ },
+ {
+  "repo": "insomnia",
+  "commit": "e072e3806b2863544bb9a1d5d76238c678bc5e7f",
+  "code": 2,
+  "subject": "fix: Fix collection properties and base environment import issue when import into existing",
+  "findings": []
+ },
+ {
+  "repo": "insomnia",
+  "commit": "ab9dd5e3c389d0319dd802235e8b37a7c7376f19",
+  "code": 4,
+  "subject": "fix: Rename Org Control Planes to Kong API Gateway (#10911)",
+  "findings": []
+ },
+ {
+  "repo": "insomnia",
+  "commit": "6a7641158a880c324b58e7cf7f083e19f8d9a168",
+  "code": 1,
+  "subject": "fix(vcs): check session id before decrypting private key [INS-3719] (#10909)",
+  "findings": []
+ },
+ {
+  "repo": "insomnia",
+  "commit": "d19d4d2d94a408b2a20ee9122c01682aefd158d0",
+  "code": 2,
+  "subject": "feat: allow dismiss banner (#10950)",
+  "findings": []
+ },
+ {
+  "repo": "insomnia",
+  "commit": "b0f760f2da39e7b3200d79ea136ab7ce3cb98c2c",
+  "code": 3,
+  "subject": "chore: remove dead code from the workspace route loader (#10877)",
+  "findings": []
+ },
+ {
+  "repo": "insomnia",
+  "commit": "bc6aa67afccb7520039926bdb49853fe65685875",
+  "code": 22,
+  "subject": "feat: Rename Konnect to Kong API Gateway in UI  (#10904)",
+  "findings": []
+ },
+ {
+  "repo": "insomnia",
+  "commit": "30e81585e903e3e49639e7ed65cceeab00309591",
+  "code": 16,
+  "subject": "feat(konnect): show plugin evidence from gRPC responses in the plugins pane (#10880)",
+  "findings": []
+ },
+ {
+  "repo": "insomnia",
+  "commit": "3f9eb61f9d16ef6c14d3ec62cbcf35a5863ed7fc",
+  "code": 13,
+  "subject": "refactor: break 4 modal/viewer/templating cycles (#10500)",
+  "findings": []
+ },
+ {
+  "repo": "insomnia",
+  "commit": "ad41e919cace5b0f19c279351ff2a9a7b2c4c5bd",
+  "code": 5,
+  "subject": "feat: Add Konnect OAuth token refresh, status and logout methods (#10847)",
+  "findings": []
+ },
+ {
+  "repo": "insomnia",
+  "commit": "4688b590e6e1e5192fca6306dfe361c8959e9b7f",
+  "code": 1,
+  "subject": "fix: bump jsonpath-plus to 11.3.0 to block RCE via the jsonpath tag - [INS-4039] (#10872)",
+  "findings": []
+ },
+ {
+  "repo": "kestra",
+  "commit": "3e673665c6d4c976b65d57c7f2b33de6a84f570e",
+  "code": 1,
+  "subject": "fix(tasks): expose the approval url and title while a request opened after its tasks is wa",
+  "findings": []
+ },
+ {
+  "repo": "kestra",
+  "commit": "ffa3283251a170acdbece8199e30ea074346ae9f",
+  "code": 2,
+  "subject": "fix(jdbc-postgres): widen queues offset sequence and column to bigint (#21398)",
+  "findings": []
+ },
+ {
+  "repo": "kestra",
+  "commit": "a15834aacffc714c039be5585bec19f7961dcdde",
+  "code": 5,
+  "subject": "feat(topology): canvas minimap for large flows (#23356)",
+  "findings": [
+   {
+    "line": 1,
+    "matter": "direction",
+    "path": "ui/packages/topology/src/utils/minimap.ts",
+    "says": "now uses `isNode` of ui/src/utils/compactSchema.ts. Until now ui/src/ used ui/packages/ 292 times, and the other way 2 times"
+   }
+  ]
+ },
+ {
+  "repo": "kestra",
+  "commit": "36eeedc36cb1f1b883a72c1f971315514055400b",
+  "code": 5,
+  "subject": "feat(executions): trace query filters and public worker sender",
+  "findings": []
+ },
+ {
+  "repo": "kestra",
+  "commit": "4e79f9005ee343511d8eceb8f8eae183ee96c4fb",
+  "code": 19,
+  "subject": "feat(ui): replace native controls with Ks components and reject new ones (#23797)",
+  "findings": []
+ },
+ {
+  "repo": "kestra",
+  "commit": "c2c4836082f6b1b9dc1d81a914e5ba67e1fac9e2",
+  "code": 3,
+  "subject": "fix(core): render uploaded files, Docker config and raw input files only once",
+  "findings": []
+ },
+ {
+  "repo": "kestra",
+  "commit": "f5e1c7421606ad046a6e015cfe3c4b0c7095852f",
+  "code": 2,
+  "subject": "fix(core): render FILE input defaults with the restricted engine during validation",
+  "findings": []
+ },
+ {
+  "repo": "kestra",
+  "commit": "60d7f8611c806bc19fd9764e5bc91d8b210d7a81",
+  "code": 5,
+  "subject": "feat(executions): link bulk action toasts to their executions (#24147)",
+  "findings": []
+ },
+ {
+  "repo": "kestra",
+  "commit": "1bc78396af7dba25dfe04562453d086c56fe48d3",
+  "code": 1,
+  "subject": "docs(tasks): say which open approval case a deduplication key reuses",
+  "findings": []
+ },
+ {
+  "repo": "kestra",
+  "commit": "b630066be0926b27bd32ace23876e1c25245ddaa",
+  "code": 2,
+  "subject": "feat(executions): purge execution data of EE through ExecutionService",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "3511e40cf8a5a8f9377265e257a0e6c6d6bf0fb6",
+  "code": 1,
+  "subject": "fix(ruler): Load rules before sharding by rule (#27219)",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "140c723fbcf72772f42dae2e8354828d1e6c6df3",
+  "code": 6,
+  "subject": "perf(dataobj): Free an opened data object when its last read task ends (#27201)",
+  "findings": [
+   {
+    "line": 34,
+    "matter": "type",
+    "path": "pkg/querier/dataobjread/objects.go",
+    "says": "the new type `ObjectOpener` is much like `openOptions` at pkg/dataobj/dataobj.go:129: 6 of its 12 names are there too (`metadata`, `metadataCache`, `metadataPrefetchSet`, `metadataPrefetcher`, `PrefetchSet`, `Prefetcher`)"
+   }
+  ]
+ },
+ {
+  "repo": "loki",
+  "commit": "08c49dd2580de2d82821e6be2e85396a9a96bf6a",
+  "code": 17,
+  "subject": "refactor(storage): Replace the objstore fork with a GetAndReplace helper on upstream objst",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "5b4420ab0df162f1c7890910a5cfc8c1fc786c29",
+  "code": 2,
+  "subject": "fix(querytee): Report outside_data_object_range before unsupported_query (#27265)",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "4c64646afbba8be0405bedeaff7dcf492f683cf9",
+  "code": 1,
+  "subject": "fix(compactor): Preserve SQLite errors when looking up delete requests (#27221)",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "2780c19422fd954eea9419571011e0c19747cba9",
+  "code": 1,
+  "subject": "fix(distributor): Skip write-failure log for status-200 ingestion blocks (#26571)",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "07e77816c4450db05180372ef22e345f7f98c9db",
+  "code": 1,
+  "subject": "chore(deps): Update fluent/fluent-bit Docker tag to v5.2.2 (main) (#27244)",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "0972ad57174b96650962d9f7bb126c22df2e4a87",
+  "code": 5,
+  "subject": "feat(dataobj): Write the start_row column of the streams section (#27207)",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "fe0666356e74de927454849d50f8272b66e8d11b",
+  "code": 1,
+  "subject": "fix(engine): Avoid scrape deadlock in the scheduler metrics (#27199)",
+  "findings": []
+ },
+ {
+  "repo": "loki",
+  "commit": "15cd7ac5ecb0f53bedd140025ed40c940311b497",
+  "code": 1,
+  "subject": "chore(deps): Update logstash Docker tag to v9.6.0 (main) (#27285)",
+  "findings": []
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "5a05d9da7bcbce70ba3453b3ececbea6bf03c33b",
+  "code": 1,
+  "subject": "Merge pull request #27796 from metasfresh/merge/intensive_care_release-to-new_dawn_uat",
+  "findings": []
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "10584c1fa35a8a31d200f5d9cd2c94d46fa98f81",
+  "code": 2,
+  "subject": "Merge pull request #27833 from metasfresh/merge/intensive_care_release-to-new_dawn_uat-gh3",
+  "findings": []
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "289bc2df00309df09d51cf89724139dea6bcab42",
+  "code": 3,
+  "subject": "Merge pull request #28137 from metasfresh/merge/swift_eagle_release-to-new_dawn_uat",
+  "findings": []
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "0c6cfd7d4090f5a2e61f9777a097fd59989c0dc3",
+  "code": 1,
+  "subject": "Merge pull request #27791 from metasfresh/merge/task_force_release-to-new_dawn_uat",
+  "findings": []
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "5ea0d81f135c917331f23840507c761d16555641",
+  "code": 1,
+  "subject": "Merge gray_knight_release into new_dawn_uat (POS German labels) (#27693)",
+  "findings": []
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "c43d6601aa4e189b5c9704f9d0da6020348c15e5",
+  "code": 24,
+  "subject": "Merge pull request #27702 from metasfresh/merge/soft_panda_release-to-new_dawn_uat_gh33916",
+  "findings": []
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "734b7822ea961fb9e213c5547241e5041f09012e",
+  "code": 4,
+  "subject": "Merge pull request #27711 from metasfresh/merge/taloned_owl_release-to-new_dawn_uat",
+  "findings": []
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "e08cb4ee771e5ece77516f5f0516a8d24497d4df",
+  "code": 9,
+  "subject": "Merge pull request #27740 from metasfresh/merge/taloned_owl_release-to-new_dawn_uat",
+  "findings": []
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "dd4ad18572b181bd047a785d0fd5f7e5c4d15789",
+  "code": 8,
+  "subject": "Merge pull request #28248 from metasfresh/merge/intensive_care_release-to-new_dawn_uat_fwd",
+  "findings": [
+   {
+    "line": 518,
+    "matter": "machine",
+    "path": "backend/de.metas.handlingunits.base/src/main/java/de/metas/handlingunits/pporder/api/impl/ReceiveAsIssuedCoProductReceiver.java",
+    "says": "now speaks of `storage`, as no file beside it does (13 there)"
+   }
+  ]
+ },
+ {
+  "repo": "metasfresh",
+  "commit": "b904448d03c7a85beb4d44111d720b6a1eae88d0",
+  "code": 1,
+  "subject": "Merge pull request #27941 from metasfresh/merge/swift_eagle_release-to-new_dawn_uat-gh3369",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "5cecbf4317aec603083aaabd0f47a9bf32a703f3",
+  "code": 3,
+  "subject": "enhance: improve paramtable descriptions for config documentation (#57386)",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "2ad0617f5da6a085acbe7625d6f85740cd9ba5e1",
+  "code": 22,
+  "subject": "enhance: enable strict C++ -Werror checks for first-party core targets (#57450)",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "0c23a39e46782e2d13c55a374edd2b2fab104b1f",
+  "code": 7,
+  "subject": "fix: handle zero-byte objects and empty Import V3 reshard manifests (#57421)",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "20b094d969c3d2c2b5cc0afcd8d269a182526ca6",
+  "code": 38,
+  "subject": "feat: [MultiIndex#3] several scalar indexes on one field \u2014 index selection (#56392)",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "4d5cd0ce62ba428e7b0333603ca02495510fe7c4",
+  "code": 4,
+  "subject": "fix: remove per-value virtual calls from STL_SORT string index reads (#57083)",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "93e7181e43f3052596dafa773f1c8fe0c029651c",
+  "code": 3,
+  "subject": "fix: honor explicit DiskANN build parameters consistently (#54970)",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "6f883e0c5f1d9d7f3809ff4f41d5118899680eac",
+  "code": 4,
+  "subject": "enhance: Make the shared test configuration opt-in at startup (#56082)",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "dfa25c57694d0a03a43344ac65b1d39e89c7a207",
+  "code": 4,
+  "subject": "fix: rebuild external refresh segments on AwsErrorNoSuchUpload (#57123)",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "828eaa9ccead3dbaaf366755842a736eeecb1e71",
+  "code": 15,
+  "subject": "feat: Order grouped query results by aggregate expressions (#56583)",
+  "findings": []
+ },
+ {
+  "repo": "milvus",
+  "commit": "4b19473cbad2d25fd19b1ece7e6049f603679d30",
+  "code": 6,
+  "subject": "fix: align text and BITMAP boolean parsing with Go (#57217)",
+  "findings": []
+ },
+ {
+  "repo": "traefik",
+  "commit": "cb4e823598ad4cfb5fad006d48a8bf140055673c",
+  "code": 12,
+  "subject": "Merge branch v3.7 into master",
+  "findings": []
+ },
+ {
+  "repo": "traefik",
+  "commit": "b73070140f9f884af97152da91579453974dcb0a",
+  "code": 10,
+  "subject": "Merge branch v3.7 into master",
+  "findings": []
+ },
+ {
+  "repo": "traefik",
+  "commit": "f2f3481f6804fc96f7d0ecd0951a69c5f4de845c",
+  "code": 6,
+  "subject": "Merge branch v3.7 into master",
+  "findings": []
+ },
+ {
+  "repo": "traefik",
+  "commit": "65afa7ef5788e1bbbb4f2185d05ab6d473f06ee5",
+  "code": 21,
+  "subject": "Merge branch v3.8 into master",
+  "findings": []
+ },
+ {
+  "repo": "traefik",
+  "commit": "38d53dd06c53c7e9bd08e57b217e72686d823610",
+  "code": 1,
+  "subject": "Add SyncPeriod configuration option",
+  "findings": []
+ },
+ {
+  "repo": "traefik",
+  "commit": "324c76fd18941a95b930d11e3f770f2f392d78b6",
+  "code": 1,
+  "subject": "Merge branch v3.7 into master",
+  "findings": []
+ },
+ {
+  "repo": "traefik",
+  "commit": "c5637a5691767f7d2aabbdc0d9e2a69931171bc3",
+  "code": 1,
+  "subject": "Merge branch v3.7 into master",
+  "findings": []
+ },
+ {
+  "repo": "traefik",
+  "commit": "815058015ce6bac4e08091d81ee61ed6f66bfe4a",
+  "code": 4,
+  "subject": "Merge branch v3.8 into master",
+  "findings": []
+ },
+ {
+  "repo": "traefik",
+  "commit": "3d6046d11f6b103d2ee7aa4bc8e979e742bf7bdc",
+  "code": 4,
+  "subject": "Support nginx.ingress.kubernetes.io/limit-allowlist annotation",
+  "findings": []
+ },
+ {
+  "repo": "traefik",
+  "commit": "ee45d7a18e0f9efe87ffc74dfb793abc6c095da3",
+  "code": 16,
+  "subject": "Prepare release v3.8.0-rc.1",
+  "findings": []
+ }
+]

@@ -1,0 +1,62 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "Real cycle: term/writer.rs:15-17 and input.rs:18-21 use play, while play/event.rs:6-7 uses term."
+ },
+ {
+  "id": 1,
+  "label": "false",
+  "note": "atuin-desktop-capture never uses atuin-daemon (Cargo.toml:41 depends only on atuin-common; the only mentions are in docs), so the use is one-way."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "Real cycle: kitty/mod.rs:33-34 uses term and term/mod.rs:46, decide.rs:22, probe.rs:29 use kitty."
+ },
+ {
+  "id": 3,
+  "label": "false",
+  "note": "StoreError in grok/host.rs:30 is imported from the local self::store, not atuin-daemon."
+ },
+ {
+  "id": 4,
+  "label": "false",
+  "note": "Smolqlite at maintainer.rs:254 is the ContentFormat::Smolqlite variant, not the atuin crate's struct."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "The only back reference is inside a #[cfg(test)] module (content/logotype.rs:19)."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "The back references are test-module imports (player/terminal.rs:443,495-496)."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "The back references are all in tests (facts/load.rs:268,281)."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "The session module's enum dispatch over every harness is by design (session/any.rs:8-23; session/mod.rs:552-562)."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "Mostly deliberate wire DTOs for the side-car, with explicit conversion (sidecar.rs:544) and serde(other) fallbacks (film/src/wire.rs:405-420)."
+ },
+ {
+  "id": 10,
+  "label": "true-idle",
+  "note": "Two small per-harness on-disk row formats differing by parent (antigravity/rehydrate.rs:272; vibe/session.rs:119)."
+ },
+ {
+  "id": 11,
+  "label": "true-idle",
+  "note": "A hub client naturally handles auth and network (atuin-octavo/src/hub.rs:199,244); the 'concurrency' evidence is mostly conversation 'threads'."
+ }
+]

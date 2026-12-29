@@ -1,0 +1,154 @@
+  1. excalidraw `NewElementCanvasProps` and `NewElementSceneRenderConfig` have 7 fields in common, of 8 and 8
+       packages/excalidraw/components/canvases/NewElementCanvas.tsx:16 interface NewElementCanvasProps {
+       packages/excalidraw/scene/types.ts:116 export type NewElementSceneRenderConfig = {
+  1. helix `WorkspaceFileOperationsServerCapabilities` and `FileOperationsInterest` have 6 fields in common, of 6 and 6
+       helix-lsp-types/src/file_operations.rs:38 pub struct WorkspaceFileOperationsServerCapabilities {
+       helix-lsp/src/file_operations.rs:81 pub(crate) struct FileOperationsInterest {
+  3. nest `ServeStaticOptions` and `ServeStaticOptions` have 11 fields in common, of 11 and 11
+       packages/platform-express/interfaces/serve-static-options.interface.ts:9 export interface ServeStaticOptions {
+       packages/platform-node/interfaces/serve-static-options.interface.ts:8 export interface ServeStaticOptions {
+  4. nest `CookieSerializeOptions` and `NodeCookieOptions` have 10 fields in common, of 10 and 11
+       packages/common/interfaces/http/cookie-options.interface.ts:9 export interface CookieSerializeOptions {
+       packages/platform-node/adapters/node-request.ts:90 export interface NodeCookieOptions {
+  5. nest `MulterLimits` and `MulterLimits` have 9 fields in common, of 9 and 9
+       packages/platform-express/multer/interfaces/multer-options.interface.ts:4 export interface MulterLimits {
+       packages/platform-node/multer/interfaces/multer-options.interface.ts:4 export interface MulterLimits {
+  6. [cohesion: one directory kept twice] `packages/platform-express/adapters` and `packages/platform-node/adapters` share 3 functions,
+  7. nest `ParamProperties` and `ParamProperties` have 6 fields in common, of 6 and 6
+       packages/core/helpers/context-utils.ts:21 export interface ParamProperties<T = any, IExtractor extends Function = any> {
+       packages/core/router/router-execution-context.ts:82 export interface ParamProperties {
+  8. nest `SerializedGraphJson` and `SerializedGraph` have 6 fields in common, of 6 and 7
+       packages/core/inspector/interfaces/serialized-graph-json.interface.ts:8 export interface SerializedGraphJson {
+       packages/core/inspector/serialized-graph.ts:26 export class SerializedGraph {
+  2. query `CreateAsyncStoragePersisterOptions` and `CreateSyncStoragePersisterOptions` have 6 fields in common, of 6 and 6
+       packages/query-async-storage-persister/src/index.ts:21 interface CreateAsyncStoragePersisterOptions {
+       packages/query-sync-storage-persister/src/index.ts:16 interface CreateSyncStoragePersisterOptions {
+  1. trpc `TRPCSubscriptionObserver` and `UnusedSkipTokenTRPCSubscriptionOptionsIn` have 6 fields in common, of 6 and 6
+       packages/client/src/internals/TRPCUntypedClient.ts:44 export interface TRPCSubscriptionObserver<TValue, TError> {
+       packages/tanstack-react-query/src/internals/subscriptionOptions.ts:30 interface UnusedSkipTokenTRPCSubscriptionOptionsIn<TOutput
+  1. aussie-car-logbook `ExpenseInput` and `ExpenseLike` have 10 fields in common, of 10 and 12
+       src/lib/expenses/parse.ts:10 export type ExpenseInput = {
+       src/lib/export/build.ts:8 type ExpenseLike = {
+  2. aussie-car-logbook `TripInput` and `TripLike` have 6 fields in common, of 6 and 7
+       src/lib/data/trip.ts:6 type TripInput = {
+       src/lib/export/build.ts:23 type TripLike = {
+
+  1. barrierkit `CircularSlider` and `LevelSlider` have 6 fields in common, of 6 and 6
+       crates/bk/src/controls/circular_slider.rs:16 pub struct CircularSlider {
+       crates/bk/src/level.rs:25 pub struct LevelSlider {
+  1. bookshelf `Token` and `ApiTokenSummary` have 9 fields in common, of 9 and 9
+       src/components/settings/api-tokens-manager.tsx:8 type Token = {
+       src/lib/api/tokens.ts:33 export interface ApiTokenSummary {
+  2. bookshelf `OpenLibraryBook` and `IsbnLookupResult` have 10 fields in common, of 11 and 12
+       src/lib/books/openlibrary.ts:37 export type OpenLibraryBook = {
+       src/lib/isbn.ts:2 export type IsbnLookupResult = {
+
+  1. boring-forum `Transparency` and `TransparencyView` have 13 fields in common, of 15 and 13
+       crates/bf-db/src/moderation/dsa.rs:280 pub struct Transparency {
+       crates/bf-web/src/pages/moderation.rs:236 pub struct TransparencyView {
+  2. boring-forum `NodeChange` and `NodePatch` have 15 fields in common, of 18 and 17
+       crates/bf-db/src/admin/forums.rs:8 pub struct NodeChange {
+       crates/bf-server/src/admin/api/nodes.rs:90 pub(super) struct NodePatch {
+  4. boring-forum `NewStatement` and `Restriction` have 11 fields in common, of 11 and 11
+       crates/bf-db/src/moderation/dsa.rs:106 pub struct NewStatement<'a> {
+       crates/bf-server/src/moderation/dsa.rs:66 pub(crate) struct Restriction<'a> {
+  5. boring-forum `NewPoll` and `Parsed` have 10 fields in common, of 11 and 10
+       crates/bf-db/src/community/polls.rs:76 pub struct NewPoll<'a> {
+       crates/bf-server/src/community/polls.rs:53 struct Parsed {
+  6. boring-forum `ThemeChange` and `ThemePatch` have 9 fields in common, of 9 and 9
+       crates/bf-db/src/admin/themes.rs:63 pub struct ThemeChange {
+       crates/bf-server/src/admin/themes.rs:243 struct ThemePatch {
+  7. boring-forum `Level` and `LevelIn` have 10 fields in common, of 11 and 10
+       crates/bf-core/src/trust.rs:36 pub struct Level {
+       crates/bf-server/src/admin/api/trust.rs:85 struct LevelIn {
+  8. boring-forum `UserChange` and `UserPatch` have 9 fields in common, of 9 and 10
+       crates/bf-db/src/admin/members.rs:93 pub struct UserChange {
+       crates/bf-server/src/admin/api/accounts.rs:52 pub(super) struct UserPatch {
+  9. boring-forum `Rule` and `RuleBody` have 8 fields in common, of 9 and 8
+       crates/bf-db/src/community/chat.rs:672 pub struct Rule {
+       crates/bf-server/src/community/chat/rules.rs:19 pub(super) struct RuleBody {
+ 11. boring-forum `Form1` and `FormPage` have 7 fields in common, of 7 and 8
+       crates/bf-server/src/account/settings.rs:87 pub(crate) struct Form1 {
+       crates/bf-web/src/pages/account.rs:67 pub struct FormPage {
+ 12. boring-forum `AuditRow` and `ModLogEntry` have 6 fields in common, of 7 and 6
+       crates/bf-db/src/admin/audit.rs:75 pub struct AuditRow {
+       crates/bf-db/src/moderation/tools.rs:373 pub struct ModLogEntry {
+ 13. boring-forum `Interface` and `InterfaceForm` have 6 fields in common, of 6 and 7
+       crates/bf-db/src/accounts/preferences.rs:59 pub struct Interface<'a> {
+       crates/bf-server/src/account/settings/interface.rs:14 pub(super) struct InterfaceForm {
+ 14. boring-forum `PageChange` and `PageBody` have 6 fields in common, of 6 and 6
+       crates/bf-db/src/admin/pages.rs:78 pub struct PageChange<'a> {
+       crates/bf-server/src/admin/pages.rs:241 struct PageBody {
+ 15. boring-forum `SettingDef` and `SettingDecl` have 6 fields in common, of 7 and 6
+       crates/bf-core/src/settings/mod.rs:23 pub struct SettingDef {
+       crates/bf-server/src/platform/plugins/registry.rs:196 pub(super) struct SettingDecl {
+ 16. boring-forum `BadgeRow` and `BadgeDecl` have 8 fields in common, of 10 and 8
+       crates/bf-db/src/platform/registry_groups.rs:163 pub struct BadgeRow {
+       crates/bf-server/src/platform/plugins/registry.rs:121 pub(super) struct BadgeDecl {
+ 17. boring-forum `Notice` and `NoticeView` have 8 fields in common, of 10 and 8
+       crates/bf-db/src/moderation/dsa.rs:52 pub struct Notice {
+       crates/bf-web/src/pages/moderation.rs:203 pub struct NoticeView {
+ 19. boring-forum `AdminChannel` and `ChannelBody` have 6 fields in common, of 8 and 6
+       crates/bf-db/src/community/chat.rs:337 pub struct AdminChannel {
+       crates/bf-server/src/community/chat/admin.rs:19 pub(super) struct ChannelBody {
+ 22. boring-forum `NewTheme` and `NewTheme` have 6 fields in common, of 7 and 6
+       crates/bf-db/src/admin/themes.rs:35 pub struct NewTheme<'a> {
+       crates/bf-server/src/admin/themes.rs:183 struct NewTheme {
+  1. FraiTube `PreviewSheets` and `Storyboard` have 7 fields in common, of 7 and 7
+       packages/player/src/timeline.ts:11 export interface PreviewSheets {
+       packages/youtube/src/types.ts:147 export interface Storyboard {
+  1. Indistocks `DownloadRecord` and `NseDownload` have 9 fields in common, of 9 and 9
+       indistocks-db/src/db/downloads.rs:17 pub struct DownloadRecord {
+       indistocks-db/src/models/mod.rs:4 pub struct NseDownload {
+
+  1. kerncms `PreviewState` and `PreviewState` have 8 fields in common, of 8 and 8
+       src/app/(editor)/editor/preview.tsx:13 export type PreviewState = {
+       src/server/preview.ts:15 export type PreviewState = {
+  2. kerncms `ServerEvent` and `AgentEvent` have 9 fields in common, of 10 and 9
+       src/lib/assistant.ts:22 export type ServerEvent =
+       src/server/assistant/agent.ts:10 export type AgentEvent =
+  3. kerncms `HistoryItem` and `HistoryEntry` have 6 fields in common, of 6 and 6
+       src/components/history/version-history.tsx:291 type HistoryItem = { sha: string; author: string; date: string; message: string; 
+       src/server/queries.ts:120 export type HistoryEntry = {
+  1. litescope `ObserverRow` and `Observer` have 11 fields in common, of 11 and 11
+       backend/internal/db/db.go:77 type ObserverRow struct {
+       backend/internal/store/store.go:296 type Observer struct {
+  2. litescope `observerSummary` and `ObserverRow` have 11 fields in common, of 11 and 11
+       backend/internal/api/handlers.go:998 type observerSummary struct {
+       backend/internal/db/db.go:77 type ObserverRow struct {
+  3. litescope `observerSummary` and `Observer` have 11 fields in common, of 11 and 11
+       backend/internal/api/handlers.go:998 type observerSummary struct {
+       backend/internal/store/store.go:296 type Observer struct {
+  4. litescope `obsDetail` and `ObsRow` have 11 fields in common, of 11 and 13
+       backend/internal/api/handlers.go:964 type obsDetail struct {
+       backend/internal/db/db.go:38 type ObsRow struct {
+  5. litescope `ClockHealthEntry` and `ClockHealthEntry` have 8 fields in common, of 8 and 8
+       frontend/src/pages/Analytics.tsx:992 type ClockHealthEntry = {
+       frontend/src/types/index.ts:197 export interface ClockHealthEntry {
+  1. moody-alpha `Headless` and `Args` have 22 fields in common, of 24 and 22
+       crates/moody-plugins/src/render.rs:650 pub struct Headless {
+       crates/moody/src/render.rs:47 struct Args {
+  1. unoMail `ListInput` and `List` have 8 fields in common, of 8 and 11
+       server/src/api/lists.rs:62 pub struct ListInput {
+       server/src/lists.rs:53 pub struct List {
+  2. unoMail `IndexedText` and `Indexed` have 7 fields in common, of 7 and 8
+       server/src/imap/mod.rs:304 struct IndexedText {
+       server/src/search.rs:24 pub struct Indexed {
+  3. unoMail `Fields` and `Fields` have 6 fields in common, of 6 and 6
+       server/src/calendar/carddav.rs:105 struct Fields {
+       server/src/jmap/contacts.rs:71 struct Fields {
+  1. vibeOS `InputEvent` and `InputEvent` have 8 fields in common, of 8 and 8
+       kernel/src/drivers/input.rs:68 pub struct InputEvent {
+       libs/abi/src/lib.rs:842 pub struct InputEvent {
+  2. vibeOS `Stat` and `Metadata` have 9 fields in common, of 10 and 10
+       libs/abi/src/lib.rs:1505 pub struct Stat {
+       libs/rt/src/fs.rs:149 pub struct Metadata {
+  3. vibeOS `StatFs` and `FsStats` have 7 fields in common, of 7 and 7
+       libs/abi/src/lib.rs:1531 pub struct StatFs {
+       libs/rt/src/fs.rs:209 pub struct FsStats {
+  2. ytmetrix `VideoData` and `SearchResult` have 10 fields in common, of 10 and 13
+       apps/web/src/app/tools/channel/[id]/page.tsx:11 interface VideoData {
+       apps/web/src/app/tools/keyword-search/page.tsx:26 interface SearchResult {
+  3. ytmetrix `VideoAnalytics` and `VideoMetricsTabProps` have 7 fields in common, of 9 and 7
+       apps/web/src/app/videos/[id]/page.tsx:19 interface VideoAnalytics {
+       apps/web/src/components/video/video-metrics-tab.tsx:14 interface VideoMetricsTabProps {

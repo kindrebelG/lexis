@@ -1,0 +1,62 @@
+[
+ {
+  "id": 0,
+  "label": "false",
+  "note": "ProductSpecificationAttribute.cs:28 declares its own string property CustomValue, not a use of Nop.Services' CustomValue type."
+ },
+ {
+  "id": 1,
+  "label": "false",
+  "note": "MenuItem.cs:50 declares a string property RouteName, unrelated to the nested class NopRoutingDefaults.RouteName (NopRoutingDefaults.cs:10)."
+ },
+ {
+  "id": 2,
+  "label": "false",
+  "note": "Every exhibit is a Core/Services class's own property (e.g. Address.cs:66 PhoneNumber, Discount.cs:36 DiscountAmount), and Libraries reference no Nop.Plugin namespace."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "Each plugin's RouteProvider registers its own routes (CustomerRoles RouteProvider.cs:11-24), the intended per-plugin IRouteProvider wiring."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "Each NopStartup registers its plugin's own services (GoogleAI NopStartup.cs:19-23), the per-plugin startup hook by design."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "Admin and storefront AddressValidator.cs:11 both encode the address-field rules separately and differ (only the storefront one checks StateProvince)."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "Each EventConsumer (Dynamics365 EventConsumer.cs:9-24) is a tiny subclass of BaseAdminMenuCreatedEventConsumer differing only in the plugin constant."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "The three ApiException classes are NSwag-generated output (OAuthClient.cs:431, marked GeneratedCode)."
+ },
+ {
+  "id": 10,
+  "label": "false",
+  "note": "These validate different plugins' own ConfigurationModel types with their own rules (Zettle ConfigurationValidator.cs:11-30), so they are not one concept despite the shared name."
+ },
+ {
+  "id": 11,
+  "label": "true-idle",
+  "note": "Polls and Forums consumers (AdminMenuCreatedEventConsumer.cs:11) each add their own plugin's menu item, small intended per-plugin wiring."
+ },
+ {
+  "id": 12,
+  "label": "true-idle",
+  "note": "Each SchemaMigration creates its own plugin's table (PayPalCommerce SchemaMigration.cs:16-27), required migration boilerplate."
+ },
+ {
+  "id": 13,
+  "label": "true-idle",
+  "note": "The Avalara TaxCategorySearchModel.cs:9 is a tiny deliberate extension of the admin model adding AvailableTypes."
+ }
+]

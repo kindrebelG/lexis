@@ -1,0 +1,610 @@
+{
+ "n8n-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "packages/@n8n/engine/src/graph"
+   ],
+   "files": [
+    "packages/@n8n/engine/src/graph/validate-executable-graph.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "packages/@n8n/agents/src/runtime",
+    "packages/@n8n/agents/src/utils"
+   ],
+   "files": [
+    "packages/@n8n/agents/src/utils/env-proxy-fetch.ts",
+    "packages/@n8n/agents/src/utils/parse.ts",
+    "packages/@n8n/agents/src/utils/model.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "packages/cli/src/crash-loop/crash-loop-recovery.ts"
+   ],
+   "files": [
+    "packages/cli/src/crash-loop/crash-loop-recovery.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "packages/@n8n/engine/src/server/step-error.types.ts"
+   ],
+   "files": [
+    "packages/@n8n/engine/src/server/step-error.types.ts"
+   ],
+   "source": "packages/@n8n/engine/src/execution/execution.types.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "packages/@n8n/backend-services/src/crypto"
+   ],
+   "files": [
+    "packages/@n8n/backend-services/src/crypto/aes-256-cbc.ts",
+    "packages/@n8n/backend-services/src/crypto/aes-256-gcm.ts",
+    "packages/@n8n/backend-services/src/crypto/cipher.ts",
+    "packages/@n8n/backend-services/src/crypto/encryption-key-proxy.ts",
+    "packages/@n8n/backend-services/src/crypto/index.ts",
+    "packages/@n8n/backend-services/src/crypto/interface.ts"
+   ],
+   "source": "packages/core/src/encryption"
+  }
+ ],
+ "sentry-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "src/sentry/workflow_engine"
+   ],
+   "files": [
+    "src/sentry/workflow_engine/defaults/detectors.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/sentry/feedback",
+    "src/sentry/issues"
+   ],
+   "files": [
+    "src/sentry/issues/ingest.py",
+    "src/sentry/issues/endpoints/group_user_reports.py",
+    "src/sentry/issues/endpoints/organization_issue_metrics.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/sentry/stacktraces/processing.py"
+   ],
+   "files": [
+    "src/sentry/stacktraces/processing.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "src/sentry/ingest/types.py"
+   ],
+   "files": [
+    "src/sentry/ingest/types.py"
+   ],
+   "source": "src/sentry/feedback/lib/types.py"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/sentry/investigations/correlation"
+   ],
+   "files": [
+    "src/sentry/investigations/correlation/__init__.py",
+    "src/sentry/investigations/correlation/call_graph.py",
+    "src/sentry/investigations/correlation/correlator.py",
+    "src/sentry/investigations/correlation/footprint.py",
+    "src/sentry/investigations/correlation/linking.py",
+    "src/sentry/investigations/correlation/shared_dependencies.py"
+   ],
+   "source": "src/sentry/anomaly_detection/correlation"
+  }
+ ],
+ "airflow-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "airflow-core/src/airflow/api_fastapi/core_api/services/ui"
+   ],
+   "files": [
+    "airflow-core/src/airflow/api_fastapi/core_api/services/ui/grid.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "airflow-core/src/airflow/cli/commands",
+    "airflow-core/src/airflow/utils"
+   ],
+   "files": [
+    "airflow-core/src/airflow/utils/db.py",
+    "airflow-core/src/airflow/utils/db_manager.py",
+    "airflow-core/src/airflow/utils/db_cleanup.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "providers/amazon/src/airflow/providers/amazon/aws/executors/utils/exponential_backoff_retry.py"
+   ],
+   "files": [
+    "providers/amazon/src/airflow/providers/amazon/aws/executors/utils/exponential_backoff_retry.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "airflow-core/src/airflow/ui/src/components/FlexibleForm/fieldSchema.ts"
+   ],
+   "files": [
+    "airflow-core/src/airflow/ui/src/components/FlexibleForm/fieldSchema.ts"
+   ],
+   "source": "airflow-core/src/airflow/ui/src/queries/useDagParams.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "airflow-core/src/airflow/ui/src/pages/SlotPools"
+   ],
+   "files": [
+    "airflow-core/src/airflow/ui/src/pages/SlotPools/AddPoolButton.tsx",
+    "airflow-core/src/airflow/ui/src/pages/SlotPools/DeletePoolButton.tsx",
+    "airflow-core/src/airflow/ui/src/pages/SlotPools/EditPoolButton.tsx",
+    "airflow-core/src/airflow/ui/src/pages/SlotPools/PoolBarCard.tsx",
+    "airflow-core/src/airflow/ui/src/pages/SlotPools/PoolForm.tsx",
+    "airflow-core/src/airflow/ui/src/pages/SlotPools/Pools.tsx",
+    "airflow-core/src/airflow/ui/src/pages/SlotPools/getPoolsRefetchInterval.ts",
+    "airflow-core/src/airflow/ui/src/pages/SlotPools/index.tsx"
+   ],
+   "source": "airflow-core/src/airflow/ui/src/pages/Pools"
+  }
+ ],
+ "kafka-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "streams/src/main/java/org/apache/kafka/streams/errors/internals"
+   ],
+   "files": [
+    "streams/src/main/java/org/apache/kafka/streams/errors/internals/DefaultErrorHandlerContext.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "metadata/src/main/java/org/apache/kafka/controller",
+    "metadata/src/main/java/org/apache/kafka/metadata"
+   ],
+   "files": [
+    "metadata/src/main/java/org/apache/kafka/metadata/BrokerHeartbeatReply.java",
+    "metadata/src/main/java/org/apache/kafka/metadata/BrokerRegistration.java",
+    "metadata/src/main/java/org/apache/kafka/metadata/ControllerRegistration.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "connect/transforms/src/main/java/org/apache/kafka/connect/transforms/RegexRouter.java"
+   ],
+   "files": [
+    "connect/transforms/src/main/java/org/apache/kafka/connect/transforms/RegexRouter.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "tools/src/main/java/org/apache/kafka/tools/consumer/group/GroupMemberDetails.java"
+   ],
+   "files": [
+    "tools/src/main/java/org/apache/kafka/tools/consumer/group/GroupMemberDetails.java"
+   ],
+   "source": "clients/src/main/java/org/apache/kafka/clients/admin/MemberDescription.java"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "server/src/main/java/org/apache/kafka/server/allocation"
+   ],
+   "files": [
+    "server/src/main/java/org/apache/kafka/server/allocation/ClusterDescriber.java",
+    "server/src/main/java/org/apache/kafka/server/allocation/DefaultDirProvider.java",
+    "server/src/main/java/org/apache/kafka/server/allocation/PartitionAssignment.java",
+    "server/src/main/java/org/apache/kafka/server/allocation/PlacementSpec.java",
+    "server/src/main/java/org/apache/kafka/server/allocation/ReplicaPlacer.java",
+    "server/src/main/java/org/apache/kafka/server/allocation/StripedReplicaPlacer.java",
+    "server/src/main/java/org/apache/kafka/server/allocation/TopicAssignment.java",
+    "server/src/main/java/org/apache/kafka/server/allocation/UsableBroker.java"
+   ],
+   "source": "metadata/src/main/java/org/apache/kafka/metadata/placement"
+  }
+ ],
+ "nomad-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "ui/app/utils"
+   ],
+   "files": [
+    "ui/app/utils/classes/watcher-socket-adapter.js"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "client",
+    "helper"
+   ],
+   "files": [
+    "helper/goruntime/runtime.go",
+    "helper/subproc/subproc.go",
+    "helper/mount/mount_linux.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "nomad/drainer/drainer.go"
+   ],
+   "files": [
+    "nomad/drainer/drainer.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "drivers/rawexec/exit_state.go"
+   ],
+   "files": [
+    "drivers/rawexec/exit_state.go"
+   ],
+   "source": "drivers/shared/executor/executor.go"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "plugins/registry"
+   ],
+   "files": [
+    "plugins/registry/api_versions.go",
+    "plugins/registry/filter_unix.go",
+    "plugins/registry/filter_windows.go",
+    "plugins/registry/init.go",
+    "plugins/registry/instance.go",
+    "plugins/registry/loader.go",
+    "plugins/registry/util.go"
+   ],
+   "source": "helper/pluginutils/loader"
+  }
+ ],
+ "vector-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "lib/vector-core/src/event"
+   ],
+   "files": [
+    "lib/vector-core/src/event/array.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/sinks",
+    "src/template"
+   ],
+   "files": [
+    "src/template/configurable.rs",
+    "src/template/confinement.rs",
+    "src/template/unconfined.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/transforms/throttle/transform.rs",
+    "src/transforms/throttle/config.rs"
+   ],
+   "files": [
+    "src/transforms/throttle/transform.rs",
+    "src/transforms/throttle/config.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "lib/codecs/src/common/field_keys.rs"
+   ],
+   "files": [
+    "lib/codecs/src/common/field_keys.rs"
+   ],
+   "source": "lib/vector-core/src/config/log_schema.rs"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/sinks/object_storage"
+   ],
+   "files": [
+    "src/sinks/object_storage/config.rs",
+    "src/sinks/object_storage/mod.rs",
+    "src/sinks/object_storage/partitioner.rs",
+    "src/sinks/object_storage/service.rs",
+    "src/sinks/object_storage/sink.rs"
+   ],
+   "source": "src/sinks/s3_common"
+  }
+ ],
+ "umbraco-cms-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "src/Umbraco.Infrastructure/Migrations"
+   ],
+   "files": [
+    "src/Umbraco.Infrastructure/Migrations/MigrationPlanExecutor.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/Umbraco.Cms.Api.Delivery/Querying",
+    "src/Umbraco.Cms.Api.Delivery/Indexing"
+   ],
+   "files": [
+    "src/Umbraco.Cms.Api.Delivery/Indexing/Selectors/AncestorsSelectorIndexer.cs",
+    "src/Umbraco.Cms.Api.Delivery/Indexing/Selectors/ChildrenSelectorIndexer.cs",
+    "src/Umbraco.Cms.Api.Delivery/Indexing/Selectors/DescendantsSelectorIndexer.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/Umbraco.Cms.Api.Delivery/Services/RequestRedirectService.cs"
+   ],
+   "files": [
+    "src/Umbraco.Cms.Api.Delivery/Services/RequestRedirectService.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "src/Umbraco.Infrastructure/Logging/Viewer/LogEventCounts.cs"
+   ],
+   "files": [
+    "src/Umbraco.Infrastructure/Logging/Viewer/LogEventCounts.cs"
+   ],
+   "source": "src/Umbraco.Core/Logging/Viewer/LogLevelCounts.cs"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/Umbraco.Infrastructure/Scheduling"
+   ],
+   "files": [
+    "src/Umbraco.Infrastructure/Scheduling/BackgroundTaskQueue.cs",
+    "src/Umbraco.Infrastructure/Scheduling/CancellationTokenSourceRotation.cs",
+    "src/Umbraco.Infrastructure/Scheduling/NextExecutionStrategy.cs",
+    "src/Umbraco.Infrastructure/Scheduling/QueuedHostedService.cs",
+    "src/Umbraco.Infrastructure/Scheduling/RecurringHostedServiceBase.cs"
+   ],
+   "source": "src/Umbraco.Infrastructure/HostedServices"
+  }
+ ],
+ "trigger.dev-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "packages/cli-v3/src/utilities"
+   ],
+   "files": [
+    "packages/cli-v3/src/utilities/projectAuth.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "apps/webapp/app/mcp/tools",
+    "apps/webapp/app/presenters/v3"
+   ],
+   "files": [
+    "apps/webapp/app/presenters/v3/ApiErrorListPresenter.server.ts",
+    "apps/webapp/app/presenters/v3/ApiRunListPresenter.server.ts",
+    "apps/webapp/app/presenters/v3/SessionListPresenter.server.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "apps/webapp/app/presenters/v3/reports/health/health-data.ts"
+   ],
+   "files": [
+    "apps/webapp/app/presenters/v3/reports/health/health-data.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "packages/cli-v3/src/mcp/envOptions.ts"
+   ],
+   "files": [
+    "packages/cli-v3/src/mcp/envOptions.ts"
+   ],
+   "source": "packages/cli-v3/src/utilities/session.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "apps/webapp/app/v3/requestEvents"
+   ],
+   "files": [
+    "apps/webapp/app/v3/requestEvents/context.ts",
+    "apps/webapp/app/v3/requestEvents/emit.ts",
+    "apps/webapp/app/v3/requestEvents/index.ts",
+    "apps/webapp/app/v3/requestEvents/middleware.ts",
+    "apps/webapp/app/v3/requestEvents/new.ts",
+    "apps/webapp/app/v3/requestEvents/record.ts",
+    "apps/webapp/app/v3/requestEvents/state.ts",
+    "apps/webapp/app/v3/requestEvents/traceparent.ts",
+    "apps/webapp/app/v3/requestEvents/truncate.ts"
+   ],
+   "source": "apps/supervisor/src/wideEvents"
+  }
+ ],
+ "mautic-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "app/bundles/PluginBundle"
+   ],
+   "files": [
+    "app/bundles/PluginBundle/Command/PushLeadActivityCommand.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/bundles/NotificationBundle",
+    "app/bundles/PageBundle"
+   ],
+   "files": [
+    "app/bundles/PageBundle/EventListener/LeadSubscriber.php",
+    "app/bundles/PageBundle/EventListener/BuildJsSubscriber.php",
+    "app/bundles/PageBundle/Controller/PublicController.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "app/bundles/CoreBundle/Shortener/Shortener.php"
+   ],
+   "files": [
+    "app/bundles/CoreBundle/Shortener/Shortener.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "app/bundles/SmsBundle/Broadcast/BroadcastCounter.php"
+   ],
+   "files": [
+    "app/bundles/SmsBundle/Broadcast/BroadcastCounter.php"
+   ],
+   "source": "app/bundles/CampaignBundle/Executioner/Result/Counter.php"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "app/bundles/FormBundle/Helper/OptionParser"
+   ],
+   "files": [
+    "app/bundles/FormBundle/Helper/OptionParser/ArrayListParser.php",
+    "app/bundles/FormBundle/Helper/OptionParser/BarListParser.php",
+    "app/bundles/FormBundle/Helper/OptionParser/Exception/FormatNotSupportedException.php",
+    "app/bundles/FormBundle/Helper/OptionParser/JsonListParser.php",
+    "app/bundles/FormBundle/Helper/OptionParser/ListParserInterface.php",
+    "app/bundles/FormBundle/Helper/OptionParser/ValueListParser.php"
+   ],
+   "source": "app/bundles/CoreBundle/Helper/ListParser"
+  }
+ ],
+ "redmine-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "app/models"
+   ],
+   "files": [
+    "app/models/project.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/controllers",
+    "app/models"
+   ],
+   "files": [
+    "app/models/attachment.rb",
+    "app/models/changeset.rb",
+    "app/models/mail_handler.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "lib/redmine/scm/adapters/git_adapter.rb"
+   ],
+   "files": [
+    "lib/redmine/scm/adapters/git_adapter.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "lib/redmine/helpers/report_column.rb"
+   ],
+   "files": [
+    "lib/redmine/helpers/report_column.rb"
+   ],
+   "source": "app/models/query.rb"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "app/javascript/markup_editor"
+   ],
+   "files": [
+    "app/javascript/markup_editor/common_mark.js",
+    "app/javascript/markup_editor/list_autofill.js",
+    "app/javascript/markup_editor/selection_indent.js",
+    "app/javascript/markup_editor/table_paste.js",
+    "app/javascript/markup_editor/text_edit.js",
+    "app/javascript/markup_editor/textile.js"
+   ],
+   "source": "app/javascript/wiki_formatting"
+  }
+ ]
+}

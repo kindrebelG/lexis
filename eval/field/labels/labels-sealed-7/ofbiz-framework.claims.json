@@ -1,0 +1,463 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "framework/widget/src/main/java/org/apache/ofbiz/widget/model/ and framework/widget/src/main/java/org/apache/ofbiz/widget/renderer/",
+  "says": "use each other: 46 links from framework/widget/src/main/java/org/apache/ofbiz/widget/renderer/ to framework/widget/src/main/java/org/apache/ofbiz/widget/model/, at least 35 back",
+  "exhibits": [
+   {
+    "line": 40,
+    "path": "framework/widget/src/main/java/org/apache/ofbiz/widget/model/FormFactory.java",
+    "text": "uses `VisualTheme` of framework/widget/src/main/java/org/apache/ofbiz/widget/renderer/VisualTheme.java, as do 10 other files of framework/widget/src/main/java/org/apache/ofbiz/widget/model/"
+   },
+   {
+    "line": 47,
+    "path": "framework/widget/src/main/java/org/apache/ofbiz/widget/model/HtmlWidget.java",
+    "text": "uses `ScreenStringRenderer` of framework/widget/src/main/java/org/apache/ofbiz/widget/renderer/ScreenStringRenderer.java, as do 5 other files of framework/widget/src/main/java/org/apache/ofbiz/widget/model/"
+   },
+   {
+    "line": 30,
+    "path": "framework/widget/src/main/java/org/apache/ofbiz/widget/model/FieldInfo.java",
+    "text": "uses `FormStringRenderer` of framework/widget/src/main/java/org/apache/ofbiz/widget/renderer/FormStringRenderer.java, as do 3 other files of framework/widget/src/main/java/org/apache/ofbiz/widget/model/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "framework/security/ and framework/webapp/",
+  "says": "use each other: 17 links from framework/webapp/ to framework/security/, at least 8 back",
+  "exhibits": [
+   {
+    "line": 28,
+    "path": "framework/security/src/main/java/org/apache/ofbiz/security/CsrfDefenseStrategy.java",
+    "text": "uses `RequestHandlerExceptionAllowExternalRequests` of framework/webapp/src/main/java/org/apache/ofbiz/webapp/control/RequestHandlerExceptionAllowExternalRequests.java, as do 2 other files of framework/security/"
+   },
+   {
+    "line": 40,
+    "path": "framework/security/src/main/java/org/apache/ofbiz/security/CsrfUtil.java",
+    "text": "uses `ConfigXMLReader`, `RequestMap` of framework/webapp/src/main/java/org/apache/ofbiz/webapp/control/ConfigXMLReader.java"
+   },
+   {
+    "line": 43,
+    "path": "framework/security/src/main/java/org/apache/ofbiz/security/SecurityUtil.java",
+    "text": "uses `JWTManager` of framework/webapp/src/main/java/org/apache/ofbiz/webapp/control/JWTManager.java"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "framework/entity/src/main/java/org/apache/ofbiz/entity/condition/ and framework/entity/src/main/java/org/apache/ofbiz/entity/model/",
+  "says": "use each other: 24 links from framework/entity/src/main/java/org/apache/ofbiz/entity/condition/ to framework/entity/src/main/java/org/apache/ofbiz/entity/model/, at least 7 back",
+  "exhibits": [
+   {
+    "line": 39,
+    "path": "framework/entity/src/main/java/org/apache/ofbiz/entity/model/ModelViewEntity.java",
+    "text": "uses `EntityComparisonOperator` of framework/entity/src/main/java/org/apache/ofbiz/entity/condition/EntityComparisonOperator.java"
+   },
+   {
+    "line": 40,
+    "path": "framework/entity/src/main/java/org/apache/ofbiz/entity/model/ModelViewEntity.java",
+    "text": "uses `EntityCondition` of framework/entity/src/main/java/org/apache/ofbiz/entity/condition/EntityCondition.java"
+   },
+   {
+    "line": 41,
+    "path": "framework/entity/src/main/java/org/apache/ofbiz/entity/model/ModelViewEntity.java",
+    "text": "uses `EntityConditionValue` of framework/entity/src/main/java/org/apache/ofbiz/entity/condition/EntityConditionValue.java"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 3,
+  "kind": "entangled",
+  "subject": "framework/security/ and framework/service/",
+  "says": "use each other: 6 links from framework/security/ to framework/service/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 43,
+    "path": "framework/service/src/main/java/org/apache/ofbiz/service/DispatchContext.java",
+    "text": "uses `Security` of framework/security/src/main/java/org/apache/ofbiz/security/Security.java, as do 3 other files of framework/service/"
+   },
+   {
+    "line": 47,
+    "path": "framework/service/src/main/java/org/apache/ofbiz/service/ServiceDispatcher.java",
+    "text": "uses `SecurityConfigurationException` of framework/security/src/main/java/org/apache/ofbiz/security/SecurityConfigurationException.java"
+   },
+   {
+    "line": 48,
+    "path": "framework/service/src/main/java/org/apache/ofbiz/service/ServiceDispatcher.java",
+    "text": "uses `SecurityFactory` of framework/security/src/main/java/org/apache/ofbiz/security/SecurityFactory.java"
+   }
+  ],
+  "action": "framework/service/ takes only `Security`, `SecurityConfigurationException`, `SecurityFactory` from framework/security/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 4,
+  "kind": "entangled",
+  "subject": "framework/base/ and framework/start/",
+  "says": "use each other: 11 links from framework/base/ to framework/start/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 30,
+    "path": "framework/start/src/main/java/org/apache/ofbiz/base/start/Start.java",
+    "text": "uses `ContainerLoader` of framework/base/src/main/java/org/apache/ofbiz/base/container/ContainerLoader.java, as does 1 other file of framework/start/"
+   },
+   {
+    "line": 30,
+    "path": "framework/start/src/main/java/org/apache/ofbiz/base/start/AdminClient.java",
+    "text": "uses `OfbizSocketCommand` of framework/base/src/main/java/org/apache/ofbiz/base/container/AdminServerContainer.java"
+   },
+   {
+    "line": 27,
+    "path": "framework/start/src/main/java/org/apache/ofbiz/base/start/StartupControlPanel.java",
+    "text": "uses `ConfigContainer` of framework/base/src/main/java/org/apache/ofbiz/base/container/ConfigContainer.java"
+   }
+  ],
+  "action": "Consider framework/start/src/main/java/org/apache/ofbiz/base/start/Start.java, framework/start/src/main/java/org/apache/ofbiz/base/start/StartupControlPanel.java for framework/base/: 1 link from framework/start/ to framework/base/ would be left. Tried on the links only."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "framework/base/",
+  "says": "is used by framework/service/ (180 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 50,
+    "path": "framework/base/src/main/java/org/apache/ofbiz/base/util/UtilMisc.java",
+    "text": "uses `ModelService` of framework/service/src/main/java/org/apache/ofbiz/service/ModelService.java"
+   },
+   {
+    "line": 32,
+    "path": "framework/base/src/main/java/org/apache/ofbiz/base/util/collections/ResourceBundleMapWrapper.java",
+    "text": "uses `Frequency` of framework/service/src/main/java/org/apache/ofbiz/service/calendar/TemporalExpressions.java"
+   }
+  ],
+  "action": "Hand these to framework/base/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "framework/base/",
+  "says": "is used by framework/widget/ (288 links), but reaches back into it in at least 4 places",
+  "exhibits": [
+   {
+    "line": 24,
+    "path": "framework/base/src/main/groovy/org/apache/ofbiz/base/util/string/uel/MiscUel.groovy",
+    "text": "uses `ScreenRenderer`, `ScreenStack` of framework/widget/src/main/java/org/apache/ofbiz/widget/renderer/ScreenRenderer.java"
+   },
+   {
+    "line": 74,
+    "path": "framework/base/src/main/java/org/apache/ofbiz/base/util/UtilHttp.java",
+    "text": "uses `VisualTheme` of framework/widget/src/main/java/org/apache/ofbiz/widget/renderer/VisualTheme.java"
+   },
+   {
+    "line": 60,
+    "path": "framework/base/src/main/java/org/apache/ofbiz/base/util/string/UelFunctions.java",
+    "text": "uses `ScreenRenderer`, `ScreenStack` of framework/widget/src/main/java/org/apache/ofbiz/widget/renderer/ScreenRenderer.java"
+   },
+   {
+    "line": 49,
+    "path": "framework/base/src/main/java/org/apache/ofbiz/base/util/template/FreeMarkerWorker.java",
+    "text": "uses `ModelWidget` of framework/widget/src/main/java/org/apache/ofbiz/widget/model/ModelWidget.java"
+   }
+  ],
+  "action": "Hand these to framework/base/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "framework/base/",
+  "says": "is used by framework/webapp/ (142 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 71,
+    "path": "framework/base/src/main/java/org/apache/ofbiz/base/util/UtilHttp.java",
+    "text": "uses `ConfigXMLReader`, `ViewMap` of framework/webapp/src/main/java/org/apache/ofbiz/webapp/control/ConfigXMLReader.java"
+   },
+   {
+    "line": 72,
+    "path": "framework/base/src/main/java/org/apache/ofbiz/base/util/UtilHttp.java",
+    "text": "uses `SameSiteFilter` of framework/webapp/src/main/java/org/apache/ofbiz/webapp/control/SameSiteFilter.java"
+   },
+   {
+    "line": 73,
+    "path": "framework/base/src/main/java/org/apache/ofbiz/base/util/UtilHttp.java",
+    "text": "uses `FileUploadProgressListener` of framework/webapp/src/main/java/org/apache/ofbiz/webapp/event/FileUploadProgressListener.java"
+   }
+  ],
+  "action": "Hand these to framework/base/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "framework/base/",
+  "says": "is used by framework/common/ (40 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 50,
+    "path": "framework/base/src/main/java/org/apache/ofbiz/base/util/ScriptUtil.java",
+    "text": "uses `ScriptHelperImpl` of framework/common/src/main/java/org/apache/ofbiz/common/scripting/ScriptHelperImpl.java"
+   }
+  ],
+  "action": "Hand these to framework/base/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "framework/entity/",
+  "says": "is used by framework/entityext/ (24 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 87,
+    "path": "framework/entity/src/main/java/org/apache/ofbiz/entity/GenericDelegator.java",
+    "text": "uses `EntityEcaUtil` of framework/entityext/src/main/java/org/apache/ofbiz/entityext/eca/EntityEcaUtil.java"
+   }
+  ],
+  "action": "Hand these to framework/entity/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 10,
+  "kind": "against-the-grain",
+  "subject": "framework/entity/src/main/java/org/apache/ofbiz/entity/model/",
+  "says": "is used by framework/entity/src/main/java/org/apache/ofbiz/entity/util/ (16 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 47,
+    "path": "framework/entity/src/main/java/org/apache/ofbiz/entity/model/ModelViewEntity.java",
+    "text": "uses `EntityUtil` of framework/entity/src/main/java/org/apache/ofbiz/entity/util/EntityUtil.java"
+   }
+  ],
+  "action": "Hand these to framework/entity/src/main/java/org/apache/ofbiz/entity/model/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 11,
+  "kind": "against-the-grain",
+  "subject": "framework/base/",
+  "says": "is used by framework/entity/ (264 links), but reaches back into it in at least 18 places",
+  "exhibits": [
+   {
+    "line": 21,
+    "path": "framework/base/src/main/java/org/apache/ofbiz/base/config/AbstractConfigElement.java",
+    "text": "uses `GenericEntityConfException` of framework/entity/src/main/java/org/apache/ofbiz/entity/GenericEntityConfException.java"
+   },
+   {
+    "line": 34,
+    "path": "framework/base/src/main/java/org/apache/ofbiz/base/util/HttpRequestFileUpload.java",
+    "text": "uses `Delegator` of framework/entity/src/main/java/org/apache/ofbiz/entity/Delegator.java"
+   },
+   {
+    "line": 29,
+    "path": "framework/base/src/main/java/org/apache/ofbiz/base/util/UtilFormatOut.java",
+    "text": "uses `Delegator` of framework/entity/src/main/java/org/apache/ofbiz/entity/Delegator.java"
+   },
+   {
+    "line": 30,
+    "path": "framework/base/src/main/java/org/apache/ofbiz/base/util/UtilFormatOut.java",
+    "text": "uses `EntityUtilProperties` of framework/entity/src/main/java/org/apache/ofbiz/entity/util/EntityUtilProperties.java"
+   },
+   {
+    "line": 69,
+    "path": "framework/base/src/main/java/org/apache/ofbiz/base/util/UtilHttp.java",
+    "text": "uses `Delegator` of framework/entity/src/main/java/org/apache/ofbiz/entity/Delegator.java"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "13 more"
+   }
+  ],
+  "action": "Hand these to framework/base/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 12,
+  "kind": "against-the-grain",
+  "subject": "framework/webapp/",
+  "says": "is used by framework/widget/ (18 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 97,
+    "path": "framework/webapp/src/main/java/org/apache/ofbiz/webapp/control/LoginWorker.java",
+    "text": "uses `ThemeFactory` of framework/widget/src/main/java/org/apache/ofbiz/widget/model/ThemeFactory.java"
+   },
+   {
+    "line": 80,
+    "path": "framework/webapp/src/main/java/org/apache/ofbiz/webapp/control/RequestHandler.java",
+    "text": "uses `ThemeFactory` of framework/widget/src/main/java/org/apache/ofbiz/widget/model/ThemeFactory.java"
+   }
+  ],
+  "action": "Hand these to framework/webapp/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 13,
+  "kind": "against-the-grain",
+  "subject": "framework/entity/src/main/java/org/apache/ofbiz/entity/condition/",
+  "says": "is used by framework/entity/src/main/java/org/apache/ofbiz/entity/util/ (8 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 32,
+    "path": "framework/entity/src/main/java/org/apache/ofbiz/entity/condition/EntityCondition.java",
+    "text": "uses `EntityUtil` of framework/entity/src/main/java/org/apache/ofbiz/entity/util/EntityUtil.java"
+   }
+  ],
+  "action": "Hand these to framework/entity/src/main/java/org/apache/ofbiz/entity/condition/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 14,
+  "kind": "hub",
+  "subject": "framework/base/src/main/java/org/apache/ofbiz/base/util/",
+  "says": "goes both ways with 7 directories beside it: 86 links in, 38 out",
+  "exhibits": [
+   {
+    "line": 37,
+    "path": "framework/base/src/main/java/org/apache/ofbiz/base/util/Debug.java",
+    "text": "`Debug` is taken by 6 of them"
+   },
+   {
+    "line": 77,
+    "path": "framework/base/src/main/java/org/apache/ofbiz/base/util/UtilValidate.java",
+    "text": "`UtilValidate` is taken by 6 of them"
+   },
+   {
+    "line": 30,
+    "path": "framework/base/src/main/java/org/apache/ofbiz/base/util/GeneralException.java",
+    "text": "`GeneralException` is taken by 4 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "framework/base/src/main/java/org/apache/ofbiz/base/location/ reaches at least `logError` through `debug`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "framework/base/src/main/java/org/apache/ofbiz/base/crypto/ reaches at least `logError`, `logInfo`, `logWarning` through `debug`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "framework/base/src/main/java/org/apache/ofbiz/base/secret/ reaches at least `logError`, `logInfo`, `logWarning` through `debug`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "framework/base/src/main/java/org/apache/ofbiz/base/component/ reaches at least `logError`, `logVerbose`, `logWarning`, `verboseOn` through `debug`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "framework/base/src/main/java/org/apache/ofbiz/base/config/ reaches at least `logError`, `logInfo`, `logVerbose`, `verboseOn` through `debug`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `Debug`, and have framework/base/src/main/java/org/apache/ofbiz/base/util/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 15,
+  "kind": "hub",
+  "subject": "framework/entity/src/main/java/org/apache/ofbiz/entity/jdbc/",
+  "says": "goes both ways with 4 directories beside it: 13 links in, 28 out",
+  "exhibits": [
+   {
+    "line": 65,
+    "path": "framework/entity/src/main/java/org/apache/ofbiz/entity/jdbc/SqlJdbcUtil.java",
+    "text": "`SqlJdbcUtil` is taken by 3 of them"
+   },
+   {
+    "line": 69,
+    "path": "framework/entity/src/main/java/org/apache/ofbiz/entity/jdbc/DatabaseUtil.java",
+    "text": "`DatabaseUtil` is taken by 2 of them"
+   },
+   {
+    "line": 3122,
+    "path": "framework/entity/src/main/java/org/apache/ofbiz/entity/jdbc/DatabaseUtil.java",
+    "text": "`ColumnCheckInfo` is taken by 1 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "framework/entity/src/main/java/org/apache/ofbiz/entity/model/ reaches at least `filterColName` through `sqljdbcutil`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "framework/entity/src/main/java/org/apache/ofbiz/entity/condition/ reaches at least `addValue`, `makeFromClause`, `makeViewWhereClause` through `sqljdbcutil`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "framework/entity/src/main/java/org/apache/ofbiz/entity/datasource/ reaches at least `makeFromClause`, `makeOrderByClause`, `makeViewWhereClause`, `makeWhereClause`, `makeWhereStringFromFields` and 3 more through `sqljdbcutil`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `SqlJdbcUtil`, and have framework/entity/src/main/java/org/apache/ofbiz/entity/jdbc/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 16,
+  "kind": "written-twice",
+  "subject": "ResourceLoader",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 34,
+    "path": "framework/entity/src/main/java/org/apache/ofbiz/entity/config/model/ResourceLoader.java",
+    "text": "`AbstractConfigElement`, `ELEMENT_NAME`, `Element`, `EntityConfig`, `EntityConfigGetter`, `GenericEntityConfException` and 27 more"
+   },
+   {
+    "line": 32,
+    "path": "framework/service/src/main/java/org/apache/ofbiz/service/config/model/ResourceLoader.java",
+    "text": "has also `ServiceConfigException`, `ServiceConfigGetter`, `resourceLoaderElement`, lacks `EntityConfig`, `EntityConfigGetter`, `createConfigFileLineNumberText`, `lineNumberText`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 17,
+  "kind": "written-twice",
+  "subject": "AbstractCache",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 29,
+    "path": "framework/entity/src/main/java/org/apache/ofbiz/entity/cache/AbstractCache.java",
+    "text": "`AbstractCache`, `Delegator`, `DelegatorFactory`, `K`, `UtilCache`, `V` and 17 more"
+   },
+   {
+    "line": 23,
+    "path": "framework/widget/src/main/java/org/apache/ofbiz/widget/cache/AbstractCache.java",
+    "text": "has also `GenericWidgetOutput`, `WidgetContextCacheKey`, `widgetName`, lacks `Delegator`, `DelegatorFactory`, `cacheNamePrefix`, `concat` and 3 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 18,
+  "kind": "many-concerns",
+  "subject": "framework/service/src/main/java/org/apache/ofbiz/service/ServiceDispatcher.java",
+  "says": "1101 lines, used by at least 18 files: speaks of the business and of storage, security, concurrency",
+  "exhibits": [
+   {
+    "line": 84,
+    "path": "framework/service/src/main/java/org/apache/ofbiz/service/ServiceDispatcher.java",
+    "text": "business: `delegator`, `GenericServiceCallback`, `getDelegatorName`, `getOriginalDelegatorName`, `origDelegator` and 20 more"
+   },
+   {
+    "line": 75,
+    "path": "framework/service/src/main/java/org/apache/ofbiz/service/ServiceDispatcher.java",
+    "text": "storage: `LRU_LOG_SIZE`, `cachedDispatcher`, `commit`, `persist`"
+   },
+   {
+    "line": 384,
+    "path": "framework/service/src/main/java/org/apache/ofbiz/service/ServiceDispatcher.java",
+    "text": "security: `userLogin`, `getAuthorization`, `password`, `getLoginObject`, `newUserLogin` and 4 more"
+   },
+   {
+    "line": 276,
+    "path": "framework/service/src/main/java/org/apache/ofbiz/service/ServiceDispatcher.java",
+    "text": "concurrency: `lock`, `getSemaphore`, `LOCK_RETRIES`, `lockRetriesRemaining`, `needsLockRetry` and 6 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ }
+]

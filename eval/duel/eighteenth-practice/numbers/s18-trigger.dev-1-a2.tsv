@@ -1,0 +1,100 @@
+1	reversed	apps/webapp/app/v3/services/aiQueryService.server.ts
+2	reversed	apps/webapp/app/utils/pathBuilder.ts
+3	reversed	internal-packages/run-engine/src/engine/machinePresets.ts
+4	reversed	apps/webapp/app/models/admin.server.ts
+5	reversed	packages/core/vitest.config.ts
+6	reversed	packages/redis-worker/src/fair-queue/connection.ts
+7	reversed	packages/cli-v3/src/utilities/projectAuth.ts
+8	reversed	apps/webapp/app/components/primitives/PageHeader.tsx
+9	reversed	apps/webapp/app/components/primitives/PageHeader.tsx
+10	reversed	apps/docs/lib/gated-action.tsx
+11	reversed	apps/webapp/app/components/primitives/PageHeader.tsx
+12	reversed	apps/webapp/app/utils/mcpClient.ts
+13	reversed	apps/webapp/app/components/primitives/charts/seriesFromRows.ts
+14	reversed	apps/webapp/app/mcp/gate/withMcpToolAuth.server.ts
+15	reversed	packages/cli-v3/src/deploy/trustedDeploy.ts
+16	reversed	packages/cli-v3/src/utilities/session.ts
+17	tangle	apps/webapp/app/hooks/	apps/webapp/app/routes/	apps/webapp/app/hooks/useRunStatusBackstop.ts	apps/webapp/app/hooks/useShowSelfServe.ts
+18	tangle	apps/webapp/app/presenters/	apps/webapp/app/routes/	apps/webapp/app/presenters/v3/CreateBulkActionPresenter.server.ts	apps/webapp/app/presenters/v3/VercelSettingsPresenter.server.ts
+19	tangle	apps/webapp/app/utils/	apps/webapp/app/components/	apps/webapp/app/utils/apiRunStatus.ts	apps/webapp/app/utils/handle.ts	apps/webapp/app/utils/pathBuilder.ts
+20	tangle	apps/webapp/app/components/	apps/webapp/app/routes/	apps/webapp/app/components/BlankStatePanels.tsx	apps/webapp/app/components/SlackConnect.tsx	apps/webapp/app/components/admin/SupportAccessRequestDialog.tsx
+21	tangle	apps/webapp/app/hooks/	apps/webapp/app/components/	apps/webapp/app/hooks/deploymentLogFilter.ts	apps/webapp/app/hooks/useAgentPageContext.ts	apps/webapp/app/hooks/useCopyPublicUrl.ts
+22	tangle	apps/webapp/app/services/	apps/webapp/app/mcp/	apps/webapp/app/services/oauth/consent.server.ts	apps/webapp/app/services/personalAccessToken.server.ts	apps/webapp/app/services/telemetry.server.ts
+23	tangle	packages/	apps/	packages/cli-v3/src/commands/runs/list.ts	packages/cli-v3/src/mcp/tools/agentChat.ts	packages/cli-v3/src/mcp/tools/agents.ts
+24	tangle	apps/webapp/app/services/	apps/webapp/app/presenters/	apps/webapp/app/services/dashboardAgentQueueGrounding.server.ts	apps/webapp/app/services/logsSearch.server.ts	apps/webapp/app/services/projectSettingsPresenter.server.ts
+25	tangle	apps/webapp/app/presenters/	apps/webapp/app/mcp/	apps/webapp/app/presenters/v3/ApiErrorListPresenter.server.ts	apps/webapp/app/presenters/v3/ApiRunListPresenter.server.ts	apps/webapp/app/presenters/v3/SessionListPresenter.server.ts
+26	tangle	apps/webapp/app/utils/	apps/webapp/app/v3/	apps/webapp/app/utils/apiKeyAccess.ts	apps/webapp/app/utils/packets.ts	apps/webapp/app/utils/parentRunAuthorization.server.ts
+27	tangle	apps/webapp/app/v3/	apps/webapp/app/presenters/	apps/webapp/app/v3/environmentVariables/viewAfterCreate.server.ts	apps/webapp/app/v3/machinePresets.server.ts	apps/webapp/app/v3/mollifier/syntheticSpanRun.server.ts
+28	tangle	apps/webapp/app/utils/	apps/webapp/app/services/	apps/webapp/app/utils/billingUsageBreakdown.ts	apps/webapp/app/utils/continueRunErrors.server.ts	apps/webapp/app/utils/email.ts
+29	tangle	packages/cli-v3/src/utilities/	packages/cli-v3/src/dev/	packages/cli-v3/src/utilities/analyze.ts	packages/cli-v3/src/utilities/eventBus.ts
+30	tangle	apps/webapp/app/components/primitives/	apps/webapp/app/components/metrics/	apps/webapp/app/components/primitives/charts/BigNumberCard.tsx	apps/webapp/app/components/primitives/charts/ChartLegendCompound.tsx	apps/webapp/app/components/primitives/charts/ChartRoot.tsx
+31	tangle	apps/webapp/app/services/	apps/webapp/app/runEngine/	apps/webapp/app/services/apiRateLimit.server.ts	apps/webapp/app/services/realtime/sanitizeSessionInput.server.ts	apps/webapp/app/services/realtime/sessionChannelAppend.server.ts
+32	tangle	apps/webapp/app/runEngine/concerns/	apps/webapp/app/runEngine/services/	apps/webapp/app/runEngine/concerns/batchLimits.server.ts	apps/webapp/app/runEngine/concerns/idempotencyKeys.server.ts	apps/webapp/app/runEngine/concerns/triggerContextDepth.server.ts
+33	tangle	apps/webapp/app/utils/	apps/webapp/app/models/	apps/webapp/app/utils/pathBuilder.ts
+34	tangle	apps/webapp/app/components/code/	apps/webapp/app/components/runs/	apps/webapp/app/components/code/QueryResultsChart.tsx
+35	tangle	apps/webapp/app/components/runs/	apps/webapp/app/components/sessions/	apps/webapp/app/components/runs/v3/agent/AgentMessageView.tsx
+36	tangle	apps/webapp/app/v3/	apps/webapp/app/runEngine/	apps/webapp/app/v3/batchTriggerWorker.server.ts
+37	tangle	packages/cli-v3/src/mcp/	packages/cli-v3/src/commands/	packages/cli-v3/src/mcp/auth.ts
+38	tangle	apps/webapp/app/services/	apps/webapp/app/v3/	apps/webapp/app/services/accessPolicy.server.ts
+39	tangle	apps/webapp/app/services/	apps/webapp/app/components/	apps/webapp/app/services/adminPluginPages.server.ts
+40	tangle	packages/core/src/v3/utils/	packages/core/src/v3/schemas/	packages/core/src/v3/utils/ioSerialization.ts
+41	tangle	packages/core/src/v3/schemas/	packages/core/src/v3/types/	packages/core/src/v3/schemas/fetch.ts
+42	tangle	apps/webapp/app/services/	apps/webapp/app/models/	apps/webapp/app/services/accessPolicy.server.ts
+43	tangle	apps/webapp/app/mcp/tools/schemas/	apps/webapp/app/mcp/tools/format/	apps/webapp/app/mcp/tools/schemas/bulkActions.ts
+44	tangle	apps/webapp/app/mcp/confirm/	apps/webapp/app/mcp/gate/	apps/webapp/app/mcp/confirm/confirmation.server.ts
+45	tangle	apps/webapp/app/services/environmentEncryption/	apps/webapp/app/services/secretProxy/	apps/webapp/app/services/environmentEncryption/attemptVariables.server.ts
+46	leak	docs/v3-openapi.yaml
+47	leak	apps/webapp/app/redis.server.ts
+48	leak	internal-packages/redis/src/index.ts
+49	leak	internal-packages/redis/src/startupNodeLookup.ts
+50	leak	apps/webapp/app/components/query/QueryEditor.tsx
+51	leak	apps/webapp/app/routes/_app.orgs.$organizationSlug.projects.$projectParam.env.$envParam.oidc/providers.tsx
+52	leak	apps/webapp/app/routes/admin.api.v1.runs-replication.status.ts
+53	leak	apps/webapp/app/routes/api.v1.query.ts
+54	leak	apps/webapp/app/routes/api.v1.runs.$runId.logs.download.ts
+55	leak	apps/webapp/app/routes/api.v1.runs.$runId.tags.ts
+56	leak	apps/webapp/app/routes/resources.metric.tsx
+57	leak	apps/webapp/app/routes/resources.orgs.$organizationSlug.projects.$projectParam.env.$envParam.alerts.preview-query.ts
+58	leak	apps/webapp/app/routes/storybook.icons/route.tsx
+59	leak	apps/webapp/app/mcp/preAuthRateLimit.server.ts
+60	leak	apps/webapp/app/mcp/runLogDownload.server.ts
+61	leak	apps/webapp/app/utils/columnFormat.ts
+62	leak	apps/webapp/app/utils/dataExport.ts
+63	leak	apps/webapp/app/v3/services/alerts/errorAlertEvaluator.server.ts
+64	leak	apps/webapp/app/components/dashboard-agent/AgentChart.tsx
+65	leak	apps/webapp/app/components/dashboard-agent/agent-block-tools.tsx
+66	leak	apps/webapp/app/mcp/confirm/confirmation.server.ts
+67	leak	apps/webapp/app/utils/continueRunErrors.server.ts
+68	leak	apps/webapp/app/utils/prismaErrors.ts
+69	leak	apps/webapp/app/components/alerts/hasLegacyAlerts.server.ts
+70	leak	apps/docs/lib/twoslash.ts
+71	leak	apps/webapp/app/presenters/NewOrganizationPresenter.server.ts
+72	leak	apps/webapp/app/presenters/OrganizationsPresenter.server.ts
+73	leak	apps/webapp/app/presenters/SelectBestEnvironmentPresenter.server.ts
+74	leak	apps/webapp/app/runEngine/validators/validateProductionEntitlement.server.ts
+75	leak	internal-packages/tsql/src/query/context.ts
+76	leak	packages/cli-v3/src/buildCommand/indexBundleLocally.ts
+77	many-concerns	apps/webapp/app/env.server.ts
+78	copied-directory	apps/supervisor/src/wideEvents	apps/webapp/app/v3/requestEvents
+79	copied-directory	internal-packages/observability-map/src/checks	internal-packages/observability-map/src/rules
+80	copied-type	internal-packages/run-store/src/activeRunStore/readsById.ts	internal-packages/run-store/src/activeRunStore/readsByEntry.ts	internal-packages/run-store/src/runOpsStore.ts
+81	copied-type	apps/webapp/app/components/runs/v3/RunFilters.tsx	apps/webapp/app/components/sessions/v1/SessionFilters.tsx	apps/webapp/app/routes/storybook.filter/route.tsx
+82	copied-type	packages/core/src/v3/inputStreams/manager.ts	packages/core/src/v3/sessionStreams/manager.ts
+83	copied-type	apps/webapp/app/mcp/tools/format/alerts.ts	packages/cli-v3/src/mcp/tools/alerts.ts
+84	copied-type	apps/webapp/app/runEngine/services/batchTrigger.server.ts	apps/webapp/app/v3/services/batchTriggerV3.server.ts
+85	unrelated	apps/docs/components/dashboard-figures/chrome.tsx	apps/docs/components/dashboard-figures/chrome.tsx	apps/docs/components/dashboard-figures/chrome.tsx	apps/docs/components/dashboard-figures/chrome.tsx
+86	unrelated	apps/webapp/app/components/primitives/detail/DetailSections.tsx	apps/webapp/app/components/primitives/detail/DetailSections.tsx	apps/webapp/app/components/primitives/detail/DetailSections.tsx
+87	unrelated	internal-packages/dashboard-agent/src/dashboard-agent.ts	internal-packages/dashboard-agent/src/dashboard-agent.ts	internal-packages/dashboard-agent/src/dashboard-agent.ts	internal-packages/dashboard-agent/src/dashboard-agent.ts
+88	unrelated	apps/webapp/app/utils/apiKeyAccess.ts	apps/webapp/app/utils/apiKeyAccess.ts
+89	copied-type	internal-packages/billing/src/fallback.ts	packages/plugins/src/billing.ts
+90	copied-type	internal-packages/sso/src/fallback.ts	packages/plugins/src/sso.ts
+91	copied-type	apps/webapp/app/services/auditLogs/auditLogHost.server.ts	packages/plugins/src/auditLog.ts
+92	copied-type	apps/webapp/app/services/routeBuilders/apiBuilder.server.ts	apps/webapp/app/v3/services/worker/workerActionTokenGate.server.ts
+93	copied-type	apps/webapp/app/utils/apiKeyUsage.ts	packages/plugins/src/rbac.ts
+94	copied-type	apps/webapp/app/components/webhookConsole/WebhookComposer.tsx	apps/webapp/app/presenters/v3/webhookComposerEndpoints.server.ts
+95	copied-type	apps/webapp/app/services/freeCardStep.server.ts	apps/webapp/app/v3/cardVerificationGate.server.ts
+96	copied-type	apps/webapp/app/services/dashboardAgent.server.ts	internal-packages/dashboard-agent/src/repo-tools.ts
+97	copied-type	apps/webapp/app/components/primitives/charts/MetricChart.tsx	apps/webapp/app/components/queues/QueueMetricCards.tsx
+98	copied-type	apps/webapp/app/v3/utils/enrichCreatableEvents.server.ts	internal-packages/llm-model-catalog/src/types.ts
+99	copied-type	apps/supervisor/src/services/restoreWatcher.ts	apps/supervisor/src/workloadManager/runCrd.ts
+100	copied-type	apps/webapp/app/runEngine/types.ts	apps/webapp/app/v3/services/triggerTask.server.ts

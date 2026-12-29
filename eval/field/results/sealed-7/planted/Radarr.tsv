@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+Radarr	reversed	0	found	src/NzbDrone.Core/Validation | src/NzbDrone.Core/Validation/NzbDroneValidationResult.cs :: src/NzbDrone.Core/Validation/NzbDroneValidationResult.cs
+Radarr	reversed	1	found	src/NzbDrone.Core/ThingiProvider | src/NzbDrone.Core/ThingiProvider/IProviderConfig.cs :: src/NzbDrone.Core/ThingiProvider/IProviderConfig.cs
+Radarr	reversed	2	missed	src/NzbDrone.Core/ThingiProvider | src/NzbDrone.Core/ThingiProvider/Events/ProviderStatusChangedEvent.cs :: src/NzbDrone.Core/ThingiProvider/Events/ProviderStatusChangedEvent.cs
+Radarr	reversed	3	missed	src/NzbDrone.Core/MetadataSource | src/NzbDrone.Core/MetadataSource/ISearchForNewMovie.cs :: src/NzbDrone.Core/MetadataSource/ISearchForNewMovie.cs
+Radarr	reversed	4	found	src/NzbDrone.Common | src/NzbDrone.Common/Disk/IDiskProvider.cs :: src/NzbDrone.Common/Disk/IDiskProvider.cs
+Radarr	reversed	5	found	src/NzbDrone.Core/Languages | src/NzbDrone.Core/Languages/RealLanguageFieldConverter.cs :: src/NzbDrone.Core/Languages/RealLanguageFieldConverter.cs
+Radarr	tangle	0	found	src/NzbDrone.Core/ImportLists | src/NzbDrone.Core/Annotations :: src/NzbDrone.Core/Annotations/FieldDefinitionAttribute.cs
+Radarr	tangle	1	found	src/NzbDrone.Core/Notifications | src/NzbDrone.Core/Annotations :: src/NzbDrone.Core/Annotations/FieldDefinitionAttribute.cs
+Radarr	tangle	2	missed	src/NzbDrone.Core/Notifications | src/NzbDrone.Core/Qualities :: src/NzbDrone.Core/Qualities/QualityModel.cs, src/NzbDrone.Core/Qualities/QualitySource.cs
+Radarr	tangle	3	found	src/NzbDrone.Mono | src/NzbDrone.Common :: src/NzbDrone.Common/Disk/DriveInfoMount.cs, src/NzbDrone.Common/Disk/IDiskProvider.cs, src/NzbDrone.Common/Disk/MountOptions.cs, src/NzbDrone.Common/Disk/PathValidationType.cs, src/NzbDrone.Common/EnvironmentInfo/IOsVersionAdapter.cs
+Radarr	tangle	4	found	src/NzbDrone.Core/HealthCheck | src/NzbDrone.Core/Localization :: src/NzbDrone.Core/Localization/LocalizationService.cs
+Radarr	tangle	5	found	src/NzbDrone.Core/Housekeeping | src/NzbDrone.Core/Datastore :: src/NzbDrone.Core/Datastore/BasicRepository.cs, src/NzbDrone.Core/Datastore/Database.cs, src/NzbDrone.Core/Datastore/MainDatabase.cs
+Radarr	leak	0	missed	src/NzbDrone.Core/Indexers/TorrentRss/TorrentRssIndexerParserSettings.cs :: src/NzbDrone.Core/Indexers/TorrentRss/TorrentRssIndexerParserSettings.cs
+Radarr	leak	1	found	src/NzbDrone.Core/Notifications/Pushcut/PushcutException.cs :: src/NzbDrone.Core/Notifications/Pushcut/PushcutException.cs
+Radarr	leak	2	missed	frontend/src/Helpers/Hooks/useModalOpenState.ts :: frontend/src/Helpers/Hooks/useModalOpenState.ts
+Radarr	leak	3	found	src/NzbDrone.Core/Notifications/Discord/Payloads/Embed.cs :: src/NzbDrone.Core/Notifications/Discord/Payloads/Embed.cs
+Radarr	leak	4	found	frontend/src/Movie/Index/Table/hasGrowableColumns.ts :: frontend/src/Movie/Index/Table/hasGrowableColumns.ts
+Radarr	leak	5	missed	src/NzbDrone.Common/Disk/FileSystemModel.cs :: src/NzbDrone.Common/Disk/FileSystemModel.cs
+Radarr	copied-type	0	found	RatingValues :: frontend/src/InteractiveImport/Movie/Movie.ts
+Radarr	copied-type	1	found	CommandResource :: src/Radarr.Api.V3/ManualImport/CommandResource.cs
+Radarr	copied-type	2	found	JsonRpcRequestBuilder :: src/NzbDrone.Core/MetadataSource/SkyHook/JsonRpcRequestBuilder.cs
+Radarr	copied-type	3	found	CalendarFeedController :: src/Radarr.Api.V3/ExtraFiles/CalendarFeedController.cs
+Radarr	copied-type	4	found	IIgnoredDownloadService :: src/NzbDrone.Core/Notifications/SendGrid/IgnoredDownloadService.cs
+Radarr	copied-type	5	found	DiskSpaceController :: src/NzbDrone.Core/AutoTagging/Specifications/DiskSpaceController.cs
+Radarr	copied-directory	0	found	src/NzbDrone.Core/MediaFiles/MovieImport/Aggregation/Aggregators/Augmenters/Language_v2 :: src/NzbDrone.Core/MediaFiles/MovieImport/Aggregation/Aggregators/Augmenters/Language_v2/AugmentLanguageFromDownloadClientItem.cs, src/NzbDrone.Core/MediaFiles/MovieImport/Aggregation/Aggregators/Augmenters/Language_v2/AugmentLanguageFromFileName.cs, src/NzbDrone.Core/MediaFiles/MovieImport/Aggregation/Aggreg
+Radarr	copied-directory	1	found	src/NzbDrone.Core/Indexers/HDBits_v2 :: src/NzbDrone.Core/Indexers/HDBits_v2/HDBits.cs, src/NzbDrone.Core/Indexers/HDBits_v2/HDBitsApi.cs, src/NzbDrone.Core/Indexers/HDBits_v2/HDBitsInfo.cs, src/NzbDrone.Core/Indexers/HDBits_v2/HDBitsParser.cs, src/NzbDrone.Core/Indexers/HDBits_v2/HDBitsRequestGenerator.cs, src/NzbDrone.Core/Indexers/HDBits_v2/HDBitsSettings.cs
+Radarr	copied-directory	2	found	src/Radarr.Http/Validation_v2 :: src/Radarr.Http/Validation_v2/CertificateValidator.cs, src/Radarr.Http/Validation_v2/DuplicateEndpointDetector.cs, src/Radarr.Http/Validation_v2/EmptyCollectionValidator.cs, src/Radarr.Http/Validation_v2/ISslCertificateResource.cs, src/Radarr.Http/Validation_v2/RssSyncIntervalValidator.cs, src/Radarr.Http/Validation_v2/RuleBuilderExtensions.cs
+Radarr	copied-directory	3	found	src/NzbDrone.Core/Download/Clients/QBittorrent_v2 :: src/NzbDrone.Core/Download/Clients/QBittorrent_v2/QBittorrent.cs, src/NzbDrone.Core/Download/Clients/QBittorrent_v2/QBittorrentContentLayout.cs, src/NzbDrone.Core/Download/Clients/QBittorrent_v2/QBittorrentLabel.cs, src/NzbDrone.Core/Download/Clients/QBittorrent_v2/QBittorrentPreferences.cs, src/NzbDrone.Core/Download/Clients/QBittorrent_v2/QBit
+Radarr	copied-directory	4	found	src/NzbDrone.Core/DecisionEngine/Specifications/RssSync_v2 :: src/NzbDrone.Core/DecisionEngine/Specifications/RssSync_v2/AvailabilitySpecification.cs, src/NzbDrone.Core/DecisionEngine/Specifications/RssSync_v2/DelaySpecification.cs, src/NzbDrone.Core/DecisionEngine/Specifications/RssSync_v2/DeletedMovieFileSpecification.cs, src/NzbDrone.Core/DecisionEngine/Specifications/RssSync_v2/HistorySpecific
+Radarr	copied-directory	5	found	src/Radarr.Api.V3/Queue_v2 :: src/Radarr.Api.V3/Queue_v2/QueueActionController.cs, src/Radarr.Api.V3/Queue_v2/QueueBulkResource.cs, src/Radarr.Api.V3/Queue_v2/QueueController.cs, src/Radarr.Api.V3/Queue_v2/QueueDetailsController.cs, src/Radarr.Api.V3/Queue_v2/QueueResource.cs, src/Radarr.Api.V3/Queue_v2/QueueStatusController.cs, src/Radarr.Api.V3/Queue_v2/QueueStatusResource.cs
+Radarr	harmless	0	same	

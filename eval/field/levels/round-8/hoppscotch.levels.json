@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 98 indexes and searches request history, about half history behaviour and half search and UI plumbing."
+ },
+ {
+  "id": 1,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 20 logs service container events and exposes services on window."
+ },
+ {
+  "id": 2,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 43 lists help, docs and social link actions in the command palette, mostly generic app shell."
+ },
+ {
+  "id": 3,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 158 is generic locale loading and switching."
+ },
+ {
+  "id": 4,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 31 exposes environment, cookie and request accessors to sandboxed user scripts, half sandbox plumbing."
+ },
+ {
+  "id": 5,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 35 is Tauri plugin initialisation."
+ },
+ {
+  "id": 6,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 138 dispatches team workspace actions amid search-palette plumbing."
+ },
+ {
+  "id": 7,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 9 sets up logging and starts the desktop app."
+ },
+ {
+  "id": 8,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 41 downloads, verifies and caches bundles, with only the instance-server notion from the product."
+ },
+ {
+  "id": 9,
+  "level": 4,
+  "mixes": false,
+  "why": "Line 161 resolves collections and requests by name or path with rules about ambiguity."
+ },
+ {
+  "id": 10,
+  "level": 2,
+  "mixes": true,
+  "why": "Line 199 combines environment-placeholder rules with parsing of HTTP headers, curl flags and GraphQL text to redact secrets."
+ },
+ {
+  "id": 11,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 5 classifies request content types, which are core concepts for an API client."
+ },
+ {
+  "id": 12,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 43 migrates GraphQL request auth to the new OAuth2 parameters, with a little schema versioning."
+ },
+ {
+  "id": 13,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 35 bootstraps the admin Vue app and GraphQL client with auth refresh."
+ },
+ {
+  "id": 14,
+  "level": 2,
+  "mixes": true,
+  "why": "Line 113 executes API requests through axios and builds the response with timing, size and error kinds."
+ },
+ {
+  "id": 15,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 46 assembles platform implementations of io, relay, store and log."
+ },
+ {
+  "id": 16,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 359 creates mock servers and writes their URL into personal or team environments."
+ },
+ {
+  "id": 17,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 82 extracts URL query parameters and adds them to the current request."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "mixes": true,
+  "why": "Line 87 looks up a predefined variable and builds its tooltip DOM in the same function, mostly editor rendering."
+ },
+ {
+  "id": 19,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 7 declares user collection arguments, half collection concepts and half GraphQL and validation decorators."
+ }
+]

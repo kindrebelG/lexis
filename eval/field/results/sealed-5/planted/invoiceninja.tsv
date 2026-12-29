@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+invoiceninja	reversed	0	found	app/Utils | app/Utils/Traits/Notifications/UserNotifies.php :: app/Utils/Traits/Notifications/UserNotifies.php
+invoiceninja	reversed	1	found	app/Http/ViewComposers | app/Http/ViewComposers/PortalComposer.php :: app/Http/ViewComposers/PortalComposer.php
+invoiceninja	reversed	2	found	app/Models | app/Models/CompanyGateway.php :: app/Models/CompanyGateway.php
+invoiceninja	reversed	3	missed	app/Repositories | app/Repositories/SubscriptionRepository.php :: app/Repositories/SubscriptionRepository.php
+invoiceninja	reversed	4	found	app/Utils | app/Utils/Traits/Invoice/Broadcasting/DefaultResourceBroadcast.php :: app/Utils/Traits/Invoice/Broadcasting/DefaultResourceBroadcast.php
+invoiceninja	reversed	5	found	app/Models | app/Models/ClientContact.php :: app/Models/ClientContact.php
+invoiceninja	tangle	0	found	app/Http | app/Export :: app/Export/CSV/ActivityExport.php, app/Export/CSV/ClientExport.php, app/Export/CSV/ContactExport.php, app/Export/CSV/CreditExport.php, app/Export/CSV/DocumentExport.php, app/Export/CSV/ExpenseExport.php
+invoiceninja	tangle	1	found	app/Http | app/Factory :: app/Factory/ClientGatewayTokenFactory.php, app/Factory/CloneCreditFactory.php, app/Factory/CloneInvoiceToPurchaseOrderFactory.php, app/Factory/CloneInvoiceToQuoteFactory.php, app/Factory/CloneQuoteFactory.php
+invoiceninja	tangle	2	found	app/Listeners | app/Utils :: app/Utils/Traits/MakesHash.php, app/Utils/Traits/Notifications/UserNotifies.php
+invoiceninja	tangle	3	found	app/Listeners | app/Mail :: app/Mail/Admin/EntityCreatedObject.php, app/Mail/Admin/EntityFailedSendObject.php, app/Mail/Admin/EntityPaidObject.php, app/Mail/Admin/EntitySentObject.php, app/Mail/Admin/EntityViewedObject.php, app/Mail/Admin/PurchaseOrderAcceptedObject.php
+invoiceninja	tangle	4	found	app/Listeners | app/Mail :: app/Mail/Admin/EntityCreatedObject.php, app/Mail/Admin/EntityFailedSendObject.php, app/Mail/Admin/EntityPaidObject.php, app/Mail/Admin/EntitySentObject.php, app/Mail/Admin/EntityViewedObject.php, app/Mail/Admin/PurchaseOrderAcceptedObject.php
+invoiceninja	tangle	5	found	app/Services | app/Enum :: app/Enum/SyncDirection.php, app/Enum/InvoiceQbStatus.php
+invoiceninja	leak	0	found	app/DataMapper/FranceEReporting/ReportDataValidator.php :: app/DataMapper/FranceEReporting/ReportDataValidator.php
+invoiceninja	leak	1	found	app/Notifications/Ninja/GmailCredentialNotification.php :: app/Notifications/Ninja/GmailCredentialNotification.php
+invoiceninja	leak	2	missed	app/Http/Requests/BankTransactionRule/CreateBankTransactionRuleRequest.php :: app/Http/Requests/BankTransactionRule/CreateBankTransactionRuleRequest.php
+invoiceninja	leak	3	found	app/Http/Requests/Credit/DestroyCreditRequest.php :: app/Http/Requests/Credit/DestroyCreditRequest.php
+invoiceninja	leak	4	missed	app/Jobs/EDocument/SubmitFranceEReport.php :: app/Jobs/EDocument/SubmitFranceEReport.php
+invoiceninja	leak	5	found	app/Http/Requests/Expense/EditExpenseRequest.php :: app/Http/Requests/Expense/EditExpenseRequest.php
+invoiceninja	copied-type	0	found	VendorSyncCast :: app/Http/Controllers/Traits/VendorSyncCast.php
+invoiceninja	copied-type	1	found	SendTestEmails :: app/Jobs/Ninja/SendTestEmails.php
+invoiceninja	copied-type	2	found	CompanyLedgerTransformer :: lang/fr_CA/emails/CompanyLedgerTransformer.php
+invoiceninja	copied-type	3	found	SendRemindersCron :: lang/ca/SendRemindersCron.php
+invoiceninja	copied-type	4	found	CreatedExpenseActivity :: app/Console/Commands/Elastic/CreatedExpenseActivity.php
+invoiceninja	copied-type	5	found	ChargeRefunded :: app/Jobs/Ninja/ChargeRefunded.php
+invoiceninja	copied-directory	0	found	app/Events/PurchaseOrder_v2 :: app/Events/PurchaseOrder_v2/PurchaseOrderWasAccepted.php, app/Events/PurchaseOrder_v2/PurchaseOrderWasArchived.php, app/Events/PurchaseOrder_v2/PurchaseOrderWasCreated.php, app/Events/PurchaseOrder_v2/PurchaseOrderWasDeleted.php, app/Events/PurchaseOrder_v2/PurchaseOrderWasEmailed.php, app/Events/PurchaseOrder_v2/PurchaseOrderWasRestored.php, app/Events/PurchaseOrder
+invoiceninja	copied-directory	1	found	app/Services/Quickbooks_v2 :: app/Services/Quickbooks_v2/QuickbooksBatchCollector.php, app/Services/Quickbooks_v2/QuickbooksDisplayName.php, app/Services/Quickbooks_v2/QuickbooksFault.php, app/Services/Quickbooks_v2/QuickbooksFaultParser.php, app/Services/Quickbooks_v2/QuickbooksRateLimiter.php, app/Services/Quickbooks_v2/QuickbooksService.php, app/Services/Quickbooks_v2/SdkWrapper.php, app/Servic
+invoiceninja	copied-directory	2	found	app/Jobs/Invoice_v2 :: app/Jobs/Invoice_v2/BulkInvoiceJob.php, app/Jobs/Invoice_v2/CreateUbl.php, app/Jobs/Invoice_v2/InjectSignature.php, app/Jobs/Invoice_v2/InvoiceCheckLateWebhook.php, app/Jobs/Invoice_v2/InvoiceCheckOverdue.php, app/Jobs/Invoice_v2/InvoiceWorkflowSettings.php, app/Jobs/Invoice_v2/PrintEntityBatch.php, app/Jobs/Invoice_v2/UpdateReminders.php
+invoiceninja	copied-directory	3	found	app/Events/Product_v2 :: app/Events/Product_v2/ProductWasArchived.php, app/Events/Product_v2/ProductWasCreated.php, app/Events/Product_v2/ProductWasDeleted.php, app/Events/Product_v2/ProductWasRestored.php, app/Events/Product_v2/ProductWasUpdated.php
+invoiceninja	copied-directory	4	found	database/factories_v2 :: database/factories_v2/AccountFactory.php, database/factories_v2/BankIntegrationFactory.php, database/factories_v2/BankTransactionFactory.php, database/factories_v2/BankTransactionRuleFactory.php, database/factories_v2/ClientContactFactory.php, database/factories_v2/ClientFactory.php, database/factories_v2/CompanyFactory.php, database/factories_v2/CreditFactory.php, databas
+invoiceninja	copied-directory	5	found	app/Events/Document_v2 :: app/Events/Document_v2/DocumentWasArchived.php, app/Events/Document_v2/DocumentWasCreated.php, app/Events/Document_v2/DocumentWasDeleted.php, app/Events/Document_v2/DocumentWasRestored.php, app/Events/Document_v2/DocumentWasUpdated.php
+invoiceninja	harmless	0	same	

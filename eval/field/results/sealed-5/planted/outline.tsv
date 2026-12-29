@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+outline	reversed	0	found	shared/editor/styles | shared/editor/styles/EditorStyleHelper.ts :: shared/editor/styles/EditorStyleHelper.ts
+outline	reversed	1	missed	shared/types | shared/types/prosemirror.ts :: shared/types/prosemirror.ts
+outline	reversed	2	found	server/models | server/models/helpers/NotificationSettingsHelper.ts :: server/models/helpers/NotificationSettingsHelper.ts
+outline	reversed	3	found	app/components/Avatar | app/components/Avatar/Avatar.tsx :: app/components/Avatar/Avatar.tsx
+outline	reversed	4	found	app/hooks | app/hooks/useMenuAction.ts :: app/hooks/useMenuAction.ts
+outline	reversed	5	found	app | app/hooks/useQuery.ts :: app/hooks/useQuery.ts
+outline	tangle	0	missed	app/editor/extensions | app/editor/components :: app/editor/components/CodeBlockHoverToolbar.tsx, app/editor/components/FindAndReplace.tsx, app/editor/components/MentionHoverMenu.tsx, app/editor/components/PasteMenu.tsx, app/editor/components/SelectionToolbar.tsx, app/editor/components/TableFilterMenu.tsx
+outline	tangle	1	missed	app/editor/extensions | app/editor/components :: app/editor/components/CodeBlockHoverToolbar.tsx, app/editor/components/FindAndReplace.tsx, app/editor/components/MentionHoverMenu.tsx, app/editor/components/PasteMenu.tsx, app/editor/components/SelectionToolbar.tsx, app/editor/components/TableFilterMenu.tsx
+outline	tangle	2	found	server/mcp | server/models :: server/models/SearchQuery.ts, server/models/helpers/AttachmentHelper.ts, server/models/helpers/DocumentHelper.tsx, server/models/helpers/Filters.ts
+outline	tangle	3	found	server/emails | server/models :: server/models/helpers/DocumentHelper.tsx, server/models/helpers/NotificationHelper.ts, server/models/helpers/NotificationSettingsHelper.ts, server/models/helpers/ProsemirrorHelper.tsx, server/models/helpers/ShareSubscriptionHelper.ts, server/models/helpers/SubscriptionHelper.ts
+outline	tangle	4	missed	app/editor/extensions | app/editor/components :: app/editor/components/CodeBlockHoverToolbar.tsx, app/editor/components/FindAndReplace.tsx, app/editor/components/MentionHoverMenu.tsx, app/editor/components/PasteMenu.tsx, app/editor/components/SelectionToolbar.tsx, app/editor/components/TableFilterMenu.tsx
+outline	tangle	5	missed	app/editor/extensions | app/editor/components :: app/editor/components/CodeBlockHoverToolbar.tsx, app/editor/components/FindAndReplace.tsx, app/editor/components/MentionHoverMenu.tsx, app/editor/components/PasteMenu.tsx, app/editor/components/SelectionToolbar.tsx, app/editor/components/TableFilterMenu.tsx
+outline	leak	0	missed	shared/editor/extensions/MaxLength.ts :: shared/editor/extensions/MaxLength.ts
+outline	leak	1	found	app/scenes/Settings/components/ImageUpload.tsx :: app/scenes/Settings/components/ImageUpload.tsx
+outline	leak	2	found	app/components/Sidebar/components/CollectionRow.tsx :: app/components/Sidebar/components/CollectionRow.tsx
+outline	leak	3	found	shared/styles/breakpoint.ts :: shared/styles/breakpoint.ts
+outline	leak	4	found	shared/editor/plugins/TableColumnResizePlugin.ts :: shared/editor/plugins/TableColumnResizePlugin.ts
+outline	leak	5	missed	shared/editor/commands/collapseSelection.ts :: shared/editor/commands/collapseSelection.ts
+outline	copied-type	0	found	SearchOptions :: plugins/notion/client/BaseSearchProvider.ts
+outline	copied-type	1	missed	KeyCombination :: server/collaboration/KeyboardShortcut.tsx
+outline	copied-type	2	found	LightboxImage :: app/scenes/Lightbox.ts
+outline	copied-type	3	missed	SubscriptionsInfoReq :: app/scenes/Developer/components/schema.ts
+outline	copied-type	4	found	MessageQueueLimitExtension :: app/scenes/Developer/MessageQueueLimitExtension.ts
+outline	copied-type	5	found	ImportScratch :: app/models/base/schema.ts
+outline	copied-directory	0	found	server/middlewares_v2 :: server/middlewares_v2/apexAuthRedirect.ts, server/middlewares_v2/apexRedirect.ts, server/middlewares_v2/appHeaders.ts, server/middlewares_v2/authentication.ts, server/middlewares_v2/cleanupMultipartFiles.ts, server/middlewares_v2/coaleseBody.ts, server/middlewares_v2/csp.ts, server/middlewares_v2/csrf.ts, server/middlewares_v2/feature.ts, server/middlewares_v2/multipart.ts
+outline	copied-directory	1	found	shared/editor/components_v2 :: shared/editor/components_v2/Caption.tsx, shared/editor/components_v2/ColorHoverCard.tsx, shared/editor/components_v2/ColorPreview.tsx, shared/editor/components_v2/ColorSwatch.tsx, shared/editor/components_v2/DateMentionPicker.tsx, shared/editor/components_v2/DiagramPlaceholder.tsx, shared/editor/components_v2/DisabledEmbed.tsx, shared/editor/components_v2/Embed.tsx, 
+outline	copied-directory	2	found	app/components/Menu_v2 :: app/components/Menu_v2/ContextMenu.tsx, app/components/Menu_v2/DropdownMenu.tsx, app/components/Menu_v2/MenuFilter.tsx, app/components/Menu_v2/OverflowMenuButton.tsx, app/components/Menu_v2/transformer.tsx
+outline	copied-directory	3	found	app/menus_v2 :: app/menus_v2/AccountMenu.tsx, app/menus_v2/ApiKeyMenu.tsx, app/menus_v2/AuthenticationProviderMenu.tsx, app/menus_v2/BreadcrumbMenu.tsx, app/menus_v2/CollectionMenu.tsx, app/menus_v2/CommentContextMenu.tsx, app/menus_v2/CommentMenu.tsx, app/menus_v2/DocumentContextMenu.tsx, app/menus_v2/DocumentMenu.tsx, app/menus_v2/EmojisMenu.tsx, app/menus_v2/FileOperationMenu.tsx, app/menus_v2/
+outline	copied-directory	4	found	server/mcp/tools_v2 :: server/mcp/tools_v2/attachments.ts, server/mcp/tools_v2/collections.ts, server/mcp/tools_v2/comments.ts, server/mcp/tools_v2/documents.ts, server/mcp/tools_v2/fetch.ts, server/mcp/tools_v2/notifications.ts, server/mcp/tools_v2/revisions.ts, server/mcp/tools_v2/templates.ts, server/mcp/tools_v2/users.ts
+outline	copied-directory	5	found	app/editor/extensions_v2 :: app/editor/extensions_v2/BlockMenu.tsx, app/editor/extensions_v2/ClipboardTextSerializer.ts, app/editor/extensions_v2/CommentGutter.tsx, app/editor/extensions_v2/DocumentMenu.tsx, app/editor/extensions_v2/DragHandle.ts, app/editor/extensions_v2/EmojiMenu.tsx, app/editor/extensions_v2/FindAndReplace.tsx, app/editor/extensions_v2/HoverPreviews.tsx, app/editor/extensions_v
+outline	harmless	0	same	

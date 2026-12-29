@@ -1,0 +1,377 @@
+{
+ "repo": "polar",
+ "summary": "Polar is a merchant-of-record billing platform: a Python/FastAPI backend (server/polar) with a Next.js/Expo frontend (clients/) and generated SDKs (sdk/). The documented shape is one directory per module with endpoints -> service -> repository, ORM models held globally in polar/models, and helpers in polar/kit. Routers are composed in api.py and tasks in tasks.py; backoffice is a server-rendered admin UI on top of the domain modules. kit is clean, but models import pure value types from many feature modules, so models and features are not strictly layered. The checkout/order/subscription trio is the core and carries the largest files and most of the direct Stripe calls. The repository pattern is documented as mandatory but is bypassed notably in backoffice.",
+ "layers": [
+  [
+   "server/polar/backoffice/",
+   "server/polar/customer_portal/"
+  ],
+  [
+   "server/polar/checkout/",
+   "server/polar/subscription/",
+   "server/polar/order/",
+   "server/polar/organization/"
+  ],
+  [
+   "server/polar/integrations/",
+   "server/polar/email/",
+   "server/polar/webhook/"
+  ],
+  [
+   "server/polar/models/"
+  ],
+  [
+   "server/polar/kit/"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "identity and access",
+   "paths": [
+    "server/polar/auth/",
+    "server/polar/authz/",
+    "server/polar/oauth2/",
+    "server/polar/user/",
+    "server/polar/user_organization/",
+    "server/polar/personal_access_token/",
+    "server/polar/organization_access_token/",
+    "server/polar/sso/",
+    "server/polar/federation_policy/",
+    "server/polar/email_update/",
+    "server/polar/agent/",
+    "server/polar/cli/"
+   ],
+   "about": "authentication, scopes, tokens, users, memberships",
+   "basis": "directory"
+  },
+  {
+   "name": "organization onboarding and review",
+   "paths": [
+    "server/polar/organization/",
+    "server/polar/organization_review/",
+    "server/polar/organization_domain/",
+    "server/polar/organization_email/",
+    "server/polar/organization_invitation/",
+    "server/polar/support_case/",
+    "server/polar/startup_program/"
+   ],
+   "about": "merchant organizations, compliance review, appeals",
+   "basis": "my own reading"
+  },
+  {
+   "name": "product catalog and config",
+   "paths": [
+    "server/polar/product/",
+    "server/polar/benefit/",
+    "server/polar/catalog/",
+    "server/polar/catalog_migration/",
+    "server/polar/declarative_config/",
+    "server/polar/discount/",
+    "server/polar/custom_field/",
+    "server/polar/file/",
+    "server/polar/license_key/"
+   ],
+   "about": "what a merchant sells and the benefits it grants",
+   "basis": "my own reading"
+  },
+  {
+   "name": "checkout",
+   "paths": [
+    "server/polar/checkout/",
+    "server/polar/checkout_link/",
+    "server/polar/ucp/",
+    "server/polar/trial_redemption/"
+   ],
+   "about": "hosted checkout sessions and links",
+   "basis": "my own reading"
+  },
+  {
+   "name": "subscriptions, orders and payments",
+   "paths": [
+    "server/polar/subscription/",
+    "server/polar/order/",
+    "server/polar/billing_entry/",
+    "server/polar/billing_interval/",
+    "server/polar/payment/",
+    "server/polar/payment_method/",
+    "server/polar/shared_payment_token/",
+    "server/polar/refund/",
+    "server/polar/dispute/",
+    "server/polar/invoice/",
+    "server/polar/receipt/",
+    "server/polar/credit_note/",
+    "server/polar/wallet/",
+    "server/polar/tax/"
+   ],
+   "about": "recurring billing, orders, charges, tax documents",
+   "basis": "my own reading"
+  },
+  {
+   "name": "merchant finances",
+   "paths": [
+    "server/polar/account/",
+    "server/polar/account_credit/",
+    "server/polar/transaction/",
+    "server/polar/processor_transaction/",
+    "server/polar/payout/",
+    "server/polar/payout_account/",
+    "server/polar/platform/"
+   ],
+   "about": "ledger, fees, balances and payouts",
+   "basis": "my own reading"
+  },
+  {
+   "name": "customers",
+   "paths": [
+    "server/polar/customer/",
+    "server/polar/customer_seat/",
+    "server/polar/customer_session/",
+    "server/polar/customer_email_update/",
+    "server/polar/member/",
+    "server/polar/member_session/"
+   ],
+   "about": "end customers, their members, seats and sessions",
+   "basis": "directory"
+  },
+  {
+   "name": "customer portal",
+   "paths": [
+    "server/polar/customer_portal/"
+   ],
+   "about": "end-customer facing API over billing modules",
+   "basis": "directory"
+  },
+  {
+   "name": "usage metering and analytics",
+   "paths": [
+    "server/polar/event/",
+    "server/polar/event_type/",
+    "server/polar/meter/",
+    "server/polar/customer_meter/",
+    "server/polar/reducer/",
+    "server/polar/metrics/",
+    "server/polar/search/",
+    "server/polar/mcp_event/",
+    "server/polar/outpost/"
+   ],
+   "about": "event ingestion, meters, credits, metrics",
+   "basis": "my own reading"
+  },
+  {
+   "name": "notifications and outbound delivery",
+   "paths": [
+    "server/polar/email/",
+    "server/polar/notifications/",
+    "server/polar/notification_recipient/",
+    "server/polar/webhook/",
+    "server/polar/eventstream/",
+    "server/polar/feedback/"
+   ],
+   "about": "emails, webhooks, in-app and live notifications",
+   "basis": "my own reading"
+  },
+  {
+   "name": "merchant migration",
+   "paths": [
+    "server/polar/merchant_migration/"
+   ],
+   "about": "importing merchants from other billing providers",
+   "basis": "directory"
+  },
+  {
+   "name": "backoffice",
+   "paths": [
+    "server/polar/backoffice/",
+    "server/polar/backoffice_user/"
+   ],
+   "about": "internal admin UI",
+   "basis": "documented"
+  }
+ ],
+ "shared": [
+  "server/polar/kit/",
+  "server/polar/models/",
+  "server/polar/worker/",
+  "server/polar/observability/",
+  "server/polar/integrations/",
+  "server/polar/tasks_outbox/",
+  "server/polar/external_event/",
+  "server/polar/health/",
+  "server/polar/api.py",
+  "server/polar/app.py",
+  "server/polar/tasks.py",
+  "server/polar/config.py",
+  "server/polar/postgres.py",
+  "server/polar/redis.py",
+  "server/polar/exceptions.py",
+  "server/polar/logging.py",
+  "server/polar/openapi.py",
+  "server/polar/routing.py",
+  "server/polar/enums.py",
+  "server/polar/version.py",
+  "server/polar/locker.py",
+  "server/polar/rate_limit.py",
+  "server/polar/middlewares.py",
+  "server/polar/sentry.py",
+  "server/polar/posthog.py",
+  "server/polar/dummy/"
+ ],
+ "findings": [
+  {
+   "kind": "tangle",
+   "where": [
+    "server/polar/order/service.py",
+    "server/polar/subscription/service.py"
+   ],
+   "says": "order and subscription services call each other in both directions for lifecycle, billing-order creation, webhooks and benefits, so neither can change alone. A billing-cycle or dunning coordinator above both would give each a one-way dependency.",
+   "evidence": [
+    "server/polar/order/service.py:138 imports subscription service",
+    "server/polar/order/service.py:2819 subscription_service.reactivate_ended_trial",
+    "server/polar/order/service.py:3800 subscription_service.mark_past_due",
+    "server/polar/subscription/service.py:4536 order_service.build_subscription_order",
+    "server/polar/subscription/service.py:5621 order_service.create_subscription_order"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "server/polar/subscription/service.py"
+   ],
+   "says": "A 5,600-line service holds creation and import, renewal cycling, meter-period cycling and credits, plan/seat/unit changes, pause/cancel, charge previews, and webhook and email side effects. Meter cycle, previews and lifecycle notifications are separable.",
+   "evidence": [
+    "server/polar/subscription/service.py:803 create",
+    "server/polar/subscription/service.py:2136 cycle_meters",
+    "server/polar/subscription/service.py:4130 calculate_change_preview",
+    "server/polar/subscription/service.py:5010 _send_webhook",
+    "server/polar/subscription/service.py:5202 send_cancellation_email"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-abstraction",
+   "where": [
+    "server/polar/order/service.py",
+    "server/polar/checkout/service.py",
+    "server/polar/subscription/service.py"
+   ],
+   "says": "Billing policy and Stripe PaymentIntent mechanics (parameters, idempotency keys, Stripe exceptions) are interleaved in the core services, with processor checks repeated across modules. A payment-processor gateway would isolate them.",
+   "evidence": [
+    "server/polar/order/service.py:2203 if payment_method.processor == PaymentProcessor.stripe",
+    "server/polar/order/service.py:2241 \"currency\" inside the raw PaymentIntent parameter dict",
+    "server/polar/order/service.py:2268 except stripe_lib.CardError",
+    "server/polar/checkout/service.py:1044 processor == stripe branch",
+    "server/polar/checkout/service.py:1831 processor == stripe branch"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "server/polar/backoffice/organizations_v2/endpoints.py"
+   ],
+   "says": "One 5,300-line route module builds its own SQL (test-sale counts, list filters, detail loading), holds form models and runs every review/approve/deny dialog, despite the rule that queries live in repositories.",
+   "evidence": [
+    "server/polar/backoffice/organizations_v2/endpoints.py:387 count_test_sales with select()",
+    "server/polar/backoffice/organizations_v2/endpoints.py:743 select(Organization) list query",
+    "server/polar/backoffice/organizations_v2/endpoints.py:1096 members query built inline",
+    "server/polar/backoffice/organizations_v2/endpoints.py:1706 deny_dialog route",
+    "server/polar/backoffice/organizations_v2/endpoints.py:3968 edit_catalog_limits"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "server/polar/organization/service.py"
+   ],
+   "says": "OrganizationService mixes CRUD/settings, team ownership, deletion, review readiness checks, backoffice approval/offboarding and risk signals; review and offboarding could move next to organization_review.",
+   "evidence": [
+    "server/polar/organization/service.py:731 update",
+    "server/polar/organization/service.py:1194 request_deletion",
+    "server/polar/organization/service.py:1829 backoffice_approve",
+    "server/polar/organization/service.py:2338 handle_account_risk_signal",
+    "server/polar/organization/service.py:2630 _build_product_url_check"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "server/polar/integrations/"
+   ],
+   "says": "integrations/ holds both thin vendor clients and whole product features or inbound application handlers (payment retry alerts, Stripe payment resolution that drives checkout and order, Polar-on-Polar billing), so it depends on domain services that also depend on it.",
+   "evidence": [
+    "server/polar/integrations/payment_retry_alert/service.py:20 uses order_service",
+    "server/polar/integrations/stripe/payment.py:8 imports checkout service",
+    "server/polar/integrations/stripe/payment.py:31 imports order service",
+    "server/polar/integrations/polar/service.py:47 imports startup_program service",
+    "server/polar/organization/service.py:45 organization imports stripe service back"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "server/polar/integrations/plain/service.py"
+   ],
+   "says": "The Plain helpdesk adapter also runs SQL over organizations and customers and formats domain cards, coupling the vendor client to many models.",
+   "evidence": [
+    "server/polar/integrations/plain/service.py:555 select(Organization)",
+    "server/polar/integrations/plain/service.py:745 select(Customer) by email",
+    "server/polar/integrations/plain/service.py:919 order_repository.get_latest_by_customer_ids",
+    "server/polar/integrations/plain/service.py:1158 select(Organization)"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "server/polar/models/"
+   ],
+   "says": "The global ORM models import from feature packages (checkout, product, meter, tax, auth, organization_review), so the schema layer depends upward and some imports must be deferred inside functions.",
+   "evidence": [
+    "server/polar/models/order.py:25 from polar.checkout.payment_methods",
+    "server/polar/models/subscription.py:40 from polar.product.guard",
+    "server/polar/models/organization_review_feedback.py:17 from polar.organization_review.schemas",
+    "server/polar/models/organization_agent_review.py:60 deferred import of parse_agent_report",
+    "server/polar/models/event.py:267 deferred import of event.system labels"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "server/polar/models/",
+   "why": "Keeping all SQLAlchemy models in one global directory is a documented choice; their mutual references are relational, not a tangle between modules."
+  },
+  {
+   "where": "server/polar/customer_portal/",
+   "why": "It repeats order/subscription/seat names, but it is a customer-facing facade with its own auth and schemas that delegates to the domain services (customer_portal/service/subscription.py:31)."
+  },
+  {
+   "where": "server/polar/backoffice/",
+   "why": "Very high fan-out is expected for an admin UI; dependencies point into domain modules and only app.py and tasks.py import it back."
+  },
+  {
+   "where": "server/polar/api.py",
+   "why": "Imports every module's router because it is the composition root; tasks.py does the same for actors."
+  },
+  {
+   "where": "server/polar/kit/",
+   "why": "Used everywhere but imports no feature module, so it is a proper shared kernel."
+  },
+  {
+   "where": "server/polar/webhook/webhooks.py",
+   "why": "Large and depends on many modules' schemas, but it is one catalogue of public webhook payloads with their Discord/Slack renderings."
+  }
+ ]
+}

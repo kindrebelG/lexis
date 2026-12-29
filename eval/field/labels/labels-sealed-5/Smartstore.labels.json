@@ -1,0 +1,127 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "Real both ways (PriceCalculationContext.cs:75, ProductVariantAttributeSelection.cs:32), but catalog and checkout are naturally coupled in this domain."
+ },
+ {
+  "id": 1,
+  "label": "false",
+  "note": "ModulePart.cs:39 uses System.IO.FileInfo, not ExportProfileModel.FileInfo; src/Smartstore does not reference Smartstore.Web."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "Content uses catalog types (SystemAlbumProvider.cs:132-136) and ITreeNode lives under Catalog/Categories though MediaFolder.cs:34 implements it."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "Rendering and TagHelpers of one assembly use each other (Rendering/Builders/TabFactory.cs:12, TabStripTagHelper.cs:610), ordinary for UI code."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "Product.cs:1112 TierPrice navigation and ProductImporter.cs:1084 are ordinary domain wiring; moving TierPrice would not help."
+ },
+ {
+  "id": 5,
+  "label": "false",
+  "note": "IRoundingHelperExtensions.cs:18 reads Money.Amount from a parameter; Web.Common's Amount class is not used and Core does not reference it."
+ },
+ {
+  "id": 6,
+  "label": "true-useful",
+  "note": "Common/Extensions/IDeliveryTimeServiceExtensions.cs:13 takes Product and CatalogSettings, putting catalog logic in Common."
+ },
+ {
+  "id": 7,
+  "label": "false",
+  "note": "The 'Text' hits are the System.Text namespace (e.g. SemanticVersion.cs:4); src/Smartstore has no reference to Smartstore.Core."
+ },
+ {
+  "id": 8,
+  "label": "true-useful",
+  "note": "Models/Catalog/ProductSummaryItemModel.cs:14 depends on a settings class declared in Controllers/CatalogHelper.ProductSummary.cs:613."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "ShoppingCart.cs:68 uses the CheckoutRequirements enum from OrderEnums.cs:11, a minor enum placement within Checkout."
+ },
+ {
+  "id": 10,
+  "label": "true-idle",
+  "note": "IRoundingHelper.cs:38 takes TaxDisplayType because rounding depends on tax display, an intended domain dependency."
+ },
+ {
+  "id": 11,
+  "label": "true-useful",
+  "note": "Domain class PermissionTree.cs:57 calls the static PermissionService.GetDisplayName in Services."
+ },
+ {
+  "id": 12,
+  "label": "true-idle",
+  "note": "LinkResolverResult.cs:13,19 uses types in the same namespace; only the folder placement differs."
+ },
+ {
+  "id": 13,
+  "label": "true-idle",
+  "note": "PriceCalculationContext.cs:81 and PriceCalculatorMetadata.cs:17 carry pipeline types within one namespace by design."
+ },
+ {
+  "id": 14,
+  "label": "true-idle",
+  "note": "Attributes using ProductBatchContext and ManageInventoryMethod (ProductAttributeMaterializer.cs:390) is inherent product/attribute coupling."
+ },
+ {
+  "id": 15,
+  "label": "true-idle",
+  "note": "ComparableObject.cs:48 using HashCodeCombiner is trivial same-assembly utility use."
+ },
+ {
+  "id": 16,
+  "label": "true-idle",
+  "note": "SmartApplicationContext.cs:38 initialising DataSettings is bootstrap wiring."
+ },
+ {
+  "id": 17,
+  "label": "true-idle",
+  "note": "Identity is a central domain module, so CustomerRole and ICustomerService being used by neighbours (ICustomerService.cs:11) is expected."
+ },
+ {
+  "id": 18,
+  "label": "true-idle",
+  "note": "ISettings, IStoreContext and IAclService (ISettings.cs:8) are intentional platform abstractions; injecting them from Platform would improve nothing."
+ },
+ {
+  "id": 19,
+  "label": "true-useful",
+  "note": "The same nested SmartDbContextConfigurer is copied in five module Startups (Smartstore.Tax/Startup.cs:17-26)."
+ },
+ {
+  "id": 20,
+  "label": "true-idle",
+  "note": "Admin and storefront view models (AddOrderProductModel.cs:63,82; CustomerRewardPointsModel.cs:10) mirror each other but are separate by design."
+ },
+ {
+  "id": 21,
+  "label": "false",
+  "note": "Each AdminMenu (Clickatell/AdminMenu.cs:7, DevTools/AdminMenu.cs:7) is its own module's menu entry, not one concept."
+ },
+ {
+  "id": 22,
+  "label": "true-idle",
+  "note": "Two small OAuth settings models in separately shipped modules (Facebook.Auth/Models/ConfigurationModel.cs:4)."
+ },
+ {
+  "id": 23,
+  "label": "true-idle",
+  "note": "Three-property GiftCard view models (OrderDetailsModel.cs:144, OrderTotalsModel.cs:47) are trivially small."
+ },
+ {
+  "id": 24,
+  "label": "true-idle",
+  "note": "DataProvider.cs is the database provider base class, so handling storage is its purpose."
+ }
+]

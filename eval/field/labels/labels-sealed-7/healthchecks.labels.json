@@ -1,0 +1,17 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "hc/api/models.py:31 and decorators.py:10 import Project while hc/accounts/models.py:32,225,361 and views.py:39 import hc.api models: a real two-way app cycle."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "hc/api/management/commands/submitchallenge.py:10 is a Signal-only command living in api and importing the Signal transport."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "hc/front/views.py:1361-1401 hard-codes an if-chain of lazy imports of integration views while integrations import hc.front (e.g. hc/integrations/pd/views.py:22)."
+ }
+]

@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+kimai	reversed	0	found	src/Event | src/Event/CustomerCreateEvent.php :: src/Event/CustomerCreateEvent.php
+kimai	reversed	1	found	src/Form/DataTransformer | src/Form/DataTransformer/StringToArrayTransformer.php :: src/Form/DataTransformer/StringToArrayTransformer.php
+kimai	reversed	2	found	src/Form/DataTransformer | src/Form/DataTransformer/SearchTermTransformer.php :: src/Form/DataTransformer/SearchTermTransformer.php
+kimai	reversed	3	found	src/Event | src/Event/TeamUpdatePreEvent.php :: src/Event/TeamUpdatePreEvent.php
+kimai	reversed	4	found	src/Event | src/Event/UserCreatePostEvent.php :: src/Event/UserCreatePostEvent.php
+kimai	reversed	5	found	src/Form/DataTransformer | src/Form/DataTransformer/StringToArrayTransformer.php :: src/Form/DataTransformer/StringToArrayTransformer.php
+kimai	tangle	0	found	src/Event | src/Model :: src/Model/ActivityBudgetStatisticModel.php, src/Model/ActivityStatistic.php, src/Model/CustomerStatistic.php, src/Model/InvoiceDocument.php, src/Model/PermissionSectionInterface.php, src/Model/ProjectBudgetStatisticModel.php
+kimai	tangle	1	found	src/Form/Type | src/Form/Helper :: src/Form/Helper/ActivityHelper.php, src/Form/Helper/CustomerHelper.php, src/Form/Helper/ProjectHelper.php
+kimai	tangle	2	found	src/Form/Type | src/Form/Helper :: src/Form/Helper/ActivityHelper.php, src/Form/Helper/CustomerHelper.php, src/Form/Helper/ProjectHelper.php
+kimai	tangle	3	found	src/Event | src/Webhook :: src/Webhook/Attribute/AsWebhook.php
+kimai	tangle	4	found	src/Form/Type | src/Form/Helper :: src/Form/Helper/ActivityHelper.php, src/Form/Helper/CustomerHelper.php, src/Form/Helper/ProjectHelper.php
+kimai	tangle	5	found	src/Event | src/Entity :: src/Entity/MetaTableTypeInterface.php, src/Entity/UserPreference.php, src/Entity/WorkingTime.php, src/Entity/InvoiceTemplate.php
+kimai	leak	0	found	src/Timesheet/Rounding/CeilRounding.php :: src/Timesheet/Rounding/CeilRounding.php
+kimai	leak	1	found	src/EventSubscriber/Actions/TimesheetTeamSubscriber.php :: src/EventSubscriber/Actions/TimesheetTeamSubscriber.php
+kimai	leak	2	found	src/Twig/Runtime/QrCodeExtension.php :: src/Twig/Runtime/QrCodeExtension.php
+kimai	leak	3	found	src/Reporting/AbstractUserList.php :: src/Reporting/AbstractUserList.php
+kimai	leak	4	found	src/Calendar/Google.php :: src/Calendar/Google.php
+kimai	leak	5	found	src/Invoice/ServiceInvoice.php :: src/Invoice/ServiceInvoice.php
+kimai	copied-type	0	found	TeamLoader :: src/Repository/Query/TeamLoader.php
+kimai	copied-type	1	found	PdfTemplateRenderer :: PdfTemplateRenderer.php
+kimai	copied-type	2	found	MaxDuration :: src/Wizard/MaxDuration.php
+kimai	copied-type	3	found	UserContractModel :: src/Invoice/Calculator/UserContractModel.php
+kimai	copied-type	4	found	SystemConfigurationForm :: src/Export/Spreadsheet/Writer/SystemConfigurationForm.php
+kimai	copied-type	5	found	ApiFormExtensionDecorator :: src/Doctrine/Behavior/ApiFormExtensionDecorator.php
+kimai	copied-directory	0	found	src/EventSubscriber/Actions_v2 :: src/EventSubscriber/Actions_v2/AbstractActionsSubscriber.php, src/EventSubscriber/Actions_v2/AbstractTimesheetSubscriber.php, src/EventSubscriber/Actions_v2/ActivitiesSubscriber.php, src/EventSubscriber/Actions_v2/ActivitySubscriber.php, src/EventSubscriber/Actions_v2/CustomerSubscriber.php, src/EventSubscriber/Actions_v2/CustomersSubscriber.php, src/EventSubscrib
+kimai	copied-directory	1	found	src/Voter_v2 :: src/Voter_v2/ActivityVoter.php, src/Voter_v2/ApiVoter.php, src/Voter_v2/CustomerVoter.php, src/Voter_v2/EntityMultiRoleVoter.php, src/Voter_v2/EnvironmentVoter.php, src/Voter_v2/InvoiceVoter.php, src/Voter_v2/ProjectVoter.php, src/Voter_v2/QuickEntryVoter.php, src/Voter_v2/ReportingVoter.php, src/Voter_v2/RolePermissionVoter.php, src/Voter_v2/TeamVoter.php, src/Voter_v2/TimesheetVo
+kimai	copied-directory	2	found	src/Export/Spreadsheet/Extractor_v2 :: src/Export/Spreadsheet/Extractor_v2/AnnotationExtractor.php, src/Export/Spreadsheet/Extractor_v2/ExtractorException.php, src/Export/Spreadsheet/Extractor_v2/ExtractorInterface.php, src/Export/Spreadsheet/Extractor_v2/MetaFieldExtractor.php, src/Export/Spreadsheet/Extractor_v2/UserPreferenceExtractor.php
+kimai	copied-directory	3	found	src/Timesheet_v2 :: src/Timesheet_v2/CalculatorInterface.php, src/Timesheet_v2/DateTimeFactory.php, src/Timesheet_v2/FavoriteRecordService.php, src/Timesheet_v2/LockdownService.php, src/Timesheet_v2/Rate.php, src/Timesheet_v2/RateService.php, src/Timesheet_v2/RateServiceInterface.php, src/Timesheet_v2/RoundingService.php, src/Timesheet_v2/TimesheetService.php, src/Timesheet_v2/TimesheetStatisticSe
+kimai	copied-directory	4	found	src/Twig/Runtime_v2 :: src/Twig/Runtime_v2/EncoreExtension.php, src/Twig/Runtime_v2/MarkdownExtension.php, src/Twig/Runtime_v2/MenuExtension.php, src/Twig/Runtime_v2/QrCodeExtension.php, src/Twig/Runtime_v2/ReportingExtension.php, src/Twig/Runtime_v2/ThemeExtension.php, src/Twig/Runtime_v2/TimesheetExtension.php, src/Twig/Runtime_v2/WidgetExtension.php
+kimai	copied-directory	5	found	src/Export_v2 :: src/Export_v2/ColumnConverter.php, src/Export_v2/DefaultTemplate.php, src/Export_v2/ExportFilename.php, src/Export_v2/ExportRendererInterface.php, src/Export_v2/ExportRepositoryInterface.php, src/Export_v2/ExportableArrayResult.php, src/Export_v2/ExportablePreviewResult.php, src/Export_v2/ExportableRepositoryInterface.php, src/Export_v2/ExportableResult.php, src/Export_v2/Exportab
+kimai	harmless	0	same	

@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+InvenTree	reversed	0	found	src/frontend/src/states | src/frontend/src/states/UserState.tsx :: src/frontend/src/states/UserState.tsx
+InvenTree	reversed	1	found	src/frontend/src/hooks | src/frontend/src/hooks/UseForm.tsx :: src/frontend/src/hooks/UseForm.tsx
+InvenTree	reversed	2	found	src/frontend/src/states | src/frontend/src/states/UserState.tsx :: src/frontend/src/states/UserState.tsx
+InvenTree	reversed	3	missed	src/backend/InvenTree/company | src/backend/InvenTree/company/models.py :: src/backend/InvenTree/company/models.py
+InvenTree	reversed	4	found	src/frontend/src/functions | src/frontend/src/functions/auth.tsx :: src/frontend/src/functions/auth.tsx
+InvenTree	reversed	5	found	src/frontend/src/forms | src/frontend/src/forms/SalesOrderForms.tsx :: src/frontend/src/forms/SalesOrderForms.tsx
+InvenTree	tangle	0	found	src/frontend/src/tables | src/frontend/src/defaults :: src/frontend/src/defaults/backendMappings.tsx, src/frontend/src/defaults/formatters.tsx
+InvenTree	tangle	1	found	src/frontend/src/tables | src/frontend/src/functions :: src/frontend/src/functions/comparison.tsx, src/frontend/src/functions/icons.tsx, src/frontend/src/functions/notifications.tsx, src/frontend/src/functions/urls.tsx
+InvenTree	tangle	2	found	src/frontend/src/forms | src/frontend/src/states :: src/frontend/src/states/GlobalStatusState.tsx, src/frontend/src/states/SettingsStates.tsx, src/frontend/src/states/UserState.tsx
+InvenTree	tangle	3	found	src/frontend/src/tables | src/frontend/src/defaults :: src/frontend/src/defaults/backendMappings.tsx, src/frontend/src/defaults/formatters.tsx
+InvenTree	tangle	4	found	src/frontend/src/forms | src/frontend/src/states :: src/frontend/src/states/GlobalStatusState.tsx, src/frontend/src/states/SettingsStates.tsx, src/frontend/src/states/UserState.tsx
+InvenTree	tangle	5	found	src/frontend/src/components | src/frontend/src/functions :: src/frontend/src/functions/DetailNavigation.tsx, src/frontend/src/functions/auth.tsx, src/frontend/src/functions/comparison.tsx, src/frontend/src/functions/forms.tsx, src/frontend/src/functions/icons.tsx, src/frontend/src/functions/notifications.tsx
+InvenTree	leak	0	missed	src/frontend/version-info.ts :: src/frontend/version-info.ts
+InvenTree	leak	1	found	src/frontend/src/pages/stock/StockDetailsPanel.tsx :: src/frontend/src/pages/stock/StockDetailsPanel.tsx
+InvenTree	leak	2	found	src/frontend/src/pages/part/PartSupplierDetail.tsx :: src/frontend/src/pages/part/PartSupplierDetail.tsx
+InvenTree	leak	3	found	src/frontend/src/components/details/ItemDetails.tsx :: src/frontend/src/components/details/ItemDetails.tsx
+InvenTree	leak	4	found	src/frontend/src/tables/part/PartThumbTable.tsx :: src/frontend/src/tables/part/PartThumbTable.tsx
+InvenTree	leak	5	missed	src/frontend/src/contexts/ThemeContext.tsx :: src/frontend/src/contexts/ThemeContext.tsx
+InvenTree	copied-type	0	missed	TestingLabelPrinterDriverError2 :: src/backend/InvenTree/InvenTree/label_machines.py
+InvenTree	copied-type	1	found	AllocateMixin :: src/backend/InvenTree/plugin/samples/locate/AllocateMixin.py
+InvenTree	copied-type	2	found	SalesOrderEvents :: src/backend/InvenTree/plugin/templatetags/events.py
+InvenTree	copied-type	3	missed	RemoteInstanceProps :: src/frontend/src/pages/Index/Settings/Rendering.tsx
+InvenTree	copied-type	4	found	SalesOrderEvents :: src/backend/InvenTree/generic/search/events.py
+InvenTree	copied-type	5	found	PartTestTemplateAdmin :: src/backend/InvenTree/generic/modelfeatures/admin.py
+InvenTree	copied-directory	0	found	src/frontend/src/components/dashboard_v2 :: src/frontend/src/components/dashboard_v2/DashboardLayout.tsx, src/frontend/src/components/dashboard_v2/DashboardMenu.tsx, src/frontend/src/components/dashboard_v2/DashboardWidget.tsx, src/frontend/src/components/dashboard_v2/DashboardWidgetDrawer.tsx, src/frontend/src/components/dashboard_v2/DashboardWidgetLibrary.tsx
+InvenTree	copied-directory	1	found	src/frontend/src/pages/company_v2 :: src/frontend/src/pages/company_v2/CompanyDetail.tsx, src/frontend/src/pages/company_v2/CompanyDetailsPanel.tsx, src/frontend/src/pages/company_v2/CustomerDetail.tsx, src/frontend/src/pages/company_v2/ManufacturerDetail.tsx, src/frontend/src/pages/company_v2/ManufacturerPartDetail.tsx, src/frontend/src/pages/company_v2/ManufacturerPartDetailsPanel.tsx, src/front
+InvenTree	copied-directory	2	found	src/frontend/src/components/nav_v2 :: src/frontend/src/components/nav_v2/Alerts.tsx, src/frontend/src/components/nav_v2/BreadcrumbList.tsx, src/frontend/src/components/nav_v2/DetailNavigation.tsx, src/frontend/src/components/nav_v2/FirstUseTour.tsx, src/frontend/src/components/nav_v2/FirstUseTourView.tsx, src/frontend/src/components/nav_v2/Footer.tsx, src/frontend/src/components/nav_v2/Header.tsx,
+InvenTree	copied-directory	3	found	src/frontend/src/pages/Auth_v2 :: src/frontend/src/pages/Auth_v2/ChangePassword.tsx, src/frontend/src/pages/Auth_v2/Layout.tsx, src/frontend/src/pages/Auth_v2/LoggedIn.tsx, src/frontend/src/pages/Auth_v2/Login.tsx, src/frontend/src/pages/Auth_v2/Logout.tsx, src/frontend/src/pages/Auth_v2/MFA.tsx, src/frontend/src/pages/Auth_v2/MFASetup.tsx, src/frontend/src/pages/Auth_v2/ProviderSignup.tsx, src/fr
+InvenTree	copied-directory	4	found	src/frontend/src/components/details_v2 :: src/frontend/src/components/details_v2/Details.tsx, src/frontend/src/components/details_v2/DetailsBadge.tsx, src/frontend/src/components/details_v2/DetailsImage.tsx, src/frontend/src/components/details_v2/ItemDetails.tsx, src/frontend/src/components/details_v2/LineItemOverviewTable.tsx, src/frontend/src/components/details_v2/ParameterDetailsGrid.tsx
+InvenTree	copied-directory	5	found	src/frontend/src/tables/stock_v2 :: src/frontend/src/tables/stock_v2/InstalledItemsTable.tsx, src/frontend/src/tables/stock_v2/LocationTypesTable.tsx, src/frontend/src/tables/stock_v2/StockItemTable.tsx, src/frontend/src/tables/stock_v2/StockItemTestResultTable.tsx, src/frontend/src/tables/stock_v2/StockLocationParametricTable.tsx, src/frontend/src/tables/stock_v2/StockLocationTable.tsx, src/front
+InvenTree	harmless	0	same	

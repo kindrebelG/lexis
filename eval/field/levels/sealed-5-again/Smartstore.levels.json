@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic background task runner with DI scopes and cancellation (line 45)."
+ },
+ {
+  "id": 1,
+  "level": 0,
+  "mixes": false,
+  "why": "Fetches, caches and lays out the vendor's news feed for the admin backend (line 34)."
+ },
+ {
+  "id": 2,
+  "level": 3,
+  "mixes": true,
+  "why": "Aggregates order totals into dashboard periods, querying the database in the same method (line 32)."
+ },
+ {
+  "id": 3,
+  "level": 1,
+  "mixes": false,
+  "why": "Declares Web API permission names and default role grants (line 19)."
+ },
+ {
+  "id": 4,
+  "level": 2,
+  "mixes": false,
+  "why": "Checkout step metadata combining step order and labels with controller routing (line 8)."
+ },
+ {
+  "id": 5,
+  "level": 3,
+  "mixes": false,
+  "why": "PayPal provider checks, cookie info and error-to-checkout-step redirects (line 70), plus JSON helpers."
+ },
+ {
+  "id": 6,
+  "level": 0,
+  "mixes": false,
+  "why": "JavaScript minification bundle processor (line 13)."
+ },
+ {
+  "id": 7,
+  "level": 0,
+  "mixes": false,
+  "why": "Token bucket rate limiter for queued mail (line 26)."
+ },
+ {
+  "id": 8,
+  "level": 0,
+  "mixes": false,
+  "why": "Plain media folder transfer object (line 6)."
+ },
+ {
+  "id": 9,
+  "level": 0,
+  "mixes": false,
+  "why": "MVC result filter carrying notifications through view data and response headers (line 25)."
+ },
+ {
+  "id": 10,
+  "level": 1,
+  "mixes": false,
+  "why": "ASP.NET sign-in override with a few customer account rules (line 56)."
+ },
+ {
+  "id": 11,
+  "level": 0,
+  "mixes": false,
+  "why": "Maps scheduled task execution records to an admin model (line 19)."
+ },
+ {
+  "id": 12,
+  "level": 1,
+  "mixes": false,
+  "why": "Builds cached favicon URLs for the current store (line 16)."
+ },
+ {
+  "id": 13,
+  "level": 3,
+  "mixes": false,
+  "why": "Interface for formatting a product's selected attributes, with some HTML output options (line 43)."
+ },
+ {
+  "id": 14,
+  "level": 0,
+  "mixes": false,
+  "why": "Language selection and URL redirect settings (line 19)."
+ },
+ {
+  "id": 15,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic Razor editor tag helper (line 54)."
+ },
+ {
+  "id": 16,
+  "level": 4,
+  "mixes": false,
+  "why": "Reward points rules: exchange rate, points per action and awarding order status (line 6)."
+ },
+ {
+  "id": 17,
+  "level": 1,
+  "mixes": false,
+  "why": "HTML text-collapser tag helper driven by a catalog setting (line 33)."
+ },
+ {
+  "id": 18,
+  "level": 0,
+  "mixes": false,
+  "why": "Media folder tree lookup extensions (line 11)."
+ },
+ {
+  "id": 19,
+  "level": 0,
+  "mixes": false,
+  "why": "Indented JSON serialization extensions (line 154)."
+ }
+]

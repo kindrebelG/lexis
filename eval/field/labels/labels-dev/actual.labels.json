@@ -1,0 +1,62 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "Upload/download, encryption, zip/sqlite export and prefs are all mixed (packages/loot-core/src/server/cloud-storage.ts:2-30), though 'used by 1 file' is wrong (api.ts:55, sync/reset.ts:4, backups.ts:9 also import it)."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "Storage access is real but this is test setup building the in-memory DB (packages/loot-core/src/mocks/setup.ts:86-159)."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "Type-only imports of a modal's props and a column type into the modal registry slice (packages/desktop-client/src/modals/modalsSlice.ts:29-30)."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "A single one-line hook import from a context provider (packages/desktop-client/src/auth/AuthProvider.tsx:4)."
+ },
+ {
+  "id": 15,
+  "label": "true-useful",
+  "note": "The generic sync engine calls budget logic directly while budget imports sync's batchMessages (packages/loot-core/src/server/sync/index.ts:14-17)."
+ },
+ {
+  "id": 17,
+  "label": "true-idle",
+  "note": "The back links are a few type-only imports such as IntegerAmount and QueryState (packages/loot-core/src/types/models/transaction.ts:1)."
+ },
+ {
+  "id": 19,
+  "label": "true-useful",
+  "note": "The api package re-implements the Query builder and unfilter() already behaves differently (packages/api/app/query.ts:35 vs packages/loot-core/src/shared/query.ts:49)."
+ },
+ {
+  "id": 22,
+  "label": "false",
+  "note": "One is the server's file listing record (packages/loot-core/src/server/cloud-storage.ts:38), the other the reconciled client state variant 'remote' (packages/loot-core/src/types/file.ts:36), converted explicitly in api-models.ts:210."
+ },
+ {
+  "id": 23,
+  "label": "true-useful",
+  "note": "Client and server describe the same session response and the server copy lacks access.valid_until (packages/sync-server/src/app-enablebanking/services/enablebanking-service.ts:57)."
+ },
+ {
+  "id": 24,
+  "label": "true-idle",
+  "note": "Deliberate producer/consumer copy across separately deployed builds with a documented schema-version contract (packages/ci-actions/src/news-feed/parse.ts:9-13)."
+ },
+ {
+  "id": 25,
+  "label": "true-useful",
+  "note": "The graph redeclares the spreadsheet's output row type inside one package (packages/desktop-client/src/components/reports/graphs/BudgetAnalysisGraph.tsx:34)."
+ },
+ {
+  "id": 26,
+  "label": "true-useful",
+  "note": "Same formula query config declared twice and timeFrame already differs, TimeFrame vs Partial<TimeFrame> (packages/desktop-client/src/hooks/useFormulaExecution.ts:35)."
+ }
+]

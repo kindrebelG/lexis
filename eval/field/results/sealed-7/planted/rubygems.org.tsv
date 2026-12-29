@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+rubygems.org	reversed	0	missed	app/models | app/models/gem_name_reservation.rb :: app/models/gem_name_reservation.rb
+rubygems.org	reversed	1	missed	app/models | app/models/sendgrid_event.rb :: app/models/sendgrid_event.rb
+rubygems.org	reversed	2	found	app/models | app/models/webauthn_credential.rb :: app/models/webauthn_credential.rb
+rubygems.org	reversed	3	missed	app/models | app/models/webauthn_verification.rb :: app/models/webauthn_verification.rb
+rubygems.org	reversed	4	missed	app/models | app/models/webauthn_verification.rb :: app/models/webauthn_verification.rb
+rubygems.org	reversed	5	found	app/models | app/models/webauthn_credential.rb :: app/models/webauthn_credential.rb
+rubygems.org	tangle	0	no-site	
+rubygems.org	tangle	1	no-site	
+rubygems.org	tangle	2	no-site	
+rubygems.org	tangle	3	no-site	
+rubygems.org	tangle	4	no-site	
+rubygems.org	tangle	5	no-site	
+rubygems.org	leak	0	found	app/mailers/password_mailer.rb :: app/mailers/password_mailer.rb
+rubygems.org	leak	1	missed	app/policies/api/rubygem_policy.rb :: app/policies/api/rubygem_policy.rb
+rubygems.org	leak	2	missed	app/controllers/organizations/onboarding/base_controller.rb :: app/controllers/organizations/onboarding/base_controller.rb
+rubygems.org	leak	3	found	app/avo/actions/unallowlist_email_domain.rb :: app/avo/actions/unallowlist_email_domain.rb
+rubygems.org	leak	4	found	app/avo/cards/pushes_chart.rb :: app/avo/cards/pushes_chart.rb
+rubygems.org	leak	5	found	app/avo/fields/audited_changes_field.rb :: app/avo/fields/audited_changes_field.rb
+rubygems.org	copied-type	0	no-site	
+rubygems.org	copied-type	1	no-site	
+rubygems.org	copied-type	2	no-site	
+rubygems.org	copied-type	3	no-site	
+rubygems.org	copied-type	4	no-site	
+rubygems.org	copied-type	5	no-site	
+rubygems.org	copied-directory	0	found	app/controllers_v2 :: app/controllers_v2/api_keys_controller.rb, app/controllers_v2/application_controller.rb, app/controllers_v2/avatars_controller.rb, app/controllers_v2/compromised_passwords_controller.rb, app/controllers_v2/dashboards_controller.rb, app/controllers_v2/dependencies_controller.rb, app/controllers_v2/email_confirmations_controller.rb, app/controllers_v2/home_controller.rb, app/co
+rubygems.org	copied-directory	1	found	app/controllers/organizations_v2 :: app/controllers/organizations_v2/base_controller.rb, app/controllers/organizations_v2/gem_name_reservations_controller.rb, app/controllers/organizations_v2/gems_controller.rb, app/controllers/organizations_v2/invitations_controller.rb, app/controllers/organizations_v2/members_controller.rb, app/controllers/organizations_v2/onboarding_controller.rb, app/controlle
+rubygems.org	copied-directory	2	found	app/tasks/maintenance_v2 :: app/tasks/maintenance_v2/backfill_attestation_repairs_task.rb, app/tasks/maintenance_v2/backfill_compact_index_v2_task.rb, app/tasks/maintenance_v2/backfill_gem_platform_to_versions_task.rb, app/tasks/maintenance_v2/backfill_gem_s3_metadata_task.rb, app/tasks/maintenance_v2/backfill_linkset_links_to_version_metadata_task.rb, app/tasks/maintenance_v2/backfill_rubygem_ver
+rubygems.org	copied-directory	3	found	app/controllers/rubygems/transfer_v2 :: app/controllers/rubygems/transfer_v2/base_controller.rb, app/controllers/rubygems/transfer_v2/confirmations_controller.rb, app/controllers/rubygems/transfer_v2/organizations_controller.rb, app/controllers/rubygems/transfer_v2/rubygems_controller.rb, app/controllers/rubygems/transfer_v2/users_controller.rb
+rubygems.org	copied-directory	4	found	app/controllers/api/v1_v2 :: app/controllers/api/v1_v2/activities_controller.rb, app/controllers/api/v1_v2/api_key_revocations_controller.rb, app/controllers/api/v1_v2/api_keys_controller.rb, app/controllers/api/v1_v2/attestations_controller.rb, app/controllers/api/v1_v2/deletions_controller.rb, app/controllers/api/v1_v2/dependencies_controller.rb, app/controllers/api/v1_v2/downloads_controller.rb
+rubygems.org	copied-directory	5	found	app/policies/admin_v2 :: app/policies/admin_v2/advisory_policy.rb, app/policies/admin_v2/api_key_policy.rb, app/policies/admin_v2/api_key_rubygem_scope_policy.rb, app/policies/admin_v2/application_policy.rb, app/policies/admin_v2/attestation_policy.rb, app/policies/admin_v2/audit_policy.rb, app/policies/admin_v2/blocked_email_domain_policy.rb, app/policies/admin_v2/deletion_policy.rb, app/policies
+rubygems.org	harmless	0	same	

@@ -1,0 +1,422 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "CLI and configuration import each other (PropertyMapper.java:41 ShortErrorMessageHandler; ShortErrorMessageHandler.java imports PropertyMappers), including a shared exception living in cli."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "Lazy route elements (routes/AddMapper.tsx:13) and add/ pages importing to* helpers (AddOpenIdConnect.tsx:16) is the admin-ui's ordinary routing wiring."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "protocol takes constants and marshallers from concrete broker providers (ProtocolMapperUtils.java:35) while brokers use protocol/oidc."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "authorization uses RepresentationToModel (AuthorizationProvider.java:349) and RepresentationToModel imports authorization types back."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "Core OIDC grant PreAuthorizedCodeGrantType imports many oid4vc classes while oid4vc builds on oidc (OID4VCIssuerEndpoint.java:554)."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "The cycle exists (BouncyIntegration.java:34, CryptoIntegration.java:15) but is the small intended provider-locator wiring inside one module."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "model/ only reads option constants from the leaf module quarkus/config-api (CacheConfigurator.java:31), so this is a top-directory artifact; the 'takes only' list also omits MetricsOptions and TransactionOptions."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "The connection provider factory handles cache invalidation events of models (DefaultInfinispanConnectionProviderFactory.java:390-397)."
+ },
+ {
+  "id": 8,
+  "label": "true-useful",
+  "note": "Core TokenManager depends on organization scope and utility classes (TokenManager.java:663,682) while organization uses protocol."
+ },
+ {
+  "id": 9,
+  "label": "true-useful",
+  "note": "model storage services import RealmManager and KeycloakApplication from services, and services take cache internals back (MgmtPermissions.java:201)."
+ },
+ {
+  "id": 10,
+  "label": "true-idle",
+  "note": "Token representations and TokenUtil in the same core module referring to each other is ordinary (TokenUtil.java:268)."
+ },
+ {
+  "id": 11,
+  "label": "true-idle",
+  "note": "Parsers use only SAML11Constants and XMLTimeUtil and AssertionUtil.java:640 calls the parser, routine inside one SAML library."
+ },
+ {
+  "id": 12,
+  "label": "true-idle",
+  "note": "Core SPI broker types and model utils referencing each other is ordinary within server-spi-private (AbstractIdentityProviderMapper.java:110)."
+ },
+ {
+  "id": 13,
+  "label": "true-useful",
+  "note": "MigrationModelManager.java:33 downcasts DatastoreProvider to the concrete DefaultDatastoreProvider."
+ },
+ {
+  "id": 14,
+  "label": "true-useful",
+  "note": "Generic components import KeySelect from a realm-settings feature folder (UserProfileAttributeListComponent.tsx:12)."
+ },
+ {
+  "id": 15,
+  "label": "true-useful",
+  "note": "saml common utilities depend on processing.core types (StaxParserUtil.java:59-60)."
+ },
+ {
+  "id": 16,
+  "label": "true-useful",
+  "note": "An updater in changes/ holds the remote transaction class (AuthenticatedClientSessionUpdater.java:56,237)."
+ },
+ {
+  "id": 17,
+  "label": "true-idle",
+  "note": "jose using the generic JsonSerialization helper (JOSEParser.java:35) is ordinary utility use."
+ },
+ {
+  "id": 18,
+  "label": "true-idle",
+  "note": "One helper converting a certificate chain to a JWK calls JWKBuilder (X509CertificateChainValidator.java:120)."
+ },
+ {
+  "id": 19,
+  "label": "true-idle",
+  "note": "services only reads option constants from quarkus/config-api (PasswordCredentialProviderFactory.java:66), an intended leaf module."
+ },
+ {
+  "id": 20,
+  "label": "true-idle",
+  "note": "Test framework webdriver helpers accept AbstractPage (WaitUtils.java:26), test support wiring."
+ },
+ {
+  "id": 21,
+  "label": "true-idle",
+  "note": "Core utilities call SAML2Signature (SAMLMetadataUtil.java:196) within one library module, a trivial placement matter."
+ },
+ {
+  "id": 22,
+  "label": "true-useful",
+  "note": "oid4vc model DTOs look up providers and builders from issuance (CredentialBuildConfig.java:94, SupportedCredentialConfiguration.java:133)."
+ },
+ {
+  "id": 23,
+  "label": "true-useful",
+  "note": "A shared breadcrumb component depends on the groups feature's context (GroupBreadCrumbs.tsx:15)."
+ },
+ {
+  "id": 24,
+  "label": "true-idle",
+  "note": "Parser helpers instantiating sibling SAML parsers (SAML11ParserUtil.java:129) is recursive-descent design."
+ },
+ {
+  "id": 25,
+  "label": "true-idle",
+  "note": "The SPI interface calls one small lookup helper (RequiredActionProvider.java:120)."
+ },
+ {
+  "id": 26,
+  "label": "true-useful",
+  "note": "The LDAP idm store and query layer depends on the higher mappers package (LDAPQuery.java:188, LDAPIdentityStore.java:371)."
+ },
+ {
+  "id": 27,
+  "label": "true-idle",
+  "note": "The request parser dispatcher instantiating the PAR parser (AuthorizationEndpointRequestParserProcessor.java:100) is intended."
+ },
+ {
+  "id": 28,
+  "label": "true-useful",
+  "note": "The generic json package annotates with serializers kept under representations.workflows (MultivaluedHashMapValue.java:27-28)."
+ },
+ {
+  "id": 29,
+  "label": "true-idle",
+  "note": "A small CLI config handler calling IoUtil.ensureFile (FileConfigHandler.java:71) is ordinary."
+ },
+ {
+  "id": 30,
+  "label": "true-idle",
+  "note": "A route lazy-loading its page (routes/KeyProvider.tsx:23) is standard wiring."
+ },
+ {
+  "id": 31,
+  "label": "true-idle",
+  "note": "Using a protocol-name constant from models (OAuth2GrantType.java:132) is trivial."
+ },
+ {
+  "id": 32,
+  "label": "true-idle",
+  "note": "One static getIssuer call from a small util (OID4VCUtil.java:36)."
+ },
+ {
+  "id": 33,
+  "label": "true-idle",
+  "note": "AuthorizationEndpoint.java:135 delegating to DeviceEndpoint is intended dispatch."
+ },
+ {
+  "id": 34,
+  "label": "true-useful",
+  "note": "services/services is a two-way grab bag (Messages, Urls, AuthenticationManager), though the theme exhibit is wrong: computeIfAbsent is on a local map (DefaultThemeManager.java:346)."
+ },
+ {
+  "id": 35,
+  "label": "true-idle",
+  "note": "server-spi models is the core domain SPI, so RealmModel being used widely and two-way (RealmModel.java:35) is by design."
+ },
+ {
+  "id": 36,
+  "label": "true-idle",
+  "note": "The links are mostly route helpers like toClient (clients/routes/Client.tsx:38), ordinary SPA navigation."
+ },
+ {
+  "id": 37,
+  "label": "true-idle",
+  "note": "A routes folder exporting to* helpers used by other features (Client.tsx:38) is intended."
+ },
+ {
+  "id": 38,
+  "label": "true-useful",
+  "note": "Session-note constants on AbstractUsernameFormAuthenticator are read by forms, protocol and organization (FreeMarkerLoginFormsProvider.java:529)."
+ },
+ {
+  "id": 39,
+  "label": "true-idle",
+  "note": "Mostly the toUser route helper (user/routes/User.tsx:37), ordinary navigation."
+ },
+ {
+  "id": 40,
+  "label": "true-useful",
+  "note": "The REST resources package is also depended on by others for permission evaluators and LoginActionsService (LoginActionsService.java:128)."
+ },
+ {
+  "id": 41,
+  "label": "true-idle",
+  "note": "StreamConfig being used by neighbouring packages of one SSF feature (StreamConfig.java:26) is ordinary."
+ },
+ {
+  "id": 42,
+  "label": "true-idle",
+  "note": "AdminEvents is a reusable tab component imported by detail pages (ClientDetails.tsx:80)."
+ },
+ {
+  "id": 43,
+  "label": "true-idle",
+  "note": "Marshalling is the central protostream type-id registry by design (Marshalling.java:51)."
+ },
+ {
+  "id": 44,
+  "label": "false",
+  "note": "These are two different ClientModel implementations, a cache adapter (cache/infinispan/ClientAdapter.java:42) and a JPA adapter (jpa/ClientAdapter.java:51), not one concept written twice."
+ },
+ {
+  "id": 45,
+  "label": "true-useful",
+  "note": "The SAN extractor is duplicated between BC and FIPS providers, differing only by library API (BCFIPSUserIdentityExtractorProvider.java:167,204)."
+ },
+ {
+  "id": 46,
+  "label": "true-useful",
+  "note": "Near-identical privileged-action helper classes are copied three times (request/SecurityActions.java:29)."
+ },
+ {
+  "id": 47,
+  "label": "true-useful",
+  "note": "The X500 name extractor is copied verbatim between the BC and FIPS providers (BCUserIdentityExtractorProvider.java:60)."
+ },
+ {
+  "id": 48,
+  "label": "true-useful",
+  "note": "ServicesUtils is duplicated in model/storage and services (ServicesUtils.java:36-39)."
+ },
+ {
+  "id": 49,
+  "label": "true-idle",
+  "note": "Infinispan and JPA entities for login failures are deliberate per-store representations (jpa/LoginFailureEntity.java:58)."
+ },
+ {
+  "id": 50,
+  "label": "false",
+  "note": "These are unrelated composite primary keys: (realm,name), (clientScopeId,realm) and (realm,type) (RequiredCredentialEntity.java:95-99)."
+ },
+ {
+  "id": 51,
+  "label": "true-idle",
+  "note": "Parallel XML-schema bindings for the SAML authentication-context base and class schemas, intended by the spec (saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/PrincipalAuthenticationMechanismType.java:50)."
+ },
+ {
+  "id": 52,
+  "label": "true-useful",
+  "note": "Quarkus carries an identical KeycloakLogger although it depends on model-jpa (quarkus/runtime/pom.xml:282)."
+ },
+ {
+  "id": 53,
+  "label": "true-idle",
+  "note": "A duplicated test-log trimming tool is test support (testsuite/LogTrimmer.java:14)."
+ },
+ {
+  "id": 54,
+  "label": "true-idle",
+  "note": "Parallel XML-schema bindings for the SAML authentication-context base and class schemas, intended by the spec (saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/IdentificationType.java:47)."
+ },
+ {
+  "id": 55,
+  "label": "true-idle",
+  "note": "Parallel XML-schema bindings for the SAML authentication-context base and class schemas, intended by the spec (saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/PasswordType.java:44)."
+ },
+ {
+  "id": 56,
+  "label": "true-idle",
+  "note": "Parallel XML-schema bindings for the SAML authentication-context base and class schemas, intended by the spec (saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/ActivationPinType.java:45)."
+ },
+ {
+  "id": 57,
+  "label": "true-idle",
+  "note": "Parallel XML-schema bindings for the SAML authentication-context base and class schemas, intended by the spec (saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/PrivateKeyProtectionType.java:44)."
+ },
+ {
+  "id": 58,
+  "label": "true-idle",
+  "note": "Two ~30-line ANTLR error collectors for different grammars in separate modules (scim/filter/ErrorListener.java:15)."
+ },
+ {
+  "id": 59,
+  "label": "true-idle",
+  "note": "Parallel XML-schema bindings for the SAML authentication-context base and class schemas, intended by the spec (saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/TimeSyncTokenType.java:43)."
+ },
+ {
+  "id": 60,
+  "label": "true-idle",
+  "note": "Parallel XML-schema bindings for the SAML authentication-context base and class schemas, intended by the spec (saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/ActivationLimitType.java:41)."
+ },
+ {
+  "id": 61,
+  "label": "true-idle",
+  "note": "Parallel XML-schema bindings for the SAML authentication-context base and class schemas, intended by the spec (saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/OperationalProtectionType.java:44)."
+ },
+ {
+  "id": 62,
+  "label": "true-idle",
+  "note": "Parallel XML-schema bindings for the SAML authentication-context base and class schemas, intended by the spec (saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/SecretKeyProtectionType.java:43)."
+ },
+ {
+  "id": 63,
+  "label": "true-idle",
+  "note": "Parallel XML-schema bindings for the SAML authentication-context base and class schemas, intended by the spec (saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/TechnicalProtectionBaseType.java:44)."
+ },
+ {
+  "id": 64,
+  "label": "true-idle",
+  "note": "Parallel XML-schema bindings for the SAML authentication-context base and class schemas, intended by the spec (saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/MediumType.java:40)."
+ },
+ {
+  "id": 65,
+  "label": "true-idle",
+  "note": "Parallel XML-schema bindings for the SAML authentication-context base and class schemas, intended by the spec (saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/AlphabetType.java:39)."
+ },
+ {
+  "id": 66,
+  "label": "true-useful",
+  "note": "The SSF add-subject wire message is declared in both core and transmitter, which depends on core (ssf/transmitter/pom.xml:21)."
+ },
+ {
+  "id": 67,
+  "label": "true-idle",
+  "note": "Parallel XML-schema bindings for the SAML authentication-context base and class schemas, intended by the spec (saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/NymType.java:38)."
+ },
+ {
+  "id": 68,
+  "label": "true-useful",
+  "note": "The interface is a copy that its own comment says to keep in sync until unified (adapters/cloned/AdapterHttpClientConfig.java:24)."
+ },
+ {
+  "id": 69,
+  "label": "true-idle",
+  "note": "Parallel XML-schema bindings for the SAML authentication-context base and class schemas, intended by the spec (saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/DeviceTypeType.java:37)."
+ },
+ {
+  "id": 70,
+  "label": "true-idle",
+  "note": "Parallel XML-schema bindings for the SAML authentication-context base and class schemas, intended by the spec (saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/LengthType.java:40)."
+ },
+ {
+  "id": 71,
+  "label": "true-useful",
+  "note": "Account UI and admin client hand-maintain the same user-profile metadata type, and only one has group (userProfileMetadata.ts:43); the 'index' difference is just an index signature."
+ },
+ {
+  "id": 72,
+  "label": "true-useful",
+  "note": "KeycloakLogService is duplicated in model/jpa and quarkus, which depends on it (KeycloakLogService.java:28)."
+ },
+ {
+  "id": 73,
+  "label": "true-idle",
+  "note": "An SPI nested class and a JSON representation are deliberate layer types with different parameter types (CredentialMetadata.java:73)."
+ },
+ {
+  "id": 74,
+  "label": "true-idle",
+  "note": "A tiny trust-all manager in a deliberately cloned adapter HttpClientBuilder (adapters/cloned/HttpClientBuilder.java:90)."
+ },
+ {
+  "id": 75,
+  "label": "true-useful",
+  "note": "The remove-subject wire message is declared in both ssf core and transmitter (resources/RemoveSubjectRequest.java:11)."
+ },
+ {
+  "id": 76,
+  "label": "true-idle",
+  "note": "Parallel XML-schema bindings for the SAML authentication-context base and class schemas, intended by the spec (saml-core-api/src/main/java/org/keycloak/dom/saml/v2/ac/classes/KeyStorageType.java:38)."
+ },
+ {
+  "id": 77,
+  "label": "true-idle",
+  "note": "A five-line local form type repeated in two components (NewPermissionPolicyDialog.tsx:44)."
+ },
+ {
+  "id": 78,
+  "label": "true-idle",
+  "note": "Per-app Playwright configs are conventional and differ intentionally (admin-ui/playwright.config.ts:10-11)."
+ },
+ {
+  "id": 79,
+  "label": "true-idle",
+  "note": "Two route definitions with different paths follow the routing convention (clients/routes/Mapper.tsx)."
+ },
+ {
+  "id": 80,
+  "label": "true-useful",
+  "note": "TokenManager is a 1775-line class mixing token business, session persistence, security and URL checks (TokenManager.java:169-221)."
+ },
+ {
+  "id": 81,
+  "label": "true-idle",
+  "note": "KeycloakServer is a test utility that launches a server, so these concerns are inherent (KeycloakServer.java:92-104)."
+ },
+ {
+  "id": 82,
+  "label": "true-idle",
+  "note": "UserSessionUtil is one cohesive session-validation utility whose touches of storage and URLs are incidental (UserSessionUtil.java:100-200)."
+ },
+ {
+  "id": 83,
+  "label": "true-idle",
+  "note": "Database is a cohesive vendor descriptor table, and drivers and JDBC URLs are its subject (Database.java:39-78)."
+ }
+]

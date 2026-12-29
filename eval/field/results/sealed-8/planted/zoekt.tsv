@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+zoekt	reversed	0	no-site	
+zoekt	reversed	1	no-site	
+zoekt	reversed	2	no-site	
+zoekt	reversed	3	no-site	
+zoekt	reversed	4	no-site	
+zoekt	reversed	5	no-site	
+zoekt	tangle	0	no-site	
+zoekt	tangle	1	no-site	
+zoekt	tangle	2	no-site	
+zoekt	tangle	3	no-site	
+zoekt	tangle	4	no-site	
+zoekt	tangle	5	no-site	
+zoekt	leak	0	found	index/limit.go :: index/limit.go
+zoekt	leak	1	found	index/tombstones.go :: index/tombstones.go
+zoekt	leak	2	found	index/builder.go :: index/builder.go
+zoekt	leak	3	found	index/tombstones.go :: index/tombstones.go
+zoekt	leak	4	missed	web/api.go :: web/api.go
+zoekt	leak	5	missed	gitindex/repocache.go :: gitindex/repocache.go
+zoekt	copied-type	0	found	RegexpAppendMatcher :: cmd/zoekt-webserver/regexpcache.go
+zoekt	copied-type	1	found	RepoListInput :: cmd/zoekt-mirror-github/api.go
+zoekt	copied-type	2	found	DisplayTruncator :: cmd/zoekt-repo-index/limit.go
+zoekt	copied-type	3	found	RegexpCompiler :: cmd/regexpcache.go
+zoekt	copied-type	4	found	CTagsParser :: internal/tenant/parser.go
+zoekt	copied-type	5	found	MockSearcher :: internal/hybridre2/mock_searcher.go
+zoekt	copied-directory	0	found	index_v2 :: index_v2/bits.go, index_v2/builder.go, index_v2/builder_unix.go, index_v2/contentprovider.go, index_v2/ctags.go, index_v2/docmatchtreecache.go, index_v2/document.go, index_v2/eval.go, index_v2/file_category.go, index_v2/hititer.go, index_v2/indexdata.go, index_v2/indexfile_unix.go, index_v2/indexfile_windows.go, index_v2/limit.go, index_v2/live_documents.go, index_v2/matchiter.go, inde
+zoekt	copied-directory	1	found	index_v2 :: index_v2/bits.go, index_v2/builder.go, index_v2/builder_unix.go, index_v2/contentprovider.go, index_v2/ctags.go, index_v2/docmatchtreecache.go, index_v2/document.go, index_v2/eval.go, index_v2/file_category.go, index_v2/hititer.go, index_v2/indexdata.go, index_v2/indexfile_unix.go, index_v2/indexfile_windows.go, index_v2/limit.go, index_v2/live_documents.go, index_v2/matchiter.go, inde
+zoekt	copied-directory	2	found	index_v2 :: index_v2/bits.go, index_v2/builder.go, index_v2/builder_unix.go, index_v2/contentprovider.go, index_v2/ctags.go, index_v2/docmatchtreecache.go, index_v2/document.go, index_v2/eval.go, index_v2/file_category.go, index_v2/hititer.go, index_v2/indexdata.go, index_v2/indexfile_unix.go, index_v2/indexfile_windows.go, index_v2/limit.go, index_v2/live_documents.go, index_v2/matchiter.go, inde
+zoekt	copied-directory	3	found	index_v2 :: index_v2/bits.go, index_v2/builder.go, index_v2/builder_unix.go, index_v2/contentprovider.go, index_v2/ctags.go, index_v2/docmatchtreecache.go, index_v2/document.go, index_v2/eval.go, index_v2/file_category.go, index_v2/hititer.go, index_v2/indexdata.go, index_v2/indexfile_unix.go, index_v2/indexfile_windows.go, index_v2/limit.go, index_v2/live_documents.go, index_v2/matchiter.go, inde
+zoekt	copied-directory	4	found	gitindex_v2 :: gitindex_v2/alternates.go, gitindex_v2/catfile.go, gitindex_v2/clone.go, gitindex_v2/clone_config.go, gitindex_v2/delete.go, gitindex_v2/filter.go, gitindex_v2/index.go, gitindex_v2/repocache.go, gitindex_v2/revparse.go, gitindex_v2/slab.go, gitindex_v2/submodule.go, gitindex_v2/tree.go
+zoekt	copied-directory	5	found	index_v2 :: index_v2/bits.go, index_v2/builder.go, index_v2/builder_unix.go, index_v2/contentprovider.go, index_v2/ctags.go, index_v2/docmatchtreecache.go, index_v2/document.go, index_v2/eval.go, index_v2/file_category.go, index_v2/hititer.go, index_v2/indexdata.go, index_v2/indexfile_unix.go, index_v2/indexfile_windows.go, index_v2/limit.go, index_v2/live_documents.go, index_v2/matchiter.go, inde
+zoekt	harmless	0	same	

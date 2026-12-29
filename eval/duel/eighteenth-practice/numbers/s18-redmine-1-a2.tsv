@@ -1,0 +1,11 @@
+1	tangle	app/models/	app/controllers/	app/models/attachment.rb	app/models/changeset.rb	app/models/mail_handler.rb
+2	tangle	app/	lib/	app/controllers/activities_controller.rb	app/controllers/admin_controller.rb	app/controllers/application_controller.rb	app/controllers/attachments_controller.rb	app/controllers/calendars_controller.rb	app/controllers/gantts_controller.rb	app/controllers/journals_controller.rb	app/controllers/projects_controller.rb	app/controllers/repositories_controller.rb	app/controllers/search_controller.rb	app/controllers/settings_controller.rb	app/controllers/timelog_controller.rb
+3	many-concerns	lib/tasks/migrate_from_trac.rake
+4	copied-directory	app/controllers/context_menus	app/controllers/quick_actions
+5	copied-directory	app/javascript/markup_editor	app/javascript/wiki_formatting
+6	copied-type	lib/redmine/wiki_formatting/common_mark/html_parser.rb	lib/redmine/wiki_formatting/textile/html_parser.rb
+7	copied-type	app/javascript/controllers/reports/details_controller.js	app/javascript/controllers/repositories/stats_controller.js
+8	copied-type	lib/redmine/wiki_formatting/common_mark/formatter.rb	lib/redmine/wiki_formatting/textile/formatter.rb
+9	copied-type	lib/generators/redmine_plugin/redmine_plugin_generator.rb	lib/generators/redmine_plugin_controller/redmine_plugin_controller_generator.rb
+10	copied-type	lib/redmine/wiki_formatting/common_mark/syntax_highlight_scrubber.rb	lib/redmine/wiki_formatting/textile/syntax_highlight_scrubber.rb
+11	copied-type	app/models/repository/revision_info.rb	lib/redmine/scm/adapters/abstract_adapter.rb

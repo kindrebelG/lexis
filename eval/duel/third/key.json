@@ -1,0 +1,1279 @@
+{
+ "atuin-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "crates/atuin-domain",
+    "crates/atuin-domain/src/record/tag.rs"
+   ],
+   "files": [
+    "crates/atuin-domain/src/record/tag.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "crates/atuin-octavo",
+    "crates/atuin-common"
+   ],
+   "files": [
+    "crates/atuin-common/src/db/mod.rs",
+    "crates/atuin-common/src/db/sqlite/mod.rs",
+    "crates/atuin-common/src/dirs.rs",
+    "crates/atuin-common/src/fs/private.rs",
+    "crates/atuin-common/src/futures/stream/chunked.rs",
+    "crates/atuin-common/src/harnesstools/mod.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "crates/atuin-common/src/os/unix/process.rs"
+   ],
+   "files": [
+    "crates/atuin-common/src/os/unix/process.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "CliOutput"
+   ],
+   "files": [
+    "crates/atuin-daemon/src/sync/engine/cli.rs"
+   ],
+   "source": "crates/atuin-common/src/harnesstools/hermes/cli.rs"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "crates/atuin-client/src/ai_session/database_common"
+   ],
+   "files": [
+    "crates/atuin-client/src/ai_session/database_common/convert.rs",
+    "crates/atuin-client/src/ai_session/database_common/damage.rs",
+    "crates/atuin-client/src/ai_session/database_common/files.rs",
+    "crates/atuin-client/src/ai_session/database_common/format.rs",
+    "crates/atuin-client/src/ai_session/database_common/heads.rs",
+    "crates/atuin-client/src/ai_session/database_common/id_key.rs",
+    "crates/atuin-client/src/ai_session/database_common/index.rs",
+    "crates/atuin-client/src/ai_session/database_common/maintainer.rs",
+    "crates/atuin-client/src/ai_session/database_common/query.rs",
+    "crates/atuin-client/src/ai_session/database_common/search.rs",
+    "crates/atuin-client/src/ai_session/database_common/watermark.rs",
+    "crates/atuin-client/src/ai_session/database_common/write.rs"
+   ],
+   "source": null
+  }
+ ],
+ "atuin-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "crates/atuin-pty-proxy",
+    "crates/atuin-pty-proxy/src/capture.rs"
+   ],
+   "files": [
+    "crates/atuin-pty-proxy/src/capture.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "crates/atuin-octavo",
+    "crates/atuin-client"
+   ],
+   "files": [
+    "crates/atuin-client/src/ai_session/model.rs",
+    "crates/atuin-client/src/lua_config/sharing.rs",
+    "crates/atuin-client/src/lua_config/upload.rs",
+    "crates/atuin-client/src/settings.rs",
+    "crates/atuin-client/src/settings/db_location.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "crates/atuin-common/src/fs/tree_watcher/walk.rs"
+   ],
+   "files": [
+    "crates/atuin-common/src/fs/tree_watcher/walk.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "ActiveGuard"
+   ],
+   "files": [
+    "crates/atuin-common/src/os/unix/signals.rs"
+   ],
+   "source": "crates/atuin-wrapped-gfx/src/term/signals.rs"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "crates/atuin-common/src/path_common"
+   ],
+   "files": [
+    "crates/atuin-common/src/path_common/absolute.rs",
+    "crates/atuin-common/src/path_common/display_rich.rs",
+    "crates/atuin-common/src/path_common/mod.rs",
+    "crates/atuin-common/src/path_common/serde_with.rs",
+    "crates/atuin-common/src/path_common/words.rs"
+   ],
+   "source": null
+  }
+ ],
+ "firefly-iii-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "app/Support",
+    "app/Support/Validation/ValidatesAmountsTrait.php"
+   ],
+   "files": [
+    "app/Support/Validation/ValidatesAmountsTrait.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/TransactionRules",
+    "app/Repositories"
+   ],
+   "files": [
+    "app/Repositories/Account/AccountRepositoryInterface.php",
+    "app/Repositories/Bill/BillRepositoryInterface.php",
+    "app/Repositories/Journal/JournalRepositoryInterface.php",
+    "app/Repositories/PiggyBank/PiggyBankRepositoryInterface.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "none": true
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "UpgradesBillsToRules"
+   ],
+   "files": [
+    "app/Api/V1/Controllers/Autocomplete/UpgradesBillsToRules.php"
+   ],
+   "source": "app/Console/Commands/Upgrade/UpgradesBillsToRules.php"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "app/Rules_core"
+   ],
+   "files": [
+    "app/Rules_core/BelongsUser.php",
+    "app/Rules_core/BelongsUserGroup.php",
+    "app/Rules_core/IsAllowedGroupAction.php",
+    "app/Rules_core/IsAssetAccountId.php",
+    "app/Rules_core/IsBoolean.php",
+    "app/Rules_core/IsDateOrTime.php",
+    "app/Rules_core/IsDefaultUserGroupName.php",
+    "app/Rules_core/IsDuplicateTransaction.php",
+    "app/Rules_core/IsFilterValueIn.php",
+    "app/Rules_core/IsTransferAccount.php",
+    "app/Rules_core/IsValidActionExpression.php",
+    "app/Rules_core/IsValidAmount.php",
+    "app/Rules_core/IsValidAttachmentModel.php",
+    "app/Rules_core/IsValidBulkClause.php",
+    "app/Rules_core/IsValidDateRange.php",
+    "app/Rules_core/IsValidFilterInstruction.php",
+    "app/Rules_core/IsValidPositiveAmount.php",
+    "app/Rules_core/IsValidSortInstruction.php",
+    "app/Rules_core/IsValidZeroOrMoreAmount.php",
+    "app/Rules_core/LessThanPiggyTarget.php",
+    "app/Rules_core/UniqueAccountNumber.php",
+    "app/Rules_core/UniqueIban.php",
+    "app/Rules_core/ValidJournals.php",
+    "app/Rules_core/ValidRecurrenceRepetitionType.php",
+    "app/Rules_core/ValidRecurrenceRepetitionValue.php"
+   ],
+   "source": null
+  }
+ ],
+ "firefly-iii-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "app/Api/V1/Requests/Generic",
+    "app/Api/V1/Requests/Generic/QueryRequest.php"
+   ],
+   "files": [
+    "app/Api/V1/Requests/Generic/QueryRequest.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/TransactionRules",
+    "app/Exceptions"
+   ],
+   "files": [
+    "app/Exceptions/FireflyException.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "none": true
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "OutputsVersion"
+   ],
+   "files": [
+    "app/Generator/Report/Account/OutputsVersion.php"
+   ],
+   "source": "app/Console/Commands/System/OutputsVersion.php"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "app/Listeners/Security/System_core"
+   ],
+   "files": [
+    "app/Listeners/Security/System_core/ChecksForNewVersion.php",
+    "app/Listeners/Security/System_core/HandlesNewUserRegistration.php",
+    "app/Listeners/Security/System_core/NotifiesAboutNewInvitation.php",
+    "app/Listeners/Security/System_core/NotifiesOwnerAboutNewVersion.php",
+    "app/Listeners/Security/System_core/NotifiesOwnerAboutUnknownUser.php"
+   ],
+   "source": null
+  }
+ ],
+ "ghostfolio-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "apps/client/src/app/components",
+    "apps/client/src/app/components/markets/markets.component.ts"
+   ],
+   "files": [
+    "apps/client/src/app/components/markets/markets.component.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "libs/common/src/lib/dtos",
+    "libs/common/src/lib/validators"
+   ],
+   "files": [
+    "libs/common/src/lib/validators/is-currency-code.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "libs/common/src/lib/types/holding-type.type.ts"
+   ],
+   "files": [
+    "libs/common/src/lib/types/holding-type.type.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "PublicKeyCredentialRequestOptionsJSON"
+   ],
+   "files": [
+    "apps/client/src/app/pages/register/user-account-registration-dialog/interfaces/simplewebauthn.interface.ts"
+   ],
+   "source": "libs/common/src/lib/interfaces/simplewebauthn.interface.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "apps/api/src/app/portfolio_common"
+   ],
+   "files": [
+    "apps/api/src/app/portfolio_common/current-rate.service.mock.ts",
+    "apps/api/src/app/portfolio_common/current-rate.service.ts",
+    "apps/api/src/app/portfolio_common/get-details.dto.ts",
+    "apps/api/src/app/portfolio_common/get-dividends.dto.ts",
+    "apps/api/src/app/portfolio_common/get-holdings.dto.ts",
+    "apps/api/src/app/portfolio_common/get-investments.dto.ts",
+    "apps/api/src/app/portfolio_common/get-performance.dto.ts",
+    "apps/api/src/app/portfolio_common/portfolio.controller.ts",
+    "apps/api/src/app/portfolio_common/portfolio.module.ts",
+    "apps/api/src/app/portfolio_common/portfolio.service.ts",
+    "apps/api/src/app/portfolio_common/rules.service.ts",
+    "apps/api/src/app/portfolio_common/update-holding-tags.dto.ts"
+   ],
+   "source": null
+  }
+ ],
+ "ghostfolio-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "apps/api/src/app/portfolio/interfaces",
+    "apps/api/src/app/portfolio/interfaces/date-range-interval.interface.ts"
+   ],
+   "files": [
+    "apps/api/src/app/portfolio/interfaces/date-range-interval.interface.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "libs/common/src/lib/dtos",
+    "libs/common/src/lib/validators"
+   ],
+   "files": [
+    "libs/common/src/lib/validators/is-currency-code.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "apps/api/src/guards/impersonation.guard.ts"
+   ],
+   "files": [
+    "apps/api/src/guards/impersonation.guard.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "PublicKeyCredentialRequestOptionsJSON"
+   ],
+   "files": [
+    "apps/client/src/app/pages/blog/2025/09/hacktoberfest-2025/simplewebauthn.interface.ts"
+   ],
+   "source": "libs/common/src/lib/interfaces/simplewebauthn.interface.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "apps/api/src/helper_common"
+   ],
+   "files": [
+    "apps/api/src/helper_common/account.helper.ts",
+    "apps/api/src/helper_common/activity.helper.ts",
+    "apps/api/src/helper_common/bearer-token.helper.ts",
+    "apps/api/src/helper_common/country.helper.ts",
+    "apps/api/src/helper_common/data-source.helper.ts",
+    "apps/api/src/helper_common/date.test-utils.ts",
+    "apps/api/src/helper_common/execution-context.helper.ts",
+    "apps/api/src/helper_common/language.helper.ts",
+    "apps/api/src/helper_common/markdown-table.helper.ts",
+    "apps/api/src/helper_common/mcp-oauth.helper.ts",
+    "apps/api/src/helper_common/object.helper.ts",
+    "apps/api/src/helper_common/portfolio.helper.ts",
+    "apps/api/src/helper_common/redis.helper.ts",
+    "apps/api/src/helper_common/sector.helper.ts",
+    "apps/api/src/helper_common/security-headers.helper.ts",
+    "apps/api/src/helper_common/ssrf-guard.helper.ts",
+    "apps/api/src/helper_common/string.helper.ts",
+    "apps/api/src/helper_common/user-agent.helper.ts",
+    "apps/api/src/helper_common/web-fetch.helper.ts"
+   ],
+   "source": null
+  }
+ ],
+ "jellyfin-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "Jellyfin.Data",
+    "Jellyfin.Data/Enums/BaseItemKind.cs"
+   ],
+   "files": [
+    "Jellyfin.Data/Enums/BaseItemKind.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "MediaBrowser.Controller/Library",
+    "MediaBrowser.Controller/Dto"
+   ],
+   "files": [
+    "MediaBrowser.Controller/Dto/DtoOptions.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "MediaBrowser.Model/MediaInfo/BlurayDiscInfo.cs"
+   ],
+   "files": [
+    "MediaBrowser.Model/MediaInfo/BlurayDiscInfo.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "SessionEndedLogger"
+   ],
+   "files": [
+    "MediaBrowser.Providers/Plugins/Omdb/SessionEndedLogger.cs"
+   ],
+   "source": "Jellyfin.Server.Implementations/Events/Consumers/Session/SessionEndedLogger.cs"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "MediaBrowser.Controller/Events/Updates_core"
+   ],
+   "files": [
+    "MediaBrowser.Controller/Events/Updates_core/PluginInstallationCancelledEventArgs.cs",
+    "MediaBrowser.Controller/Events/Updates_core/PluginInstalledEventArgs.cs",
+    "MediaBrowser.Controller/Events/Updates_core/PluginInstallingEventArgs.cs",
+    "MediaBrowser.Controller/Events/Updates_core/PluginUninstalledEventArgs.cs",
+    "MediaBrowser.Controller/Events/Updates_core/PluginUpdatedEventArgs.cs"
+   ],
+   "source": null
+  }
+ ],
+ "jellyfin-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "MediaBrowser.Controller",
+    "MediaBrowser.Controller/Net/WebSocketMessages/IInboundWebSocketMessage.cs"
+   ],
+   "files": [
+    "MediaBrowser.Controller/Net/WebSocketMessages/IInboundWebSocketMessage.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/Jellyfin.LiveTv",
+    "src/Jellyfin.Database"
+   ],
+   "files": [
+    "src/Jellyfin.Database/Jellyfin.Database.Implementations/Enums/PermissionKind.cs",
+    "src/Jellyfin.Database/Jellyfin.Database.Implementations/Enums/SortOrder.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "Emby.Naming/Video/ExtraRuleResolver.cs"
+   ],
+   "files": [
+    "Emby.Naming/Video/ExtraRuleResolver.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "PluginUpdatedLogger"
+   ],
+   "files": [
+    "MediaBrowser.Controller/Streaming/PluginUpdatedLogger.cs"
+   ],
+   "source": "Jellyfin.Server.Implementations/Events/Consumers/Updates/PluginUpdatedLogger.cs"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/Jellyfin.Drawing.Skia_shared"
+   ],
+   "files": [
+    "src/Jellyfin.Drawing.Skia_shared/PercentPlayedDrawer.cs",
+    "src/Jellyfin.Drawing.Skia_shared/SkiaEncoder.cs",
+    "src/Jellyfin.Drawing.Skia_shared/SkiaExtensions.cs",
+    "src/Jellyfin.Drawing.Skia_shared/SkiaHelper.cs",
+    "src/Jellyfin.Drawing.Skia_shared/SplashscreenBuilder.cs",
+    "src/Jellyfin.Drawing.Skia_shared/StripCollageBuilder.cs",
+    "src/Jellyfin.Drawing.Skia_shared/SvgSecurityValidator.cs",
+    "src/Jellyfin.Drawing.Skia_shared/UnplayedCountIndicator.cs"
+   ],
+   "source": null
+  }
+ ],
+ "mastodon-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "app/chewy",
+    "app/chewy/public_statuses_index.rb"
+   ],
+   "files": [
+    "app/chewy/public_statuses_index.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/javascript/mastodon/hooks",
+    "app/javascript/mastodon/store"
+   ],
+   "files": [
+    "app/javascript/mastodon/store/typed_functions.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "lib/paperclip/vips_lazy_thumbnail.rb"
+   ],
+   "files": [
+    "lib/paperclip/vips_lazy_thumbnail.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "ApiPreviewCardAuthorJSON"
+   ],
+   "files": [
+    "app/javascript/mastodon/components/hotkeys/statuses.ts"
+   ],
+   "source": "app/javascript/mastodon/api_types/statuses.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "app/javascript/mastodon/actions_shared"
+   ],
+   "files": [
+    "app/javascript/mastodon/actions_shared/account_notes.ts",
+    "app/javascript/mastodon/actions_shared/accounts_familiar_followers.ts",
+    "app/javascript/mastodon/actions_shared/accounts_typed.ts",
+    "app/javascript/mastodon/actions_shared/alerts.ts",
+    "app/javascript/mastodon/actions_shared/app.ts",
+    "app/javascript/mastodon/actions_shared/compose_path.ts",
+    "app/javascript/mastodon/actions_shared/compose_typed.ts",
+    "app/javascript/mastodon/actions_shared/directory.ts",
+    "app/javascript/mastodon/actions_shared/domain_blocks_typed.ts",
+    "app/javascript/mastodon/actions_shared/dropdown_menu.ts",
+    "app/javascript/mastodon/actions_shared/emojis.ts",
+    "app/javascript/mastodon/actions_shared/featured_tags.ts",
+    "app/javascript/mastodon/actions_shared/interactions_typed.ts",
+    "app/javascript/mastodon/actions_shared/lists_typed.ts",
+    "app/javascript/mastodon/actions_shared/markers.ts",
+    "app/javascript/mastodon/actions_shared/modal.ts",
+    "app/javascript/mastodon/actions_shared/notification_groups.ts",
+    "app/javascript/mastodon/actions_shared/notification_policies.ts",
+    "app/javascript/mastodon/actions_shared/notification_requests.ts",
+    "app/javascript/mastodon/actions_shared/notifications_typed.ts",
+    "app/javascript/mastodon/actions_shared/picture_in_picture.ts",
+    "app/javascript/mastodon/actions_shared/polls.ts",
+    "app/javascript/mastodon/actions_shared/search.ts",
+    "app/javascript/mastodon/actions_shared/server.ts",
+    "app/javascript/mastodon/actions_shared/statuses_typed.ts",
+    "app/javascript/mastodon/actions_shared/suggestions.ts",
+    "app/javascript/mastodon/actions_shared/tags_typed.ts",
+    "app/javascript/mastodon/actions_shared/timelines_typed.ts"
+   ],
+   "source": null
+  }
+ ],
+ "mastodon-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "app/javascript/mastodon/api",
+    "app/javascript/mastodon/api/compose.ts"
+   ],
+   "files": [
+    "app/javascript/mastodon/api/compose.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/javascript/mastodon/components/status",
+    "app/javascript/mastodon/components/display_name"
+   ],
+   "files": [
+    "app/javascript/mastodon/components/display_name/default.tsx",
+    "app/javascript/mastodon/components/display_name/index.tsx",
+    "app/javascript/mastodon/components/display_name/simple.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "app/controllers/admin/settings/registrations_controller.rb"
+   ],
+   "files": [
+    "app/controllers/admin/settings/registrations_controller.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "PIPMediaProps"
+   ],
+   "files": [
+    "app/javascript/mastodon/components/account_bio/picture_in_picture.ts"
+   ],
+   "source": "app/javascript/mastodon/reducers/picture_in_picture.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "app/presenters_common"
+   ],
+   "files": [
+    "app/presenters_common/account_relationships_presenter.rb",
+    "app/presenters_common/annual_reports_presenter.rb",
+    "app/presenters_common/domain_block_preview_presenter.rb",
+    "app/presenters_common/export_summary.rb",
+    "app/presenters_common/familiar_followers_presenter.rb",
+    "app/presenters_common/filter_result_presenter.rb",
+    "app/presenters_common/grouped_notifications_presenter.rb",
+    "app/presenters_common/initial_state_presenter.rb",
+    "app/presenters_common/instance_presenter.rb",
+    "app/presenters_common/language_presenter.rb",
+    "app/presenters_common/oauth_metadata_presenter.rb",
+    "app/presenters_common/status_relationships_presenter.rb",
+    "app/presenters_common/tag_relationships_presenter.rb"
+   ],
+   "source": null
+  }
+ ],
+ "mealie-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "mealie/services/openai",
+    "mealie/services/openai/transcription.py"
+   ],
+   "files": [
+    "mealie/services/openai/transcription.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "frontend/app/lib/api/public",
+    "frontend/app/lib/api/base"
+   ],
+   "files": [
+    "frontend/app/lib/api/base/base-clients.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "frontend/app/lib/validators/url.ts"
+   ],
+   "files": [
+    "frontend/app/lib/validators/url.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "PlanEntrySave"
+   ],
+   "files": [
+    "frontend/app/composables/shopping-list-page/meal-plan.ts"
+   ],
+   "source": "frontend/app/lib/api/types/meal-plan.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "dev/code-generation/utils_core"
+   ],
+   "files": [
+    "dev/code-generation/utils_core/__init__.py",
+    "dev/code-generation/utils_core/anonymize_backups.py",
+    "dev/code-generation/utils_core/open_api_parser.py",
+    "dev/code-generation/utils_core/route.py",
+    "dev/code-generation/utils_core/static.py",
+    "dev/code-generation/utils_core/template.py"
+   ],
+   "source": null
+  }
+ ],
+ "mealie-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "mealie/repos",
+    "mealie/repos/repository_factory.py"
+   ],
+   "files": [
+    "mealie/repos/repository_factory.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "frontend/app/composables/store",
+    "frontend/app/composables/partials"
+   ],
+   "files": [
+    "frontend/app/composables/partials/use-store-factory.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "frontend/app/lib/validators/inputs.ts"
+   ],
+   "files": [
+    "frontend/app/lib/validators/inputs.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "RecipeCommentUser"
+   ],
+   "files": [
+    "mealie/schema/admin/recipe_comments.py"
+   ],
+   "source": "mealie/schema/recipe/recipe_comments.py"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "mealie/schema/openai_common"
+   ],
+   "files": [
+    "mealie/schema/openai_common/__init__.py",
+    "mealie/schema/openai_common/_base.py",
+    "mealie/schema/openai_common/compiled_source.py",
+    "mealie/schema/openai_common/general.py",
+    "mealie/schema/openai_common/organizers.py",
+    "mealie/schema/openai_common/recipe.py",
+    "mealie/schema/openai_common/recipe_ingredient.py"
+   ],
+   "source": null
+  }
+ ],
+ "memos-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "web/src/types",
+    "web/src/types/proto/api/instance_service_pb.ts"
+   ],
+   "files": [
+    "web/src/types/proto/api/instance_service_pb.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "web/src/components/CalendarView",
+    "web/src/components/MemoEditor"
+   ],
+   "files": [
+    "web/src/components/MemoEditor/MemoEditor.tsx",
+    "web/src/components/MemoEditor/edit/hooks/useLocation.ts",
+    "web/src/components/MemoEditor/edit/utils/deriveDefaultCreateTime.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "web/src/router/guards.tsx"
+   ],
+   "files": [
+    "web/src/router/guards.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "MemoReadStore"
+   ],
+   "files": [
+    "server/fileserver/memo_resolve.go"
+   ],
+   "source": "core/access/memo_resolve.go"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "web/src/components/DrawingSheet_shared"
+   ],
+   "files": [
+    "web/src/components/DrawingSheet_shared/DrawingFrame.tsx",
+    "web/src/components/DrawingSheet_shared/DrawingSheet.tsx",
+    "web/src/components/DrawingSheet_shared/DrawingViewer.tsx",
+    "web/src/components/DrawingSheet_shared/drawing.ts",
+    "web/src/components/DrawingSheet_shared/index.ts",
+    "web/src/components/DrawingSheet_shared/useCanvasTheme.ts"
+   ],
+   "source": null
+  }
+ ],
+ "memos-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "web/src/lib",
+    "web/src/lib/tag.ts"
+   ],
+   "files": [
+    "web/src/lib/tag.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "web/src/hooks",
+    "web/src/utils"
+   ],
+   "files": [
+    "web/src/utils/attachment.ts",
+    "web/src/utils/i18n.ts",
+    "web/src/utils/media-item.ts",
+    "web/src/utils/theme.ts",
+    "web/src/utils/user.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "web/src/auth-state.ts"
+   ],
+   "files": [
+    "web/src/auth-state.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "TagAction"
+   ],
+   "files": [
+    "web/src/components/CalendarView/extensions.ts"
+   ],
+   "source": "web/src/components/MemoEditor/edit/extensions.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "web/src/components/CalendarView_common"
+   ],
+   "files": [
+    "web/src/components/CalendarView_common/CalendarDayCell.tsx",
+    "web/src/components/CalendarView_common/CalendarGrid.tsx",
+    "web/src/components/CalendarView_common/CalendarHeader.tsx",
+    "web/src/components/CalendarView_common/CalendarLink.tsx",
+    "web/src/components/CalendarView_common/CalendarView.tsx",
+    "web/src/components/CalendarView_common/CalendarYear.tsx",
+    "web/src/components/CalendarView_common/dayModel.ts",
+    "web/src/components/CalendarView_common/extensions.ts",
+    "web/src/components/CalendarView_common/index.ts",
+    "web/src/components/CalendarView_common/paths.ts",
+    "web/src/components/CalendarView_common/useMonthMemos.ts"
+   ],
+   "source": null
+  }
+ ],
+ "thingsboard-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "common/util",
+    "common/util/src/main/java/org/thingsboard/common/util/ThingsBoardExecutors.java"
+   ],
+   "files": [
+    "common/util/src/main/java/org/thingsboard/common/util/ThingsBoardExecutors.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "common/data/src/main/java/org/thingsboard/server/common/data/notification",
+    "common/data/src/main/java/org/thingsboard/server/common/data/util"
+   ],
+   "files": [
+    "common/data/src/main/java/org/thingsboard/server/common/data/util/CollectionsUtil.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "common/data/src/main/java/org/thingsboard/server/common/data/notification/rule/DefaultNotificationRuleRecipientsConfig.java"
+   ],
+   "files": [
+    "common/data/src/main/java/org/thingsboard/server/common/data/notification/rule/DefaultNotificationRuleRecipientsConfig.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "AiStepMark"
+   ],
+   "files": [
+    "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/indicator/ai-step-mark.component.ts"
+   ],
+   "source": "ui-ngx/src/app/modules/home/components/ai/ai-step-mark.component.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "common/data/src/main/java/org/thingsboard/server/common/data/security_shared"
+   ],
+   "files": [
+    "common/data/src/main/java/org/thingsboard/server/common/data/security_shared/Authority.java",
+    "common/data/src/main/java/org/thingsboard/server/common/data/security_shared/DeviceCredentials.java",
+    "common/data/src/main/java/org/thingsboard/server/common/data/security_shared/DeviceCredentialsFilter.java",
+    "common/data/src/main/java/org/thingsboard/server/common/data/security_shared/DeviceCredentialsType.java",
+    "common/data/src/main/java/org/thingsboard/server/common/data/security_shared/DeviceTokenCredentials.java",
+    "common/data/src/main/java/org/thingsboard/server/common/data/security_shared/DeviceX509Credentials.java",
+    "common/data/src/main/java/org/thingsboard/server/common/data/security_shared/UserAuthSettings.java",
+    "common/data/src/main/java/org/thingsboard/server/common/data/security_shared/UserCredentials.java"
+   ],
+   "source": null
+  }
+ ],
+ "thingsboard-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "common/report/src/main/java/org/thingsboard/server/report/context",
+    "common/report/src/main/java/org/thingsboard/server/report/context/TbReportCtx.java"
+   ],
+   "files": [
+    "common/report/src/main/java/org/thingsboard/server/report/context/TbReportCtx.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "common/data/src/main/java/org/thingsboard/server/common/data/agent",
+    "common/data/src/main/java/org/thingsboard/server/common/data/id"
+   ],
+   "files": [
+    "common/data/src/main/java/org/thingsboard/server/common/data/id/AgentAppProfileId.java",
+    "common/data/src/main/java/org/thingsboard/server/common/data/id/AgentAppUnitId.java",
+    "common/data/src/main/java/org/thingsboard/server/common/data/id/AgentApplicationId.java",
+    "common/data/src/main/java/org/thingsboard/server/common/data/id/AgentBulkActionId.java",
+    "common/data/src/main/java/org/thingsboard/server/common/data/id/AgentProfileId.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "ui-ngx/src/app/modules/home/components/widget/config/basic/button/segmented-button-basic-config.component.ts"
+   ],
+   "files": [
+    "ui-ngx/src/app/modules/home/components/widget/config/basic/button/segmented-button-basic-config.component.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "MapTooltipTagActionsComponent"
+   ],
+   "files": [
+    "ui-ngx/src/app/modules/home/pages/notification/settings/map-tooltip-tag-actions.component.ts"
+   ],
+   "source": "ui-ngx/src/app/modules/home/components/widget/lib/settings/common/map/map-tooltip-tag-actions.component.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "common/dao-api/src/main/java/org/thingsboard/server/dao/agent_common"
+   ],
+   "files": [
+    "common/dao-api/src/main/java/org/thingsboard/server/dao/agent_common/AgentAppEventService.java",
+    "common/dao-api/src/main/java/org/thingsboard/server/dao/agent_common/AgentAppProfileService.java",
+    "common/dao-api/src/main/java/org/thingsboard/server/dao/agent_common/AgentAppUnitService.java",
+    "common/dao-api/src/main/java/org/thingsboard/server/dao/agent_common/AgentApplicationService.java",
+    "common/dao-api/src/main/java/org/thingsboard/server/dao/agent_common/AgentBulkActionService.java",
+    "common/dao-api/src/main/java/org/thingsboard/server/dao/agent_common/AgentProfileService.java",
+    "common/dao-api/src/main/java/org/thingsboard/server/dao/agent_common/AgentService.java"
+   ],
+   "source": null
+  }
+ ],
+ "umami-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "src/components/hooks",
+    "src/components/hooks/useMessages.ts"
+   ],
+   "files": [
+    "src/components/hooks/useMessages.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/components",
+    "src/queries"
+   ],
+   "files": [
+    "src/queries/prisma/apiKey.ts",
+    "src/queries/prisma/report.ts",
+    "src/queries/prisma/team.ts",
+    "src/queries/prisma/user.ts",
+    "src/queries/prisma/website.ts",
+    "src/queries/sql/attribution/getAttribution.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/app/(main)/websites/[websiteId]/settings/WebsiteSettingsHeader.tsx"
+   ],
+   "files": [
+    "src/app/(main)/websites/[websiteId]/settings/WebsiteSettingsHeader.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "SaveRevenueArgs"
+   ],
+   "files": [
+    "src/app/api/websites/[websiteId]/session-data/property-series/saveRevenue.ts"
+   ],
+   "source": "src/queries/sql/events/saveRevenue.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/app/(main)_shared"
+   ],
+   "files": [
+    "src/app/(main)_shared/App.tsx",
+    "src/app/(main)_shared/MobileNav.tsx",
+    "src/app/(main)_shared/SideNav.tsx",
+    "src/app/(main)_shared/TopNav.tsx",
+    "src/app/(main)_shared/UpdateNotice.tsx",
+    "src/app/(main)_shared/error.tsx",
+    "src/app/(main)_shared/layout.tsx"
+   ],
+   "source": null
+  }
+ ],
+ "umami-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "src/components/hooks",
+    "src/components/hooks/useModified.ts"
+   ],
+   "files": [
+    "src/components/hooks/useModified.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/components/input",
+    "src/components/common"
+   ],
+   "files": [
+    "src/components/common/ComboBox.tsx",
+    "src/components/common/ControlledDialog.tsx",
+    "src/components/common/DateDisplay.tsx",
+    "src/components/common/ExternalLink.tsx",
+    "src/components/common/FilterRecord.tsx",
+    "src/components/common/IconLabel.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/app/(main)/settings/preferences/DateRangeSetting.tsx"
+   ],
+   "files": [
+    "src/app/(main)/settings/preferences/DateRangeSetting.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "EventExpandedMetricParameters"
+   ],
+   "files": [
+    "src/app/(main)/settings/teams/[teamId]/getEventExpandedMetrics.ts"
+   ],
+   "source": "src/queries/sql/events/getEventExpandedMetrics.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/components/charts_core"
+   ],
+   "files": [
+    "src/components/charts_core/BarChart.tsx",
+    "src/components/charts_core/BubbleChart.tsx",
+    "src/components/charts_core/Chart.tsx",
+    "src/components/charts_core/ChartAnnotationMarkers.tsx",
+    "src/components/charts_core/ChartTooltip.tsx",
+    "src/components/charts_core/DistributionBarChart.tsx",
+    "src/components/charts_core/PieChart.tsx"
+   ],
+   "source": null
+  }
+ ],
+ "woodpecker-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "pipeline",
+    "pipeline/errors/linter.go"
+   ],
+   "files": [
+    "pipeline/errors/linter.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "none": true
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "shared/utils/slices.go"
+   ],
+   "files": [
+    "shared/utils/slices.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "CloneSecret"
+   ],
+   "files": [
+    "server/pubsub/repo.go"
+   ],
+   "source": "server/model/repo.go"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "pipeline/backend/types_shared"
+   ],
+   "files": [
+    "pipeline/backend/types_shared/auth.go",
+    "pipeline/backend/types_shared/backend.go",
+    "pipeline/backend/types_shared/config.go",
+    "pipeline/backend/types_shared/conn.go",
+    "pipeline/backend/types_shared/errors.go",
+    "pipeline/backend/types_shared/network.go",
+    "pipeline/backend/types_shared/secret.go",
+    "pipeline/backend/types_shared/stage.go",
+    "pipeline/backend/types_shared/state.go",
+    "pipeline/backend/types_shared/step.go"
+   ],
+   "source": null
+  }
+ ],
+ "woodpecker-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "server/model",
+    "server/model/repo.go"
+   ],
+   "files": [
+    "server/model/repo.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "none": true
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "pipeline/backend/types/stage.go"
+   ],
+   "files": [
+    "pipeline/backend/types/stage.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "ErrStepDuplicateName"
+   ],
+   "files": [
+    "cli/admin/errors.go"
+   ],
+   "source": "pipeline/frontend/yaml/compiler/errors.go"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "server/router/middleware/session_shared"
+   ],
+   "files": [
+    "server/router/middleware/session_shared/agent.go",
+    "server/router/middleware/session_shared/org.go",
+    "server/router/middleware/session_shared/pagination.go",
+    "server/router/middleware/session_shared/pipeline.go",
+    "server/router/middleware/session_shared/repo.go",
+    "server/router/middleware/session_shared/step.go",
+    "server/router/middleware/session_shared/user.go"
+   ],
+   "source": null
+  }
+ ]
+}

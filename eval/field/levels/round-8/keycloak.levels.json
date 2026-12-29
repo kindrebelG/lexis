@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 53 records the SSO-session and principal mapping into an Infinispan cache through simple put/remove calls, about half single sign-on and half caching."
+ },
+ {
+  "id": 1,
+  "level": 2,
+  "mixes": true,
+  "why": "The JPA table, column and named-query annotations (line 41) sit on the same class that defines a realm's required action."
+ },
+ {
+  "id": 2,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 50 picks the SAML writer per object type and delegates the XML work, so SAML types and serialization share the file evenly."
+ },
+ {
+  "id": 3,
+  "level": 4,
+  "mixes": false,
+  "why": "The interface at line 34 is purely the client-authentication contract in flow terms."
+ },
+ {
+  "id": 4,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 105 holds SAML signing and encryption key settings alongside keystore file, password and PEM details."
+ },
+ {
+  "id": 5,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 27 only registers the email sender service provider interface."
+ },
+ {
+  "id": 6,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 90 installs TLS filters into an LDAP server's network chain."
+ },
+ {
+  "id": 7,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 61 resolves keys from environment variables and system properties under an allow-list."
+ },
+ {
+  "id": 8,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 35 asks the application server's service registry whether an Elytron security domain exists."
+ },
+ {
+  "id": 9,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 40 maps LDAP root DSE attribute names to capability types, a small value object half protocol and half data holder."
+ },
+ {
+  "id": 10,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 33 declares the client policy condition's URI scheme and trusted domain options, with some provider plumbing."
+ },
+ {
+  "id": 11,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 12 defines the fields of a shared-signals stream creation request with JSON annotations."
+ },
+ {
+  "id": 12,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 43 is a generic integer parse and range validator."
+ },
+ {
+  "id": 13,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 37 is provider factory boilerplate for client types behind a feature flag (line 61)."
+ },
+ {
+  "id": 14,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 78 sets JDBC network and query timeouts when a connection is acquired."
+ },
+ {
+  "id": 15,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 29 is SPI registration for group storage plus its cache and priority config properties."
+ },
+ {
+  "id": 16,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 139 builds and submits an authorization policy evaluation request inside a React form."
+ },
+ {
+  "id": 17,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 151 creates and updates protocol mappers for clients and client scopes within UI code."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 30 is a browser test page object locating elements on the login info page."
+ },
+ {
+  "id": 19,
+  "level": 2,
+  "mixes": true,
+  "why": "Line 42 reads XML attributes straight into SAML SubjectConfirmationData fields."
+ }
+]

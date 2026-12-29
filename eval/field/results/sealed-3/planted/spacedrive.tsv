@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+spacedrive	reversed	0	found	packages/interface/src/contexts | packages/interface/src/contexts/ServerContext.tsx :: packages/interface/src/contexts/ServerContext.tsx
+spacedrive	reversed	1	missed	core/src/ops/indexing | core/src/ops/indexing/metadata.rs :: core/src/ops/indexing/metadata.rs
+spacedrive	reversed	2	missed	core/src | core/src/infra/job/output.rs :: core/src/infra/job/output.rs
+spacedrive	reversed	3	found	crates/backup-format | crates/backup-format/src/entropy.rs :: crates/backup-format/src/entropy.rs
+spacedrive	reversed	4	found	packages/interface/src/contexts | packages/interface/src/contexts/ShellGeometryContext.tsx :: packages/interface/src/contexts/ShellGeometryContext.tsx
+spacedrive	reversed	5	missed	core/src/device | core/src/device/manager.rs :: core/src/device/manager.rs
+spacedrive	tangle	0	found	packages/interface/src/routes | packages/interface/src/TopBar :: packages/interface/src/TopBar/Portal.tsx
+spacedrive	tangle	1	found	crates/backup/src/devices | crates/backup/src/store :: crates/backup/src/store/bucket.rs, crates/backup/src/store/mod.rs
+spacedrive	tangle	2	found	core/src/service/network/protocol | core/src/service/network/utils :: core/src/service/network/utils/identity.rs, core/src/service/network/utils/logging.rs, core/src/service/network/utils/connection.rs
+spacedrive	tangle	3	missed	crates/sd-client | crates/sd-core-types :: crates/sd-core-types/src/addr.rs, crates/sd-core-types/src/auth.rs, crates/sd-core-types/src/log.rs, crates/sd-core-types/src/protocol.rs, crates/sd-core-types/src/wire.rs
+spacedrive	tangle	4	found	crates/archive | crates/store :: crates/store/src/db.rs, crates/store/src/lib.rs, crates/store/src/schema/migration.rs
+spacedrive	tangle	5	found	packages/interface/src/routes | packages/interface/src/TopBar :: packages/interface/src/TopBar/Portal.tsx
+spacedrive	leak	0	found	apps/native/src/scenes.rs :: apps/native/src/scenes.rs
+spacedrive	leak	1	found	core/src/ops/search/semantic/query.rs :: core/src/ops/search/semantic/query.rs
+spacedrive	leak	2	missed	core/benchmarks/src/scenarios/common.rs :: core/benchmarks/src/scenarios/common.rs
+spacedrive	leak	3	found	crates/log-analyzer/src/pattern/types.rs :: crates/log-analyzer/src/pattern/types.rs
+spacedrive	leak	4	found	crates/log-analyzer/src/output/markdown.rs :: crates/log-analyzer/src/output/markdown.rs
+spacedrive	leak	5	found	crates/log-analyzer/src/output/json.rs :: crates/log-analyzer/src/output/json.rs
+spacedrive	copied-type	0	found	SpaceProvenanceInput :: core/src/ops/network/spacedrop/send/query.rs
+spacedrive	copied-type	1	missed	RegisterClientInput :: core/src/ops/network/pair/cancel/register.rs
+spacedrive	copied-type	2	found	ExtensionJobRegistration :: crates/log-analyzer/src/job_registry.rs
+spacedrive	copied-type	3	missed	ExtensionModelsQuery :: core/src/ops/indexing/handlers/models.rs
+spacedrive	copied-type	4	missed	SpaceHistoryInput :: core/src/ops/mounts/query.rs
+spacedrive	copied-type	5	found	ViewContext :: packages/interface/src/routes/redundancy/components/index.tsx
+spacedrive	copied-directory	0	found	packages/interface/src/Settings/pages_v2 :: packages/interface/src/Settings/pages_v2/AboutSettings.tsx, packages/interface/src/Settings/pages_v2/AdvancedSettings.tsx, packages/interface/src/Settings/pages_v2/AppearanceSettings.tsx, packages/interface/src/Settings/pages_v2/ConnectedAppsSettings.tsx, packages/interface/src/Settings/pages_v2/GeneralSettings.tsx, packages/interface/src/Settings/pages_
+spacedrive	copied-directory	1	found	crates/timeline/src_v2 :: crates/timeline/src_v2/edl.rs, crates/timeline/src_v2/fcpxml.rs, crates/timeline/src_v2/lib.rs, crates/timeline/src_v2/otio.rs, crates/timeline/src_v2/time.rs, crates/timeline/src_v2/timeline.rs
+spacedrive	copied-directory	2	found	packages/interface/src/routes/explorer/hooks_v2 :: packages/interface/src/routes/explorer/hooks_v2/useContentSearch.ts, packages/interface/src/routes/explorer/hooks_v2/useDraggableFile.ts, packages/interface/src/routes/explorer/hooks_v2/useDuplicateFiles.ts, packages/interface/src/routes/explorer/hooks_v2/useEmptySpaceContextMenu.ts, packages/interface/src/routes/explorer/hooks_v2/useExplorerFiles
+spacedrive	copied-directory	3	found	apps/native/preview/src_v2 :: apps/native/preview/src_v2/compare.rs, apps/native/preview/src_v2/daemon.rs, apps/native/preview/src_v2/headless.rs, apps/native/preview/src_v2/main.rs, apps/native/preview/src_v2/x11.rs
+spacedrive	copied-directory	4	found	apps/native/src/shell_v2 :: apps/native/src/shell_v2/layout.rs, apps/native/src/shell_v2/mod.rs, apps/native/src/shell_v2/scenes.rs, apps/native/src/shell_v2/sidebar.rs, apps/native/src/shell_v2/status.rs, apps/native/src/shell_v2/toolbar.rs
+spacedrive	copied-directory	5	found	crates/backup/src/upload_v2 :: crates/backup/src/upload_v2/detect.rs, crates/backup/src/upload_v2/mod.rs, crates/backup/src/upload_v2/pipeline.rs, crates/backup/src/upload_v2/rebase.rs, crates/backup/src/upload_v2/source.rs, crates/backup/src/upload_v2/state.rs, crates/backup/src/upload_v2/tree.rs
+spacedrive	harmless	0	same	

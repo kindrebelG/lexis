@@ -1,0 +1,250 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "app/ and lib/",
+  "says": "use each other: 175 links from app/ to lib/, at least 63 back",
+  "exhibits": [
+   {
+    "line": 35,
+    "path": "lib/captain/base_task_service.rb",
+    "text": "uses `InstallationConfig` of app/models/installation_config.rb, as do 14 other files of lib/"
+   },
+   {
+    "line": 78,
+    "path": "lib/seeders/inbox_seeder.rb",
+    "text": "uses `Api` of app/models/channel/api.rb, as do 2 other files of lib/"
+   },
+   {
+    "line": 35,
+    "path": "lib/integrations/facebook/delivery_status.rb",
+    "text": "uses `FacebookPage` of app/models/channel/facebook_page.rb, as do 2 other files of lib/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "app/jobs/ and app/models/",
+  "says": "use each other: 22 links from app/models/ to app/jobs/, at least 20 back",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "app/jobs/data_exports/cleanup_job.rb",
+    "text": "uses `DataExport` of app/models/data_export.rb, as do 5 other files of app/jobs/"
+   },
+   {
+    "line": 5,
+    "path": "app/jobs/channels/whatsapp/health_sync_scheduler_job.rb",
+    "text": "uses `Whatsapp` of app/models/channel/whatsapp.rb, as does 1 other file of app/jobs/"
+   },
+   {
+    "line": 6,
+    "path": "app/jobs/data_exports/cleanup_job.rb",
+    "text": "uses `DataExportBatch` of app/models/data_export_batch.rb, as does 1 other file of app/jobs/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "app/javascript/dashboard/store/",
+  "says": "is used by app/javascript/dashboard/routes/ (9 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 58,
+    "path": "app/javascript/dashboard/store/index.js",
+    "text": "uses `captainInboxes` of app/javascript/dashboard/routes/dashboard/captain/assistants/inboxes/Index.vue"
+   }
+  ],
+  "action": "Hand these to app/javascript/dashboard/store/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 11,
+  "kind": "against-the-grain",
+  "subject": "app/javascript/widget/helpers/",
+  "says": "is used by app/javascript/widget/store/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "app/javascript/widget/helpers/campaignTimer.js",
+    "text": "uses `store` of app/javascript/widget/store/index.js"
+   }
+  ],
+  "action": "Hand these to app/javascript/widget/helpers/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 13,
+  "kind": "hub",
+  "subject": "app/javascript/dashboard/components/",
+  "says": "goes both ways with 5 directories beside it: 20 links in, 149 out",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "app/javascript/dashboard/components/widgets/conversation/advancedFilterItems/languages.js",
+    "text": "`languages` is taken by 3 of them"
+   },
+   {
+    "line": 1,
+    "path": "app/javascript/dashboard/components/widgets/WootWriter/constants.js",
+    "text": "`REPLY_EDITOR_MODES` is taken by 2 of them"
+   },
+   {
+    "line": 1,
+    "path": "app/javascript/dashboard/components/widgets/BackButton.vue",
+    "text": "`BackButton` is taken by 1 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/javascript/dashboard/store/ reaches at least `find` through `languages`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `languages`, and have app/javascript/dashboard/components/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 15,
+  "kind": "hub",
+  "subject": "app/javascript/dashboard/composables/",
+  "says": "goes both ways with 4 directories beside it: 523 links in, 29 out",
+  "exhibits": [
+   {
+    "line": 22,
+    "path": "app/javascript/dashboard/composables/index.js",
+    "text": "`useAlert` is taken by 3 of them"
+   },
+   {
+    "line": 25,
+    "path": "app/javascript/dashboard/composables/useAbortableRequest.js",
+    "text": "`useAbortableRequest` is taken by 2 of them"
+   },
+   {
+    "line": 4,
+    "path": "app/javascript/dashboard/composables/useAutomationRoute.js",
+    "text": "`AUTOMATION_QUERY` is taken by 1 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `useAlert`, and have app/javascript/dashboard/composables/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 17,
+  "kind": "two-in-one",
+  "subject": "app/javascript/dashboard/helper/automationHelper.js",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 243,
+    "path": "app/javascript/dashboard/helper/automationHelper.js",
+    "text": "only app/javascript/dashboard/composables/ uses `filterCustomAttributes`, `generateCustomAttributeTypes`, `generateCustomAttributes`, `generateLabelOptions` and 7 more"
+   },
+   {
+    "line": 290,
+    "path": "app/javascript/dashboard/helper/automationHelper.js",
+    "text": "only app/javascript/dashboard/routes/dashboard/settings/automation/ uses `formatDelay`, `generateAutomationPayload`, `getAttributes`, `getCaptainConditionUsage`"
+   }
+  ],
+  "action": "Give each place its part. 1 other name are used in several places and can stay."
+ },
+ {
+  "id": 20,
+  "kind": "written-twice",
+  "subject": "AuthorizationsController",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "app/controllers/api/v1/accounts/google/authorizations_controller.rb",
+    "text": "`Accounts`, `Api`, `GlobalConfigService`, `GoogleConcern`, `OauthAuthorizationController`, `V1` and 21 more"
+   },
+   {
+    "line": 1,
+    "path": "app/controllers/api/v1/accounts/notion/authorizations_controller.rb",
+    "text": "has also `NotionConcern`, `notion_client`, `owner`, lacks `GoogleConcern`, `access_type`, `google_client`, `prompt` and 1 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 21,
+  "kind": "written-twice",
+  "subject": "app/services/data_imports/freshdesk/, app/services/data_imports/intercom/",
+  "says": "declare 3 of the same concepts, each for itself; 2 have begun to differ",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "app/services/data_imports/intercom/placeholder_inbox_builder.rb",
+    "text": "`PlaceholderInboxBuilder`: has also `Intercom`, lacks `Freshdesk`"
+   },
+   {
+    "line": 1,
+    "path": "app/services/data_imports/intercom/source_bucket.rb",
+    "text": "`SourceBucket`: lacks `SOURCE_TYPES`, `to_i`, `value`"
+   },
+   {
+    "line": 1,
+    "path": "app/services/data_imports/intercom/message_batch_builder.rb",
+    "text": "`MessageBatchBuilder`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 23,
+  "kind": "written-twice",
+  "subject": "ContactsPageJob",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "app/jobs/data_imports/freshdesk/contacts_page_job.rb",
+    "text": "`BaseJob`, `ContactsPageJob`, `DataImports`, `Freshdesk`, `include`"
+   },
+   {
+    "line": 1,
+    "path": "app/jobs/data_imports/intercom/contacts_page_job.rb",
+    "text": "has also `Intercom`, lacks `Freshdesk`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 24,
+  "kind": "written-twice",
+  "subject": "ConversationsPageJob",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "app/jobs/data_imports/freshdesk/conversations_page_job.rb",
+    "text": "`BaseJob`, `ConversationsPageJob`, `DataImports`, `Freshdesk`, `include`"
+   },
+   {
+    "line": 1,
+    "path": "app/jobs/data_imports/intercom/conversations_page_job.rb",
+    "text": "has also `Intercom`, lacks `Freshdesk`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 25,
+  "kind": "same-name-only",
+  "subject": "ApplicationController",
+  "says": "means something else in each of 2 places",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "app/controllers/application_controller.rb",
+    "text": "has `ActionController`, `Authorization`, `Base`, `Concerns`, `Current`, `DeviseTokenAuth` and 19 more"
+   },
+   {
+    "line": 7,
+    "path": "app/controllers/super_admin/application_controller.rb",
+    "text": "has `ActionView`, `Administrate`, `ApplicationController`, `CommandBarHelper`, `Context`, `Helpers` and 31 more"
+   }
+  ],
+  "action": "Fine while they stay apart. Where they meet, say which one is meant."
+ }
+]

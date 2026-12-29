@@ -1,0 +1,12 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "internal/http/server/routes.go:47 is the composition root mounting the UI handler."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "internal/model/user.go:13 has MarkReadOnMediaPlayerCompletion that the public client/model.go User lacks (several other listed differences are json:\"-\" internals)."
+ }
+]

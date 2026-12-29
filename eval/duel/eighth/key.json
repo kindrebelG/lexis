@@ -1,0 +1,1187 @@
+{
+ "abp-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "framework/src/Volo.Abp.Http/Volo/Abp/Http/Modeling"
+   ],
+   "files": [
+    "framework/src/Volo.Abp.Http/Volo/Abp/Http/Modeling/ParameterApiDescriptionModel.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "npm/ng-packs/packages/core/src/lib/models"
+   ],
+   "files": [
+    "npm/ng-packs/packages/core/src/lib/models/rest.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "modules/cms-kit/src/Volo.CmsKit.Domain.Shared/Volo/CmsKit/Features",
+    "modules/cms-kit/src/Volo.CmsKit.Domain.Shared/Volo/CmsKit/GlobalFeatures"
+   ],
+   "files": [
+    "modules/cms-kit/src/Volo.CmsKit.Domain.Shared/Volo/CmsKit/GlobalFeatures/CommentsFeature.cs",
+    "modules/cms-kit/src/Volo.CmsKit.Domain.Shared/Volo/CmsKit/GlobalFeatures/TagsFeature.cs",
+    "modules/cms-kit/src/Volo.CmsKit.Domain.Shared/Volo/CmsKit/GlobalFeatures/RatingsFeature.cs",
+    "modules/cms-kit/src/Volo.CmsKit.Domain.Shared/Volo/CmsKit/GlobalFeatures/PagesFeature.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "npm/ng-packs/packages/core/src/lib/pipes",
+    "npm/ng-packs/packages/core/src/lib/services"
+   ],
+   "files": [
+    "npm/ng-packs/packages/core/src/lib/services/html-encoding.service.ts",
+    "npm/ng-packs/packages/core/src/lib/services/title-strategy.service.ts",
+    "npm/ng-packs/packages/core/src/lib/services/ui-localization.service.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "modules/cms-kit/src/Volo.CmsKit.Domain/Volo/CmsKit/Reactions/ReactionManager.cs"
+   ],
+   "files": [
+    "modules/cms-kit/src/Volo.CmsKit.Domain/Volo/CmsKit/Reactions/ReactionManager.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "modules/blogging/src/Volo.Blogging.Application/Volo/Blogging/Comments/CommentAppService.cs"
+   ],
+   "files": [
+    "modules/blogging/src/Volo.Blogging.Application/Volo/Blogging/Comments/CommentAppService.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "modules/account/src/Volo.Abp.Account.Application/Volo/Abp/Account/Emailing/AccountEmailMessage.cs"
+   ],
+   "files": [
+    "modules/account/src/Volo.Abp.Account.Application/Volo/Abp/Account/Emailing/AccountEmailMessage.cs"
+   ],
+   "source": "framework/src/Volo.Abp.Emailing/Volo/Abp/Emailing/BackgroundEmailSendingJobArgs.cs"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "npm/ng-packs/packages/feature-management/src/lib/models/reset-confirmation-options.ts"
+   ],
+   "files": [
+    "npm/ng-packs/packages/feature-management/src/lib/models/reset-confirmation-options.ts"
+   ],
+   "source": "npm/ng-packs/packages/theme-shared/src/lib/models/confirmation.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "npm/ng-packs/packages/core/src/lib/form-validators"
+   ],
+   "files": [
+    "npm/ng-packs/packages/core/src/lib/form-validators/age.validator.ts",
+    "npm/ng-packs/packages/core/src/lib/form-validators/credit-card.validator.ts",
+    "npm/ng-packs/packages/core/src/lib/form-validators/index.ts",
+    "npm/ng-packs/packages/core/src/lib/form-validators/range.validator.ts",
+    "npm/ng-packs/packages/core/src/lib/form-validators/required.validator.ts",
+    "npm/ng-packs/packages/core/src/lib/form-validators/string-length.validator.ts",
+    "npm/ng-packs/packages/core/src/lib/form-validators/unique-character.validator.ts",
+    "npm/ng-packs/packages/core/src/lib/form-validators/url.validator.ts",
+    "npm/ng-packs/packages/core/src/lib/form-validators/username.validator.ts"
+   ],
+   "source": "npm/ng-packs/packages/core/src/lib/validators"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "framework/src/Volo.Abp.BlobStoring.S3Compatible"
+   ],
+   "files": [
+    "framework/src/Volo.Abp.BlobStoring.S3Compatible/Microsoft/Extensions/DependencyInjection/MinioHttpClientFactoryServiceCollectionExtensions.cs",
+    "framework/src/Volo.Abp.BlobStoring.S3Compatible/Volo.Abp.BlobStoring.S3Compatible.abppkg",
+    "framework/src/Volo.Abp.BlobStoring.S3Compatible/Volo.Abp.BlobStoring.S3Compatible.csproj",
+    "framework/src/Volo.Abp.BlobStoring.S3Compatible/Volo/Abp/BlobStoring/Minio/AbpBlobStoringMinioModule.cs",
+    "framework/src/Volo.Abp.BlobStoring.S3Compatible/Volo/Abp/BlobStoring/Minio/DefaultMinioBlobNameCalculator.cs",
+    "framework/src/Volo.Abp.BlobStoring.S3Compatible/Volo/Abp/BlobStoring/Minio/IMinioBlobNameCalculator.cs",
+    "framework/src/Volo.Abp.BlobStoring.S3Compatible/Volo/Abp/BlobStoring/Minio/MinioBlobContainerConfigurationExtensions.cs",
+    "framework/src/Volo.Abp.BlobStoring.S3Compatible/Volo/Abp/BlobStoring/Minio/MinioBlobNamingNormalizer.cs",
+    "framework/src/Volo.Abp.BlobStoring.S3Compatible/Volo/Abp/BlobStoring/Minio/MinioBlobProvider.cs",
+    "framework/src/Volo.Abp.BlobStoring.S3Compatible/Volo/Abp/BlobStoring/Minio/MinioBlobProviderConfiguration.cs",
+    "framework/src/Volo.Abp.BlobStoring.S3Compatible/Volo/Abp/BlobStoring/Minio/MinioBlobProviderConfigurationNames.cs"
+   ],
+   "source": "framework/src/Volo.Abp.BlobStoring.Minio"
+  }
+ ],
+ "authentik-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "authentik/stages/authenticator_webauthn"
+   ],
+   "files": [
+    "authentik/stages/authenticator_webauthn/stage.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "web/src/admin/events"
+   ],
+   "files": [
+    "web/src/admin/events/EventViewPage.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "authentik/providers/scim",
+    "authentik/lib/sync"
+   ],
+   "files": [
+    "authentik/lib/sync/outgoing/api.py",
+    "authentik/lib/sync/outgoing/base.py",
+    "authentik/lib/sync/outgoing/tasks.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "authentik/providers/proxy",
+    "authentik/outposts/controllers"
+   ],
+   "files": [
+    "authentik/outposts/controllers/base.py",
+    "authentik/outposts/controllers/docker.py",
+    "authentik/outposts/controllers/k8s/service.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "authentik/common/saml/parsers/logout_request.py"
+   ],
+   "files": [
+    "authentik/common/saml/parsers/logout_request.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/metrics/handlers.rs"
+   ],
+   "files": [
+    "src/metrics/handlers.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "web/src/components/EventInfo/actor.ts"
+   ],
+   "files": [
+    "web/src/components/EventInfo/actor.ts"
+   ],
+   "source": "web/src/common/events.ts"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "authentik/blueprints/v1/log_entry.py"
+   ],
+   "files": [
+    "authentik/blueprints/v1/log_entry.py"
+   ],
+   "source": "authentik/events/logs.py"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "internal/outpost/challenge"
+   ],
+   "files": [
+    "internal/outpost/challenge/const.go",
+    "internal/outpost/challenge/executor.go",
+    "internal/outpost/challenge/session.go",
+    "internal/outpost/challenge/solvers.go",
+    "internal/outpost/challenge/solvers_mfa.go"
+   ],
+   "source": "internal/outpost/flow"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "web/src/user/Favorites"
+   ],
+   "files": [
+    "web/src/user/Favorites/Bookmark.ts",
+    "web/src/user/Favorites/BookmarkController.ts",
+    "web/src/user/Favorites/bookmarkChangeEvent.ts",
+    "web/src/user/Favorites/bookmarkState.ts",
+    "web/src/user/Favorites/bookmarkToSidebar.ts"
+   ],
+   "source": "web/src/admin/sidebar/Bookmarks"
+  }
+ ],
+ "decidim-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "decidim-forms"
+   ],
+   "files": [
+    "decidim-forms/lib/decidim/forms/download_your_data_user_responses_serializer.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "decidim-api"
+   ],
+   "files": [
+    "decidim-api/lib/decidim/api/query_type.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "decidim-initiatives",
+    "decidim-verifications"
+   ],
+   "files": [
+    "decidim-verifications/app/commands/decidim/verifications/revoke_by_name_authorizations.rb",
+    "decidim-verifications/app/commands/decidim/verifications/destroy_user_authorization.rb",
+    "decidim-verifications/app/controllers/decidim/verifications/admin/verifications_controller.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "decidim-accountability",
+    "decidim-comments"
+   ],
+   "files": [
+    "decidim-comments/app/cells/decidim/comments/comments_cell.rb",
+    "decidim-comments/app/cells/decidim/comments/comment_metadata_cell.rb",
+    "decidim-comments/lib/decidim/comments/comment_serializer.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "decidim-verifications/app/forms/decidim/verifications/sms/mobile_phone_form.rb"
+   ],
+   "files": [
+    "decidim-verifications/app/forms/decidim/verifications/sms/mobile_phone_form.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "decidim-core/lib/decidim/exporters/excel.rb"
+   ],
+   "files": [
+    "decidim-core/lib/decidim/exporters/excel.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "decidim-elections/lib/decidim/elections/census_setting.rb"
+   ],
+   "files": [
+    "decidim-elections/lib/decidim/elections/census_setting.rb"
+   ],
+   "source": "decidim-core/lib/decidim/settings_manifest.rb"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "decidim-admin/app/packs/src/decidim/admin/import_uploader.js"
+   ],
+   "files": [
+    "decidim-admin/app/packs/src/decidim/admin/import_uploader.js"
+   ],
+   "source": "decidim-core/app/packs/src/decidim/direct_uploads/uploader.js"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "decidim-budgets/app/presenters/decidim/budgets/diff_values"
+   ],
+   "files": [
+    "decidim-budgets/app/presenters/decidim/budgets/diff_values/access_mode_presenter.rb",
+    "decidim-budgets/app/presenters/decidim/budgets/diff_values/area_presenter.rb",
+    "decidim-budgets/app/presenters/decidim/budgets/diff_values/area_type_presenter.rb",
+    "decidim-budgets/app/presenters/decidim/budgets/diff_values/currency_presenter.rb",
+    "decidim-budgets/app/presenters/decidim/budgets/diff_values/date_presenter.rb",
+    "decidim-budgets/app/presenters/decidim/budgets/diff_values/default_presenter.rb",
+    "decidim-budgets/app/presenters/decidim/budgets/diff_values/locale_presenter.rb",
+    "decidim-budgets/app/presenters/decidim/budgets/diff_values/percentage_presenter.rb",
+    "decidim-budgets/app/presenters/decidim/budgets/diff_values/scope_presenter.rb",
+    "decidim-budgets/app/presenters/decidim/budgets/diff_values/scope_type_presenter.rb",
+    "decidim-budgets/app/presenters/decidim/budgets/diff_values/taxonomy_presenter.rb"
+   ],
+   "source": "decidim-core/app/presenters/decidim/log/value_types"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "decidim-meetings/app/packs/src/decidim/meetings/venue_map"
+   ],
+   "files": [
+    "decidim-meetings/app/packs/src/decidim/meetings/venue_map/controller.js",
+    "decidim-meetings/app/packs/src/decidim/meetings/venue_map/controller/drag_marker.js",
+    "decidim-meetings/app/packs/src/decidim/meetings/venue_map/controller/markers.js",
+    "decidim-meetings/app/packs/src/decidim/meetings/venue_map/controller/static.js",
+    "decidim-meetings/app/packs/src/decidim/meetings/venue_map/controller_registry.js",
+    "decidim-meetings/app/packs/src/decidim/meetings/venue_map/factory.js",
+    "decidim-meetings/app/packs/src/decidim/meetings/venue_map/provider/default.js",
+    "decidim-meetings/app/packs/src/decidim/meetings/venue_map/provider/here.js"
+   ],
+   "source": "decidim-core/app/packs/src/decidim/map"
+  }
+ ],
+ "harbor-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "src/jobservice"
+   ],
+   "files": [
+    "src/jobservice/api/router.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "src/portal/src/app/shared/units"
+   ],
+   "files": [
+    "src/portal/src/app/shared/units/utils.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/server",
+    "src/controller"
+   ],
+   "files": [
+    "src/controller/health/checker.go",
+    "src/controller/scanner/base_controller.go",
+    "src/controller/proxy/local.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/portal/src/app/base/left-side-nav/system-robot-accounts",
+    "src/portal/src/app/shared/units"
+   ],
+   "files": [
+    "src/portal/src/app/shared/units/role-util.ts",
+    "src/portal/src/app/shared/units/shared.utils.ts",
+    "src/portal/src/app/shared/units/repository-filter.util.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/pkg/immutable/match/rule/match.go"
+   ],
+   "files": [
+    "src/pkg/immutable/match/rule/match.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/pkg/retention/policy/alg/or/processor.go"
+   ],
+   "files": [
+    "src/pkg/retention/policy/alg/or/processor.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "src/controller/jobmonitor/running_job.go"
+   ],
+   "files": [
+    "src/controller/jobmonitor/running_job.go"
+   ],
+   "source": "src/pkg/jobmonitor/model.go"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "src/portal/src/app/base/left-side-nav/registries/registry-target.ts"
+   ],
+   "files": [
+    "src/portal/src/app/base/left-side-nav/registries/registry-target.ts"
+   ],
+   "source": "src/portal/src/app/shared/services/interface.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/pkg/registry/credential"
+   ],
+   "files": [
+    "src/pkg/registry/credential/anonymous.go",
+    "src/pkg/registry/credential/api_key.go",
+    "src/pkg/registry/credential/authorizer.go",
+    "src/pkg/registry/credential/basic.go",
+    "src/pkg/registry/credential/bearer.go"
+   ],
+   "source": "src/pkg/scan/rest/auth"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/portal/src/app/shared/guards"
+   ],
+   "files": [
+    "src/portal/src/app/shared/guards/auth-user-activate.service.ts",
+    "src/portal/src/app/shared/guards/member-guard-activate.service.ts",
+    "src/portal/src/app/shared/guards/member-permission-guard-activate.service.ts",
+    "src/portal/src/app/shared/guards/mode-guard-activate.service.ts",
+    "src/portal/src/app/shared/guards/oidc-guard-active.service.ts",
+    "src/portal/src/app/shared/guards/sign-in-guard-activate.service.ts",
+    "src/portal/src/app/shared/guards/system-admin-activate.service.ts"
+   ],
+   "source": "src/portal/src/app/shared/router-guard"
+  }
+ ],
+ "librenms-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "app/Models"
+   ],
+   "files": [
+    "app/Models/Location.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "app/View/FieldSchema"
+   ],
+   "files": [
+    "app/View/FieldSchema/HandlesFieldSchema.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/Jobs",
+    "app/Actions/Device"
+   ],
+   "files": [
+    "app/Actions/Device/ValidateDeviceAndCreate.php",
+    "app/Actions/Device/UpdateDeviceOutage.php",
+    "app/Actions/Device/CheckDeviceAvailability.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "LibreNMS/Data/Store",
+    "app/Data/TimeSeries"
+   ],
+   "files": [
+    "app/Data/TimeSeries/LegacyMetric.php",
+    "app/Data/TimeSeries/MetricCollector.php",
+    "app/Data/TimeSeries/MetricIdentity.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "includes/discovery/sensors/pre-cache/infinera-groove.inc.php"
+   ],
+   "files": [
+    "includes/discovery/sensors/pre-cache/infinera-groove.inc.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "LibreNMS/Discovery/Yaml/SensorValueField.php"
+   ],
+   "files": [
+    "LibreNMS/Discovery/Yaml/SensorValueField.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "app/ApiClients/Data/NvdCve.php"
+   ],
+   "files": [
+    "app/ApiClients/Data/NvdCve.php"
+   ],
+   "source": "app/Services/Nvd/Data/Vulnerability.php"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "app/Graphs/Rrd/RrdTrafficOptions.php"
+   ],
+   "files": [
+    "app/Graphs/Rrd/RrdTrafficOptions.php"
+   ],
+   "source": "app/Data/Graphing/TrafficOptions.php"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "LibreNMS/Validations/TimeSeries"
+   ],
+   "files": [
+    "LibreNMS/Validations/TimeSeries/CheckRrdBackend.php",
+    "LibreNMS/Validations/TimeSeries/CheckRrdDirPermissions.php",
+    "LibreNMS/Validations/TimeSeries/CheckRrdStep.php",
+    "LibreNMS/Validations/TimeSeries/CheckRrdVersion.php",
+    "LibreNMS/Validations/TimeSeries/CheckRrdcachedConnectivity.php"
+   ],
+   "source": "LibreNMS/Validations/Rrd"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "resources/js/widgets/alpine"
+   ],
+   "files": [
+    "resources/js/widgets/alpine/dateRangePicker.js",
+    "resources/js/widgets/alpine/deviceLink.js",
+    "resources/js/widgets/alpine/filterBarComponent.js",
+    "resources/js/widgets/alpine/oldpopup.js",
+    "resources/js/widgets/alpine/popup.js",
+    "resources/js/widgets/alpine/portLink.js",
+    "resources/js/widgets/alpine/remoteDropdown.js",
+    "resources/js/widgets/alpine/settings.js",
+    "resources/js/widgets/alpine/tooltip.js"
+   ],
+   "source": "resources/js/components/alpine"
+  }
+ ],
+ "nacos-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "console-ui-next/src/api"
+   ],
+   "files": [
+    "console-ui-next/src/api/config.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "istio/src/main/java/com/alibaba/nacos/istio/model"
+   ],
+   "files": [
+    "istio/src/main/java/com/alibaba/nacos/istio/model/PushRequest.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "naming/src/main/java/com/alibaba/nacos/naming/core",
+    "naming/src/main/java/com/alibaba/nacos/naming/misc"
+   ],
+   "files": [
+    "naming/src/main/java/com/alibaba/nacos/naming/misc/NamingExecuteTaskDispatcher.java",
+    "naming/src/main/java/com/alibaba/nacos/naming/misc/GracefulShutdownListener.java",
+    "naming/src/main/java/com/alibaba/nacos/naming/misc/SwitchManager.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "config/src/main/java/com/alibaba/nacos/config/server/service/dump",
+    "config/src/main/java/com/alibaba/nacos/config/server/utils"
+   ],
+   "files": [
+    "config/src/main/java/com/alibaba/nacos/config/server/utils/PropertyUtil.java",
+    "config/src/main/java/com/alibaba/nacos/config/server/utils/ConfigExecutor.java",
+    "config/src/main/java/com/alibaba/nacos/config/server/utils/ZipUtils.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "cmdb/src/main/java/com/alibaba/nacos/cmdb/memory/CmdbProvider.java"
+   ],
+   "files": [
+    "cmdb/src/main/java/com/alibaba/nacos/cmdb/memory/CmdbProvider.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "lock/src/main/java/com/alibaba/nacos/lock/service/impl/LockOperationServiceImpl.java"
+   ],
+   "files": [
+    "lock/src/main/java/com/alibaba/nacos/lock/service/impl/LockOperationServiceImpl.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "console/src/main/java/com/alibaba/nacos/console/handler/naming/ServiceSubscriber.java"
+   ],
+   "files": [
+    "console/src/main/java/com/alibaba/nacos/console/handler/naming/ServiceSubscriber.java"
+   ],
+   "source": "naming/src/main/java/com/alibaba/nacos/naming/pojo/Subscriber.java"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "console-ui-next/src/pages/serviceManagement/service-row.ts"
+   ],
+   "files": [
+    "console-ui-next/src/pages/serviceManagement/service-row.ts"
+   ],
+   "source": "console-ui-next/src/types/service.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "auth/src/main/java/com/alibaba/nacos/auth/peer"
+   ],
+   "files": [
+    "auth/src/main/java/com/alibaba/nacos/auth/peer/DefaultChecker.java",
+    "auth/src/main/java/com/alibaba/nacos/auth/peer/ServerIdentity.java",
+    "auth/src/main/java/com/alibaba/nacos/auth/peer/ServerIdentityChecker.java",
+    "auth/src/main/java/com/alibaba/nacos/auth/peer/ServerIdentityCheckerHolder.java",
+    "auth/src/main/java/com/alibaba/nacos/auth/peer/ServerIdentityResult.java"
+   ],
+   "source": "auth/src/main/java/com/alibaba/nacos/auth/serveridentity"
+  }
+ ],
+ "nocodb-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "packages/nocodb/src/helpers"
+   ],
+   "files": [
+    "packages/nocodb/src/helpers/sqlSanitize.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "packages/nocodb/src/models"
+   ],
+   "files": [
+    "packages/nocodb/src/models/OAuthToken.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "packages/nocodb-sdk/src/lib/formula",
+    "packages/nocodb-sdk/src/lib/sqlUi"
+   ],
+   "files": [
+    "packages/nocodb-sdk/src/lib/sqlUi/SqliteUi.ts",
+    "packages/nocodb-sdk/src/lib/sqlUi/MysqlUi.ts",
+    "packages/nocodb-sdk/src/lib/sqlUi/PgUi.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "packages/nocodb/src/modules/jobs",
+    "packages/nocodb/src/models"
+   ],
+   "files": [
+    "packages/nocodb/src/models/Source.ts",
+    "packages/nocodb/src/models/Base.ts",
+    "packages/nocodb/src/models/Model.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "packages/nocodb/src/services/api-docs/api-docs.service.ts"
+   ],
+   "files": [
+    "packages/nocodb/src/services/api-docs/api-docs.service.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "packages/nocodb/src/modules/jobs/jobs/data-export/data-export.processor.ts"
+   ],
+   "files": [
+    "packages/nocodb/src/modules/jobs/jobs/data-export/data-export.processor.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "packages/nocodb/src/plugins/ses/ses-error.ts"
+   ],
+   "files": [
+    "packages/nocodb/src/plugins/ses/ses-error.ts"
+   ],
+   "source": "packages/nocodb/src/plugins/smtp/SMTP.ts"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "packages/nc-gui/workers/importPayload.ts"
+   ],
+   "files": [
+    "packages/nc-gui/workers/importPayload.ts"
+   ],
+   "source": "packages/nc-gui/lib/types.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "packages/nocodb/src/db/error-mapping"
+   ],
+   "files": [
+    "packages/nocodb/src/db/error-mapping/constraint.ts",
+    "packages/nocodb/src/db/error-mapping/default.extractor.ts",
+    "packages/nocodb/src/db/error-mapping/extractor.ts",
+    "packages/nocodb/src/db/error-mapping/mssql.extractor.ts",
+    "packages/nocodb/src/db/error-mapping/mysql.extractor.ts",
+    "packages/nocodb/src/db/error-mapping/oracle.extractor.ts",
+    "packages/nocodb/src/db/error-mapping/pg.extractor.ts",
+    "packages/nocodb/src/db/error-mapping/sqlite.extractor.ts",
+    "packages/nocodb/src/db/error-mapping/utils.ts"
+   ],
+   "source": "packages/nocodb/src/helpers/db-error"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "packages/nc-gui/lib/import-templates"
+   ],
+   "files": [
+    "packages/nc-gui/lib/import-templates/CSVTemplateAdapter.ts",
+    "packages/nc-gui/lib/import-templates/ExcelTemplateAdapter.ts",
+    "packages/nc-gui/lib/import-templates/ExcelUrlTemplateAdapter.ts",
+    "packages/nc-gui/lib/import-templates/JSONTemplateAdapter.ts",
+    "packages/nc-gui/lib/import-templates/JSONUrlTemplateAdapter.ts",
+    "packages/nc-gui/lib/import-templates/TemplateGenerator.ts",
+    "packages/nc-gui/lib/import-templates/parserHelpers.ts"
+   ],
+   "source": "packages/nc-gui/helpers/parsers"
+  }
+ ],
+ "quickwit-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "quickwit/quickwit-ui/src/utils"
+   ],
+   "files": [
+    "quickwit/quickwit-ui/src/utils/theme.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "quickwit/quickwit-query/src/query_ast"
+   ],
+   "files": [
+    "quickwit/quickwit-query/src/query_ast/user_input_query.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "quickwit/quickwit-indexing/src/source",
+    "quickwit/quickwit-indexing/src/models"
+   ],
+   "files": [
+    "quickwit/quickwit-indexing/src/models/raw_doc_batch.rs",
+    "quickwit/quickwit-indexing/src/models/shard_positions.rs",
+    "quickwit/quickwit-indexing/src/models/publisher_message.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "quickwit/quickwit-indexing/src/actors",
+    "quickwit/quickwit-indexing/src/split_store"
+   ],
+   "files": [
+    "quickwit/quickwit-indexing/src/split_store/indexing_split_store.rs",
+    "quickwit/quickwit-indexing/src/split_store/indexing_split_cache.rs",
+    "quickwit/quickwit-indexing/src/split_store/split_store_quota.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "quickwit/quickwit-janitor/src/retention_policy_execution.rs"
+   ],
+   "files": [
+    "quickwit/quickwit-janitor/src/retention_policy_execution.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "quickwit/quickwit-compaction/src/planner/compaction_planner.rs"
+   ],
+   "files": [
+    "quickwit/quickwit-compaction/src/planner/compaction_planner.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "quickwit/quickwit-ui/src/components/SplitSummary.ts"
+   ],
+   "files": [
+    "quickwit/quickwit-ui/src/components/SplitSummary.ts"
+   ],
+   "source": "quickwit/quickwit-ui/src/utils/models.ts"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "quickwit/quickwit-cli/src/indexing_summary.rs"
+   ],
+   "files": [
+    "quickwit/quickwit-cli/src/indexing_summary.rs"
+   ],
+   "source": "quickwit/quickwit-indexing/src/models/indexing_statistics.rs"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "quickwit/quickwit-doc-mapper/src/text_analysis"
+   ],
+   "files": [
+    "quickwit/quickwit-doc-mapper/src/text_analysis/chinese_compatible.rs",
+    "quickwit/quickwit-doc-mapper/src/text_analysis/code_tokenizer.rs",
+    "quickwit/quickwit-doc-mapper/src/text_analysis/mod.rs",
+    "quickwit/quickwit-doc-mapper/src/text_analysis/tokenizer_manager.rs",
+    "quickwit/quickwit-doc-mapper/src/text_analysis/unicode_segmenter_tokenizer.rs"
+   ],
+   "source": "quickwit/quickwit-query/src/tokenizers"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "quickwit/quickwit-telemetry-exporters/src/collector_export"
+   ],
+   "files": [
+    "quickwit/quickwit-telemetry-exporters/src/collector_export/config.rs",
+    "quickwit/quickwit-telemetry-exporters/src/collector_export/logs.rs",
+    "quickwit/quickwit-telemetry-exporters/src/collector_export/metrics.rs",
+    "quickwit/quickwit-telemetry-exporters/src/collector_export/mod.rs",
+    "quickwit/quickwit-telemetry-exporters/src/collector_export/resource.rs",
+    "quickwit/quickwit-telemetry-exporters/src/collector_export/traces.rs"
+   ],
+   "source": "quickwit/quickwit-telemetry-exporters/src/otlp"
+  }
+ ],
+ "strapi-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "packages/utils/upgrade/src/modules"
+   ],
+   "files": [
+    "packages/utils/upgrade/src/modules/codemod-runner/codemod-runner.ts",
+    "packages/utils/upgrade/src/modules/codemod-runner/types.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "packages/core/admin/admin/src/constants"
+   ],
+   "files": [
+    "packages/core/admin/admin/src/constants/filters.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "packages/core/data-transfer/src/strapi",
+    "packages/core/data-transfer/src/utils"
+   ],
+   "files": [
+    "packages/core/data-transfer/src/utils/schema.ts",
+    "packages/core/data-transfer/src/utils/components.ts",
+    "packages/core/data-transfer/src/utils/writable-async-write.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "packages/core/strapi/src/cli/commands",
+    "packages/core/strapi/src/cli/utils"
+   ],
+   "files": [
+    "packages/core/strapi/src/cli/utils/commander.ts",
+    "packages/core/strapi/src/cli/utils/data-transfer.ts",
+    "packages/core/strapi/src/cli/utils/pkg.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "packages/core/content-type-builder/server/src/controllers/schema.ts"
+   ],
+   "files": [
+    "packages/core/content-type-builder/server/src/controllers/schema.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "packages/core/core/src/services/content-structure/index.ts"
+   ],
+   "files": [
+    "packages/core/core/src/services/content-structure/index.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "packages/core/content-manager/server/src/mcp/tool-permission.ts"
+   ],
+   "files": [
+    "packages/core/content-manager/server/src/mcp/tool-permission.ts"
+   ],
+   "source": "packages/core/permissions/src/domain/permission/index.ts"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "packages/generators/generators/src/plops/utils/logger-types.ts"
+   ],
+   "files": [
+    "packages/generators/generators/src/plops/utils/logger-types.ts"
+   ],
+   "source": "packages/utils/upgrade/src/modules/logger/types.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "packages/core/openapi/src/routes/sources"
+   ],
+   "files": [
+    "packages/core/openapi/src/routes/sources/abstract.ts",
+    "packages/core/openapi/src/routes/sources/admin.ts",
+    "packages/core/openapi/src/routes/sources/api.ts",
+    "packages/core/openapi/src/routes/sources/index.ts",
+    "packages/core/openapi/src/routes/sources/plugin.ts",
+    "packages/core/openapi/src/routes/sources/types.ts"
+   ],
+   "source": "packages/core/openapi/src/routes/providers"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "packages/plugins/users-permissions/server/src/routes/client-api"
+   ],
+   "files": [
+    "packages/plugins/users-permissions/server/src/routes/client-api/auth.js",
+    "packages/plugins/users-permissions/server/src/routes/client-api/index.js",
+    "packages/plugins/users-permissions/server/src/routes/client-api/permissions.js",
+    "packages/plugins/users-permissions/server/src/routes/client-api/role.js",
+    "packages/plugins/users-permissions/server/src/routes/client-api/user.js",
+    "packages/plugins/users-permissions/server/src/routes/client-api/validation.js"
+   ],
+   "source": "packages/plugins/users-permissions/server/src/routes/content-api"
+  }
+ ],
+ "superset-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "superset/db_engine_specs"
+   ],
+   "files": [
+    "superset/db_engine_specs/hive.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "superset-frontend/src/logger"
+   ],
+   "files": [
+    "superset-frontend/src/logger/useLogAction.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "superset/datasets",
+    "superset/time_range_limits"
+   ],
+   "files": [
+    "superset/time_range_limits/enforcement.py",
+    "superset/time_range_limits/audit.py",
+    "superset/time_range_limits/save_check.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "superset-frontend/packages/superset-ui-chart-controls",
+    "superset-frontend/packages/superset-ui-core"
+   ],
+   "files": [
+    "superset-frontend/packages/superset-ui-core/src/validator/validateServerPagination.ts",
+    "superset-frontend/packages/superset-ui-core/src/time-comparison/fetchTimeRange.ts",
+    "superset-frontend/packages/superset-ui-core/src/time-comparison/getTimeOffset.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "superset/advanced_data_type/plugins/internet_port.py"
+   ],
+   "files": [
+    "superset/advanced_data_type/plugins/internet_port.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "superset/themes/utils.py"
+   ],
+   "files": [
+    "superset/themes/utils.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "superset/dashboards/excel_export/notification.py"
+   ],
+   "files": [
+    "superset/dashboards/excel_export/notification.py"
+   ],
+   "source": "superset/reports/notifications/base.py"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "superset-frontend/src/pages/ExecutionLogList/types.ts"
+   ],
+   "files": [
+    "superset-frontend/src/pages/ExecutionLogList/types.ts"
+   ],
+   "source": "superset-frontend/src/features/alerts/types.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "superset/commands/transient_state"
+   ],
+   "files": [
+    "superset/commands/transient_state/__init__.py",
+    "superset/commands/transient_state/create.py",
+    "superset/commands/transient_state/delete.py",
+    "superset/commands/transient_state/entry.py",
+    "superset/commands/transient_state/exceptions.py",
+    "superset/commands/transient_state/get.py",
+    "superset/commands/transient_state/parameters.py",
+    "superset/commands/transient_state/update.py"
+   ],
+   "source": "superset/commands/temporary_cache"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "superset-frontend/src/explore/components/controls/ThresholdColorsControl"
+   ],
+   "files": [
+    "superset-frontend/src/explore/components/controls/ThresholdColorsControl/ColorBreakpointOption.tsx",
+    "superset-frontend/src/explore/components/controls/ThresholdColorsControl/ColorBreakpointPopoverControl.tsx",
+    "superset-frontend/src/explore/components/controls/ThresholdColorsControl/ColorBreakpointPopoverTrigger.tsx",
+    "superset-frontend/src/explore/components/controls/ThresholdColorsControl/index.tsx",
+    "superset-frontend/src/explore/components/controls/ThresholdColorsControl/types.ts"
+   ],
+   "source": "superset-frontend/src/explore/components/controls/ColorBreakpointsControl"
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "Storage matter is the settings struct returning the configured DB URL and appending Postgres options (crates/utils/src/settings/mod.rs:49-55,91-123), ordinary config plumbing."
+ },
+ {
+  "id": 1,
+  "label": "false",
+  "note": "`local_site` at crates/db_schema/src/impls/actor_language.rs:21 and local_site.rs:4 is the diesel table from lemmy_db_schema_file, not the test helper fn at db_views/post/src/db_perf/mod.rs:198."
+ },
+ {
+  "id": 2,
+  "label": "false",
+  "note": "`private_message` at crates/db_schema/src/impls/private_message.rs:11 is the lemmy_db_schema_file table, not the apub objects module, and db_schema has no apub dependency."
+ },
+ {
+  "id": 3,
+  "label": "false",
+  "note": "e.g. crates/db_views/private_message/src/impls.rs:8 imports the diesel schema table `private_message`, not apub/objects/src/objects/private_message.rs."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "True only by folder: api/api uses lemmy_apub_objects (crates/api/api/src/federation/fetcher.rs:10) while apub uses the separate api_utils crate, so the crate graph is layered and acyclic."
+ },
+ {
+  "id": 5,
+  "label": "true-useful",
+  "note": "The wire-format type imports the handler module's DeletableObjects and matches on it (crates/apub/activities/src/protocol/deletion/delete.rs:1,57), a real protocol/logic cycle."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "The route table wiring lemmy_routes image handlers (crates/api/routes/src/lib.rs:172-184) is intended; lemmy_routes only reaches the lower api_utils crate, so there is no crate cycle."
+ },
+ {
+  "id": 7,
+  "label": "false",
+  "note": "send does use the type (crates/apub/send/src/util.rs:5), but apub/objects has no dependency on or reference to lemmy_apub_send (crates/apub/objects/Cargo.toml), so nothing is reached back into."
+ },
+ {
+  "id": 8,
+  "label": "true-useful",
+  "note": "utils helpers depend on concrete objects types (crates/apub/objects/src/utils/functions.rs:3) while objects depend on utils (objects/instance.rs:3-9), a real two-way tie."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "protocol structs holding ObjectId<ApubX> and objects converting to them (crates/apub/objects/src/protocol/group.rs:2) is the activitypub_federation design."
+ },
+ {
+  "id": 10,
+  "label": "true-useful",
+  "note": "protocol takes only utils::protocol (and test helpers) while utils/functions.rs:4 and mentions.rs:3 use protocol types, so moving those wire types would really break the cycle."
+ },
+ {
+  "id": 11,
+  "label": "true-idle",
+  "note": "One is a private diesel type alias (crates/diesel_utils/src/traits.rs:17), the other the ActivityPub activity struct; true but never confused."
+ }
+]

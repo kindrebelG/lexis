@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+pretix	reversed	0	missed	src/pretix/helpers | src/pretix/helpers/dicts.py :: src/pretix/helpers/dicts.py
+pretix	reversed	1	found	src/pretix/api/serializers | src/pretix/api/serializers/checkin.py :: src/pretix/api/serializers/checkin.py
+pretix	reversed	2	missed	src/pretix/helpers | src/pretix/helpers/compat.py :: src/pretix/helpers/compat.py
+pretix	reversed	3	found	src/pretix/presale/forms | src/pretix/presale/forms/checkout.py :: src/pretix/presale/forms/checkout.py
+pretix	reversed	4	missed	src/pretix/multidomain | src/pretix/multidomain/models.py :: src/pretix/multidomain/models.py
+pretix	reversed	5	missed	src/pretix/multidomain | src/pretix/multidomain/urlreverse.py :: src/pretix/multidomain/urlreverse.py
+pretix	tangle	0	no-site	
+pretix	tangle	1	no-site	
+pretix	tangle	2	no-site	
+pretix	tangle	3	no-site	
+pretix	tangle	4	no-site	
+pretix	tangle	5	no-site	
+pretix	leak	0	missed	src/pretix/static/pretixcontrol/js/ui/questionnaires/api.ts :: src/pretix/static/pretixcontrol/js/ui/questionnaires/api.ts
+pretix	leak	1	found	src/pretix/static/pretixcontrol/js/ui/questionnaires/helper.ts :: src/pretix/static/pretixcontrol/js/ui/questionnaires/helper.ts
+pretix	leak	2	missed	src/pretix/static/pretixpresale/widget/src/api.ts :: src/pretix/static/pretixpresale/widget/src/api.ts
+pretix	leak	3	found	src/pretix/static/pretixpresale/widget/src/types.ts :: src/pretix/static/pretixpresale/widget/src/types.ts
+pretix	leak	4	found	src/pretix/static/pretixpresale/widget/src/i18n.ts :: src/pretix/static/pretixpresale/widget/src/i18n.ts
+pretix	leak	5	found	src/pretix/static/pretixcontrol/js/ui/questionnaires/ProgressBar.ts :: src/pretix/static/pretixcontrol/js/ui/questionnaires/ProgressBar.ts
+pretix	copied-type	0	found	ItemCategoryLogEntryType :: src/pretix/plugins/webcheckin/logentrytypes.py
+pretix	copied-type	1	found	RuleDeleteView :: src/pretix/helpers/views.py
+pretix	copied-type	2	found	ScheduledOrganizerExportForm :: src/pretix/helpers/templatetags/exports.py
+pretix	copied-type	3	found	OrderLogEntryType :: src/pretix/helpers/formats/en_US/logentrytypes.py
+pretix	copied-type	4	found	EventURLNode :: src/pretix/plugins/returnurl/eventurl.py
+pretix	copied-type	5	found	WaitingListForm :: src/pretix/presale/management/commands/waitinglist.py
+pretix	copied-directory	0	found	src/pretix/control_v2 :: src/pretix/control_v2/__init__.py, src/pretix/control_v2/apps.py, src/pretix/control_v2/context.py, src/pretix/control_v2/logdisplay.py, src/pretix/control_v2/middleware.py, src/pretix/control_v2/navigation.py, src/pretix/control_v2/permissions.py, src/pretix/control_v2/signals.py, src/pretix/control_v2/sysreport.py, src/pretix/control_v2/urls.py
+pretix	copied-directory	1	found	src/pretix/helpers/templatetags_v2 :: src/pretix/helpers/templatetags_v2/__init__.py, src/pretix/helpers/templatetags_v2/captureas.py, src/pretix/helpers/templatetags_v2/date_fast.py, src/pretix/helpers/templatetags_v2/expiresformat.py, src/pretix/helpers/templatetags_v2/jsonfield.py, src/pretix/helpers/templatetags_v2/thumb.py, src/pretix/helpers/templatetags_v2/wrap_in.py
+pretix	copied-directory	2	found	src/pretix/base/invoicing_v2 :: src/pretix/base/invoicing_v2/__init__.py, src/pretix/base/invoicing_v2/email.py, src/pretix/base/invoicing_v2/national.py, src/pretix/base/invoicing_v2/pdf.py, src/pretix/base/invoicing_v2/peppol.py, src/pretix/base/invoicing_v2/transmission.py
+pretix	copied-directory	3	found	src/pretix/presale_v2 :: src/pretix/presale_v2/__init__.py, src/pretix/presale_v2/apps.py, src/pretix/presale_v2/checkoutflow.py, src/pretix/presale_v2/context.py, src/pretix/presale_v2/cookies.py, src/pretix/presale_v2/ical.py, src/pretix/presale_v2/middleware.py, src/pretix/presale_v2/productlist.py, src/pretix/presale_v2/signals.py, src/pretix/presale_v2/style.py, src/pretix/presale_v2/urls.py,
+pretix	copied-directory	4	found	src/pretix/api/serializers_v2 :: src/pretix/api/serializers_v2/__init__.py, src/pretix/api/serializers_v2/cart.py, src/pretix/api/serializers_v2/checkin.py, src/pretix/api/serializers_v2/discount.py, src/pretix/api/serializers_v2/event.py, src/pretix/api/serializers_v2/exporters.py, src/pretix/api/serializers_v2/fields.py, src/pretix/api/serializers_v2/forms.py, src/pretix/api/serializers_v2/i18n.
+pretix	copied-directory	5	found	src/pretix/control_v2 :: src/pretix/control_v2/__init__.py, src/pretix/control_v2/apps.py, src/pretix/control_v2/context.py, src/pretix/control_v2/logdisplay.py, src/pretix/control_v2/middleware.py, src/pretix/control_v2/navigation.py, src/pretix/control_v2/permissions.py, src/pretix/control_v2/signals.py, src/pretix/control_v2/sysreport.py, src/pretix/control_v2/urls.py
+pretix	harmless	0	same	

@@ -1,0 +1,659 @@
+[
+ {
+  "id": 0,
+  "kind": "grab-bag",
+  "subject": "shared/editor/commands/table.ts",
+  "says": "1564 lines, used by at least 3 files: 35 functions and classes in 21 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 65,
+    "path": "shared/editor/commands/table.ts",
+    "text": "column: `restoreColumnSelection`, `addColumnWithFilters`, `distributeColumns`, `deleteColumns` and 6 more"
+   },
+   {
+    "line": 576,
+    "path": "shared/editor/commands/table.ts",
+    "text": "row: `addRowBefore`, `deleteRows`, `deleteRowSelection`, `addRowAfter` and 5 more"
+   },
+   {
+    "line": 129,
+    "path": "shared/editor/commands/table.ts",
+    "text": "table: `createTable`, `createTableInner`, `exportTable`, `sortTable` and 5 more"
+   },
+   {
+    "line": 1048,
+    "path": "shared/editor/commands/table.ts",
+    "text": "select: `selectRow`, `selectColumn`, `selectTable`"
+   },
+   {
+    "line": 1469,
+    "path": "shared/editor/commands/table.ts",
+    "text": "background: `toggleRowBackground`, `toggleColumnBackground`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "app/actions/ and app/scenes/",
+  "says": "use each other: 15 links from app/scenes/ to app/actions/, at least 14 back",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/actions/definitions/groupUsers.tsx",
+    "text": "uses `AddPeopleToGroupDialog` of app/scenes/Settings/components/GroupDialogs.tsx, as does 1 other file of app/actions/"
+   },
+   {
+    "line": 7,
+    "path": "app/actions/definitions/apiKeys.tsx",
+    "text": "uses `ApiKeyNew` of app/scenes/ApiKeyNew/index.tsx"
+   },
+   {
+    "line": 59,
+    "path": "app/actions/definitions/documents.tsx",
+    "text": "uses `DocumentDelete` of app/scenes/DocumentDelete.tsx"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "app/models/ and app/stores/",
+  "says": "use each other: 7 links from app/stores/ to app/models/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 31,
+    "path": "app/models/Document.ts",
+    "text": "uses `DocumentsStore` of app/stores/DocumentsStore.ts, as does 1 other file of app/models/"
+   },
+   {
+    "line": 19,
+    "path": "app/models/Collection.ts",
+    "text": "uses `CollectionsStore` of app/stores/CollectionsStore.ts"
+   },
+   {
+    "line": 2,
+    "path": "app/models/Star.ts",
+    "text": "uses `StarsStore` of app/stores/StarsStore.ts"
+   }
+  ],
+  "action": "app/models/ takes only `CollectionsStore`, `DocumentsStore`, `StarsStore`, `Store` from app/stores/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "shared/",
+  "says": "is used by app/ (783 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "shared/editor/lib/Extension.ts",
+    "text": "uses `Editor` of app/editor/index.tsx"
+   },
+   {
+    "line": 8,
+    "path": "shared/editor/lib/ExtensionManager.ts",
+    "text": "uses `Editor` of app/editor/index.tsx"
+   }
+  ],
+  "action": "Hand these to shared/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "server/queues/tasks/",
+  "says": "is used by server/queues/processors/ (32 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 34,
+    "path": "server/queues/tasks/APIImportTask.ts",
+    "text": "uses `PagePerImportTask` of server/queues/processors/ImportsProcessor.ts"
+   }
+  ],
+  "action": "Hand these to server/queues/tasks/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "app/utils/",
+  "says": "is used by app/scenes/ (48 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "app/utils/sentry.ts",
+    "text": "uses `History` of app/scenes/Document/components/History/History.tsx"
+   },
+   {
+    "line": 1,
+    "path": "app/utils/splitView.ts",
+    "text": "uses `History` of app/scenes/Document/components/History/History.tsx"
+   }
+  ],
+  "action": "Hand these to app/utils/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "shared/editor/queries/",
+  "says": "is used by shared/editor/nodes/ (22 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "shared/editor/queries/toggleBlock.ts",
+    "text": "uses `toggleFoldPluginKey` of shared/editor/nodes/ToggleBlock.ts"
+   }
+  ],
+  "action": "Hand these to shared/editor/queries/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "server/logging/",
+  "says": "is used by server/utils/ (18 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "server/logging/Logger.ts",
+    "text": "uses `ShutdownHelper` of server/utils/ShutdownHelper.ts"
+   }
+  ],
+  "action": "Move server/utils/ShutdownHelper.ts out of server/utils/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "server/utils/",
+  "says": "is used by server/models/ (33 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "server/utils/oauth/OAuthInterface.ts",
+    "text": "uses `OAuthAuthentication` of server/models/oauth/OAuthAuthentication.ts"
+   },
+   {
+    "line": 13,
+    "path": "server/utils/oauth/OAuthInterface.ts",
+    "text": "uses `OAuthAuthorizationCode` of server/models/oauth/OAuthAuthorizationCode.ts"
+   }
+  ],
+  "action": "Hand these to server/utils/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "shared/editor/commands/",
+  "says": "is used by shared/editor/nodes/ (16 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "shared/editor/commands/toggleBlock.ts",
+    "text": "uses `Action`, `ToggleBlock`, `toggleEventPluginKey` and 1 more of shared/editor/nodes/ToggleBlock.ts"
+   }
+  ],
+  "action": "Hand these to shared/editor/commands/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 10,
+  "kind": "against-the-grain",
+  "subject": "app/utils/",
+  "says": "is used by app/stores/ (29 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "app/utils/developer.ts",
+    "text": "uses `Store` of app/stores/base/Store.ts"
+   },
+   {
+    "line": 4,
+    "path": "app/utils/developer.ts",
+    "text": "uses `StorePersistence` of app/stores/base/StorePersistence.ts"
+   }
+  ],
+  "action": "Hand these to app/utils/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 11,
+  "kind": "against-the-grain",
+  "subject": "server/storage/",
+  "says": "is used by server/models/ (23 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 25,
+    "path": "server/storage/database.ts",
+    "text": "uses `models` of server/models/index.ts"
+   },
+   {
+    "line": 13,
+    "path": "server/storage/files/BaseStorage.ts",
+    "text": "uses `ImageHelper` of server/models/helpers/ImageHelper.ts"
+   }
+  ],
+  "action": "Hand these to server/storage/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 12,
+  "kind": "against-the-grain",
+  "subject": "shared/editor/queries/",
+  "says": "is used by shared/editor/lib/ (11 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "shared/editor/queries/table.ts",
+    "text": "uses `cellBackgroundValue`, `getCellSpan` of shared/editor/lib/table.ts"
+   }
+  ],
+  "action": "Move shared/editor/lib/table.ts out of shared/editor/lib/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 13,
+  "kind": "against-the-grain",
+  "subject": "shared/styles/",
+  "says": "is used by shared/editor/ (11 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "shared/styles/globals.ts",
+    "text": "uses `EditorStyleHelper` of shared/editor/styles/EditorStyleHelper.ts"
+   }
+  ],
+  "action": "Move shared/editor/styles/EditorStyleHelper.ts out of shared/editor/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 14,
+  "kind": "against-the-grain",
+  "subject": "shared/editor/lib/",
+  "says": "is used by shared/editor/nodes/ (32 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "shared/editor/lib/ChangesetHelper.ts",
+    "text": "uses `richExtensions`, `withComments` of shared/editor/nodes/index.ts"
+   },
+   {
+    "line": 10,
+    "path": "shared/editor/lib/ExtensionManager.ts",
+    "text": "uses `Node` of shared/editor/nodes/Node.ts"
+   },
+   {
+    "line": 2,
+    "path": "shared/editor/lib/types.ts",
+    "text": "uses `Node` of shared/editor/nodes/Node.ts"
+   }
+  ],
+  "action": "Hand these to shared/editor/lib/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 15,
+  "kind": "against-the-grain",
+  "subject": "server/models/",
+  "says": "is used by server/queues/ (30 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "server/models/Event.ts",
+    "text": "uses `globalEventQueue` of server/queues/index.ts"
+   },
+   {
+    "line": 47,
+    "path": "server/models/Team.ts",
+    "text": "uses `DeleteAttachmentTask` of server/queues/tasks/DeleteAttachmentTask.ts"
+   },
+   {
+    "line": 51,
+    "path": "server/models/User.ts",
+    "text": "uses `DeleteAttachmentTask` of server/queues/tasks/DeleteAttachmentTask.ts"
+   }
+  ],
+  "action": "Hand these to server/models/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 16,
+  "kind": "against-the-grain",
+  "subject": "shared/editor/lib/",
+  "says": "is used by shared/editor/commands/ (10 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "shared/editor/lib/listInputRule.ts",
+    "text": "uses `toggleList` of shared/editor/commands/toggleList.ts"
+   }
+  ],
+  "action": "Hand these to shared/editor/lib/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 17,
+  "kind": "against-the-grain",
+  "subject": "shared/editor/extensions/",
+  "says": "is used by shared/editor/nodes/ (9 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "shared/editor/extensions/Diff.ts",
+    "text": "uses `toggleFoldPluginKey` of shared/editor/nodes/ToggleBlock.ts"
+   }
+  ],
+  "action": "Hand these to shared/editor/extensions/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 18,
+  "kind": "against-the-grain",
+  "subject": "shared/editor/components/",
+  "says": "is used by shared/editor/embeds/ (17 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "shared/editor/components/DisabledEmbed.tsx",
+    "text": "uses `EmbedProps` of shared/editor/embeds/index.tsx"
+   },
+   {
+    "line": 3,
+    "path": "shared/editor/components/Embed.tsx",
+    "text": "uses `EmbedDescriptor` of shared/editor/embeds/index.tsx"
+   }
+  ],
+  "action": "Hand these to shared/editor/components/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 19,
+  "kind": "against-the-grain",
+  "subject": "server/models/",
+  "says": "is used by server/commands/ (15 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 50,
+    "path": "server/models/helpers/ProsemirrorHelper.tsx",
+    "text": "uses `attachmentCreator` of server/commands/attachmentCreator.ts"
+   },
+   {
+    "line": 5,
+    "path": "server/models/helpers/TextHelper.ts",
+    "text": "uses `attachmentCreator` of server/commands/attachmentCreator.ts"
+   }
+  ],
+  "action": "Move server/commands/attachmentCreator.ts out of server/commands/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 20,
+  "kind": "against-the-grain",
+  "subject": "server/commands/",
+  "says": "is used by server/queues/ (12 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 23,
+    "path": "server/commands/accountProvisioner.ts",
+    "text": "uses `SyncUserGroupsTask` of server/queues/tasks/SyncUserGroupsTask.ts"
+   },
+   {
+    "line": 8,
+    "path": "server/commands/documentPermanentDeleter.ts",
+    "text": "uses `DeleteAttachmentTask` of server/queues/tasks/DeleteAttachmentTask.ts"
+   }
+  ],
+  "action": "Hand these to server/commands/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 21,
+  "kind": "against-the-grain",
+  "subject": "server/utils/",
+  "says": "is used by server/queues/ (17 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 16,
+    "path": "server/utils/PluginManager.ts",
+    "text": "uses `BaseProcessor` of server/queues/processors/BaseProcessor.ts"
+   },
+   {
+    "line": 17,
+    "path": "server/utils/PluginManager.ts",
+    "text": "uses `BaseTask` of server/queues/tasks/base/BaseTask.ts"
+   },
+   {
+    "line": 14,
+    "path": "server/utils/oauth/ClientMetadataHelper.ts",
+    "text": "uses `UploadOAuthClientLogoTask` of server/queues/tasks/UploadOAuthClientLogoTask.ts"
+   }
+  ],
+  "action": "Hand these to server/utils/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 22,
+  "kind": "against-the-grain",
+  "subject": "shared/components/",
+  "says": "is used by shared/editor/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "shared/components/EmojiText.tsx",
+    "text": "uses `getEmojiFromName` of shared/editor/lib/emoji.ts"
+   }
+  ],
+  "action": "Move shared/editor/lib/emoji.ts out of shared/editor/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 23,
+  "kind": "hub",
+  "subject": "app/components/",
+  "says": "goes both ways with 7 directories beside it: 718 links in, 426 out",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "app/components/Avatar/Avatar.tsx",
+    "text": "`AvatarSize` is taken by 4 of them"
+   },
+   {
+    "line": 1,
+    "path": "app/components/Icons/CollectionIcon.tsx",
+    "text": "`CollectionIcon` is taken by 3 of them"
+   },
+   {
+    "line": 13,
+    "path": "app/components/NudeButton.tsx",
+    "text": "`NudeButton` is taken by 3 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/actions/ reaches at least `Small` through `avatarsize`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/menus/ reaches at least `Small` through `avatarsize`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/editor/ reaches at least `Small`, `Toast` through `avatarsize`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/scenes/ reaches at least `Large`, `Medium`, `Small`, `Toast`, `Upload` and 1 more through `avatarsize`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `AvatarSize`, and have app/components/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 24,
+  "kind": "hub",
+  "subject": "app/hooks/",
+  "says": "goes both ways with 4 directories beside it: 6 links in, 49 out",
+  "exhibits": [
+   {
+    "line": 53,
+    "path": "app/hooks/usePersistedState.ts",
+    "text": "`setPersistedState` is taken by 2 of them"
+   },
+   {
+    "line": 7,
+    "path": "app/hooks/usePinnedDocuments.ts",
+    "text": "`pinsCacheKey` is taken by 1 of them"
+   },
+   {
+    "line": 62,
+    "path": "app/hooks/useLastVisitedPath.tsx",
+    "text": "`setPostLoginPath` is taken by 1 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `setPersistedState`, and have app/hooks/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 25,
+  "kind": "hub",
+  "subject": "shared/utils/",
+  "says": "goes both ways with 4 directories beside it: 84 links in, 8 out",
+  "exhibits": [
+   {
+    "line": 85,
+    "path": "shared/utils/browser.ts",
+    "text": "`isSafari` is taken by 2 of them"
+   },
+   {
+    "line": 26,
+    "path": "shared/utils/browser.ts",
+    "text": "`isTouchDevice` is taken by 2 of them"
+   },
+   {
+    "line": 6,
+    "path": "shared/utils/csv.ts",
+    "text": "`CSVHelper` is taken by 1 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `isSafari`, and have shared/utils/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 26,
+  "kind": "written-twice",
+  "subject": "Passkey",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 26,
+    "path": "plugins/passkeys/client/Settings.tsx",
+    "text": "`aaguid`, `createdAt`, `id`, `lastActiveAt`, `name`, `updatedAt` and 1 more"
+   },
+   {
+    "line": 17,
+    "path": "plugins/passkeys/client/components/PasskeyListItem.tsx",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 27,
+  "kind": "leak",
+  "subject": "app/scenes/Document/components/MultiplayerEditor.tsx",
+  "says": "deals with storage itself; names that say so were found in 1 of the 40 other business files in app/scenes/Document/components/",
+  "exhibits": [
+   {
+    "line": 47,
+    "path": "app/scenes/Document/components/MultiplayerEditor.tsx",
+    "text": "business: `EditorProps`, `SharedEditor`, `CollaborativeEditorProps`, `MultiplayerEditor`, `CollaborativeEditor` and 15 more"
+   },
+   {
+    "line": 101,
+    "path": "app/scenes/Document/components/MultiplayerEditor.tsx",
+    "text": "storage: `hasLocalPersistence`, `setHasLocalPersistence`, `ConnectionMessageEvent`, `ConnectionStatusEvent`, `deleteDatabase` and 2 more"
+   }
+  ],
+  "action": "Move what deals with storage out of app/scenes/Document/components/, and hand this file the result."
+ },
+ {
+  "id": 28,
+  "kind": "leak",
+  "subject": "app/utils/multiplayer/CollaborationProvider.ts",
+  "says": "deals with storage itself; names that say so were found in 2 of the 24 other business files in app/utils/",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "app/utils/multiplayer/CollaborationProvider.ts",
+    "text": "business: `unsyncedGracePeriod`, `CollaborationProviderConfiguration`, `ConnectionMessageEvent`, `message`, `code` and 3 more"
+   },
+   {
+    "line": 22,
+    "path": "app/utils/multiplayer/CollaborationProvider.ts",
+    "text": "storage: `ConnectionStatus`, `ConnectionStatusEvent`, `ConnectionMessageEvent`, `hasLocalPersistence`, `localPersistence` and 1 more"
+   }
+  ],
+  "action": "Move what deals with storage out of app/utils/multiplayer/, and hand this file the result."
+ },
+ {
+  "id": 29,
+  "kind": "leak",
+  "subject": "server/routes/api/attachments/attachments.ts",
+  "says": "deals with the cloud itself; names that say so were found in none of the 75 other business files in server/routes/api/",
+  "exhibits": [
+   {
+    "line": 47,
+    "path": "server/routes/api/attachments/attachments.ts",
+    "text": "business: `user`, `template`, `post`, `AttachmentsListSchema`, `AttachmentsListReq` and 31 more"
+   },
+   {
+    "line": 162,
+    "path": "server/routes/api/attachments/attachments.ts",
+    "text": "the cloud: `AWS_S3_UPLOAD_METHOD`, `getPresignedPut`, `presignedPut`, `getPresignedPost`, `presignedPost` and 1 more"
+   }
+  ],
+  "action": "Move what deals with the cloud out of server/routes/api/attachments/, and hand this file the result."
+ },
+ {
+  "id": 30,
+  "kind": "leak",
+  "subject": "server/mcp/tools/attachments.ts",
+  "says": "deals with the cloud itself; names that say so were found in none of the 8 other business files in server/mcp/tools/",
+  "exhibits": [
+   {
+    "line": 29,
+    "path": "server/mcp/tools/attachments.ts",
+    "text": "business: `attachmentTools`, `destructiveHint`, `user`, `team`, `DocumentAttachment` and 10 more"
+   },
+   {
+    "line": 99,
+    "path": "server/mcp/tools/attachments.ts",
+    "text": "the cloud: `AWS_S3_UPLOAD_METHOD`, `getPresignedPut`, `presignedPut`, `getPresignedPost`, `presignedPost`"
+   }
+  ],
+  "action": "Move what deals with the cloud out of server/mcp/tools/, and hand this file the result."
+ },
+ {
+  "id": 31,
+  "kind": "leak",
+  "subject": "shared/editor/lib/code.ts",
+  "says": "deals with storage itself; names that say so were found in none of the 30 other business files in shared/editor/lib/",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "shared/editor/lib/code.ts",
+    "text": "business: `CodeLanguage`, `codeLanguages`, `dart`, `elixir`, `groovy` and 17 more"
+   },
+   {
+    "line": 61,
+    "path": "shared/editor/lib/code.ts",
+    "text": "storage: `csv`, `graphql`, `sql`"
+   }
+  ],
+  "action": "Move what deals with storage out of shared/editor/lib/, and hand this file the result."
+ },
+ {
+  "id": 32,
+  "kind": "two-in-one",
+  "subject": "server/models/helpers/Filters.ts",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 485,
+    "path": "server/models/helpers/Filters.ts",
+    "text": "only server/routes/api/documents/ uses `authorizeFilterFields`, `expandDocumentIdInFilter`, `extractTopLevelEqValue`, `legacyParamsToFilter` and 1 more"
+   },
+   {
+    "line": 553,
+    "path": "server/models/helpers/Filters.ts",
+    "text": "only server/routes/api/users/ uses `UserStatusFilters`, `UsersFilterListSchema`, `legacyUserParamsToFilter`"
+   }
+  ],
+  "action": "Give each place its part. 4 other names are used in several places and can stay."
+ }
+]

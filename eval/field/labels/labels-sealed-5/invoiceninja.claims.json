@@ -1,0 +1,634 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "app/Models/ and app/Utils/",
+  "says": "use each other: 85 links from app/Models/ to app/Utils/, at least 65 back",
+  "exhibits": [
+   {
+    "line": 15,
+    "path": "app/Utils/ClientPortal/CustomMessage/CustomMessage.php",
+    "text": "uses `Client` of app/Models/Client.php, as do 6 other files of app/Utils/"
+   },
+   {
+    "line": 17,
+    "path": "app/Utils/ClientPortal/CustomMessage/CustomMessage.php",
+    "text": "uses `Company` of app/Models/Company.php, as do 6 other files of app/Utils/"
+   },
+   {
+    "line": 15,
+    "path": "app/Utils/AppLink.php",
+    "text": "uses `BaseModel` of app/Models/BaseModel.php, as do 3 other files of app/Utils/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "app/Casts/ and app/DataMapper/",
+  "says": "use each other: 23 links from app/Casts/ to app/DataMapper/, at least 15 back",
+  "exhibits": [
+   {
+    "line": 15,
+    "path": "app/DataMapper/Billing/BillingContext.php",
+    "text": "uses `BillingContextCast` of app/Casts/BillingContextCast.php"
+   },
+   {
+    "line": 15,
+    "path": "app/DataMapper/ClientSync.php",
+    "text": "uses `ClientSyncCast` of app/Casts/ClientSyncCast.php"
+   },
+   {
+    "line": 15,
+    "path": "app/DataMapper/ExpenseSync.php",
+    "text": "uses `ExpenseSyncCast` of app/Casts/ExpenseSyncCast.php"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "app/DataMapper/ and app/Models/",
+  "says": "use each other: 25 links from app/Models/ to app/DataMapper/, at least 13 back",
+  "exhibits": [
+   {
+    "line": 15,
+    "path": "app/DataMapper/QuickbooksSync.php",
+    "text": "uses `Product` of app/Models/Product.php, as do 7 other files of app/DataMapper/"
+   },
+   {
+    "line": 15,
+    "path": "app/DataMapper/ClientSettings.php",
+    "text": "uses `Client` of app/Models/Client.php, as does 1 other file of app/DataMapper/"
+   },
+   {
+    "line": 15,
+    "path": "app/DataMapper/Tax/BaseRule.php",
+    "text": "uses `Quote` of app/Models/Quote.php"
+   }
+  ],
+  "action": "app/DataMapper/ takes only `Client`, `Product`, `Quote`, `RecurringInvoice`, `User` from app/Models/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 3,
+  "kind": "entangled",
+  "subject": "app/Helpers/ and app/Models/",
+  "says": "use each other: 22 links from app/Helpers/ to app/Models/, at least 13 back",
+  "exhibits": [
+   {
+    "line": 22,
+    "path": "app/Models/Credit.php",
+    "text": "uses `InvoiceSum` of app/Helpers/Invoice/InvoiceSum.php, as do 5 other files of app/Models/"
+   },
+   {
+    "line": 31,
+    "path": "app/Models/Credit.php",
+    "text": "uses `InvoiceSumInclusive` of app/Helpers/Invoice/InvoiceSumInclusive.php, as do 5 other files of app/Models/"
+   },
+   {
+    "line": 16,
+    "path": "app/Models/Account.php",
+    "text": "uses `Atomic` of app/Helpers/Cache/Atomic.php"
+   }
+  ],
+  "action": "app/Models/ takes only `Atomic`, `InvoiceSum`, `InvoiceSumInclusive` from app/Helpers/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 4,
+  "kind": "entangled",
+  "subject": "app/Services/EDocument/Gateway/ and app/Services/EDocument/Standards/",
+  "says": "use each other: 22 links from app/Services/EDocument/Standards/ to app/Services/EDocument/Gateway/, at least 7 back",
+  "exhibits": [
+   {
+    "line": 17,
+    "path": "app/Services/EDocument/Gateway/Storecove/Mutator.php",
+    "text": "uses `CountryFactory` of app/Services/EDocument/Standards/Peppol/CountryFactory.php, as do 2 other files of app/Services/EDocument/Gateway/"
+   },
+   {
+    "line": 17,
+    "path": "app/Services/EDocument/Gateway/Storecove/StorecoveProxy.php",
+    "text": "uses `FranceEReportStorecoveProjection` of app/Services/EDocument/Standards/France/FranceEReportStorecoveProjection.php"
+   },
+   {
+    "line": 18,
+    "path": "app/Services/EDocument/Gateway/Storecove/StorecoveAdapter.php",
+    "text": "uses `Peppol` of app/Services/EDocument/Standards/Peppol.php"
+   }
+  ],
+  "action": "app/Services/EDocument/Gateway/ takes only `CountryFactory`, `CountryHandler`, `FranceEReportStorecoveProjection`, `Peppol`, `PropertyResolver` from app/Services/EDocument/Standards/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 5,
+  "kind": "entangled",
+  "subject": "app/DataMapper/ and app/Utils/",
+  "says": "use each other: 10 links from app/Utils/ to app/DataMapper/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 16,
+    "path": "app/DataMapper/FranceEReporting/B2BIInvoiceData.php",
+    "text": "uses `BcMath` of app/Utils/BcMath.php, as do 2 other files of app/DataMapper/"
+   },
+   {
+    "line": 17,
+    "path": "app/DataMapper/CompanySettings.php",
+    "text": "uses `MakesHash` of app/Utils/Traits/MakesHash.php, as does 1 other file of app/DataMapper/"
+   },
+   {
+    "line": 16,
+    "path": "app/DataMapper/CompanySettings.php",
+    "text": "uses `Ninja` of app/Utils/Ninja.php"
+   }
+  ],
+  "action": "app/DataMapper/ takes only `BcMath`, `MakesHash`, `Ninja` from app/Utils/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "app/Utils/",
+  "says": "is used by app/Transformers/ (60 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 16,
+    "path": "app/Utils/Traits/Invoice/Broadcasting/DefaultResourceBroadcast.php",
+    "text": "uses `ArraySerializer` of app/Transformers/ArraySerializer.php"
+   }
+  ],
+  "action": "Move app/Transformers/ArraySerializer.php out of app/Transformers/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "app/Utils/",
+  "says": "is used by app/Mail/ (52 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 18,
+    "path": "app/Utils/SystemHealth.php",
+    "text": "uses `TestMailServer` of app/Mail/TestMailServer.php"
+   }
+  ],
+  "action": "Move app/Mail/TestMailServer.php out of app/Mail/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "app/Http/",
+  "says": "is used by app/PaymentDrivers/ (20 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 18,
+    "path": "app/Http/Controllers/Gateways/GoCardlessController.php",
+    "text": "uses `HostedPaymentPage` of app/PaymentDrivers/GoCardless/HostedPaymentPage.php"
+   }
+  ],
+  "action": "Hand these to app/Http/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "app/Models/",
+  "says": "is used by app/Events/ (157 links), but reaches back into it in at least 8 places",
+  "exhibits": [
+   {
+    "line": 27,
+    "path": "app/Models/Credit.php",
+    "text": "uses `CreditWasEmailed` of app/Events/Credit/CreditWasEmailed.php"
+   },
+   {
+    "line": 32,
+    "path": "app/Models/Invoice.php",
+    "text": "uses `InvoiceReminderWasEmailed` of app/Events/Invoice/InvoiceReminderWasEmailed.php"
+   },
+   {
+    "line": 26,
+    "path": "app/Models/Invoice.php",
+    "text": "uses `InvoiceWasEmailed` of app/Events/Invoice/InvoiceWasEmailed.php"
+   },
+   {
+    "line": 25,
+    "path": "app/Models/Payment.php",
+    "text": "uses `PaymentWasRefunded` of app/Events/Payment/PaymentWasRefunded.php"
+   },
+   {
+    "line": 22,
+    "path": "app/Models/Payment.php",
+    "text": "uses `PaymentWasVoided` of app/Events/Payment/PaymentWasVoided.php"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "3 more"
+   }
+  ],
+  "action": "Move app/Events/Credit/CreditWasEmailed.php, app/Events/Invoice/InvoiceReminderWasEmailed.php, app/Events/Invoice/InvoiceWasEmailed.php and 5 more out of app/Events/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 10,
+  "kind": "against-the-grain",
+  "subject": "app/Models/",
+  "says": "is used by app/Jobs/ (157 links), but reaches back into it in at least 11 places",
+  "exhibits": [
+   {
+    "line": 17,
+    "path": "app/Models/Account.php",
+    "text": "uses `NinjaMailerJob` of app/Jobs/Mail/NinjaMailerJob.php"
+   },
+   {
+    "line": 18,
+    "path": "app/Models/Account.php",
+    "text": "uses `NinjaMailerObject` of app/Jobs/Mail/NinjaMailerObject.php"
+   },
+   {
+    "line": 15,
+    "path": "app/Models/BaseModel.php",
+    "text": "uses `CreateRawPdf` of app/Jobs/Entity/CreateRawPdf.php"
+   },
+   {
+    "line": 16,
+    "path": "app/Models/BaseModel.php",
+    "text": "uses `WebhookHandler` of app/Jobs/Util/WebhookHandler.php"
+   },
+   {
+    "line": 19,
+    "path": "app/Models/ClientContact.php",
+    "text": "uses `NinjaMailer` of app/Jobs/Mail/NinjaMailer.php"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "6 more"
+   }
+  ],
+  "action": "Hand these to app/Models/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 11,
+  "kind": "against-the-grain",
+  "subject": "app/Utils/",
+  "says": "is used by app/Jobs/ (50 links), but reaches back into it in at least 4 places",
+  "exhibits": [
+   {
+    "line": 16,
+    "path": "app/Utils/Traits/CompanySettingsSaver.php",
+    "text": "uses `CompanyTaxRate` of app/Jobs/Company/CompanyTaxRate.php"
+   },
+   {
+    "line": 15,
+    "path": "app/Utils/Traits/SavesDocuments.php",
+    "text": "uses `UploadFile` of app/Jobs/Util/UploadFile.php"
+   },
+   {
+    "line": 15,
+    "path": "app/Utils/Traits/Uploadable.php",
+    "text": "uses `UnlinkFile` of app/Jobs/Util/UnlinkFile.php"
+   },
+   {
+    "line": 16,
+    "path": "app/Utils/Traits/Uploadable.php",
+    "text": "uses `UploadAvatar` of app/Jobs/Util/UploadAvatar.php"
+   }
+  ],
+  "action": "Move app/Jobs/Company/CompanyTaxRate.php, app/Jobs/Util/UnlinkFile.php, app/Jobs/Util/UploadAvatar.php and 1 more out of app/Jobs/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 12,
+  "kind": "against-the-grain",
+  "subject": "app/Models/",
+  "says": "is used by app/Mail/ (43 links), but reaches back into it in at least 4 places",
+  "exhibits": [
+   {
+    "line": 19,
+    "path": "app/Models/Account.php",
+    "text": "uses `EmailQuotaExceeded` of app/Mail/Ninja/EmailQuotaExceeded.php"
+   },
+   {
+    "line": 20,
+    "path": "app/Models/Account.php",
+    "text": "uses `GmailTokenInvalid` of app/Mail/Ninja/GmailTokenInvalid.php"
+   },
+   {
+    "line": 33,
+    "path": "app/Models/ClientContact.php",
+    "text": "uses `ClientContactResetPasswordObject` of app/Mail/ClientContact/ClientContactResetPasswordObject.php"
+   },
+   {
+    "line": 23,
+    "path": "app/Models/User.php",
+    "text": "uses `ResetPasswordObject` of app/Mail/Admin/ResetPasswordObject.php"
+   }
+  ],
+  "action": "Move app/Mail/Admin/ResetPasswordObject.php, app/Mail/ClientContact/ClientContactResetPasswordObject.php, app/Mail/Ninja/EmailQuotaExceeded.php and 1 more out of app/Mail/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 13,
+  "kind": "against-the-grain",
+  "subject": "app/Models/",
+  "says": "is used by app/Filters/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 15,
+    "path": "app/Models/Filterable.php",
+    "text": "uses `QueryFilters` of app/Filters/QueryFilters.php"
+   }
+  ],
+  "action": "Move only `QueryFilters` below both: the rest of app/Filters/QueryFilters.php is used where it is."
+ },
+ {
+  "id": 14,
+  "kind": "against-the-grain",
+  "subject": "app/Models/",
+  "says": "is used by app/Libraries/ (10 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 19,
+    "path": "app/Models/Client.php",
+    "text": "uses `CurrencyApi` of app/Libraries/Currency/Conversion/CurrencyApi.php"
+   },
+   {
+    "line": 24,
+    "path": "app/Models/Task.php",
+    "text": "uses `CurrencyApi` of app/Libraries/Currency/Conversion/CurrencyApi.php"
+   }
+  ],
+  "action": "Hand these to app/Models/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 15,
+  "kind": "hub",
+  "subject": "app/Services/",
+  "says": "goes both ways with 15 directories beside it: 243 links in, 1062 out",
+  "exhibits": [
+   {
+    "line": 49,
+    "path": "app/Services/Email/Email.php",
+    "text": "`Email` is taken by 4 of them"
+   },
+   {
+    "line": 35,
+    "path": "app/Services/Email/EmailObject.php",
+    "text": "`EmailObject` is taken by 4 of them"
+   },
+   {
+    "line": 19,
+    "path": "app/Services/Payment/PaymentApplicationDateResolver.php",
+    "text": "`PaymentApplicationDateResolver` is taken by 4 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/Helpers/ reaches at least `dispatch` through `email`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/Http/ reaches at least `dispatch` through `email`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/Jobs/ reaches at least `dispatch` through `email`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/PaymentDrivers/ reaches at least `dispatch` through `email`"
+   }
+  ],
+  "action": "Nothing in it is taken by most of them. See whether what they take and what puts them together are two things that share app/Services/."
+ },
+ {
+  "id": 16,
+  "kind": "written-twice",
+  "subject": "CreateInvitations",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 23,
+    "path": "app/Services/Credit/CreateInvitations.php",
+    "text": "`$contact`, `$contacts`, `$credit`, `$e`, `$ii`, `$invitation` and 53 more"
+   },
+   {
+    "line": 23,
+    "path": "app/Services/Invoice/CreateInvitations.php",
+    "text": "has also `$invoice`, `App`, `ClientContact`, `Invoice` and 6 more, lacks `$credit`, `Credit`, `CreditInvitation`, `CreditInvitationFactory` and 5 more"
+   },
+   {
+    "line": 22,
+    "path": "app/Services/Quote/CreateInvitations.php",
+    "text": "has also `$quote`, `Quote`, `QuoteInvitation`, `QuoteInvitationFactory` and 4 more, lacks `$credit`, `AbstractService`, `Credit`, `CreditInvitation` and 5 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 17,
+  "kind": "written-twice",
+  "subject": "CsvImporter",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 21,
+    "path": "app/Import/Harvest/CsvImporter.php",
+    "text": "`$candidate`, `$candidates`, `$csv_files`, `$directory`, `$entities`, `$entity` and 85 more"
+   },
+   {
+    "line": 22,
+    "path": "app/Import/Pancake/CsvImporter.php",
+    "text": "has also `$counts`, `$delimiter`, `$handle`, `$records` and 11 more, lacks `$name`, `$possible_headers`, `$record_count`, `$resolve_currency` and 8 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 18,
+  "kind": "written-twice",
+  "subject": "DocumentController",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 27,
+    "path": "app/Http/Controllers/ClientPortal/DocumentController.php",
+    "text": "`$document`, `$document_hash`, `$documents`, `$e`, `$filename`, `$filepath` and 59 more"
+   },
+   {
+    "line": 26,
+    "path": "app/Http/Controllers/VendorPortal/DocumentController.php",
+    "text": "has also `$data`, `$enabled_modules`, `MODULE_PURCHASE_ORDERS`, `company` and 5 more, lacks `$hash`, `$user`, `Cache`, `abort` and 5 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 19,
+  "kind": "written-twice",
+  "subject": "SendEmail",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 24,
+    "path": "app/Services/Quote/SendEmail.php",
+    "text": "`$contact`, `$invitation`, `$mo`, `$quote`, `$reminder_template`, `$template` and 45 more"
+   },
+   {
+    "line": 26,
+    "path": "app/Services/Invoice/SendEmail.php",
+    "text": "has also `$base_template`, `$invoice`, `$query`, `$sq` and 12 more, lacks `$quote`, `EVENT_SENT_QUOTE`, `Quote`, `email` and 4 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 20,
+  "kind": "written-twice",
+  "subject": "AuthorizeAuthorizeCard",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "resources/js/clients/payment_methods/authorize-authorize-card.js",
+    "text": "`$errors`, `Accept`, `add`, `addEventListener`, `apiLoginID`, `authData` and 44 more"
+   },
+   {
+    "line": 13,
+    "path": "resources/js/clients/payments/authorize-credit-card-payment.js",
+    "text": "has also `dataset`, `e`, `element`, `forEach` and 8 more, lacks `cardButton`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 21,
+  "kind": "written-twice",
+  "subject": "Entity",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 17,
+    "path": "app/Import/Harvest/Entity.php",
+    "text": "`$entities`, `$entity`, `$item`, `$normalized`, `$selected`, `$this` and 32 more"
+   },
+   {
+    "line": 17,
+    "path": "app/Import/Pancake/Entity.php",
+    "text": "has also `Payments`, `RecurringInvoices`, lacks `Estimates`, `ExpenseCategories`, `Expenses`, `InvoicePayments` and 5 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 22,
+  "kind": "written-twice",
+  "subject": "DownloadMultipleDocumentsRequest",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "app/Http/Requests/ClientPortal/Documents/DownloadMultipleDocumentsRequest.php",
+    "text": "`$contact`, `$document`, `$document_ids`, `$documents`, `$entity`, `$this` and 27 more"
+   },
+   {
+    "line": 20,
+    "path": "app/Http/Requests/Document/DownloadMultipleDocumentsRequest.php",
+    "text": "has also `Request`, `VendorContact`, `vendor_id`, lacks `ClientContact`, `FormRequest`, `MakesHash`, `client_id`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 23,
+  "kind": "written-twice",
+  "subject": "NewAccountCreated",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 23,
+    "path": "app/Notifications/NewAccountCreated.php",
+    "text": "`$company`, `$email`, `$ip`, `$is_system`, `$notifiable`, `$this` and 22 more"
+   },
+   {
+    "line": 23,
+    "path": "app/Notifications/Ninja/NewAccountCreated.php",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 24,
+  "kind": "written-twice",
+  "subject": "OAuthConnectRequest",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "app/Http/Requests/GoCardless/OAuthConnectRequest.php",
+    "text": "`$data`, `$this`, `App`, `BaseModel`, `Builder`, `Cache` and 21 more"
+   },
+   {
+    "line": 20,
+    "path": "app/Http/Requests/Square/OAuthConnectRequest.php",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 25,
+  "kind": "written-twice",
+  "subject": "ShowDocumentRequest",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 19,
+    "path": "app/Http/Requests/ClientPortal/Documents/ShowDocumentRequest.php",
+    "text": "`$contact`, `$document`, `$entity`, `$this`, `ClientContact`, `FormRequest` and 16 more"
+   },
+   {
+    "line": 19,
+    "path": "app/Http/Requests/VendorPortal/Documents/ShowDocumentRequest.php",
+    "text": "has also `VendorContact`, `vendor_id`, lacks `ClientContact`, `client_id`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 26,
+  "kind": "written-twice",
+  "subject": "ClientTransformer",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 22,
+    "path": "app/Import/Transformer/Wave/ClientTransformer.php",
+    "text": "`$data`, `$settings`, `$this`, `BaseTransformer`, `Str`, `company` and 13 more"
+   },
+   {
+    "line": 22,
+    "path": "app/Import/Transformer/Zoho/ClientTransformer.php",
+    "text": "has also `$client_id_proxy`, `ImportException`, `array_key_exists`, `hasClientIdNumber`, lacks `getValueOrNull`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 27,
+  "kind": "written-twice",
+  "subject": "VendorTransformer",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 22,
+    "path": "app/Import/Transformer/Wave/VendorTransformer.php",
+    "text": "`$data`, `$this`, `BaseTransformer`, `ImportException`, `Str`, `company` and 8 more"
+   },
+   {
+    "line": 21,
+    "path": "app/Import/Transformer/Csv/VendorTransformer.php",
+    "text": "has also `getCustomFieldValue`, `name`, `strlen`, `toBoolean`, lacks `Str`, `getValueOrNull`, `random`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ }
+]

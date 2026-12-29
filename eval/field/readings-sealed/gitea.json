@@ -1,0 +1,449 @@
+{
+ "repo": "gitea",
+ "summary": "Gitea is a self-hosted git forge written in Go: repositories, pull requests, issues, CI (Actions), package registries, webhooks and user/organization management. Code is layered horizontally as cmd → routers (web, API, private, install) → services (use cases) → models (XORM persistence) → modules (standalone utilities), as docs/guidelines-backend.md states. Domain areas recur as same-named subdirectories across the layers. The direction holds well from models upward to routers, but modules imports models widely, and a few services and template helpers point upward. services/context is in practice the web layer's request context.",
+ "layers": [
+  [
+   "cmd"
+  ],
+  [
+   "routers"
+  ],
+  [
+   "services"
+  ],
+  [
+   "models"
+  ],
+  [
+   "modules"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "actions",
+   "paths": [
+    "models/actions/",
+    "modules/actions/",
+    "services/actions/",
+    "routers/api/actions/",
+    "routers/web/repo/actions/",
+    "routers/web/shared/actions/",
+    "models/secret/",
+    "services/secrets/"
+   ],
+   "about": "CI workflows, runs, runners, artifacts, secrets and variables",
+   "basis": "directory"
+  },
+  {
+   "name": "issues",
+   "paths": [
+    "models/issues/",
+    "services/issue/",
+    "modules/issue/",
+    "modules/label/",
+    "modules/references/",
+    "modules/indexer/issues/"
+   ],
+   "about": "issues, comments, labels, milestones, reviews data, issue search",
+   "basis": "directory"
+  },
+  {
+   "name": "pull requests",
+   "paths": [
+    "models/pull/",
+    "services/pull/",
+    "services/automerge/",
+    "services/automergequeue/",
+    "services/mergequeue/",
+    "services/agit/",
+    "services/gitdiff/"
+   ],
+   "about": "review, merge, merge queue, diffs",
+   "basis": "my own reading"
+  },
+  {
+   "name": "repository",
+   "paths": [
+    "models/repo/",
+    "models/unit/",
+    "models/repostats/",
+    "services/repository/",
+    "modules/repository/",
+    "services/release/",
+    "services/mirror/",
+    "modules/analyze/",
+    "modules/indexer/code/",
+    "modules/indexer/stats/",
+    "services/codesearch/"
+   ],
+   "about": "repository lifecycle, releases, mirrors, code search",
+   "basis": "directory"
+  },
+  {
+   "name": "git",
+   "paths": [
+    "models/git/",
+    "models/gituser/",
+    "modules/git/",
+    "services/git/",
+    "services/gitproxy/",
+    "services/githook/",
+    "modules/lfs/",
+    "modules/lfstransfer/",
+    "services/lfs/"
+   ],
+   "about": "git CLI access, branches, protected branches, commit status, LFS, hooks",
+   "basis": "my own reading"
+  },
+  {
+   "name": "users and organizations",
+   "paths": [
+    "models/user/",
+    "models/organization/",
+    "models/perm/",
+    "services/user/",
+    "services/org/",
+    "models/avatars/",
+    "modules/avatar/"
+   ],
+   "about": "accounts, orgs, teams, permissions",
+   "basis": "my own reading"
+  },
+  {
+   "name": "authentication",
+   "paths": [
+    "models/auth/",
+    "services/auth/",
+    "modules/auth/",
+    "services/oauth2_provider/",
+    "services/externalaccount/"
+   ],
+   "about": "login sources, 2FA, tokens, OAuth2",
+   "basis": "my own reading"
+  },
+  {
+   "name": "ssh and signing keys",
+   "paths": [
+    "models/asymkey/",
+    "models/deploykey/",
+    "services/asymkey/",
+    "modules/ssh/"
+   ],
+   "about": "SSH/GPG keys, deploy keys, signing",
+   "basis": "my own reading"
+  },
+  {
+   "name": "packages",
+   "paths": [
+    "models/packages/",
+    "services/packages/",
+    "modules/packages/",
+    "routers/api/packages/"
+   ],
+   "about": "package registries",
+   "basis": "directory"
+  },
+  {
+   "name": "projects",
+   "paths": [
+    "models/project/",
+    "services/projects/"
+   ],
+   "about": "project boards and workflows",
+   "basis": "directory"
+  },
+  {
+   "name": "webhooks",
+   "paths": [
+    "models/webhook/",
+    "services/webhook/",
+    "modules/webhook/"
+   ],
+   "about": "outgoing webhooks",
+   "basis": "directory"
+  },
+  {
+   "name": "notifications and activity",
+   "paths": [
+    "models/activities/",
+    "services/notify/",
+    "services/uinotification/",
+    "services/mailer/",
+    "services/feed/",
+    "services/websocket/",
+    "services/pubsub/"
+   ],
+   "about": "event fan-out, mail, feeds, live updates",
+   "basis": "my own reading"
+  },
+  {
+   "name": "wiki",
+   "paths": [
+    "services/wiki/"
+   ],
+   "about": "wiki pages",
+   "basis": "directory"
+  },
+  {
+   "name": "migration from other forges",
+   "paths": [
+    "services/migrations/",
+    "modules/migration/",
+    "services/task/"
+   ],
+   "about": "importing repositories",
+   "basis": "directory"
+  },
+  {
+   "name": "audit",
+   "paths": [
+    "models/audit/",
+    "services/audit/"
+   ],
+   "about": "audit log",
+   "basis": "directory"
+  },
+  {
+   "name": "markup rendering",
+   "paths": [
+    "modules/markup/",
+    "services/markup/",
+    "models/renderhelper/",
+    "modules/highlight/",
+    "modules/charset/"
+   ],
+   "about": "markdown and file rendering",
+   "basis": "my own reading"
+  },
+  {
+   "name": "administration",
+   "paths": [
+    "models/admin/",
+    "models/system/",
+    "services/cron/",
+    "services/doctor/",
+    "modules/system/"
+   ],
+   "about": "cron, doctor, system notices and settings",
+   "basis": "my own reading"
+  }
+ ],
+ "shared": [
+  "cmd/",
+  "routers/common/",
+  "routers/private/",
+  "routers/install/",
+  "routers/web/",
+  "routers/api/v1/",
+  "services/context/",
+  "services/convert/",
+  "services/forms/",
+  "models/db/",
+  "models/shared/",
+  "modules/setting/",
+  "modules/log/",
+  "modules/util/",
+  "modules/web/",
+  "modules/templates/",
+  "modules/structs/",
+  "modules/queue/",
+  "modules/graceful/",
+  "modules/storage/",
+  "modules/cache/",
+  "modules/indexer/internal/",
+  "modelmigration/"
+ ],
+ "findings": [
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "modules/repository",
+    "modules/indexer",
+    "modules/templates",
+    "modules/private",
+    "modules/actions"
+   ],
+   "says": "docs say modules is the bottom layer, yet about 70 imports go from modules up into models; several of these packages are really service or persistence code filed under modules.",
+   "evidence": [
+    "docs/guidelines-backend.md: 'cmd → routers → services → models → modules', never the reverse",
+    "modules/repository/repo.go:190 SyncReleasesWithTags runs db.WithTx and inserts releases",
+    "modules/actions/commit_status_info.go:50 queries the jobs table via db.GetEngine",
+    "modules/templates/util_avatar.go:12 imports models/activities and other models",
+    "modules/private/serv.go:11 imports models/asymkey"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "modules/repository",
+    "services/repository"
+   ],
+   "says": "Repository sync and lifecycle logic is split between modules/repository (DB writing) and services/repository, with callers in services, routers and cmd using both.",
+   "evidence": [
+    "modules/repository/branch.go:49 SyncRepoBranchesWithRepo writes branch rows",
+    "services/repository/branch.go:315 SyncBranchesToDB, a second branch-to-DB sync",
+    "services/repository/branch.go:356 calls back into repo_module.SyncRepoBranchesWithRepo",
+    "routers/api/v1/repo/branch.go:145 router calls the modules sync directly"
+   ],
+   "worth": "high",
+   "confidence": "medium"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "services/repository/files",
+    "routers/api/v1/utils"
+   ],
+   "says": "The file-contents service imports a helper package from the API router to get the RefCommit type, inverting routers → services.",
+   "evidence": [
+    "services/repository/files/content.go:19 imports routers/api/v1/utils",
+    "services/repository/files/file.go:19 same",
+    "services/repository/files/update.go:26 same",
+    "routers/api/v1/utils/git.go:17 RefCommit and ResolveRefCommit are transport-independent"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "modules/templates",
+    "services/gitdiff",
+    "services/webtheme"
+   ],
+   "says": "The template helper module reaches up into two services for a func-map entry and a theme type.",
+   "evidence": [
+    "modules/templates/helper.go:23 imports services/gitdiff",
+    "modules/templates/helper.go:120 CommentMustAsDiff registered",
+    "modules/templates/util_render.go:33 imports services/webtheme"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "services/context",
+    "services/repository",
+    "services/actions",
+    "services/convert"
+   ],
+   "says": "services/context is the HTTP request layer, and domain services take its web/API context types, tying business operations to a request.",
+   "evidence": [
+    "services/actions/workflow.go:31 EnableOrDisableWorkflow takes *APIContext",
+    "services/repository/commit.go:26 LoadBranchesAndTags takes *context.Repository",
+    "services/convert/git_commit.go:106 ParseCommitOptions reads query params from APIContext",
+    "services/repository/archiver/archiver.go:86 ServeRepoArchive takes *context.Base"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "routers/api/v1/repo/pull.go",
+    "routers/web/repo/pull.go",
+    "services/pull"
+   ],
+   "says": "The merge-a-pull-request use case (check, manual merge, default message, auto-merge, merge queue, merge, delete branch) is orchestrated twice in the web and API handlers, and they already diverge.",
+   "evidence": [
+    "routers/api/v1/repo/pull.go:869 API MergePullRequest",
+    "routers/web/repo/pull.go:1014 web MergePullRequest repeats the sequence",
+    "routers/web/repo/pull.go:1198 FIXME: stop-timer call is missing from API and automerge",
+    "routers/api/v1/repo/pull.go:954 squash default body logic exists only in API"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "routers/api/packages"
+   ],
+   "says": "Package registry handlers hold publishing rules and transactions that the documented layering puts in services.",
+   "evidence": [
+    "routers/api/packages/container/manifest.go:111 transaction building package, version and blobs",
+    "routers/api/packages/container/blob.go:95 transactional upload-version creation",
+    "routers/api/packages/npm/npm.go:280 deprecation rules in a transaction",
+    "docs/guidelines-backend.md: handlers parse, call services, render"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "models/asymkey/ssh_key_authorized_keys.go",
+    "models/repo/attachment.go",
+    "models/user/avatar.go",
+    "models/repo/avatar.go"
+   ],
+   "says": "The persistence layer also does filesystem and object-storage work: writing authorized_keys, deleting attachment blobs, generating avatar files.",
+   "evidence": [
+    "models/asymkey/ssh_key_authorized_keys.go:136 opens authorized_keys for append",
+    "models/repo/attachment.go:209 storage.Attachments.Delete inside DeleteAttachments",
+    "models/user/avatar.go:34 storage.SaveFrom writes a generated avatar",
+    "models/repo/avatar.go:48 same for repositories"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "models/renderhelper"
+   ],
+   "says": "Markup rendering helpers that open git repositories and resolve links live under models though they are presentation logic with no tables.",
+   "evidence": [
+    "models/renderhelper/repo_comment.go:50 builds a markup.RenderContext",
+    "models/renderhelper/commit_checker.go:60 opens a git repository",
+    "models/renderhelper/repo_wiki.go:59 wiki render context"
+   ],
+   "worth": "low",
+   "confidence": "medium"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "services/context/repo.go"
+   ],
+   "says": "One 1160-line file holds repository permission predicates, pull-request context, the large repo-assignment middleware and ref-type routing.",
+   "evidence": [
+    "services/context/repo.go:144 CanWriteToBranch",
+    "services/context/repo.go:105 MakeDefaultCompareLink",
+    "services/context/repo.go:838 RepoAssignment middleware",
+    "services/context/repo.go:989 RepoRefByType"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "services/notify and the */notifier.go files",
+   "why": "Event fan-out through an interface lets webhook, mail, feed, actions and audit react without the emitting service importing them (services/notify/notifier.go:23)."
+  },
+  {
+   "where": "routers/web and routers/api/v1",
+   "why": "Parallel directory trees are two transports over shared services; most similar file names are not copies."
+  },
+  {
+   "where": "modules/setting",
+   "why": "Imported nearly everywhere, but it is configuration at the bottom layer, a normal shared kernel rather than a two-way hub."
+  },
+  {
+   "where": "modules/indexer/{code,issues}/{bleve,elasticsearch,...}",
+   "why": "One implementation per search backend behind an interface; repetition is expected."
+  },
+  {
+   "where": "services/migrations",
+   "why": "Per-forge downloaders (github, gitlab, gitea) with one uploader; the resemblance follows a common interface."
+  },
+  {
+   "where": "modules/structs and services/convert",
+   "why": "API DTOs kept apart from XORM models on purpose, with mapping in one place (docs/guidelines-backend.md API v1)."
+  }
+ ]
+}

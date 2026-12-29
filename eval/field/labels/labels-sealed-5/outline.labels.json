@@ -1,0 +1,167 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "shared/editor/commands/table.ts:65,576,1048,1469 hold column, row, selection and colouring commands in one 1564-line file that splits naturally."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "app/actions/definitions/documents.tsx:59 and apiKeys.tsx:7 import dialogs from scenes while app/scenes/Settings/ApiKeys.tsx:15 imports actions back."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "app/models/Document.ts:31 and Collection.ts:19 are type-only imports of the owning store, the intended MobX model-store pairing."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "shared/editor/lib/Extension.ts:5 and ExtensionManager.ts:8 type shared code against app's Editor class, inverting the layering (type-only)."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "server/queues/tasks/APIImportTask.ts:34 imports the PagePerImportTask constant from the processor (ImportsProcessor.ts:56), a misplaced constant."
+ },
+ {
+  "id": 5,
+  "label": "false",
+  "note": "app/utils/sentry.ts:2 and splitView.ts:1 import History from the 'history' npm package, not the History component in app/scenes."
+ },
+ {
+  "id": 6,
+  "label": "true-useful",
+  "note": "shared/editor/queries/toggleBlock.ts:4 takes a plugin key from the ToggleBlock node, tying a query to a node."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "server/logging/Logger.ts:9 calls ShutdownHelper.execute while ShutdownHelper.ts:2 imports Logger, a real cycle (so the 'needs nothing else' advice is off)."
+ },
+ {
+  "id": 8,
+  "label": "true-useful",
+  "note": "server/utils/oauth/OAuthInterface.ts:12-13 is an OAuth model adapter sitting in utils and built on server models."
+ },
+ {
+  "id": 9,
+  "label": "true-useful",
+  "note": "shared/editor/commands/toggleBlock.ts:12-16 imports the node class, Action and plugin keys from nodes/ToggleBlock, a two-way coupling."
+ },
+ {
+  "id": 10,
+  "label": "true-idle",
+  "note": "app/utils/developer.ts:3-4 is a developer debugging helper that inspects stores by design."
+ },
+ {
+  "id": 11,
+  "label": "true-idle",
+  "note": "server/storage/database.ts:25 registers models with Sequelize as intended, and BaseStorage.ts:13 only borrows a small image helper."
+ },
+ {
+  "id": 12,
+  "label": "true-idle",
+  "note": "shared/editor/queries/table.ts:9 imports two small pure table helpers from lib/table.ts, an ordinary dependency."
+ },
+ {
+  "id": 13,
+  "label": "true-idle",
+  "note": "shared/styles/globals.ts:3 only reads editor CSS class-name constants."
+ },
+ {
+  "id": 14,
+  "label": "true-useful",
+  "note": "shared/editor/lib/ChangesetHelper.ts:11 makes a lib helper depend on the whole node registry (richExtensions)."
+ },
+ {
+  "id": 15,
+  "label": "true-useful",
+  "note": "server/models/Event.ts:20, Team.ts:47 and User.ts:51 enqueue queue work from inside the models."
+ },
+ {
+  "id": 16,
+  "label": "true-idle",
+  "note": "shared/editor/lib/listInputRule.ts:8 is an input rule reusing the toggleList command, which is natural."
+ },
+ {
+  "id": 17,
+  "label": "true-idle",
+  "note": "shared/editor/extensions/Diff.ts:12 reads the fold plugin's meta key from its owning node, ordinary editor wiring."
+ },
+ {
+  "id": 18,
+  "label": "true-idle",
+  "note": "shared/editor/components/DisabledEmbed.tsx:2 and Embed.tsx:3 are type-only imports of the embed descriptor types."
+ },
+ {
+  "id": 19,
+  "label": "true-useful",
+  "note": "server/models/helpers/ProsemirrorHelper.tsx:50 and TextHelper.ts:5 call the attachmentCreator command from the model layer."
+ },
+ {
+  "id": 20,
+  "label": "true-idle",
+  "note": "server/commands/accountProvisioner.ts:23 and documentPermanentDeleter.ts:8 just schedule background tasks."
+ },
+ {
+  "id": 21,
+  "label": "true-idle",
+  "note": "server/utils/PluginManager.ts:16-17 are type imports for the plugin registry and ClientMetadataHelper.ts:14 merely schedules a task."
+ },
+ {
+  "id": 22,
+  "label": "true-idle",
+  "note": "shared/components/EmojiText.tsx:2 uses one emoji lookup that happens to live under editor/lib, a trivial placement matter."
+ },
+ {
+  "id": 23,
+  "label": "true-idle",
+  "note": "app/components/Avatar/Avatar.tsx:8 AvatarSize is a plain enum; injecting it instead of importing it would improve nothing."
+ },
+ {
+  "id": 24,
+  "label": "true-idle",
+  "note": "app/hooks/usePersistedState.ts:53 and siblings are ordinary small exports, and the advice to inject them would not help."
+ },
+ {
+  "id": 25,
+  "label": "true-idle",
+  "note": "shared/utils/browser.ts:85 isSafari and isTouchDevice are ordinary utility use."
+ },
+ {
+  "id": 26,
+  "label": "true-useful",
+  "note": "plugins/passkeys/client/Settings.tsx:26 and components/PasskeyListItem.tsx:17 declare an identical Passkey type."
+ },
+ {
+  "id": 27,
+  "label": "true-useful",
+  "note": "MultiplayerEditor.tsx:126 constructs IndexeddbPersistence and line 359 deletes IndexedDB databases inside the component."
+ },
+ {
+  "id": 28,
+  "label": "false",
+  "note": "CollaborationProvider.ts:7 only type-imports IndexeddbPersistence and tracks a boolean flag; it performs no storage itself."
+ },
+ {
+  "id": 29,
+  "label": "true-useful",
+  "note": "server/routes/api/attachments/attachments.ts:162-201 branches on AWS_S3_UPLOAD_METHOD and builds presigned PUT/POST uploads in the route."
+ },
+ {
+  "id": 30,
+  "label": "true-useful",
+  "note": "server/mcp/tools/attachments.ts:99-143 repeats the S3 put/post upload branching inside an MCP tool."
+ },
+ {
+  "id": 31,
+  "label": "false",
+  "note": "shared/editor/lib/code.ts:61,106 'csv', 'graphql' and 'sql' are syntax-highlighting language names, not storage."
+ },
+ {
+  "id": 32,
+  "label": "true-useful",
+  "note": "server/models/helpers/Filters.ts:485 and 553 hold document-only and user-only filter logic used solely by documents.ts and users routes."
+ }
+]

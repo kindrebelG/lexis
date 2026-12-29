@@ -1,0 +1,235 @@
+[
+ {
+  "id": 4,
+  "kind": "written-twice",
+  "subject": "PromotionsController",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "legacy_promotions/lib/controllers/admin/solidus_admin/promotions_controller.rb",
+    "text": "`BaseController`, `ControllerHelpers`, `Promotion`, `Search`, `SolidusAdmin`, `Spree` and 58 more"
+   },
+   {
+    "line": 4,
+    "path": "promotions/lib/controllers/admin/solidus_promotions/promotions_controller.rb",
+    "text": "has also `SolidusPromotions`, `authorization_subject`, `has_benefits`, lacks `Spree`, `has_actions`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 5,
+  "kind": "written-twice",
+  "subject": "PromotionCode",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "promotions/app/models/solidus_promotions/promotion_code.rb",
+    "text": "`Base`, `OrderPromotion`, `SolidusPromotions`, `Spree`, `UsageClaims`, `add` and 56 more"
+   },
+   {
+    "line": 3,
+    "path": "legacy_promotions/app/models/spree/promotion_code.rb",
+    "text": "has also `PromotionUsageClaims`, `adjustments`, `downcase`, `restrict_with_error` and 2 more, lacks `OrderPromotion`, `SolidusPromotions`, `UsageClaims`, `call` and 7 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 7,
+  "kind": "written-twice",
+  "subject": "ItemTotal",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "promotions/app/models/solidus_promotions/conditions/item_total.rb",
+    "text": "`BigDecimal`, `Condition`, `Config`, `I18n`, `Money`, `OrderLevelCondition` and 44 more"
+   },
+   {
+    "line": 11,
+    "path": "legacy_promotions/app/models/spree/promotion/rules/item_total.rb",
+    "text": "has also `Order`, `PromotionRule`, `applicable`, `eligible` and 3 more, lacks `Condition`, `OrderLevelCondition`, `include`, `order_eligible`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 8,
+  "kind": "written-twice",
+  "subject": "TieredFlatRate",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "legacy_promotions/app/models/spree/calculator/tiered_flat_rate.rb",
+    "text": "`Calculator`, `Config`, `Hash`, `Numeric`, `Spree`, `_` and 38 more"
+   },
+   {
+    "line": 36,
+    "path": "promotions/app/models/solidus_promotions/calculators/tiered_flat_rate.rb",
+    "text": "has also `PromotionCalculator`, `ZERO`, `alias_method`, `compute_item` and 7 more, lacks `Hash`, `cast_to_d`, `compute`, `map` and 2 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 9,
+  "kind": "written-twice",
+  "subject": "PromotionCodesController",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "legacy_promotions/lib/controllers/backend/spree/admin/promotion_codes_controller.rb",
+    "text": "`Admin`, `Promotion`, `ResourceController`, `Spree`, `accessible_by`, `admin_promotion_promotion_codes_url` and 36 more"
+   },
+   {
+    "line": 7,
+    "path": "promotions/lib/controllers/backend/solidus_promotions/admin/promotion_codes_controller.rb",
+    "text": "has also `BaseController`, `PromotionCode`, `SolidusPromotions`, `before_action` and 6 more, lacks `Admin`, `ResourceController`, `Spree`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 10,
+  "kind": "written-twice",
+  "subject": "ReturnItem",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "core/app/models/spree/return_item/eligibility_validator/inventory_shipped.rb",
+    "text": "`Base`, `BaseValidator`, `EligibilityValidator`, `I18n`, `InventoryShipped`, `ReturnItem` and 11 more"
+   },
+   {
+    "line": 4,
+    "path": "core/app/models/spree/return_item/eligibility_validator/no_reimbursements.rb",
+    "text": "has also `NoReimbursements`, `any`, `inventory_unit_reimbursed`, `reimbursed` and 2 more, lacks `InventoryShipped`, `inventory_unit_shipped`, `shipped`"
+   },
+   {
+    "line": 4,
+    "path": "core/app/models/spree/return_item/eligibility_validator/rma_required.rb",
+    "text": "has also `RMARequired`, `return_authorization`, `rma_required`, lacks `InventoryShipped`, `errors`, `inventory_unit`, `inventory_unit_shipped` and 1 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 15,
+  "kind": "written-twice",
+  "subject": "DistributedAmount",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "legacy_promotions/app/models/spree/calculator/distributed_amount.rb",
+    "text": "`Calculator`, `Config`, `DistributedAmountsHandler`, `Spree`, `actionable_line_items`, `amount` and 18 more"
+   },
+   {
+    "line": 16,
+    "path": "promotions/app/models/solidus_promotions/calculators/distributed_amount.rb",
+    "text": "has also `PromotionCalculator`, `ZERO`, `applicable_line_items`, `distributable_line_items` and 1 more, lacks `actionable_line_items`, `line_item_actionable`, `line_items`, `promotion` and 1 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 16,
+  "kind": "written-twice",
+  "subject": "Promotion",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "legacy_promotions/app/models/spree/promotion/rules/one_use_per_user.rb",
+    "text": "`Base`, `OneUsePerUser`, `Order`, `PromotionRule`, `Rules`, `Spree` and 18 more"
+   },
+   {
+    "line": 4,
+    "path": "legacy_promotions/app/models/spree/promotion/rules/user_logged_in.rb",
+    "text": "has also `UserLoggedIn`, `blank`, lacks `OneUsePerUser`, `limit_once_per_user`, `present`, `promotion` and 1 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 17,
+  "kind": "written-twice",
+  "subject": "PromotionCodeBatchesController",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "legacy_promotions/lib/controllers/backend/spree/admin/promotion_code_batches_controller.rb",
+    "text": "`PromotionCodeBatch`, `ResourceController`, `Spree`, `after`, `base_code`, `belongs_to` and 16 more"
+   },
+   {
+    "line": 5,
+    "path": "promotions/lib/controllers/backend/solidus_promotions/admin/promotion_code_batches_controller.rb",
+    "text": "has also `BaseController`, `SolidusPromotions`, `build`, `build_resource` and 4 more, lacks `ResourceController`, `Spree`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 18,
+  "kind": "written-twice",
+  "subject": "PromotionCodeBatchJob",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "legacy_promotions/app/jobs/spree/promotion_code_batch_job.rb",
+    "text": "`ActiveJob`, `Base`, `BatchBuilder`, `Config`, `PromotionCode`, `Spree` and 14 more"
+   },
+   {
+    "line": 4,
+    "path": "promotions/app/jobs/solidus_promotions/promotion_code_batch_job.rb",
+    "text": "has also `SolidusPromotions`, `config`, `e`, lacks `Config`, `Spree`, `error`, `promotions`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 20,
+  "kind": "written-twice",
+  "subject": "OrderPromotion",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "legacy_promotions/app/models/spree/order_promotion.rb",
+    "text": "`Base`, `Spree`, `allowed_ransackable_associations`, `any`, `apply_automatically`, `belongs_to` and 11 more"
+   },
+   {
+    "line": 8,
+    "path": "promotions/app/models/solidus_promotions/order_promotion.rb",
+    "text": "has also `inverse_of`, `order_id`, `order_promotions`, `promotion_id` and 3 more, lacks `table_name`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 21,
+  "kind": "written-twice",
+  "subject": "OrderPromotionSubscriber",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "legacy_promotions/app/subscribers/spree/order_promotion_subscriber.rb",
+    "text": "`Omnes`, `Subscriber`, `clear_order_promotions`, `destroy_all`, `event`, `handle` and 7 more"
+   },
+   {
+    "line": 5,
+    "path": "promotions/app/subscribers/solidus_promotions/order_promotion_subscriber.rb",
+    "text": "has also `solidus_order_promotions`, `solidus_promotions_order_promotion_clear_order_promotions`, lacks `order_promotions`, `spree_order_promotion_clear_order_promotions`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ }
+]

@@ -1,0 +1,127 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "app/Space/EnvironmentManager.php:5-8 imports four HTTP form requests and app/Space/ModuleInstaller.php:8 an HTTP resource, so the infrastructure layer depends on the web layer."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "app/Traits/GeneratesPdfTrait.php:6-8 and HasCustomFieldsTrait.php:5 use models that in turn use the traits, which is ordinary Eloquent trait wiring."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "app/Models/User.php:333, RecurringInvoice.php:187 and ExchangeRateProvider.php:44 take HTTP form request types, coupling models to the web layer."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "app/Http/Resources/Customer/InvoiceResource.php:27 uses getNotes() where app/Http/Resources/InvoiceResource.php uses notes, within an otherwise near-copied serializer."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "app/Http/Resources/RecurringInvoiceResource.php:27 and :66 add creator fields to a serializer otherwise copied from the Customer one."
+ },
+ {
+  "id": 5,
+  "label": "true-useful",
+  "note": "app/Http/Resources/Customer/EstimateResource.php:26 returns raw notes while app/Http/Resources/EstimateResource.php:26 returns getNotes(), a drift in near-copied serializers."
+ },
+ {
+  "id": 6,
+  "label": "true-useful",
+  "note": "app/Http/Resources/Customer/PaymentResource.php:21 returns raw notes while the admin copy returns getNotes()."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "app/Http/Resources/ExpenseResource.php:28 and :41 add only creator fields to an otherwise copied serializer."
+ },
+ {
+  "id": 8,
+  "label": "true-useful",
+  "note": "app/Http/Resources/CustomerResource.php:26-37 adds a few fields to an otherwise copied serializer."
+ },
+ {
+  "id": 9,
+  "label": "true-useful",
+  "note": "app/Http/Resources/CustomFieldValueResource.php:32 adds default_formatted_answer and dateTimeFormat() that the Customer copy at line 7 onward lacks."
+ },
+ {
+  "id": 10,
+  "label": "true-useful",
+  "note": "app/Http/Resources/Customer/InvoiceItemResource.php:7 and app/Http/Resources/InvoiceItemResource.php:7 are identical apart from namespace and punctuation, so every change must be made twice."
+ },
+ {
+  "id": 11,
+  "label": "true-useful",
+  "note": "app/Http/Resources/Customer/EstimateItemResource.php:7 and app/Http/Resources/EstimateItemResource.php:7 are identical apart from namespace and punctuation, so every change must be made twice."
+ },
+ {
+  "id": 12,
+  "label": "true-useful",
+  "note": "app/Http/Resources/Customer/UserResource.php:7 and app/Http/Resources/UserResource.php:7 are identical apart from namespace and punctuation, so every change must be made twice."
+ },
+ {
+  "id": 13,
+  "label": "true-useful",
+  "note": "app/Http/Resources/Customer/CustomFieldResource.php:7 and app/Http/Resources/CustomFieldResource.php:7 are identical apart from namespace and punctuation, so every change must be made twice."
+ },
+ {
+  "id": 14,
+  "label": "true-useful",
+  "note": "app/Http/Resources/TaxResource.php:32 adds 'type' that the otherwise identical Customer copy lacks."
+ },
+ {
+  "id": 15,
+  "label": "true-useful",
+  "note": "app/Http/Resources/Customer/AddressResource.php:7 and app/Http/Resources/AddressResource.php:7 are identical apart from namespace and punctuation, so every change must be made twice."
+ },
+ {
+  "id": 16,
+  "label": "true-idle",
+  "note": "app/Http/Controllers/V1/Customer/Auth/ResetPasswordController.php:33-37 differs only by the customers broker and redirect, as intended for small Laravel auth scaffolding."
+ },
+ {
+  "id": 17,
+  "label": "true-useful",
+  "note": "app/Http/Resources/CompanyResource.php:28 adds roles to an otherwise copied serializer."
+ },
+ {
+  "id": 18,
+  "label": "true-useful",
+  "note": "app/Http/Resources/Customer/TransactionResource.php:7 and app/Http/Resources/TransactionResource.php:7 are identical apart from namespace and punctuation, so every change must be made twice."
+ },
+ {
+  "id": 19,
+  "label": "true-useful",
+  "note": "app/Http/Resources/TaxTypeResource.php:21 adds 'type' that the otherwise identical Customer copy lacks."
+ },
+ {
+  "id": 20,
+  "label": "true-useful",
+  "note": "app/Http/Resources/Customer/ExpenseCategoryResource.php:7 and app/Http/Resources/ExpenseCategoryResource.php:7 are identical apart from namespace and punctuation, so every change must be made twice."
+ },
+ {
+  "id": 21,
+  "label": "true-useful",
+  "note": "app/Http/Resources/Customer/CurrencyResource.php:7 and app/Http/Resources/CurrencyResource.php:7 are identical apart from namespace and punctuation, so every change must be made twice."
+ },
+ {
+  "id": 22,
+  "label": "true-useful",
+  "note": "app/Http/Resources/PaymentMethodResource.php:21 adds 'type' that the otherwise identical Customer copy lacks."
+ },
+ {
+  "id": 23,
+  "label": "true-idle",
+  "note": "app/Http/Controllers/V1/Customer/Auth/ForgotPasswordController.php:23-28 adds the customers broker to otherwise tiny Laravel auth scaffolding."
+ },
+ {
+  "id": 24,
+  "label": "true-idle",
+  "note": "_ide_helper.php:3-12 is a generated IDE autocomplete stub that exits if included, so its many topics are meaningless to split."
+ }
+]

@@ -1,0 +1,82 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "common/models.py holds settings, webhooks, attachments, parameters, notes, email and more (lines 1298,1682,2051,2985,3263,3809), though some exhibit groups are weak."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "helpers.py mixes URLs, images, downloads, serial numbers, time and tokens (helpers.py:175,290,622,702,1088,1327)."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "users/models.py mixes API tokens, rule sets, owners and profiles (users/models.py:94,439,534,736)."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "Real (registry.py:500 via plugin/events.py) but a registry firing a plugins-loaded event is ordinary wiring, and it already imports base mixins (registry.py:85-88)."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "Generic label code imports a builtin plugin's notification class (plugin/base/label/label.py:27)."
+ },
+ {
+  "id": 5,
+  "label": "true-useful",
+  "note": "A hook in hooks/ assembles stock forms (hooks/UseStockAdjustActions.tsx:9-20)."
+ },
+ {
+  "id": 6,
+  "label": "true-useful",
+  "note": "Real import cycle: states/UserState.tsx:11 imports functions/auth, which imports UserState (auth.tsx:13)."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "The core package is both used by and dependent on domain apps, a layering concern, though the proposed hand-in of SEARCH_ORDER_FILTER is weak."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "Part is the central domain model, so two-way use with order, company and others is inherent (part/models.py:477)."
+ },
+ {
+  "id": 9,
+  "label": "true-useful",
+  "note": "Shared components import from pages, e.g. components/previews/models/PartPreview.tsx:3."
+ },
+ {
+  "id": 10,
+  "label": "true-useful",
+  "note": "The base 'common' app depends upward on company, users and plugin (common/setting/system.py:22; common/notifications.py:17-19)."
+ },
+ {
+  "id": 11,
+  "label": "true-idle",
+  "note": "A plugin framework that apps call and that calls back into them is by design (plugin/_internal/base.py:59)."
+ },
+ {
+  "id": 12,
+  "label": "true-idle",
+  "note": "Cross-cutting audit helpers with ordinary use of common and users (audit/tasks.py:11; audit/serializers.py:24)."
+ },
+ {
+  "id": 13,
+  "label": "true-idle",
+  "note": "Report mixins used by models while report renders domain data is expected (report/mixins.py:55; report/models.py:36)."
+ },
+ {
+  "id": 14,
+  "label": "true-idle",
+  "note": "Three tiny per-app admin tests differing only in the model (machine/tests.py:435; report/tests.py:1382; stock/tests.py:2109)."
+ },
+ {
+  "id": 15,
+  "label": "true-idle",
+  "note": "A shared field-definition file with small independent functions (forms/CommonForms.tsx:76-102)."
+ }
+]

@@ -1,0 +1,25 @@
+A. partial Spearman with staying inside
+                  n local   internal     hidden  interface      depth      reach neighbours    context
+excalidraw       24  0.14       0.06       0.25      -0.34       0.25      -0.20      -0.13      -0.27
+vite             16  0.52       0.14       0.24      -0.45       0.32      -0.36      -0.41      -0.05
+redux-toolkit    11  0.46       0.57       0.67      -0.55       0.50      -0.39      -0.34      -0.69
+trigger.dev     126  0.12      -0.00       0.01       0.03      -0.01       0.09      -0.06      -0.02
+rust-analyzer    89  0.28       0.04      -0.00      -0.18       0.15      -0.16      -0.19      -0.17
+bat               3 too few
+mean                            0.16       0.23      -0.30       0.24      -0.20      -0.23      -0.24
+right way                        4/5        4/5        4/5        4/5        4/5        5/5        5/5
+
+B. AUC, pairs of modules that change together
+                 pairs   yes          base    base+links    links only  base+history           all
+  weights base [-1.62, 0.31, 0.41, 0.55, -0.45, -0.68]
+  weights base+links [-1.67, 0.15, 0.41, 0.33, -0.49, -0.78, 0.34, -0.04, 0.43]
+  weights links only [-1.45, 0.57, -0.1, 0.5]
+  weights base+history [-1.66, 0.34, 0.09, 0.27, -0.14, -0.55, 0.75]
+  weights all [-1.71, 0.22, 0.14, 0.11, -0.2, -0.66, 0.14, 0.04, 0.38, 0.66]
+excalidraw         276   164         0.751         0.793         0.802         0.784         0.808
+vite               120    62         0.873         0.867         0.709         0.897         0.889
+redux-toolkit       55    28         0.964         0.956         0.893         0.946         0.947
+trigger.dev       7875  1470         0.840         0.850         0.773         0.867         0.872
+rust-analyzer     3916   822         0.819         0.864         0.851         0.864         0.882
+bat                  3     3           nan           nan           nan           nan           nan
+mean                                   nan           nan           nan           nan           nan

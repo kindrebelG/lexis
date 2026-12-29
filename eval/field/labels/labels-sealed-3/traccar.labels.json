@@ -1,0 +1,47 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "The config package registers all 269 protocol classes (src/main/java/org/traccar/config/ProtocolConfig.java:307) while protocols depend on Config, a real package cycle, though the suggested Config move is poor."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "Models import storage annotations (src/main/java/org/traccar/model/User.java:21-22) while the storage layer hard-codes Device, Group and others (storage/DatabaseStorage.java:23-27)."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "NotificatorManager in notification/ imports every notificator (notification/NotificatorManager.java:23-32) while notificators import notification types, and moving it would break the cycle."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "Session and database managers depend on each other (session/ConnectionManager.java:26-28; database/CommandsManager.java:31-33)."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "A model class builds a session ConnectionKey from a Netty Channel (src/main/java/org/traccar/model/LogRecord.java:31)."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "User hashing its password through a small utility is ordinary (src/main/java/org/traccar/model/User.java:274)."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "Config only initialises logging (src/main/java/org/traccar/config/Config.java:51)."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "A helper takes the API security PermissionsService (src/main/java/org/traccar/helper/model/AttributeUtil.java:151), so a utility depends on the API layer."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "Storage using a generic reflection cache is normal utility use (src/main/java/org/traccar/storage/QueryBuilder.java:176), also shared with a handler."
+ }
+]

@@ -1,0 +1,62 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "lib/open_food_network/permissions.rb:64-140 queries Spree::Product, Enterprise and OrderCycle while app/controllers/admin/ajax_search_controller.rb:6 calls it, so lib/ is not a separable layer."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "Engines query app models (engines/order_management/app/services/order_management/subscriptions/variants_list.rb:11) and app/controllers/voucher_adjustments_controller.rb:77 calls back into them."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "The mutual use is base-class inheritance across the legacy Spree namespace split (app/controllers/admin/resource_controller.rb:4, app/controllers/spree/admin/products_controller.rb:9)."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "Services enqueueing jobs is ordinary Rails wiring (app/services/cached_external_page.rb:39)."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "app/models/spree/ability.rb:296 only names ProductImporter in a CanCan permission declaration."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "Order, User and Variant being shared domain models is normal Rails design (app/models/spree/order.rb:4), and some 'through order' names are really the OrderManagement::Order namespace (app/jobs/subscription_confirm_job.rb:91)."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "A one-off data migration whose purpose is to change S3 ACLs (db/migrate/20230504001141_public_images.rb:38)."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "The migration copies are deliberate and documented as frozen snapshots (db/migrate/20240510033206_sanitize_enterprise_long_description.rb:7)."
+ },
+ {
+  "id": 8,
+  "label": "false",
+  "note": "These are notifiers for different events that merely share a class name under different namespaces (app/services/payments/webhook_service.rb:7 vs app/services/orders/webhook_service.rb:9), already sharing WebhookPayload and WebhookUrlsService."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "A migration-local model stub is standard Rails isolation (db/migrate/20241011071014_update_item_name_to_product_in_od_report.rb:2)."
+ },
+ {
+  "id": 10,
+  "label": "true-idle",
+  "note": "Three-line generated engine boilerplate (engines/web/app/controllers/web/application_controller.rb:4)."
+ },
+ {
+  "id": 11,
+  "label": "true-idle",
+  "note": "A calculator model and a strong-params list for calculators, clearly namespaced (app/services/permitted_attributes/calculator.rb:4)."
+ }
+]

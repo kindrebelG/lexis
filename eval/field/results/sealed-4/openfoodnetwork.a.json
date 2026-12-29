@@ -1,0 +1,3854 @@
+{
+  "claims": [
+    {
+      "action": "No small change settles this. Treat them as one module, or give what both need a place of its own.",
+      "exhibits": [
+        {
+          "line": 48,
+          "path": "app/components/shop_variant_list_component.rb",
+          "text": "uses `Money` of lib/spree/money.rb, as do 24 other files of app/"
+        },
+        {
+          "line": 6,
+          "path": "app/controllers/admin/ajax_search_controller.rb",
+          "text": "uses `Permissions` of lib/open_food_network/permissions.rb, as do 10 other files of app/"
+        },
+        {
+          "line": 57,
+          "path": "app/controllers/admin/subscription_line_items_controller.rb",
+          "text": "uses `ScopeVariantToHub` of lib/open_food_network/scope_variant_to_hub.rb, as do 7 other files of app/"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 139 links from lib/ to app/, at least 98 back",
+      "subject": "app/ and lib/",
+      "weight": 98.0
+    },
+    {
+      "action": "No small change settles this. Treat them as one module, or give what both need a place of its own.",
+      "exhibits": [
+        {
+          "line": 25,
+          "path": "app/jobs/complete_backorder_job.rb",
+          "text": "uses `DfcBuilder` of engines/dfc_provider/app/services/dfc_builder.rb, as do 3 other files of app/"
+        },
+        {
+          "line": 122,
+          "path": "app/jobs/backorder_job.rb",
+          "text": "uses `DfcCatalog` of engines/dfc_provider/app/services/dfc_catalog.rb, as do 2 other files of app/"
+        },
+        {
+          "line": 77,
+          "path": "app/controllers/voucher_adjustments_controller.rb",
+          "text": "uses `Updater` of engines/order_management/app/services/order_management/order/updater.rb, as do 2 other files of app/"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 38 links from engines/ to app/, at least 29 back",
+      "subject": "app/ and engines/",
+      "weight": 29.0
+    },
+    {
+      "action": "Consider app/controllers/admin/resource_controller.rb for app/controllers/spree/: nothing in app/controllers/spree/ would use app/controllers/admin/ any more. Tried on the links only.",
+      "exhibits": [
+        {
+          "line": 4,
+          "path": "app/controllers/admin/ajax_search_controller.rb",
+          "text": "uses `BaseController` of app/controllers/spree/admin/base_controller.rb, as do 11 other files of app/controllers/admin/"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 13 links from app/controllers/spree/ to app/controllers/admin/, at least 12 back",
+      "subject": "app/controllers/admin/ and app/controllers/spree/",
+      "weight": 12.0
+    },
+    {
+      "action": "app/services/ takes only `AmendBackorderJob`, `ExternalPageJob`, `WebhookDeliveryJob` from app/jobs/. Hand those in from outside, or give them a place below both.",
+      "exhibits": [
+        {
+          "line": 22,
+          "path": "app/services/order_cycles/webhook_service.rb",
+          "text": "uses `WebhookDeliveryJob` of app/jobs/webhook_delivery_job.rb, as do 2 other files of app/services/"
+        },
+        {
+          "line": 18,
+          "path": "app/services/orders/bulk_cancel_service.rb",
+          "text": "uses `AmendBackorderJob` of app/jobs/amend_backorder_job.rb, as does 1 other file of app/services/"
+        },
+        {
+          "line": 39,
+          "path": "app/services/cached_external_page.rb",
+          "text": "uses `ExternalPageJob` of app/jobs/external_page_job.rb"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 16 links from app/jobs/ to app/services/, at least 6 back",
+      "subject": "app/jobs/ and app/services/",
+      "weight": 6.0
+    },
+    {
+      "action": "Hand these to app/models/spree/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 296,
+          "path": "app/models/spree/ability.rb",
+          "text": "uses `ProductImporter` of app/models/product_import/product_importer.rb"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by app/models/product_import/ (7 links), but reaches back into it in at least 1 place",
+      "subject": "app/models/spree/",
+      "weight": 7.0
+    },
+    {
+      "action": "Let each of them name the few things it needs of `Order`, and have app/models/ hand them in. Start with the one that needs least.",
+      "exhibits": [
+        {
+          "line": 4,
+          "path": "app/models/spree/order.rb",
+          "text": "`Order` is taken by 4 of them"
+        },
+        {
+          "line": 4,
+          "path": "app/models/spree/user.rb",
+          "text": "`User` is taken by 4 of them"
+        },
+        {
+          "line": 7,
+          "path": "app/models/spree/variant.rb",
+          "text": "`Variant` is taken by 4 of them"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "app/mailers/ reaches at least `billing_address`, `by_state`, `customer`, `distributor`, `email` and 3 more through `order`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "app/jobs/ reaches at least `StripeScaPaymentAuthorize`, `complete`, `distributor`, `errors`, `exchange` and 8 more through `order`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "app/services/ reaches at least `StripeScaPaymentAuthorize`, `additional_tax_total`, `adjustments`, `all_adjustments`, `arel_table` and 36 more through `order`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "app/controllers/ reaches at least `StripeScaPaymentAuthorize`, `Updater`, `after_delivery_state`, `associate_user`, `awaiting_return` and 43 more through `order`"
+        }
+      ],
+      "kind": "hub",
+      "says": "goes both ways with 6 directories beside it: 203 links in, 29 out",
+      "subject": "app/models/",
+      "weight": 6.0
+    },
+    {
+      "action": "Move what deals with the cloud out of db/migrate/, and hand this file the result.",
+      "exhibits": [
+        {
+          "line": 13,
+          "path": "db/migrate/20230504001141_public_images.rb",
+          "text": "business: `update_all`"
+        },
+        {
+          "line": 5,
+          "path": "db/migrate/20230504001141_public_images.rb",
+          "text": "the cloud: `s3_bucket`, `Blob`, `bucket`"
+        }
+      ],
+      "kind": "leak",
+      "says": "deals with the cloud itself; names that say so were found in none of the 274 other business files in db/migrate/",
+      "subject": "db/migrate/20230504001141_public_images.rb",
+      "weight": 3.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 8,
+          "path": "app/services/html_sanitizer.rb",
+          "text": "`ALLOWED_ATTRIBUTES`, `ALLOWED_TAGS`, `ALLOWED_TRIX_DATA_ATTRIBUTES`, `DocumentFragment`, `HTML`, `HTML5` and 46 more"
+        },
+        {
+          "line": 12,
+          "path": "db/migrate/20240510033206_sanitize_enterprise_long_description.rb",
+          "text": "lacks `DocumentFragment`, `HTML`, `Nokogiri`, `css` and 8 more"
+        },
+        {
+          "line": 18,
+          "path": "db/migrate/20241023054951_sanitize_html_attributes.rb",
+          "text": "the same names"
+        }
+      ],
+      "kind": "written-twice",
+      "says": "is written down in 3 places, and they have begun to differ",
+      "subject": "HtmlSanitizer",
+      "weight": 104.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 7,
+          "path": "app/services/payments/webhook_service.rb",
+          "text": "`WebhookDeliveryJob`, `WebhookPayload`, `WebhookUrlsService`, `at`, `coordinator`, `create_webhook_job` and 15 more"
+        },
+        {
+          "line": 9,
+          "path": "app/services/orders/webhook_service.rb",
+          "text": "has also `FindPaymentService`, `create_balance_due_job`, `last_pending_payment_excluding_credit`, `payment_method`, lacks `at`, `create_webhook_job`, `event`"
+        }
+      ],
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "WebhookService",
+      "weight": 21.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 3,
+          "path": "app/models/report_rendering_options.rb",
+          "text": "`ApplicationRecord`, `Hash`, `YAML`, `belongs_to`, `belongs_to_required_by_default`, `class_name` and 5 more"
+        },
+        {
+          "line": 2,
+          "path": "db/migrate/20241011071014_update_item_name_to_product_in_od_report.rb",
+          "text": "has also `ActiveRecord`, `Base`, lacks `ApplicationRecord`"
+        }
+      ],
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "ReportRenderingOptions",
+      "weight": 11.0
+    },
+    {
+      "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same.",
+      "exhibits": [
+        {
+          "line": 4,
+          "path": "engines/order_management/app/controllers/order_management/application_controller.rb",
+          "text": "`ActionController`, `Base`, `exception`, `protect_from_forgery`, `with`"
+        },
+        {
+          "line": 4,
+          "path": "engines/catalog/app/controllers/catalog/application_controller.rb",
+          "text": "the same names"
+        },
+        {
+          "line": 4,
+          "path": "engines/web/app/controllers/web/application_controller.rb",
+          "text": "the same names"
+        }
+      ],
+      "kind": "written-twice",
+      "says": "is written down in 3 places, with the same names inside",
+      "subject": "ApplicationController",
+      "weight": 10.0
+    },
+    {
+      "action": "Fine while they stay apart. Where they meet, say which one is meant.",
+      "exhibits": [
+        {
+          "line": 4,
+          "path": "app/models/spree/calculator.rb",
+          "text": "has `ApplicationRecord`, `LineItem`, `NotImplementedError`, `Rails`, `Spree`, `_object` and 28 more"
+        },
+        {
+          "line": 4,
+          "path": "app/services/permitted_attributes/calculator.rb",
+          "text": "has `attributes`, `id`, `preferred_additional_item`, `preferred_amount`, `preferred_discount_amount`, `preferred_first_item` and 6 more"
+        }
+      ],
+      "kind": "same-name-only",
+      "says": "means something else in each of 2 places",
+      "subject": "Calculator",
+      "weight": 12.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "migration",
+        "change",
+        "spree",
+        "add",
+        "foreign"
+      ],
+      "across": [],
+      "files": [
+        "db/bad_migrations/20231002000136871_add_foreign_key_to_spree_stock_items_spree_stock_locations.rb",
+        "db/bad_migrations/20231002000136872_add_foreign_key_to_spree_stock_items_spree_variants.rb",
+        "db/bad_migrations/20231002000136876_add_foreign_key_to_spree_shipping_method_categories_spree_shipping_methods.rb",
+        "db/bad_migrations/20231002000136877_add_foreign_key_to_spree_shipping_method_categories_spree_shipping_categories.rb",
+        "db/bad_migrations/20231002000136879_add_foreign_key_to_report_rendering_options_spree_users.rb",
+        "db/bad_migrations/20231002000136926_add_foreign_key_to_tag_rules_enterprises.rb",
+        "db/bad_migrations/20231002000136952_add_foreign_key_to_spree_stock_movements_spree_stock_items.rb",
+        "db/bad_migrations/20231002000136955_add_foreign_key_to_spree_stock_locations_spree_states.rb",
+        "db/bad_migrations/20231002000136959_add_foreign_key_to_spree_stock_locations_spree_countries.rb",
+        "db/bad_migrations/20231002000136976_add_foreign_key_to_spree_shipments_spree_stock_locations.rb",
+        "db/bad_migrations/20231002000137115_add_foreign_key_to_inventory_items_enterprises.rb",
+        "db/bad_migrations/20231002000137116_add_foreign_key_to_inventory_items_spree_variants.rb",
+        "db/bad_migrations/20231003000823494_add_foreign_key_to_spree_orders_spree_users_created_by_id.rb",
+        "db/default/countries.rb",
+        "db/default/spree/states.yml",
+        "db/default/users.rb",
+        "db/default/zones.rb",
+        "db/migrate/20181128054803_old_migrations_removed.rb",
+        "db/migrate/20190221131622_delete_account_invoices_preferences.rb",
+        "db/migrate/20190221131741_delete_account_invoices_adjustments.rb",
+        "db/migrate/20190221214542_drop_enterprise_shop_trial_start_date.rb",
+        "db/migrate/20190303143409_drop_product_distributions.rb",
+        "db/migrate/20190313142051_set_default_stock_location_on_shipments.rb",
+        "db/migrate/20190313142540_add_shipping_category_to_shipping_methods_and_products.rb",
+        "db/migrate/20190315224423_drop_account_invoices_and_billable_periods.rb",
+        "db/migrate/20190320111312_delete_obsolete_pending_jobs.rb",
+        "db/migrate/20190321203818_add_deleted_at_to_spree_stock_items.rb",
+        "db/migrate/20190501143327_migrate_variants_on_demand_to_stock_items_backorderable.rb",
+        "db/migrate/20190504151144_remove_field_name_from_exchange.rb",
+        "db/migrate/20190506194625_update_stock_locations_backorderable_default.rb",
+        "db/migrate/20190701002454_convert_string_fields_to_text.rb",
+        "db/migrate/20190830134723_add_deleted_at_to_spree_prices.rb",
+        "db/migrate/20190906151259_reset_negative_stock_levels.rb",
+        "db/migrate/20190906165501_remove_broken_variants_from_carts.rb",
+        "db/migrate/20190908183511_set_backordered_inventory_to_on_hand.rb",
+        "db/migrate/20190913023137_replace_hard_deleted_prices.rb",
+        "db/migrate/20190916105416_add_long_compound_index_on_spree_orders.rb",
+        "db/migrate/20190916110029_drop_completed_at_index_on_spree_orders.rb",
+        "db/migrate/20190918105234_remove_all_master_variants_from_exchanges.rb",
+        "db/migrate/20190922201034_drop_orders_shipping_method_id.rb",
+        "db/migrate/20191023105006_drop_prototypes_tables.rb",
+        "db/migrate/20191023172424_add_indexes_to_spree_orders.rb",
+        "db/migrate/20191202165700_add_custom_data_to_versions.rb",
+        "db/migrate/20200209163549_change_cvv_response_message_to_text_in_spree_payments.rb",
+        "db/migrate/20200327105910_change_versions_custom_data_to_text.rb",
+        "db/migrate/20200404080853_add_user_id_index_to_spree_orders.rb",
+        "db/migrate/20200404081018_add_supplier_id_index_to_spree_products.rb",
+        "db/migrate/20200404083008_drop_trackers_table.rb",
+        "db/migrate/20200404090436_remove_ga_cookies_preference.rb",
+        "db/migrate/20200406085833_increase_characters_of_locale_in_spree_users.rb",
+        "db/migrate/20200429122446_drop_mail_methods.rb",
+        "db/migrate/20200430105459_add_timestamps_to_order_cycle_schedules.rb",
+        "db/migrate/20200508101630_convert_frontend_shipping_method_to_both.rb",
+        "db/migrate/20200512070717_add_lock_version_to_stock_items.rb",
+        "db/migrate/20200514174526_reset_negative_nonbackorderable_count_on_hand_in_stock_items.rb",
+        "db/migrate/20200616162646_move_all_calculators_outside_the_spree_namespace.rb",
+        "db/migrate/20200623140437_fix_preferences_keys.rb",
+        "db/migrate/20200624091611_make_timestamps_nullable.rb",
+        "db/migrate/20200630070422_require_timestamps.rb",
+        "db/migrate/20200702112157_add_stateful_id_index_to_state_changes.rb",
+        "db/migrate/20200721135726_move_calculators_preferences_outside_spree_namespace.rb",
+        "db/migrate/20200817150002_add_terms_and_conditions_to_enterprises.rb",
+        "db/migrate/20200907140555_add_customer_terms_and_conditions_accepted.rb",
+        "db/migrate/20200912190210_update_weight_calculators.rb",
+        "db/migrate/20201113163155_repeat_move_all_calculators_outside_the_spree_namespace.rb",
+        "db/migrate/20201113163227_repeat_move_calculators_preferences_outside_spree_namespace.rb",
+        "db/migrate/20201219120055_add_order_to_adjustments.rb",
+        "db/migrate/20201227122327_add_included_to_adjustments.rb",
+        "db/migrate/20210115143738_add_deleted_at_to_enterprise_fee.rb",
+        "db/migrate/20210123044336_add_tax_totals_to_order.rb",
+        "db/migrate/20210125123000_remove_enable_mail_delivery_preference.rb",
+        "db/migrate/20210125171611_populate_order_tax_totals.rb",
+        "db/migrate/20210127174120_add_cascading_deletes.rb",
+        "db/migrate/20210130135946_increase_precion_on_currency_fields.rb",
+        "db/migrate/20210203214304_rename_migs_payment_methods_to_check.rb",
+        "db/migrate/20210203215049_rename_pin_payment_methods_to_check.rb",
+        "db/migrate/20210207120753_add_tax_category_id_to_shipping_methods.rb",
+        "db/migrate/20210207120825_set_default_shipment_cost.rb",
+        "db/migrate/20210207131247_add_tax_totals_to_shipment.rb",
+        "db/migrate/20210207151520_add_adjustment_total_to_shipment.rb",
+        "db/migrate/20210211115125_migrate_shipment_fees_to_shipments.rb",
+        "db/migrate/20210216203057_remove_cost_price_from_variant_and_line_item.rb",
+        "db/migrate/20210224190247_migrate_shipping_taxes.rb",
+        "db/migrate/20210227144926_migrate_payment_fees_to_payments.rb",
+        "db/migrate/20210228223114_migrate_line_item_fees.rb",
+        "db/migrate/20210312095840_add_index_to_adjustments.rb",
+        "db/migrate/20210315163900_update_associations.rb",
+        "db/migrate/20210319155627_update_return_adjustments.rb",
+        "db/migrate/20210320003951_update_adjustments_indexes.rb",
+        "db/migrate/20210323175627_add_tax_category_to_adjustments.rb",
+        "db/migrate/20210326094519_create_flipper_tables.rb",
+        "db/migrate/20210329123820_add_index_on_shipping_methods_tax_category.rb",
+        "db/migrate/20210406161242_migrate_enterprise_fee_tax_amounts.rb",
+        "db/migrate/20210407170804_add_deleted_at_to_return_authorizations.rb",
+        "db/migrate/20210414171109_add_unit_value_constraint.rb",
+        "db/migrate/20210415015550_create_terms_of_service_files.rb",
+        "db/migrate/20210415052410_add_attachment_to_terms_of_service_file.rb",
+        "db/migrate/20210527201938_migrate_payments_to_auth_state.rb",
+        "db/migrate/20210617203927_migrate_admin_tax_amounts.rb",
+        "db/migrate/20210713165335_add_omniauth_to_users.rb",
+        "db/migrate/20210726132054_add_business_address_id_to_enterprises.rb",
+        "db/migrate/20210910085912_migrate_pin_payment_to_cash.rb",
+        "db/migrate/20210927091723_update_migs_gateway_to_check.rb",
+        "db/migrate/20211027140211_add_customer_names_to_enterprise.rb",
+        "db/migrate/20211027140313_migrate_customer_names.rb",
+        "db/migrate/20211029174211_drop_source_columns.rb",
+        "db/migrate/20211129003853_add_processed_at_to_order_cycles.rb",
+        "db/migrate/20211129014614_add_automatic_notifications_to_order_cycles.rb",
+        "db/migrate/20211217094141_add_captured_at_to_spree_payments.rb",
+        "db/migrate/20220105085729_split_customers_name.rb",
+        "db/migrate/20220105085730_migrate_customers_data.rb",
+        "db/migrate/20220112102539_add_mails_sent_to_order_cycles.rb",
+        "db/migrate/20220114110920_update_order_cycle_mails.rb",
+        "db/migrate/20220118053107_convert_stripe_connect_to_stripe_sca.rb",
+        "db/migrate/20220221165207_migrate_checkout_only_to_both_back_office_and_checkout.rb",
+        "db/migrate/20220316055458_create_active_storage_tables.active_storage.rb",
+        "db/migrate/20220407051248_remove_icon_from_spree_taxons.rb",
+        "db/migrate/20220410162955_change_visible_data_type_for_enterprises.rb",
+        "db/migrate/20220425102039_remove_bill_addresses_with_null_phone.rb",
+        "db/migrate/20220425230907_add_disabled_at_to_spree_users.rb",
+        "db/migrate/20220429092052_create_order_cycles_distributor_shipping_methods.rb",
+        "db/migrate/20220602013938_compute_checksum_for_big_files.rb",
+        "db/migrate/20220603140943_add_whatsapp_phone_to_enterprises.rb",
+        "db/migrate/20220629080906_add_note_to_orders.rb",
+        "db/migrate/20220713195433_add_show_api_key_generation_view_to_spree_user.rb",
+        "db/migrate/20220817022401_add_dimensions_to_line_items.rb",
+        "db/migrate/20220907055044_delete_duplicate_customers.rb",
+        "db/migrate/20220919063831_add_opened_at_to_order_cycle.rb",
+        "db/migrate/20221003185301_remove_attachment_fields_from_terms_of_service_files.rb",
+        "db/migrate/20221004164815_remove_terms_and_conditions_fields_from_enterprise.rb",
+        "db/migrate/20221004164934_remove_logo_fields_from_enterprise.rb",
+        "db/migrate/20221004165028_remove_promo_image_fields_from_enterprise.rb",
+        "db/migrate/20221004165116_remove_logo_fields_from_enterprise_group.rb",
+        "db/migrate/20221004165206_remove_promo_image_fields_from_enterprise_group.rb",
+        "db/migrate/20221004165343_remove_attachment_fields_from_spree_asset.rb",
+        "db/migrate/20221007103614_add_id_and_timestamps_to_distributor_payment_methods.rb",
+        "db/migrate/20221007105052_create_order_cycles_distributor_payment_methods.rb",
+        "db/migrate/20221028051650_create_webhook_endpoints.rb",
+        "db/migrate/20221028053214_add_spree_user_reference_to_webhook_endpoint.rb",
+        "db/migrate/20221116095826_create_report_rendering_options.rb",
+        "db/migrate/20221208150521_update_enterprise_instagram_links.rb",
+        "db/migrate/20230104233913_drop_spree_product_groups_products.rb",
+        "db/migrate/20230104234406_drop_spree_product_groups.rb",
+        "db/migrate/20230105000312_drop_spree_skrill_transactions.rb",
+        "db/migrate/20230117043628_enable_stats_extension.rb",
+        "db/migrate/20230130032659_delete_ssl_preferences.rb",
+        "db/migrate/20230206142149_remove_report_inverse_columns_logic_feature_toggle_key.rb",
+        "db/migrate/20230213060209_drop_suburbs.rb",
+        "db/migrate/20230213160135_delete_receipt_printing_from_preferences.rb",
+        "db/migrate/20230215034821_create_vouchers.rb",
+        "db/migrate/20230308075421_create_invoices.rb",
+        "db/migrate/20230315031807_remove_meta_description_from_spree_products.rb",
+        "db/migrate/20230315040748_add_deleted_at_to_vouchers.rb",
+        "db/migrate/20230316034707_disable_inherits_tax_category_from_per_order_enterprise_fees.rb",
+        "db/migrate/20230329080357_add_hide_ofn_navigation_to_enterprises.rb",
+        "db/migrate/20230413111157_activate_split_checkout_by_default.rb",
+        "db/migrate/20230418030646_add_amount_to_vouchers.rb",
+        "db/migrate/20230424141213_add_white_label_logo_link_to_enterprises.rb",
+        "db/migrate/20230425135232_add_hide_groups_tab_to_enterprises.rb",
+        "db/migrate/20230503060530_require_adjustment_and_enterprise_on_adjustment_metadata.rb",
+        "db/migrate/20230504001141_public_images.rb",
+        "db/migrate/20230505165821_variant_options_columns.rb",
+        "db/migrate/20230508035306_add_type_to_vouchers.rb",
+        "db/migrate/20230516052547_require_order_cycle_and_enterprise_fee_on_coordinator_fees.rb",
+        "db/migrate/20230516054204_require_payment_method_and_distributor_on_distributor_payment_methods.rb",
+        "db/migrate/20230516054745_require_shipping_method_and_distributor_on_distributor_shipping_methods.rb",
+        "db/migrate/20230516072511_add_created_manually_flag_to_customer.rb",
+        "db/migrate/20230522090252_add_sku_to_product.rb",
+        "db/migrate/20230522120633_create_custom_tabs.rb",
+        "db/migrate/20230525081252_update_created_manually_flag_on_customers.rb",
+        "db/migrate/20230603181837_migrate_master_image_to_product.rb",
+        "db/migrate/20230605133804_remove_master_variants.rb",
+        "db/migrate/20230616055032_require_enterprise_on_enterprise_fee.rb",
+        "db/migrate/20230628124224_remove_product_available_on.rb",
+        "db/migrate/20230628131123_remove_product_permalink.rb",
+        "db/migrate/20230628144825_variant_timestamps.rb",
+        "db/migrate/20230629015322_set_default_invoice_status.rb",
+        "db/migrate/20230703130854_add_tax_category_to_variants.rb",
+        "db/migrate/20230706033212_drop_spree_promotion_tables.rb",
+        "db/migrate/20230714123324_migrate_tax_category.rb",
+        "db/migrate/20230715143122_add_shipping_category_to_variants.rb",
+        "db/migrate/20230715145329_migrate_shipping_category.rb",
+        "db/migrate/20230720080504_change_defaultvalue_for_visible_enterprise.rb",
+        "db/migrate/20230728052532_require_parent_and_child_on_enterprise_relationship.rb",
+        "db/migrate/20230728060128_require_enterprise_relationship_on_enterprise_relationship_permission.rb",
+        "db/migrate/20230728060433_require_user_and_enterprise_on_enterprise_role.rb",
+        "db/migrate/20230803191831_add_taxons_to_variants.rb",
+        "db/migrate/20230807114014_remove_taxon_constraint.rb",
+        "db/migrate/20230807122052_migrate_product_taxons.rb",
+        "db/migrate/20230807145022_remove_product_taxons_table.rb",
+        "db/migrate/20230809172206_remove_variant_position.rb",
+        "db/migrate/20230809194304_drop_options_tables.rb",
+        "db/migrate/20230809195519_drop_variant_is_master.rb",
+        "db/migrate/20230809201542_drop_unused_tables.rb",
+        "db/migrate/20231027041224_add_dfc_name_to_spree_taxons.rb",
+        "db/migrate/20231103061213_add_terms_of_service_accepted_at_to_spree_users.rb",
+        "db/migrate/20231118125941_activate_voucher_by_default.rb",
+        "db/migrate/20231129222807_enable_feature_backround_reports.rb",
+        "db/migrate/20231213054115_create_connected_apps.rb",
+        "db/migrate/20240105043228_create_semantic_links.rb",
+        "db/migrate/20240115022359_rename_offending_migrations.rb",
+        "db/migrate/20240213042618_create_oidc_accounts.rb",
+        "db/migrate/20240213044159_copy_oidc_data_to_oidc_accounts.rb",
+        "db/migrate/20240221060301_add_supplier_to_variants.rb",
+        "db/migrate/20240222192158_change_flipper_gates_value_to_text.rb",
+        "db/migrate/20240422064305_migrate_product_supplier.rb",
+        "db/migrate/20240422140057_require_order_cycle_and_sender_and_receiver_on_exchange.rb",
+        "db/migrate/20240422145353_require_name_and_coordinator_on_order_cycle.rb",
+        "db/migrate/20240422150502_require_address1_and_city_and_phone_and_country_and_on_address.rb",
+        "db/migrate/20240424075646_require_property_on_product_property.rb",
+        "db/migrate/20240424113354_require_order_on_return_authorization.rb",
+        "db/migrate/20240424121221_require_country_on_state.rb",
+        "db/migrate/20240430075133_require_product_on_product_property.rb",
+        "db/migrate/20240501072547_require_variant_and_stock_location_on_stock_item.rb",
+        "db/migrate/20240501075735_require_stock_item_and_quantity_on_stock_movement.rb",
+        "db/migrate/20240502035220_update_n8n_url.rb",
+        "db/migrate/20240510033206_sanitize_enterprise_long_description.rb",
+        "db/migrate/20240510040639_remove_distributor_info_from_enterprises.rb",
+        "db/migrate/20240510041114_remove_pickup_times_from_enterprises.rb",
+        "db/migrate/20240510041829_remove_next_collection_at_from_enterprises.rb",
+        "db/migrate/20240517121235_require_tax_category_on_tax_rate.rb",
+        "db/migrate/20240529081209_require_order_and_variant_on_line_item.rb",
+        "db/migrate/20240618013850_add_variant_unit_to_variant.rb",
+        "db/migrate/20240715072649_add_type_to_connected_apps.rb",
+        "db/migrate/20240801034710_set_connected_apps_enabled_if_any.rb",
+        "db/migrate/20240806135838_drop_spree_taxonomies_table.rb",
+        "db/migrate/20240819045115_migrate_unit_size_to_variants.rb",
+        "db/migrate/20241002014059_add_index_on_order_cycles_orders_open_at_and_orders_close_at.rb",
+        "db/migrate/20241008053852_add_external_voucher_id_external_voucher_set_id_voucher_type_to_vouchers.rb",
+        "db/migrate/20241011071014_update_item_name_to_product_in_od_report.rb",
+        "db/migrate/20241023054951_sanitize_html_attributes.rb",
+        "db/migrate/20241030023153_add_subject_to_semantic_links.rb",
+        "db/migrate/20241030025540_copy_subject_on_semantic_links.rb",
+        "db/migrate/20241030033956_change_null_on_semantic_links.rb",
+        "db/migrate/20241112230401_update_index_and_remove_voucher_type_from_voucher.rb",
+        "db/migrate/20241113185651_add_external_billing_id_on_enterprises.rb",
+        "db/migrate/20241211060023_remove_variant_default_value.rb",
+        "db/migrate/20250103043626_delete_checkout_zone_and_currency_preferences.rb",
+        "db/migrate/20250107013958_add_admin_to_spree_users.rb",
+        "db/migrate/20250107014617_copy_admin_attribute_to_users.rb",
+        "db/migrate/20250108234658_allow_null_stock_location_id_on_spree_stock_items.rb",
+        "db/migrate/20250113055412_customers_created_manually_remove_null.rb",
+        "db/migrate/20250128031518_delete_default_country_id_preference.rb",
+        "db/migrate/20250202121858_add_enable_producers_to_edit_orders_to_enterprises.rb",
+        "db/migrate/20250214192930_add_unique_index_email_entreprise_to_customers.rb",
+        "db/migrate/20250214200526_add_unique_index_sender_id_and_others_to_exchanges.rb",
+        "db/migrate/20250215083320_add_unique_index_variant_id_and_deleted_at_to_stock_items.rb",
+        "db/migrate/20250215085838_add_unique_index_name_and_deleted_at_to_tax_categories.rb",
+        "db/migrate/20250215091227_add_unique_index_name_to_zones.rb",
+        "db/migrate/20250304234657_add_show_customer_contacts_to_suppliers_to_enterprises.rb",
+        "db/migrate/20250416074033_add_product_name_to_line_items.rb",
+        "db/migrate/20250515050349_create_dfc_permissions.rb",
+        "db/migrate/20250709012346_enable_feature_inventory_for_existing_enterprises.rb",
+        "db/migrate/20250713110052_add_variant_name_to_line_items.rb",
+        "db/migrate/20250820224718_add_redirect_auth_url_in_payment_model.rb",
+        "db/migrate/20250827205335_migrate_cvv_message_to_redirect_auth_url.rb",
+        "db/migrate/20251105020336_enable_variant_tags_for_new_enterprises.rb",
+        "db/migrate/20251124043324_add_type_to_webhook_endpoints.rb",
+        "db/migrate/20251126005628_enable_variant_tag_and_enable_inventory_for_enterprise_using_it.rb",
+        "db/migrate/20260119024509_create_customer_account_transactions.rb",
+        "db/migrate/20260130041706_add_balance_to_customer_account_transactions.rb",
+        "db/migrate/20260206054509_add_customer_credit_payment_method.rb",
+        "db/migrate/20260211055758_create_variant_links.rb",
+        "db/migrate/20260225022934_add_hub_to_spree_variants.rb",
+        "db/migrate/20260301031845_add_created_by_to_customer_account_transactions.rb",
+        "db/migrate/20260302040450_add_payment_reference_to_customer_account_transactions.rb",
+        "db/migrate/20260306015040_delete_payment_method_from_customer_account_transactions.rb",
+        "db/migrate/20260306015100_remove_supplier_id_from_spree_products.rb",
+        "db/migrate/20260306015200_remove_ignored_columns_from_spree_products.rb",
+        "db/migrate/20260306015300_add_owner_to_spree_variants.rb",
+        "db/migrate/20260506155303_add_enterprise_related_fields_to_customers.rb",
+        "db/migrate/20260511053830_connected_apps_vine_upgrade_encryption.rb",
+        "db/migrate/20260512062932_add_service_name_to_active_storage_blobs.active_storage.rb",
+        "db/migrate/20260512062933_create_active_storage_variant_records.active_storage.rb",
+        "db/migrate/20260512062934_remove_not_null_on_active_storage_blobs_checksum.active_storage.rb",
+        "db/migrate/20260601031443_add_enterprise_to_spree_variants.rb",
+        "db/migrate/20260601032848_remove_owner_from_spree_variants.rb",
+        "db/migrate/20260601034847_copy_supplier_to_enterprise_in_spree_variants.rb",
+        "db/migrate/20260602222924_add_deleted_at_to_assets.rb",
+        "db/migrate/20260611223814_ensure_single_product_image.rb",
+        "db/migrate/20260701201850_remove_existing_variant_images.rb",
+        "db/migrate/20260717124355_change_final_weight_volume_precision_in_spree_line_items.rb",
+        "db/migrate/20260811032309_add_caption_to_spree_assets.rb",
+        "db/migrate/20260814120000_add_name_i18n_to_spree_taxons.rb",
+        "db/migrate/20260814120001_backfill_name_i18n_in_spree_taxons.rb",
+        "db/migrate/20260818061627_remove_supplier_and_hub_from_variants.rb",
+        "db/migrate/20260827000000_backfill_blank_captions_on_spree_assets.rb",
+        "db/migrate/20260831000000_purge_soft_deleted_images.rb",
+        "db/migrate/20260831000001_remove_deleted_at_from_assets.rb",
+        "db/migrate/20260922103000_create_api_logs.rb",
+        "db/migrate/20260923000000_add_api_client_and_path_index_to_api_logs.rb",
+        "db/migrate/20261209130157_encode_legacy_preference_values_as_yaml.rb",
+        "db/schema.rb",
+        "db/seeds.rb"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "db",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 35
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "numericality",
+        "invoice",
+        "spree",
+        "create",
+        "touch"
+      ],
+      "across": [],
+      "files": [
+        "app/models/adjustment_metadata.rb",
+        "app/models/api_log.rb",
+        "app/models/application_record.rb",
+        "app/models/calculator/default_tax.rb",
+        "app/models/calculator/flat_percent_item_total.rb",
+        "app/models/calculator/flat_percent_per_item.rb",
+        "app/models/calculator/flat_rate.rb",
+        "app/models/calculator/flexi_rate.rb",
+        "app/models/calculator/none.rb",
+        "app/models/calculator/per_item.rb",
+        "app/models/calculator/price_sack.rb",
+        "app/models/calculator/weight.rb",
+        "app/models/column_preference.rb",
+        "app/models/concerns/address_display.rb",
+        "app/models/concerns/adjustment_scopes.rb",
+        "app/models/concerns/balance.rb",
+        "app/models/concerns/calculated_adjustments.rb",
+        "app/models/concerns/file_preferences.rb",
+        "app/models/concerns/log_destroy_performer.rb",
+        "app/models/concerns/order_shipment.rb",
+        "app/models/concerns/order_validations.rb",
+        "app/models/concerns/payment_method_distributors.rb",
+        "app/models/concerns/permalink_generator.rb",
+        "app/models/concerns/product_sort_by_stocks.rb",
+        "app/models/concerns/searchable.rb",
+        "app/models/concerns/set_unused_address_fields.rb",
+        "app/models/concerns/stock_settings_override_validation.rb",
+        "app/models/concerns/validates_string_length_from_database.rb",
+        "app/models/concerns/variant_stock.rb",
+        "app/models/concerns/vouchers/flat_ratable.rb",
+        "app/models/connected_app.rb",
+        "app/models/connected_apps/affiliate_sales_data.rb",
+        "app/models/connected_apps/vine.rb",
+        "app/models/content_configuration.rb",
+        "app/models/coordinator_fee.rb",
+        "app/models/current_config.rb",
+        "app/models/custom_tab.rb",
+        "app/models/customer.rb",
+        "app/models/customer_account_transaction.rb",
+        "app/models/dfc_permission.rb",
+        "app/models/distributor_payment_method.rb",
+        "app/models/distributor_shipping_method.rb",
+        "app/models/enterprise.rb",
+        "app/models/enterprise_fee.rb",
+        "app/models/enterprise_fee_adjustments.rb",
+        "app/models/enterprise_group.rb",
+        "app/models/enterprise_relationship.rb",
+        "app/models/enterprise_relationship_permission.rb",
+        "app/models/enterprise_role.rb",
+        "app/models/exchange.rb",
+        "app/models/exchange_fee.rb",
+        "app/models/exchange_variant.rb",
+        "app/models/inventory_item.rb",
+        "app/models/invoice.rb",
+        "app/models/invoice/data_presenter.rb",
+        "app/models/invoice/data_presenter/address.rb",
+        "app/models/invoice/data_presenter/adjustable.rb",
+        "app/models/invoice/data_presenter/adjustment.rb",
+        "app/models/invoice/data_presenter/adjustment_originator.rb",
+        "app/models/invoice/data_presenter/base.rb",
+        "app/models/invoice/data_presenter/bill_address.rb",
+        "app/models/invoice/data_presenter/business_address.rb",
+        "app/models/invoice/data_presenter/contact.rb",
+        "app/models/invoice/data_presenter/customer.rb",
+        "app/models/invoice/data_presenter/distributor.rb",
+        "app/models/invoice/data_presenter/line_item.rb",
+        "app/models/invoice/data_presenter/order_cycle.rb",
+        "app/models/invoice/data_presenter/payment.rb",
+        "app/models/invoice/data_presenter/payment_method.rb",
+        "app/models/invoice/data_presenter/product.rb",
+        "app/models/invoice/data_presenter/ship_address.rb",
+        "app/models/invoice/data_presenter/shipping_method.rb",
+        "app/models/invoice/data_presenter/state.rb",
+        "app/models/invoice/data_presenter/supplier.rb",
+        "app/models/invoice/data_presenter/tax_rate.rb",
+        "app/models/invoice/data_presenter/variant.rb",
+        "app/models/invoice/data_presenter_attributes.rb",
+        "app/models/oidc_account.rb",
+        "app/models/order_balance.rb",
+        "app/models/order_cycle.rb",
+        "app/models/order_cycle_schedule.rb",
+        "app/models/preference_sections/footer_and_external_links_section.rb",
+        "app/models/preference_sections/group_signup_page_section.rb",
+        "app/models/preference_sections/header_section.rb",
+        "app/models/preference_sections/home_page_section.rb",
+        "app/models/preference_sections/hub_signup_page_section.rb",
+        "app/models/preference_sections/main_links_section.rb",
+        "app/models/preference_sections/map_section.rb",
+        "app/models/preference_sections/producer_signup_page_section.rb",
+        "app/models/preference_sections/user_guide_section.rb",
+        "app/models/producer_property.rb",
+        "app/models/product_import/entry_processor.rb",
+        "app/models/product_import/entry_validator.rb",
+        "app/models/product_import/group_buy_converter.rb",
+        "app/models/product_import/inventory_reset_strategy.rb",
+        "app/models/product_import/product_importer.rb",
+        "app/models/product_import/reset_absent.rb",
+        "app/models/product_import/settings.rb",
+        "app/models/product_import/spreadsheet_data.rb",
+        "app/models/product_import/spreadsheet_entry.rb",
+        "app/models/product_import/unit_converter.rb",
+        "app/models/proxy_order.rb",
+        "app/models/report_blob.rb",
+        "app/models/report_rendering_options.rb",
+        "app/models/schedule.rb",
+        "app/models/semantic_link.rb",
+        "app/models/spree/ability.rb",
+        "app/models/spree/address.rb",
+        "app/models/spree/adjustment.rb",
+        "app/models/spree/app_configuration.rb",
+        "app/models/spree/asset.rb",
+        "app/models/spree/calculator.rb",
+        "app/models/spree/country.rb",
+        "app/models/spree/credit_card.rb",
+        "app/models/spree/gateway.rb",
+        "app/models/spree/gateway/pay_pal_express.rb",
+        "app/models/spree/gateway/stripe_sca.rb",
+        "app/models/spree/image.rb",
+        "app/models/spree/inventory_unit.rb",
+        "app/models/spree/item_adjustments.rb",
+        "app/models/spree/line_item.rb",
+        "app/models/spree/log_entry.rb",
+        "app/models/spree/order.rb",
+        "app/models/spree/order/checkout.rb",
+        "app/models/spree/order_contents.rb",
+        "app/models/spree/order_inventory.rb",
+        "app/models/spree/payment.rb",
+        "app/models/spree/payment/processing.rb",
+        "app/models/spree/payment_method.rb",
+        "app/models/spree/payment_method/check.rb",
+        "app/models/spree/payment_method/customer_credit.rb",
+        "app/models/spree/payment_method/taler.rb",
+        "app/models/spree/paypal_express_checkout.rb",
+        "app/models/spree/preference.rb",
+        "app/models/spree/preferences/configuration.rb",
+        "app/models/spree/preferences/preferable.rb",
+        "app/models/spree/preferences/preferable_class_methods.rb",
+        "app/models/spree/preferences/store.rb",
+        "app/models/spree/price.rb",
+        "app/models/spree/product.rb",
+        "app/models/spree/product_property.rb",
+        "app/models/spree/property.rb",
+        "app/models/spree/return_authorization.rb",
+        "app/models/spree/shipment.rb",
+        "app/models/spree/shipping_category.rb",
+        "app/models/spree/shipping_method.rb",
+        "app/models/spree/shipping_method_category.rb",
+        "app/models/spree/shipping_rate.rb",
+        "app/models/spree/state.rb",
+        "app/models/spree/state_change.rb",
+        "app/models/spree/stock/availability_validator.rb",
+        "app/models/spree/stock/quantifier.rb",
+        "app/models/spree/stock_item.rb",
+        "app/models/spree/tax_category.rb",
+        "app/models/spree/tax_rate.rb",
+        "app/models/spree/taxon.rb",
+        "app/models/spree/tokenized_permission.rb",
+        "app/models/spree/user.rb",
+        "app/models/spree/variant.rb",
+        "app/models/spree/zone.rb",
+        "app/models/spree/zone_member.rb",
+        "app/models/stripe_account.rb",
+        "app/models/subscription.rb",
+        "app/models/subscription_line_item.rb",
+        "app/models/tag_rule.rb",
+        "app/models/tag_rule/filter_order_cycles.rb",
+        "app/models/tag_rule/filter_payment_methods.rb",
+        "app/models/tag_rule/filter_products.rb",
+        "app/models/tag_rule/filter_shipping_methods.rb",
+        "app/models/tag_rule/filter_variants.rb",
+        "app/models/terms_of_service_file.rb",
+        "app/models/variant_link.rb",
+        "app/models/variant_override.rb",
+        "app/models/view_data/cart_item.rb",
+        "app/models/view_data/product.rb",
+        "app/models/view_data/simple_product.rb",
+        "app/models/view_data/variant.rb",
+        "app/models/voucher.rb",
+        "app/models/vouchers/flat_rate.rb",
+        "app/models/vouchers/percentage_rate.rb",
+        "app/models/vouchers/vine.rb",
+        "app/models/webhook_endpoint.rb"
+      ],
+      "flat": false,
+      "inside": 0.3499999940395355,
+      "path": "app/models",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/spree"
+          },
+          "links": 21
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 16
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/open_food_network"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "engines"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/mailers"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/stripe"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/controllers"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/jobs"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/serializers"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/forms"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "spree",
+        "redirect",
+        "admin",
+        "path",
+        "json"
+      ],
+      "across": [],
+      "files": [
+        "app/controllers/admin/ajax_search_controller.rb",
+        "app/controllers/admin/bulk_line_items_controller.rb",
+        "app/controllers/admin/column_preferences_controller.rb",
+        "app/controllers/admin/connected_app_settings_controller.rb",
+        "app/controllers/admin/connected_apps_controller.rb",
+        "app/controllers/admin/contents_controller.rb",
+        "app/controllers/admin/customer_account_transaction_controller.rb",
+        "app/controllers/admin/customers_controller.rb",
+        "app/controllers/admin/dfc_product_imports_controller.rb",
+        "app/controllers/admin/enterprise_fees_controller.rb",
+        "app/controllers/admin/enterprise_groups_controller.rb",
+        "app/controllers/admin/enterprise_relationships_controller.rb",
+        "app/controllers/admin/enterprise_roles_controller.rb",
+        "app/controllers/admin/enterprises_controller.rb",
+        "app/controllers/admin/inventory_items_controller.rb",
+        "app/controllers/admin/invoice_settings_controller.rb",
+        "app/controllers/admin/matomo_settings_controller.rb",
+        "app/controllers/admin/oidc_settings_controller.rb",
+        "app/controllers/admin/order_cycles_controller.rb",
+        "app/controllers/admin/producer_properties_controller.rb",
+        "app/controllers/admin/product_import_controller.rb",
+        "app/controllers/admin/product_preview_controller.rb",
+        "app/controllers/admin/products_v3_controller.rb",
+        "app/controllers/admin/proxy_orders_controller.rb",
+        "app/controllers/admin/reports_controller.rb",
+        "app/controllers/admin/resource_controller.rb",
+        "app/controllers/admin/schedules_controller.rb",
+        "app/controllers/admin/stripe_accounts_controller.rb",
+        "app/controllers/admin/stripe_connect_settings_controller.rb",
+        "app/controllers/admin/subscription_line_items_controller.rb",
+        "app/controllers/admin/subscriptions_controller.rb",
+        "app/controllers/admin/tag_rules_controller.rb",
+        "app/controllers/admin/terms_of_service_files_controller.rb",
+        "app/controllers/admin/user_invitations_controller.rb",
+        "app/controllers/admin/variant_overrides_controller.rb",
+        "app/controllers/admin/vouchers_controller.rb",
+        "app/controllers/api/v0/base_controller.rb",
+        "app/controllers/api/v0/customers_controller.rb",
+        "app/controllers/api/v0/enterprise_attachment_controller.rb",
+        "app/controllers/api/v0/enterprise_fees_controller.rb",
+        "app/controllers/api/v0/enterprises_controller.rb",
+        "app/controllers/api/v0/exchange_products_controller.rb",
+        "app/controllers/api/v0/logos_controller.rb",
+        "app/controllers/api/v0/order_cycles_controller.rb",
+        "app/controllers/api/v0/orders_controller.rb",
+        "app/controllers/api/v0/product_images_controller.rb",
+        "app/controllers/api/v0/products_controller.rb",
+        "app/controllers/api/v0/promo_images_controller.rb",
+        "app/controllers/api/v0/reports_controller.rb",
+        "app/controllers/api/v0/shipments_controller.rb",
+        "app/controllers/api/v0/shops_controller.rb",
+        "app/controllers/api/v0/states_controller.rb",
+        "app/controllers/api/v0/statuses_controller.rb",
+        "app/controllers/api/v0/taxons_controller.rb",
+        "app/controllers/api/v0/terms_and_conditions_controller.rb",
+        "app/controllers/api/v0/variants_controller.rb",
+        "app/controllers/api/v1/base_controller.rb",
+        "app/controllers/api/v1/customer_account_transaction_controller.rb",
+        "app/controllers/api/v1/customers_controller.rb",
+        "app/controllers/application_controller.rb",
+        "app/controllers/base_controller.rb",
+        "app/controllers/cart_controller.rb",
+        "app/controllers/checkout_controller.rb",
+        "app/controllers/concerns/address_transformation.rb",
+        "app/controllers/concerns/api_action_caching.rb",
+        "app/controllers/concerns/api_logging.rb",
+        "app/controllers/concerns/cablecar_responses.rb",
+        "app/controllers/concerns/checkout_callbacks.rb",
+        "app/controllers/concerns/checkout_steps.rb",
+        "app/controllers/concerns/customer_credit.rb",
+        "app/controllers/concerns/embedded_pages.rb",
+        "app/controllers/concerns/extra_fields.rb",
+        "app/controllers/concerns/geocode_enterprise_address.rb",
+        "app/controllers/concerns/json_api_pagination.rb",
+        "app/controllers/concerns/order_completion.rb",
+        "app/controllers/concerns/order_stock_check.rb",
+        "app/controllers/concerns/pagination_data.rb",
+        "app/controllers/concerns/paper_trail_logging.rb",
+        "app/controllers/concerns/raising_parameters.rb",
+        "app/controllers/concerns/raw_params.rb",
+        "app/controllers/concerns/reports/ajax_search.rb",
+        "app/controllers/concerns/reports_actions.rb",
+        "app/controllers/concerns/request_timeouts.rb",
+        "app/controllers/concerns/respond_with.rb",
+        "app/controllers/concerns/starts_shopping.rb",
+        "app/controllers/concerns/white_label.rb",
+        "app/controllers/enterprises_controller.rb",
+        "app/controllers/errors_controller.rb",
+        "app/controllers/groups_controller.rb",
+        "app/controllers/home_controller.rb",
+        "app/controllers/line_items_controller.rb",
+        "app/controllers/locales_controller.rb",
+        "app/controllers/map_controller.rb",
+        "app/controllers/omniauth_callbacks_controller.rb",
+        "app/controllers/payment_gateways/paypal_controller.rb",
+        "app/controllers/payment_gateways/stripe_controller.rb",
+        "app/controllers/payment_gateways/taler_controller.rb",
+        "app/controllers/payments_controller.rb",
+        "app/controllers/producers_controller.rb",
+        "app/controllers/products_controller.rb",
+        "app/controllers/registration_controller.rb",
+        "app/controllers/shop_controller.rb",
+        "app/controllers/shops_controller.rb",
+        "app/controllers/sitemap_controller.rb",
+        "app/controllers/spree/admin/adjustments_controller.rb",
+        "app/controllers/spree/admin/base_controller.rb",
+        "app/controllers/spree/admin/countries_controller.rb",
+        "app/controllers/spree/admin/general_settings_controller.rb",
+        "app/controllers/spree/admin/images_controller.rb",
+        "app/controllers/spree/admin/invoices_controller.rb",
+        "app/controllers/spree/admin/mail_methods_controller.rb",
+        "app/controllers/spree/admin/orders/customer_details_controller.rb",
+        "app/controllers/spree/admin/orders_controller.rb",
+        "app/controllers/spree/admin/overview_controller.rb",
+        "app/controllers/spree/admin/payment_methods_controller.rb",
+        "app/controllers/spree/admin/payments_controller.rb",
+        "app/controllers/spree/admin/paypal_payments_controller.rb",
+        "app/controllers/spree/admin/product_properties_controller.rb",
+        "app/controllers/spree/admin/products_controller.rb",
+        "app/controllers/spree/admin/properties_controller.rb",
+        "app/controllers/spree/admin/return_authorizations_controller.rb",
+        "app/controllers/spree/admin/search_controller.rb",
+        "app/controllers/spree/admin/shipping_categories_controller.rb",
+        "app/controllers/spree/admin/shipping_methods_controller.rb",
+        "app/controllers/spree/admin/states_controller.rb",
+        "app/controllers/spree/admin/tax_categories_controller.rb",
+        "app/controllers/spree/admin/tax_rates_controller.rb",
+        "app/controllers/spree/admin/tax_settings_controller.rb",
+        "app/controllers/spree/admin/taxons_controller.rb",
+        "app/controllers/spree/admin/users_controller.rb",
+        "app/controllers/spree/admin/variants_controller.rb",
+        "app/controllers/spree/admin/zones_controller.rb",
+        "app/controllers/spree/api_keys_controller.rb",
+        "app/controllers/spree/credit_cards_controller.rb",
+        "app/controllers/spree/orders_controller.rb",
+        "app/controllers/spree/user_passwords_controller.rb",
+        "app/controllers/spree/user_sessions_controller.rb",
+        "app/controllers/spree/users_controller.rb",
+        "app/controllers/stripe/callbacks_controller.rb",
+        "app/controllers/stripe/webhooks_controller.rb",
+        "app/controllers/user_confirmations_controller.rb",
+        "app/controllers/user_passwords_controller.rb",
+        "app/controllers/user_registrations_controller.rb",
+        "app/controllers/voucher_adjustments_controller.rb",
+        "app/controllers/webhook_endpoints_controller.rb",
+        "app/controllers/well_known_controller.rb"
+      ],
+      "flat": false,
+      "inside": 0.23999999463558197,
+      "path": "app/controllers",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 115
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 92
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/serializers"
+          },
+          "links": 33
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/open_food_network"
+          },
+          "links": 29
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "engines"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/jobs"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/queries"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/spree"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/reporting"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/components"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/stripe"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "config"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/channels"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/forms"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/mailers"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "order",
+        "payment",
+        "select",
+        "update",
+        "webhook"
+      ],
+      "across": [],
+      "files": [
+        "app/services/address_geocoder.rb",
+        "app/services/alert.rb",
+        "app/services/backorder_updater.rb",
+        "app/services/cache_service.rb",
+        "app/services/cached_external_page.rb",
+        "app/services/cap_quantity.rb",
+        "app/services/cart_service.rb",
+        "app/services/checkout/params.rb",
+        "app/services/checkout/payment_method_fetcher.rb",
+        "app/services/checkout/post_checkout_actions.rb",
+        "app/services/checkout/stripe_redirect.rb",
+        "app/services/checkout/validation.rb",
+        "app/services/content_sanitizer.rb",
+        "app/services/content_scrubber.rb",
+        "app/services/current_order_locker.rb",
+        "app/services/customer_account_transactions/data_loader_service.rb",
+        "app/services/customer_syncer.rb",
+        "app/services/default_address_updater.rb",
+        "app/services/default_country.rb",
+        "app/services/default_shipping_category.rb",
+        "app/services/dfc_catalog_importer.rb",
+        "app/services/embedded_page_service.rb",
+        "app/services/exchange_products_renderer.rb",
+        "app/services/exchange_variant_bulk_updater.rb",
+        "app/services/exchange_variant_deleter.rb",
+        "app/services/external_page.rb",
+        "app/services/fdc_backorderer.rb",
+        "app/services/fdc_offer_broker.rb",
+        "app/services/fdc_url_builder.rb",
+        "app/services/file_path_sanitizer.rb",
+        "app/services/html_sanitizer.rb",
+        "app/services/image_importer.rb",
+        "app/services/invoice_data_generator.rb",
+        "app/services/invoice_renderer.rb",
+        "app/services/line_item_syncer.rb",
+        "app/services/mail_configuration.rb",
+        "app/services/order_cycles/clone_service.rb",
+        "app/services/order_cycles/distributed_products_service.rb",
+        "app/services/order_cycles/distributed_variants_service.rb",
+        "app/services/order_cycles/form_service.rb",
+        "app/services/order_cycles/warning_service.rb",
+        "app/services/order_cycles/webhook_service.rb",
+        "app/services/order_locker.rb",
+        "app/services/orders/available_payment_methods_service.rb",
+        "app/services/orders/available_shipping_methods_service.rb",
+        "app/services/orders/bulk_cancel_service.rb",
+        "app/services/orders/capture_service.rb",
+        "app/services/orders/cart_reset_service.rb",
+        "app/services/orders/check_stock_service.rb",
+        "app/services/orders/checkout_restart_service.rb",
+        "app/services/orders/compare_invoice_service.rb",
+        "app/services/orders/customer_cancellation_service.rb",
+        "app/services/orders/customer_credit_service.rb",
+        "app/services/orders/factory_service.rb",
+        "app/services/orders/fetch_adjustments_service.rb",
+        "app/services/orders/fetch_tax_adjustments_service.rb",
+        "app/services/orders/find_payment_service.rb",
+        "app/services/orders/generate_invoice_service.rb",
+        "app/services/orders/handle_fees_service.rb",
+        "app/services/orders/mask_data_service.rb",
+        "app/services/orders/sync_service.rb",
+        "app/services/orders/update_issues_service.rb",
+        "app/services/orders/webhook_payload.rb",
+        "app/services/orders/webhook_service.rb",
+        "app/services/orders/workflow_service.rb",
+        "app/services/path_checker.rb",
+        "app/services/payments/status_changed_listener_service.rb",
+        "app/services/payments/webhook_payload.rb",
+        "app/services/payments/webhook_service.rb",
+        "app/services/paypal/items_builder_service.rb",
+        "app/services/paypal/payment_details_service.rb",
+        "app/services/pdf_renderer.rb",
+        "app/services/permissions/order.rb",
+        "app/services/permitted_attributes/address.rb",
+        "app/services/permitted_attributes/business_address.rb",
+        "app/services/permitted_attributes/calculator.rb",
+        "app/services/permitted_attributes/custom_tab.rb",
+        "app/services/permitted_attributes/enterprise.rb",
+        "app/services/permitted_attributes/order_cycle.rb",
+        "app/services/permitted_attributes/payment_method.rb",
+        "app/services/permitted_attributes/payment_source.rb",
+        "app/services/permitted_attributes/product.rb",
+        "app/services/permitted_attributes/subscription.rb",
+        "app/services/permitted_attributes/tag_rules.rb",
+        "app/services/permitted_attributes/user.rb",
+        "app/services/permitted_attributes/variant.rb",
+        "app/services/place_proxy_order.rb",
+        "app/services/process_payment_intent.rb",
+        "app/services/product_filters.rb",
+        "app/services/product_preview_renderer.rb",
+        "app/services/product_tag_rules_filterer.rb",
+        "app/services/products_renderer.rb",
+        "app/services/recurring_payments.rb",
+        "app/services/search_orders.rb",
+        "app/services/sets/column_preference_set.rb",
+        "app/services/sets/enterprise_fee_set.rb",
+        "app/services/sets/enterprise_set.rb",
+        "app/services/sets/model_set.rb",
+        "app/services/sets/order_cycle_set.rb",
+        "app/services/sets/product_set.rb",
+        "app/services/sets/variant_override_set.rb",
+        "app/services/shop/distributed_properties.rb",
+        "app/services/shop/order_cycles_list.rb",
+        "app/services/shops_list_service.rb",
+        "app/services/stripe_payment_status.rb",
+        "app/services/taler_amount.rb",
+        "app/services/tax_rate_finder.rb",
+        "app/services/tax_rate_updater.rb",
+        "app/services/terms_of_service.rb",
+        "app/services/trix_sanitizer.rb",
+        "app/services/trix_scrubber.rb",
+        "app/services/unit_price.rb",
+        "app/services/upload_sanitizer.rb",
+        "app/services/url_generator.rb",
+        "app/services/user_default_address_setter.rb",
+        "app/services/user_locale_setter.rb",
+        "app/services/variant_deleter.rb",
+        "app/services/variant_overrides_indexed.rb",
+        "app/services/variant_presenter.rb",
+        "app/services/variant_tag_rules_filterer.rb",
+        "app/services/variant_units/option_value_namer.rb",
+        "app/services/variant_units/variant_and_line_item_naming.rb",
+        "app/services/variants_stock_levels.rb",
+        "app/services/vine/api_service.rb",
+        "app/services/vine/jwt_service.rb",
+        "app/services/vine/voucher_redeemer_service.rb",
+        "app/services/vine/voucher_validator_service.rb",
+        "app/services/voucher_adjustments_service.rb",
+        "app/services/webhook_test_data.rb",
+        "app/services/webhook_urls_service.rb",
+        "app/services/weights_and_measures.rb"
+      ],
+      "flat": false,
+      "inside": 0.1899999976158142,
+      "path": "app/services",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 60
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/open_food_network"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "engines"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/jobs"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/spree"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/mailers"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/stripe"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/serializers"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "secret",
+        "logging",
+        "footer",
+        "policy",
+        "encoding"
+      ],
+      "across": [],
+      "files": [
+        "config/application.rb",
+        "config/boot.rb",
+        "config/cable.yml",
+        "config/database.yml",
+        "config/db2rclone.yml",
+        "config/environment.rb",
+        "config/environments/development.rb",
+        "config/environments/production.rb",
+        "config/environments/staging.rb",
+        "config/environments/test.rb",
+        "config/i18n-tasks.yml",
+        "config/initializers/acts_as_taggable_on.rb",
+        "config/initializers/assets.rb",
+        "config/initializers/backtrace_silencers.rb",
+        "config/initializers/bugsnag.rb",
+        "config/initializers/bullet.rb",
+        "config/initializers/cable_ready.rb",
+        "config/initializers/cache_store.rb",
+        "config/initializers/cancancan.rb",
+        "config/initializers/content_config.rb",
+        "config/initializers/content_security_policy.rb",
+        "config/initializers/cookie_rotator.rb",
+        "config/initializers/custom_errors.rb",
+        "config/initializers/delete_content_for.rb",
+        "config/initializers/deprecations.rb",
+        "config/initializers/devise.rb",
+        "config/initializers/ferrum_pdf.rb",
+        "config/initializers/filter_parameter_logging.rb",
+        "config/initializers/flipper.rb",
+        "config/initializers/form_builder.rb",
+        "config/initializers/geocoder.rb",
+        "config/initializers/haml.rb",
+        "config/initializers/i18n-js.rb",
+        "config/initializers/inflections.rb",
+        "config/initializers/js_template_helpers.rb",
+        "config/initializers/mime_types.rb",
+        "config/initializers/money.rb",
+        "config/initializers/pagy.rb",
+        "config/initializers/paranoia.rb",
+        "config/initializers/paypal.rb",
+        "config/initializers/permissions_policy.rb",
+        "config/initializers/postgres.rb",
+        "config/initializers/rack_rewrite.rb",
+        "config/initializers/rack_timeout.rb",
+        "config/initializers/rswag_api.rb",
+        "config/initializers/rswag_ui.rb",
+        "config/initializers/serializers.rb",
+        "config/initializers/session_store.rb",
+        "config/initializers/sidekiq.rb",
+        "config/initializers/spree.rb",
+        "config/initializers/state_machines.rb",
+        "config/initializers/stimulus_reflex.rb",
+        "config/initializers/stripe.rb",
+        "config/locales/ar.yml",
+        "config/locales/ca.yml",
+        "config/locales/cy.yml",
+        "config/locales/de_CH.yml",
+        "config/locales/de_DE.yml",
+        "config/locales/el.yml",
+        "config/locales/en.yml",
+        "config/locales/en_AU.yml",
+        "config/locales/en_BE.yml",
+        "config/locales/en_CA.yml",
+        "config/locales/en_CH.yml",
+        "config/locales/en_DE.yml",
+        "config/locales/en_FR.yml",
+        "config/locales/en_GB.yml",
+        "config/locales/en_IE.yml",
+        "config/locales/en_IN.yml",
+        "config/locales/en_NZ.yml",
+        "config/locales/en_PH.yml",
+        "config/locales/en_TST.yml",
+        "config/locales/en_US.yml",
+        "config/locales/en_ZA.yml",
+        "config/locales/es.yml",
+        "config/locales/es_CO.yml",
+        "config/locales/es_CR.yml",
+        "config/locales/es_US.yml",
+        "config/locales/eu.yml",
+        "config/locales/fi.yml",
+        "config/locales/fil_PH.yml",
+        "config/locales/fr.yml",
+        "config/locales/fr_BE.yml",
+        "config/locales/fr_CA.yml",
+        "config/locales/fr_CH.yml",
+        "config/locales/fr_CM.yml",
+        "config/locales/hi.yml",
+        "config/locales/hu.yml",
+        "config/locales/it.yml",
+        "config/locales/it_CH.yml",
+        "config/locales/ko.yml",
+        "config/locales/ml.yml",
+        "config/locales/mr.yml",
+        "config/locales/nb.yml",
+        "config/locales/nl_BE.yml",
+        "config/locales/pa.yml",
+        "config/locales/pl.yml",
+        "config/locales/pt.yml",
+        "config/locales/pt_BR.yml",
+        "config/locales/ru.yml",
+        "config/locales/sr.yml",
+        "config/locales/sv.yml",
+        "config/locales/tr.yml",
+        "config/locales/uk.yml",
+        "config/ng-test.conf.js",
+        "config/routes.rb",
+        "config/routes/admin.rb",
+        "config/routes/api.rb",
+        "config/routes/shopfront.rb",
+        "config/routes/spree.rb",
+        "config/shakapacker.yml",
+        "config/sidekiq.yml",
+        "config/sidekiq_scheduler.yml",
+        "config/spree.yml",
+        "config/storage.yml",
+        "config/swc.config.js",
+        "config/webpack/webpack.config.js"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "config",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/spree"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "engines"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/open_food_network"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "api",
+        "invoice",
+        "admin",
+        "enterprise",
+        "shop"
+      ],
+      "across": [],
+      "files": [
+        "app/serializers/api/address_serializer.rb",
+        "app/serializers/api/adjustment_serializer.rb",
+        "app/serializers/api/admin/basic_enterprise_fee_serializer.rb",
+        "app/serializers/api/admin/basic_enterprise_serializer.rb",
+        "app/serializers/api/admin/basic_order_cycle_serializer.rb",
+        "app/serializers/api/admin/calculator/flat_percent_item_total_serializer.rb",
+        "app/serializers/api/admin/calculator_serializer.rb",
+        "app/serializers/api/admin/column_preference_serializer.rb",
+        "app/serializers/api/admin/customer_serializer.rb",
+        "app/serializers/api/admin/customer_with_balance_serializer.rb",
+        "app/serializers/api/admin/enterprise_fee_serializer.rb",
+        "app/serializers/api/admin/enterprise_relationship_permission_serializer.rb",
+        "app/serializers/api/admin/enterprise_relationship_serializer.rb",
+        "app/serializers/api/admin/enterprise_role_serializer.rb",
+        "app/serializers/api/admin/enterprise_serializer.rb",
+        "app/serializers/api/admin/exchange_serializer.rb",
+        "app/serializers/api/admin/for_order_cycle/enterprise_serializer.rb",
+        "app/serializers/api/admin/for_order_cycle/supplied_product_serializer.rb",
+        "app/serializers/api/admin/id_email_serializer.rb",
+        "app/serializers/api/admin/id_name_serializer.rb",
+        "app/serializers/api/admin/id_serializer.rb",
+        "app/serializers/api/admin/index_enterprise_serializer.rb",
+        "app/serializers/api/admin/index_order_cycle_serializer.rb",
+        "app/serializers/api/admin/inventory_item_serializer.rb",
+        "app/serializers/api/admin/line_item_serializer.rb",
+        "app/serializers/api/admin/order_cycle_serializer.rb",
+        "app/serializers/api/admin/order_serializer.rb",
+        "app/serializers/api/admin/payment_method/base_serializer.rb",
+        "app/serializers/api/admin/payment_method/stripe_serializer.rb",
+        "app/serializers/api/admin/payment_method_serializer.rb",
+        "app/serializers/api/admin/product_serializer.rb",
+        "app/serializers/api/admin/product_simple_serializer.rb",
+        "app/serializers/api/admin/proxy_order_serializer.rb",
+        "app/serializers/api/admin/schedule_serializer.rb",
+        "app/serializers/api/admin/shipping_method_serializer.rb",
+        "app/serializers/api/admin/subscription_customer_serializer.rb",
+        "app/serializers/api/admin/subscription_line_item_serializer.rb",
+        "app/serializers/api/admin/subscription_serializer.rb",
+        "app/serializers/api/admin/tag_rule_serializer.rb",
+        "app/serializers/api/admin/tax_category_serializer.rb",
+        "app/serializers/api/admin/units_product_serializer.rb",
+        "app/serializers/api/admin/units_variant_serializer.rb",
+        "app/serializers/api/admin/user_serializer.rb",
+        "app/serializers/api/admin/variant_override_serializer.rb",
+        "app/serializers/api/admin/variant_serializer.rb",
+        "app/serializers/api/admin/variant_simple_serializer.rb",
+        "app/serializers/api/cached_enterprise_serializer.rb",
+        "app/serializers/api/country_serializer.rb",
+        "app/serializers/api/credit_card_serializer.rb",
+        "app/serializers/api/currency_config_serializer.rb",
+        "app/serializers/api/current_order_serializer.rb",
+        "app/serializers/api/customer_serializer.rb",
+        "app/serializers/api/enterprise_serializer.rb",
+        "app/serializers/api/enterprise_shopfront_list_serializer.rb",
+        "app/serializers/api/enterprise_shopfront_serializer.rb",
+        "app/serializers/api/enterprise_thin_serializer.rb",
+        "app/serializers/api/group_list_serializer.rb",
+        "app/serializers/api/id_name_serializer.rb",
+        "app/serializers/api/id_serializer.rb",
+        "app/serializers/api/image_serializer.rb",
+        "app/serializers/api/line_item_serializer.rb",
+        "app/serializers/api/open_street_map_config_serializer.rb",
+        "app/serializers/api/order_cycle_serializer.rb",
+        "app/serializers/api/order_detailed_serializer.rb",
+        "app/serializers/api/order_serializer.rb",
+        "app/serializers/api/payment_method_serializer.rb",
+        "app/serializers/api/payment_serializer.rb",
+        "app/serializers/api/product_serializer.rb",
+        "app/serializers/api/property_serializer.rb",
+        "app/serializers/api/rails_flash_serializer.rb",
+        "app/serializers/api/shipment_serializer.rb",
+        "app/serializers/api/shipping_method_serializer.rb",
+        "app/serializers/api/shop_for_orders_serializer.rb",
+        "app/serializers/api/state_serializer.rb",
+        "app/serializers/api/taxon_jstree_attribute_serializer.rb",
+        "app/serializers/api/taxon_jstree_serializer.rb",
+        "app/serializers/api/taxon_serializer.rb",
+        "app/serializers/api/uncached_enterprise_serializer.rb",
+        "app/serializers/api/user_serializer.rb",
+        "app/serializers/api/v1/address_serializer.rb",
+        "app/serializers/api/v1/base_serializer.rb",
+        "app/serializers/api/v1/customer_account_transaction_serializer.rb",
+        "app/serializers/api/v1/customer_serializer.rb",
+        "app/serializers/api/v1/enterprise_serializer.rb",
+        "app/serializers/api/variant_serializer.rb",
+        "app/serializers/invoice/address_serializer.rb",
+        "app/serializers/invoice/adjustable_serializer.rb",
+        "app/serializers/invoice/adjustment_originator_serializer.rb",
+        "app/serializers/invoice/adjustment_serializer.rb",
+        "app/serializers/invoice/customer_serializer.rb",
+        "app/serializers/invoice/enterprise_serializer.rb",
+        "app/serializers/invoice/line_item_serializer.rb",
+        "app/serializers/invoice/order_cycle_serializer.rb",
+        "app/serializers/invoice/order_serializer.rb",
+        "app/serializers/invoice/payment_method_serializer.rb",
+        "app/serializers/invoice/payment_serializer.rb",
+        "app/serializers/invoice/product_serializer.rb",
+        "app/serializers/invoice/shipping_method_serializer.rb",
+        "app/serializers/invoice/state_serializer.rb",
+        "app/serializers/invoice/tax_rate_serializer.rb",
+        "app/serializers/invoice/user_serializer.rb",
+        "app/serializers/invoice/variant_serializer.rb"
+      ],
+      "flat": false,
+      "inside": 0.46000000834465027,
+      "path": "app/serializers",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/open_food_network"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "engines"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/spree"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/queries"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "dfc",
+        "consortium",
+        "food",
+        "url",
+        "catalog"
+      ],
+      "across": [],
+      "files": [
+        "engines/catalog/app/assets/javascripts/catalog/all.js",
+        "engines/catalog/app/assets/javascripts/catalog/catalog.js",
+        "engines/catalog/app/controllers/catalog/application_controller.rb",
+        "engines/catalog/app/services/catalog/product_import/products_reset_strategy.rb",
+        "engines/catalog/config/routes.rb",
+        "engines/catalog/lib/catalog.rb",
+        "engines/catalog/lib/catalog/engine.rb",
+        "engines/catalog/lib/catalog/version.rb",
+        "engines/dfc_provider/app/controllers/dfc_provider/addresses_controller.rb",
+        "engines/dfc_provider/app/controllers/dfc_provider/affiliate_sales_data_controller.rb",
+        "engines/dfc_provider/app/controllers/dfc_provider/application_controller.rb",
+        "engines/dfc_provider/app/controllers/dfc_provider/catalog_items_controller.rb",
+        "engines/dfc_provider/app/controllers/dfc_provider/enterprise_groups/affiliated_by_controller.rb",
+        "engines/dfc_provider/app/controllers/dfc_provider/enterprise_groups_controller.rb",
+        "engines/dfc_provider/app/controllers/dfc_provider/enterprises_controller.rb",
+        "engines/dfc_provider/app/controllers/dfc_provider/events_controller.rb",
+        "engines/dfc_provider/app/controllers/dfc_provider/offers_controller.rb",
+        "engines/dfc_provider/app/controllers/dfc_provider/orders_controller.rb",
+        "engines/dfc_provider/app/controllers/dfc_provider/organizations_controller.rb",
+        "engines/dfc_provider/app/controllers/dfc_provider/persons_controller.rb",
+        "engines/dfc_provider/app/controllers/dfc_provider/platforms_controller.rb",
+        "engines/dfc_provider/app/controllers/dfc_provider/product_groups_controller.rb",
+        "engines/dfc_provider/app/controllers/dfc_provider/social_medias_controller.rb",
+        "engines/dfc_provider/app/controllers/dfc_provider/supplied_products_controller.rb",
+        "engines/dfc_provider/app/controllers/dfc_provider/webids_controller.rb",
+        "engines/dfc_provider/app/services/address_builder.rb",
+        "engines/dfc_provider/app/services/affiliate_sales_data_builder.rb",
+        "engines/dfc_provider/app/services/affiliate_sales_data_row_builder.rb",
+        "engines/dfc_provider/app/services/affiliate_sales_query.rb",
+        "engines/dfc_provider/app/services/api_user.rb",
+        "engines/dfc_provider/app/services/authorization_control.rb",
+        "engines/dfc_provider/app/services/catalog_item_builder.rb",
+        "engines/dfc_provider/app/services/certification_builder.rb",
+        "engines/dfc_provider/app/services/dfc_builder.rb",
+        "engines/dfc_provider/app/services/dfc_catalog.rb",
+        "engines/dfc_provider/app/services/dfc_importer.rb",
+        "engines/dfc_provider/app/services/dfc_io.rb",
+        "engines/dfc_provider/app/services/dfc_loader.rb",
+        "engines/dfc_provider/app/services/dfc_platform_request.rb",
+        "engines/dfc_provider/app/services/dfc_request.rb",
+        "engines/dfc_provider/app/services/dfc_v2_migration.rb",
+        "engines/dfc_provider/app/services/enterprise_builder.rb",
+        "engines/dfc_provider/app/services/enterprise_importer.rb",
+        "engines/dfc_provider/app/services/image_builder.rb",
+        "engines/dfc_provider/app/services/offer_builder.rb",
+        "engines/dfc_provider/app/services/oidc_request.rb",
+        "engines/dfc_provider/app/services/order_builder.rb",
+        "engines/dfc_provider/app/services/order_line_builder.rb",
+        "engines/dfc_provider/app/services/order_line_items_builder.rb",
+        "engines/dfc_provider/app/services/person_builder.rb",
+        "engines/dfc_provider/app/services/product_group_builder.rb",
+        "engines/dfc_provider/app/services/product_type_importer.rb",
+        "engines/dfc_provider/app/services/proxy_notifier.rb",
+        "engines/dfc_provider/app/services/quantitative_value_builder.rb",
+        "engines/dfc_provider/app/services/sale_session_builder.rb",
+        "engines/dfc_provider/app/services/social_media_builder.rb",
+        "engines/dfc_provider/app/services/supplied_product_builder.rb",
+        "engines/dfc_provider/app/services/supplied_product_importer.rb",
+        "engines/dfc_provider/config/routes.rb",
+        "engines/dfc_provider/lib/dfc_provider.rb",
+        "engines/dfc_provider/lib/dfc_provider/address.rb",
+        "engines/dfc_provider/lib/dfc_provider/catalog_item.rb",
+        "engines/dfc_provider/lib/dfc_provider/container.rb",
+        "engines/dfc_provider/lib/dfc_provider/coordination.rb",
+        "engines/dfc_provider/lib/dfc_provider/engine.rb",
+        "engines/dfc_provider/lib/dfc_provider/enterprise.rb",
+        "engines/dfc_provider/lib/dfc_provider/supplied_product.rb",
+        "engines/dfc_provider/lib/dfc_provider/version.rb",
+        "engines/dfc_provider/lib/semantic_object_inspect.rb",
+        "engines/order_management/app/assets/javascripts/order_management/all.js",
+        "engines/order_management/app/controllers/order_management/application_controller.rb",
+        "engines/order_management/app/services/order_management/order/stripe_sca_payment_authorize.rb",
+        "engines/order_management/app/services/order_management/order/updater.rb",
+        "engines/order_management/app/services/order_management/stock/adjuster.rb",
+        "engines/order_management/app/services/order_management/stock/coordinator.rb",
+        "engines/order_management/app/services/order_management/stock/estimator.rb",
+        "engines/order_management/app/services/order_management/stock/package.rb",
+        "engines/order_management/app/services/order_management/stock/packer.rb",
+        "engines/order_management/app/services/order_management/stock/prioritizer.rb",
+        "engines/order_management/app/services/order_management/subscriptions/count.rb",
+        "engines/order_management/app/services/order_management/subscriptions/estimator.rb",
+        "engines/order_management/app/services/order_management/subscriptions/form.rb",
+        "engines/order_management/app/services/order_management/subscriptions/payment_setup.rb",
+        "engines/order_management/app/services/order_management/subscriptions/proxy_order_syncer.rb",
+        "engines/order_management/app/services/order_management/subscriptions/stripe_payment_setup.rb",
+        "engines/order_management/app/services/order_management/subscriptions/summarizer.rb",
+        "engines/order_management/app/services/order_management/subscriptions/summary.rb",
+        "engines/order_management/app/services/order_management/subscriptions/validator.rb",
+        "engines/order_management/app/services/order_management/subscriptions/variants_list.rb",
+        "engines/order_management/lib/order_management.rb",
+        "engines/order_management/lib/order_management/engine.rb",
+        "engines/order_management/lib/order_management/version.rb",
+        "engines/web/app/assets/javascripts/web/all.js",
+        "engines/web/app/assets/javascripts/web/web.js",
+        "engines/web/app/controllers/web/angular_templates_controller.rb",
+        "engines/web/app/controllers/web/application_controller.rb",
+        "engines/web/app/helpers/web/cookies_policy_helper.rb",
+        "engines/web/config/routes.rb",
+        "engines/web/lib/web.rb",
+        "engines/web/lib/web/engine.rb",
+        "engines/web/lib/web/version.rb"
+      ],
+      "flat": false,
+      "inside": 0.5799999833106995,
+      "path": "engines",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 30
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/open_food_network"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/mailers"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "add",
+        "document",
+        "style",
+        "window",
+        "dataset"
+      ],
+      "across": [],
+      "files": [
+        "app/webpacker/channels/consumer.js",
+        "app/webpacker/channels/index.js",
+        "app/webpacker/channels/scoped_channel.js",
+        "app/webpacker/channels/session_channel.js",
+        "app/webpacker/controllers/add_blank_to_link_controller.js",
+        "app/webpacker/controllers/add_credit_confirm_controller.js",
+        "app/webpacker/controllers/application_controller.js",
+        "app/webpacker/controllers/bulk_actions_controller.js",
+        "app/webpacker/controllers/bulk_form_controller.js",
+        "app/webpacker/controllers/cart_sidebar_controller.js",
+        "app/webpacker/controllers/checkbox_display_controller.js",
+        "app/webpacker/controllers/checked_controller.js",
+        "app/webpacker/controllers/checked_feedback_controller.js",
+        "app/webpacker/controllers/column_preferences_controller.js",
+        "app/webpacker/controllers/csv_select_controller.js",
+        "app/webpacker/controllers/delete_tag_rule_controller.js",
+        "app/webpacker/controllers/dependent_select_controller.js",
+        "app/webpacker/controllers/dropdown_controller.js",
+        "app/webpacker/controllers/edit_variant_controller.js",
+        "app/webpacker/controllers/ephemeral_controller.js",
+        "app/webpacker/controllers/example_controller.js",
+        "app/webpacker/controllers/file_loading_controller.js",
+        "app/webpacker/controllers/flash_controller.js",
+        "app/webpacker/controllers/flatpickr_controller.js",
+        "app/webpacker/controllers/floating_label_controller.js",
+        "app/webpacker/controllers/form_controller.js",
+        "app/webpacker/controllers/frontend_toggle_control_controller.js",
+        "app/webpacker/controllers/guest_checkout_controller.js",
+        "app/webpacker/controllers/help_modal_controller.js",
+        "app/webpacker/controllers/help_modal_link_controller.js",
+        "app/webpacker/controllers/image_preview_controller.js",
+        "app/webpacker/controllers/index.js",
+        "app/webpacker/controllers/input_char_count_controller.js",
+        "app/webpacker/controllers/is_mobile_controller.js",
+        "app/webpacker/controllers/loading_controller.js",
+        "app/webpacker/controllers/login_modal_controller.js",
+        "app/webpacker/controllers/metadata_toggle_controller.js",
+        "app/webpacker/controllers/mixins/useOpenAndCloseAsAModal.js",
+        "app/webpacker/controllers/mixins/useRenderCustomer.js",
+        "app/webpacker/controllers/mixins/useSearchCustomer.js",
+        "app/webpacker/controllers/modal_controller.js",
+        "app/webpacker/controllers/modal_link_controller.js",
+        "app/webpacker/controllers/multiple_checked_select_controller.js",
+        "app/webpacker/controllers/open_street_map_controller.js",
+        "app/webpacker/controllers/order_cycle_form_controller.js",
+        "app/webpacker/controllers/order_cycle_select_controller.js",
+        "app/webpacker/controllers/out_of_stock_modal_controller.js",
+        "app/webpacker/controllers/page_alert_controller.js",
+        "app/webpacker/controllers/paymentmethod_controller.js",
+        "app/webpacker/controllers/permalink_controller.js",
+        "app/webpacker/controllers/popout_controller.js",
+        "app/webpacker/controllers/primary_details_controller.js",
+        "app/webpacker/controllers/product_grid_view_controller.js",
+        "app/webpacker/controllers/product_page_overlay_controller.js",
+        "app/webpacker/controllers/products_controller.js",
+        "app/webpacker/controllers/scoped_channel_controller.js",
+        "app/webpacker/controllers/search-input_controller.js",
+        "app/webpacker/controllers/search_controller.js",
+        "app/webpacker/controllers/select_customer_controller.js",
+        "app/webpacker/controllers/select_user_controller.js",
+        "app/webpacker/controllers/select_variant_controller.js",
+        "app/webpacker/controllers/selector_controller.js",
+        "app/webpacker/controllers/selector_with_filter_controller.js",
+        "app/webpacker/controllers/shippingmethod_controller.js",
+        "app/webpacker/controllers/shop_product_modal_controller.js",
+        "app/webpacker/controllers/sticky_controller.js",
+        "app/webpacker/controllers/stripe_cards_controller.js",
+        "app/webpacker/controllers/stripe_controller.js",
+        "app/webpacker/controllers/tabs_and_panels_controller.js",
+        "app/webpacker/controllers/tabs_controller.js",
+        "app/webpacker/controllers/tag_rule_group_controller.js",
+        "app/webpacker/controllers/terms_and_conditions_controller.js",
+        "app/webpacker/controllers/toggle_control_controller.js",
+        "app/webpacker/controllers/tom_select_controller.js",
+        "app/webpacker/controllers/tooltip_controller.js",
+        "app/webpacker/controllers/trixeditor_controller.js",
+        "app/webpacker/controllers/unsaved_changes_controller.js",
+        "app/webpacker/controllers/updateinput_controller.js",
+        "app/webpacker/controllers/upload_image_controller.js",
+        "app/webpacker/controllers/variant_controller.js",
+        "app/webpacker/controllers/wp_tabs_controller.js",
+        "app/webpacker/js/hotkeys.js",
+        "app/webpacker/js/matomo.js",
+        "app/webpacker/js/moment.js",
+        "app/webpacker/js/mrujs.js",
+        "app/webpacker/js/services/localize_currency.js",
+        "app/webpacker/js/services/option_value_namer.js",
+        "app/webpacker/js/services/price_parser.js",
+        "app/webpacker/js/services/show_http_error.js",
+        "app/webpacker/js/services/unit_prices.js",
+        "app/webpacker/js/services/variant_unit_manager.js",
+        "app/webpacker/js/turbo.js",
+        "app/webpacker/js/window_location_wrapper.js",
+        "app/webpacker/packs/admin.js",
+        "app/webpacker/packs/application.js"
+      ],
+      "flat": false,
+      "inside": 0.9300000071525574,
+      "path": "app/webpacker",
+      "uses": []
+    },
+    {
+      "about": [
+        "spree",
+        "link",
+        "icon",
+        "form",
+        "tag"
+      ],
+      "across": [],
+      "files": [
+        "app/helpers/admin/enterprise_groups_helper.rb",
+        "app/helpers/admin/enterprises_helper.rb",
+        "app/helpers/admin/injection_helper.rb",
+        "app/helpers/admin/orders_helper.rb",
+        "app/helpers/admin/products_helper.rb",
+        "app/helpers/admin/subscriptions_helper.rb",
+        "app/helpers/admin/terms_of_service_helper.rb",
+        "app/helpers/angular_form_builder.rb",
+        "app/helpers/angular_form_helper.rb",
+        "app/helpers/application_helper.rb",
+        "app/helpers/bulk_form_builder.rb",
+        "app/helpers/checkout_helper.rb",
+        "app/helpers/enterprise_fees_helper.rb",
+        "app/helpers/enterprises_helper.rb",
+        "app/helpers/footer_links_helper.rb",
+        "app/helpers/i18n_helper.rb",
+        "app/helpers/injection_helper.rb",
+        "app/helpers/link_helper.rb",
+        "app/helpers/mailer_helper.rb",
+        "app/helpers/map_helper.rb",
+        "app/helpers/markdown_helper.rb",
+        "app/helpers/order_cycles_helper.rb",
+        "app/helpers/order_helper.rb",
+        "app/helpers/reports_helper.rb",
+        "app/helpers/serializer_helper.rb",
+        "app/helpers/shared_helper.rb",
+        "app/helpers/shop_helper.rb",
+        "app/helpers/shop_mail_helper.rb",
+        "app/helpers/spree/admin/base_helper.rb",
+        "app/helpers/spree/admin/general_settings_helper.rb",
+        "app/helpers/spree/admin/images_helper.rb",
+        "app/helpers/spree/admin/navigation_helper.rb",
+        "app/helpers/spree/admin/orders_helper.rb",
+        "app/helpers/spree/admin/payment_methods_helper.rb",
+        "app/helpers/spree/admin/tax_categories_helper.rb",
+        "app/helpers/spree/admin/zones_helper.rb",
+        "app/helpers/spree/base_helper.rb",
+        "app/helpers/spree/orders_helper.rb",
+        "app/helpers/spree/payment_methods_helper.rb",
+        "app/helpers/spree_currency_helper.rb",
+        "app/helpers/tax_helper.rb",
+        "app/helpers/terms_and_conditions_helper.rb",
+        "app/helpers/unit_price_helper.rb"
+      ],
+      "flat": false,
+      "inside": 0.009999999776482582,
+      "path": "app/helpers",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/serializers"
+          },
+          "links": 27
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 19
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/open_food_network"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/spree"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/controllers"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "engines"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "modal",
+        "button",
+        "url",
+        "cart",
+        "carousel"
+      ],
+      "across": [],
+      "files": [
+        "app/components/add_tag_rule_modal_component.rb",
+        "app/components/add_tag_rule_modal_component/add_tag_rule_modal_controller.js",
+        "app/components/add_to_cart_component.rb",
+        "app/components/add_to_cart_component/add_to_cart_controller.js",
+        "app/components/carousel_component.rb",
+        "app/components/carousel_component/carousel_controller.js",
+        "app/components/cart_sidebar_component.rb",
+        "app/components/confirm_modal_component.rb",
+        "app/components/distributor_title_component.rb",
+        "app/components/example_component.rb",
+        "app/components/example_component/example_controller.js",
+        "app/components/help_modal_component.rb",
+        "app/components/image_upload_modal_component.rb",
+        "app/components/info_popover_component.rb",
+        "app/components/modal_component.rb",
+        "app/components/multiple_checked_select_component.rb",
+        "app/components/ordering_picker_component.rb",
+        "app/components/out_of_stock_modal_component.rb",
+        "app/components/product_tile_component.rb",
+        "app/components/searchable_dropdown_component.rb",
+        "app/components/settings_row_component.rb",
+        "app/components/settings_section_component.rb",
+        "app/components/ship_order_component.rb",
+        "app/components/shop/filters_component.rb",
+        "app/components/shop_variant_list_component.rb",
+        "app/components/shop_variant_modal_component.rb",
+        "app/components/shop_variant_modal_component/shop_variant_modal_controller.js",
+        "app/components/tag_list_input_component.rb",
+        "app/components/tag_list_input_component/tag_list_input_controller.js",
+        "app/components/tag_rule_form_component.rb",
+        "app/components/tag_rule_group_form_component.rb",
+        "app/components/tag_rule_group_form_component/tag_rule_group_form_controller.js",
+        "app/components/thumbnail_carousel_component.rb",
+        "app/components/thumbnail_carousel_component/thumbnail_carousel_controller.js",
+        "app/components/tooltip_component.rb",
+        "app/components/vertical_ellipsis_menu_component.rb",
+        "app/components/vertical_ellipsis_menu_component/vertical_ellipsis_menu_controller.js",
+        "app/components/webhook_endpoint_form_component.rb",
+        "app/components/whats_this_tooltip_component.rb"
+      ],
+      "flat": false,
+      "inside": 0.4699999988079071,
+      "path": "app/components",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/webpacker"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/spree"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "log",
+        "sample",
+        "create",
+        "ofn",
+        "spree"
+      ],
+      "across": [],
+      "files": [
+        "lib/tasks/data.rake",
+        "lib/tasks/data/anonymize_data.rake",
+        "lib/tasks/data/check_invalid_address_used.rake",
+        "lib/tasks/data/remove_transient_data.rake",
+        "lib/tasks/data/remove_transient_data.rb",
+        "lib/tasks/data/truncate_data.rake",
+        "lib/tasks/data/truncate_data.rb",
+        "lib/tasks/enterprises.rake",
+        "lib/tasks/import_product_images.rake",
+        "lib/tasks/karma.rake",
+        "lib/tasks/missing_payments.rake",
+        "lib/tasks/reset.rake",
+        "lib/tasks/sample_data.rake",
+        "lib/tasks/sample_data/addressing.rb",
+        "lib/tasks/sample_data/customer_factory.rb",
+        "lib/tasks/sample_data/enterprise_factory.rb",
+        "lib/tasks/sample_data/fee_factory.rb",
+        "lib/tasks/sample_data/group_factory.rb",
+        "lib/tasks/sample_data/inventory_factory.rb",
+        "lib/tasks/sample_data/logging.rb",
+        "lib/tasks/sample_data/order_cycle_factory.rb",
+        "lib/tasks/sample_data/order_factory.rb",
+        "lib/tasks/sample_data/payment_method_factory.rb",
+        "lib/tasks/sample_data/permission_factory.rb",
+        "lib/tasks/sample_data/product_factory.rb",
+        "lib/tasks/sample_data/shipping_method_factory.rb",
+        "lib/tasks/sample_data/taxon_factory.rb",
+        "lib/tasks/sample_data/user_factory.rb",
+        "lib/tasks/simplecov.rake",
+        "lib/tasks/subscriptions/debug.rake",
+        "lib/tasks/subscriptions/test.rake",
+        "lib/tasks/users.rake"
+      ],
+      "flat": false,
+      "inside": 0.20999999344348907,
+      "path": "lib/tasks",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 52
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/jobs"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "network",
+        "food",
+        "enterprise",
+        "variant",
+        "applicator"
+      ],
+      "across": [],
+      "files": [
+        "lib/open_food_network/add_to_param.rb",
+        "lib/open_food_network/address_finder.rb",
+        "lib/open_food_network/column_preference_defaults.rb",
+        "lib/open_food_network/enterprise_fee_applicator.rb",
+        "lib/open_food_network/enterprise_fee_calculator.rb",
+        "lib/open_food_network/enterprise_injection_data.rb",
+        "lib/open_food_network/enterprise_issue_validator.rb",
+        "lib/open_food_network/feature_toggle.rb",
+        "lib/open_food_network/i18n_config.rb",
+        "lib/open_food_network/i18n_inflections.rb",
+        "lib/open_food_network/locking.rb",
+        "lib/open_food_network/order_cycle_form_applicator.rb",
+        "lib/open_food_network/order_cycle_permissions.rb",
+        "lib/open_food_network/permissions.rb",
+        "lib/open_food_network/property_merge.rb",
+        "lib/open_food_network/referer_parser.rb",
+        "lib/open_food_network/scope_product_to_hub.rb",
+        "lib/open_food_network/scope_variant_to_hub.rb",
+        "lib/open_food_network/scope_variants_for_search.rb",
+        "lib/open_food_network/spree_api_key_loader.rb",
+        "lib/open_food_network/tag_rule_applicator.rb"
+      ],
+      "flat": false,
+      "inside": 0.07000000029802322,
+      "path": "lib/open_food_network",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 18
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "engines"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/tasks"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "fee",
+        "category",
+        "tax",
+        "enterprise",
+        "exchange"
+      ],
+      "across": [],
+      "files": [
+        "lib/reporting/reports/enterprise_fee_summary/authorizer.rb",
+        "lib/reporting/reports/enterprise_fee_summary/data_representations/coordinator_fee.rb",
+        "lib/reporting/reports/enterprise_fee_summary/data_representations/exchange_order_fee.rb",
+        "lib/reporting/reports/enterprise_fee_summary/data_representations/incoming_exchange_line_item_fee.rb",
+        "lib/reporting/reports/enterprise_fee_summary/data_representations/outgoing_exchange_line_item_fee.rb",
+        "lib/reporting/reports/enterprise_fee_summary/data_representations/payment_method_fee.rb",
+        "lib/reporting/reports/enterprise_fee_summary/data_representations/shipping_method_fee.rb",
+        "lib/reporting/reports/enterprise_fee_summary/data_representations/using_enterprise_fee.rb",
+        "lib/reporting/reports/enterprise_fee_summary/data_representations/with_i18n.rb",
+        "lib/reporting/reports/enterprise_fee_summary/enterprise_fees_with_tax_report_by_order.rb",
+        "lib/reporting/reports/enterprise_fee_summary/enterprise_fees_with_tax_report_by_producer.rb",
+        "lib/reporting/reports/enterprise_fee_summary/fee_summary.rb",
+        "lib/reporting/reports/enterprise_fee_summary/parameter_not_allowed_error.rb",
+        "lib/reporting/reports/enterprise_fee_summary/parameters.rb",
+        "lib/reporting/reports/enterprise_fee_summary/permissions.rb",
+        "lib/reporting/reports/enterprise_fee_summary/report_data/enterprise_fee_type_total.rb",
+        "lib/reporting/reports/enterprise_fee_summary/reports/authorizer.rb",
+        "lib/reporting/reports/enterprise_fee_summary/reports/parameters/base.rb",
+        "lib/reporting/reports/enterprise_fee_summary/reports/report_data/base.rb",
+        "lib/reporting/reports/enterprise_fee_summary/scope.rb",
+        "lib/reporting/reports/enterprise_fee_summary/summarizer.rb"
+      ],
+      "flat": false,
+      "inside": 0.550000011920929,
+      "path": "lib/reporting/reports/enterprise_fee_summary",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/reporting"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "git",
+        "commit",
+        "buildkite",
+        "ofn",
+        "psql"
+      ],
+      "across": [],
+      "files": [
+        "script/buildkite-archive/check_github_status.sh",
+        "script/buildkite-archive/includes.sh",
+        "script/buildkite-archive/merge_branch_to_master.sh",
+        "script/buildkite-archive/merge_master_into_branch.sh",
+        "script/buildkite-archive/push_to_production.sh",
+        "script/buildkite-archive/push_to_staging.sh",
+        "script/buildkite-archive/save_staging_baseline.sh",
+        "script/bump-ruby.sh",
+        "script/ci/restore-staging-baseline.sh",
+        "script/ci/save-staging-baseline.sh",
+        "script/clean-up-disk.sh",
+        "script/find-unused-angular.rb",
+        "script/import-customers.rb",
+        "script/mirror_db.sh",
+        "script/nodenv-install.sh",
+        "script/prepare_imported_db.rb",
+        "script/rbenv-install.sh",
+        "script/restore.sh",
+        "script/reviewdog.sh",
+        "script/rubocop-autocorrect.sh",
+        "script/rubocop-diff.sh"
+      ],
+      "flat": false,
+      "inside": 0.75,
+      "path": "script",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "url",
+        "update",
+        "fdc",
+        "sidekiq",
+        "dfc"
+      ],
+      "across": [],
+      "files": [
+        "app/jobs/amend_backorder_job.rb",
+        "app/jobs/application_job.rb",
+        "app/jobs/backorder_job.rb",
+        "app/jobs/bulk_invoice_job.rb",
+        "app/jobs/complete_backorder_job.rb",
+        "app/jobs/connect_app_job.rb",
+        "app/jobs/external_page_job.rb",
+        "app/jobs/heartbeat_job.rb",
+        "app/jobs/job_logger.rb",
+        "app/jobs/open_order_cycle_job.rb",
+        "app/jobs/order_cycle_closing_job.rb",
+        "app/jobs/order_cycle_notification_job.rb",
+        "app/jobs/rake_job.rb",
+        "app/jobs/report_job.rb",
+        "app/jobs/stock_sync_job.rb",
+        "app/jobs/subscription_confirm_job.rb",
+        "app/jobs/subscription_placement_job.rb",
+        "app/jobs/trigger_order_cycles_to_open_job.rb",
+        "app/jobs/webhook_delivery_job.rb"
+      ],
+      "flat": false,
+      "inside": 0.23999999463558197,
+      "path": "app/jobs",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 19
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "engines"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/mailers"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/controllers"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "spree",
+        "path",
+        "calculator",
+        "gsub",
+        "responder"
+      ],
+      "across": [],
+      "files": [
+        "lib/spree/api/controller_setup.rb",
+        "lib/spree/authentication_helpers.rb",
+        "lib/spree/core.rb",
+        "lib/spree/core/controller_helpers/auth.rb",
+        "lib/spree/core/controller_helpers/common.rb",
+        "lib/spree/core/controller_helpers/order.rb",
+        "lib/spree/core/controller_helpers/respond_with.rb",
+        "lib/spree/core/environment.rb",
+        "lib/spree/core/environment/calculators.rb",
+        "lib/spree/core/environment_extension.rb",
+        "lib/spree/core/gateway_error.rb",
+        "lib/spree/core/mail_interceptor.rb",
+        "lib/spree/core/mail_settings.rb",
+        "lib/spree/core/permalinks.rb",
+        "lib/spree/core/product_duplicator.rb",
+        "lib/spree/core/token_resource.rb",
+        "lib/spree/localized_number.rb",
+        "lib/spree/money.rb",
+        "lib/spree/responder.rb"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "lib/spree",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/open_food_network"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "order",
+        "arel",
+        "sql",
+        "spree",
+        "select"
+      ],
+      "across": [
+        "app/queries",
+        "lib/reporting/queries"
+      ],
+      "files": [
+        "app/queries/admin/enterprise_roles_query.rb",
+        "app/queries/batch_taggable_tags_query.rb",
+        "app/queries/complete_orders_with_balance_query.rb",
+        "app/queries/complete_visible_orders_query.rb",
+        "app/queries/customers_with_balance_query.rb",
+        "app/queries/outstanding_balance_query.rb",
+        "app/queries/payments_requiring_action_query.rb",
+        "app/queries/product_scope_query.rb",
+        "lib/reporting/queries/joins.rb",
+        "lib/reporting/queries/mask_data.rb",
+        "lib/reporting/queries/query_builder.rb",
+        "lib/reporting/queries/query_interface.rb",
+        "lib/reporting/queries/tables.rb"
+      ],
+      "flat": false,
+      "inside": 0.05999999865889549,
+      "path": "app/queries",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 18
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "config"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/open_food_network"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "report",
+        "header",
+        "ransack",
+        "unformatted",
+        "reverse"
+      ],
+      "across": [],
+      "files": [
+        "lib/reporting/errors.rb",
+        "lib/reporting/frontend_data.rb",
+        "lib/reporting/line_items.rb",
+        "lib/reporting/report_headers_builder.rb",
+        "lib/reporting/report_loader.rb",
+        "lib/reporting/report_metadata_builder.rb",
+        "lib/reporting/report_query_template.rb",
+        "lib/reporting/report_renderer.rb",
+        "lib/reporting/report_row_builder.rb",
+        "lib/reporting/report_rows_builder.rb",
+        "lib/reporting/report_ruler.rb",
+        "lib/reporting/report_template.rb"
+      ],
+      "flat": true,
+      "inside": 0.18000000715255737,
+      "path": "lib/reporting",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/spree"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/queries"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "mail",
+        "mailer",
+        "contact",
+        "email",
+        "reply"
+      ],
+      "across": [],
+      "files": [
+        "app/mailers/application_mailer.rb",
+        "app/mailers/backorder_mailer.rb",
+        "app/mailers/enterprise_mailer.rb",
+        "app/mailers/order_cycle_mailer.rb",
+        "app/mailers/payment_mailer.rb",
+        "app/mailers/producer_mailer.rb",
+        "app/mailers/report_mailer.rb",
+        "app/mailers/spree/order_mailer.rb",
+        "app/mailers/spree/shipment_mailer.rb",
+        "app/mailers/spree/user_mailer.rb",
+        "app/mailers/subscription_mailer.rb"
+      ],
+      "flat": false,
+      "inside": 0.25999999046325684,
+      "path": "app/mailers",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/spree"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "document",
+        "angular",
+        "click",
+        "window",
+        "link"
+      ],
+      "across": [],
+      "files": [
+        "app/assets/javascripts/admin/all.js",
+        "app/assets/javascripts/admin/enterprise_fees/enterprise_fees.js",
+        "app/assets/javascripts/admin/payments/new.js",
+        "app/assets/javascripts/admin/spree/calculator.js",
+        "app/assets/javascripts/admin/spree/handlebar_extensions.js",
+        "app/assets/javascripts/admin/spree/nested-attribute.js",
+        "app/assets/javascripts/admin/spree/orders/use_billing.js",
+        "app/assets/javascripts/admin/spree/states.js",
+        "app/assets/javascripts/admin_minimal.js",
+        "app/assets/javascripts/shared/ng-infinite-scroll.min.js"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "app/assets",
+      "uses": []
+    },
+    {
+      "about": [
+        "stripe",
+        "account",
+        "card",
+        "gateway",
+        "credit"
+      ],
+      "across": [],
+      "files": [
+        "lib/stripe/account_connector.rb",
+        "lib/stripe/authorize_response_patcher.rb",
+        "lib/stripe/credit_card_clone_destroyer.rb",
+        "lib/stripe/credit_card_clone_finder.rb",
+        "lib/stripe/credit_card_cloner.rb",
+        "lib/stripe/credit_card_remover.rb",
+        "lib/stripe/payment_intent_validator.rb",
+        "lib/stripe/profile_storer.rb",
+        "lib/stripe/webhook_handler.rb"
+      ],
+      "flat": false,
+      "inside": 0.1899999976158142,
+      "path": "lib/stripe",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "json",
+        "api",
+        "link",
+        "balance",
+        "singularize"
+      ],
+      "across": [],
+      "files": [
+        "app/json_schemas/customer_account_transaction_schema.rb",
+        "app/json_schemas/customer_schema.rb",
+        "app/json_schemas/errors_schema.rb",
+        "app/json_schemas/json_api_schema.rb",
+        "app/json_schemas/json_api_schema/structure.rb",
+        "app/json_schemas/relationship_schema.rb"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "app/json_schemas",
+      "uses": []
+    },
+    {
+      "about": [
+        "buy",
+        "variant",
+        "line",
+        "product",
+        "billing"
+      ],
+      "across": [],
+      "files": [
+        "lib/reporting/reports/bulk_coop/allocation.rb",
+        "lib/reporting/reports/bulk_coop/base.rb",
+        "lib/reporting/reports/bulk_coop/bulk_coop_filterable.rb",
+        "lib/reporting/reports/bulk_coop/customer_payments.rb",
+        "lib/reporting/reports/bulk_coop/packing_sheets.rb",
+        "lib/reporting/reports/bulk_coop/supplier_report.rb"
+      ],
+      "flat": false,
+      "inside": 0.4399999976158142,
+      "path": "lib/reporting/reports/bulk_coop",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/reporting"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "supplier",
+        "price",
+        "quantity",
+        "report",
+        "line"
+      ],
+      "across": [],
+      "files": [
+        "lib/reporting/reports/orders_and_fulfillment/base.rb",
+        "lib/reporting/reports/orders_and_fulfillment/order_cycle_customer_totals.rb",
+        "lib/reporting/reports/orders_and_fulfillment/order_cycle_distributor_totals_by_supplier.rb",
+        "lib/reporting/reports/orders_and_fulfillment/order_cycle_supplier_totals.rb",
+        "lib/reporting/reports/orders_and_fulfillment/order_cycle_supplier_totals_by_distributor.rb"
+      ],
+      "flat": false,
+      "inside": 0.4399999976158142,
+      "path": "lib/reporting/reports/orders_and_fulfillment",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/reporting"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/open_food_network"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "tax",
+        "amount",
+        "order",
+        "incl",
+        "ransack"
+      ],
+      "across": [],
+      "files": [
+        "lib/reporting/reports/sales_tax/base.rb",
+        "lib/reporting/reports/sales_tax/sales_tax_totals_by_order.rb",
+        "lib/reporting/reports/sales_tax/sales_tax_totals_by_producer.rb",
+        "lib/reporting/reports/sales_tax/tax_rates.rb",
+        "lib/reporting/reports/sales_tax/tax_types.rb"
+      ],
+      "flat": false,
+      "inside": 0.3100000023841858,
+      "path": "lib/reporting/reports/sales_tax",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/reporting"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "cable",
+        "channel",
+        "stream",
+        "request",
+        "authenticated"
+      ],
+      "across": [],
+      "files": [
+        "app/channels/application_cable/channel.rb",
+        "app/channels/application_cable/connection.rb",
+        "app/channels/scoped_channel.rb",
+        "app/channels/session_channel.rb"
+      ],
+      "flat": false,
+      "inside": 0.4000000059604645,
+      "path": "app/channels",
+      "uses": []
+    },
+    {
+      "about": [
+        "reflex",
+        "morph",
+        "user",
+        "admin",
+        "invoiceable"
+      ],
+      "across": [],
+      "files": [
+        "app/reflexes/admin/orders_reflex.rb",
+        "app/reflexes/application_reflex.rb",
+        "app/reflexes/example_reflex.rb",
+        "app/reflexes/user_reflex.rb"
+      ],
+      "flat": false,
+      "inside": 0.4300000071525574,
+      "path": "app/reflexes",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/jobs"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/channels"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "add",
+        "uniqueness",
+        "voucher"
+      ],
+      "across": [],
+      "files": [
+        "app/validators/date_time_string_validator.rb",
+        "app/validators/distributors_validator.rb",
+        "app/validators/integer_array_validator.rb",
+        "app/validators/vouchers/scoped_uniqueness_validator.rb"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "app/validators",
+      "uses": []
+    },
+    {
+      "about": [
+        "md5",
+        "upgrader",
+        "rack",
+        "responder",
+        "git"
+      ],
+      "across": [],
+      "files": [
+        "lib/application_responder.rb",
+        "lib/git_utils.rb",
+        "lib/i18n_digests.rb",
+        "lib/session_cookie_upgrader.rb"
+      ],
+      "flat": true,
+      "inside": 0.0,
+      "path": "lib",
+      "uses": []
+    },
+    {
+      "about": [
+        "shipment",
+        "supplier",
+        "price",
+        "header",
+        "quantity"
+      ],
+      "across": [],
+      "files": [
+        "lib/reporting/reports/packing/base.rb",
+        "lib/reporting/reports/packing/customer.rb",
+        "lib/reporting/reports/packing/product.rb",
+        "lib/reporting/reports/packing/supplier.rb"
+      ],
+      "flat": false,
+      "inside": 0.5,
+      "path": "lib/reporting/reports/packing",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/queries"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/reporting"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "payment",
+        "distributor",
+        "price",
+        "order",
+        "amount"
+      ],
+      "across": [],
+      "files": [
+        "lib/reporting/reports/payments/base.rb",
+        "lib/reporting/reports/payments/itemised_payment_totals.rb",
+        "lib/reporting/reports/payments/payment_totals.rb",
+        "lib/reporting/reports/payments/payments_by_payment_type.rb"
+      ],
+      "flat": false,
+      "inside": 0.6000000238418579,
+      "path": "lib/reporting/reports/payments",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/reporting"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "product",
+        "variant",
+        "taxon",
+        "category",
+        "unit"
+      ],
+      "across": [],
+      "files": [
+        "lib/reporting/reports/products_and_inventory/all_products.rb",
+        "lib/reporting/reports/products_and_inventory/base.rb",
+        "lib/reporting/reports/products_and_inventory/inventory.rb",
+        "lib/reporting/reports/products_and_inventory/lettuce_share.rb"
+      ],
+      "flat": false,
+      "inside": 0.33000001311302185,
+      "path": "lib/reporting/reports/products_and_inventory",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "lib/open_food_network"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/reporting"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "test",
+        "autoprefixer",
+        "flexbox",
+        "gemfile",
+        "healthy"
+      ],
+      "across": [],
+      "files": [
+        "compose.yaml",
+        "jest.config.js",
+        "postcss.config.js"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "",
+      "uses": []
+    },
+    {
+      "about": [
+        "create",
+        "update",
+        "add",
+        "enterprise",
+        "user"
+      ],
+      "across": [],
+      "files": [
+        "app/forms/enterprise_fees_bulk_update.rb",
+        "app/forms/schedule_form.rb",
+        "app/forms/user_invitation.rb"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "app/forms",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/mailers"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "balance",
+        "shipping",
+        "payment",
+        "email",
+        "customer"
+      ],
+      "across": [],
+      "files": [
+        "lib/reporting/reports/order_cycle_management/base.rb",
+        "lib/reporting/reports/order_cycle_management/delivery.rb",
+        "lib/reporting/reports/order_cycle_management/payment_methods.rb"
+      ],
+      "flat": false,
+      "inside": 0.4000000059604645,
+      "path": "lib/reporting/reports/order_cycle_management",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/queries"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/reporting"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "charge",
+        "fee",
+        "tax",
+        "line",
+        "distributor"
+      ],
+      "across": [],
+      "files": [
+        "lib/reporting/reports/suppliers/base.rb",
+        "lib/reporting/reports/suppliers/helpers/columns_helper.rb",
+        "lib/reporting/reports/suppliers/helpers/line_items_access_helper.rb"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "lib/reporting/reports/suppliers",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/reporting"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "branding",
+        "theme",
+        "reorder",
+        "income",
+        "untaxable"
+      ],
+      "across": [],
+      "files": [
+        "lib/reporting/reports/xero_invoices/base.rb",
+        "lib/reporting/reports/xero_invoices/detailed.rb",
+        "lib/reporting/reports/xero_invoices/summary.rb"
+      ],
+      "flat": false,
+      "inside": 0.4000000059604645,
+      "path": "lib/reporting/reports/xero_invoices",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "app/models"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "app/services"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "lib/reporting"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "lovely",
+        "australia",
+        "victoria",
+        "openapi",
+        "authenticate"
+      ],
+      "across": [],
+      "files": [
+        "swagger/dfc.yaml",
+        "swagger/v0.yaml",
+        "swagger/v1.yaml"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "swagger",
+      "uses": []
+    }
+  ],
+  "files": 1514,
+  "layers": [
+    {
+      "apart": [
+        "swagger"
+      ],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "header",
+              "email",
+              "signup"
+            ],
+            "altitude": 51,
+            "files": 117,
+            "inside": 0.0,
+            "path": "config"
+          },
+          {
+            "about": [
+              "change",
+              "spree",
+              "migrate"
+            ],
+            "altitude": 69,
+            "files": 294,
+            "inside": 0.0,
+            "path": "db"
+          },
+          {
+            "about": [
+              "git",
+              "commit",
+              "buildkite"
+            ],
+            "altitude": 19,
+            "files": 21,
+            "inside": 0.75,
+            "path": "script"
+          }
+        ],
+        [
+          {
+            "about": [
+              "fee",
+              "line",
+              "tax"
+            ],
+            "altitude": 81,
+            "files": 166,
+            "inside": 0.2800000011920929,
+            "path": "lib"
+          }
+        ],
+        [
+          {
+            "about": [
+              "api",
+              "admin",
+              "unit"
+            ],
+            "altitude": 69,
+            "files": 808,
+            "inside": 0.7300000190734863,
+            "path": "app"
+          }
+        ],
+        [
+          {
+            "about": [
+              "dfc",
+              "subscription",
+              "catalog"
+            ],
+            "altitude": 65,
+            "files": 101,
+            "inside": 0.5799999833106995,
+            "path": "engines"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "app/assets",
+        "app/json_schemas",
+        "app/validators"
+      ],
+      "path": "app",
+      "rows": [
+        [
+          {
+            "about": [
+              "link",
+              "angular",
+              "icon"
+            ],
+            "altitude": 66,
+            "files": 43,
+            "inside": 0.009999999776482582,
+            "path": "app/helpers"
+          },
+          {
+            "about": [
+              "reflex",
+              "abn",
+              "morph"
+            ],
+            "altitude": 79,
+            "files": 4,
+            "inside": 0.4300000071525574,
+            "path": "app/reflexes"
+          }
+        ],
+        [
+          {
+            "about": [
+              "redirect",
+              "page",
+              "unprocessable"
+            ],
+            "altitude": 69,
+            "files": 146,
+            "inside": 0.23999999463558197,
+            "path": "app/controllers"
+          }
+        ],
+        [
+          {
+            "about": [
+              "channel",
+              "cable",
+              "connection"
+            ],
+            "altitude": 34,
+            "files": 4,
+            "inside": 0.4000000059604645,
+            "path": "app/channels"
+          },
+          {
+            "about": [
+              "tag",
+              "quantity",
+              "cart"
+            ],
+            "altitude": 59,
+            "files": 39,
+            "inside": 0.4699999988079071,
+            "path": "app/components"
+          },
+          {
+            "about": [
+              "fee",
+              "schedule",
+              "enterprise"
+            ],
+            "altitude": 84,
+            "files": 3,
+            "inside": 0.0,
+            "path": "app/forms"
+          },
+          {
+            "about": [
+              "catalog",
+              "backorder",
+              "logger"
+            ],
+            "altitude": 65,
+            "files": 19,
+            "inside": 0.23999999463558197,
+            "path": "app/jobs"
+          },
+          {
+            "about": [
+              "api",
+              "logo",
+              "font"
+            ],
+            "altitude": 65,
+            "files": 102,
+            "inside": 0.46000000834465027,
+            "path": "app/serializers"
+          }
+        ],
+        [
+          {
+            "about": [
+              "product",
+              "balance",
+              "taggable"
+            ],
+            "altitude": 78,
+            "files": 8,
+            "inside": 0.05000000074505806,
+            "path": "app/queries"
+          },
+          {
+            "about": [
+              "variant",
+              "payment",
+              "address"
+            ],
+            "altitude": 76,
+            "files": 131,
+            "inside": 0.1899999976158142,
+            "path": "app/services"
+          },
+          {
+            "about": [
+              "unit",
+              "webpacker",
+              "document"
+            ],
+            "altitude": 30,
+            "files": 95,
+            "inside": 0.9300000071525574,
+            "path": "app/webpacker"
+          }
+        ],
+        [
+          {
+            "about": [
+              "inventory",
+              "category",
+              "gateway"
+            ],
+            "altitude": 75,
+            "files": 182,
+            "inside": 0.3499999940395355,
+            "path": "app/models"
+          }
+        ],
+        [
+          {
+            "about": [
+              "mailer",
+              "subject",
+              "mail"
+            ],
+            "altitude": 67,
+            "files": 11,
+            "inside": 0.25999999046325684,
+            "path": "app/mailers"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "lib/stripe"
+      ],
+      "path": "lib",
+      "rows": [
+        [
+          {
+            "about": [
+              "report",
+              "line",
+              "tax"
+            ],
+            "altitude": 88,
+            "files": 81,
+            "inside": 0.5400000214576721,
+            "path": "lib/reporting"
+          }
+        ],
+        [
+          {
+            "about": [
+              "spree",
+              "permalink",
+              "mail"
+            ],
+            "altitude": 61,
+            "files": 19,
+            "inside": 0.0,
+            "path": "lib/spree"
+          }
+        ],
+        [
+          {
+            "about": [
+              "variant",
+              "exchange",
+              "food"
+            ],
+            "altitude": 83,
+            "files": 21,
+            "inside": 0.07000000029802322,
+            "path": "lib/open_food_network"
+          }
+        ],
+        [
+          {
+            "about": [
+              "create",
+              "sample",
+              "address"
+            ],
+            "altitude": 68,
+            "files": 32,
+            "inside": 0.20999999344348907,
+            "path": "lib/tasks"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "app/webpacker",
+      "rows": [
+        [
+          {
+            "about": [
+              "url",
+              "form",
+              "style"
+            ],
+            "altitude": 30,
+            "files": 77,
+            "inside": 0.5699999928474426,
+            "path": "app/webpacker/controllers"
+          },
+          {
+            "about": [
+              "image"
+            ],
+            "altitude": 24,
+            "files": 2,
+            "inside": 0.0,
+            "path": "app/webpacker/packs"
+          }
+        ],
+        [
+          {
+            "about": [
+              "channel",
+              "create",
+              "webpacker"
+            ],
+            "altitude": 23,
+            "files": 4,
+            "inside": 0.33000001311302185,
+            "path": "app/webpacker/channels"
+          },
+          {
+            "about": [
+              "unit",
+              "price",
+              "variant"
+            ],
+            "altitude": 34,
+            "files": 12,
+            "inside": 0.1599999964237213,
+            "path": "app/webpacker/js"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "app/models/invoice",
+        "app/models/preference_sections",
+        "app/models/tag_rule",
+        "app/models/view_data",
+        "app/models/vouchers"
+      ],
+      "path": "app/models",
+      "rows": [
+        [
+          {
+            "about": [
+              "stock",
+              "balance",
+              "searchable"
+            ],
+            "altitude": 72,
+            "files": 17,
+            "inside": 0.0,
+            "path": "app/models/concerns"
+          },
+          {
+            "about": [
+              "product",
+              "enterprise",
+              "variant"
+            ],
+            "altitude": 78,
+            "files": 10,
+            "inside": 0.3199999928474426,
+            "path": "app/models/product_import"
+          }
+        ],
+        [
+          {
+            "about": [
+              "line",
+              "calculator",
+              "amount"
+            ],
+            "altitude": 90,
+            "files": 9,
+            "inside": 0.0,
+            "path": "app/models/calculator"
+          }
+        ],
+        [
+          {
+            "about": [
+              "spree",
+              "payment",
+              "user"
+            ],
+            "altitude": 76,
+            "files": 55,
+            "inside": 0.12999999523162842,
+            "path": "app/models/spree"
+          }
+        ],
+        [
+          {
+            "about": [
+              "vine",
+              "sale",
+              "api"
+            ],
+            "altitude": 64,
+            "files": 2,
+            "inside": 0.0,
+            "path": "app/models/connected_apps"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "engines/dfc_provider",
+      "rows": [
+        [
+          {
+            "about": [
+              "variant",
+              "enterprise",
+              "user"
+            ],
+            "altitude": 56,
+            "files": 50,
+            "inside": 0.6700000166893005,
+            "path": "engines/dfc_provider/app"
+          },
+          {
+            "about": [
+              "update",
+              "create",
+              "route"
+            ],
+            "altitude": 64,
+            "files": 1,
+            "inside": 0.0,
+            "path": "engines/dfc_provider/config"
+          }
+        ],
+        [
+          {
+            "about": [
+              "dfc",
+              "coordination",
+              "consortium"
+            ],
+            "altitude": 37,
+            "files": 10,
+            "inside": 0.09000000357627869,
+            "path": "engines/dfc_provider/lib"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "app/services/order_cycles",
+        "app/services/payments",
+        "app/services/sets",
+        "app/services/variant_units",
+        "app/services/vine"
+      ],
+      "path": "app/services",
+      "rows": [
+        [
+          {
+            "about": [
+              "checkout",
+              "address",
+              "card"
+            ],
+            "altitude": 66,
+            "files": 5,
+            "inside": 0.0,
+            "path": "app/services/checkout"
+          },
+          {
+            "about": [
+              "paypal",
+              "amount",
+              "payment"
+            ],
+            "altitude": 79,
+            "files": 2,
+            "inside": 0.33000001311302185,
+            "path": "app/services/paypal"
+          },
+          {
+            "about": [
+              "distributor",
+              "shop",
+              "product"
+            ],
+            "altitude": 93,
+            "files": 2,
+            "inside": 0.0,
+            "path": "app/services/shop"
+          }
+        ],
+        [
+          {
+            "about": [
+              "fee",
+              "update",
+              "invoice"
+            ],
+            "altitude": 88,
+            "files": 22,
+            "inside": 0.05999999865889549,
+            "path": "app/services/orders"
+          },
+          {
+            "about": [
+              "unit",
+              "calculator",
+              "tab"
+            ],
+            "altitude": 67,
+            "files": 13,
+            "inside": 0.4300000071525574,
+            "path": "app/services/permitted_attributes"
+          }
+        ],
+        [
+          {
+            "about": [
+              "order",
+              "permission",
+              "coordinated"
+            ],
+            "altitude": 78,
+            "files": 1,
+            "inside": 0.0,
+            "path": "app/services/permissions"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 1746,
+  "name": "openfoodnetwork",
+  "schema": "lexis.audit/1"
+}

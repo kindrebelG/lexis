@@ -1,0 +1,12 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "index/bits.go is a conventional low-level bit-utility file, and the proposed split lines (189, 27, 193) are all one ngram cluster."
+ },
+ {
+  "id": 1,
+  "label": "false",
+  "note": "gitindex/index.go:118-196 deals with git commit URL templates and go-git commit lookup, which is the package's input reading, not storage."
+ }
+]

@@ -1,0 +1,223 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "api/src/main/java/org/openmrs/module/ and api/src/main/java/org/openmrs/util/",
+  "says": "use each other: 12 links from api/src/main/java/org/openmrs/module/ to api/src/main/java/org/openmrs/util/, at least 8 back",
+  "exhibits": [
+   {
+    "line": 40,
+    "path": "api/src/main/java/org/openmrs/util/OpenmrsClassLoader.java",
+    "text": "uses `ModuleFactory` of api/src/main/java/org/openmrs/module/ModuleFactory.java, as do 2 other files of api/src/main/java/org/openmrs/util/"
+   },
+   {
+    "line": 45,
+    "path": "api/src/main/java/org/openmrs/util/DatabaseUpdater.java",
+    "text": "uses `ModuleClassLoader` of api/src/main/java/org/openmrs/module/ModuleClassLoader.java, as does 1 other file of api/src/main/java/org/openmrs/util/"
+   },
+   {
+    "line": 30,
+    "path": "api/src/main/java/org/openmrs/util/OpenmrsConstants.java",
+    "text": "uses `ModuleConstants` of api/src/main/java/org/openmrs/module/ModuleConstants.java"
+   }
+  ],
+  "action": "api/src/main/java/org/openmrs/util/ takes only `ModuleClassLoader`, `ModuleConstants`, `ModuleException`, `ModuleFactory`, `ModuleUtil` from api/src/main/java/org/openmrs/module/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "api/src/main/java/org/openmrs/api/context/ and api/src/main/java/org/openmrs/api/db/",
+  "says": "use each other: 6 links from api/src/main/java/org/openmrs/api/db/ to api/src/main/java/org/openmrs/api/context/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 59,
+    "path": "api/src/main/java/org/openmrs/api/context/Context.java",
+    "text": "uses `ContextDAO` of api/src/main/java/org/openmrs/api/db/ContextDAO.java, as do 2 other files of api/src/main/java/org/openmrs/api/context/"
+   },
+   {
+    "line": 28,
+    "path": "api/src/main/java/org/openmrs/api/context/Daemon.java",
+    "text": "uses `HibernateContextDAO` of api/src/main/java/org/openmrs/api/db/hibernate/HibernateContextDAO.java"
+   }
+  ],
+  "action": "api/src/main/java/org/openmrs/api/context/ takes only `ContextDAO`, `HibernateContextDAO` from api/src/main/java/org/openmrs/api/db/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "api/src/main/java/org/openmrs/util/",
+  "says": "is used by api/src/main/java/org/openmrs/logging/ (15 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 96,
+    "path": "api/src/main/java/org/openmrs/util/OpenmrsUtil.java",
+    "text": "uses `OpenmrsLoggingUtil` of api/src/main/java/org/openmrs/logging/OpenmrsLoggingUtil.java"
+   }
+  ],
+  "action": "Move api/src/main/java/org/openmrs/logging/OpenmrsLoggingUtil.java out of api/src/main/java/org/openmrs/logging/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "api/src/main/java/org/openmrs/customdatatype/",
+  "says": "is used by api/src/main/java/org/openmrs/validator/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "api/src/main/java/org/openmrs/customdatatype/SerializingCustomDatatype.java",
+    "text": "uses `ValidateUtil` of api/src/main/java/org/openmrs/validator/ValidateUtil.java"
+   }
+  ],
+  "action": "Move only `ValidateUtil` below both: the rest of api/src/main/java/org/openmrs/validator/ValidateUtil.java is used where it is."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "api/src/main/java/org/openmrs/annotation/",
+  "says": "is used by api/src/main/java/org/openmrs/util/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 19,
+    "path": "api/src/main/java/org/openmrs/annotation/OpenmrsProfileExcludeFilter.java",
+    "text": "uses `OpenmrsConstants` of api/src/main/java/org/openmrs/util/OpenmrsConstants.java"
+   }
+  ],
+  "action": "Hand these to api/src/main/java/org/openmrs/annotation/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 5,
+  "kind": "hub",
+  "subject": "api/src/main/java/org/openmrs/api/",
+  "says": "goes both ways with 19 directories beside it: 253 links in, 341 out",
+  "exhibits": [
+   {
+    "line": 138,
+    "path": "api/src/main/java/org/openmrs/api/context/Context.java",
+    "text": "`Context` is taken by 14 of them"
+   },
+   {
+    "line": 19,
+    "path": "api/src/main/java/org/openmrs/api/APIException.java",
+    "text": "`APIException` is taken by 13 of them"
+   },
+   {
+    "line": 45,
+    "path": "api/src/main/java/org/openmrs/api/AdministrationService.java",
+    "text": "`AdministrationService` is taken by 5 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "api/src/main/java/org/openmrs/parameter/ reaches at least `loadClass` through `context`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "api/src/main/java/org/openmrs/logic/ reaches at least `getDateFormat`, `getLocale` through `context`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "api/src/main/java/org/openmrs/messagesource/ reaches at least `getLocale`, `getMessageSourceService` through `context`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "api/src/main/java/org/openmrs/serialization/ reaches at least `addBeanDeserializerModifier`, `addBeanSerializerModifier` through `context`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "api/src/main/java/org/openmrs/aop/ reaches at least `getAuthenticatedUser`, `getMessageSourceService`, `hasProxyPrivileges`, `isAuthenticated` through `context`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `Context`, and have api/src/main/java/org/openmrs/api/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 6,
+  "kind": "many-concerns",
+  "subject": "web/src/main/java/org/openmrs/web/filter/initialization/InitializationFilter.java",
+  "says": "2011 lines, used by at least 4 files: speaks of the business and of storage, security, the network, files and processes, concurrency",
+  "exhibits": [
+   {
+    "line": 185,
+    "path": "web/src/main/java/org/openmrs/web/filter/initialization/InitializationFilter.java",
+    "text": "business: `InitializationWizardModel`, `wizardModel`, `initJob`, `initializeWizardFromResolvedPropertiesIfPresent`, `clearWizardSessionAttributes` and 66 more"
+   },
+   {
+    "line": 309,
+    "path": "web/src/main/java/org/openmrs/web/filter/initialization/InitializationFilter.java",
+    "text": "storage: `databaseConnection`, `currentDatabaseUsername`, `currentDatabasePassword`, `databaseName`, `hasCurrentOpenmrsDatabase` and 39 more"
+   },
+   {
+    "line": 280,
+    "path": "web/src/main/java/org/openmrs/web/filter/initialization/InitializationFilter.java",
+    "text": "security: `clearPasswords`, `currentDatabasePassword`, `createDatabasePassword`, `createUserPassword`, `adminUserPassword` and 15 more"
+   },
+   {
+    "line": 219,
+    "path": "web/src/main/java/org/openmrs/web/filter/initialization/InitializationFilter.java",
+    "text": "the network: `httpRequest`, `httpResponse`, `setHeader`, `addLogLinesToResponse`, `remoteUrl` and 8 more"
+   },
+   {
+    "line": 195,
+    "path": "web/src/main/java/org/openmrs/web/filter/initialization/InitializationFilter.java",
+    "text": "files and processes: `loadedDriverString`, `getServletPath`, `getRuntimePropertiesFile`, `createNewFile`, `io` and 22 more"
+   },
+   {
+    "line": 285,
+    "path": "web/src/main/java/org/openmrs/web/filter/initialization/InitializationFilter.java",
+    "text": "concurrency: `getRuntimePropertiesFile`, `runtimeProperties`, `getRuntimeProperties`, `runtimePropertiesPath`, `adminPasswordLocked` and 11 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 7,
+  "kind": "many-concerns",
+  "subject": "api/src/main/java/org/openmrs/module/ModuleUtil.java",
+  "says": "1247 lines, used by at least 10 files: speaks of the business and of the network, files and processes, concurrency",
+  "exhibits": [
+   {
+    "line": 64,
+    "path": "api/src/main/java/org/openmrs/module/ModuleUtil.java",
+    "text": "business: `ModuleUtil`, `ModuleMustStartException`, `ModuleConstants`, `RUNTIMEPROPERTY_MODULE_LIST_TO_LOAD`, `moduleListString` and 48 more"
+   },
+   {
+    "line": 589,
+    "path": "api/src/main/java/org/openmrs/module/ModuleUtil.java",
+    "text": "the network: `toURI`, `toURL`, `getURLStream`, `url`, `setRequestProperty` and 5 more"
+   },
+   {
+    "line": 92,
+    "path": "api/src/main/java/org/openmrs/module/ModuleUtil.java",
+    "text": "files and processes: `modulePath`, `file`, `createTempFile`, `expandedFile`, `copyFile` and 32 more"
+   },
+   {
+    "line": 549,
+    "path": "api/src/main/java/org/openmrs/module/ModuleUtil.java",
+    "text": "concurrency: `REPOSITORY_FOLDER_RUNTIME_PROPERTY`, `getRuntimeProperties`, `Thread`, `currentThread`, `setThreadsToNewClassLoader`"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 8,
+  "kind": "leak",
+  "subject": "api/src/main/java/org/openmrs/event/outbox/OutboxEventService.java",
+  "says": "deals with storage itself; names that say so were found in none of the 11 other business files in api/src/main/java/org/openmrs/event/outbox/",
+  "exhibits": [
+   {
+    "line": 32,
+    "path": "api/src/main/java/org/openmrs/event/outbox/OutboxEventService.java",
+    "text": "business: `OutboxEventService`, `retryFailedOutboxEvent`, `OutboxEvent`, `setErrorMessage`, `OutboxException` and 6 more"
+   },
+   {
+    "line": 57,
+    "path": "api/src/main/java/org/openmrs/event/outbox/OutboxEventService.java",
+    "text": "storage: `hibernate`, `persist`"
+   }
+  ],
+  "action": "Move what deals with storage out of api/src/main/java/org/openmrs/event/outbox/, and hand this file the result."
+ }
+]

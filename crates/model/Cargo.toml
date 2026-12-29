@@ -1,0 +1,17 @@
+[package]
+name = "lexis-model"
+version = "0.1.0"
+edition = "2024"
+description = "A repository as one model: every definition, and who uses it."
+license = "MIT"
+
+[dependencies]
+lexis-tree = { path = "../tree" }
+rayon = "1"
+
+[dev-dependencies]
+lexis-lang-typescript = { path = "../lang-typescript" }
+lexis-lang-python = { path = "../lang-python" }
+lexis-lang-rust = { path = "../lang-rust" }
+lexis-lang-go = { path = "../lang-go" }
+ignore = "0.4"

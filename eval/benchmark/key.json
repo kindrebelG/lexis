@@ -1,0 +1,1199 @@
+{
+ "dokploy-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "packages/server/src/utils/backups"
+   ],
+   "files": [
+    "packages/server/src/utils/backups/compose.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "apps/dokploy/src/components/dashboard/infrastructure"
+   ],
+   "files": [
+    "apps/dokploy/src/components/dashboard/infrastructure/remote-server-actions.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "packages/server/src/utils/volume-backups",
+    "packages/server/src/services"
+   ],
+   "files": [
+    "packages/server/src/services/volume-backups.ts",
+    "packages/server/src/services/compose.ts",
+    "packages/server/src/services/destination.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "apps/dokploy/src/components/dashboard/infrastructure",
+    "apps/dokploy/src/components/dashboard/settings/servers"
+   ],
+   "files": [
+    "apps/dokploy/src/components/dashboard/settings/servers/handle-servers.tsx",
+    "apps/dokploy/src/components/dashboard/settings/servers/validate-server.tsx",
+    "apps/dokploy/src/components/dashboard/settings/servers/setup-server.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "packages/server/src/utils/access-log/handler.ts"
+   ],
+   "files": [
+    "packages/server/src/utils/access-log/handler.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "apps/agent/docker.go"
+   ],
+   "files": [
+    "apps/agent/docker.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "volume-types.ts"
+   ],
+   "files": [
+    "apps/dokploy/src/components/dashboard/docker/volumes/volume-types.ts"
+   ],
+   "source": "packages/server/src/services/docker-volume.ts"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "audit-entry.ts"
+   ],
+   "files": [
+    "apps/dokploy/server/api/utils/audit-entry.ts"
+   ],
+   "source": "packages/server/src/services/proprietary/audit-log.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "packages/server/src/utils/docker/isolation"
+   ],
+   "files": [
+    "packages/server/src/utils/docker/isolation/configs.ts",
+    "packages/server/src/utils/docker/isolation/network.ts",
+    "packages/server/src/utils/docker/isolation/secrets.ts",
+    "packages/server/src/utils/docker/isolation/service.ts",
+    "packages/server/src/utils/docker/isolation/volume.ts"
+   ],
+   "source": "packages/server/src/utils/docker/compose"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "apps/dokploy/src/components/dashboard/settings/quotas"
+   ],
+   "files": [
+    "apps/dokploy/src/components/dashboard/settings/quotas/compose-resource-limits.tsx",
+    "apps/dokploy/src/components/dashboard/settings/quotas/handle-resource-profile.tsx",
+    "apps/dokploy/src/components/dashboard/settings/quotas/resource-limits-settings.tsx",
+    "apps/dokploy/src/components/dashboard/settings/quotas/resource-profile-notice.tsx",
+    "apps/dokploy/src/components/dashboard/settings/quotas/units.ts"
+   ],
+   "source": "apps/dokploy/src/components/proprietary/resource-limits"
+  }
+ ],
+ "pangolin-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "src/lib"
+   ],
+   "files": [
+    "src/lib/queries.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "server/private/lib/idpAPI"
+   ],
+   "files": [
+    "server/private/lib/idpAPI/syncSummary.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "server/routers/launcher",
+    "server/lib"
+   ],
+   "files": [
+    "server/lib/userOrg.ts",
+    "server/lib/userOrgRoles.ts",
+    "server/lib/deleteResource.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "server/routers/user",
+    "server/lib"
+   ],
+   "files": [
+    "server/lib/callerIsOrgAdmin.ts",
+    "server/lib/aiBudgetView.ts",
+    "server/lib/idp/previewIdpLogin.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/lib/loadOrgLoginPageBranding.ts"
+   ],
+   "files": [
+    "src/lib/loadOrgLoginPageBranding.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "install/main.go"
+   ],
+   "files": [
+    "install/main.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "launcherEntry.ts"
+   ],
+   "files": [
+    "src/components/resource-launcher/launcherEntry.ts"
+   ],
+   "source": "server/routers/launcher/types.ts"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "modelListTypes.ts"
+   ],
+   "files": [
+    "server/routers/aiGateway/modelListTypes.ts"
+   ],
+   "source": "server/lib/aiModelDiscovery.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/components/chip-input"
+   ],
+   "files": [
+    "src/components/chip-input/autocomplete.tsx",
+    "src/components/chip-input/tag-input.tsx",
+    "src/components/chip-input/tag-list.tsx",
+    "src/components/chip-input/tag-popover.tsx",
+    "src/components/chip-input/tag.tsx"
+   ],
+   "source": "src/components/tags"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "server/routers/tagging"
+   ],
+   "files": [
+    "server/routers/tagging/attachLabelToItem.ts",
+    "server/routers/tagging/createOrgLabel.ts",
+    "server/routers/tagging/deleteOrgLabel.ts",
+    "server/routers/tagging/detachLabelFromItem.ts",
+    "server/routers/tagging/index.ts",
+    "server/routers/tagging/listOrgLabels.ts",
+    "server/routers/tagging/types.ts",
+    "server/routers/tagging/updateOrgLabel.ts"
+   ],
+   "source": "server/routers/labels"
+  }
+ ],
+ "OpenWA-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "src/engine/identity"
+   ],
+   "files": [
+    "src/engine/identity/lid-mapping-store.service.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "src/modules/message"
+   ],
+   "files": [
+    "src/modules/message/bulk-message.service.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "dashboard/src/hooks",
+    "dashboard/src/utils"
+   ],
+   "files": [
+    "dashboard/src/utils/messagePages.ts",
+    "dashboard/src/utils/sessionMutation.ts",
+    "dashboard/src/utils/messageAlerts.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/modules/session",
+    "src/modules/status-store"
+   ],
+   "files": [
+    "src/modules/status-store/entities/status-update.entity.ts",
+    "src/modules/status-store/incoming-status.ts",
+    "src/modules/status-store/status-store.service.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/modules/catalog/catalog.service.ts"
+   ],
+   "files": [
+    "src/modules/catalog/catalog.service.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/modules/contact/contact.service.ts"
+   ],
+   "files": [
+    "src/modules/contact/contact.service.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "group-details.ts"
+   ],
+   "files": [
+    "src/modules/group/group-details.ts"
+   ],
+   "source": "src/engine/interfaces/whatsapp-engine.interface.ts"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "session.ts"
+   ],
+   "files": [
+    "dashboard/src/types/session.ts"
+   ],
+   "source": "dashboard/src/services/api.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/modules/newsletter"
+   ],
+   "files": [
+    "src/modules/newsletter/channel.controller.ts",
+    "src/modules/newsletter/channel.module.ts",
+    "src/modules/newsletter/channel.service.ts",
+    "src/modules/newsletter/dto/channel-response.dto.ts",
+    "src/modules/newsletter/dto/create-channel.dto.ts",
+    "src/modules/newsletter/dto/demote-channel-admin.dto.ts",
+    "src/modules/newsletter/dto/mute-channel.dto.ts",
+    "src/modules/newsletter/dto/subscribe-channel.dto.ts",
+    "src/modules/newsletter/dto/transfer-channel-ownership.dto.ts"
+   ],
+   "source": "src/modules/channel"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "sdk/python/openwa/endpoints"
+   ],
+   "files": [
+    "sdk/python/openwa/endpoints/__init__.py",
+    "sdk/python/openwa/endpoints/calls.py",
+    "sdk/python/openwa/endpoints/catalog.py",
+    "sdk/python/openwa/endpoints/channels.py",
+    "sdk/python/openwa/endpoints/chats.py",
+    "sdk/python/openwa/endpoints/contacts.py",
+    "sdk/python/openwa/endpoints/groups.py",
+    "sdk/python/openwa/endpoints/health.py",
+    "sdk/python/openwa/endpoints/labels.py",
+    "sdk/python/openwa/endpoints/media.py",
+    "sdk/python/openwa/endpoints/messages.py",
+    "sdk/python/openwa/endpoints/profile.py",
+    "sdk/python/openwa/endpoints/search.py",
+    "sdk/python/openwa/endpoints/sessions.py",
+    "sdk/python/openwa/endpoints/status.py",
+    "sdk/python/openwa/endpoints/templates.py",
+    "sdk/python/openwa/endpoints/webhooks.py"
+   ],
+   "source": "sdk/python/openwa/resources"
+  }
+ ],
+ "nanobot-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "nanobot/cron"
+   ],
+   "files": [
+    "nanobot/cron/session_delivery.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "webui/src/components/settings/shared"
+   ],
+   "files": [
+    "webui/src/components/settings/shared/ModelControls.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "nanobot/agent/tools",
+    "nanobot/execution"
+   ],
+   "files": [
+    "nanobot/execution/sandbox.py",
+    "nanobot/execution/processes.py",
+    "nanobot/execution/files.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "webui/src/hooks",
+    "webui/src/lib"
+   ],
+   "files": [
+    "webui/src/lib/imageEncode.ts",
+    "webui/src/lib/session-intelligence.ts",
+    "webui/src/lib/composer-draft.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "nanobot/pairing/store.py"
+   ],
+   "files": [
+    "nanobot/pairing/store.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "nanobot/cron/service.py"
+   ],
+   "files": [
+    "nanobot/cron/service.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "automation_run.py"
+   ],
+   "files": [
+    "nanobot/webui/automation_run.py"
+   ],
+   "source": "nanobot/cron/types.py"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "context-snapshot.ts"
+   ],
+   "files": [
+    "tui/src/views/context-snapshot.ts"
+   ],
+   "source": "tui/src/client/types.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "nanobot/metering"
+   ],
+   "files": [
+    "nanobot/metering/__init__.py",
+    "nanobot/metering/context.py",
+    "nanobot/metering/models.py",
+    "nanobot/metering/service.py",
+    "nanobot/metering/store.py",
+    "nanobot/metering/types.py"
+   ],
+   "source": "nanobot/llm_usage"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "webui/src/components/diagrams"
+   ],
+   "files": [
+    "webui/src/components/diagrams/DiagramLoadRetry.tsx",
+    "webui/src/components/diagrams/MarkdownCodeBlock.tsx",
+    "webui/src/components/diagrams/MermaidBlock.tsx",
+    "webui/src/components/diagrams/context.tsx",
+    "webui/src/components/diagrams/pele.worker.ts",
+    "webui/src/components/diagrams/render.ts",
+    "webui/src/components/diagrams/runtime.ts",
+    "webui/src/components/diagrams/svg-image.ts",
+    "webui/src/components/diagrams/types.ts"
+   ],
+   "source": "webui/src/components/markdown-diagrams"
+  }
+ ],
+ "QuantDinger-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "backend_api_python/app/services/factors"
+   ],
+   "files": [
+    "backend_api_python/app/services/factors/research.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "backend_api_python/app/services/market"
+   ],
+   "files": [
+    "backend_api_python/app/services/market/watchlist.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "backend_api_python/app/services/execution_streams",
+    "backend_api_python/app/services/live_trading"
+   ],
+   "files": [
+    "backend_api_python/app/services/live_trading/open_orders.py",
+    "backend_api_python/app/services/live_trading/funding_reconciliation.py",
+    "backend_api_python/app/services/live_trading/fill_recovery.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "backend_api_python/app/services/quick_trade",
+    "backend_api_python/app/services/pending_orders"
+   ],
+   "files": [
+    "backend_api_python/app/services/pending_orders/error_classification.py",
+    "backend_api_python/app/services/pending_orders/position_sync_cache.py",
+    "backend_api_python/app/services/pending_orders/unresolved.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "backend_api_python/app/services/strategy_evolution/advisor.py"
+   ],
+   "files": [
+    "backend_api_python/app/services/strategy_evolution/advisor.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "backend_api_python/app/professional_report/quality.py"
+   ],
+   "files": [
+    "backend_api_python/app/professional_report/quality.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "news_item.py"
+   ],
+   "files": [
+    "backend_api_python/app/data_providers/news_item.py"
+   ],
+   "source": "backend_api_python/app/services/search_models.py"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "instrument_limits.py"
+   ],
+   "files": [
+    "backend_api_python/app/services/grid/instrument_limits.py"
+   ],
+   "source": "backend_api_python/app/services/instrument_rules.py"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "backend_api_python/app/services/usdt_payment/scanners"
+   ],
+   "files": [
+    "backend_api_python/app/services/usdt_payment/scanners/__init__.py",
+    "backend_api_python/app/services/usdt_payment/scanners/base.py",
+    "backend_api_python/app/services/usdt_payment/scanners/evm.py",
+    "backend_api_python/app/services/usdt_payment/scanners/solana.py",
+    "backend_api_python/app/services/usdt_payment/scanners/tron.py"
+   ],
+   "source": "backend_api_python/app/services/usdt_payment/watchers"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "backend_api_python/app/services/settings/field_definitions"
+   ],
+   "files": [
+    "backend_api_python/app/services/settings/field_definitions/__init__.py",
+    "backend_api_python/app/services/settings/field_definitions/ai.py",
+    "backend_api_python/app/services/settings/field_definitions/billing.py",
+    "backend_api_python/app/services/settings/field_definitions/operations.py",
+    "backend_api_python/app/services/settings/field_definitions/policy.py",
+    "backend_api_python/app/services/settings/field_definitions/product.py",
+    "backend_api_python/app/services/settings/field_definitions/research.py",
+    "backend_api_python/app/services/settings/field_definitions/trading.py"
+   ],
+   "source": "backend_api_python/app/services/settings/schema"
+  }
+ ],
+ "PraisonAI-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "src/praisonai/praisonai/code/utils"
+   ],
+   "files": [
+    "src/praisonai/praisonai/code/utils/ignore_utils.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "src/praisonai-mobile/core/src"
+   ],
+   "files": [
+    "src/praisonai-mobile/core/src/run/controller.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/praisonai-train/praisonai_train/cli",
+    "src/praisonai-train/praisonai_train/train"
+   ],
+   "files": [
+    "src/praisonai-train/praisonai_train/train/_ollama.py",
+    "src/praisonai-train/praisonai_train/train/llm/token_preview.py",
+    "src/praisonai-train/praisonai_train/train/llm/model_compat.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/praisonai-ts/src/gateway",
+    "src/praisonai-ts/src/bots"
+   ],
+   "files": [
+    "src/praisonai-ts/src/bots/base.ts",
+    "src/praisonai-ts/src/bots/chat-bot.ts",
+    "src/praisonai-ts/src/bots/bot.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/praisonai-agents/praisonaiagents/policy/engine.py"
+   ],
+   "files": [
+    "src/praisonai-agents/praisonaiagents/policy/engine.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/praisonai-ts/src/guardrails/llm-guardrail.ts"
+   ],
+   "files": [
+    "src/praisonai-ts/src/guardrails/llm-guardrail.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "compaction_result.py"
+   ],
+   "files": [
+    "src/praisonai-agents/praisonaiagents/context/compaction_result.py"
+   ],
+   "source": "src/praisonai-agents/praisonaiagents/compaction/result.py"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "thinking_usage.rs"
+   ],
+   "files": [
+    "src/praisonai-rust/praisonai/src/telemetry/thinking_usage.rs"
+   ],
+   "source": "src/praisonai-rust/praisonai/src/thinking/mod.rs"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/praisonai-agents/praisonaiagents/reasoning"
+   ],
+   "files": [
+    "src/praisonai-agents/praisonaiagents/reasoning/__init__.py",
+    "src/praisonai-agents/praisonaiagents/reasoning/budget.py",
+    "src/praisonai-agents/praisonaiagents/reasoning/config.py",
+    "src/praisonai-agents/praisonaiagents/reasoning/effort.py",
+    "src/praisonai-agents/praisonaiagents/reasoning/tracker.py"
+   ],
+   "source": "src/praisonai-agents/praisonaiagents/thinking"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/praisonai-mobile/ui/src/localization"
+   ],
+   "files": [
+    "src/praisonai-mobile/ui/src/localization/bundle.ts",
+    "src/praisonai-mobile/ui/src/localization/format-intl.ts",
+    "src/praisonai-mobile/ui/src/localization/locale.ts",
+    "src/praisonai-mobile/ui/src/localization/plural.ts",
+    "src/praisonai-mobile/ui/src/localization/segment.ts",
+    "src/praisonai-mobile/ui/src/localization/strings.ts"
+   ],
+   "source": "src/praisonai-mobile/ui/src/i18n"
+  }
+ ],
+ "YesPlayMusic-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "mygo/internal/app"
+   ],
+   "files": [
+    "mygo/internal/app/settings/choices.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "mygo/internal/plugin"
+   ],
+   "files": [
+    "mygo/internal/plugin/installer.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "mygo/internal/app",
+    "mygo/internal/cache"
+   ],
+   "files": [
+    "mygo/internal/cache/audio.go",
+    "mygo/internal/cache/colors.go",
+    "mygo/internal/cache/trim.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "mygo/internal/ui",
+    "mygo/internal/mcp"
+   ],
+   "files": [
+    "mygo/internal/mcp/config.go",
+    "mygo/internal/mcp/http.go",
+    "mygo/internal/mcp/server.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "mygo/internal/app/likes/likes.go"
+   ],
+   "files": [
+    "mygo/internal/app/likes/likes.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "mygo/internal/app/plugins/update.go"
+   ],
+   "files": [
+    "mygo/internal/app/plugins/update.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "comments.go"
+   ],
+   "files": [
+    "mygo/internal/ui/agent/comments.go"
+   ],
+   "source": "mygo/internal/model/online.go"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "stream.go"
+   ],
+   "files": [
+    "mygo/internal/player/stream.go"
+   ],
+   "source": "mygo/internal/model/online.go"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "mygo/internal/collection"
+   ],
+   "files": [
+    "mygo/internal/collection/covers.go",
+    "mygo/internal/collection/index.go",
+    "mygo/internal/collection/library.go",
+    "mygo/internal/collection/lyrics.go",
+    "mygo/internal/collection/names.go",
+    "mygo/internal/collection/scan.go",
+    "mygo/internal/collection/tags.go"
+   ],
+   "source": "mygo/internal/library"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "landing/src/sections"
+   ],
+   "files": [
+    "landing/src/sections/Carousel.tsx",
+    "landing/src/sections/Icon.tsx",
+    "landing/src/sections/LangMenu.tsx"
+   ],
+   "source": "landing/src/components"
+  }
+ ],
+ "pentagi-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "frontend/src/components/shared/file-manager"
+   ],
+   "files": [
+    "frontend/src/components/shared/file-manager/use-file-manager-dnd.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "frontend/src/providers"
+   ],
+   "files": [
+    "frontend/src/providers/knowledges-provider.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "frontend/src/features/flows/files",
+    "frontend/src/features/resources"
+   ],
+   "files": [
+    "frontend/src/features/resources/use-resources-search.ts",
+    "frontend/src/features/resources/resources-mkdir-dialog.tsx",
+    "frontend/src/features/resources/use-resources-upload.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "frontend/src/hooks",
+    "frontend/src/lib"
+   ],
+   "files": [
+    "frontend/src/lib/routes.ts",
+    "frontend/src/lib/url-params.ts",
+    "frontend/src/lib/table-state.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "backend/pkg/csum/chain_summary.go"
+   ],
+   "files": [
+    "backend/pkg/csum/chain_summary.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "backend/pkg/resources/resources.go"
+   ],
+   "files": [
+    "backend/pkg/resources/resources.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "account-profile.ts"
+   ],
+   "files": [
+    "frontend/src/features/authentication/account-profile.ts"
+   ],
+   "source": "frontend/src/models/user.ts"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "model_options.go"
+   ],
+   "files": [
+    "backend/pkg/server/models/model_options.go"
+   ],
+   "source": "backend/pkg/providers/pconfig/config.go"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "backend/cmd/installer/hostinfo"
+   ],
+   "files": [
+    "backend/cmd/installer/hostinfo/host_id.go",
+    "backend/cmd/installer/hostinfo/utils.go",
+    "backend/cmd/installer/hostinfo/utils_darwin.go",
+    "backend/cmd/installer/hostinfo/utils_linux.go",
+    "backend/cmd/installer/hostinfo/utils_windows.go"
+   ],
+   "source": "backend/pkg/system"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "frontend/src/components/analytics"
+   ],
+   "files": [
+    "frontend/src/components/analytics/chart-card.tsx",
+    "frontend/src/components/analytics/chart-tooltip.tsx",
+    "frontend/src/components/analytics/dashboard-error.tsx",
+    "frontend/src/components/analytics/index.ts",
+    "frontend/src/components/analytics/metric-card.tsx",
+    "frontend/src/components/analytics/usage-table.tsx"
+   ],
+   "source": "frontend/src/components/dashboard"
+  }
+ ],
+ "coral-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "apps/reef/app/views/providers"
+   ],
+   "files": [
+    "apps/reef/app/views/providers/setup-steps.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "apps/reef/app/lib"
+   ],
+   "files": [
+    "apps/reef/app/lib/activity-summary.server.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "apps/reef/app/views/tools",
+    "apps/reef/app/views/management"
+   ],
+   "files": [
+    "apps/reef/app/views/management/workspace-overview.tsx",
+    "apps/reef/app/views/management/agent-activity-page.tsx",
+    "apps/reef/app/views/management/agent-settings-page.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "apps/reef/app/views/approvals",
+    "apps/reef/app/views/activity"
+   ],
+   "files": [
+    "apps/reef/app/views/activity/detail-header.tsx",
+    "apps/reef/app/views/activity/task-drawer.tsx",
+    "apps/reef/app/views/activity/source-pane.tsx",
+    "apps/reef/app/views/activity/waterfall.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "apps/reef/app/lib/organization.server.ts"
+   ],
+   "files": [
+    "apps/reef/app/lib/organization.server.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "crates/coral-catalog/src/openapi/materialize.rs"
+   ],
+   "files": [
+    "crates/coral-catalog/src/openapi/materialize.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "reef-env.ts"
+   ],
+   "files": [
+    "apps/desktop/src/shared/reef-env.ts"
+   ],
+   "source": "apps/desktop/src/main/runtime.ts"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "run_endings.rs"
+   ],
+   "files": [
+    "crates/coral-usage/src/run_endings.rs"
+   ],
+   "source": "crates/coral-run/src/usage.rs"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "apps/reef/app/components/calendar-field"
+   ],
+   "files": [
+    "apps/reef/app/components/calendar-field/calendar-field.tsx",
+    "apps/reef/app/components/calendar-field/calendar.css.ts",
+    "apps/reef/app/components/calendar-field/calendar.tsx",
+    "apps/reef/app/components/calendar-field/index.ts",
+    "apps/reef/app/components/calendar-field/popover.css.ts",
+    "apps/reef/app/components/calendar-field/popover.tsx"
+   ],
+   "source": "apps/reef/app/wax/components/date-picker"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "crates/coral-catalog/src/remote_tools"
+   ],
+   "files": [
+    "crates/coral-catalog/src/remote_tools/binding.rs",
+    "crates/coral-catalog/src/remote_tools/input.rs",
+    "crates/coral-catalog/src/remote_tools/materialize.rs",
+    "crates/coral-catalog/src/remote_tools/mod.rs",
+    "crates/coral-catalog/src/remote_tools/projection.rs"
+   ],
+   "source": "crates/coral-catalog/src/mcp"
+  }
+ ],
+ "Piik-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "src/client/remote-control"
+   ],
+   "files": [
+    "src/client/remote-control/viewport.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "reversed",
+   "where": [
+    "src/client/webrtc"
+   ],
+   "files": [
+    "src/client/webrtc/sender-codec.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/client/channel",
+    "src/client/native"
+   ],
+   "files": [
+    "src/client/native/discovery.ts",
+    "src/client/native/temporary-address.ts",
+    "src/client/native/activation.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/client/channel",
+    "src/client/media"
+   ],
+   "files": [
+    "src/client/media/capture-devices.ts",
+    "src/client/media/host-audio.ts",
+    "src/client/media/viewer-audio.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/client/media/candidate-quality-probe.ts"
+   ],
+   "files": [
+    "src/client/media/candidate-quality-probe.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "crates/mpd/src/lib.rs"
+   ],
+   "files": [
+    "crates/mpd/src/lib.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "use-source-options.tsx"
+   ],
+   "files": [
+    "src/client/components/living/use-source-options.tsx"
+   ],
+   "source": "src/client/native/capture-selection.ts"
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "mpd_selection.rs"
+   ],
+   "files": [
+    "crates/server/src/app_page/mpd_selection.rs"
+   ],
+   "source": "crates/mpd/src/lib.rs"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/client/device-input"
+   ],
+   "files": [
+    "src/client/device-input/gamepad.ts",
+    "src/client/device-input/input-route.ts",
+    "src/client/device-input/input-session.ts",
+    "src/client/device-input/keyboard.ts",
+    "src/client/device-input/protocol.ts",
+    "src/client/device-input/stick-mouse.ts",
+    "src/client/device-input/touchpad.ts",
+    "src/client/device-input/viewport.ts"
+   ],
+   "source": "src/client/remote-control"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "crates/traversal/src"
+   ],
+   "files": [
+    "crates/traversal/src/bin/observer.rs",
+    "crates/traversal/src/lib.rs",
+    "crates/traversal/src/main.rs",
+    "crates/traversal/src/mapping.rs",
+    "crates/traversal/src/plan.rs",
+    "crates/traversal/src/search.rs",
+    "crates/traversal/src/sim.rs",
+    "crates/traversal/src/stun.rs"
+   ],
+   "source": "crates/nat/src"
+  }
+ ]
+}

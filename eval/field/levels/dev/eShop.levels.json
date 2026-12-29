@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 3,
+  "mixes": false,
+  "why": "Handle (lines 19-28) loads an order, cancels it and saves, with duplicate-request handling."
+ },
+ {
+  "id": 1,
+  "level": 0,
+  "mixes": false,
+  "why": "External identity provider sign-in and user provisioning (line 64)."
+ },
+ {
+  "id": 2,
+  "level": 1,
+  "mixes": false,
+  "why": "A device preference and secure storage wrapper whose only shop content is service endpoint names (lines 103-124)."
+ },
+ {
+  "id": 3,
+  "level": 3,
+  "mixes": false,
+  "why": "A mock basket seeded with shop products and adding and clearing items (lines 9-57)."
+ },
+ {
+  "id": 4,
+  "level": 2,
+  "mixes": true,
+  "why": "CatalogService builds catalog query URLs with brand and type filters and makes the HTTP calls in the same methods (lines 52-83)."
+ },
+ {
+  "id": 5,
+  "level": 3,
+  "mixes": false,
+  "why": "Handle (lines 19-28) marks an order shipped and saves it."
+ },
+ {
+  "id": 6,
+  "level": 0,
+  "mixes": false,
+  "why": "A generic home and error page controller (line 24)."
+ },
+ {
+  "id": 7,
+  "level": 1,
+  "mixes": false,
+  "why": "A login view model for sign-in, register and logout that only navigates to the catalog (line 78)."
+ },
+ {
+  "id": 8,
+  "level": 2,
+  "mixes": true,
+  "why": "OrderService builds URLs, tokens and HTTP calls together with order cancel and checkout mapping (lines 83-121)."
+ },
+ {
+  "id": 9,
+  "level": 1,
+  "mixes": false,
+  "why": "Dependency registration for database, event bus and AI, with order status event subscriptions (lines 31-33)."
+ },
+ {
+  "id": 10,
+  "level": 3,
+  "mixes": false,
+  "why": "Handle (lines 20-47) finds or creates the buyer, verifies the payment method and publishes the submitted status."
+ },
+ {
+  "id": 11,
+  "level": 2,
+  "mixes": true,
+  "why": "A HybridApp catalog client that combines brand and type filtering with URL building and HTTP (lines 54-67)."
+ },
+ {
+  "id": 12,
+  "level": 3,
+  "mixes": false,
+  "why": "Mock orders and addresses with simple order operations (lines 58-149)."
+ },
+ {
+  "id": 13,
+  "level": 4,
+  "mixes": false,
+  "why": "CustomerBasket holds the add, remove and count rules (lines 9-39)."
+ },
+ {
+  "id": 14,
+  "level": 0,
+  "mixes": false,
+  "why": "Standard IdentityServer login and logout flows (lines 61-193)."
+ },
+ {
+  "id": 15,
+  "level": 1,
+  "mixes": false,
+  "why": "Redis key building and JSON serialization to store a basket as a blob (lines 16-47)."
+ },
+ {
+  "id": 16,
+  "level": 0,
+  "mixes": false,
+  "why": "OpenTelemetry, health check and HTTP client defaults (lines 16-127)."
+ },
+ {
+  "id": 17,
+  "level": 1,
+  "mixes": false,
+  "why": "An Entity Framework repository for buyers with their payment methods (lines 33-50)."
+ },
+ {
+  "id": 18,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic UI animation and interpolation extensions (line 20)."
+ },
+ {
+  "id": 19,
+  "level": 1,
+  "mixes": false,
+  "why": "Embedding generation and truncation, with only the item name and description composition about the catalog (line 75)."
+ }
+]

@@ -1,0 +1,7 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "book/model/BookOnHold.java:7-11 depends on patron events while patron/model/Patron.java:4-5 depends on book types, a real package cycle between aggregates."
+ }
+]

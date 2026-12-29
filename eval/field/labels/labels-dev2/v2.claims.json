@@ -1,0 +1,75 @@
+[
+ {
+  "id": 0,
+  "kind": "against-the-grain",
+  "subject": "internal/http/",
+  "says": "is used by internal/ui/ (163 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 47,
+    "path": "internal/http/server/routes.go",
+    "text": "uses `Serve` of internal/ui/ui.go"
+   }
+  ],
+  "action": "Hand these to internal/http/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 1,
+  "kind": "written-twice",
+  "subject": "client/, internal/",
+  "says": "declare 10 of the same concepts, each for itself; 4 have begun to differ",
+  "exhibits": [
+   {
+    "line": 27,
+    "path": "internal/model/entry.go",
+    "text": "`Entry`: has also `EnclosureList`"
+   },
+   {
+    "line": 24,
+    "path": "internal/model/feed.go",
+    "text": "`Feed`: has also `Duration`, `Entries`, `IconURL`, `NumberOfVisibleEntries` and 3 more"
+   },
+   {
+    "line": 13,
+    "path": "internal/model/user.go",
+    "text": "`User`: has also `MarkReadOnMediaPlayerCompletion`"
+   },
+   {
+    "line": 58,
+    "path": "internal/model/user.go",
+    "text": "`UserModificationRequest`: has also `MarkReadOnMediaPlayerCompletion`"
+   },
+   {
+    "line": 13,
+    "path": "internal/model/api_key.go",
+    "text": "`APIKey`: the same names"
+   },
+   {
+    "line": 9,
+    "path": "internal/model/category.go",
+    "text": "`Category`: the same names"
+   },
+   {
+    "line": 13,
+    "path": "internal/model/enclosure.go",
+    "text": "`Enclosure`: the same names"
+   },
+   {
+    "line": 155,
+    "path": "internal/model/feed.go",
+    "text": "`FeedCreationRequest`: the same names"
+   },
+   {
+    "line": 190,
+    "path": "internal/model/feed.go",
+    "text": "`FeedModificationRequest`: the same names"
+   },
+   {
+    "line": 49,
+    "path": "internal/model/user.go",
+    "text": "`UserCreationRequest`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ }
+]

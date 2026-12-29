@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+php-ddd-example	reversed	0	missed	src/Mooc/CoursesCounter/Domain | src/Mooc/CoursesCounter/Domain/CoursesCounter.php :: src/Mooc/CoursesCounter/Domain/CoursesCounter.php
+php-ddd-example	reversed	1	missed	src/Mooc/CoursesCounter/Domain | src/Mooc/CoursesCounter/Domain/CoursesCounter.php :: src/Mooc/CoursesCounter/Domain/CoursesCounter.php
+php-ddd-example	reversed	2	missed	src/Shared/Domain | src/Shared/Domain/Bus/Event/DomainEvent.php :: src/Shared/Domain/Bus/Event/DomainEvent.php
+php-ddd-example	reversed	3	missed	src/Mooc/Shared | src/Mooc/Shared/Domain/Courses/CourseId.php :: src/Mooc/Shared/Domain/Courses/CourseId.php
+php-ddd-example	reversed	4	missed	src/Mooc/CoursesCounter/Domain | src/Mooc/CoursesCounter/Domain/CoursesCounter.php :: src/Mooc/CoursesCounter/Domain/CoursesCounter.php
+php-ddd-example	reversed	5	found	src/Shared/Domain | src/Shared/Domain/Bus/Event/DomainEventSubscriber.php :: src/Shared/Domain/Bus/Event/DomainEventSubscriber.php
+php-ddd-example	tangle	0	no-site	
+php-ddd-example	tangle	1	no-site	
+php-ddd-example	tangle	2	no-site	
+php-ddd-example	tangle	3	no-site	
+php-ddd-example	tangle	4	no-site	
+php-ddd-example	tangle	5	no-site	
+php-ddd-example	leak	0	found	src/Analytics/DomainEvents/Domain/AnalyticsDomainEventName.php :: src/Analytics/DomainEvents/Domain/AnalyticsDomainEventName.php
+php-ddd-example	leak	1	found	src/Shared/Domain/Assert.php :: src/Shared/Domain/Assert.php
+php-ddd-example	leak	2	found	src/Shared/Domain/Criteria/FilterOperator.php :: src/Shared/Domain/Criteria/FilterOperator.php
+php-ddd-example	leak	3	found	src/Mooc/CoursesCounter/Domain/CoursesCounterNotExist.php :: src/Mooc/CoursesCounter/Domain/CoursesCounterNotExist.php
+php-ddd-example	leak	4	found	src/Mooc/Steps/Domain/Step.php :: src/Mooc/Steps/Domain/Step.php
+php-ddd-example	leak	5	found	src/Backoffice/Auth/Domain/AuthPassword.php :: src/Backoffice/Auth/Domain/AuthPassword.php
+php-ddd-example	copied-type	0	found	InMemorySymfonyCommandBus :: apps/mooc/backend/src/Command/DomainEvents/MySql/InMemorySymfonyCommandBus.php
+php-ddd-example	copied-type	1	found	InMemorySymfonyEventBus :: src/Mooc/Shared/Infrastructure/Doctrine/InMemorySymfonyEventBus.php
+php-ddd-example	copied-type	2	found	InMemorySymfonyCommandBus :: src/Mooc/CoursesCounter/Infrastructure/Persistence/Doctrine/InMemorySymfonyCommandBus.php
+php-ddd-example	copied-type	3	found	CourseCreatedDomainEvent :: src/Shared/Infrastructure/CourseCreatedDomainEvent.php
+php-ddd-example	copied-type	4	found	ElasticsearchCriteriaConverter :: src/Mooc/Videos/Application/Trim/ElasticsearchCriteriaConverter.php
+php-ddd-example	copied-type	5	found	CoursesCounter :: src/Shared/Domain/Bus/Query/CoursesCounter.php
+php-ddd-example	copied-directory	0	found	src/Shared/Infrastructure/Symfony_v2 :: src/Shared/Infrastructure/Symfony_v2/AddJsonBodyToRequestListener.php, src/Shared/Infrastructure/Symfony_v2/ApiController.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionListener.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionsHttpStatusCodeMapping.php, src/Shared/Infrastructure/Symfony_v2/BasicHttpAuthMiddleware.php, src/Shared/Infrastructure/S
+php-ddd-example	copied-directory	1	found	src/Shared/Infrastructure/Symfony_v2 :: src/Shared/Infrastructure/Symfony_v2/AddJsonBodyToRequestListener.php, src/Shared/Infrastructure/Symfony_v2/ApiController.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionListener.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionsHttpStatusCodeMapping.php, src/Shared/Infrastructure/Symfony_v2/BasicHttpAuthMiddleware.php, src/Shared/Infrastructure/S
+php-ddd-example	copied-directory	2	found	src/Shared/Infrastructure/Symfony_v2 :: src/Shared/Infrastructure/Symfony_v2/AddJsonBodyToRequestListener.php, src/Shared/Infrastructure/Symfony_v2/ApiController.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionListener.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionsHttpStatusCodeMapping.php, src/Shared/Infrastructure/Symfony_v2/BasicHttpAuthMiddleware.php, src/Shared/Infrastructure/S
+php-ddd-example	copied-directory	3	found	src/Shared/Infrastructure/Symfony_v2 :: src/Shared/Infrastructure/Symfony_v2/AddJsonBodyToRequestListener.php, src/Shared/Infrastructure/Symfony_v2/ApiController.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionListener.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionsHttpStatusCodeMapping.php, src/Shared/Infrastructure/Symfony_v2/BasicHttpAuthMiddleware.php, src/Shared/Infrastructure/S
+php-ddd-example	copied-directory	4	found	src/Shared/Infrastructure/Symfony_v2 :: src/Shared/Infrastructure/Symfony_v2/AddJsonBodyToRequestListener.php, src/Shared/Infrastructure/Symfony_v2/ApiController.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionListener.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionsHttpStatusCodeMapping.php, src/Shared/Infrastructure/Symfony_v2/BasicHttpAuthMiddleware.php, src/Shared/Infrastructure/S
+php-ddd-example	copied-directory	5	found	src/Shared/Infrastructure/Symfony_v2 :: src/Shared/Infrastructure/Symfony_v2/AddJsonBodyToRequestListener.php, src/Shared/Infrastructure/Symfony_v2/ApiController.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionListener.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionsHttpStatusCodeMapping.php, src/Shared/Infrastructure/Symfony_v2/BasicHttpAuthMiddleware.php, src/Shared/Infrastructure/S
+php-ddd-example	harmless	0	same	

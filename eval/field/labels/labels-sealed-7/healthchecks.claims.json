@@ -1,0 +1,69 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "hc/accounts/ and hc/api/",
+  "says": "use each other: 8 links from hc/accounts/ to hc/api/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "hc/api/decorators.py",
+    "text": "uses `Project` of hc/accounts/models.py, as do 3 other files of hc/api/"
+   }
+  ],
+  "action": "hc/api/ takes only `NO_NAG`, `Profile`, `Project` from hc/accounts/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 1,
+  "kind": "against-the-grain",
+  "subject": "hc/api/",
+  "says": "is used by hc/integrations/ (83 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "hc/api/management/commands/submitchallenge.py",
+    "text": "uses `Signal` of hc/integrations/signal/transport.py"
+   }
+  ],
+  "action": "Hand these to hc/api/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "hc/front/",
+  "says": "is used by hc/integrations/ (60 links), but reaches back into it in at least 11 places",
+  "exhibits": [
+   {
+    "line": 1397,
+    "path": "hc/front/views.py",
+    "text": "uses `apprise_form` of hc/integrations/apprise/views.py"
+   },
+   {
+    "line": 1361,
+    "path": "hc/front/views.py",
+    "text": "uses `email_form` of hc/integrations/email/views.py"
+   },
+   {
+    "line": 1389,
+    "path": "hc/front/views.py",
+    "text": "uses `gotify_form` of hc/integrations/gotify/views.py"
+   },
+   {
+    "line": 1385,
+    "path": "hc/front/views.py",
+    "text": "uses `group_form` of hc/integrations/group/views.py"
+   },
+   {
+    "line": 1381,
+    "path": "hc/front/views.py",
+    "text": "uses `ntfy_form` of hc/integrations/ntfy/views.py"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "6 more"
+   }
+  ],
+  "action": "Hand these to hc/front/ from outside, or move what it takes below both."
+ }
+]

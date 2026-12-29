@@ -1,0 +1,52 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "Shared infrastructure wires module routers and holds forum queries in the GraphQL server (src/shared/infra/http/graphql/server.ts:2-6)."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "Domain entities and services import use-case error and response types (src/modules/forum/domain/post.ts:22)."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "Generic shared UI imports forum and users features (public/app/src/shared/components/header/components/Header.tsx:6)."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "Routes wire controllers and controllers use a small request type, ordinary adapter wiring (src/modules/users/infra/http/models/decodedRequest.ts:5)."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "Each use case deliberately declares its own error namespace, differing only in the lookup key (src/modules/forum/useCases/post/editPost/EditPostErrors.ts:7)."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "Trivial per-use-case error classes by design (src/modules/forum/useCases/comments/upvoteComment/UpvoteCommentErrors.ts:15)."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "Frontend and backend are separate builds each holding its copy of the wire DTO (public/app/src/modules/forum/dtos/postDTO.ts:5)."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "The frontend's CommentDTO has lost wasUpvotedByMe/wasDownvotedByMe that the backend declares (src/modules/forum/dtos/commentDTO.ts:4)."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "Per-use-case error classes keyed by different lookups, by design (src/modules/forum/useCases/members/getMemberByUserName/GetMemberByUserNameErrors.ts:6)."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "Four-field DTO copied across the separate frontend and backend builds (public/app/src/modules/users/dtos/userDTO.ts:2)."
+ }
+]

@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+chatwoot	reversed	0	found	app/fields | app/fields/account_status_field.rb :: app/fields/account_status_field.rb
+chatwoot	reversed	1	found	lib | lib/global_config.rb :: lib/global_config.rb
+chatwoot	reversed	2	found	lib | lib/global_config.rb :: lib/global_config.rb
+chatwoot	reversed	3	found	app/models | app/models/automation_rule.rb :: app/models/automation_rule.rb
+chatwoot	reversed	4	found	lib | lib/active_storage/migrator.rb :: lib/active_storage/migrator.rb
+chatwoot	reversed	5	missed	app/models | app/models/platform_banner.rb :: app/models/platform_banner.rb
+chatwoot	tangle	0	found	db | app :: app/builders/contact_inbox_with_contact_builder.rb, app/models/account_user.rb, app/models/agent_bot.rb, app/models/automation_rule.rb, app/models/canned_response.rb, app/models/custom_filter.rb
+chatwoot	tangle	1	found	app/listeners | app/models :: app/models/agent_bot.rb, app/models/assignment_policy.rb, app/models/automation_rule.rb, app/models/automation_rule_pending_execution.rb, app/models/contact_inbox.rb, app/models/installation_config.rb
+chatwoot	tangle	2	found	app/dashboards | app/fields :: app/fields/account_status_field.rb, app/fields/avatar_field.rb, app/fields/belongs_to_search_field.rb, app/fields/confirmed_at_field.rb, app/fields/count_field.rb, app/fields/secret_field.rb
+chatwoot	tangle	3	found	db | app :: app/builders/contact_inbox_with_contact_builder.rb, app/models/account_user.rb, app/models/agent_bot.rb, app/models/automation_rule.rb, app/models/canned_response.rb, app/models/custom_filter.rb
+chatwoot	tangle	4	found	db | app :: app/builders/contact_inbox_with_contact_builder.rb, app/models/account_user.rb, app/models/agent_bot.rb, app/models/automation_rule.rb, app/models/canned_response.rb, app/models/custom_filter.rb
+chatwoot	tangle	5	found	db | app :: app/builders/contact_inbox_with_contact_builder.rb, app/models/account_user.rb, app/models/agent_bot.rb, app/models/automation_rule.rb, app/models/canned_response.rb, app/models/custom_filter.rb
+chatwoot	leak	0	missed	app/controllers/public/api/v1/portals/articles_controller.rb :: app/controllers/public/api/v1/portals/articles_controller.rb
+chatwoot	leak	1	found	enterprise/app/services/captain/conversation/response_scheduler_service.rb :: enterprise/app/services/captain/conversation/response_scheduler_service.rb
+chatwoot	leak	2	found	app/services/message_templates/template/out_of_office.rb :: app/services/message_templates/template/out_of_office.rb
+chatwoot	leak	3	found	app/services/data_imports/freshdesk/source.rb :: app/services/data_imports/freshdesk/source.rb
+chatwoot	leak	4	found	app/mailers/administrator_notifications/account_compliance_mailer.rb :: app/mailers/administrator_notifications/account_compliance_mailer.rb
+chatwoot	leak	5	found	app/mailboxes/reply_mailbox.rb :: app/mailboxes/reply_mailbox.rb
+chatwoot	copied-type	0	no-site	
+chatwoot	copied-type	1	no-site	
+chatwoot	copied-type	2	no-site	
+chatwoot	copied-type	3	no-site	
+chatwoot	copied-type	4	no-site	
+chatwoot	copied-type	5	no-site	
+chatwoot	copied-directory	0	found	enterprise/app/controllers/api/v1/accounts_v2 :: enterprise/app/controllers/api/v1/accounts_v2/agent_capacity_policies_controller.rb, enterprise/app/controllers/api/v1/accounts_v2/applied_slas_controller.rb, enterprise/app/controllers/api/v1/accounts_v2/audit_logs_controller.rb, enterprise/app/controllers/api/v1/accounts_v2/billing_trials_controller.rb, enterprise/app/controllers/api/v1/accounts_v
+chatwoot	copied-directory	1	found	enterprise/lib/captain/tools_v2 :: enterprise/lib/captain/tools_v2/add_contact_note_tool.rb, enterprise/lib/captain/tools_v2/add_label_to_conversation_tool.rb, enterprise/lib/captain/tools_v2/add_private_note_tool.rb, enterprise/lib/captain/tools_v2/base_public_tool.rb, enterprise/lib/captain/tools_v2/copilot_http_tool.rb, enterprise/lib/captain/tools_v2/copilot_mcp_tool.rb, enterprise/lib/captain
+chatwoot	copied-directory	2	found	enterprise/app/services/captain/llm_v2 :: enterprise/app/services/captain/llm_v2/article_translation_service.rb, enterprise/app/services/captain/llm_v2/article_writer_schema.rb, enterprise/app/services/captain/llm_v2/article_writer_service.rb, enterprise/app/services/captain/llm_v2/contact_attributes_service.rb, enterprise/app/services/captain/llm_v2/contact_notes_service.rb, enterprise/app/servic
+chatwoot	copied-directory	3	found	app/services/data_imports/freshdesk_v2 :: app/services/data_imports/freshdesk_v2/client.rb, app/services/data_imports/freshdesk_v2/credentials_validator.rb, app/services/data_imports/freshdesk_v2/importer.rb, app/services/data_imports/freshdesk_v2/message_batch_builder.rb, app/services/data_imports/freshdesk_v2/metadata.rb, app/services/data_imports/freshdesk_v2/normalizer.rb, app/services/data_im
+chatwoot	copied-directory	4	found	enterprise/app/services/enterprise/billing_v2 :: enterprise/app/services/enterprise/billing_v2/billing_help.rb, enterprise/app/services/enterprise/billing_v2/cancel_cloud_subscriptions_service.rb, enterprise/app/services/enterprise/billing_v2/create_session_service.rb, enterprise/app/services/enterprise/billing_v2/create_stripe_customer_service.rb, enterprise/app/services/enterprise/billing_v2/cur
+chatwoot	copied-directory	5	found	enterprise/app/services/captain_v2 :: enterprise/app/services/captain_v2/assistant_overview_summary_schema.rb, enterprise/app/services/captain_v2/assistant_overview_summary_service.rb, enterprise/app/services/captain_v2/audience_matcher.rb, enterprise/app/services/captain_v2/conversation_events.rb, enterprise/app/services/captain_v2/conversation_outcome_tracker.rb, enterprise/app/services/captain_
+chatwoot	harmless	0	same	

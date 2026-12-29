@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": true,
+  "why": "Vote counting rules such as excluding the comment author are written inside raw SQL (lines 117-127)."
+ },
+ {
+  "id": 1,
+  "level": 1,
+  "mixes": false,
+  "why": "An Express route table (lines 13-41) that wires post endpoints and auth middleware to controllers."
+ },
+ {
+  "id": 2,
+  "level": 2,
+  "mixes": false,
+  "why": "Points (line 14) is a React widget showing post points with upvote and downvote and a logged-out hover."
+ },
+ {
+  "id": 3,
+  "level": 4,
+  "mixes": false,
+  "why": "execute (lines 29-64) recomputes a post's comment count and score through repository calls."
+ },
+ {
+  "id": 4,
+  "level": 2,
+  "mixes": true,
+  "why": "PostMap (lines 14-45) builds domain value objects from database column names and writes them back, including text/link type rules."
+ },
+ {
+  "id": 5,
+  "level": 3,
+  "mixes": false,
+  "why": "execute (line 23) validates a user name, looks the user up and returns a not-found error, with no machine detail beyond the repository call."
+ },
+ {
+  "id": 6,
+  "level": 2,
+  "mixes": true,
+  "why": "The repository mixes Sequelize queries and raw SQL with post saving of comments and votes and rollback (lines 140-170)."
+ },
+ {
+  "id": 7,
+  "level": 0,
+  "mixes": false,
+  "why": "A generic React route guard that redirects unauthenticated visitors (line 16)."
+ },
+ {
+  "id": 8,
+  "level": 1,
+  "mixes": false,
+  "why": "A Redux reducer (line 8) tracking fetch, login, logout and user creation status flags."
+ },
+ {
+  "id": 9,
+  "level": 2,
+  "mixes": true,
+  "why": "executeImpl (lines 17-46) maps post upvote errors to HTTP responses."
+ },
+ {
+  "id": 10,
+  "level": 3,
+  "mixes": false,
+  "why": "IForumOperations (lines 18-32) is a list of forum actions in the product's own words, plus re-exports."
+ },
+ {
+  "id": 11,
+  "level": 2,
+  "mixes": false,
+  "why": "withVoting (line 10) is React higher-order-component plumbing that forwards post and comment votes."
+ },
+ {
+  "id": 12,
+  "level": 2,
+  "mixes": false,
+  "why": "IndexPage (lines 51-90) chooses popular or new posts and renders them with voting in a React class."
+ },
+ {
+  "id": 13,
+  "level": 1,
+  "mixes": false,
+  "why": "LoginPage (line 25) is form state, field checks and toasts for a generic login."
+ },
+ {
+  "id": 14,
+  "level": 0,
+  "mixes": false,
+  "why": "WatchedList (line 2) is a generic collection that tracks added and removed items."
+ },
+ {
+  "id": 15,
+  "level": 2,
+  "mixes": true,
+  "why": "executeImpl (lines 17-50) sanitizes the request into a reply DTO and maps reply errors to HTTP responses."
+ },
+ {
+  "id": 16,
+  "level": 4,
+  "mixes": false,
+  "why": "The Post aggregate holds sealing, scoring, voting and commenting rules (lines 102-181)."
+ },
+ {
+  "id": 17,
+  "level": 4,
+  "mixes": false,
+  "why": "execute (lines 27-48) resolves the member and fetches comment details for a post slug."
+ },
+ {
+  "id": 18,
+  "level": 0,
+  "mixes": false,
+  "why": "Redis token storage and JWT signing and verification (lines 28-210)."
+ },
+ {
+  "id": 19,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic date formatting and arithmetic helpers (line 9)."
+ }
+]

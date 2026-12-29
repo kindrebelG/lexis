@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+whitehall	reversed	0	missed	app/models | app/models/image_data.rb :: app/models/image_data.rb
+whitehall	reversed	1	found	app/validators | app/validators/no_footnotes_in_govspeak_validator.rb :: app/validators/no_footnotes_in_govspeak_validator.rb
+whitehall	reversed	2	found	app | app/models/worldwide_organisation_page.rb :: app/models/worldwide_organisation_page.rb
+whitehall	reversed	3	found	app | app/models/feature_list.rb :: app/models/feature_list.rb
+whitehall	reversed	4	missed	app/models | app/models/image_data.rb :: app/models/image_data.rb
+whitehall	reversed	5	missed	app/models | app/models/editorial_remark.rb :: app/models/editorial_remark.rb
+whitehall	tangle	0	found	app/services | app/models :: app/models/attachment_data.rb, app/models/call_for_evidence.rb, app/models/call_for_evidence_response_form_data.rb, app/models/configurable_document_type.rb, app/models/consultation_response_form_data.rb, app/models/editorial_remark.rb
+whitehall	tangle	1	found	app/services | app/models :: app/models/attachment_data.rb, app/models/call_for_evidence.rb, app/models/call_for_evidence_response_form_data.rb, app/models/configurable_document_type.rb, app/models/consultation_response_form_data.rb, app/models/editorial_remark.rb
+whitehall	tangle	2	found	app/services | app/models :: app/models/attachment_data.rb, app/models/call_for_evidence.rb, app/models/call_for_evidence_response_form_data.rb, app/models/configurable_document_type.rb, app/models/consultation_response_form_data.rb, app/models/editorial_remark.rb
+whitehall	tangle	3	found	app/services | app/models :: app/models/attachment_data.rb, app/models/call_for_evidence.rb, app/models/call_for_evidence_response_form_data.rb, app/models/configurable_document_type.rb, app/models/consultation_response_form_data.rb, app/models/editorial_remark.rb
+whitehall	tangle	4	found	app/services | app/models :: app/models/attachment_data.rb, app/models/call_for_evidence.rb, app/models/call_for_evidence_response_form_data.rb, app/models/configurable_document_type.rb, app/models/consultation_response_form_data.rb, app/models/editorial_remark.rb
+whitehall	tangle	5	found	app/services | app/models :: app/models/attachment_data.rb, app/models/call_for_evidence.rb, app/models/call_for_evidence_response_form_data.rb, app/models/configurable_document_type.rb, app/models/consultation_response_form_data.rb, app/models/editorial_remark.rb
+whitehall	leak	0	missed	app/uploaders/image_uploader.rb :: app/uploaders/image_uploader.rb
+whitehall	leak	1	found	app/components/admin/editions/audit_trail_entry_component.rb :: app/components/admin/editions/audit_trail_entry_component.rb
+whitehall	leak	2	found	app/models/concerns/standard_edition/tab_form.rb :: app/models/concerns/standard_edition/tab_form.rb
+whitehall	leak	3	found	lib/whitehall/authority/rules/fatality_notice_rules.rb :: lib/whitehall/authority/rules/fatality_notice_rules.rb
+whitehall	leak	4	found	app/presenters/publishing_api/payload_builder/analytics_identifier.rb :: app/presenters/publishing_api/payload_builder/analytics_identifier.rb
+whitehall	leak	5	found	app/services/service_listeners/edition_dependencies_populator.rb :: app/services/service_listeners/edition_dependencies_populator.rb
+whitehall	copied-type	0	no-site	
+whitehall	copied-type	1	no-site	
+whitehall	copied-type	2	no-site	
+whitehall	copied-type	3	no-site	
+whitehall	copied-type	4	no-site	
+whitehall	copied-type	5	no-site	
+whitehall	copied-directory	0	found	app/components/admin/editions_v2 :: app/components/admin/editions_v2/audit_trail_entry_component.rb, app/components/admin/editions_v2/document_history_tab_component.rb, app/components/admin/editions_v2/document_type_change_summary.rb, app/components/admin/editions_v2/editorial_remark_component.rb, app/components/admin/editions_v2/first_published_at_component.rb, app/components/admin/editions_v2/hi
+whitehall	copied-directory	1	found	lib_v2 :: lib_v2/active_record_like_interface.rb, lib_v2/address_formatter.rb, lib_v2/analytics_identifier_populator.rb, lib_v2/asset_manager_access_limitation.rb, lib_v2/dependable.rb, lib_v2/has_content_id.rb, lib_v2/locale.rb, lib_v2/localised_model.rb, lib_v2/mail_recipient_interceptor.rb, lib_v2/political_content_identifier.rb, lib_v2/present_page_to_publishing_api.rb, lib_v2/publishes_to_pub
+whitehall	copied-directory	2	found	app/sidekiq_v2 :: app/sidekiq_v2/asset_manager_attachment_metadata_job.rb, app/sidekiq_v2/asset_manager_attachment_redirect_url_update_job.rb, app/sidekiq_v2/asset_manager_create_asset_job.rb, app/sidekiq_v2/asset_manager_delete_asset_job.rb, app/sidekiq_v2/asset_manager_update_asset_job.rb, app/sidekiq_v2/author_notifier_job.rb, app/sidekiq_v2/delete_attachment_asset_job.rb, app/sidekiq_v2/docume
+whitehall	copied-directory	3	found	app/presenters/publishing_api/payload_builder_v2 :: app/presenters/publishing_api/payload_builder_v2/access_limitation.rb, app/presenters/publishing_api/payload_builder_v2/analytics_identifier.rb, app/presenters/publishing_api/payload_builder_v2/attachments.rb, app/presenters/publishing_api/payload_builder_v2/block_content.rb, app/presenters/publishing_api/payload_builder_v2/change_history.rb, app
+whitehall	copied-directory	4	found	app/services_v2 :: app/services_v2/author_notifier_service.rb, app/services_v2/bulk_republisher.rb, app/services_v2/draft_edition_updater.rb, app/services_v2/draft_translation_updater.rb, app/services_v2/edition_auth_bypass_asset_propagator.rb, app/services_v2/edition_auth_bypass_revoker.rb, app/services_v2/edition_auth_bypass_updater.rb, app/services_v2/edition_deleter.rb, app/services_v2/edition
+whitehall	copied-directory	5	found	app/presenters/publishing_api/payload_builder_v2 :: app/presenters/publishing_api/payload_builder_v2/access_limitation.rb, app/presenters/publishing_api/payload_builder_v2/analytics_identifier.rb, app/presenters/publishing_api/payload_builder_v2/attachments.rb, app/presenters/publishing_api/payload_builder_v2/block_content.rb, app/presenters/publishing_api/payload_builder_v2/change_history.rb, app
+whitehall	harmless	0	same	

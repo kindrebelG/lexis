@@ -1,0 +1,37 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "media/mod.rs:21-23 imports sync client, auth and change tracker, while sync/media/syncer.rs:11 and others import crate::media."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "Shape classes import colour and text constants from the tools layer (shapes/base.ts:6) while tools/api.ts:7 imports the shapes."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "The state machine's context takes PreviewDelays from the answering module that drives it (scheduler/states/mod.rs:31, answering/mod.rs:211)."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "The central error module depends on sync types (error/network.rs:9-10), including a From<HttpError> conversion at network.rs:212."
+ },
+ {
+  "id": 4,
+  "label": "false",
+  "note": "The direction is inverted: pylib/rsbridge/lib.rs:4-7 is the consumer of the anki crate, and rslib has no code dependency on pylib (only generated-output and test-fixture paths, rslib/proto/python.rs:19)."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "Automatic backup is a colpkg export by design, a single call into the exporter (collection/backup.rs:20,97)."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "The scheduler is Anki's core domain and what others take are small values and helpers such as the plain SchedTimingToday struct (scheduler/timing.rs:13), so injecting them would not improve much."
+ }
+]

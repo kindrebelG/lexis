@@ -1,0 +1,302 @@
+{
+ "repo": "v2 (miniflux)",
+ "summary": "Miniflux is a single-binary, self-hosted feed reader on PostgreSQL: it polls RSS/Atom/RDF/JSON feeds, scrapes, rewrites, filters and sanitizes entries, serves a server-rendered web UI, a REST API and Fever and Google Reader compatible APIs, and pushes entries to many third-party services. cli and http/server wire the process; ui, api, fever and googlereader are inbound adapters; reader/ (with worker) is the ingestion pipeline; storage and database hold SQL; model holds the shared structs. Dependencies mostly run downward and the leaf packages (parsers, urllib, integration clients) are clean. There is no application-service layer: handlers call the concrete *storage.Storage and orchestrate reader and integration code themselves. The main upward leak is model importing config and mediaproxy.",
+ "layers": [
+  [
+   "internal/cli",
+   "internal/http/server"
+  ],
+  [
+   "internal/ui",
+   "internal/api",
+   "internal/fever",
+   "internal/googlereader",
+   "internal/worker"
+  ],
+  [
+   "internal/reader/handler",
+   "internal/reader/processor",
+   "internal/integration"
+  ],
+  [
+   "internal/validator",
+   "internal/storage"
+  ],
+  [
+   "internal/model"
+  ],
+  [
+   "internal/config",
+   "internal/urllib",
+   "internal/crypto"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "feed ingestion",
+   "paths": [
+    "internal/reader/",
+    "internal/proxyrotator/",
+    "internal/worker/"
+   ],
+   "about": "Fetching, parsing, filtering, scraping, rewriting and sanitizing feeds and entries; scheduled refresh; OPML",
+   "basis": "directory"
+  },
+  {
+   "name": "web ui",
+   "paths": [
+    "internal/ui/",
+    "internal/template/"
+   ],
+   "about": "Server-rendered web interface, sessions, forms, static assets",
+   "basis": "directory"
+  },
+  {
+   "name": "rest api",
+   "paths": [
+    "internal/api/",
+    "client/"
+   ],
+   "about": "Public JSON API and its Go client",
+   "basis": "documented"
+  },
+  {
+   "name": "fever api",
+   "paths": [
+    "internal/fever/"
+   ],
+   "about": "Fever-compatible API",
+   "basis": "documented"
+  },
+  {
+   "name": "google reader api",
+   "paths": [
+    "internal/googlereader/"
+   ],
+   "about": "Google Reader compatible API",
+   "basis": "documented"
+  },
+  {
+   "name": "integrations",
+   "paths": [
+    "internal/integration/"
+   ],
+   "about": "Saving and pushing entries to third-party services",
+   "basis": "directory"
+  },
+  {
+   "name": "media proxy",
+   "paths": [
+    "internal/mediaproxy/"
+   ],
+   "about": "Rewriting media URLs to signed proxy URLs",
+   "basis": "directory"
+  },
+  {
+   "name": "external login",
+   "paths": [
+    "internal/oauth2/"
+   ],
+   "about": "OAuth2 and OpenID Connect providers",
+   "basis": "directory"
+  }
+ ],
+ "shared": [
+  "internal/model/",
+  "internal/storage/",
+  "internal/database/",
+  "internal/validator/",
+  "internal/config/",
+  "internal/crypto/",
+  "internal/http/",
+  "internal/urllib/",
+  "internal/locale/",
+  "internal/timezone/",
+  "internal/metric/",
+  "internal/cli/",
+  "internal/systemd/",
+  "internal/version/",
+  "main.go"
+ ],
+ "findings": [
+  {
+   "kind": "scattered",
+   "where": [
+    "internal/integration/integration.go",
+    "internal/storage/integration.go",
+    "internal/model/integration.go",
+    "internal/ui/form/integration.go",
+    "internal/ui/integration_show.go",
+    "internal/ui/integration_update.go"
+   ],
+   "says": "There is no integration abstraction: each service is a flat group of fields and a hand-written if-block, repeated across model, SQL, form, UI and dispatcher, with a separate hand-kept list of which ones count as 'save'. A per-integration registry would be my top refactor.",
+   "evidence": [
+    "internal/integration/integration.go:43 SendEntry starts a chain of 'if XEnabled' blocks",
+    "internal/integration/integration.go:510 PushEntries second chain",
+    "internal/storage/integration.go:115 Integration() one query for every service",
+    "internal/storage/integration.go:389 UpdateIntegration",
+    "internal/storage/integration.go:660 HasSaveEntry re-lists the *_enabled columns",
+    "internal/ui/form/integration.go:144 Merge copies field by field"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "internal/model/feed.go",
+    "internal/model/enclosure.go",
+    "internal/mediaproxy/url.go",
+    "internal/mediaproxy/rewriter.go"
+   ],
+   "says": "The model package reads global configuration to schedule feeds and calls the media proxy to rewrite enclosure URLs, so the core structs depend on config, HMAC URL signing and (via mediaproxy) the HTML sanitizer package.",
+   "evidence": [
+    "internal/model/feed.go:127 config.Opts in ScheduleNextCheck",
+    "internal/model/enclosure.go:9 imports mediaproxy",
+    "internal/model/enclosure.go:55 mediaproxy.ProxifyAbsoluteURL",
+    "internal/mediaproxy/url.go:27 HMAC with config.Opts.MediaProxyPrivateKey",
+    "internal/mediaproxy/rewriter.go:12 imports reader/sanitizer"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "internal/reader/handler/handler.go"
+   ],
+   "says": "CreateFeed and CreateFeedFromSubscriptionDiscovery repeat the checks, the long request-to-Feed field copy, processing, storing and icon fetch; the copies have already drifted (discovery path omits HideGlobally and NoMediaPlayer).",
+   "evidence": [
+    "internal/reader/handler/handler.go:65 field copy in discovery path (to :89)",
+    "internal/reader/handler/handler.go:159 same copy in CreateFeed (to :185)",
+    "internal/reader/handler/handler.go:178 HideGlobally set here only",
+    "internal/reader/handler/handler.go:179 NoMediaPlayer set here only",
+    "internal/ui/subscription_submit.go:92 caller of one path, :125 of the other with near-identical literal"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "internal/reader/handler/handler.go",
+    "internal/reader/processor/processor.go",
+    "internal/ui/subscription_submit.go",
+    "internal/api/subscription_handlers.go",
+    "internal/googlereader/handler.go"
+   ],
+   "says": "How to build an outbound request from feed settings plus global config (user agent, timeout, proxies, TLS, HTTP/2) is spelled out again at each call site, and the sets differ; one constructor from a feed/options value would remove the drift risk.",
+   "evidence": [
+    "internal/reader/handler/handler.go:124 builder chain",
+    "internal/reader/handler/handler.go:233 again",
+    "internal/reader/processor/processor.go:54 again",
+    "internal/reader/processor/processor.go:185 again",
+    "internal/ui/subscription_submit.go:60 again",
+    "internal/api/subscription_handlers.go:38 again",
+    "internal/googlereader/handler.go:348 shorter variant"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "internal/api/entry_handlers.go",
+    "internal/ui/entry_save.go",
+    "internal/fever/handler.go",
+    "internal/googlereader/handler.go"
+   ],
+   "says": "Entry use cases such as save/star-then-send-to-integrations are orchestrated separately in four protocol layers, with differing preconditions; a small application service would give them one home.",
+   "evidence": [
+    "internal/api/entry_handlers.go:229 checks HasSaveEntry first, :253 go SendEntry",
+    "internal/ui/entry_save.go:36 go SendEntry without that check",
+    "internal/fever/handler.go:454 SetEntriesStarredState then :466 SendEntry",
+    "internal/googlereader/handler.go:300 star then :317 SendEntry"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "internal/api/entry_handlers.go",
+    "internal/reader/processor/processor.go"
+   ],
+   "says": "Content rules (sanitize, reading time, hashing, default status) for updated and imported entries are written inside REST handlers, parallel to the processor pipeline that applies them during refresh.",
+   "evidence": [
+    "internal/api/entry_handlers.go:343 sanitize in updateEntryHandler",
+    "internal/api/entry_handlers.go:349 reading time there",
+    "internal/api/entry_handlers.go:421 hash computed in importFeedEntryHandler",
+    "internal/api/entry_handlers.go:434 sanitize again",
+    "internal/reader/processor/processor.go:166 pipeline sanitize step"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "mixed-abstraction",
+   "where": [
+    "internal/reader/processor/",
+    "internal/reader/handler/handler.go",
+    "internal/reader/opml/handler.go"
+   ],
+   "says": "reader/ holds both pure format libraries (atom, rss, sanitizer, readability) and application orchestration that uses storage, global config, metrics and integrations; processor.go also interleaves pipeline policy with per-site watch-time fetching. Moving handler/processor up a level would make the boundary real.",
+   "evidence": [
+    "internal/reader/handler/handler.go:205 RefreshFeed takes *storage.Storage",
+    "internal/reader/handler/handler.go:348 launches integration.PushEntries",
+    "internal/reader/processor/processor.go:96 store.IsNewEntry inside the content pipeline",
+    "internal/reader/processor/processor.go:127 metrics in the loop",
+    "internal/reader/processor/reading_time.go:62 table of YouTube/Nebula/Odysee/Bilibili fetchers",
+    "internal/reader/opml/handler.go:108 store.CreateFeed from the opml package"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "internal/googlereader/handler.go"
+   ],
+   "says": "One 1300-line file holds login/token auth, tag editing, subscription management (including category and feed use cases) and the stream endpoints.",
+   "evidence": [
+    "internal/googlereader/handler.go:75 clientLoginHandler",
+    "internal/googlereader/handler.go:190 editTagHandler",
+    "internal/googlereader/handler.go:427 subscribe()",
+    "internal/googlereader/handler.go:903 subscriptionListHandler",
+    "internal/googlereader/handler.go:975 streamItemIDsHandler"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "internal/storage/",
+   "why": "One large Storage type with SQL and some persistence rules (tombstones, per-entry transactions, password comparison) is a deliberate concrete data layer; files are already split by entity and there is only PostgreSQL."
+  },
+  {
+   "where": "internal/config/",
+   "why": "Global config.Opts is used widely, but the package depends on almost nothing (version), so it is not a hub; only the use inside model is a problem."
+  },
+  {
+   "where": "internal/integration/*/",
+   "why": "The many small client packages look alike but each speaks a different third-party protocol and shares only the HTTP client; merging them would gain little."
+  },
+  {
+   "where": "internal/reader/atom, rss, rdf, json",
+   "why": "Parallel parser/adapter pairs with similar mapping code follow different specifications and are cleanly separated behind reader/parser."
+  },
+  {
+   "where": "internal/validator/ -> internal/storage/",
+   "why": "Validators query storage for uniqueness and existence checks; keeping those next to the other input rules is reasonable and storage does not import validator."
+  },
+  {
+   "where": "internal/fever/ and internal/googlereader/ and internal/api/",
+   "why": "Similar endpoints are three different wire protocols over the same storage; separate packages are right (only the shared actions could be unified)."
+  },
+  {
+   "where": "client/model.go",
+   "why": "Duplicates of model structs are the public Go client's own contract, decoupled from internal types on purpose."
+  }
+ ]
+}

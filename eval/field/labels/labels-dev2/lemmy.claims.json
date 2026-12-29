@@ -1,0 +1,181 @@
+[
+ {
+  "id": 0,
+  "kind": "against-the-grain",
+  "subject": "crates/api/",
+  "says": "is used by crates/apub/ (72 links), but reaches back into it in 6 places",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "crates/api/api/src/federation/fetcher.rs",
+    "text": "uses `ApubCommunity` of crates/apub/objects/src/objects/community.rs"
+   },
+   {
+    "line": 10,
+    "path": "crates/api/api/src/federation/fetcher.rs",
+    "text": "uses `ApubMultiCommunity` of crates/apub/objects/src/objects/multi_community.rs"
+   },
+   {
+    "line": 1,
+    "path": "crates/api/api/src/federation/mod.rs",
+    "text": "uses `ApubPerson` of crates/apub/objects/src/objects/person.rs"
+   },
+   {
+    "line": 9,
+    "path": "crates/api/api/src/federation/resolve_object.rs",
+    "text": "uses `SearchableObjects`, `UserOrCommunity` of crates/apub/objects/src/objects/mod.rs"
+   },
+   {
+    "line": 10,
+    "path": "crates/api/api/src/federation/resolve_object.rs",
+    "text": "uses `check_is_mod_or_admin` of crates/apub/objects/src/utils/mod.rs"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "1 more"
+   }
+  ],
+  "action": "Hand these to crates/api/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "crates/apub/objects/src/objects/ and crates/apub/objects/src/utils/",
+  "says": "use each other: 28 links from crates/apub/objects/src/objects/ to crates/apub/objects/src/utils/, 11 back",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "crates/apub/objects/src/utils/functions.rs",
+    "text": "uses `ApubPerson` of crates/apub/objects/src/objects/person.rs, as do 3 other files of crates/apub/objects/src/utils/"
+   },
+   {
+    "line": 3,
+    "path": "crates/apub/objects/src/utils/functions.rs",
+    "text": "uses `ApubCommunity` of crates/apub/objects/src/objects/community.rs, as do 2 other files of crates/apub/objects/src/utils/"
+   },
+   {
+    "line": 3,
+    "path": "crates/apub/objects/src/utils/functions.rs",
+    "text": "uses `ApubSite` of crates/apub/objects/src/objects/instance.rs, as does 1 other file of crates/apub/objects/src/utils/"
+   }
+  ],
+  "action": "crates/apub/objects/src/utils/ takes only `ApubCommunity`, `ApubPerson`, `ApubSite`, `SearchableObjects`, `UserOrCommunity` from crates/apub/objects/src/objects/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "crates/apub/objects/src/objects/ and crates/apub/objects/src/protocol/",
+  "says": "use each other: 18 links from crates/apub/objects/src/protocol/ to crates/apub/objects/src/objects/, 6 back",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "crates/apub/objects/src/objects/community.rs",
+    "text": "uses `Group` of crates/apub/objects/src/protocol/group.rs"
+   },
+   {
+    "line": 2,
+    "path": "crates/apub/objects/src/objects/multi_community_collection.rs",
+    "text": "uses `FeedCollection` of crates/apub/objects/src/protocol/multi_community.rs"
+   },
+   {
+    "line": 3,
+    "path": "crates/apub/objects/src/objects/post.rs",
+    "text": "uses `Attachment`, `Page`, `PageType` of crates/apub/objects/src/protocol/page.rs"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 3,
+  "kind": "entangled",
+  "subject": "crates/apub/objects/src/protocol/ and crates/apub/objects/src/utils/",
+  "says": "use each other: 9 links from crates/apub/objects/src/protocol/ to crates/apub/objects/src/utils/, 4 back",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "crates/apub/objects/src/utils/functions.rs",
+    "text": "uses `Group` of crates/apub/objects/src/protocol/group.rs, as does 1 other file of crates/apub/objects/src/utils/"
+   },
+   {
+    "line": 4,
+    "path": "crates/apub/objects/src/utils/functions.rs",
+    "text": "uses `Attachment` of crates/apub/objects/src/protocol/page.rs"
+   },
+   {
+    "line": 3,
+    "path": "crates/apub/objects/src/utils/mentions.rs",
+    "text": "uses `Mention` of crates/apub/objects/src/protocol/tags.rs"
+   }
+  ],
+  "action": "Consider crates/apub/objects/src/utils/protocol.rs, crates/apub/objects/src/utils/test.rs for crates/apub/objects/src/protocol/: nothing in crates/apub/objects/src/protocol/ would use crates/apub/objects/src/utils/ any more. Tried on the links only."
+ },
+ {
+  "id": 4,
+  "kind": "grab-bag",
+  "subject": "crates/db_views/site/src/api.rs",
+  "says": "878 lines, used by 67 files: 46 functions and classes in 41 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 353,
+    "path": "crates/db_views/site/src/api.rs",
+    "text": "response: `GetSiteResponse`, `SiteResponse`, `CaptchaResponse`, `GetCaptchaResponse` and 9 more"
+   },
+   {
+    "line": 496,
+    "path": "crates/db_views/site/src/api.rs",
+    "text": "user: `MyUserInfo`, `SaveUserSettings`, `UserBlockInstancePersonsParams`, `UserBlockInstanceCommunitiesParams` and 2 more"
+   },
+   {
+    "line": 659,
+    "path": "crates/db_views/site/src/api.rs",
+    "text": "tagline: `CreateTagline`, `DeleteTagline`, `ListTaglines`, `TaglineResponse` and 1 more"
+   },
+   {
+    "line": 187,
+    "path": "crates/db_views/site/src/api.rs",
+    "text": "delete: `DeleteOAuthProvider`, `DeleteAccount`, `DeleteTagline`, `DeleteUserForm`"
+   },
+   {
+    "line": 416,
+    "path": "crates/db_views/site/src/api.rs",
+    "text": "email: `ChangeEmail`, `ResendVerificationEmail`, `VerifyEmail`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 5,
+  "kind": "grab-bag",
+  "subject": "crates/api/api_utils/src/utils.rs",
+  "says": "1322 lines, used by 160 files: 62 functions and classes in 30 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 197,
+    "path": "crates/api/api_utils/src/utils.rs",
+    "text": "user: `check_local_user_banned_or_deleted`, `check_local_user_deleted`, `check_community_user_action`, `delete_local_user_images` and 4 more"
+   },
+   {
+    "line": 513,
+    "path": "crates/api/api_utils/src/utils.rs",
+    "text": "url: `get_url_blocklist`, `generate_followers_url`, `generate_inbox_url`, `generate_outbox_url` and 3 more"
+   },
+   {
+    "line": 185,
+    "path": "crates/api/api_utils/src/utils.rs",
+    "text": "comment: `update_read_comments`, `check_comment_deleted_or_removed`, `create_modlog_entries_for_removed_or_restored_comments`, `create_modlog_entries_for_removed_or_restored_comments_in_co` and 2 more"
+   },
+   {
+    "line": 133,
+    "path": "crates/api/api_utils/src/utils.rs",
+    "text": "community: `check_community_mod_of_any_or_admin_action`, `check_community_user_action`, `check_community_deleted_removed`, `check_community_mod_action` and 2 more"
+   },
+   {
+    "line": 558,
+    "path": "crates/api/api_utils/src/utils.rs",
+    "text": "image: `purge_post_images`, `delete_local_user_images`, `proxy_image_link_internal`, `proxy_image_link` and 2 more"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ }
+]

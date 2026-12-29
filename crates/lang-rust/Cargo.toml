@@ -1,0 +1,14 @@
+[package]
+name = "lexis-lang-rust"
+version = "0.1.0"
+edition = "2024"
+description = "Rust for lexis."
+license = "MIT"
+
+[dependencies]
+lexis-tree = { path = "../tree" }
+lexis-sitter = { path = "../sitter" }
+tree-sitter-rust = "0.24"
+
+[dev-dependencies]
+lexis-model = { path = "../model" }

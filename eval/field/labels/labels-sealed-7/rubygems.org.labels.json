@@ -1,0 +1,12 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "lib/gem_cache_purger.rb:5, admin_auth.rb:36 and sqs_worker.rb:30 do use app/ classes, which is ordinary for Rails-autoloaded lib/."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "config/initializers/flipper.rb:16 looks up FeatureFlagActor, normal initializer wiring."
+ }
+]

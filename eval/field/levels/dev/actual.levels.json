@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": false,
+  "why": "Half styling of a list row and half budget automation concepts such as contribution and priority (line 172)."
+ },
+ {
+  "id": 1,
+  "level": 3,
+  "mixes": false,
+  "why": "A menu of budgeting actions such as copying last month or averaging (line 46)."
+ },
+ {
+  "id": 2,
+  "level": 2,
+  "mixes": false,
+  "why": "Category group selection logic alongside checkbox and layout rendering (line 179)."
+ },
+ {
+  "id": 3,
+  "level": 1,
+  "mixes": false,
+  "why": "A generic highlighted list, labelled as saved filters (line 31)."
+ },
+ {
+  "id": 4,
+  "level": 2,
+  "mixes": false,
+  "why": "Loads and prepares category automations and chooses a sized modal layout (line 85)."
+ },
+ {
+  "id": 5,
+  "level": 2,
+  "mixes": false,
+  "why": "Rule listing and deletion for schedules alongside mobile page, URL filter and search UI (line 80)."
+ },
+ {
+  "id": 6,
+  "level": 0,
+  "mixes": false,
+  "why": "SQLite WASM engine wrapper with statement execution and IO error handling (line 88)."
+ },
+ {
+  "id": 7,
+  "level": 3,
+  "mixes": false,
+  "why": "The form for transferring a budget amount between categories (line 38)."
+ },
+ {
+  "id": 8,
+  "level": 0,
+  "mixes": false,
+  "why": "Generated protobuf schema for sync messages (line 12)."
+ },
+ {
+  "id": 9,
+  "level": 0,
+  "mixes": false,
+  "why": "A generic hover tooltip component (line 16)."
+ },
+ {
+  "id": 10,
+  "level": 3,
+  "mixes": false,
+  "why": "Database row types for accounts, categories, transactions and schedules, with some storage detail (line 190)."
+ },
+ {
+  "id": 11,
+  "level": 3,
+  "mixes": true,
+  "why": "Turning a transaction into a schedule rule also builds and serializes a query and sends backend messages (line 139)."
+ },
+ {
+  "id": 12,
+  "level": 1,
+  "mixes": false,
+  "why": "A dashboard card with lazy viewport rendering and a context menu (line 62)."
+ },
+ {
+  "id": 13,
+  "level": 1,
+  "mixes": false,
+  "why": "A React reducer and context for expand or collapse state of splits (line 102)."
+ },
+ {
+  "id": 14,
+  "level": 1,
+  "mixes": false,
+  "why": "A swipeable list row for a tag, mostly layout and styling (line 33)."
+ },
+ {
+  "id": 15,
+  "level": 3,
+  "mixes": false,
+  "why": "The workflow for merging unused payees and creating a rename rule (line 59)."
+ },
+ {
+  "id": 16,
+  "level": 4,
+  "mixes": false,
+  "why": "Budget goal template types only (line 16)."
+ },
+ {
+  "id": 17,
+  "level": 2,
+  "mixes": false,
+  "why": "A table rendering forecast ending and lowest balances (line 65)."
+ },
+ {
+  "id": 18,
+  "level": 2,
+  "mixes": true,
+  "why": "Income and expense calendar aggregation builds transaction queries in the same function (line 77)."
+ },
+ {
+  "id": 19,
+  "level": 2,
+  "mixes": false,
+  "why": "A transactions table that is about half generic table rendering and half transaction fields (line 86)."
+ }
+]

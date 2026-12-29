@@ -1,0 +1,50 @@
+[
+ {
+  "id": 0,
+  "kind": "against-the-grain",
+  "subject": "src/Shared/",
+  "says": "is used by src/Backoffice/ (23 links), but reaches back into it in 3 places",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "src/Shared/Infrastructure/Symfony/BasicHttpAuthMiddleware.php",
+    "text": "uses `AuthenticateUserCommand` of src/Backoffice/Auth/Application/Authenticate/AuthenticateUserCommand.php"
+   },
+   {
+    "line": 8,
+    "path": "src/Shared/Infrastructure/Symfony/BasicHttpAuthMiddleware.php",
+    "text": "uses `InvalidAuthCredentials` of src/Backoffice/Auth/Domain/InvalidAuthCredentials.php"
+   },
+   {
+    "line": 9,
+    "path": "src/Shared/Infrastructure/Symfony/BasicHttpAuthMiddleware.php",
+    "text": "uses `InvalidAuthUsername` of src/Backoffice/Auth/Domain/InvalidAuthUsername.php"
+   }
+  ],
+  "action": "Hand these to src/Shared/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 1,
+  "kind": "written-twice",
+  "subject": "MetricsController",
+  "says": "is written down in 3 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "apps/backoffice/backend/src/Controller/Metrics/MetricsController.php",
+    "text": "`$monitor`, `$renderer`, `$request`, `$result`, `$this`, `MIME_TYPE` and 10 more"
+   },
+   {
+    "line": 12,
+    "path": "apps/backoffice/frontend/src/Controller/Metrics/MetricsController.php",
+    "text": "the same names"
+   },
+   {
+    "line": 12,
+    "path": "apps/mooc/backend/src/Controller/Metrics/MetricsController.php",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ }
+]

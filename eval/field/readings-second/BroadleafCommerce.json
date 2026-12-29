@@ -1,0 +1,319 @@
+{
+ "repo": "BroadleafCommerce",
+ "summary": "Broadleaf Commerce CE is a Java/Spring e-commerce framework split into common, core (framework, profile and web) and admin (open admin platform, commerce admin, CMS) modules. Contexts follow the commerce domains its packages name, pulling in matching storefront web and admin customisation code from other modules. The generic admin platform, extension, persistence and workflow machinery is treated as shared.",
+ "contexts": [
+  {
+   "name": "catalog",
+   "paths": [
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog",
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/media",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/catalog",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/controller/catalog",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/ProductOptionDisplayProcessor.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/ProductOptionValueProcessor.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/ProductOptionsExpression.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/ProductOptionsProcessor.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/ProductOptionsProcessorExtensionHandler.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/ProductOptionsProcessorExtensionManager.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/CategoriesProcessorExtensionHandler.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/CategoriesProcessorExtensionManager.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/CatalogRelativeHrefProcessor.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/PriceTextDisplayProcessor.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/expression/RelatedProductsVariableExpression.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/AdminCatalogService.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/AdminCatalogServiceImpl.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/SkuMetadataCacheService.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/SkuMetadataCacheServiceImpl.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/extension/AdminCatalogServiceExtensionHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/extension/AdminCatalogServiceExtensionManager.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/extension/DefaultAdminCatalogExtensionHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/extension/AbstractProductCustomPersistenceHandlerExtensionHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/extension/ProductCustomPersistenceHandlerExtensionHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/extension/ProductCustomPersistenceHandlerExtensionManager.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/extension/CategoryCustomPersistenceHandlerExtensionHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/extension/CategoryCustomPersistenceHandlerExtensionManager.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/CategoryCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/ChildCategoriesCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/CrossSaleProductCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/UpSaleProductCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/ProductCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/ProductOptionsCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/ProductOptionValuesCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/SkuBundleItemCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/SkuCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/SkuCustomPersistenceHandlerExtensionHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/SkuCustomPersistenceHandlerExtensionManager.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/SkuLookupByProductCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/SkuRestrictionFactoryImpl.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/persistence/module/provider/CategoryParentCategoryFieldPersistenceProvider.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/persistence/module/provider/ProductParentCategoryFieldPersistenceProvider.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/persistence/module/provider/ProductUrlFieldPersistenceProvider.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/persistence/module/provider/ForeignSkuFieldPersistenceProvider.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/persistence/module/provider/SkuFieldsPersistenceProvider.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/persistence/module/provider/SkuPricingPersistenceProvider.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/persistence/module/provider/extension",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/web/controller/entity/AdminBaseProductController.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/web/controller/entity/AdminBundleProductController.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/web/controller/entity/AdminCategoryController.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/web/controller/entity/AdminProductController.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/web/controller/action",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/web/controller/extension/AdminProductTranslationExtensionHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/web/controller/extension/ParentCategorySortExtensionHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/persistence/validation/ProductBundleSkuBundleItemValidator.java",
+    "common/src/main/java/org/broadleafcommerce/common/service/ParentCategoryLegacyModeService.java",
+    "common/src/main/java/org/broadleafcommerce/common/service/ParentCategoryLegacyModeServiceImpl.java"
+   ],
+   "about": "Products, SKUs, categories, options, bundles and their merchandising in storefront and admin.",
+   "basis": "directory"
+  },
+  {
+   "name": "offers-promotions",
+   "paths": [
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/offer",
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/promotionMessage",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/expression/PromotionMessageVariableExpression.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/extension/AbstractOfferCustomServiceExtensionHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/extension/OfferCustomServiceExtensionHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/extension/OfferCustomServiceExtensionManager.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/OfferCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/OfferCodeCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/web/controller/entity/AdminOfferController.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/web/controller/extension/AdminOfferControllerExtensionHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/persistence/validation/OfferQualifyingCriteriaValidator.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/persistence/validation/OfferTargetItemCriteriaValidator.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/persistence/validation/TargetItemRulesValidator.java"
+   ],
+   "about": "Discount offers, offer codes, qualification rules and promotion messages.",
+   "basis": "directory"
+  },
+  {
+   "name": "cart-order",
+   "paths": [
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/controller/cart",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/order",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/service/AbstractUpdateCartServiceExtensionHandler.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/service/UpdateCartService.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/service/UpdateCartServiceExtensionHandler.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/service/UpdateCartServiceExtensionManager.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/service/UpdateCartServiceImpl.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/service/i18nUpdateCartServiceExtensionHandler.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/service/OrderHistoryService.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/service/OrderHistoryServiceImpl.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/NamedOrderExpression.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/NamedOrderProcessor.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/expression/OrderVariableExpression.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/web/controller/entity/AdminOrderController.java",
+    "common/src/main/java/org/broadleafcommerce/common/security/MergeCartProcessor.java",
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/registration"
+   ],
+   "about": "Cart and order lifecycle: items, fulfillment groups, merging, locking and order history.",
+   "basis": "directory"
+  },
+  {
+   "name": "checkout",
+   "paths": [
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/checkout",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/checkout",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/controller/checkout",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/expression/checkout",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/OnePageCheckoutExpression.java"
+   ],
+   "about": "Checkout stages, forms and the workflow that validates, confirms payment and completes an order.",
+   "basis": "directory"
+  },
+  {
+   "name": "pricing-fulfillment-tax",
+   "paths": [
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/pricing"
+   ],
+   "about": "Order pricing workflow, fulfillment cost calculation and tax.",
+   "basis": "directory"
+  },
+  {
+   "name": "payment",
+   "paths": [
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/payment",
+    "common/src/main/java/org/broadleafcommerce/common/payment",
+    "common/src/main/java/org/broadleafcommerce/common/web/payment",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/payment"
+   ],
+   "about": "Order payments, secure payment data and the payment gateway abstraction.",
+   "basis": "directory"
+  },
+  {
+   "name": "inventory",
+   "paths": [
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/inventory",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/web/controller/inventory"
+   ],
+   "about": "Stock availability and quantity adjustments.",
+   "basis": "directory"
+  },
+  {
+   "name": "search",
+   "paths": [
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/search",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/search",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/service/SearchFacetDTOService.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/service/SearchFacetDTOServiceImpl.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/AddSortLinkProcessor.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/PaginationPageLinkProcessor.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/PaginationSizeLinkProcessor.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/PaginationSortLinkProcessor.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/RemoveFacetValuesLinkProcessor.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/ToggleFacetLinkProcessor.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/SearchFacetCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/SearchFacetRangeCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/AbstractIndexFieldCustomPersistenceHandlerExtensionHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/IndexFieldCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/IndexFieldCustomPersistenceHandlerExtensionHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/IndexFieldCustomPersistenceHandlerExtensionManager.java"
+   ],
+   "about": "Solr indexing, faceted product search, search configuration and search redirects.",
+   "basis": "directory"
+  },
+  {
+   "name": "ratings-reviews",
+   "paths": [
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/rating",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/RatingsExpression.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/processor/RatingsProcessor.java"
+   ],
+   "about": "Product ratings and customer reviews.",
+   "basis": "directory"
+  },
+  {
+   "name": "customer",
+   "paths": [
+    "core/broadleaf-profile/src/main/java/org/broadleafcommerce/profile",
+    "core/broadleaf-profile-web/src/main/java/org/broadleafcommerce/profile/web",
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/social",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/controller/account",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/expression/BasicAddressVariableExpression.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/common/web/validator",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/CustomerCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/CustomerPasswordCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/CustomerPaymentCustomPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/service/handler/ISOCountryPersistenceHandler.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/server/provider/metadata/CustomerUsernameFieldMetadataProvider.java"
+   ],
+   "about": "Customer profiles, registration, login, addresses, phones, saved payment methods and account pages.",
+   "basis": "directory"
+  },
+  {
+   "name": "store-locator",
+   "paths": [
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/store"
+   ],
+   "about": "Physical store records and lookup by postal code.",
+   "basis": "directory"
+  },
+  {
+   "name": "content-management",
+   "paths": [
+    "admin/broadleaf-contentmanagement-module/src/main/java/org/broadleafcommerce/cms",
+    "common/src/main/java/org/broadleafcommerce/common/page",
+    "common/src/main/java/org/broadleafcommerce/common/structure",
+    "common/src/main/java/org/broadleafcommerce/common/file",
+    "common/src/main/java/org/broadleafcommerce/common/media"
+   ],
+   "about": "CMS pages, structured content, URL redirects and static assets.",
+   "basis": "directory"
+  },
+  {
+   "name": "seo-sitemap",
+   "paths": [
+    "common/src/main/java/org/broadleafcommerce/common/sitemap",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/seo",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/linkeddata",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/expression/SeoElementVariableExpression.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/expression/SeoVariableExpression.java",
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/util/service/AbstractSiteMapExtensionHandler.java",
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/util/service/BroadleafSitemapUtils.java",
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/util/service/SiteMapExtensionHandler.java",
+    "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/util/service/SiteMapExtensionManager.java"
+   ],
+   "about": "Sitemap generation, SEO metadata and linked data.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "admin-access",
+   "paths": [
+    "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/security",
+    "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/controller/AdminLoginController.java",
+    "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/controller/AdminUserManagementController.java",
+    "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/filter/AdminSecurityFilter.java",
+    "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/filter/AdminCsrfFilter.java",
+    "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/filter/AdminExternalLoginStateFilter.java",
+    "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/form/ResetPasswordForm.java",
+    "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin/event"
+   ],
+   "about": "Back-office users, roles, permissions, row-level security, login and password reset.",
+   "basis": "directory"
+  },
+  {
+   "name": "localization-currency",
+   "paths": [
+    "common/src/main/java/org/broadleafcommerce/common/i18n",
+    "common/src/main/java/org/broadleafcommerce/common/locale",
+    "common/src/main/java/org/broadleafcommerce/common/currency",
+    "common/src/main/java/org/broadleafcommerce/common/web/BroadleafCookieLocaleResolver.java",
+    "common/src/main/java/org/broadleafcommerce/common/web/BroadleafLocaleResolver.java",
+    "common/src/main/java/org/broadleafcommerce/common/web/BroadleafLocaleResolverImpl.java",
+    "common/src/main/java/org/broadleafcommerce/common/web/BroadleafCurrencyResolver.java",
+    "common/src/main/java/org/broadleafcommerce/common/web/BroadleafCurrencyResolverImpl.java",
+    "common/src/main/java/org/broadleafcommerce/common/web/BroadleafTimeZoneResolver.java",
+    "common/src/main/java/org/broadleafcommerce/common/web/BroadleafTimeZoneResolverImpl.java",
+    "common/src/main/java/org/broadleafcommerce/common/web/TimeZoneWrapper.java",
+    "common/src/main/java/org/broadleafcommerce/common/web/filter/TranslationFilter.java",
+    "common/src/main/java/org/broadleafcommerce/common/web/filter/TranslationInterceptor.java",
+    "common/src/main/java/org/broadleafcommerce/common/web/filter/TranslationRequestProcessor.java",
+    "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/money",
+    "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/controller/AbstractAdminTranslationControllerExtensionHandler.java",
+    "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/controller/AdminTranslationController.java",
+    "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/controller/AdminTranslationControllerExtensionHandler.java",
+    "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/controller/AdminTranslationControllerExtensionManager.java",
+    "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/service/TranslationFormAction.java",
+    "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/service/TranslationFormBuilderService.java",
+    "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/service/TranslationFormBuilderServiceImpl.java",
+    "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/form/TranslationForm.java",
+    "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/handler/TranslationCustomPersistenceHandler.java"
+   ],
+   "about": "Locales, translations of entity fields, currencies and time zones.",
+   "basis": "my own reading"
+  },
+  {
+   "name": "messaging",
+   "paths": [
+    "common/src/main/java/org/broadleafcommerce/common/email",
+    "common/src/main/java/org/broadleafcommerce/common/sms",
+    "common/src/main/java/org/broadleafcommerce/common/notification",
+    "core/broadleaf-profile-web/src/main/java/org/broadleafcommerce/profile/web/email"
+   ],
+   "about": "Email and SMS composition, sending, tracking and notification dispatch.",
+   "basis": "directory"
+  }
+ ],
+ "shared": [
+  "common/src/main/java/org/broadleafcommerce/common",
+  "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core",
+  "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web",
+  "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/common/web",
+  "admin/broadleaf-admin-module/src/main/java/org/broadleafcommerce/admin",
+  "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin",
+  "admin/broadleaf-contentmanagement-module/src/main/java/org/broadleafcommerce/cms/demo",
+  "admin/broadleaf-contentmanagement-module/src/main/java/org/broadleafcommerce/cms/config",
+  "common/src/main/java/org/broadleafcommerce/api",
+  "common/src/main/java/org/broadleafcommerce/core",
+  "common/src/main/java/org/broadleafcommerce/site",
+  "common/src/main/resources",
+  "admin/broadleaf-open-admin-platform/src/main/resources",
+  "admin/broadleaf-admin-module/src/main/resources",
+  "admin/broadleaf-contentmanagement-module/src/main/resources",
+  "core/broadleaf-framework/src/main/resources",
+  "core/broadleaf-framework-web/src/main/resources",
+  "core/broadleaf-profile/src/main/resources",
+  "core/broadleaf-profile-web/src/main/resources"
+ ]
+}

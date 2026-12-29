@@ -1,0 +1,930 @@
+{
+  "checks": [],
+  "contexts": [
+    {
+      "boundary": {
+        "closure": 0.9599999785423279,
+        "closure_by_chance": 0.3700000047683716,
+        "margin": 0.6200000047683716,
+        "margin_by_chance": 0.17000000178813934,
+        "neighbour": "C2"
+      },
+      "confidence": "weak",
+      "counterevidence": [
+        "could also be two groups, steam · boiler · shovel and heat · smoke · depot, but chance separates words as well",
+        "could also be two groups, steam · boiler · slag and turbine · heat · cool, but chance separates words as well",
+        "could also be two groups, boiler · heat · turbine and flame · chimney · shovel, but chance separates words as well",
+        "shares usual words with other contexts: `depot` (C4), `household` (C4, C5)",
+        "36 of 36 files change groups when others are left out"
+      ],
+      "directories": [
+        {
+          "directory": "src/services/",
+          "files": 15,
+          "of": 23
+        },
+        {
+          "directory": "src/handlers/",
+          "files": 7,
+          "of": 7
+        },
+        {
+          "directory": "src/models/",
+          "files": 7,
+          "of": 11
+        },
+        {
+          "directory": "src/stores/",
+          "files": 7,
+          "of": 11
+        }
+      ],
+      "files": [
+        {
+          "path": "src/handlers/ash_handler.rs",
+          "settled": 0.41999998688697815,
+          "words": "780a416068739747"
+        },
+        {
+          "path": "src/handlers/boiler_handler.rs",
+          "settled": 0.36000001430511475,
+          "words": "057d8444567fd944"
+        },
+        {
+          "path": "src/handlers/chimney_handler.ts",
+          "settled": 0.23000000417232513,
+          "words": "600fd27a6ca7a305"
+        },
+        {
+          "path": "src/handlers/furnace_handler.go",
+          "settled": 0.5400000214576721,
+          "words": "ad39c0cf8918d567"
+        },
+        {
+          "path": "src/handlers/furnace_handler_2.go",
+          "settled": 0.550000011920929,
+          "words": "d4e3e473e6ceed19"
+        },
+        {
+          "path": "src/handlers/slag_handler.ts",
+          "settled": 0.5400000214576721,
+          "words": "009928577f36c614"
+        },
+        {
+          "path": "src/handlers/smoke_handler.java",
+          "settled": 0.4300000071525574,
+          "words": "2df5fe1450a5b748"
+        },
+        {
+          "path": "src/models/ash_model.rs",
+          "settled": 0.4699999988079071,
+          "words": "9d8fd721ce4716f3"
+        },
+        {
+          "path": "src/models/flame_model.java",
+          "settled": 0.36000001430511475,
+          "words": "a34af3f574a6fc2c"
+        },
+        {
+          "path": "src/models/flame_model_2.go",
+          "settled": 0.5,
+          "words": "20890752d1072681"
+        },
+        {
+          "path": "src/models/slag_model.rs",
+          "settled": 0.4399999976158142,
+          "words": "33777ed0a886d4d7"
+        },
+        {
+          "path": "src/models/slag_model_2.rs",
+          "settled": 0.6299999952316284,
+          "words": "98da968c481a87fe"
+        },
+        {
+          "path": "src/models/slag_model_3.rs",
+          "settled": 0.46000000834465027,
+          "words": "c2e856e974e2b673"
+        },
+        {
+          "path": "src/models/smoke_model.go",
+          "settled": 0.33000001311302185,
+          "words": "699c74d97af5a463"
+        },
+        {
+          "path": "src/services/ash_service.java",
+          "settled": 0.4000000059604645,
+          "words": "491afc8abedadbba"
+        },
+        {
+          "path": "src/services/ash_service_2.rs",
+          "settled": 0.5,
+          "words": "2a9dd5afd1ee64eb"
+        },
+        {
+          "path": "src/services/boiler_service.ts",
+          "settled": 0.4300000071525574,
+          "words": "f884b8539c5ac954"
+        },
+        {
+          "path": "src/services/chimney_service.py",
+          "settled": 0.17000000178813934,
+          "words": "fac30fb64a017b24"
+        },
+        {
+          "path": "src/services/chimney_service_2.py",
+          "settled": 0.36000001430511475,
+          "words": "aa54fe8d7a4a4422"
+        },
+        {
+          "path": "src/services/chimney_service_3.go",
+          "settled": 0.27000001072883606,
+          "words": "49defd6b69f91024"
+        },
+        {
+          "path": "src/services/furnace_service.java",
+          "settled": 0.27000001072883606,
+          "words": "af8c91fe76a7163d"
+        },
+        {
+          "path": "src/services/heat_service.rs",
+          "settled": 0.6399999856948853,
+          "words": "bc981dcfd48c4d9e"
+        },
+        {
+          "path": "src/services/heat_service_2.py",
+          "settled": 0.46000000834465027,
+          "words": "43d1d90d0acb72d9"
+        },
+        {
+          "path": "src/services/steam_service.rs",
+          "settled": 0.36000001430511475,
+          "words": "ab02570afd7cac33"
+        },
+        {
+          "path": "src/services/steam_service_2.py",
+          "settled": 0.33000001311302185,
+          "words": "41b6a1ca7250946e"
+        },
+        {
+          "path": "src/services/steam_service_3.go",
+          "settled": 0.5,
+          "words": "e6d4ec2e5a3e876a"
+        },
+        {
+          "path": "src/services/turbine_service.go",
+          "settled": 0.6399999856948853,
+          "words": "8de2fee88f01a5e0"
+        },
+        {
+          "path": "src/services/turbine_service_2.ts",
+          "settled": 0.46000000834465027,
+          "words": "af41efd84854b904"
+        },
+        {
+          "path": "src/services/turbine_service_3.rs",
+          "settled": 0.5699999928474426,
+          "words": "271d92feb2426e9c"
+        },
+        {
+          "path": "src/stores/ash_store.java",
+          "settled": 0.5,
+          "words": "828bab01591c853a"
+        },
+        {
+          "path": "src/stores/boiler_store.py",
+          "settled": 0.36000001430511475,
+          "words": "fb9df248cab2d3be"
+        },
+        {
+          "path": "src/stores/chimney_store.go",
+          "settled": 0.36000001430511475,
+          "words": "0de8af5d5352d7c7"
+        },
+        {
+          "path": "src/stores/heat_store.py",
+          "settled": 0.5299999713897705,
+          "words": "d8cac7fb4579971d"
+        },
+        {
+          "path": "src/stores/slag_store.rs",
+          "settled": 0.6200000047683716,
+          "words": "c43e57bbb4362b8a"
+        },
+        {
+          "path": "src/stores/steam_store.py",
+          "settled": 0.36000001430511475,
+          "words": "c15301a7560ab553"
+        },
+        {
+          "path": "src/stores/steam_store_2.java",
+          "settled": 0.36000001430511475,
+          "words": "2af0c04596e7b93d"
+        }
+      ],
+      "id": "C1",
+      "kind": "business",
+      "name": "boiler · steam · ignite",
+      "responsibilities": [
+        {
+          "duty": "shovel furnace",
+          "example": "src/handlers/slag_handler.ts:11",
+          "functions": 6
+        },
+        {
+          "duty": "burn ash",
+          "example": "src/handlers/ash_handler.rs:42",
+          "functions": 5
+        },
+        {
+          "duty": "ignite ash",
+          "example": "src/models/slag_model.rs:23",
+          "functions": 5
+        },
+        {
+          "duty": "cool furnace",
+          "example": "src/handlers/ash_handler.rs:17",
+          "functions": 5
+        },
+        {
+          "duty": "ignite furnace",
+          "example": "src/models/flame_model_2.go:10",
+          "functions": 5
+        },
+        {
+          "duty": "filter furnace",
+          "example": "src/handlers/furnace_handler.go:4",
+          "functions": 4
+        },
+        {
+          "duty": "shovel steam",
+          "example": "src/handlers/ash_handler.rs:35",
+          "functions": 4
+        },
+        {
+          "duty": "filter ash",
+          "example": "src/models/flame_model_2.go:24",
+          "functions": 3
+        }
+      ],
+      "shared": [
+        {
+          "contexts": [
+            "C4"
+          ],
+          "word": "depot"
+        },
+        {
+          "contexts": [
+            "C4",
+            "C5"
+          ],
+          "word": "household"
+        }
+      ],
+      "stability": 0.4399999976158142,
+      "words": [
+        {
+          "elsewhere": 0,
+          "here": 22,
+          "word": "boiler"
+        },
+        {
+          "elsewhere": 0,
+          "here": 20,
+          "word": "steam"
+        },
+        {
+          "elsewhere": 0,
+          "here": 26,
+          "word": "ignite"
+        },
+        {
+          "elsewhere": 0,
+          "here": 17,
+          "word": "chimney"
+        },
+        {
+          "elsewhere": 0,
+          "here": 21,
+          "word": "slag"
+        },
+        {
+          "elsewhere": 0,
+          "here": 17,
+          "word": "heat"
+        },
+        {
+          "elsewhere": 0,
+          "here": 26,
+          "word": "shovel"
+        },
+        {
+          "elsewhere": 0,
+          "here": 26,
+          "word": "cool"
+        }
+      ]
+    },
+    {
+      "boundary": {
+        "closure": 0.9599999785423279,
+        "closure_by_chance": 0.3700000047683716,
+        "margin": 0.6200000047683716,
+        "margin_by_chance": 0.17000000178813934,
+        "neighbour": "C1"
+      },
+      "confidence": "moderate",
+      "counterevidence": [
+        "looked for a finer split, shared words and restless files, and found none"
+      ],
+      "directories": [
+        {
+          "directory": "src/services/",
+          "files": 2,
+          "of": 23
+        },
+        {
+          "directory": "src/models/",
+          "files": 1,
+          "of": 11
+        },
+        {
+          "directory": "src/stores/",
+          "files": 1,
+          "of": 11
+        }
+      ],
+      "files": [
+        {
+          "path": "src/models/seal_model.go",
+          "settled": 1.0,
+          "words": "47f157302f4aae8e"
+        },
+        {
+          "path": "src/services/drum_service.go",
+          "settled": 1.0,
+          "words": "51a50cc93910111c"
+        },
+        {
+          "path": "src/services/paint_service.rs",
+          "settled": 1.0,
+          "words": "c8fb705bb0537a7e"
+        },
+        {
+          "path": "src/stores/asbestos_store.ts",
+          "settled": 1.0,
+          "words": "0a7a3aff5a7c193f"
+        }
+      ],
+      "id": "C2",
+      "kind": "business",
+      "name": "asbesto · quarantine · poison",
+      "responsibilities": [
+        {
+          "duty": "incinerate asbesto",
+          "example": "src/stores/asbestos_store.ts:21",
+          "functions": 1
+        },
+        {
+          "duty": "label asbesto",
+          "example": "src/stores/asbestos_store.ts:11",
+          "functions": 1
+        },
+        {
+          "duty": "quarantine asbesto",
+          "example": "src/stores/asbestos_store.ts:38",
+          "functions": 1
+        },
+        {
+          "duty": "handle drum",
+          "example": "src/services/drum_service.go:11",
+          "functions": 1
+        },
+        {
+          "duty": "seal poison",
+          "example": "src/models/seal_model.go:18",
+          "functions": 1
+        },
+        {
+          "duty": "quarantine shift",
+          "example": "src/models/seal_model.go:4",
+          "functions": 1
+        },
+        {
+          "duty": "label solvent",
+          "example": "src/services/drum_service.go:26",
+          "functions": 1
+        },
+        {
+          "duty": "quarantine solvent",
+          "example": "src/services/drum_service.go:5",
+          "functions": 1
+        }
+      ],
+      "shared": [],
+      "stability": 1.0,
+      "words": [
+        {
+          "elsewhere": 0,
+          "here": 3,
+          "word": "asbesto"
+        },
+        {
+          "elsewhere": 0,
+          "here": 4,
+          "word": "quarantine"
+        },
+        {
+          "elsewhere": 0,
+          "here": 2,
+          "word": "poison"
+        },
+        {
+          "elsewhere": 0,
+          "here": 2,
+          "word": "drum"
+        },
+        {
+          "elsewhere": 0,
+          "here": 2,
+          "word": "solvent"
+        },
+        {
+          "elsewhere": 0,
+          "here": 3,
+          "word": "incinerate"
+        },
+        {
+          "elsewhere": 0,
+          "here": 3,
+          "word": "glove"
+        },
+        {
+          "elsewhere": 0,
+          "here": 4,
+          "word": "neutralize"
+        }
+      ]
+    },
+    {
+      "boundary": {
+        "closure": 1.0,
+        "closure_by_chance": 0.3799999952316284,
+        "margin": 0.6600000262260437,
+        "margin_by_chance": 0.18000000715255737,
+        "neighbour": "C1"
+      },
+      "confidence": "moderate",
+      "counterevidence": [
+        "looked for a finer split, shared words and restless files, and found none"
+      ],
+      "directories": [
+        {
+          "directory": "src/services/",
+          "files": 2,
+          "of": 23
+        },
+        {
+          "directory": "src/models/",
+          "files": 1,
+          "of": 11
+        },
+        {
+          "directory": "src/stores/",
+          "files": 1,
+          "of": 11
+        }
+      ],
+      "files": [
+        {
+          "path": "src/models/regulation_model.rs",
+          "settled": 1.0,
+          "words": "90ef6671790c45bd"
+        },
+        {
+          "path": "src/services/deadline_service.java",
+          "settled": 1.0,
+          "words": "981cff5df7baa19c"
+        },
+        {
+          "path": "src/services/measurement_service.ts",
+          "settled": 1.0,
+          "words": "b17e731ae98e58de"
+        },
+        {
+          "path": "src/stores/regulation_store.rs",
+          "settled": 1.0,
+          "words": "7e5503ac05d9c84e"
+        }
+      ],
+      "id": "C3",
+      "kind": "business",
+      "name": "emission · regulation · comply",
+      "responsibilities": [
+        {
+          "duty": "process emission",
+          "example": "src/models/regulation_model.rs:27",
+          "functions": 1
+        },
+        {
+          "duty": "renew emission",
+          "example": "src/stores/regulation_store.rs:19",
+          "functions": 1
+        },
+        {
+          "duty": "comply regulation",
+          "example": "src/stores/regulation_store.rs:3",
+          "functions": 1
+        },
+        {
+          "duty": "create statute",
+          "example": "src/stores/regulation_store.rs:12",
+          "functions": 1
+        }
+      ],
+      "shared": [],
+      "stability": 1.0,
+      "words": [
+        {
+          "elsewhere": 0,
+          "here": 4,
+          "word": "emission"
+        },
+        {
+          "elsewhere": 0,
+          "here": 3,
+          "word": "regulation"
+        },
+        {
+          "elsewhere": 0,
+          "here": 4,
+          "word": "comply"
+        },
+        {
+          "elsewhere": 0,
+          "here": 3,
+          "word": "renew"
+        },
+        {
+          "elsewhere": 0,
+          "here": 3,
+          "word": "statute"
+        },
+        {
+          "elsewhere": 0,
+          "here": 3,
+          "word": "appeal"
+        },
+        {
+          "elsewhere": 0,
+          "here": 2,
+          "word": "audit"
+        },
+        {
+          "elsewhere": 8,
+          "here": 1,
+          "word": "transaction"
+        }
+      ]
+    },
+    {
+      "boundary": {
+        "closure": 1.0,
+        "closure_by_chance": 0.4000000059604645,
+        "margin": 0.6499999761581421,
+        "margin_by_chance": 0.18000000715255737,
+        "neighbour": "C1"
+      },
+      "confidence": "moderate",
+      "counterevidence": [
+        "shares usual words with other contexts: `depot` (C1), `household` (C1, C5)"
+      ],
+      "directories": [
+        {
+          "directory": "src/services/",
+          "files": 2,
+          "of": 23
+        },
+        {
+          "directory": "src/models/",
+          "files": 1,
+          "of": 11
+        },
+        {
+          "directory": "src/stores/",
+          "files": 1,
+          "of": 11
+        }
+      ],
+      "files": [
+        {
+          "path": "src/models/broker_model.java",
+          "settled": 1.0,
+          "words": "1304b8cd71b3abec"
+        },
+        {
+          "path": "src/services/bale_service.java",
+          "settled": 1.0,
+          "words": "3d8c51f97c142af6"
+        },
+        {
+          "path": "src/services/cargo_service.py",
+          "settled": 1.0,
+          "words": "5f5ba9adca7495cc"
+        },
+        {
+          "path": "src/stores/broker_store.java",
+          "settled": 1.0,
+          "words": "c74d44a9c16c5718"
+        }
+      ],
+      "id": "C4",
+      "kind": "business",
+      "name": "price · bale · buyer",
+      "responsibilities": [
+        {
+          "duty": "hedge bale",
+          "example": "src/services/cargo_service.py:14",
+          "functions": 1
+        },
+        {
+          "duty": "deliver price",
+          "example": "src/services/cargo_service.py:28",
+          "functions": 1
+        }
+      ],
+      "shared": [
+        {
+          "contexts": [
+            "C1"
+          ],
+          "word": "depot"
+        },
+        {
+          "contexts": [
+            "C1",
+            "C5"
+          ],
+          "word": "household"
+        }
+      ],
+      "stability": 1.0,
+      "words": [
+        {
+          "elsewhere": 0,
+          "here": 4,
+          "word": "price"
+        },
+        {
+          "elsewhere": 0,
+          "here": 4,
+          "word": "bale"
+        },
+        {
+          "elsewhere": 0,
+          "here": 4,
+          "word": "buyer"
+        },
+        {
+          "elsewhere": 0,
+          "here": 3,
+          "word": "contract"
+        },
+        {
+          "elsewhere": 0,
+          "here": 2,
+          "word": "broker"
+        },
+        {
+          "elsewhere": 0,
+          "here": 4,
+          "word": "sell"
+        },
+        {
+          "elsewhere": 0,
+          "here": 3,
+          "word": "auction"
+        },
+        {
+          "elsewhere": 0,
+          "here": 3,
+          "word": "hedge"
+        }
+      ]
+    },
+    {
+      "boundary": {
+        "closure": 1.0,
+        "closure_by_chance": 0.4399999976158142,
+        "margin": 0.6499999761581421,
+        "margin_by_chance": 0.17000000178813934,
+        "neighbour": "C1"
+      },
+      "confidence": "moderate",
+      "counterevidence": [
+        "shares usual words with other contexts: `household` (C1, C4)"
+      ],
+      "directories": [
+        {
+          "directory": "src/services/",
+          "files": 2,
+          "of": 23
+        },
+        {
+          "directory": "src/models/",
+          "files": 1,
+          "of": 11
+        },
+        {
+          "directory": "src/stores/",
+          "files": 1,
+          "of": 11
+        }
+      ],
+      "files": [
+        {
+          "path": "src/models/holiday_model.rs",
+          "settled": 1.0,
+          "words": "ead62f95c1903dc1"
+        },
+        {
+          "path": "src/services/street_service.ts",
+          "settled": 1.0,
+          "words": "76adc52e663f9fef"
+        },
+        {
+          "path": "src/services/truck_service.java",
+          "settled": 1.0,
+          "words": "b8c8419ddbfc91a0"
+        },
+        {
+          "path": "src/stores/compost_store.py",
+          "settled": 1.0,
+          "words": "35ca68a30c66d03a"
+        }
+      ],
+      "id": "C5",
+      "kind": "business",
+      "name": "truck · compost · street",
+      "responsibilities": [
+        {
+          "duty": "collect compost",
+          "example": "src/services/street_service.ts:11",
+          "functions": 2
+        },
+        {
+          "duty": "skip holiday",
+          "example": "src/stores/compost_store.py:27",
+          "functions": 2
+        },
+        {
+          "duty": "compact compost",
+          "example": "src/stores/compost_store.py:12",
+          "functions": 1
+        },
+        {
+          "duty": "empty compost",
+          "example": "src/stores/compost_store.py:43",
+          "functions": 1
+        },
+        {
+          "duty": "miss compost",
+          "example": "src/services/street_service.ts:3",
+          "functions": 1
+        },
+        {
+          "duty": "process compost",
+          "example": "src/stores/compost_store.py:18",
+          "functions": 1
+        },
+        {
+          "duty": "skip compost",
+          "example": "src/models/holiday_model.rs:9",
+          "functions": 1
+        },
+        {
+          "duty": "get litter",
+          "example": "src/services/street_service.ts:24",
+          "functions": 1
+        }
+      ],
+      "shared": [
+        {
+          "contexts": [
+            "C1",
+            "C4"
+          ],
+          "word": "household"
+        }
+      ],
+      "stability": 1.0,
+      "words": [
+        {
+          "elsewhere": 0,
+          "here": 4,
+          "word": "truck"
+        },
+        {
+          "elsewhere": 0,
+          "here": 4,
+          "word": "compost"
+        },
+        {
+          "elsewhere": 0,
+          "here": 4,
+          "word": "street"
+        },
+        {
+          "elsewhere": 0,
+          "here": 2,
+          "word": "litter"
+        },
+        {
+          "elsewhere": 0,
+          "here": 2,
+          "word": "holiday"
+        },
+        {
+          "elsewhere": 0,
+          "here": 2,
+          "word": "crew"
+        },
+        {
+          "elsewhere": 0,
+          "here": 4,
+          "word": "kerb"
+        },
+        {
+          "elsewhere": 8,
+          "here": 1,
+          "word": "sql"
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "agreement": -0.05000000074505806,
+    "follows": "something-else",
+    "reading": "Directories cut across the candidate contexts, as technical layers, teams or deployment units do. That is a choice, not a fault, so files are not checked against directories."
+  },
+  "limits": [
+    "Words only: lexis does not parse, resolve calls or imports, or run anything. It does not know actual dependencies.",
+    "A context here is a group of files that share words. It is a candidate for a bounded context, not one.",
+    "Files that use the same words for different things look like one context; files that use different words for one thing look like two.",
+    "Responsibilities are read from function names, which may be wrong or outdated.",
+    "Confidence is an ordering tuned on synthetic services, not a probability; it has not been validated on real repositories."
+  ],
+  "name": "scan",
+  "reading": {
+    "dictionary": false,
+    "files": 52,
+    "grouped": 52,
+    "languages": {
+      "go": 10,
+      "java": 11,
+      "python": 9,
+      "rust": 15,
+      "typescript": 7
+    },
+    "left_out": "paths, the repository's name, comments, strings, imports and module qualifiers; files whose first comment says they are generated",
+    "lines": 1961,
+    "rules": 3,
+    "skipped": 0,
+    "used": "words of identifiers in code"
+  },
+  "schema": "lexis.evidence/1",
+  "ungrouped": [],
+  "verdict": {
+    "answer": "candidates",
+    "confidence": "weak",
+    "coverage": 1.0,
+    "leads": [],
+    "reason": "5 groups of files stand further apart in their words than groups found after dealing the same words at random.",
+    "support": {
+      "closure": 0.46000000834465027,
+      "closure_by_chance": 0.38999998569488525,
+      "margin": 0.36000001430511475,
+      "margin_by_chance": 0.1899999976158142
+    },
+    "too_common": [
+      "ash",
+      "furnace",
+      "burn"
+    ]
+  },
+  "version": "0.1.0",
+  "vocabulary": [
+    "furnace",
+    "ash",
+    "boiler",
+    "steam",
+    "chimney",
+    "turbine",
+    "flame",
+    "heat",
+    "slag",
+    "compost",
+    "smoke",
+    "ignite"
+  ]
+}

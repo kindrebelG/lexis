@@ -1,0 +1,275 @@
+[
+ {
+  "id": 1,
+  "kind": "leak",
+  "subject": "www/packages/docs-ui/src/providers/Sidebar/index.tsx",
+  "says": "deals with storage itself; none of the 15 other business files in www/packages/docs-ui/src/providers/ does",
+  "exhibits": [
+   {
+    "line": 42,
+    "path": "www/packages/docs-ui/src/providers/Sidebar/index.tsx",
+    "text": "business: `indexPosition`, `UpdateSidebarItemTypes`, `SidebarItemCategory`, `UpdateActionType`, `addItems` and 15 more"
+   },
+   {
+    "line": 130,
+    "path": "www/packages/docs-ui/src/providers/Sidebar/index.tsx",
+    "text": "storage: `updatePersistedCategoryState`, `getPersistedCategoryState`, `persistCategoryState`, `hideSidebarStorageKey`, `localStorage` and 3 more"
+   }
+  ],
+  "action": "Move what deals with storage out of www/packages/docs-ui/src/providers/Sidebar/, and hand this file the result."
+ },
+ {
+  "id": 2,
+  "kind": "leak",
+  "subject": "packages/cli/medusa-cli/src/commands/new.ts",
+  "says": "deals with storage itself; none of the 10 other business files in packages/cli/medusa-cli/src/ does",
+  "exhibits": [
+   {
+    "line": 26,
+    "path": "packages/cli/medusa-cli/src/commands/new.ts",
+    "text": "business: `STARTER_PATH`, `STARTER_URL`, `removeUndefined`, `preferLocal`, `createAct` and 14 more"
+   },
+   {
+    "line": 134,
+    "path": "packages/cli/medusa-cli/src/commands/new.ts",
+    "text": "storage: `database`, `verifyPgCreds`, `createDatabase`, `runMigrations`, `migrationActivity` and 2 more"
+   }
+  ],
+  "action": "Move what deals with storage out of packages/cli/medusa-cli/src/commands/, and hand this file the result."
+ },
+ {
+  "id": 11,
+  "kind": "against-the-grain",
+  "subject": "packages/core/core-flows/src/promotion/steps/",
+  "says": "is used by packages/core/core-flows/src/promotion/workflows/ (13 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "packages/core/core-flows/src/promotion/steps/delete-promotion-rules-workflow.ts",
+    "text": "uses `deletePromotionRulesWorkflow` of packages/core/core-flows/src/promotion/workflows/delete-promotion-rules.ts"
+   }
+  ],
+  "action": "Move packages/core/core-flows/src/promotion/workflows/delete-promotion-rules.ts out of packages/core/core-flows/src/promotion/workflows/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 17,
+  "kind": "against-the-grain",
+  "subject": "packages/plugins/loyalty/src/admin/utils/",
+  "says": "is used by packages/plugins/loyalty/src/admin/routes/ (8 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "packages/plugins/loyalty/src/admin/utils/variants.ts",
+    "text": "uses `types` of packages/plugins/loyalty/src/admin/routes/gift-cards/gift-card-products/components/gift-card-product-create-form/types.ts"
+   }
+  ],
+  "action": "Hand these to packages/plugins/loyalty/src/admin/utils/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 22,
+  "kind": "entangled",
+  "subject": "www/packages/docs-ui/src/components/ and www/packages/docs-ui/src/hooks/",
+  "says": "use each other: 31 links from www/packages/docs-ui/src/components/ to www/packages/docs-ui/src/hooks/, at least 10 back",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "www/packages/docs-ui/src/hooks/use-medusa-suggestions/index.tsx",
+    "text": "uses `CardProps` of www/packages/docs-ui/src/components/Card/index.tsx, as does 1 other file of www/packages/docs-ui/src/hooks/"
+   },
+   {
+    "line": 6,
+    "path": "www/packages/docs-ui/src/hooks/use-child-docs/index.tsx",
+    "text": "uses `CardList` of www/packages/docs-ui/src/components/CardList/index.tsx"
+   },
+   {
+    "line": 11,
+    "path": "www/packages/docs-ui/src/hooks/use-collapsible-code-lines/index.tsx",
+    "text": "uses `CodeBlockCollapsibleLines` of www/packages/docs-ui/src/components/CodeBlock/Collapsible/Lines/index.tsx"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 27,
+  "kind": "grab-bag",
+  "subject": "packages/design-system/toolbox/src/figma/types.ts",
+  "says": "1236 lines, used by at least 5 files: 23 functions and classes in 23 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 222,
+    "path": "packages/design-system/toolbox/src/figma/types.ts",
+    "text": "layout: `LayoutConstraintVertical`, `LayoutConstraintHorizontal`, `LayoutAlign`, `LayoutGridPattern` and 1 more"
+   },
+   {
+    "line": 25,
+    "path": "packages/design-system/toolbox/src/figma/types.ts",
+    "text": "align: `StrokeAlign`, `LayoutAlign`"
+   },
+   {
+    "line": 222,
+    "path": "packages/design-system/toolbox/src/figma/types.ts",
+    "text": "constraint: `LayoutConstraintVertical`, `LayoutConstraintHorizontal`"
+   },
+   {
+    "line": 270,
+    "path": "packages/design-system/toolbox/src/figma/types.ts",
+    "text": "grid: `LayoutGridPattern`, `LayoutGridAlignment`"
+   },
+   {
+    "line": 378,
+    "path": "packages/design-system/toolbox/src/figma/types.ts",
+    "text": "paint: `PaintType`, `PaintSolidScaleMode`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 29,
+  "kind": "written-twice",
+  "subject": "WorkflowOrchestratorService",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 108,
+    "path": "packages/modules/workflow-engine-inmemory/src/services/workflow-orchestrator.ts",
+    "text": "`AnySubscriber`, `COMPENSATE`, `Context`, `DistributedTransaction`, `DistributedTransactionEvents`, `DistributedTransactionType` and 149 more"
+   },
+   {
+    "line": 119,
+    "path": "packages/modules/workflow-engine-redis/src/services/workflow-orchestrator.ts",
+    "text": "has also `Redis`, `RedisDistributedTransactionStorage`, `channel`, `data` and 20 more, lacks `InMemoryDistributedTransactionStorage`, `inMemoryDistributedTransactionStorage`, `inMemoryDistributedTransactionStorage_`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 31,
+  "kind": "written-twice",
+  "subject": "packages/core/, packages/modules/",
+  "says": "declare 7 of the same concepts, each for itself; 4 have begun to differ",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "packages/modules/promotion/src/types/application-method.ts",
+    "text": "`CreateApplicationMethodDTO`: has also `BigNumberInput`, `InferEntityType`, `Promotion`, lacks `CreatePromotionRuleDTO`, `buy_rules`, `target_rules`"
+   },
+   {
+    "line": 10,
+    "path": "packages/modules/cart/src/types/tax-line.ts",
+    "text": "`CreateTaxLineDTO`: lacks `data`, `item_id`, `metadata`"
+   },
+   {
+    "line": 27,
+    "path": "packages/modules/promotion/src/types/application-method.ts",
+    "text": "`UpdateApplicationMethodDTO`: has also `BigNumberInput`, `InferEntityType`, `Promotion`"
+   },
+   {
+    "line": 1,
+    "path": "packages/modules/cart/src/types/tax-line.ts",
+    "text": "`UpdateTaxLineDTO`: lacks `data`, `item_id`, `metadata`"
+   },
+   {
+    "line": 3,
+    "path": "packages/modules/cart/src/types/shipping-method-adjustment.ts",
+    "text": "`CreateShippingMethodAdjustmentDTO`: the same names"
+   },
+   {
+    "line": 12,
+    "path": "packages/modules/cart/src/types/shipping-method-adjustment.ts",
+    "text": "`UpdateShippingMethodAdjustmentDTO`: the same names"
+   },
+   {
+    "line": 1,
+    "path": "packages/modules/cart/src/types/address.ts",
+    "text": "`UpsertAddressDTO`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 34,
+  "kind": "written-twice",
+  "subject": "www/packages/, www/utils/",
+  "says": "declare 4 of the same concepts, each for itself; 2 have begun to differ",
+  "exhibits": [
+   {
+    "line": 433,
+    "path": "www/utils/packages/types/lib/index.d.ts",
+    "text": "`DocBlock`: has also `DocWorkflowStep`, `deprecated`, `deprecatedMessage`, `name` and 3 more, lacks `DocWorkflowEvent`, `Workflow`"
+   },
+   {
+    "line": 547,
+    "path": "www/utils/packages/types/lib/index.d.ts",
+    "text": "`DocPage`: has also `FrontmatterData`, lacks `FrontMatter`"
+   },
+   {
+    "line": 529,
+    "path": "www/utils/packages/types/lib/index.d.ts",
+    "text": "`DocEvent`: the same names"
+   },
+   {
+    "line": 384,
+    "path": "www/utils/packages/types/lib/index.d.ts",
+    "text": "`DocTypeListItem`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 36,
+  "kind": "written-twice",
+  "subject": "ManualFulfillmentService",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "integration-tests/http/src/utils/providers/fulfillment-manual-calculated/services/manual-fulfillment.ts",
+    "text": "`AbstractFulfillmentProviderService`, `acc`, `calculatePrice`, `calculated_amount`, `canCalculate`, `cancelFulfillment` and 21 more"
+   },
+   {
+    "line": 3,
+    "path": "integration-tests/modules/src/utils/providers/fulfillment-manual-calculated/services/manual-fulfillment.ts",
+    "text": "has also `claim_id`, `claim_items`, `exchange_id`, `exchange_items` and 2 more, lacks `currency_code`, `multiplier`, `price_multiplier`, `rate`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 45,
+  "kind": "written-twice",
+  "subject": "PlannedField",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 14,
+    "path": "packages/modules/providers/search-postgres/src/utils/plan.ts",
+    "text": "`PostgresFieldKind`, `SearchFieldDefinition`, `SearchTypes`, `dimensions`, `field`, `is_array` and 3 more"
+   },
+   {
+    "line": 13,
+    "path": "packages/modules/search/src/providers/search-medusa/utils/plan.ts",
+    "text": "has also `embed`, lacks `PostgresFieldKind`, `kind`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 49,
+  "kind": "written-twice",
+  "subject": "TransactionStepStatus",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "packages/admin/dashboard/src/routes/workflow-executions/types.ts",
+    "text": "`IDLE`, `OK`, `PERMANENT_FAILURE`, `TEMPORARY_FAILURE`, `WAITING`"
+   },
+   {
+    "line": 29,
+    "path": "packages/core/utils/src/orchestration/types.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ }
+]

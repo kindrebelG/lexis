@@ -1,0 +1,203 @@
+[
+ {
+  "id": 0,
+  "kind": "against-the-grain",
+  "subject": "src/Ordering.Domain/Events/",
+  "says": "is used by src/Ordering.Domain/AggregatesModel/ (7 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "src/Ordering.Domain/Events/BuyerPaymentMethodVerifiedDomainEvent.cs",
+    "text": "uses `PaymentMethod` of src/Ordering.Domain/AggregatesModel/BuyerAggregate/PaymentMethod.cs"
+   }
+  ],
+  "action": "Move src/Ordering.Domain/AggregatesModel/BuyerAggregate/PaymentMethod.cs out of src/Ordering.Domain/AggregatesModel/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 1,
+  "kind": "written-twice",
+  "subject": "src/Ordering.API/, src/WebApp/",
+  "says": "declare 7 of the same concepts, each for itself; 2 have begun to differ",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "src/WebApp/Services/BasketItem.cs",
+    "text": "`BasketItem`: has also `required`, lacks `PictureUrl`, `init`"
+   },
+   {
+    "line": 5,
+    "path": "src/WebApp/Services/OrderStatus/IntegrationEvents/Events/OrderStatusChangedToAwaitingValidationIntegrationEvent.cs",
+    "text": "`OrderStatusChangedToAwaitingValidationIntegrationEvent`: lacks `IEnumerable`, `OrderStockItem`, `OrderStockItems`, `orderStockItems`"
+   },
+   {
+    "line": 157,
+    "path": "src/WebApp/Services/BasketState.cs",
+    "text": "`CreateOrderRequest`: the same names"
+   },
+   {
+    "line": 5,
+    "path": "src/WebApp/Services/OrderStatus/IntegrationEvents/Events/OrderStatusChangedToCancelledIntegrationEvent.cs",
+    "text": "`OrderStatusChangedToCancelledIntegrationEvent`: the same names"
+   },
+   {
+    "line": 5,
+    "path": "src/WebApp/Services/OrderStatus/IntegrationEvents/Events/OrderStatusChangedToShippedIntegrationEvent.cs",
+    "text": "`OrderStatusChangedToShippedIntegrationEvent`: the same names"
+   },
+   {
+    "line": 5,
+    "path": "src/WebApp/Services/OrderStatus/IntegrationEvents/Events/OrderStatusChangedToStockConfirmedIntegrationEvent.cs",
+    "text": "`OrderStatusChangedToStockConfirmedIntegrationEvent`: the same names"
+   },
+   {
+    "line": 5,
+    "path": "src/WebApp/Services/OrderStatus/IntegrationEvents/Events/OrderStatusChangedToSubmittedIntegrationEvent.cs",
+    "text": "`OrderStatusChangedToSubmittedIntegrationEvent`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 2,
+  "kind": "written-twice",
+  "subject": "CatalogService",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "src/WebAppComponents/Services/CatalogService.cs",
+    "text": "`$`, `CatalogBrand`, `CatalogFacets`, `CatalogItem`, `CatalogItemType`, `CatalogResult` and 34 more"
+   },
+   {
+    "line": 8,
+    "path": "src/HybridApp/Services/CatalogService.cs",
+    "text": "has also `CatalogBrandArray`, `CatalogItemTypeArray`, `CatalogJsonContext`, `Default` and 1 more, lacks `CatalogFacets`, `GetCatalogFacets`, `TrimEnd`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 3,
+  "kind": "written-twice",
+  "subject": "src/Identity.API/Models/, src/Identity.API/Quickstart/",
+  "says": "declare 4 of the same concepts, each for itself; all have the same names inside",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "src/Identity.API/Quickstart/Consent/ConsentInputModel.cs",
+    "text": "`ConsentInputModel`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "src/Identity.API/Quickstart/Consent/ConsentOptions.cs",
+    "text": "`ConsentOptions`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "src/Identity.API/Quickstart/Consent/ConsentViewModel.cs",
+    "text": "`ConsentViewModel`: the same names"
+   },
+   {
+    "line": 6,
+    "path": "src/Identity.API/Quickstart/Consent/ProcessConsentResult.cs",
+    "text": "`ProcessConsentResult`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 4,
+  "kind": "written-twice",
+  "subject": "Outbox",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "src/Catalog.API/Infrastructure/Migrations/20231026091140_Outbox.cs",
+    "text": "`Column`, `Content`, `CreateTable`, `CreationTime`, `DateTime`, `Down` and 19 more"
+   },
+   {
+    "line": 9,
+    "path": "src/Ordering.Infrastructure/Migrations/20231026091055_Outbox.cs",
+    "text": "has also `schema`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 5,
+  "kind": "written-twice",
+  "subject": "CatalogItem",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "src/ClientApp/Models/Catalog/CatalogItem.cs",
+    "text": "`CatalogBrand`, `CatalogBrandId`, `CatalogType`, `CatalogTypeId`, `Description`, `Id` and 3 more"
+   },
+   {
+    "line": 3,
+    "path": "src/WebAppComponents/Catalog/CatalogItem.cs",
+    "text": "has also `CatalogItemType`, `PictureUrl`, lacks `PictureUri`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 6,
+  "kind": "written-twice",
+  "subject": "MainApplication",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "src/ClientApp/Platforms/Android/MainApplication.cs",
+    "text": "`CreateMauiApp`, `IntPtr`, `JniHandleOwnership`, `MainApplication`, `MauiApp`, `MauiApplication` and 3 more"
+   },
+   {
+    "line": 7,
+    "path": "src/HybridApp/Platforms/Android/MainApplication.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 7,
+  "kind": "written-twice",
+  "subject": "CatalogFacets",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "src/Catalog.API/Model/CatalogFacets.cs",
+    "text": "`BrandCounts`, `BrandTotal`, `CatalogFacetCount`, `IReadOnlyList`, `TypeCounts`, `TypeTotal`"
+   },
+   {
+    "line": 5,
+    "path": "src/WebAppComponents/Catalog/CatalogFacets.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 8,
+  "kind": "written-twice",
+  "subject": "OrderStatusChangedToPaidIntegrationEvent",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "src/Catalog.API/IntegrationEvents/Events/OrderStatusChangedToPaidIntegrationEvent.cs",
+    "text": "`IEnumerable`, `IntegrationEvent`, `OrderId`, `OrderStockItem`, `OrderStockItems`"
+   },
+   {
+    "line": 3,
+    "path": "src/Webhooks.API/IntegrationEvents/OrderStatusChangedToPaidIntegrationEvent.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ }
+]

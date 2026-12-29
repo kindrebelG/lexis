@@ -1,0 +1,98 @@
+{
+  "accept": [
+    "freight",
+    "shipping",
+    "cargo",
+    "carrier",
+    "maritime",
+    "logistics",
+    "port",
+    "transport"
+  ],
+  "boundaries": "proposed",
+  "case": "layer-first-s-1",
+  "contexts": [
+    {
+      "does": "tells where cargo is and when it arrives",
+      "name": "tracking",
+      "words": [
+        "position",
+        "arrival",
+        "delay",
+        "beacon",
+        "milestone",
+        "departure",
+        "weather",
+        "forecast",
+        "detour",
+        "geofence",
+        "locate",
+        "predict",
+        "notify",
+        "divert",
+        "estimate"
+      ]
+    },
+    {
+      "does": "keeps vehicles on the road",
+      "name": "fleet",
+      "words": [
+        "truck",
+        "trailer",
+        "engine",
+        "mileage",
+        "tire",
+        "maintenance",
+        "fuel",
+        "mechanic",
+        "inspection",
+        "breakdown",
+        "repair",
+        "refuel",
+        "service",
+        "tow",
+        "retire"
+      ]
+    },
+    {
+      "does": "sells cargo space on voyages",
+      "name": "booking",
+      "words": [
+        "reservation",
+        "capacity",
+        "rate",
+        "shipper",
+        "quotation",
+        "allotment",
+        "tariff",
+        "overbooking",
+        "deposit",
+        "sailing",
+        "reserve",
+        "quote",
+        "allot",
+        "confirm",
+        "overbook"
+      ]
+    }
+  ],
+  "packet": "P2",
+  "purpose": "A carrier: moves cargo by sea and road, clears it and keeps the fleet running.",
+  "units": {
+    "U001": 0,
+    "U002": 0,
+    "U003": 0,
+    "U004": 2,
+    "U005": 1,
+    "U006": 0,
+    "U007": 1,
+    "U008": 2,
+    "U009": 2,
+    "U010": 1,
+    "U011": 1,
+    "U012": 0,
+    "U013": 2,
+    "U014": 2,
+    "U015": 1
+  }
+}

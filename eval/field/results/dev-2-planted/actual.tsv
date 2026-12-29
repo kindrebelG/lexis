@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+actual	reversed	0	missed	packages/loot-core/src/server/db | packages/loot-core/src/server/db/index.ts :: packages/loot-core/src/server/db/index.ts
+actual	reversed	1	found	packages/desktop-client/src/components/common | packages/desktop-client/src/components/common/Modal.tsx :: packages/desktop-client/src/components/common/Modal.tsx
+actual	reversed	2	missed	packages/crdt | packages/crdt/src/proto/sync_pb.ts :: packages/crdt/src/proto/sync_pb.ts
+actual	reversed	3	found	packages/desktop-client/src/redux | packages/desktop-client/src/redux/index.ts :: packages/desktop-client/src/redux/index.ts
+actual	reversed	4	missed	packages/api | packages/api/methods.ts :: packages/api/methods.ts
+actual	reversed	5	found	packages/desktop-client/src/components/spreadsheet | packages/desktop-client/src/components/spreadsheet/CellValue.tsx :: packages/desktop-client/src/components/spreadsheet/CellValue.tsx
+actual	tangle	0	found	packages/desktop-client/src/components/budget | packages/desktop-client/src/components/forms :: packages/desktop-client/src/components/forms/LabeledCheckbox.tsx, packages/desktop-client/src/components/forms/index.tsx
+actual	tangle	1	found	packages/desktop-client/src/hooks | packages/desktop-client/src/prefs :: packages/desktop-client/src/prefs/prefsSlice.ts
+actual	tangle	2	found	packages/desktop-client/src/components | packages/desktop-client/src/budget :: packages/desktop-client/src/budget/mutations.ts, packages/desktop-client/src/budget/queries.ts
+actual	tangle	3	found	packages/desktop-client/src/components | packages/desktop-client/src/budget :: packages/desktop-client/src/budget/mutations.ts, packages/desktop-client/src/budget/queries.ts
+actual	tangle	4	found	packages/desktop-client/src/hooks | packages/desktop-client/src/redux :: packages/desktop-client/src/redux/index.ts, packages/desktop-client/src/redux/store.ts
+actual	tangle	5	found	packages/desktop-client/src/hooks | packages/desktop-client/src/redux :: packages/desktop-client/src/redux/index.ts, packages/desktop-client/src/redux/store.ts
+actual	leak	0	missed	packages/loot-core/src/server/transactions/import/parse-file.ts :: packages/loot-core/src/server/transactions/import/parse-file.ts
+actual	leak	1	missed	packages/loot-core/src/server/encryption/index.ts :: packages/loot-core/src/server/encryption/index.ts
+actual	leak	2	found	packages/sync-server/src/app-gocardless/gocardless-node.types.ts :: packages/sync-server/src/app-gocardless/gocardless-node.types.ts
+actual	leak	3	missed	packages/loot-core/src/server/encryption/index.ts :: packages/loot-core/src/server/encryption/index.ts
+actual	leak	4	found	packages/component-library/src/date-range-picker/DayRangeCalendar.tsx :: packages/component-library/src/date-range-picker/DayRangeCalendar.tsx
+actual	leak	5	found	packages/component-library/src/date-range-picker/NavRow.tsx :: packages/component-library/src/date-range-picker/NavRow.tsx
+actual	copied-type	0	found	LegendEntity :: packages/cli/reports.ts
+actual	copied-type	1	missed	NotificationWithId :: packages/loot-core/src/server/budgetfiles/notificationsSlice.ts
+actual	copied-type	2	missed	RemoveItem :: packages/loot-core/src/platform/client/browser-preload/index-types.ts
+actual	copied-type	3	found	FanChartDataPoint :: packages/desktop-client/src/undo/MonteCarloGraphTooltip.tsx
+actual	copied-type	4	found	TokenValue :: packages/loot-core/src/server/accounts/title/types.ts
+actual	copied-type	5	found	SetRuleActionEntity :: packages/sync-server/src/app-gocardless/banks/rule.ts
+actual	copied-directory	0	found	packages/component-library/src/date-range-picker_v2 :: packages/component-library/src/date-range-picker_v2/DayRangeCalendar.tsx, packages/component-library/src/date-range-picker_v2/GranularityToggle.tsx, packages/component-library/src/date-range-picker_v2/GridButton.tsx, packages/component-library/src/date-range-picker_v2/MonthGrid.tsx, packages/component-library/src/date-range-picker_v2/NavRow.ts
+actual	copied-directory	1	found	packages/desktop-client/src/news_v2 :: packages/desktop-client/src/news_v2/admonitions.ts, packages/desktop-client/src/news_v2/changelog.ts, packages/desktop-client/src/news_v2/fetchNewsFeed.ts, packages/desktop-client/src/news_v2/fixtures.ts, packages/desktop-client/src/news_v2/queries.ts, packages/desktop-client/src/news_v2/types.ts, packages/desktop-client/src/news_v2/utils.ts
+actual	copied-directory	2	found	packages/loot-core/src/shared_v2 :: packages/loot-core/src/shared_v2/arithmetic.ts, packages/loot-core/src/shared_v2/async.ts, packages/loot-core/src/shared_v2/constants.ts, packages/loot-core/src/shared_v2/currencies.ts, packages/loot-core/src/shared_v2/dashboard.ts, packages/loot-core/src/shared_v2/environment.browser.ts, packages/loot-core/src/shared_v2/environment.ts, packages/loot-core/src/sh
+actual	copied-directory	3	found	packages/desktop-client/src/payees_v2 :: packages/desktop-client/src/payees_v2/index.ts, packages/desktop-client/src/payees_v2/location-adapters.ts, packages/desktop-client/src/payees_v2/location-platform.mobile.ts, packages/desktop-client/src/payees_v2/location-platform.ts, packages/desktop-client/src/payees_v2/location-service.ts, packages/desktop-client/src/payees_v2/location.ts, packages/deskt
+actual	copied-directory	4	found	packages/component-library/src/themes/source_v2 :: packages/component-library/src/themes/source_v2/color.ts, packages/component-library/src/themes/source_v2/colors.ts, packages/component-library/src/themes/source_v2/contrastPairs.ts, packages/component-library/src/themes/source_v2/derive.ts, packages/component-library/src/themes/source_v2/generate.ts, packages/component-library/src/themes/source_v
+actual	copied-directory	5	found	packages/sync-server/src/app-gocardless_v2 :: packages/sync-server/src/app-gocardless_v2/app-gocardless.ts, packages/sync-server/src/app-gocardless_v2/bank-factory.ts, packages/sync-server/src/app-gocardless_v2/errors.ts, packages/sync-server/src/app-gocardless_v2/gocardless-node.types.ts, packages/sync-server/src/app-gocardless_v2/gocardless.types.ts, packages/sync-server/src/app-gocardless_v2/ut
+actual	harmless	0	same	

@@ -1,0 +1,62 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "loot-core/src/server/cloud-storage.ts:371 upload() does zip, encryption, prefs and raw HTTP headers in one function, beside sqlite export at :140ff."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "desktop-client/src/budgetfiles/budgetfilesSlice.ts:87 the thunks just send() to the backend, so storage/security/network are mostly payload names (importer count is 29 files, not 10)."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "loot-core/src/platform/server/connection/index.ts:4 and shared/schedules.ts:5 import from server/, so lower layers really do reach back into it."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "loot-core/src/types/server-events.ts:1 is a type-only import of a one-line union used in one event type."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "desktop-client/src/modals/modalsSlice.ts:29-30 only reuses two component prop types for modal options, ordinary wiring."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "desktop-client/src/util/error.ts:98-299 is one cohesive module of error-message formatters; splitting by caller would improve little."
+ },
+ {
+  "id": 11,
+  "label": "true-useful",
+  "note": "desktop-client/src/components/mobile/utils.ts:16 and hooks/useDisplayPayee.tsx:173 are two getPrettyPayee versions that have diverged (Split, transfer wording, new: ids)."
+ },
+ {
+  "id": 12,
+  "label": "true-idle",
+  "note": "loot-core/src/server/cloud-storage.ts:38 is the server wire record and types/file.ts:36 the client view (cloudFileId, state), an intended mapping."
+ },
+ {
+  "id": 13,
+  "label": "true-useful",
+  "note": "sync-server/src/app-enablebanking/services/enablebanking-service.ts:57 redeclares the same API response as loot-core/src/types/models/enablebanking.ts:30, without access."
+ },
+ {
+  "id": 14,
+  "label": "true-idle",
+  "note": "ci-actions/src/news-feed/parse.ts:10 documents the deliberate mirror with a schema version for separately released code."
+ },
+ {
+  "id": 16,
+  "label": "true-useful",
+  "note": "hooks/useFormulaExecution.ts:35 and components/formula/QueryManager.tsx:43 declare the same formula query config, differing only in Partial<TimeFrame>."
+ },
+ {
+  "id": 17,
+  "label": "false",
+  "note": "component-library/src/icons/v1/Calendar.tsx:7 and v2/Calendar.tsx:7 have different viewBox and paths; v1 and v2 are different icon sets sharing only a few names."
+ }
+]

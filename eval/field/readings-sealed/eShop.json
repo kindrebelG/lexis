@@ -1,0 +1,277 @@
+{
+ "repo": "eShop",
+ "summary": "A .NET reference e-commerce system (AdventureWorks) split into separately deployed services (Catalog, Basket, Ordering, Identity, Webhooks, OrderProcessor, PaymentProcessor) with web, hybrid and MAUI clients, orchestrated by an Aspire AppHost. Services talk through integration events on RabbitMQ (EventBus abstractions plus EventBusRabbitMQ) and, for queries, HTTP or gRPC. Only Ordering is layered: Ordering.API depends on Ordering.Infrastructure, which depends on Ordering.Domain, and the domain references no other project. The other services are single projects where endpoints or handlers use the DbContext or repository directly. The real module boundaries are the service projects and they hold well; the leaks are OrderProcessor reading Ordering's tables, and client-side catalog code written more than once.",
+ "layers": [
+  [
+   "src/eShop.AppHost"
+  ],
+  [
+   "src/WebApp",
+   "src/HybridApp",
+   "src/ClientApp",
+   "src/WebhookClient"
+  ],
+  [
+   "src/WebAppComponents"
+  ],
+  [
+   "src/Catalog.API",
+   "src/Basket.API",
+   "src/Ordering.API",
+   "src/Identity.API",
+   "src/Webhooks.API",
+   "src/OrderProcessor",
+   "src/PaymentProcessor"
+  ],
+  [
+   "src/Ordering.Infrastructure"
+  ],
+  [
+   "src/Ordering.Domain",
+   "src/IntegrationEventLogEF",
+   "src/EventBusRabbitMQ"
+  ],
+  [
+   "src/EventBus",
+   "src/eShop.ServiceDefaults",
+   "src/Shared"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "catalog",
+   "paths": [
+    "src/Catalog.API/"
+   ],
+   "about": "Products, brands, types, stock, semantic search, price-change events",
+   "basis": "directory"
+  },
+  {
+   "name": "basket",
+   "paths": [
+    "src/Basket.API/"
+   ],
+   "about": "Per-user shopping basket over gRPC, stored in Redis",
+   "basis": "directory"
+  },
+  {
+   "name": "ordering",
+   "paths": [
+    "src/Ordering.API/",
+    "src/Ordering.Domain/",
+    "src/Ordering.Infrastructure/"
+   ],
+   "about": "Order and buyer aggregates, commands, queries, order state machine",
+   "basis": "directory"
+  },
+  {
+   "name": "order grace period",
+   "paths": [
+    "src/OrderProcessor/"
+   ],
+   "about": "Background job that confirms the grace period of submitted orders",
+   "basis": "directory"
+  },
+  {
+   "name": "payment",
+   "paths": [
+    "src/PaymentProcessor/"
+   ],
+   "about": "Simulated payment in response to stock-confirmed events",
+   "basis": "directory"
+  },
+  {
+   "name": "identity",
+   "paths": [
+    "src/Identity.API/"
+   ],
+   "about": "Authentication and user accounts (IdentityServer)",
+   "basis": "directory"
+  },
+  {
+   "name": "webhooks",
+   "paths": [
+    "src/Webhooks.API/"
+   ],
+   "about": "Webhook subscriptions and delivery",
+   "basis": "directory"
+  },
+  {
+   "name": "webhook client",
+   "paths": [
+    "src/WebhookClient/"
+   ],
+   "about": "Sample subscriber that registers hooks and shows what it receives",
+   "basis": "directory"
+  },
+  {
+   "name": "web storefront",
+   "paths": [
+    "src/WebApp/",
+    "src/WebAppComponents/"
+   ],
+   "about": "Blazor shop, chatbot and reusable catalog components",
+   "basis": "my own reading"
+  },
+  {
+   "name": "hybrid app",
+   "paths": [
+    "src/HybridApp/"
+   ],
+   "about": "MAUI Blazor catalog app",
+   "basis": "directory"
+  },
+  {
+   "name": "native mobile app",
+   "paths": [
+    "src/ClientApp/"
+   ],
+   "about": "MAUI MVVM shopping app",
+   "basis": "directory"
+  }
+ ],
+ "shared": [
+  "src/EventBus/",
+  "src/EventBusRabbitMQ/",
+  "src/IntegrationEventLogEF/",
+  "src/eShop.ServiceDefaults/",
+  "src/Shared/",
+  "src/eShop.AppHost/"
+ ],
+ "findings": [
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/OrderProcessor/Services/GracePeriodOrdersRepository.cs",
+    "src/Ordering.Infrastructure"
+   ],
+   "says": "OrderProcessor queries Ordering's private table with hand-written SQL, including schema, column names and the status string. A change to Ordering's mapping or enum breaks it with no compile error, and the error path just returns an empty list.",
+   "evidence": [
+    "src/OrderProcessor/Services/GracePeriodOrdersRepository.cs:24-28 SELECT \"Id\" FROM ordering.orders ... \"OrderStatus\" = 'Submitted'",
+    "src/OrderProcessor/Services/GracePeriodOrdersRepository.cs:41-45 NpgsqlException is logged and an empty list returned",
+    "src/Ordering.Infrastructure/OrderingContext.cs:36 Ordering owns the 'ordering' schema",
+    "src/eShop.AppHost/AppHost.cs:47-50 order-processor is given orderingdb and waits for ordering-api because it holds the migrations"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "src/HybridApp/Services/CatalogService.cs",
+    "src/WebAppComponents/Services/CatalogService.cs",
+    "src/HybridApp/Components/Pages/Catalog/CatalogSearch.razor"
+   ],
+   "says": "HybridApp references WebAppComponents but reimplements its catalog HTTP client method for method and keeps its own catalog pages. The copies have drifted: the shared client has facet counts and the hybrid one does not.",
+   "evidence": [
+    "src/HybridApp/HybridApp.csproj:73 ProjectReference to WebAppComponents",
+    "src/HybridApp/Services/CatalogService.cs:8-68 second ICatalogService implementation",
+    "src/WebAppComponents/Services/CatalogService.cs:7-83 original, with GetCatalogFacets at line 52",
+    "src/HybridApp/Components/Pages/Catalog/CatalogSearch.razor:64-74 own single-select filter component"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "src/Catalog.API/Apis/CatalogApi.cs"
+   ],
+   "says": "One 468-line static class holds versioned route registration, EF query composition, facet counting, vector search, picture file serving, MIME mapping and the price-change outbox flow. Splitting reads, search, pictures and writes (with the price-change rule in one application method) is the obvious refactor.",
+   "evidence": [
+    "src/Catalog.API/Apis/CatalogApi.cs:13-120 route table",
+    "src/Catalog.API/Apis/CatalogApi.cs:131-205 EF queries and facet rules",
+    "src/Catalog.API/Apis/CatalogApi.cs:263-272 file provider access",
+    "src/Catalog.API/Apis/CatalogApi.cs:313-335 pgvector similarity queries",
+    "src/Catalog.API/Apis/CatalogApi.cs:394-410 price change, outbox save and publish"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "src/Ordering.API/Application/IntegrationEvents/OrderingIntegrationEventService.cs",
+    "src/Catalog.API/IntegrationEvents/CatalogIntegrationEventService.cs",
+    "src/IntegrationEventLogEF"
+   ],
+   "says": "The outbox publish protocol (mark in progress, publish, mark published or failed) is written separately in Catalog and Ordering, while the shared IntegrationEventLogEF stops at the log table. A retry or dispatcher fix has to be made in both.",
+   "evidence": [
+    "src/Ordering.API/Application/IntegrationEvents/OrderingIntegrationEventService.cs:17-32",
+    "src/Catalog.API/IntegrationEvents/CatalogIntegrationEventService.cs:11-26",
+    "src/IntegrationEventLogEF/Services/IntegrationEventLogService.cs:34-59 storage and state changes only"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "src/ClientApp/Services/Basket/Protos/basket.proto",
+    "src/Basket.API/Proto/basket.proto"
+   ],
+   "says": "ClientApp keeps a hand copy of the basket contract, differing only in namespace, plus checked-in generated code, whereas WebApp links the server's proto. Contract changes will not reach the mobile app automatically.",
+   "evidence": [
+    "src/ClientApp/Services/Basket/Protos/basket.proto:3 csharp_namespace is the only difference",
+    "src/WebApp/WebApp.csproj:31 links ..\\Basket.API\\Proto\\basket.proto",
+    "src/ClientApp/ClientApp.csproj:80 compiles the local copy with CompileOutputs=false"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "other",
+   "where": [
+    "src/EventBusRabbitMQ/RabbitMQEventBus.cs"
+   ],
+   "says": "The shared production event bus contains a test hook: any message whose body contains 'throw-fake-exception' throws, and is then acked and dropped. User-supplied text carried in an event could trigger it.",
+   "evidence": [
+    "src/EventBusRabbitMQ/RabbitMQEventBus.cs:163-166 fake exception on message content",
+    "src/EventBusRabbitMQ/RabbitMQEventBus.cs:170-180 exception is logged and the message acked"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "src/eShop.AppHost/Extensions.cs"
+   ],
+   "says": "AppHost's Extensions file bundles unrelated wiring: forwarded-headers hooks, AI provider setup and the mobile BFF's route table, which restates Catalog's endpoints and API versions by hand.",
+   "evidence": [
+    "src/eShop.AppHost/Extensions.cs:20 forwarded headers hook",
+    "src/eShop.AppHost/Extensions.cs:90-92 chat model wiring",
+    "src/eShop.AppHost/Extensions.cs:97-161 ConfigureMobileBffRoutes listing each catalog path",
+    "src/Catalog.API/Apis/CatalogApi.cs:22-97 the routes being mirrored"
+   ],
+   "worth": "low",
+   "confidence": "medium"
+  }
+ ],
+ "fine": [
+  {
+   "where": "*/IntegrationEvents/Events in Ordering.API, Catalog.API, WebApp, Webhooks.API, PaymentProcessor, Basket.API",
+   "why": "The same event names are redeclared per service, each with only the fields it reads. That keeps services independently deployable; OrderStatus is serialised as a string (OrderStatus.cs:5), so string-typed consumers match."
+  },
+  {
+   "where": "src/Ordering.Domain and src/Ordering.Infrastructure",
+   "why": "Domain holds repository interfaces and rules, infrastructure implements them; the dependency points inward. The MediatR INotification reference in Entity.cs is a small, deliberate dependency."
+  },
+  {
+   "where": "src/Ordering.API/Application/Queries/OrderQueries.cs",
+   "why": "Queries go straight to OrderingContext and bypass repositories and aggregates on purpose (CQRS read side)."
+  },
+  {
+   "where": "src/Catalog.API/Model/CatalogItem.cs and src/WebAppComponents/Catalog/CatalogItem.cs",
+   "why": "Server entity and client DTO have different shapes and audiences; sharing one type would couple the UI to the database model. The same applies to CreateOrderRequest in WebApp and Ordering.API."
+  },
+  {
+   "where": "src/Shared",
+   "why": "Loose files compiled into several projects via Compile Include; they are tiny hosting helpers and do not warrant a library."
+  },
+  {
+   "where": "src/WebApp/Services/ProductImageUrlProvider.cs and src/HybridApp/Services/ProductImageUrlProvider.cs",
+   "why": "Two implementations of one interface with genuinely different URL rules (proxy path versus BFF host)."
+  }
+ ]
+}

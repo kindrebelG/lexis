@@ -1,0 +1,563 @@
+[
+ {
+  "repo": "0xJacky/nginx-ui",
+  "to": "sqlite",
+  "places": [
+   "internal/kernel/boot.go:174 db := cosy.InitDB(sqlite.Open(path.Dir(cSettings.ConfPath), settings.DatabaseSettings))",
+   "internal/user/reset_password.go:60 db := cosy.InitDB(sqlite.Open(path.Dir(cSettings.ConfPath), settings.DatabaseSettings))",
+   "internal/cmd/cert.go:176 db := cosy.InitDB(sqlite.Open(filepath.Dir(cSettings.ConfPath), settings.DatabaseSettings))",
+   "internal/cmd/reset_mfa.go:34 db := cosy.InitDB(sqlite.Open(directory, settings.DatabaseSettings))"
+  ],
+  "id": 0,
+  "true_places": 4,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "All four call cosy.InitDB(sqlite.Open(...)), but they are separate entry points (server boot and the reset-password, cert and reset-MFA CLI commands), each its own composition root with different prior checks and migrations. There is no shared caller that could pass a handle in; at most a small open helper would remove the repeated line."
+ },
+ {
+  "repo": "ArchiveBox/ArchiveBox",
+  "to": "sqlite3",
+  "places": [
+   "archivebox/core/collection_dedupe.py:135 db = sqlite3.connect(index, timeout=0.5)",
+   "archivebox/personas/importers.py:578 with sqlite3.connect(f\"{cookie_db.as_uri()}?mode=ro\", uri=True) as conn:",
+   "archivebox/personas/state_forms.py:252 with sqlite3.connect(database.as_uri() + \"?mode=ro\", uri=True, timeout=0.1) as connection:",
+   "archivebox/core/card_cache.py:88 self.connection = sqlite3.connect(path.as_uri() + \"?mode=ro\", uri=True, timeout=0)",
+   "archivebox/misc/db.py:305 else sqlite3.connect(f\"{Path(config.DATABASE_NAME).absolute().as_uri()}?mode=ro\", uri=True),"
+  ],
+  "id": 1,
+  "true_places": 5,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "All five call sqlite3.connect, but on different databases (a dedupe index, Chrome cookie files in two places, the Django DB for a cache version check and for a pre-Django config read) with different modes, timeouts and lifetimes. There is no single connection to hand around."
+ },
+ {
+  "repo": "ArchiveBox/ArchiveBox",
+  "to": "psycopg",
+  "places": [
+   "archivebox/progressmonitor/frames.py:36 async with await psycopg.AsyncConnection.connect(",
+   "archivebox/misc/db.py:266 return psycopg.connect("
+  ],
+  "id": 2,
+  "true_places": 2,
+  "false_places": 0,
+  "worth": "consider",
+  "reason": "frames.py opens its own async LISTEN connection, so handing it the sync one from _psycopg_connect would not work. It does, however, rebuild the parameters from Django settings and skip postgres_connection_options (writer selection for multi-host), so sharing the parameter builder is worth weighing."
+ },
+ {
+  "repo": "HKUDS/nanobot",
+  "to": "sqlite3",
+  "places": [
+   "nanobot/channels/linear/state.py:52 with closing(sqlite3.connect(self.path, timeout=10)) as connection:",
+   "nanobot/channels/outbox.py:37 db = sqlite3.connect(self.path)",
+   "nanobot/utils/media_metadata.py:42 with closing(sqlite3.connect(index.as_uri() + \"?mode=ro\", uri=True, timeout=0)) as db:",
+   "nanobot/llm_usage/store.py:152 connection = sqlite3.connect(",
+   "nanobot/session/sqlite_store.py:221 connection = sqlite3.connect(",
+   "scripts/ci_coverage_map.py:49 with closing(sqlite3.connect(str(coverage_db))) as db:"
+  ],
+  "id": 3,
+  "true_places": 6,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "All six call sqlite3.connect, but on unrelated database files (Linear state, outbox, read-only image-dimension index, LLM usage, sessions, a CI script's .coverage), each with its own pragmas, lifetime and threading. There is no single connection to build once and inject."
+ },
+ {
+  "repo": "LibreChat-AI/LibreChat",
+  "to": "mongoose",
+  "places": [
+   "config/postgres.js:14 connectDb: () => mongoose.connect(process.env.MONGO_URI, { autoCreate: false, autoIndex: false }),",
+   "config/recover-code-uploads.js:15 await mongoose.connect(process.env.MONGO_URI, {",
+   "config/repair-authorization-duplicates.js:25 await mongoose.connect(process.env.MONGO_URI, {",
+   "packages/api/src/agents/a2a/server/serving.helper.ts:91 await mongoose.connect(mongo.getUri(), { autoIndex: false });",
+   "packages/data-schemas/misc/ferretdb/schemas.ts:65 const registry = createModels(new mongoose.Mongoose());",
+   "packages/data-schemas/src/tenant/harness.ts:36 await mongoose.connect(await engine.connect());"
+  ],
+  "id": 4,
+  "true_places": 5,
+  "false_places": 1,
+  "worth": "ignore",
+  "reason": "schemas.ts:65 only builds a throwaway Mongoose registry and never connects. The other five are separate processes (CLI maintenance scripts and test harnesses), each with its own deliberate options, and the config scripts already inject connect or the connection into their commands."
+ },
+ {
+  "repo": "LibreChat-AI/LibreChat",
+  "to": "redis",
+  "places": [
+   "api/server/experimental.js:215 const redis = new Redis.Cluster(uris, {",
+   "config/flush-cache.js:156 redis = new IoRedis.Cluster(",
+   "otel/langfuse-fanout/cmd/langfuse-fanout/upload.go:73 client := redis.NewClient(options)",
+   "packages/api/src/cache/cacheFactory.ts:203 const store = new ConnectRedis({ client: redisClient, ttl, prefix: namespace });",
+   "packages/api/src/cache/redisClients.ts:78 ? new IoRedis(cacheConfig.REDIS_URI!, redisOptions)"
+  ],
+  "id": 5,
+  "true_places": 4,
+  "false_places": 1,
+  "worth": "ignore",
+  "reason": "cacheFactory.ts:203 only wraps the already-shared ioredisClient in a session store. The others are the server's single client module, a standalone flush script, an experimental cluster launcher's startup flush and a separate Go binary, which cannot usefully be handed one connection."
+ },
+ {
+  "repo": "LibreChat-AI/LibreChat",
+  "to": "meilisearch",
+  "places": [
+   "api/server/routes/search.js:18 const client = new MeiliSearch({",
+   "api/db/indexSync.js:26 MeiliSearchClient.instance = new MeiliSearch({",
+   "packages/data-schemas/src/models/plugins/mongoMeili.ts:1585 const client = new MeiliSearch({ host, apiKey, timeout: meiliRequestTimeoutMs });"
+  ],
+  "id": 6,
+  "true_places": 3,
+  "false_places": 0,
+  "worth": "consider",
+  "reason": "All three construct a MeiliSearch client from the same host and key: search.js builds one on every health check, indexSync.js keeps its own singleton, and mongoMeili.ts builds one per plugin registration with a 10s timeout. A shared factory would help, but the sites span the api app and the data-schemas package and differ in timeout and lifetime."
+ },
+ {
+  "repo": "MervinPraison/PraisonAI",
+  "to": "sqlite3",
+  "places": [
+   "src/praisonai-agents/praisonaiagents/telemetry/durable_sink.py:86 self._conn = sqlite3.connect(self.db_path, check_same_thread=False)",
+   "src/praisonai-bot/praisonai_bot/bots/_dlq.py:143 conn = sqlite3.connect(str(self.path))",
+   "src/praisonai-bot/praisonai_bot/bots/_idempotency.py:149 conn = sqlite3.connect(str(self.path), timeout=30)",
+   "src/praisonai-bot/praisonai_bot/bots/_ingress.py:240 conn = sqlite3.connect(str(self.path))",
+   "src/praisonai-bot/praisonai_bot/bots/_outbox.py:208 conn = sqlite3.connect(str(self.path))",
+   "src/praisonai-bot/praisonai_bot/bots/_session.py:333 conn = sqlite3.connect(path.as_uri() + \"?mode=ro\", uri=True, timeout=0.2)"
+  ],
+  "id": 7,
+  "true_places": 6,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "All six lines call sqlite3.connect, but on different database files: a token ledger that holds its own injected-path connection, per-store `_connect()` helpers (DLQ, idempotency, ingress, outbox) that open per operation under a lock, and a one-off read-only probe of an agent's memory file. There is no single connection to share, and each store already takes its path as a parameter."
+ },
+ {
+  "repo": "MervinPraison/PraisonAI",
+  "to": "redis",
+  "places": [
+   "src/praisonai-bot/praisonai_bot/bots/_admission.py:790 client = redis.Redis.from_url(",
+   "src/praisonai-bot/praisonai_bot/bots/_idempotency.py:741 client = redis.from_url(url, decode_responses=True)",
+   "examples/managed-agents/persistence/redis_managed.py:52 rc = redis_lib.Redis(host=\"localhost\", port=6379, password=\"myredissecret\", decode_responses=True)",
+   "examples/persistence/redis_state_store.py:124 r = redis_lib.Redis(host=REDIS_HOST, port=REDIS_PORT, password=REDIS_PASSWORD)",
+   "src/praisonai-bot/praisonai_bot/bots/_redis_turn_lock.py:320 client = aioredis.from_url(url, decode_responses=True)",
+   "src/praisonai-bot/praisonai_bot/gateway/rate_limiter.py:277 client = redis.Redis.from_url(url, **opts)"
+  ],
+  "id": 8,
+  "true_places": 6,
+  "false_places": 0,
+  "worth": "consider",
+  "reason": "All six build a Redis client. The two examples are standalone scripts and the bot factories mix sync and async clients, separate URLs and timeouts, but several reuse the gateway's RedisConfig and server.py calls build_auth_rate_limiter several times, so a shared client per config is a fair question."
+ },
+ {
+  "repo": "MervinPraison/PraisonAI",
+  "to": "boto3",
+  "places": [
+   "src/praisonai-agents/praisonaiagents/knowledge/cloud.py:117 boto3.client(\"s3\").download_file(bucket, key, dest)",
+   "src/praisonai/praisonai/persistence/state/dynamodb.py:52 self._client = boto3.client("
+  ],
+  "id": 9,
+  "true_places": 2,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "One builds an S3 client inside a download helper in the agents package, the other a DynamoDB client in a state store's constructor in a separate package. They are different services with nothing to share."
+ },
+ {
+  "repo": "OpenByteInc/QuantDinger",
+  "to": "redis",
+  "places": [
+   "backend_api_python/app/openapi/routes/health.py:148 client = redis.Redis.from_url(url, socket_connect_timeout=1, socket_timeout=1)",
+   "backend_api_python/app/services/account_changes.py:16 return redis.Redis.from_url(cache_redis_url(), decode_responses=True,",
+   "backend_api_python/app/services/fast_analysis_tasks.py:59 return redis.Redis.from_url(celery_broker_url(), socket_connect_timeout=2, socket_timeout=2)",
+   "backend_api_python/app/services/market/chart_relay.py:135 client = Redis.from_url(cache_redis_url(), socket_timeout=1, socket_connect_timeout=1)",
+   "backend_api_python/app/services/market/entitlements.py:36 return redis.Redis.from_url(cache_redis_url(), socket_timeout=0.3, socket_connect_timeout=0.3)",
+   "backend_api_python/app/services/market/forthright_stream.py:31 return redis.Redis.from_url(cache_redis_url(), socket_timeout=0.4, socket_connect_timeout=0.4,"
+  ],
+  "id": 10,
+  "true_places": 6,
+  "false_places": 0,
+  "worth": "consider",
+  "reason": "All six build a Redis client from shared URL helpers, mostly in cached factories, and AccountChangeStore already accepts an injected client. A central factory could reduce the number of pools, but timeouts, decode_responses, sync/async use and broker versus cache URL differ, and the health probe is deliberately fresh."
+ },
+ {
+  "repo": "OpenByteInc/QuantDinger",
+  "to": "psycopg2",
+  "places": [
+   "backend_api_python/app/workers/lease_heartbeat.py:39 conn = psycopg2.connect(**params)",
+   "backend_api_python/app/commands/storage_upkeep.py:72 db = psycopg2.connect(os.environ[\"DATABASE_URL\"], cursor_factory=RealDictCursor, connect_timeout=5)",
+   "backend_api_python/app/research/equity_store.py:50 return psycopg2.connect(host=os.getenv(\"RESEARCH_DB_HOST\", \"research-db\"),",
+   "backend_api_python/app/utils/db_postgres.py:164 _connection_pool = pool.ThreadedConnectionPool(",
+   "backend_api_python/scripts/build_default_global_universe_seed.py:81 with psycopg2.connect(database_url) as connection:"
+  ],
+  "id": 11,
+  "true_places": 5,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "All five open a connection or pool, but the heartbeat is deliberately independent of the app pool (and already takes an injectable `connect`), equity_store targets a separate research database with its own roles, and the other two are standalone CLI scripts."
+ },
+ {
+  "repo": "SigNoz/signoz",
+  "to": "sqlite",
+  "places": [
+   "ee/authz/openfgaserver/sqlstore.go:17 return sqlite.NewWithDB(store.SQLDB(), &sqlcommon.Config{",
+   "pkg/authz/openfgaserver/sqlstore.go:15 return sqlite.NewWithDB(store.SQLDB(), &sqlcommon.Config{"
+  ],
+  "id": 12,
+  "true_places": 0,
+  "false_places": 2,
+  "worth": "ignore",
+  "reason": "Both sqlite.NewWithDB calls wrap the already-open handle from store.SQLDB() as an OpenFGA datastore. The connection is already made elsewhere and passed in as a parameter, which is what the remark asks for."
+ },
+ {
+  "repo": "SigNoz/signoz",
+  "to": "smtp",
+  "places": [
+   "pkg/alertmanager/alertmanagernotify/email/email.go:186 c, err = smtp.NewClient(conn, n.conf.Smarthost.Host)",
+   "pkg/smtp/client/smtp.go:103 smtpClient, err = smtp.NewClient(conn, c.host)"
+  ],
+  "id": 13,
+  "true_places": 2,
+  "false_places": 0,
+  "worth": "consider",
+  "reason": "Both dial and call smtp.NewClient for each send, so there is no long-lived connection to inject. email.go (adapted from Prometheus) does repeat the dial, TLS and auth flow of pkg/smtp/client, so consolidating them is debatable but possible."
+ },
+ {
+  "repo": "TNTcraftHIM/Piik",
+  "to": "rusqlite",
+  "places": [
+   "crates/server/src/app.rs:3572 let database = rusqlite::Connection::open(directory.path().join(\"app.sqlite\"))?;",
+   "crates/server/src/app_domain.rs:1925 let database = rusqlite::Connection::open(data.path().join(\"domain/channel.sqlite\")).unwrap();",
+   "crates/server/src/app_sites.rs:632 let db = Connection::open(&path)?;",
+   "crates/server/src/app_windows/receipt.rs:193 let db = Connection::open(book.db()).unwrap();",
+   "crates/server/src/domain.rs:1587 let failure = rusqlite::Connection::open(&path).unwrap();",
+   "crates/core/src/storage.rs:1533 let connection = Connection::open(&path).unwrap();"
+  ],
+  "id": 14,
+  "true_places": 6,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "All six open a SQLite connection, but every one is in test code, deliberately opening a second handle on a temp database to plant bad schema versions or triggers, or to inspect state behind the store's back. Injecting a shared connection would defeat those tests."
+ },
+ {
+  "repo": "TencentCloud/Octop",
+  "to": "sqlite3",
+  "places": [
+   "src/octop/api/routers/chat/serialize.py:490 conn = sqlite3.connect(uri, uri=True, check_same_thread=False)",
+   "src/octop/infra/agents/memory/sqlite_restore.py:142 with closing(sqlite3.connect(staging, timeout=5)) as staged:",
+   "src/octop/infra/agents/memory/sqlite_storage.py:123 with closing(sqlite3.connect(path.as_uri() + \"?mode=ro\", uri=True, timeout=2)) as conn:",
+   "src/octop/infra/agents/memory/thread_cleanup.py:610 conn = sqlite3.connect(f\"{path.resolve().as_uri()}?mode=ro\", uri=True)",
+   "src/octop/infra/agents/memory_default_space.py:60 conn = sqlite3.connect(f\"file:{db_path}?mode=ro\", uri=True)",
+   "src/octop/infra/backup/chats.py:68 conn = sqlite3.connect(path)"
+  ],
+  "id": 15,
+  "true_places": 6,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "All six open connections, but to different files for deliberately isolated purposes: a read-only checkpoint snapshot, a staging restore copy, read-only inspection and freelist probes, a table-prefix check and a backup-snapshot scrub. Handing in one shared connection would break that isolation and the path-specific modes."
+ },
+ {
+  "repo": "Zackriya-Solutions/meetily",
+  "to": "sqlite3",
+  "places": [
+   "backend/app/schema_validator.py:16 with sqlite3.connect(self.db_path) as conn:",
+   "backend/app/db.py:47 with sqlite3.connect(self.db_path) as conn:",
+   "scripts/inject_transcript.py:140 conn = sqlite3.connect(db_path)"
+  ],
+  "id": 16,
+  "true_places": 3,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "All three call sqlite3.connect, but short-lived per-operation connections to a local file are normal and db.py does the same in other methods. inject_transcript.py is a standalone script, so there is nothing to hand it a connection."
+ },
+ {
+  "repo": "agentscope-ai/QwenPaw",
+  "to": "sqlite3",
+  "places": [
+   "plugins/channel/imessage/qwenpaw_channel_imessage/platform.py:77 self._conn = sqlite3.connect(",
+   "src/qwenpaw/agents/context/scroll/history.py:221 conn = sqlite3.connect(",
+   "src/qwenpaw/agents/context/scroll/memoryspace.py:386 self._conn = sqlite3.connect(main, uri=True)",
+   "src/qwenpaw/app/chats/legacy_cleanup.py:242 with closing(sqlite3.connect(uri, uri=True)) as source:",
+   "src/qwenpaw/app/chats/legacy_maintenance.py:64 sqlite3.connect(sqlite_uri(path, \"ro\"), uri=True),",
+   "src/qwenpaw/app/chats/legacy_reconstruction.py:23 connection = sqlite3.connect(uri, uri=True)"
+  ],
+  "id": 17,
+  "true_places": 6,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "All six open sqlite, but on separate files or in-memory scratch (iMessage chat DB, scroll history, scratch memory, transcript catalog, legacy cleanup and reconstruction), mostly short-lived and read-only. URI building is already shared through sqlite_uri, and one injected connection would be wrong."
+ },
+ {
+  "repo": "ccfos/nightingale",
+  "to": "gomail",
+  "places": [
+   "alert/sender/email.go:63 d := gomail.NewDialer(conf.Host, conf.Port, conf.User, conf.Pass)",
+   "alert/sender/provider/email_provider.go:39 m := gomail.NewMessage()",
+   "memsto/notify_channel_cache.go:526 d := gomail.NewDialer(conf.Host, conf.Port, conf.Username, conf.Password)"
+  ],
+  "id": 18,
+  "true_places": 2,
+  "false_places": 1,
+  "worth": "ignore",
+  "reason": "email_provider.go:39 is gomail.NewMessage, which only builds a message. The two NewDialer calls use different configs (global SMTPConfig versus per-channel settings) inside their own long-lived sender loops, so there is no single connection to inject."
+ },
+ {
+  "repo": "ccfos/nightingale",
+  "to": "gorm",
+  "places": [
+   "dskit/sqlbase/base.go:19 db, err := gorm.Open(dialector, &gorm.Config{})",
+   "pkg/ormx/ormx.go:91 _, err := gorm.Open(tempDialector, gconfig)",
+   "dskit/clickhouse/clickhouse.go:117 db, err := gorm.Open("
+  ],
+  "id": 19,
+  "true_places": 3,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "All three call gorm.Open, but for different targets: a generic datasource helper taking a dialector, a temporary SQLite open in ormx that creates the database file, and a ClickHouse datasource client built from that datasource's config. These cannot share one handle."
+ },
+ {
+  "repo": "ccfos/nightingale",
+  "to": "redis",
+  "places": [
+   "models/ai_assistant_lock.go:30 chatLockReleaseScript = redis.NewScript(`",
+   "aiagent/a2a/taskstore/redis_store.go:134 var createScript = redis.NewScript(`",
+   "aiagent/tools/update_proposal.go:69 var getDelScript = redis.NewScript(`",
+   "storage/redis.go:70 redisClient = redis.NewClient(redisOptions)"
+  ],
+  "id": 20,
+  "true_places": 1,
+  "false_places": 3,
+  "worth": "ignore",
+  "reason": "Three of the places are redis.NewScript, which only defines Lua scripts. storage/redis.go:70 is inside the NewRedis factory, which already returns the client to be handed to its users (for example AcquireChatLock takes rds)."
+ },
+ {
+  "repo": "convex/convex-backend",
+  "to": "aws",
+  "places": [
+   "crates/s3_exports/src/destination.rs:509 s3: aws_sdk_s3::Client::from_conf(s3.build()),",
+   "crates/aws_s3/src/storage.rs:249 anyhow::Ok(Client::from_conf(s3_config))",
+   "crates/aws_utils/src/bin/demo_test_credentials.rs:32 let client = s3::Client::new(&conf);",
+   "crates/aws_utils/src/firehose/aws.rs:113 let client = aws_sdk_firehose::Client::new(&config);",
+   "crates/aws_utils/src/s3.rs:65 let s3_client = Client::from_conf(config);"
+  ],
+  "id": 21,
+  "true_places": 5,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "These are different things: an export client built from the customer's own credentials, a cached S3 client for storage, a cached Firehose client, a demo binary, and the S3Client constructor with its own retry and timeout settings. One shared connection would not fit them."
+ },
+ {
+  "repo": "deeplethe/sandstorm",
+  "to": "rusqlite",
+  "places": [
+   "crates/sandstorm-core/src/master/demote.rs:132 db: Connection::open(path).unwrap(),",
+   "crates/sandstorm-core/src/master/series.rs:63 let conn = Connection::open(path)?;",
+   "crates/sandstorm-core/src/state.rs:217 let conn = Connection::open(path)"
+  ],
+  "id": 22,
+  "true_places": 3,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "state.rs and series.rs are the constructors of two separate stores on separate database files, each owning its connection. demote.rs:132 is a test harness opening a side handle to age timestamps."
+ },
+ {
+  "repo": "encoredev/encore",
+  "to": "aws",
+  "places": [
+   "crates/encore_sdk_core/src/objects/s3/bucket.rs:1205 (s3::Client::from_conf(config), receiver, server)",
+   "crates/encore_sdk_core/src/objects/s3/mod.rs:111 Arc::new(s3::Client::from_conf(cfg.build()))",
+   "crates/encore_sdk_core/src/pubsub/sqs_sns/mod.rs:80 aws_sdk_sns::Client::new(&cfg)"
+  ],
+  "id": 23,
+  "true_places": 3,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "S3 and SNS clients are already built once, lazily, in LazyS3Client and LazyClient (OnceCell) and shared through Arc, and the two are different services. The bucket.rs:1205 call is a test helper pointing at a local fake server."
+ },
+ {
+  "repo": "fosrl/pangolin",
+  "to": "aws S3",
+  "places": [
+   "server/lib/s3.ts:3 export const s3Client = new S3Client({",
+   "server/private/lib/logStreaming/providers/S3LogDestination.ts:146 const client = new S3Client(clientConfig);"
+  ],
+  "id": 24,
+  "true_places": 2,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "S3LogDestination builds its client from each destination's own credentials, endpoint, timeout and guarded agents, so it cannot share the env-region s3Client in server/lib/s3.ts. My search of server/ found no user of that exported client, which looks like dead code rather than a sharing problem."
+ },
+ {
+  "repo": "getmaxun/maxun",
+  "to": "pg",
+  "places": [
+   "server/src/task-runner.ts:778 runnerPool = new Pool({",
+   "server/src/storage/graphileWorker.ts:26 utilsPool = new Pool({"
+  ],
+  "id": 25,
+  "true_places": 2,
+  "false_places": 0,
+  "worth": "consider",
+  "reason": "Both build a pg Pool for graphile-worker from the same connection string and SSL setting, built separately in each file, and server.ts starts both in one process. One shared pool or factory is reasonable, though separate pools keep job enqueueing from being starved by the runner."
+ },
+ {
+  "repo": "gravitl/netmaker",
+  "to": "mqtt",
+  "places": [
+   "mq/migrate.go:37 mqclient := mqtt.NewClient(opts)",
+   "mq/mq.go:112 mqclient = mqtt.NewClient(opts)"
+  ],
+  "id": 26,
+  "true_places": 2,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "migrate.go connects to the old broker (OLD_BROKER_ENDPOINT and OLD_MQ credentials) for a one-off migration, while mq.go sets up the server's main client with subscriptions. They are different connections and cannot be merged."
+ },
+ {
+  "repo": "mutonby/openshorts",
+  "to": "boto3",
+  "places": [
+   "cloud/log_archive.py:260 return boto3.client(",
+   "s3_uploader.py:29 s3_client = boto3.client(",
+   "cloud/storage.py:35 _client = boto3.client("
+  ],
+  "id": 27,
+  "true_places": 3,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "All three call boto3.client, with different credentials and settings: AWS S3 in s3_uploader, a cached R2 client in cloud/storage, and a log-archive client with its own env overrides and timeouts, already injectable via `client_factory`. The inline client in s3_uploader duplicating get_s3_client is only a local tidy-up."
+ },
+ {
+  "repo": "mutonby/openshorts",
+  "to": "sqlalchemy",
+  "places": [
+   "cloud/agent_feedback.py:241 engine = create_async_engine(settings.database_url)",
+   "cloud/database.py:86 _engine = create_async_engine(settings.database_url, pool_pre_ping=True,"
+  ],
+  "id": 28,
+  "true_places": 2,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "One engine is the server's shared pool in init_engine; the other is a short-lived, disposed engine in agent_feedback's __main__ report CLI. Its comment about create_all could now be met by init_engine(create_schema=False), but this is a minor point for a standalone script."
+ },
+ {
+  "repo": "oblien/openship",
+  "to": "redis",
+  "places": [
+   "apps/api/src/lib/rate-limit/index.ts:50 sharedRedis = new IORedis(env.REDIS_URL, {",
+   "packages/adapters/src/cluster/tasks/redis.ts:81 const client = new Redis(endpoint.port, endpoint.host, options(password));",
+   "packages/platform/src/engine/lib/cache-store/index.ts:69 sharedRedis = new IORedis(env.REDIS_URL, {",
+   "packages/platform/src/engine/lib/job-runner/bullmq.ts:43 this.connection = new IORedis(env.REDIS_URL, {",
+   "packages/platform/src/engine/lib/redis.ts:6 const probe = new IORedis(env.REDIS_URL, {"
+  ],
+  "id": 29,
+  "true_places": 5,
+  "false_places": 0,
+  "worth": "consider",
+  "reason": "rate-limit, cache-store and the BullMQ runner each build an IORedis client from env.REDIS_URL with identical options, so a shared factory or injected client is a fair question. The reachability probe and the cluster task's connection to a given target endpoint are rightly separate."
+ },
+ {
+  "repo": "oblien/openship",
+  "to": "nodemailer",
+  "places": [
+   "packages/platform/src/engine/lib/mail.ts:68 ? nodemailer.createTransport({",
+   "apps/api/src/modules/mail/admin/test-email.service.ts:251 const transporter = nodemailer.createTransport({",
+   "apps/email/server/src/lib/smtp.ts:104 const transporter = nodemailer.createTransport(options);"
+  ],
+  "id": 30,
+  "true_places": 3,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "Each builds a transport with different settings: env SMTP in the platform library, a one-off diagnostic send with freshly provisioned mailbox credentials and resolved IP, and per-user credentials with a custom socket in the separate email server. There is no single connection to hand around."
+ },
+ {
+  "repo": "pathwaycom/serviette",
+  "to": "duckdb",
+  "places": [
+   "serviette/indexer/prepare.py:365 conn = duckdb.connect()",
+   "serviette/wizard.py:129 conn = duckdb.connect(path, read_only=True)",
+   "serviette/server/accessors/duckdb.py:99 return duckdb.connect(self._path, read_only=True)"
+  ],
+  "id": 31,
+  "true_places": 3,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "The calls are an in-memory connection that attaches the file with a pinned storage version, a wizard's read-only table check, and the server accessor's read-only connect with retry on the writer's lock. They have different modes and lifetimes in separate stages, and holding one connection open would contend with the indexer's lock."
+ },
+ {
+  "repo": "pathwaycom/serviette",
+  "to": "asyncpg",
+  "places": [
+   "serviette/indexer/prepare.py:95 conn = await asyncpg.connect(vdb.connection_string)",
+   "serviette/server/accessors/pgvector.py:49 self._pool = await asyncpg.create_pool(dsn=self._dsn)"
+  ],
+  "id": 32,
+  "true_places": 2,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "prepare.py opens a one-off connection for DDL inside its own asyncio.run and closes it, while the server accessor lazily creates and keeps a pool. They have different lifetimes and event loops, so one injected connection would not fit."
+ },
+ {
+  "repo": "pathwaycom/serviette",
+  "to": "boto3",
+  "places": [
+   "serviette/indexer/sources.py:219 self._client = boto3.client(\"s3\", **kwargs)",
+   "serviette/server/embedder.py:278 self._client = boto3.client(\"bedrock-runtime\", **self._client_kwargs)"
+  ],
+  "id": 33,
+  "true_places": 2,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "One lazily builds an S3 client from source settings in the indexer, the other a bedrock-runtime client from embedder config in the server. Services, credentials and owners differ, and the S3 fetcher already accepts an injected client."
+ },
+ {
+  "repo": "peach-mitao/peach",
+  "to": "sqlite3",
+  "places": [
+   "src/peach/ai_usage.py:65 with closing(sqlite3.connect(state_root / \"ai-usage.db\")) as conn, conn:",
+   "src/peach/diagnostics.py:216 with closing(sqlite3.connect(readonly_uri(path.resolve()), uri=True, timeout=1)) as connection:",
+   "src/peach/health.py:45 with closing(sqlite3.connect(readonly_uri(path.resolve()), uri=True,",
+   "src/peach/junk_visual.py:78 with closing(sqlite3.connect(readonly_uri(path.resolve()), uri=True)) as connection:",
+   "src/peach/ledger_backups.py:172 connection = sqlite3.connect(readonly_uri(db), uri=True)",
+   "src/peach/library_diagnostics.py:168 with closing(sqlite3.connect(readonly_uri(settings.db_path.resolve()), uri=True, timeout=1)) as connection:"
+  ],
+  "id": 34,
+  "true_places": 6,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "The named calls open different files (ai-usage.db, a visual-evidence cache, backup files, the ledger) as short-lived, mostly read-only probes with their own timeouts and failure handling. The ledger already has Repository.connect, and passing one shared connection to these would not fit."
+ },
+ {
+  "repo": "rmyndharis/OpenWA",
+  "to": "redis",
+  "places": [
+   "src/modules/events/ws-restricted-presence.ts:178 const redis = new Redis({",
+   "src/common/cache/cache.service.ts:65 const redis = new Redis({",
+   "src/common/throttler/throttler-redis.client.ts:54 return new Redis(buildThrottlerRedisOptions());",
+   "src/modules/events/redis-io.adapter.ts:173 const pubClient = new Redis({"
+  ],
+  "id": 35,
+  "true_places": 4,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "All four construct an ioredis client, each deliberately configured differently (offline queue, command and socket timeouts, retries, cache DB index) for presence, cache, throttler and pub/sub, with the reasons documented in comments. Sharing one connection would break those semantics."
+ },
+ {
+  "repo": "rocketride-org/rocketride-server",
+  "to": "psycopg2",
+  "places": [
+   "packages/ai/src/ai/doors/graph.py:209 return psycopg2.connect(dsn, **kwargs)",
+   "packages/ai/src/ai/doors/vector.py:1913 conn = psycopg2.connect(",
+   "nodes/src/nodes/store_postgres/IGlobal.py:57 connection = psycopg2.connect(**self._params)"
+  ],
+  "id": 36,
+  "true_places": 3,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "All three open real connections, but to different targets with different credentials and session settings: the graph door, the vector door with TLS and sanitised errors, and the node's per-caller Login, whose docstring says each store deliberately owns its session. A single shared connection would be wrong."
+ },
+ {
+  "repo": "rocketride-org/rocketride-server",
+  "to": "sqlite3",
+  "places": [
+   "packages/ai/src/ai/doors/vector.py:1938 conn = sqlite3.connect(path, timeout=5.0, isolation_level=None, check_same_thread=False)",
+   "packages/ai/src/ai/doors/sqlite_guard.py:188 connection = sqlite3.connect(':memory:')"
+  ],
+  "id": 37,
+  "true_places": 2,
+  "false_places": 0,
+  "worth": "ignore",
+  "reason": "One opens the owner's database file with pragmas, a guard and a deadline. The other is a throwaway ':memory:' connection that lists the linked SQLite's pragma names at import and closes at once, so they have nothing to share."
+ }
+]

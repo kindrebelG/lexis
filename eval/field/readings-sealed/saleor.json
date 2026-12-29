@@ -1,0 +1,449 @@
+{
+ "repo": "saleor",
+ "summary": "Saleor is a GraphQL-only, headless commerce backend on Django, PostgreSQL and Celery. Domain apps (checkout, order, payment, product, discount, warehouse and others) sit under saleor/<app>, with a mirrored API layer under saleor/graphql/<app> holding schema, mutations, resolvers and dataloaders. Outbound integration goes through a plugins manager and a webhook subsystem. The documented rule is that GraphQL depends on the domain and never the reverse. In practice dozens of non-GraphQL modules import saleor.graphql, most seriously for promotion predicate evaluation, webhook payload building and search indexing. saleor/core is nominally the shared kernel but also holds jobs, schedules and seed data that reach into the domain apps. The domain apps are also heavily mutually dependent, especially checkout, order, payment and discount.",
+ "layers": [
+  [
+   "saleor/graphql/"
+  ],
+  [
+   "saleor/checkout/",
+   "saleor/order/",
+   "saleor/payment/",
+   "saleor/product/",
+   "saleor/discount/"
+  ],
+  [
+   "saleor/plugins/",
+   "saleor/webhook/"
+  ],
+  [
+   "saleor/core/",
+   "saleor/permission/"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "account",
+   "paths": [
+    "saleor/account/",
+    "saleor/graphql/account/"
+   ],
+   "about": "users, addresses, staff, authentication data",
+   "basis": "directory"
+  },
+  {
+   "name": "app",
+   "paths": [
+    "saleor/app/",
+    "saleor/graphql/app/"
+   ],
+   "about": "third-party apps, manifests, installation, tokens",
+   "basis": "directory"
+  },
+  {
+   "name": "attribute",
+   "paths": [
+    "saleor/attribute/",
+    "saleor/graphql/attribute/"
+   ],
+   "about": "typed attributes and values for products and pages",
+   "basis": "directory"
+  },
+  {
+   "name": "channel",
+   "paths": [
+    "saleor/channel/",
+    "saleor/graphql/channel/"
+   ],
+   "about": "sales channels and their settings",
+   "basis": "directory"
+  },
+  {
+   "name": "checkout",
+   "paths": [
+    "saleor/checkout/",
+    "saleor/graphql/checkout/"
+   ],
+   "about": "cart, pricing of the cart, delivery choice, completion into an order",
+   "basis": "directory"
+  },
+  {
+   "name": "order",
+   "paths": [
+    "saleor/order/",
+    "saleor/graphql/order/"
+   ],
+   "about": "orders, fulfillments, order events and recalculation",
+   "basis": "directory"
+  },
+  {
+   "name": "payment",
+   "paths": [
+    "saleor/payment/",
+    "saleor/graphql/payment/"
+   ],
+   "about": "payments, transactions, gateways",
+   "basis": "directory"
+  },
+  {
+   "name": "product",
+   "paths": [
+    "saleor/product/",
+    "saleor/graphql/product/"
+   ],
+   "about": "catalogue: products, variants, categories, collections, media",
+   "basis": "directory"
+  },
+  {
+   "name": "discount",
+   "paths": [
+    "saleor/discount/",
+    "saleor/graphql/discount/"
+   ],
+   "about": "vouchers, promotions, discount application",
+   "basis": "directory"
+  },
+  {
+   "name": "giftcard",
+   "paths": [
+    "saleor/giftcard/",
+    "saleor/graphql/giftcard/"
+   ],
+   "about": "gift cards and their use as payment",
+   "basis": "directory"
+  },
+  {
+   "name": "shipping",
+   "paths": [
+    "saleor/shipping/",
+    "saleor/graphql/shipping/"
+   ],
+   "about": "shipping zones, methods, exclusions",
+   "basis": "directory"
+  },
+  {
+   "name": "warehouse",
+   "paths": [
+    "saleor/warehouse/",
+    "saleor/graphql/warehouse/"
+   ],
+   "about": "warehouses, stock, allocations, reservations",
+   "basis": "directory"
+  },
+  {
+   "name": "tax",
+   "paths": [
+    "saleor/tax/",
+    "saleor/graphql/tax/"
+   ],
+   "about": "tax configuration, classes, calculation",
+   "basis": "directory"
+  },
+  {
+   "name": "webhook",
+   "paths": [
+    "saleor/webhook/",
+    "saleor/graphql/webhook/"
+   ],
+   "about": "webhook registration, event types, payloads, delivery",
+   "basis": "directory"
+  },
+  {
+   "name": "plugins",
+   "paths": [
+    "saleor/plugins/",
+    "saleor/graphql/plugins/"
+   ],
+   "about": "plugin framework and built-in plugins",
+   "basis": "directory"
+  },
+  {
+   "name": "invoice",
+   "paths": [
+    "saleor/invoice/",
+    "saleor/graphql/invoice/"
+   ],
+   "about": "invoices",
+   "basis": "directory"
+  },
+  {
+   "name": "page",
+   "paths": [
+    "saleor/page/",
+    "saleor/graphql/page/"
+   ],
+   "about": "CMS pages and page types",
+   "basis": "directory"
+  },
+  {
+   "name": "menu",
+   "paths": [
+    "saleor/menu/",
+    "saleor/graphql/menu/"
+   ],
+   "about": "navigation menus",
+   "basis": "directory"
+  },
+  {
+   "name": "csv",
+   "paths": [
+    "saleor/csv/",
+    "saleor/graphql/csv/"
+   ],
+   "about": "data export",
+   "basis": "directory"
+  },
+  {
+   "name": "site",
+   "paths": [
+    "saleor/site/",
+    "saleor/graphql/shop/"
+   ],
+   "about": "shop-wide settings",
+   "basis": "directory"
+  },
+  {
+   "name": "translations",
+   "paths": [
+    "saleor/translations/",
+    "saleor/graphql/translations/"
+   ],
+   "about": "translation support and API",
+   "basis": "directory"
+  },
+  {
+   "name": "thumbnail",
+   "paths": [
+    "saleor/thumbnail/"
+   ],
+   "about": "image thumbnails",
+   "basis": "directory"
+  },
+  {
+   "name": "seo",
+   "paths": [
+    "saleor/seo/"
+   ],
+   "about": "SEO model mixin",
+   "basis": "directory"
+  }
+ ],
+ "shared": [
+  "saleor/core/",
+  "saleor/permission/",
+  "saleor/graphql/core/",
+  "saleor/graphql/utils/",
+  "saleor/graphql/meta/",
+  "saleor/graphql/api.py",
+  "saleor/graphql/views.py",
+  "saleor/settings.py",
+  "saleor/urls.py",
+  "saleor/celeryconf.py",
+  "saleor/schedulers/",
+  "saleor/asgi/"
+ ],
+ "findings": [
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "saleor/discount/utils/promotion.py",
+    "saleor/graphql/discount/utils.py",
+    "saleor/discount/tasks.py",
+    "saleor/product/utils/variants.py"
+   ],
+   "says": "The rules deciding which variants, checkouts and orders a promotion applies to are implemented in the GraphQL layer on top of GraphQL 'Where' filter classes, and the discount and product domains import them back. Move predicate evaluation and the filtering it needs into the discount domain.",
+   "evidence": [
+    "saleor/graphql/discount/utils.py:168 def get_variants_for_catalogue_predicate",
+    "saleor/graphql/discount/utils.py:180 def filter_qs_by_predicate",
+    "saleor/graphql/discount/utils.py:28 builds on ProductWhere and sibling GraphQL filter classes",
+    "saleor/discount/utils/promotion.py:571 function-local import of filter_qs_by_predicate from graphql",
+    "saleor/discount/tasks.py:12 imports get_variants_for_catalogue_predicate from graphql",
+    "saleor/product/utils/variants.py:57 same function-local import",
+    "AGENTS.md:273 'Non-GraphQL code must never import from the graphql layer'"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "saleor/checkout/search/loaders.py",
+    "saleor/page/search.py",
+    "saleor/checkout/complete_checkout.py",
+    "saleor/giftcard/gateway.py",
+    "saleor/payment/utils.py",
+    "saleor/order/fetch.py",
+    "saleor/core/auth_backend.py",
+    "saleor/core/db/connection.py",
+    "saleor/app/manifest_validations.py",
+    "saleor/plugins/manager.py"
+   ],
+   "says": "Beyond promotions, many domain modules import the API layer against the documented rule: search indexers run GraphQL dataloaders, business flows call mutation helpers, and SaleorContext, global-ID and enum helpers that the domain needs live under graphql/core.",
+   "evidence": [
+    "saleor/checkout/search/loaders.py:6 imports checkout GraphQL dataloaders",
+    "saleor/page/search.py:14 imports attribute GraphQL dataloaders",
+    "saleor/checkout/complete_checkout.py:45 imports graphql.checkout.utils",
+    "saleor/giftcard/gateway.py:15 imports graphql.payment.mutations.transaction.utils",
+    "saleor/payment/utils.py:36 imports str_to_enum from graphql.core.utils",
+    "saleor/order/fetch.py:25 imports Money from graphql.core.types",
+    "saleor/core/db/connection.py:10 kernel imports SaleorContext from graphql",
+    "saleor/core/auth_backend.py:5 imports GraphQL dataloaders",
+    "AGENTS.md:273 the rule"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "saleor/webhook/transport/",
+    "saleor/graphql/webhook/",
+    "saleor/plugins/webhook/plugin.py"
+   ],
+   "says": "Webhook delivery and GraphQL subscriptions depend on each other: transport and the webhook plugin import payload generation and the subscription type map from graphql/webhook, which imports webhook models back. A payload-builder interface registered by the API layer would cut the upward edge.",
+   "evidence": [
+    "saleor/webhook/transport/asynchronous/transport.py:32 imports graphql.webhook.subscription_payload",
+    "saleor/webhook/transport/asynchronous/transport.py:111 imports graphql.webhook.subscription_types",
+    "saleor/webhook/transport/synchronous/transport.py:21 same upward import",
+    "saleor/plugins/webhook/plugin.py:29 imports graphql.webhook.subscription_payload",
+    "saleor/graphql/webhook/subscription_payload.py:18 imports webhook.models.Webhook"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "hub",
+   "where": [
+    "saleor/plugins/manager.py",
+    "saleor/plugins/base_plugin.py",
+    "saleor/plugins/webhook/plugin.py"
+   ],
+   "says": "Every domain event is threaded through a plugin interface declared in BasePlugin, forwarded method by method in a ~2850-line PluginsManager, and implemented again in a ~3500-line WebhookPlugin that knows every domain. The code itself marks this as deprecated, so webhook emission should move out to the owning domains.",
+   "evidence": [
+    "saleor/plugins/base_plugin.py:1254 product_created declaration",
+    "saleor/plugins/base_plugin.py:1261 note that the method is deprecated and webhook logic will move to core modules",
+    "saleor/plugins/manager.py:777 product_created pure forwarder",
+    "saleor/plugins/webhook/plugin.py:1817 product_created builds and triggers the webhook",
+    "saleor/settings.py:951 WebhookPlugin registered as a built-in plugin"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "saleor/checkout/calculations.py",
+    "saleor/order/calculations.py",
+    "saleor/checkout/delivery_context.py",
+    "saleor/order/delivery_context.py"
+   ],
+   "says": "The price and tax refresh pipeline is written twice, once for checkout and once for order, with same-named functions that choose between a plugin and a tax app in near-identical code. The shared orchestration could live in saleor/tax with small per-document adapters.",
+   "evidence": [
+    "saleor/checkout/calculations.py:329 promise_calculate_taxes_with_error_handling",
+    "saleor/order/calculations.py:278 same name",
+    "saleor/checkout/calculations.py:614 _call_plugin_or_tax_app",
+    "saleor/order/calculations.py:411 _call_plugin_or_tax_app with the same structure",
+    "saleor/checkout/calculations.py:560 and saleor/order/calculations.py:361 _calculate_and_add_tax"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "saleor/payment/utils.py",
+    "saleor/payment/gateway.py",
+    "saleor/payment/models.py"
+   ],
+   "says": "payment/utils.py (~2000 lines) serves two payment models at once, the older Payment/Transaction gateway flow and the newer TransactionItem/TransactionEvent app flow. Splitting it along that line would separate legacy code from current code.",
+   "evidence": [
+    "saleor/payment/models.py:31 class TransactionItem",
+    "saleor/payment/models.py:291 class Payment",
+    "saleor/payment/utils.py:353 create_payment (legacy flow)",
+    "saleor/payment/utils.py:1430 create_transaction_event_for_transaction_session (transaction flow)",
+    "saleor/payment/utils.py:88 imports both model families"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "saleor/core/schedules.py",
+    "saleor/core/search_tasks.py",
+    "saleor/core/exceptions.py",
+    "saleor/core/development/random_data.py"
+   ],
+   "says": "The shared kernel knows the domains built on it: beat schedules query checkout and discount rules, search backfill tasks cover user, order and product, and domain exceptions are declared in core. These belong to their owning apps.",
+   "evidence": [
+    "saleor/core/schedules.py:188 checkout_automatic_completion_schedule with checkout business query",
+    "saleor/core/schedules.py:64 imports discount models",
+    "saleor/core/search_tasks.py:11 imports order, :14 product search",
+    "saleor/core/exceptions.py:12 imports checkout models"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "saleor/checkout/webhooks/",
+    "saleor/order/webhooks/",
+    "saleor/webhook/payloads.py",
+    "saleor/webhook/transport/",
+    "saleor/plugins/webhook/plugin.py"
+   ],
+   "says": "Outbound webhook logic has two homes: newer synchronous tax, shipping and stock calls live in per-domain webhooks/ packages, while the rest sits in WebhookPlugin plus a central payloads.py that serializes every domain. The migration is half done.",
+   "evidence": [
+    "saleor/checkout/webhooks/list_shipping_methods.py:11 domain package calls transport directly",
+    "saleor/plugins/webhook/plugin.py:1817 event handled through the plugin path",
+    "saleor/webhook/payloads.py:242 generate_order_payload",
+    "saleor/webhook/payloads.py:716 generate_product_payload",
+    "saleor/plugins/base_plugin.py:1262 stated intent to move webhook functionality to core modules"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "saleor/graphql/core/types/taxes.py",
+    "saleor/graphql/core/types/order_or_checkout.py"
+   ],
+   "says": "graphql/core, the API shared kernel, contains tax-webhook object types that import checkout and other domain types and dataloaders; they belong in graphql/tax.",
+   "evidence": [
+    "saleor/graphql/core/types/taxes.py:22 imports checkout types",
+    "saleor/graphql/core/types/taxes.py:23 imports checkout dataloaders",
+    "saleor/graphql/core/types/taxes.py:288 class TaxableObject"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "saleor/<app>/ alongside saleor/graphql/<app>/",
+   "why": "The split is a deliberate domain/API layering; API modules depending on many domain apps is expected."
+  },
+  {
+   "where": "saleor/order/ and saleor/payment/ mutual imports",
+   "why": "Money movement changes order status and order actions request payment operations; the coupling is inherent to the domain."
+  },
+  {
+   "where": "saleor/shipping/webhooks/shared.py used by checkout/webhooks and order/webhooks exclude_shipping",
+   "why": "Common logic is already factored into shipping; the two thin per-document wrappers are not harmful duplication."
+  },
+  {
+   "where": "saleor/payment/lock_objects.py and the sibling lock_objects.py files",
+   "why": "Repeated on purpose: a documented convention that fixes lock ordering per app."
+  },
+  {
+   "where": "saleor/payment/transaction_item_calculations.py",
+   "why": "Looks like it could be folded into payment/utils but is a cohesive, separate amount-recalculation module."
+  },
+  {
+   "where": "saleor/graphql/meta/permissions.py",
+   "why": "Imports many domains because it is the per-type permission registry for the generic metadata API."
+  }
+ ]
+}

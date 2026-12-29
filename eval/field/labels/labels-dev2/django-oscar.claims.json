@@ -1,0 +1,45 @@
+[
+ {
+  "id": 0,
+  "kind": "written-twice",
+  "subject": "AbstractLineAttribute",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 1078,
+    "path": "src/oscar/apps/basket/abstract_models.py",
+    "text": "`CASCADE`, `DjangoJSONEncoder`, `ForeignKey`, `JSONField`, `Meta`, `Model` and 12 more"
+   },
+   {
+    "line": 942,
+    "path": "src/oscar/apps/order/abstract_models.py",
+    "text": "has also `CharField`, `SET_NULL`, `__str__`, `max_length` and 2 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 1,
+  "kind": "written-twice",
+  "subject": "LineAdmin",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 17,
+    "path": "src/oscar/apps/wishlists/admin.py",
+    "text": "`ModelAdmin`, `admin`, `autocomplete_fields`, `list_display`, `search_fields`"
+   },
+   {
+    "line": 20,
+    "path": "src/oscar/apps/basket/admin.py",
+    "text": "has also `readonly_fields`, lacks `autocomplete_fields`"
+   },
+   {
+    "line": 62,
+    "path": "src/oscar/apps/order/admin.py",
+    "text": "has also `raw_id_fields`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ }
+]

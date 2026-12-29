@@ -1,0 +1,135 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "core/ and server/",
+  "says": "use each other: 35 links from server/ to core/, at least 10 back",
+  "exhibits": [
+   {
+    "line": 47,
+    "path": "core/artwork/worker.go",
+    "text": "uses `Broker` of server/events/sse.go, as do 4 other files of core/"
+   },
+   {
+    "line": 228,
+    "path": "core/artwork/worker.go",
+    "text": "uses `RefreshResource` of server/events/events.go, as do 3 other files of core/"
+   },
+   {
+    "line": 37,
+    "path": "core/external/provider.go",
+    "text": "uses `SimilarSongs` of server/subsonic/responses/responses.go"
+   }
+  ],
+  "action": "Consider server/events/events.go, server/events/sse.go for core/: 1 link from core/ to server/ would be left. Tried on the links only."
+ },
+ {
+  "id": 1,
+  "kind": "against-the-grain",
+  "subject": "utils/",
+  "says": "is used by model/ (17 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 16,
+    "path": "utils/files.go",
+    "text": "uses `NewRandom` of model/id/id.go"
+   }
+  ],
+  "action": "Hand these to utils/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "core/",
+  "says": "is used by plugins/ (10 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 420,
+    "path": "core/metrics/insights.go",
+    "text": "uses `GetManager` of plugins/manager.go"
+   }
+  ],
+  "action": "Hand these to core/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "log/",
+  "says": "is used by utils/ (8 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 53,
+    "path": "log/formatters.go",
+    "text": "uses `Map` of utils/slice/slice.go"
+   }
+  ],
+  "action": "Hand these to log/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 4,
+  "kind": "written-twice",
+  "subject": "httpDoer",
+  "says": "is written down in 4 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 37,
+    "path": "adapters/deezer/client.go",
+    "text": "`Do`, `Request`, `Response`, `http`, `req`"
+   },
+   {
+    "line": 41,
+    "path": "adapters/lastfm/client.go",
+    "text": "the same names"
+   },
+   {
+    "line": 44,
+    "path": "adapters/listenbrainz/client.go",
+    "text": "the same names"
+   },
+   {
+    "line": 22,
+    "path": "utils/cache/cached_http_client.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 5,
+  "kind": "written-twice",
+  "subject": "ScanStatus",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 51,
+    "path": "server/events/events.go",
+    "text": "`Count`, `Duration`, `ElapsedTime`, `Error`, `FolderCount`, `ScanType` and 3 more"
+   },
+   {
+    "line": 505,
+    "path": "server/subsonic/responses/responses.go",
+    "text": "has also `LastScan`, `Time`, lacks `Duration`, `baseEvent`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 6,
+  "kind": "same-name-only",
+  "subject": "User",
+  "says": "means something else in each of 2 places",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "model/user.go",
+    "text": "has `AutogenPassword`, `CreatedAt`, `CurrentPassword`, `Email`, `ID`, `IsAdmin` and 12 more"
+   },
+   {
+    "line": 379,
+    "path": "server/subsonic/responses/responses.go",
+    "text": "has `AdminRole`, `CommentRole`, `CoverArtRole`, `DownloadRole`, `Email`, `Folder` and 11 more"
+   }
+  ],
+  "action": "Fine while they stay apart. Where they meet, say which one is meant."
+ }
+]

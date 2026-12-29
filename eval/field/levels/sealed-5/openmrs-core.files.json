@@ -1,0 +1,82 @@
+[
+ {
+  "id": 0,
+  "path": "api/src/main/java/org/openmrs/event/outbox/OutboxEventRegistry.java"
+ },
+ {
+  "id": 1,
+  "path": "api/src/main/java/org/openmrs/messagesource/MessageSourceService.java"
+ },
+ {
+  "id": 2,
+  "path": "api/src/main/java/org/openmrs/scheduler/Task.java"
+ },
+ {
+  "id": 3,
+  "path": "api/src/main/java/org/openmrs/module/AdvicePoint.java"
+ },
+ {
+  "id": 4,
+  "path": "api/src/main/java/org/openmrs/api/handler/ExistingOrNewVisitAssignmentHandler.java"
+ },
+ {
+  "id": 5,
+  "path": "api/src/main/java/org/openmrs/api/APIAuthenticationException.java"
+ },
+ {
+  "id": 6,
+  "path": "api/src/main/java/org/openmrs/annotation/OpenmrsProfileIncludeFilter.java"
+ },
+ {
+  "id": 7,
+  "path": "api/src/main/java/org/openmrs/annotation/DisableHandlers.java"
+ },
+ {
+  "id": 8,
+  "path": "api/src/main/java/org/openmrs/api/db/hibernate/HibernateOpenmrsObjectDAO.java"
+ },
+ {
+  "id": 9,
+  "path": "api/src/main/java/org/openmrs/ConceptReferenceRange.java"
+ },
+ {
+  "id": 10,
+  "path": "web/src/main/java/org/openmrs/web/security/AuthorizedUrlMatcher.java"
+ },
+ {
+  "id": 11,
+  "path": "api/src/main/java/org/openmrs/validator/PatientValidator.java"
+ },
+ {
+  "id": 12,
+  "path": "api/src/main/java/org/openmrs/security/LegacyContextAuthentication.java"
+ },
+ {
+  "id": 13,
+  "path": "api/src/main/java/org/openmrs/notification/impl/MessageServiceImpl.java"
+ },
+ {
+  "id": 14,
+  "path": "api/src/main/java/org/openmrs/customdatatype/CustomDatatypeUtil.java"
+ },
+ {
+  "id": 15,
+  "path": "api/src/main/java/org/openmrs/ProviderRole.java"
+ },
+ {
+  "id": 16,
+  "path": "api/src/main/java/org/openmrs/OrderGroupAttributeType.java"
+ },
+ {
+  "id": 17,
+  "path": "web/src/main/java/org/openmrs/web/filter/util/FilterUtil.java"
+ },
+ {
+  "id": 18,
+  "path": "web/src/main/java/org/openmrs/web/filter/util/CustomResourceLoader.java"
+ },
+ {
+  "id": 19,
+  "path": "api/src/main/java/org/openmrs/validator/StateConversionValidator.java"
+ }
+]

@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic retry with backoff on locked-database errors (line 52)."
+ },
+ {
+  "id": 1,
+  "level": 2,
+  "mixes": false,
+  "why": "OAuth2 provider adapter for Patreon that maps its identity response to an auth user (line 73)."
+ },
+ {
+  "id": 2,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic cron job struct and JSON export (line 6)."
+ },
+ {
+  "id": 3,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic tag-filtered hook mechanism (line 40)."
+ },
+ {
+  "id": 4,
+  "level": 0,
+  "mixes": false,
+  "why": "OS helpers for opening a browser and prompting yes/no (line 20)."
+ },
+ {
+  "id": 5,
+  "level": 3,
+  "mixes": true,
+  "why": "The backup restore workflow (line 50) is carried out directly with zip extraction, directory moves and process restart."
+ },
+ {
+  "id": 6,
+  "level": 3,
+  "mixes": true,
+  "why": "Collection-change migration generation (line 33) inserts the migration row and writes the file in the same function (line 90)."
+ },
+ {
+  "id": 7,
+  "level": 0,
+  "mixes": false,
+  "why": "Aliases for HTTP API error constructors (line 15)."
+ },
+ {
+  "id": 8,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic HTTP route grouping and middleware registration (line 33)."
+ },
+ {
+  "id": 9,
+  "level": 3,
+  "mixes": true,
+  "why": "The select collection field's value rules (line 185) share the type with its SQL column type and driver encoding (line 143)."
+ },
+ {
+  "id": 10,
+  "level": 0,
+  "mixes": false,
+  "why": "S3 HeadObject request and header parsing (line 66)."
+ },
+ {
+  "id": 11,
+  "level": 1,
+  "mixes": false,
+  "why": "CLI command setting listen addresses to start the web server (line 25)."
+ },
+ {
+  "id": 12,
+  "level": 1,
+  "mixes": false,
+  "why": "Log model whose export mostly truncates message and JSON data for storage (line 47)."
+ },
+ {
+  "id": 13,
+  "level": 0,
+  "mixes": false,
+  "why": "S3 single and multipart upload (line 72)."
+ },
+ {
+  "id": 14,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic JSON array type for database and JSON use (line 11)."
+ },
+ {
+  "id": 15,
+  "level": 0,
+  "mixes": false,
+  "why": "Build dependency version check for the SQLite driver (line 28)."
+ },
+ {
+  "id": 16,
+  "level": 2,
+  "mixes": true,
+  "why": "The backup creation endpoint combines the one-backup-at-a-time and name rules (line 13) with HTTP binding and filesystem checks."
+ },
+ {
+  "id": 17,
+  "level": 1,
+  "mixes": false,
+  "why": "Turns sort strings into SQL order expressions (line 26)."
+ },
+ {
+  "id": 18,
+  "level": 2,
+  "mixes": true,
+  "why": "Auth-origin lookups by record and fingerprint are written directly as database queries (line 65)."
+ },
+ {
+  "id": 19,
+  "level": 0,
+  "mixes": false,
+  "why": "SMTP mail client and LOGIN auth (line 64)."
+ }
+]

@@ -1,0 +1,738 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/ and admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/",
+  "says": "use each other: 32 links from admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/ to admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/, at least 19 back",
+  "exhibits": [
+   {
+    "line": 21,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/security/service/EntityFormModifier.java",
+    "text": "uses `EntityForm` of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/form/entity/EntityForm.java, as do 4 other files of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/"
+   },
+   {
+    "line": 20,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/security/service/EntityFormModifier.java",
+    "text": "uses `ListGrid` of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/form/component/ListGrid.java, as do 2 other files of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/"
+   },
+   {
+    "line": 27,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/module/provider/RuleFieldExtractionUtility.java",
+    "text": "uses `DataDTO` of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/rulebuilder/dto/DataDTO.java, as does 1 other file of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/ and core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/service/",
+  "says": "use each other: 43 links from core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/service/ to core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/, at least 17 back",
+  "exhibits": [
+   {
+    "line": 31,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/ProductOptionValueImpl.java",
+    "text": "uses `DynamicSkuPrices` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/service/dynamic/DynamicSkuPrices.java, as do 3 other files of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/"
+   },
+   {
+    "line": 32,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/ProductOptionValueImpl.java",
+    "text": "uses `SkuPricingConsiderationContext` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/service/dynamic/SkuPricingConsiderationContext.java, as do 3 other files of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/"
+   },
+   {
+    "line": 21,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/ProductBundle.java",
+    "text": "uses `ProductBundlePricingModelType` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/service/type/ProductBundlePricingModelType.java, as does 1 other file of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/ and core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/search/",
+  "says": "use each other: 26 links from core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/search/ to core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/, at least 16 back",
+  "exhibits": [
+   {
+    "line": 22,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/Indexable.java",
+    "text": "uses `FieldEntity` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/search/domain/FieldEntity.java, as do 2 other files of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/"
+   },
+   {
+    "line": 24,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/Category.java",
+    "text": "uses `CategoryExcludedSearchFacet` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/search/domain/CategoryExcludedSearchFacet.java, as does 1 other file of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/"
+   },
+   {
+    "line": 25,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/Category.java",
+    "text": "uses `CategorySearchFacet` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/search/domain/CategorySearchFacet.java, as does 1 other file of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 3,
+  "kind": "entangled",
+  "subject": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/ and core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/service/",
+  "says": "use each other: 77 links from core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/service/ to core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/, at least 16 back",
+  "exhibits": [
+   {
+    "line": 24,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/FulfillmentGroup.java",
+    "text": "uses `FulfillmentGroupStatusType` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/service/type/FulfillmentGroupStatusType.java, as do 3 other files of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/"
+   },
+   {
+    "line": 25,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/FulfillmentGroup.java",
+    "text": "uses `FulfillmentType` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/service/type/FulfillmentType.java, as do 3 other files of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/"
+   },
+   {
+    "line": 33,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/NullOrderImpl.java",
+    "text": "uses `ActivityMessageDTO` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/service/call/ActivityMessageDTO.java, as do 2 other files of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/"
+   }
+  ],
+  "action": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/ takes only `ActivityMessageDTO`, `FulfillmentGroupStatusType`, `FulfillmentType`, `OrderItemType`, `OrderStatus` from core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/service/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 4,
+  "kind": "entangled",
+  "subject": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/offer/domain/ and core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/offer/service/",
+  "says": "use each other: 66 links from core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/offer/service/ to core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/offer/domain/, at least 14 back",
+  "exhibits": [
+   {
+    "line": 25,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/offer/domain/Offer.java",
+    "text": "uses `OfferDiscountType` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/offer/service/type/OfferDiscountType.java, as do 2 other files of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/offer/domain/"
+   },
+   {
+    "line": 23,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/offer/domain/Offer.java",
+    "text": "uses `CustomerMaxUsesStrategyType` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/offer/service/type/CustomerMaxUsesStrategyType.java, as does 1 other file of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/offer/domain/"
+   },
+   {
+    "line": 24,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/offer/domain/Offer.java",
+    "text": "uses `OfferAdjustmentType` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/offer/service/type/OfferAdjustmentType.java, as does 1 other file of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/offer/domain/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 5,
+  "kind": "entangled",
+  "subject": "common/src/main/java/org/broadleafcommerce/common/payment/ and common/src/main/java/org/broadleafcommerce/common/web/",
+  "says": "use each other: 16 links from common/src/main/java/org/broadleafcommerce/common/web/ to common/src/main/java/org/broadleafcommerce/common/payment/, at least 8 back",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "common/src/main/java/org/broadleafcommerce/common/payment/service/AbstractPaymentGatewayConfigurationService.java",
+    "text": "uses `PaymentGatewayFieldExtensionHandler` of common/src/main/java/org/broadleafcommerce/common/web/payment/expression/PaymentGatewayFieldExtensionHandler.java, as does 1 other file of common/src/main/java/org/broadleafcommerce/common/payment/"
+   },
+   {
+    "line": 21,
+    "path": "common/src/main/java/org/broadleafcommerce/common/payment/service/AbstractPaymentGatewayConfigurationService.java",
+    "text": "uses `CreditCardTypesExtensionHandler` of common/src/main/java/org/broadleafcommerce/common/web/payment/processor/CreditCardTypesExtensionHandler.java, as does 1 other file of common/src/main/java/org/broadleafcommerce/common/payment/"
+   },
+   {
+    "line": 22,
+    "path": "common/src/main/java/org/broadleafcommerce/common/payment/service/AbstractPaymentGatewayConfigurationService.java",
+    "text": "uses `TRCreditCardExtensionHandler` of common/src/main/java/org/broadleafcommerce/common/web/payment/processor/TRCreditCardExtensionHandler.java, as does 1 other file of common/src/main/java/org/broadleafcommerce/common/payment/"
+   }
+  ],
+  "action": "common/src/main/java/org/broadleafcommerce/common/payment/ takes only `CreditCardTypesExtensionHandler`, `CustomerPaymentGatewayAbstractController`, `PaymentGatewayAbstractController`, `PaymentGatewayFieldExtensionHandler`, `TRCreditCardExtensionHandler` from common/src/main/java/org/broadleafcommerce/common/web/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 6,
+  "kind": "entangled",
+  "subject": "common/src/main/java/org/broadleafcommerce/common/util/ and common/src/main/java/org/broadleafcommerce/common/web/",
+  "says": "use each other: 18 links from common/src/main/java/org/broadleafcommerce/common/web/ to common/src/main/java/org/broadleafcommerce/common/util/, at least 8 back",
+  "exhibits": [
+   {
+    "line": 23,
+    "path": "common/src/main/java/org/broadleafcommerce/common/util/BLCDateUtils.java",
+    "text": "uses `BroadleafRequestContext` of common/src/main/java/org/broadleafcommerce/common/web/BroadleafRequestContext.java, as do 7 other files of common/src/main/java/org/broadleafcommerce/common/util/"
+   }
+  ],
+  "action": "common/src/main/java/org/broadleafcommerce/common/util/ takes only `BroadleafRequestContext` from common/src/main/java/org/broadleafcommerce/common/web/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 7,
+  "kind": "entangled",
+  "subject": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/module/ and admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/validation/",
+  "says": "use each other: 9 links from admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/validation/ to admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/module/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 85,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/module/BasicPersistenceModule.java",
+    "text": "uses `EntityValidatorService` of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/validation/EntityValidatorService.java, as does 1 other file of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/module/"
+   },
+   {
+    "line": 86,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/module/BasicPersistenceModule.java",
+    "text": "uses `PopulateValueRequestValidator` of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/validation/PopulateValueRequestValidator.java"
+   },
+   {
+    "line": 87,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/module/BasicPersistenceModule.java",
+    "text": "uses `PropertyValidationResult` of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/validation/PropertyValidationResult.java"
+   }
+  ],
+  "action": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/module/ takes only `EntityValidatorService`, `PopulateValueRequestValidator`, `PropertyValidationResult`, `RequiredPropertyValidator`, `RuleFieldValidator` from admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/validation/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 8,
+  "kind": "entangled",
+  "subject": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/ and core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/inventory/",
+  "says": "use each other: 6 links from core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/inventory/ to core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 22,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/Category.java",
+    "text": "uses `InventoryType` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/inventory/service/type/InventoryType.java, as do 3 other files of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/"
+   },
+   {
+    "line": 27,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/Sku.java",
+    "text": "uses `InventoryService` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/inventory/service/InventoryService.java"
+   }
+  ],
+  "action": "Consider core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/inventory/service/type/InventoryType.java for core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/: 1 link from core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/ to core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/inventory/ would be left. Tried on the links only."
+ },
+ {
+  "id": 9,
+  "kind": "entangled",
+  "subject": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/form/component/ and admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/form/entity/",
+  "says": "use each other: 5 links from admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/form/entity/ to admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/form/component/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 27,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/form/component/ListGrid.java",
+    "text": "uses `Field` of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/form/entity/Field.java, as do 3 other files of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/form/component/"
+   }
+  ],
+  "action": "Give admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/form/entity/Field.java a place below both: it uses nothing of either, and without it one direction is gone."
+ },
+ {
+  "id": 10,
+  "kind": "entangled",
+  "subject": "common/src/main/java/org/broadleafcommerce/common/condition/ and common/src/main/java/org/broadleafcommerce/common/module/",
+  "says": "use each other: 8 links from common/src/main/java/org/broadleafcommerce/common/condition/ to common/src/main/java/org/broadleafcommerce/common/module/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 21,
+    "path": "common/src/main/java/org/broadleafcommerce/common/module/BroadleafModuleRegistration.java",
+    "text": "uses `ConditionalOnBroadleafModule` of common/src/main/java/org/broadleafcommerce/common/condition/ConditionalOnBroadleafModule.java, as does 1 other file of common/src/main/java/org/broadleafcommerce/common/module/"
+   },
+   {
+    "line": 22,
+    "path": "common/src/main/java/org/broadleafcommerce/common/module/BroadleafModuleRegistration.java",
+    "text": "uses `OnBroadleafModuleCondition` of common/src/main/java/org/broadleafcommerce/common/condition/OnBroadleafModuleCondition.java, as does 1 other file of common/src/main/java/org/broadleafcommerce/common/module/"
+   }
+  ],
+  "action": "common/src/main/java/org/broadleafcommerce/common/module/ takes only `ConditionalOnBroadleafModule`, `OnBroadleafModuleCondition` from common/src/main/java/org/broadleafcommerce/common/condition/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 11,
+  "kind": "entangled",
+  "subject": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/ and core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/fulfillment/",
+  "says": "use each other: 11 links from core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/fulfillment/ to core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 21,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/weave/OptionalEnterpriseBandedPriceFulfillmentOptionTemplate.java",
+    "text": "uses `FulfillmentPriceBand` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/fulfillment/domain/FulfillmentPriceBand.java"
+   },
+   {
+    "line": 22,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/weave/OptionalEnterpriseBandedPriceFulfillmentOptionTemplate.java",
+    "text": "uses `FulfillmentPriceBandImpl` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/fulfillment/domain/FulfillmentPriceBandImpl.java"
+   },
+   {
+    "line": 21,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/weave/OptionalEnterpriseBandedWeightFulfillmentOptionTemplate.java",
+    "text": "uses `FulfillmentWeightBand` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/fulfillment/domain/FulfillmentWeightBand.java"
+   }
+  ],
+  "action": "Consider core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/weave/OptionalEnterpriseBandedPriceFulfillmentOptionTemplate.java, core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/weave/OptionalEnterpriseBandedWeightFulfillmentOptionTemplate.java for core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/fulfillment/: nothing in core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/ would use core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/fulfillment/ any more. Tried on the links only."
+ },
+ {
+  "id": 12,
+  "kind": "against-the-grain",
+  "subject": "common/",
+  "says": "is used by admin/ (788 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 253,
+    "path": "common/src/main/resources/common_style/js/lib/jquery-3.5.1.js",
+    "text": "uses `extend` of admin/broadleaf-open-admin-platform/src/main/resources/open_admin_style/js/admin/lib/plugins/jquery.foundation.orbit.js"
+   }
+  ],
+  "action": "Hand these to common/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 13,
+  "kind": "against-the-grain",
+  "subject": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/dto/",
+  "says": "is used by admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/ (67 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 21,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/dto/DynamicResultSet.java",
+    "text": "uses `Tab` of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/form/entity/Tab.java"
+   }
+  ],
+  "action": "Hand these to admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/dto/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 14,
+  "kind": "against-the-grain",
+  "subject": "common/",
+  "says": "is used by core/ (1547 links), but reaches back into it in at least 27 places",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "common/src/main/java/org/broadleafcommerce/common/payment/service/AbstractExternalPaymentGatewayCall.java",
+    "text": "uses `PaymentException` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/payment/service/exception/PaymentException.java"
+   },
+   {
+    "line": 22,
+    "path": "common/src/main/java/org/broadleafcommerce/common/payment/service/AbstractPaymentGatewayCreditCardService.java",
+    "text": "uses `PaymentException` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/payment/service/exception/PaymentException.java"
+   },
+   {
+    "line": 22,
+    "path": "common/src/main/java/org/broadleafcommerce/common/payment/service/AbstractPaymentGatewayCustomerService.java",
+    "text": "uses `PaymentException` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/payment/service/exception/PaymentException.java"
+   },
+   {
+    "line": 22,
+    "path": "common/src/main/java/org/broadleafcommerce/common/payment/service/AbstractPaymentGatewayHostedService.java",
+    "text": "uses `PaymentException` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/payment/service/exception/PaymentException.java"
+   },
+   {
+    "line": 22,
+    "path": "common/src/main/java/org/broadleafcommerce/common/payment/service/AbstractPaymentGatewayReportingService.java",
+    "text": "uses `PaymentException` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/payment/service/exception/PaymentException.java"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "22 more"
+   }
+  ],
+  "action": "Move core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/payment/service/exception/PaymentException.java out of core/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 15,
+  "kind": "against-the-grain",
+  "subject": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/dto/",
+  "says": "is used by admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/ (231 links), but reaches back into it in at least 5 places",
+  "exhibits": [
+   {
+    "line": 26,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/dto/BasicFieldMetadata.java",
+    "text": "uses `PropertyValidator` of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/validation/PropertyValidator.java"
+   },
+   {
+    "line": 20,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/dto/CriteriaTransferObject.java",
+    "text": "uses `FilterMapping` of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/module/criteria/FilterMapping.java"
+   },
+   {
+    "line": 20,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/dto/DynamicResultSet.java",
+    "text": "uses `FetchType` of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/type/FetchType.java"
+   },
+   {
+    "line": 23,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/dto/FilterAndSortCriteria.java",
+    "text": "uses `RestrictionType` of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/module/criteria/RestrictionType.java"
+   },
+   {
+    "line": 23,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/dto/PersistencePackage.java",
+    "text": "uses `ChangeType` of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/type/ChangeType.java"
+   }
+  ],
+  "action": "Hand these to admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/dto/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 16,
+  "kind": "against-the-grain",
+  "subject": "core/",
+  "says": "is used by admin/ (37 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 24,
+    "path": "core/broadleaf-framework-web/src/main/java/org/broadleafcommerce/core/web/security/XssRequestWrapper.java",
+    "text": "uses `ValidationException` of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/ValidationException.java"
+   }
+  ],
+  "action": "Hand these to core/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 17,
+  "kind": "against-the-grain",
+  "subject": "common/src/main/java/org/broadleafcommerce/common/extension/",
+  "says": "is used by common/src/main/java/org/broadleafcommerce/common/web/ (35 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 21,
+    "path": "common/src/main/java/org/broadleafcommerce/common/extension/NativeMethodEntityExtensionHandler.java",
+    "text": "uses `BroadleafRequestContext` of common/src/main/java/org/broadleafcommerce/common/web/BroadleafRequestContext.java"
+   }
+  ],
+  "action": "Hand these to common/src/main/java/org/broadleafcommerce/common/extension/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 18,
+  "kind": "against-the-grain",
+  "subject": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/workflow/",
+  "says": "is used by core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/checkout/ (26 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 22,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/workflow/state/NullCheckoutRollbackHandler.java",
+    "text": "uses `CheckoutSeed` of core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/checkout/service/workflow/CheckoutSeed.java"
+   }
+  ],
+  "action": "Hand these to core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/workflow/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 19,
+  "kind": "against-the-grain",
+  "subject": "common/src/main/java/org/broadleafcommerce/common/extension/",
+  "says": "is used by common/src/main/java/org/broadleafcommerce/common/i18n/ (12 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "common/src/main/java/org/broadleafcommerce/common/extension/TemplateOnlyQueryExtensionHandler.java",
+    "text": "uses `SparseTranslationOverrideStrategy` of common/src/main/java/org/broadleafcommerce/common/i18n/service/SparseTranslationOverrideStrategy.java"
+   }
+  ],
+  "action": "Hand these to common/src/main/java/org/broadleafcommerce/common/extension/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 20,
+  "kind": "against-the-grain",
+  "subject": "common/src/main/java/org/broadleafcommerce/common/presentation/",
+  "says": "is used by common/src/main/java/org/broadleafcommerce/common/enumeration/ (9 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "common/src/main/java/org/broadleafcommerce/common/presentation/AdminPresentationDataDrivenEnumeration.java",
+    "text": "uses `DataDrivenEnumerationValueImpl` of common/src/main/java/org/broadleafcommerce/common/enumeration/domain/DataDrivenEnumerationValueImpl.java"
+   }
+  ],
+  "action": "Hand these to common/src/main/java/org/broadleafcommerce/common/presentation/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 21,
+  "kind": "against-the-grain",
+  "subject": "common/src/main/java/org/broadleafcommerce/common/locale/",
+  "says": "is used by common/src/main/java/org/broadleafcommerce/common/util/ (7 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 24,
+    "path": "common/src/main/java/org/broadleafcommerce/common/locale/dao/LocaleDaoImpl.java",
+    "text": "uses `StringUtil` of common/src/main/java/org/broadleafcommerce/common/util/StringUtil.java"
+   }
+  ],
+  "action": "Hand these to common/src/main/java/org/broadleafcommerce/common/locale/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 22,
+  "kind": "against-the-grain",
+  "subject": "common/src/main/java/org/broadleafcommerce/common/site/domain/",
+  "says": "is used by common/src/main/java/org/broadleafcommerce/common/site/service/ (11 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 23,
+    "path": "common/src/main/java/org/broadleafcommerce/common/site/domain/Site.java",
+    "text": "uses `SiteResolutionType` of common/src/main/java/org/broadleafcommerce/common/site/service/type/SiteResolutionType.java"
+   },
+   {
+    "line": 34,
+    "path": "common/src/main/java/org/broadleafcommerce/common/site/domain/SiteImpl.java",
+    "text": "uses `SiteResolutionType` of common/src/main/java/org/broadleafcommerce/common/site/service/type/SiteResolutionType.java"
+   }
+  ],
+  "action": "Move common/src/main/java/org/broadleafcommerce/common/site/service/type/SiteResolutionType.java out of common/src/main/java/org/broadleafcommerce/common/site/service/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 23,
+  "kind": "against-the-grain",
+  "subject": "common/src/main/java/org/broadleafcommerce/common/extension/",
+  "says": "is used by common/src/main/java/org/broadleafcommerce/common/site/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "common/src/main/java/org/broadleafcommerce/common/extension/NativeMethodEntityExtensionHandler.java",
+    "text": "uses `SiteImpl` of common/src/main/java/org/broadleafcommerce/common/site/domain/SiteImpl.java"
+   }
+  ],
+  "action": "Hand these to common/src/main/java/org/broadleafcommerce/common/extension/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 24,
+  "kind": "hub",
+  "subject": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/",
+  "says": "goes both ways with 7 directories beside it: 232 links in, 229 out",
+  "exhibits": [
+   {
+    "line": 63,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/Order.java",
+    "text": "`Order` is taken by 5 of them"
+   },
+   {
+    "line": 33,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/OrderItem.java",
+    "text": "`OrderItem` is taken by 5 of them"
+   },
+   {
+    "line": 44,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/FulfillmentGroup.java",
+    "text": "`FulfillmentGroup` is taken by 4 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/inventory/ reaches at least `getOrderItems` through `order`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/payment/ reaches at least `getCurrency`, `getCustomer`, `getEmailAddress`, `getFulfillmentGroups`, `getId` and 6 more through `order`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/pricing/ reaches at least `getAddedOfferCodes`, `getCurrency`, `getCustomer`, `getFulfillmentGroups`, `getHasOrderAdjustments` and 10 more through `order`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/offer/ reaches at least `calculateSubTotal`, `calculateSubtotalWithAdjustments`, `calculateSubtotalWithoutAdjustments`, `finalizeItemPrices`, `getAddedOfferCodes` and 20 more through `order`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `Order`, and have core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 25,
+  "kind": "hub",
+  "subject": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/security/service/",
+  "says": "goes both ways with 4 directories beside it: 10 links in, 45 out",
+  "exhibits": [
+   {
+    "line": 32,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/security/service/type/PermissionType.java",
+    "text": "`PermissionType` is taken by 3 of them"
+   },
+   {
+    "line": 32,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/security/service/AdminSecurityService.java",
+    "text": "`AdminSecurityService` is taken by 2 of them"
+   },
+   {
+    "line": 27,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/security/service/user/AdminUserProvisioningService.java",
+    "text": "`AdminUserProvisioningService` is taken by 1 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/security/dao/ reaches at least `getType` through `permissiontype`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/security/domain/ reaches at least `getInstance` through `permissiontype`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `PermissionType`, and have admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/security/service/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 26,
+  "kind": "hub",
+  "subject": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/",
+  "says": "goes both ways with 4 directories beside it: 45 links in, 27 out",
+  "exhibits": [
+   {
+    "line": 39,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/PersistenceManagerFactory.java",
+    "text": "`PersistenceManagerFactory` is taken by 3 of them"
+   },
+   {
+    "line": 33,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/type/ContextType.java",
+    "text": "`ContextType` is taken by 1 of them"
+   },
+   {
+    "line": 35,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/module/criteria/CriteriaTranslatorEventHandler.java",
+    "text": "`CriteriaTranslatorEventHandler` is taken by 1 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/dao/ reaches at least `getDefaultPersistenceManager` through `persistencemanagerfactory`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/factory/ reaches at least `getPersistenceManager` through `persistencemanagerfactory`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/security/ reaches at least `getPersistenceManager` through `persistencemanagerfactory`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `PersistenceManagerFactory`, and have admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 27,
+  "kind": "written-twice",
+  "subject": "CompositeActivity",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 24,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/checkout/service/workflow/CompositeActivity.java",
+    "text": "`BaseActivity`, `CheckoutSeed`, `Exception`, `ProcessContext`, `Processor`, `context` and 9 more"
+   },
+   {
+    "line": 25,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/pricing/service/workflow/CompositeActivity.java",
+    "text": "has also `Order`, lacks `CheckoutSeed`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 28,
+  "kind": "written-twice",
+  "subject": "GroupName",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 130,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/ProductAdminPresentation.java",
+    "text": "`ActiveDateRange`, `Advanced`, `Discountable`, `Financial`, `General`, `Image` and 9 more"
+   },
+   {
+    "line": 125,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/SkuAdminPresentation.java",
+    "text": "lacks `Marketing`, `ProductOptionsAdvanced`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 29,
+  "kind": "written-twice",
+  "subject": "GroupOrder",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 155,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/ProductAdminPresentation.java",
+    "text": "`ActiveDateRange`, `Advanced`, `Discountable`, `Financial`, `General`, `Image` and 9 more"
+   },
+   {
+    "line": 146,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/SkuAdminPresentation.java",
+    "text": "lacks `Marketing`, `ProductOptionsAdvanced`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 30,
+  "kind": "written-twice",
+  "subject": "TabOrder",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 113,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/SkuAdminPresentation.java",
+    "text": "`Advanced`, `General`, `Inventory`, `Marketing`, `Media`, `Pricing` and 2 more"
+   },
+   {
+    "line": 119,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/ProductAdminPresentation.java",
+    "text": "lacks `Advanced`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 31,
+  "kind": "written-twice",
+  "subject": "FieldOrder",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 51,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/search/domain/FieldAdminPresentation.java",
+    "text": "`ABBREVIATION`, `ENTITY_TYPE`, `FRIENDLY_NAME`, `OVERRIDE_GENERATED_PROPERTY_NAME`, `PROPERTY_NAME`, `TRANSLATABLE`"
+   },
+   {
+    "line": 51,
+    "path": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/search/domain/IndexFieldAdminPresentation.java",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 32,
+  "kind": "many-concerns",
+  "subject": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/controller/entity/AdminBasicEntityController.java",
+  "says": "2620 lines, used by at least 12 files: speaks of the business and of storage, the network, files and processes",
+  "exhibits": [
+   {
+    "line": 122,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/controller/entity/AdminBasicEntityController.java",
+    "text": "business: `AdminBasicEntityController`, `sandBoxHelper`, `adminUserDao`, `dynamicEntityDao`, `adornedTargetAutoPopulateExtensionManager` and 145 more"
+   },
+   {
+    "line": 181,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/controller/entity/AdminBasicEntityController.java",
+    "text": "storage: `getSectionPersistencePackageRequest`, `getPersistentAdminUser`, `getForeignKeyProperty`, `getForeignKeyDisplayValueProperty`, `getForeignKeyClass` and 3 more"
+   },
+   {
+    "line": 190,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/controller/entity/AdminBasicEntityController.java",
+    "text": "the network: `getHeaderFields`, `headerFields`, `getRequestURI`, `requestUri`, `getRequestURL` and 7 more"
+   },
+   {
+    "line": 175,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/controller/entity/AdminBasicEntityController.java",
+    "text": "files and processes: `pathVars`, `getContextPath`, `CURRENT_FOLDER_ID`, `getCurrentFolderId`, `contextPath` and 2 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 33,
+  "kind": "leak",
+  "subject": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/service/FormBuilderServiceImpl.java",
+  "says": "deals with storage itself; names that say so were found in none of the 17 other business files in admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/service/",
+  "exhibits": [
+   {
+    "line": 155,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/service/FormBuilderServiceImpl.java",
+    "text": "business: `adminEntityService`, `FormBuilderExtensionManager`, `extensionManager`, `entityConfiguration`, `adminRemoteSecurityService` and 217 more"
+   },
+   {
+    "line": 342,
+    "path": "admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/service/FormBuilderServiceImpl.java",
+    "text": "storage: `getForeignKeyClass`, `getForeignKeyDisplayValueProperty`, `withForeignKeyDisplayValueProperty`, `withForeignKeyClass`, `withForeignKeySectionPath` and 13 more"
+   }
+  ],
+  "action": "Move what deals with storage out of admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/service/, and hand this file the result."
+ }
+]

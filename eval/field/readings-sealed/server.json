@@ -1,0 +1,431 @@
+{
+ "repo": "server",
+ "summary": "Bitwarden's C# backend: an end-to-end encrypted password and secrets manager with organizations, billing, SSO and event logging. Several ASP.NET hosts (Api, Identity, Admin, Billing, Events, Notifications, Icons, plus commercial Sso and Scim) sit over one large Core assembly of domain logic and repository interfaces. Persistence is implemented twice, with Dapper for MSSQL and Entity Framework for other databases, both depending inward on Core. Inside Core, Api and Infrastructure, code is increasingly split by team folder (AdminConsole, Auth, Billing, Vault, Tools and others), but older layer folders remain and nothing enforces the team boundaries. New work is moving into src/Libraries, and commercial code sits in bitwarden_license.",
+ "layers": [
+  [
+   "src/Api",
+   "src/Identity",
+   "src/Admin",
+   "src/Billing",
+   "src/Events",
+   "src/EventsProcessor",
+   "src/Notifications",
+   "src/Icons",
+   "bitwarden_license/src/Sso",
+   "bitwarden_license/src/Scim"
+  ],
+  [
+   "src/SharedWeb"
+  ],
+  [
+   "src/Infrastructure.Dapper",
+   "src/Infrastructure.EntityFramework",
+   "bitwarden_license/src/Commercial.Core",
+   "bitwarden_license/src/Commercial.Infrastructure.EntityFramework"
+  ],
+  [
+   "src/Core"
+  ],
+  [
+   "src/Pam.Domain"
+  ],
+  [
+   "src/Libraries/Data",
+   "src/Libraries/Clients",
+   "src/Libraries/MailDelivery"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "admin console",
+   "paths": [
+    "src/Core/AdminConsole/",
+    "src/Api/AdminConsole/",
+    "src/Infrastructure.Dapper/AdminConsole/",
+    "src/Infrastructure.EntityFramework/AdminConsole/",
+    "src/Admin/AdminConsole/",
+    "src/Core/OrganizationFeatures/",
+    "bitwarden_license/src/Scim/",
+    "src/Libraries/OrganizationAuthorization/",
+    "src/Libraries/OrganizationKeys/"
+   ],
+   "about": "organizations, members, groups, collections, policies, providers",
+   "basis": "documented"
+  },
+  {
+   "name": "auth",
+   "paths": [
+    "src/Core/Auth/",
+    "src/Api/Auth/",
+    "src/Infrastructure.Dapper/Auth/",
+    "src/Infrastructure.EntityFramework/Auth/",
+    "src/Identity/",
+    "bitwarden_license/src/Sso/",
+    "src/Admin/Auth/"
+   ],
+   "about": "login, registration, two-factor, SSO, emergency access, identity server",
+   "basis": "directory"
+  },
+  {
+   "name": "billing",
+   "paths": [
+    "src/Core/Billing/",
+    "src/Api/Billing/",
+    "src/Infrastructure.Dapper/Billing/",
+    "src/Infrastructure.EntityFramework/Billing/",
+    "src/Billing/",
+    "src/Admin/Billing/",
+    "bitwarden_license/src/Commercial.Core/Billing/",
+    "src/Libraries/Invoicing/",
+    "src/Libraries/Subscriptions.Organization/",
+    "src/Libraries/Subscriptions.User/"
+   ],
+   "about": "Stripe, plans, subscriptions, licensing, webhooks",
+   "basis": "documented"
+  },
+  {
+   "name": "vault",
+   "paths": [
+    "src/Core/Vault/",
+    "src/Api/Vault/",
+    "src/Infrastructure.Dapper/Vault/",
+    "src/Infrastructure.EntityFramework/Vault/"
+   ],
+   "about": "ciphers, folders, attachments, security tasks",
+   "basis": "directory"
+  },
+  {
+   "name": "tools",
+   "paths": [
+    "src/Core/Tools/",
+    "src/Api/Tools/",
+    "src/Infrastructure.Dapper/Tools/",
+    "src/Infrastructure.EntityFramework/Tools/"
+   ],
+   "about": "sends and imports",
+   "basis": "directory"
+  },
+  {
+   "name": "secrets manager",
+   "paths": [
+    "src/Core/SecretsManager/",
+    "src/Api/SecretsManager/",
+    "src/Infrastructure.Dapper/SecretsManager/",
+    "src/Infrastructure.EntityFramework/SecretsManager/",
+    "bitwarden_license/src/Commercial.Core/SecretsManager/",
+    "bitwarden_license/src/Commercial.Infrastructure.EntityFramework/SecretsManager/"
+   ],
+   "about": "projects, secrets, service accounts",
+   "basis": "directory"
+  },
+  {
+   "name": "dirt (events and reporting)",
+   "paths": [
+    "src/Core/Dirt/",
+    "src/Api/Dirt/",
+    "src/Infrastructure.Dapper/Dirt/",
+    "src/Infrastructure.EntityFramework/Dirt/",
+    "src/Events/",
+    "src/EventsProcessor/"
+   ],
+   "about": "audit events, integrations, organization reports",
+   "basis": "directory"
+  },
+  {
+   "name": "key management",
+   "paths": [
+    "src/Core/KeyManagement/",
+    "src/Api/KeyManagement/",
+    "src/Infrastructure.Dapper/KeyManagement/",
+    "src/Infrastructure.EntityFramework/KeyManagement/"
+   ],
+   "about": "user keys, rotation, key connector",
+   "basis": "directory"
+  },
+  {
+   "name": "notification center",
+   "paths": [
+    "src/Core/NotificationCenter/",
+    "src/Api/NotificationCenter/",
+    "src/Infrastructure.Dapper/NotificationCenter/",
+    "src/Infrastructure.EntityFramework/NotificationCenter/"
+   ],
+   "about": "in-app notifications",
+   "basis": "directory"
+  },
+  {
+   "name": "platform push and mail",
+   "paths": [
+    "src/Core/Platform/",
+    "src/Api/Platform/",
+    "src/Infrastructure.Dapper/Platform/",
+    "src/Infrastructure.EntityFramework/Platform/",
+    "src/Core/MailTemplates/",
+    "src/Notifications/",
+    "src/Libraries/MailDelivery/",
+    "src/Libraries/Push.Infrastructure/"
+   ],
+   "about": "push, mail, installations",
+   "basis": "documented"
+  },
+  {
+   "name": "privileged access (PAM)",
+   "paths": [
+    "src/Pam.Domain/",
+    "src/Core/Pam/",
+    "src/Api/Pam/",
+    "src/Infrastructure.Dapper/Pam/",
+    "src/Infrastructure.EntityFramework/Pam/",
+    "bitwarden_license/src/Services/Pam/"
+   ],
+   "about": "access leases and credential rotation",
+   "basis": "directory"
+  },
+  {
+   "name": "icons",
+   "paths": [
+    "src/Icons/"
+   ],
+   "about": "website icon fetching",
+   "basis": "directory"
+  }
+ ],
+ "shared": [
+  "src/Core/Context/",
+  "src/Core/Entities/",
+  "src/Core/Enums/",
+  "src/Core/Exceptions/",
+  "src/Core/Models/",
+  "src/Core/Repositories/",
+  "src/Core/Services/",
+  "src/Core/Settings/",
+  "src/Core/Utilities/",
+  "src/Core/Jobs/",
+  "src/Core/Tokens/",
+  "src/Core/HostedServices/",
+  "src/Core/Properties/",
+  "src/Core/Resources/",
+  "src/SharedWeb/",
+  "src/HttpExtensions/",
+  "src/Api/Utilities/",
+  "src/Api/Models/",
+  "src/Api/Controllers/",
+  "src/Api/Jobs/",
+  "src/Sql/",
+  "util/",
+  "src/Libraries/Clients/",
+  "src/Libraries/CurrentUser/",
+  "src/Libraries/Data/",
+  "src/Libraries/DataMigrations/",
+  "src/Libraries/ExceptionHandling/",
+  "src/Libraries/GlobalSettingsBridge/",
+  "src/Libraries/SerilogFileLogging/",
+  "src/Libraries/SsrfProtection/",
+  "src/Admin/Controllers/",
+  "src/Admin/Services/",
+  "src/Admin/Utilities/",
+  "src/Admin/Models/",
+  "src/Admin/Views/",
+  "src/Admin/HostedServices/",
+  "src/Admin/Jobs/"
+ ],
+ "findings": [
+  {
+   "kind": "hub",
+   "where": [
+    "src/Core",
+    "src/Core/Core.csproj"
+   ],
+   "says": "Core is one assembly holding every team's domain logic plus Azure, AWS, mail, Stripe, Cosmos and identity adapters, so nothing inside it has an enforced boundary; the documented break-up (ADR-0032) is still in progress.",
+   "evidence": [
+    "src/Core/Core.csproj:30 Azure.Data.Tables",
+    "src/Core/Core.csproj:45 Microsoft.Azure.Cosmos",
+    "src/Core/Core.csproj:63 Stripe.net",
+    "src/Libraries/LIBRARY.md: 'Core is a transitional exception... Treat every Core reference as a debt entry'"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/Core/AdminConsole",
+    "src/Core/Billing"
+   ],
+   "says": "Organization management and billing depend on each other heavily: organization entities carry plan and license logic while billing code reads organization and provider types and state.",
+   "evidence": [
+    "src/Core/AdminConsole/Entities/Organization.cs:575 UpdateFromLicense takes billing's OrganizationLicense",
+    "src/Core/AdminConsole/Services/Implementations/OrganizationService.cs:65 holds IStripeAdapter",
+    "src/Core/Billing/Extensions/BillingExtensions.cs:64 IsValidClient on Organization status and plan"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "src/Core/Services/Implementations/UserService.cs",
+    "src/Core/Services/IUserService.cs"
+   ],
+   "says": "UserService mixes account lookup and deletion, email and password changes, two-factor, premium licensing and Stripe sync.",
+   "evidence": [
+    "src/Core/Services/Implementations/UserService.cs:371 ChangeEmailAsync",
+    "src/Core/Services/Implementations/UserService.cs:700 UpdateTwoFactorProviderAsync",
+    "src/Core/Services/Implementations/UserService.cs:766 UpdateLicenseAsync",
+    "src/Core/Services/Implementations/UserService.cs:431 Stripe customer email update"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "src/Core/AdminConsole/Services/Implementations/OrganizationService.cs"
+   ],
+   "says": "The legacy OrganizationService mixes subscription and seat billing, plan validation, invitations, two-factor and permission checks behind 27 injected dependencies.",
+   "evidence": [
+    "src/Core/AdminConsole/Services/Implementations/OrganizationService.cs:232 AdjustSeatsAsync",
+    "src/Core/AdminConsole/Services/Implementations/OrganizationService.cs:501 InviteUsersAsync",
+    "src/Core/AdminConsole/Services/Implementations/OrganizationService.cs:1116 ValidateSecretsManagerPlan",
+    "src/Core/AdminConsole/Services/Implementations/OrganizationService.cs:1159 ValidateOrganizationUserUpdatePermissions"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "src/Core/Utilities/CoreHelpers.cs",
+    "src/Core/Utilities"
+   ],
+   "says": "CoreHelpers is a grab bag: id generation, certificate loading from blob storage, encoding, HTTP IP and CORS helpers, identity claim building and email redaction.",
+   "evidence": [
+    "src/Core/Utilities/CoreHelpers.cs:52 GenerateComb",
+    "src/Core/Utilities/CoreHelpers.cs:143 creates a BlobServiceClient",
+    "src/Core/Utilities/CoreHelpers.cs:811 BuildIdentityClaims from organization roles",
+    "src/Core/Utilities/CoreHelpers.cs:1026 RedactEmailAddress"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/Core/Utilities/BillingHelpers.cs",
+    "src/Core/Utilities/CoreHelpers.cs"
+   ],
+   "says": "The shared Utilities folder depends on domain code: a billing storage-adjustment use case lives there and claim building knows organization permissions.",
+   "evidence": [
+    "src/Core/Utilities/BillingHelpers.cs:1 imports AdminConsole entities and Billing commands",
+    "src/Core/Utilities/BillingHelpers.cs:14 AdjustStorageAsync with payment service and feature flag",
+    "src/Core/Utilities/CoreHelpers.cs:811 takes CurrentContextOrganization"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "hub",
+   "where": [
+    "src/Core/Settings/GlobalSettings.cs"
+   ],
+   "says": "One 1100-line settings class nests the configuration of every feature and integration, and all code takes the whole object.",
+   "evidence": [
+    "src/Core/Settings/GlobalSettings.cs:11 class GlobalSettings",
+    "src/Core/Settings/GlobalSettings.cs:397 RabbitMqSettings",
+    "src/Core/Settings/GlobalSettings.cs:1008 StripeSettings",
+    "src/Libraries/LIBRARY.md: libraries should declare own options rather than extending GlobalSettings"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "hub",
+   "where": [
+    "src/Core/Platform/Mail/HandlebarsMailService.cs"
+   ],
+   "says": "A single mail service has about 70 send methods and imports every team's entities and view models, so each feature edits the same class.",
+   "evidence": [
+    "src/Core/Platform/Mail/HandlebarsMailService.cs:6 imports AdminConsole entities",
+    "src/Core/Platform/Mail/HandlebarsMailService.cs:373 organization invites",
+    "src/Core/Platform/Mail/HandlebarsMailService.cs:1339 emergency access",
+    "src/Core/Platform/Mail/HandlebarsMailService.cs:1467 families sponsorship"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "bitwarden_license/src/Sso/Controllers/AccountController.cs"
+   ],
+   "says": "The SSO controller does the protocol handling and also just-in-time user provisioning, seat-capacity rules, organization-user writes and SSO record persistence.",
+   "evidence": [
+    "bitwarden_license/src/Sso/Controllers/AccountController.cs:795 creates an OrganizationUser directly",
+    "bitwarden_license/src/Sso/Controllers/AccountController.cs:851 EnsureSeatAvailableAsync",
+    "bitwarden_license/src/Sso/Controllers/AccountController.cs:1205 writes SsoUser"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "src/Api/Vault/Controllers/CiphersController.cs",
+    "src/Core/Vault/Services/Implementations/CipherService.cs"
+   ],
+   "says": "The 2100-line cipher controller carries authorization, lease-gated response shaping and direct repository access alongside a large CipherService, so vault rules are split between the two.",
+   "evidence": [
+    "src/Api/Vault/Controllers/CiphersController.cs:183 AuthorizeAdminWriteReturnOrThrowAsync",
+    "src/Api/Vault/Controllers/CiphersController.cs:661 filters deletable ciphers from repository results",
+    "src/Core/Vault/Services/Implementations/CipherService.cs:100 permission and lease checks repeated at service level"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "src/Core/Services",
+    "src/Core/Entities",
+    "src/Core/Repositories",
+    "src/Core/Models",
+    "src/Core/OrganizationFeatures"
+   ],
+   "says": "The older layer-named folders still sit beside the team folders, so user, device, organization-feature and billing types are split between the two schemes.",
+   "evidence": [
+    "src/Core/Services/Implementations/BraintreeService.cs:18 billing service outside Core/Billing",
+    "src/Core/OrganizationFeatures/OrganizationSubscriptions holds upgrade commands outside AdminConsole and Billing",
+    "src/Core/Models/Business/OrganizationUpgrade.cs:12 billing plan model in generic Models",
+    "src/Core/Entities/User.cs generic folder"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  }
+ ],
+ "fine": [
+  {
+   "where": "src/Infrastructure.Dapper and src/Infrastructure.EntityFramework",
+   "why": "Two implementations of the same repository interfaces are required: Dapper for MSSQL, EF for Postgres, MySQL and SQLite (src/Libraries/LIBRARY.md)."
+  },
+  {
+   "where": "util/MySqlMigrations, util/PostgresMigrations, util/SqliteMigrations",
+   "why": "Per-provider generated migrations look like copies but must be."
+  },
+  {
+   "where": "src/Libraries/* depending on src/Core",
+   "why": "Explicitly allowed as transitional while Core is broken up; dependency runs one way (src/Libraries/LIBRARY.md)."
+  },
+  {
+   "where": "src/Pam.Domain, src/Core/Pam, bitwarden_license/src/Services/Pam",
+   "why": "One feature in three places, but it separates the domain contracts used by infrastructure from commercial licensed logic."
+  },
+  {
+   "where": "bitwarden_license/src/Commercial.Core vs src/Core/SecretsManager",
+   "why": "Interfaces in OSS Core, implementations in the commercial assembly, a licensing boundary."
+  },
+  {
+   "where": "Per-host Startup.cs files in src/Api, src/Identity, src/Admin, src/Events",
+   "why": "Separate deployables composing shared registrations; similarity is wiring."
+  }
+ ]
+}

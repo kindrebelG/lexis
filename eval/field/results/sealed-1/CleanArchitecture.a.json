@@ -1,0 +1,968 @@
+{
+  "claims": [
+    {
+      "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home.",
+      "exhibits": [
+        {
+          "line": 4,
+          "path": "src/Clean.Architecture.Infrastructure/Data/AppDbContext.cs",
+          "text": "`AppDbContext`: lacks `ConfigureConventions`, `ModelConfigurationBuilder`, `Project`, `Projects` and 3 more"
+        },
+        {
+          "line": 3,
+          "path": "src/Clean.Architecture.Infrastructure/Data/AppDbContextExtensions.cs",
+          "text": "`AppDbContextExtensions`: has also `UseSqlite`, lacks `UseSqlServer`"
+        },
+        {
+          "line": 3,
+          "path": "src/Clean.Architecture.Core/ContributorAggregate/Specifications/ContributorByIdSpec.cs",
+          "text": "`ContributorByIdSpec`: lacks `ISingleResultSpecification`"
+        },
+        {
+          "line": 6,
+          "path": "src/Clean.Architecture.Core/ContributorAggregate/ContributorName.cs",
+          "text": "`ContributorName`: has also `IsNullOrEmpty`, lacks `IsNullOrWhiteSpace`"
+        },
+        {
+          "line": 7,
+          "path": "sample/src/NimblePros.SampleToDo.Infrastructure/Data/EventDispatchInterceptor.cs",
+          "text": "`EventDispatchInterceptor`: has also `IHasDomainEvents`, lacks `HasDomainEventsBase`"
+        },
+        {
+          "line": 9,
+          "path": "src/Clean.Architecture.UseCases/Contributors/GetById/GetContributorByIdHandler.cs",
+          "text": "`GetContributorByIdHandler`: has also `_repository`, lacks `repository`"
+        },
+        {
+          "line": 8,
+          "path": "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/InfrastructureServiceExtensions.cs",
+          "text": "`InfrastructureServiceExtensions`: has also `IListProductsQueryService`, `ListProductsQueryService`, lacks `DeleteContributorService`, `Environment`, `GetEnvironmentVariable`, `IDeleteContributorService` and 7 more"
+        },
+        {
+          "line": 7,
+          "path": "sample/src/NimblePros.SampleToDo.Web/Configurations/MediatorConfig.cs",
+          "text": "`MediatorConfig`: has also `CachingBehavior`, `Contributor`, `CreateContributorCommand`, `Extensions` and 3 more"
+        },
+        {
+          "line": 7,
+          "path": "src/Clean.Architecture.Web/Configurations/MiddlewareConfig.cs",
+          "text": "`MiddlewareConfig`: has also `Configuration`, `DocumentPath`, `EnsureCreatedAsync`, `GetValue` and 6 more, lacks `ApplyMigrationsOnStartup`, `DatabaseOptions`, `EnsureDeletedAsync`, `GetService` and 6 more"
+        },
+        {
+          "line": 98,
+          "path": "src/Clean.Architecture.Web/Contributors/List.cs",
+          "text": "`ContributorListResponse`: the same names"
+        },
+        {
+          "line": 3,
+          "path": "src/Clean.Architecture.Web/Contributors/Delete.DeleteContributorRequest.cs",
+          "text": "`DeleteContributorRequest`: the same names"
+        },
+        {
+          "line": 8,
+          "path": "src/Clean.Architecture.Web/Contributors/Delete.DeleteContributorValidator.cs",
+          "text": "`DeleteContributorValidator`: the same names"
+        },
+        {
+          "line": 5,
+          "path": "sample/src/NimblePros.SampleToDo.Infrastructure/Email/FakeEmailSender.cs",
+          "text": "`FakeEmailSender`: the same names"
+        },
+        {
+          "line": 9,
+          "path": "src/Clean.Architecture.Web/Contributors/GetById.cs",
+          "text": "`GetById`: the same names"
+        },
+        {
+          "line": 3,
+          "path": "src/Clean.Architecture.Web/Contributors/GetById.GetContributorByIdRequest.cs",
+          "text": "`GetContributorByIdRequest`: the same names"
+        },
+        {
+          "line": 9,
+          "path": "src/Clean.Architecture.Web/Contributors/GetById.GetContributorValidator.cs",
+          "text": "`GetContributorValidator`: the same names"
+        },
+        {
+          "line": 3,
+          "path": "src/Clean.Architecture.UseCases/Contributors/List/ListContributorsHandler.cs",
+          "text": "`ListContributorsHandler`: the same names"
+        },
+        {
+          "line": 5,
+          "path": "src/Clean.Architecture.UseCases/Contributors/Update/UpdateContributorCommand.cs",
+          "text": "`UpdateContributorCommand`: the same names"
+        },
+        {
+          "line": 5,
+          "path": "src/Clean.Architecture.Web/Contributors/Update.UpdateContributorRequest.cs",
+          "text": "`UpdateContributorRequest`: the same names"
+        }
+      ],
+      "kind": "written-twice",
+      "says": "declare 19 of the same concepts, each for itself; 9 have begun to differ",
+      "subject": "MinimalClean/, sample/, src/",
+      "weight": 295.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "product",
+        "price",
+        "unit",
+        "cart",
+        "quantity"
+      ],
+      "files": [
+        "MinimalClean/src/MinimalClean.Architecture.Web/AssemblyInfo.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/CartFeatures/AddToCart/AddToCartEndpoint.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/CartFeatures/AddToCart/AddToCartHandler.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/CartFeatures/CartDto.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/CartFeatures/CartResponse.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/CartFeatures/Checkout/CheckoutEndpoint.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/CartFeatures/Checkout/CheckoutHandler.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/CartFeatures/GetById/GetByIdEndpoint.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/CartFeatures/GetById/GetCartHandler.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Configurations/DatabaseOptions.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Configurations/LoggerConfigs.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Configurations/LoggingBehavior.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Configurations/MediatorConfig.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Configurations/MiddlewareConfig.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Configurations/OptionConfigs.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Configurations/ServiceConfigs.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Constants.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/CartAggregate/Cart.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/CartAggregate/CartId.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/CartAggregate/CartItem.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/CartAggregate/CartItemId.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/CartAggregate/Specifications/CartByIdSpec.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/GuestUserAggregate/GuestUser.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/GuestUserAggregate/GuestUserId.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/GuestUserAggregate/Specifications/GuestUserByEmailSpec.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/GuestUserAggregate/Specifications/GuestUserByIdSpec.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/Interfaces/IEmailSender.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/OrderAggregate/Order.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/OrderAggregate/OrderId.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/OrderAggregate/OrderItem.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/OrderAggregate/OrderItemId.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/OrderAggregate/Price.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/OrderAggregate/Quantity.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/ProductAggregate/Product.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/ProductAggregate/ProductId.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Domain/ProductAggregate/Specifications/ProductByIdSpec.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Extensions/ResultExtensions.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/GlobalUsings.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/AppDbContext.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/AppDbContextExtensions.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/AppDbContextFactory.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/Config/CartConfiguration.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/Config/CartItemConfiguration.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/Config/DataSchemaConstants.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/Config/GuestUserConfiguration.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/Config/OrderConfiguration.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/Config/OrderItemConfiguration.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/Config/ProductConfiguration.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/Config/VogenEfCoreConverters.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/Config/VogenGuidIdValueGenerator.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/Config/VogenIntIdValueGenerator.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/EfRepository.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/EventDispatcherInterceptor.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/Migrations/20251020223304_Initial.Designer.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/Migrations/20251020223304_Initial.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/Migrations/20251024232246_AddGuestUsersAndOrdersSqlServer.Designer.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/Migrations/20251024232246_AddGuestUsersAndOrdersSqlServer.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/Migrations/AppDbContextModelSnapshot.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/Queries/ListProductsQueryService.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/SeedData.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Email/FakeEmailSender.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Email/MailserverConfiguration.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Email/MimeKitEmailSender.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/InfrastructureServiceExtensions.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/PagedResult.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/ProductFeatures/Create/CreateEndpoint.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/ProductFeatures/GetById/GetByIdEndpoint.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/ProductFeatures/GetById/GetProductHandler.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/ProductFeatures/List/IListProductsQueryService.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/ProductFeatures/List/ListEndpoint.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/ProductFeatures/List/ListProductsHandler.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/ProductFeatures/ProductDto.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/ProductFeatures/ProductRecord.cs",
+        "MinimalClean/src/MinimalClean.Architecture.Web/Program.cs"
+      ],
+      "flat": false,
+      "inside": 0.9900000095367432,
+      "path": "MinimalClean/src/MinimalClean.Architecture.Web",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "sample/src/NimblePros.SampleToDo.Web"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "request",
+        "project",
+        "response",
+        "route",
+        "endpoint"
+      ],
+      "files": [
+        "sample/src/NimblePros.SampleToDo.Web/CachingBehavior.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Configurations/CachingOptions.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Configurations/CachingProfile.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Configurations/GlobalExceptionHandler.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Configurations/LoggerConfig.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Configurations/MediatorConfig.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Configurations/MiddlewareConfig.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Configurations/OptionConfigs.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Configurations/ServiceConfigs.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Contributors/ContributorRecord.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Contributors/Create.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Contributors/Delete.DeleteContributorRequest.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Contributors/Delete.DeleteContributorValidator.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Contributors/Delete.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Contributors/GetById.GetContributorByIdMapper.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Contributors/GetById.GetContributorByIdRequest.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Contributors/GetById.GetContributorValidator.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Contributors/GetById.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Contributors/List.ContributorListResponse.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Contributors/List.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Contributors/Update.UpdateContributorRequest.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Contributors/Update.UpdateContributorResponse.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Contributors/Update.UpdateContributorValidator.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Contributors/Update.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Extensions/ResultExtensions.cs",
+        "sample/src/NimblePros.SampleToDo.Web/GlobalUsings.cs",
+        "sample/src/NimblePros.SampleToDo.Web/LoggingBehavior.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Program.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/Create.CreateProjectRequest.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/Create.CreateProjectResponse.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/Create.CreateProjectValidator.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/Create.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/CreateToDoItem.CreateToDoItemRequest.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/CreateToDoItem.CreateToDoItemValidator.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/CreateToDoItem.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/Delete.DeleteProjectRequest.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/Delete.DeleteProjectValidator.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/Delete.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/GetById.GetProjectByIdRequest.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/GetById.GetProjectByIdResponse.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/GetById.GetProjectByIdValidator.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/GetById.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/List.ProjectListResponse.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/List.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/ListIncompleteItems.ListIncompleteItemsRequest.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/ListIncompleteItems.ListIncompleteItemsResponse.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/ListIncompleteItems.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/MarkItemComplete.MarkItemCompleteRequest.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/MarkItemComplete.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/ProjectRecord.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/ToDoItemRecord.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/Update.UpdateProjectRequest.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/Update.UpdateProjectRequestValidator.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/Update.UpdateProjectResponse.cs",
+        "sample/src/NimblePros.SampleToDo.Web/Projects/Update.cs",
+        "sample/src/NimblePros.SampleToDo.Web/SeedData.cs",
+        "sample/src/NimblePros.SampleToDo.Web/wwwroot/js/site.js",
+        "sample/src/NimblePros.SampleToDo.Web/wwwroot/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"
+      ],
+      "flat": false,
+      "inside": 0.5099999904632568,
+      "path": "sample/src/NimblePros.SampleToDo.Web",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "sample/src/NimblePros.SampleToDo.Core"
+          },
+          "links": 23
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "sample/src/NimblePros.SampleToDo.UseCases"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Clean.Architecture.Web/Contributors"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "project",
+        "cacheable",
+        "cache",
+        "profile",
+        "request"
+      ],
+      "files": [
+        "sample/src/NimblePros.SampleToDo.UseCases/Constants.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Contributors/Commands/Create/CreateContributorCommand.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Contributors/Commands/Create/CreateContributorHandler.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Contributors/Commands/Delete/DeleteContributorCommand.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Contributors/Commands/Delete/DeleteContributorHandler.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Contributors/Commands/Update/UpdateContributorCommand.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Contributors/Commands/Update/UpdateContributorHandler.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Contributors/ContributorDTO.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Contributors/Queries/GetById/GetContributorByIdHandler.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Contributors/Queries/GetById/GetContributorByIdQuery.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Contributors/Queries/List/IListContributorsQueryService.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Contributors/Queries/List/ListContributorsHandler.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Contributors/Queries/List/ListContributorsQuery.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/GlobalUsings.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/ICacheable.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/PagedResult.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/AddToDoItem/AddToDoItemCommand.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/AddToDoItem/AddToDoItemHandler.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/Create/CreateProjectCommand.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/Create/CreateProjectHandler.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/Delete/DeleteProjectCommand.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/Delete/DeleteProjectHandler.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/GetWithAllItems/GetProjectWithAllItemsHandler.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/GetWithAllItems/GetProjectWithAllItemsQuery.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/ListIncompleteItems/IListIncompleteItemsQueryService.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/ListIncompleteItems/ListIncompleteItemsByProjectHandler.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/ListIncompleteItems/ListIncompleteItemsByProjectQuery.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/ListShallow/IListProjectsShallowQueryService.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/ListShallow/ListProjectsShallowHandler.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/ListShallow/ListProjectsShallowQuery.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/MarkToDoItemComplete/MarkToDoItemCompleteCommand.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/MarkToDoItemComplete/MarkToDoItemCompleteHandler.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/ProjectDTO.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/ProjectWithAllItemsDTO.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/ToDoItemDTO.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/Update/UpdateProjectCommand.cs",
+        "sample/src/NimblePros.SampleToDo.UseCases/Projects/Update/UpdateProjectHandler.cs"
+      ],
+      "flat": false,
+      "inside": 0.41999998688697815,
+      "path": "sample/src/NimblePros.SampleToDo.UseCases",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "sample/src/NimblePros.SampleToDo.Core"
+          },
+          "links": 22
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "sample/src/NimblePros.SampleToDo.Web"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "project",
+        "nameof",
+        "json",
+        "white",
+        "message"
+      ],
+      "files": [
+        "sample/src/NimblePros.SampleToDo.Core/ContributorAggregate/Contributor.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ContributorAggregate/ContributorId.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ContributorAggregate/ContributorName.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ContributorAggregate/Events/ContributorDeletedEvent.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ContributorAggregate/Events/ContributorNameUpdatedEvent.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ContributorAggregate/Handlers/ContributorDeletedHandler.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ContributorAggregate/Handlers/ContributorNameUpdatedEventLoggingHandler.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ContributorAggregate/Specifications/ContributorByIdSpec.cs",
+        "sample/src/NimblePros.SampleToDo.Core/CoreServiceExtensions.cs",
+        "sample/src/NimblePros.SampleToDo.Core/GlobalUsings.cs",
+        "sample/src/NimblePros.SampleToDo.Core/Interfaces/IDeleteContributorService.cs",
+        "sample/src/NimblePros.SampleToDo.Core/Interfaces/IEmailSender.cs",
+        "sample/src/NimblePros.SampleToDo.Core/Interfaces/IToDoItemSearchService.cs",
+        "sample/src/NimblePros.SampleToDo.Core/Localization.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/Events/ContributorAddedToItemEvent.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/Events/NewItemAddedEvent.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/Events/ToDoItemCompletedEvent.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/Handlers/ContributorAddedToItemLoggingHandler.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/Handlers/ItemCompletedEmailNotificationHandler.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/Handlers/NewItemAddedLoggingHandler.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/Priority.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/Project.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/ProjectErrorMessages.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/ProjectId.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/ProjectName.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/ProjectStatus.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/Specifications/IncompleteItemsSearchSpec.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/Specifications/IncompleteItemsSpec.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/Specifications/ProjectByIdWithItemsSpec.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/Specifications/ProjectsWithItemsByContributorId.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/ToDoItem.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/ToDoItemDescription.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/ToDoItemId.cs",
+        "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/ToDoItemTitle.cs",
+        "sample/src/NimblePros.SampleToDo.Core/Services/DeleteContributorService.cs",
+        "sample/src/NimblePros.SampleToDo.Core/Services/ToDoItemSearchService.cs"
+      ],
+      "flat": false,
+      "inside": 0.38999998569488525,
+      "path": "sample/src/NimblePros.SampleToDo.Core",
+      "uses": []
+    },
+    {
+      "about": [
+        "project",
+        "fake",
+        "select",
+        "vogen",
+        "sender"
+      ],
+      "files": [
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Data/AppDbContext.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Config/ContributorConfiguration.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Config/DataSchemaConstants.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Config/ProjectConfiguration.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Config/ToDoItemConfiguration.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Config/VogenEfCoreConverters.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Data/EfRepository.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Data/EventDispatchInterceptor.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Queries/FakeListContributorsQueryService.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Queries/FakeListIncompleteItemsQueryService.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Queries/FakeListProjectsShallowQueryService.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Queries/ListContributorsQueryService.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Queries/ListIncompleteItemsQueryService.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Queries/ListProjectsShallowQueryService.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Email/FakeEmailSender.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Email/MailserverConfiguration.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Email/MimeKitEmailSender.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/Email/SmtpEmailSender.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/GlobalUsings.cs",
+        "sample/src/NimblePros.SampleToDo.Infrastructure/InfrastructureServiceExtensions.cs"
+      ],
+      "flat": false,
+      "inside": 0.23000000417232513,
+      "path": "sample/src/NimblePros.SampleToDo.Infrastructure",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "sample/src/NimblePros.SampleToDo.Core"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "sample/src/NimblePros.SampleToDo.UseCases"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "sample/src/NimblePros.SampleToDo.Web"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "contributor",
+        "sender",
+        "email",
+        "community",
+        "team"
+      ],
+      "files": [
+        "src/Clean.Architecture.Core/ContributorAggregate/Contributor.cs",
+        "src/Clean.Architecture.Core/ContributorAggregate/ContributorId.cs",
+        "src/Clean.Architecture.Core/ContributorAggregate/ContributorName.cs",
+        "src/Clean.Architecture.Core/ContributorAggregate/ContributorStatus.cs",
+        "src/Clean.Architecture.Core/ContributorAggregate/Events/ContributorDeletedEvent.cs",
+        "src/Clean.Architecture.Core/ContributorAggregate/Events/ContributorNameUpdatedEvent.cs",
+        "src/Clean.Architecture.Core/ContributorAggregate/Handlers/ContributorDeletedHandler.cs",
+        "src/Clean.Architecture.Core/ContributorAggregate/Handlers/ContributorNameUpdatedEmailNotificationHandler.cs",
+        "src/Clean.Architecture.Core/ContributorAggregate/PhoneNumber.cs",
+        "src/Clean.Architecture.Core/ContributorAggregate/Specifications/ContributorByIdSpec.cs",
+        "src/Clean.Architecture.Core/GlobalUsings.cs",
+        "src/Clean.Architecture.Core/Interfaces/IDeleteContributorService.cs",
+        "src/Clean.Architecture.Core/Interfaces/IEmailSender.cs",
+        "src/Clean.Architecture.Core/Services/DeleteContributorService.cs"
+      ],
+      "flat": false,
+      "inside": 0.800000011920929,
+      "path": "src/Clean.Architecture.Core",
+      "uses": []
+    },
+    {
+      "about": [
+        "request",
+        "contributor",
+        "route",
+        "response",
+        "endpoint"
+      ],
+      "files": [
+        "src/Clean.Architecture.Web/Contributors/ContributorRecord.cs",
+        "src/Clean.Architecture.Web/Contributors/Create.cs",
+        "src/Clean.Architecture.Web/Contributors/Delete.DeleteContributorRequest.cs",
+        "src/Clean.Architecture.Web/Contributors/Delete.DeleteContributorValidator.cs",
+        "src/Clean.Architecture.Web/Contributors/Delete.cs",
+        "src/Clean.Architecture.Web/Contributors/GetById.GetContributorByIdRequest.cs",
+        "src/Clean.Architecture.Web/Contributors/GetById.GetContributorValidator.cs",
+        "src/Clean.Architecture.Web/Contributors/GetById.cs",
+        "src/Clean.Architecture.Web/Contributors/List.cs",
+        "src/Clean.Architecture.Web/Contributors/Update.UpdateContributorRequest.cs",
+        "src/Clean.Architecture.Web/Contributors/Update.UpdateContributorResponse.cs",
+        "src/Clean.Architecture.Web/Contributors/Update.UpdateContributorValidator.cs",
+        "src/Clean.Architecture.Web/Contributors/Update.cs"
+      ],
+      "flat": false,
+      "inside": 0.8500000238418579,
+      "path": "src/Clean.Architecture.Web/Contributors",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "sample/src/NimblePros.SampleToDo.Web"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "contributor",
+        "paged",
+        "page",
+        "request"
+      ],
+      "files": [
+        "src/Clean.Architecture.UseCases/Contributors/ContributorDTO.cs",
+        "src/Clean.Architecture.UseCases/Contributors/Create/CreateContributorCommand.cs",
+        "src/Clean.Architecture.UseCases/Contributors/Create/CreateContributorHandler.cs",
+        "src/Clean.Architecture.UseCases/Contributors/Delete/DeleteContributorCommand.cs",
+        "src/Clean.Architecture.UseCases/Contributors/Delete/DeleteContributorHandler.cs",
+        "src/Clean.Architecture.UseCases/Contributors/GetById/GetContributorByIdHandler.cs",
+        "src/Clean.Architecture.UseCases/Contributors/GetById/GetContributorByIdQuery.cs",
+        "src/Clean.Architecture.UseCases/Contributors/List/IListContributorsQueryService.cs",
+        "src/Clean.Architecture.UseCases/Contributors/List/ListContributorsHandler.cs",
+        "src/Clean.Architecture.UseCases/Contributors/List/ListContributorsQuery.cs",
+        "src/Clean.Architecture.UseCases/Contributors/Update/UpdateContributorCommand.cs",
+        "src/Clean.Architecture.UseCases/Contributors/Update/UpdateContributorHandler.cs"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "src/Clean.Architecture.UseCases/Contributors",
+      "uses": []
+    },
+    {
+      "about": [
+        "migration",
+        "owner",
+        "foreign",
+        "sql",
+        "server"
+      ],
+      "files": [
+        "src/Clean.Architecture.Infrastructure/Data/Migrations/20231218143922_PhoneNumber.Designer.cs",
+        "src/Clean.Architecture.Infrastructure/Data/Migrations/20231218143922_PhoneNumber.cs",
+        "src/Clean.Architecture.Infrastructure/Data/Migrations/20251113164108_UpdateForNet10.Designer.cs",
+        "src/Clean.Architecture.Infrastructure/Data/Migrations/20251113164108_UpdateForNet10.cs",
+        "src/Clean.Architecture.Infrastructure/Data/Migrations/20260424000000_UseDbGeneratedIds.Designer.cs",
+        "src/Clean.Architecture.Infrastructure/Data/Migrations/20260424000000_UseDbGeneratedIds.cs",
+        "src/Clean.Architecture.Infrastructure/Data/Migrations/AppDbContextModelSnapshot.cs"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "src/Clean.Architecture.Infrastructure/Data/Migrations",
+      "uses": []
+    },
+    {
+      "about": [
+        "awaiter",
+        "connection",
+        "test",
+        "sqlite",
+        "database"
+      ],
+      "files": [
+        "src/Clean.Architecture.Infrastructure/Data/AppDbContext.cs",
+        "src/Clean.Architecture.Infrastructure/Data/AppDbContextExtensions.cs",
+        "src/Clean.Architecture.Infrastructure/Data/EfRepository.cs",
+        "src/Clean.Architecture.Infrastructure/Data/EventDispatcherInterceptor.cs",
+        "src/Clean.Architecture.Infrastructure/Data/SeedData.cs"
+      ],
+      "flat": true,
+      "inside": 1.0,
+      "path": "src/Clean.Architecture.Infrastructure/Data",
+      "uses": []
+    },
+    {
+      "about": [
+        "log",
+        "logger",
+        "logging",
+        "microsoft",
+        "path"
+      ],
+      "files": [
+        "src/Clean.Architecture.Web/Configurations/LoggerConfigs.cs",
+        "src/Clean.Architecture.Web/Configurations/MediatorConfig.cs",
+        "src/Clean.Architecture.Web/Configurations/MiddlewareConfig.cs",
+        "src/Clean.Architecture.Web/Configurations/OptionConfigs.cs",
+        "src/Clean.Architecture.Web/Configurations/ServiceConfigs.cs"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "src/Clean.Architecture.Web/Configurations",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "sample/src/NimblePros.SampleToDo.Web"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "vogen",
+        "contributor"
+      ],
+      "files": [
+        "src/Clean.Architecture.Infrastructure/Data/Config/ContributorConfiguration.cs",
+        "src/Clean.Architecture.Infrastructure/Data/Config/DataSchemaConstants.cs",
+        "src/Clean.Architecture.Infrastructure/Data/Config/VogenEfCoreConverters.cs"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "src/Clean.Architecture.Infrastructure/Data/Config",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/Clean.Architecture.Core"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "password",
+        "socket",
+        "hostname",
+        "port",
+        "subject"
+      ],
+      "files": [
+        "src/Clean.Architecture.Infrastructure/Email/FakeEmailSender.cs",
+        "src/Clean.Architecture.Infrastructure/Email/MailserverConfiguration.cs",
+        "src/Clean.Architecture.Infrastructure/Email/MimeKitEmailSender.cs"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "src/Clean.Architecture.Infrastructure/Email",
+      "uses": []
+    },
+    {
+      "about": [
+        "paged",
+        "page"
+      ],
+      "files": [
+        "src/Clean.Architecture.UseCases/Constants.cs",
+        "src/Clean.Architecture.UseCases/GlobalUsings.cs",
+        "src/Clean.Architecture.UseCases/PagedResult.cs"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "src/Clean.Architecture.UseCases",
+      "uses": []
+    }
+  ],
+  "files": 306,
+  "layers": [
+    {
+      "apart": [
+        "docs"
+      ],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "cart",
+              "product",
+              "order"
+            ],
+            "altitude": 50,
+            "files": 76,
+            "inside": 0.9900000095367432,
+            "path": "MinimalClean"
+          },
+          {
+            "about": [
+              "contributor",
+              "migration",
+              "page"
+            ],
+            "altitude": 42,
+            "files": 75,
+            "inside": 0.8999999761581421,
+            "path": "src"
+          }
+        ],
+        [
+          {
+            "about": [
+              "sample",
+              "nimble",
+              "pro"
+            ],
+            "altitude": 59,
+            "files": 153,
+            "inside": 0.9800000190734863,
+            "path": "sample"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "sample/src",
+      "rows": [
+        [
+          {
+            "about": [
+              "infrastructure",
+              "database",
+              "email"
+            ],
+            "altitude": 47,
+            "files": 20,
+            "inside": 0.23000000417232513,
+            "path": "sample/src/NimblePros.SampleToDo.Infrastructure"
+          }
+        ],
+        [
+          {
+            "about": [
+              "response",
+              "request",
+              "mediator"
+            ],
+            "altitude": 54,
+            "files": 58,
+            "inside": 0.5099999904632568,
+            "path": "sample/src/NimblePros.SampleToDo.Web"
+          }
+        ],
+        [
+          {
+            "about": [
+              "project",
+              "nimble",
+              "pro"
+            ],
+            "altitude": 74,
+            "files": 37,
+            "inside": 0.41999998688697815,
+            "path": "sample/src/NimblePros.SampleToDo.UseCases"
+          }
+        ],
+        [
+          {
+            "about": [
+              "logging",
+              "nameof",
+              "localization"
+            ],
+            "altitude": 71,
+            "files": 36,
+            "inside": 0.38999998569488525,
+            "path": "sample/src/NimblePros.SampleToDo.Core"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "MinimalClean/src/MinimalClean.Architecture.Web/Configurations"
+      ],
+      "path": "MinimalClean/src/MinimalClean.Architecture.Web",
+      "rows": [
+        [
+          {
+            "about": [
+              "cart",
+              "checkout",
+              "response"
+            ],
+            "altitude": 71,
+            "files": 8,
+            "inside": 0.27000001072883606,
+            "path": "MinimalClean/src/MinimalClean.Architecture.Web/CartFeatures"
+          },
+          {
+            "about": [
+              "infrastructure",
+              "database",
+              "migration"
+            ],
+            "altitude": 32,
+            "files": 26,
+            "inside": 0.36000001430511475,
+            "path": "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure"
+          }
+        ],
+        [
+          {
+            "about": [
+              "product",
+              "page",
+              "paged"
+            ],
+            "altitude": 54,
+            "files": 8,
+            "inside": 0.6100000143051147,
+            "path": "MinimalClean/src/MinimalClean.Architecture.Web/ProductFeatures"
+          }
+        ],
+        [
+          {
+            "about": [
+              "order",
+              "guest",
+              "user"
+            ],
+            "altitude": 84,
+            "files": 19,
+            "inside": 0.30000001192092896,
+            "path": "MinimalClean/src/MinimalClean.Architecture.Web/Domain"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "sample/src/NimblePros.SampleToDo.Core",
+      "rows": [
+        [
+          {
+            "about": [
+              "contributor",
+              "logging"
+            ],
+            "altitude": 74,
+            "files": 8,
+            "inside": 0.6700000166893005,
+            "path": "sample/src/NimblePros.SampleToDo.Core/ContributorAggregate"
+          },
+          {
+            "about": [
+              "mediator",
+              "logger"
+            ],
+            "altitude": 75,
+            "files": 2,
+            "inside": 0.0,
+            "path": "sample/src/NimblePros.SampleToDo.Core/Services"
+          }
+        ],
+        [
+          {
+            "about": [
+              "nimble",
+              "pro",
+              "sample"
+            ],
+            "altitude": 70,
+            "files": 3,
+            "inside": 0.0,
+            "path": "sample/src/NimblePros.SampleToDo.Core/Interfaces"
+          }
+        ],
+        [
+          {
+            "about": [
+              "project",
+              "nameof",
+              "localizer"
+            ],
+            "altitude": 70,
+            "files": 20,
+            "inside": 0.25999999046325684,
+            "path": "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "MinimalClean/src/MinimalClean.Architecture.Web/Domain",
+      "rows": [
+        [
+          {
+            "about": [
+              "cart",
+              "test"
+            ],
+            "altitude": 87,
+            "files": 5,
+            "inside": 0.1599999964237213,
+            "path": "MinimalClean/src/MinimalClean.Architecture.Web/Domain/CartAggregate"
+          },
+          {
+            "about": [
+              "order",
+              "quantity",
+              "payment"
+            ],
+            "altitude": 89,
+            "files": 6,
+            "inside": 0.4000000059604645,
+            "path": "MinimalClean/src/MinimalClean.Architecture.Web/Domain/OrderAggregate"
+          }
+        ],
+        [
+          {
+            "about": [
+              "guest",
+              "user",
+              "email"
+            ],
+            "altitude": 83,
+            "files": 4,
+            "inside": 0.3100000023841858,
+            "path": "MinimalClean/src/MinimalClean.Architecture.Web/Domain/GuestUserAggregate"
+          },
+          {
+            "about": [
+              "product",
+              "price",
+              "unit"
+            ],
+            "altitude": 81,
+            "files": 3,
+            "inside": 0.10000000149011612,
+            "path": "MinimalClean/src/MinimalClean.Architecture.Web/Domain/ProductAggregate"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 351,
+  "name": "CleanArchitecture",
+  "schema": "lexis.audit/1"
+}

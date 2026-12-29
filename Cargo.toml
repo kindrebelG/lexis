@@ -1,0 +1,48 @@
+[package]
+name = "lexis"
+version = "0.7.0"
+edition = "2024"
+rust-version = "1.97"
+description = "Experimental static analysis and code visualization, to help people and agents grok the architecture of a project from a high level."
+license = "MIT"
+
+[dependencies]
+lexis-tree = { path = "crates/tree" }
+lexis-model = { path = "crates/model" }
+lexis-insight = { path = "crates/insight" }
+lexis-explorer = { path = "crates/explorer" }
+lexis-lang-typescript = { path = "crates/lang-typescript" }
+lexis-lang-rust = { path = "crates/lang-rust" }
+lexis-lang-python = { path = "crates/lang-python" }
+lexis-lang-go = { path = "crates/lang-go" }
+lexis-lang-verilog = { path = "crates/lang-verilog", optional = true }
+anyhow = "1.0.105"
+bytemuck = "1.25.2"
+clap = { version = "4.6.10", features = ["derive"] }
+ignore = "0.4.35"
+pollster = "1.0.3"
+rayon = "1.12.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+terminal_size = "0.4.4"
+wgpu = { version = "31.0.1", optional = true }
+notify = "9"
+
+[features]
+default = ["gpu"]
+gpu = ["dep:wgpu"]
+# Verilog and SystemVerilog. Left out by default: the grammar more than doubles the program.
+circuits = ["dep:lexis-lang-verilog"]
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+
+# An MCP client that shares no code with our server, for the roundtrip test.
+[dev-dependencies]
+rmcp = { version = "3.17.0", default-features = false, features = ["client", "transport-child-process"] }
+tokio = { version = "1", features = ["rt", "macros", "process", "time"] }
+
+[workspace]
+members = ["crates/*"]

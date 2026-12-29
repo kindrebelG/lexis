@@ -1,0 +1,82 @@
+[
+ {
+  "id": 0,
+  "path": "src/pretix/control/forms/checkin.py"
+ },
+ {
+  "id": 1,
+  "path": "src/pretix/control/views/mailsetup.py"
+ },
+ {
+  "id": 2,
+  "path": "src/pretix/base/forms/validators.py"
+ },
+ {
+  "id": 3,
+  "path": "src/pretix/plugins/badges/tasks.py"
+ },
+ {
+  "id": 4,
+  "path": "src/pretix/helpers/http.py"
+ },
+ {
+  "id": 5,
+  "path": "src/pretix/plugins/badges/views.py"
+ },
+ {
+  "id": 6,
+  "path": "src/pretix/base/services/media.py"
+ },
+ {
+  "id": 7,
+  "path": "src/pretix/helpers/i18n.py"
+ },
+ {
+  "id": 8,
+  "path": "src/pretix/helpers/profile/middleware.py"
+ },
+ {
+  "id": 9,
+  "path": "src/pretix/base/templatetags/urlreplace.py"
+ },
+ {
+  "id": 10,
+  "path": "src/pretix/api/oauth.py"
+ },
+ {
+  "id": 11,
+  "path": "src/pretix/base/cache.py"
+ },
+ {
+  "id": 12,
+  "path": "src/pretix/helpers/iter.py"
+ },
+ {
+  "id": 13,
+  "path": "src/pretix/helpers/models.py"
+ },
+ {
+  "id": 14,
+  "path": "src/pretix/base/views/js_catalog.py"
+ },
+ {
+  "id": 15,
+  "path": "src/pretix/base/secretgenerators/pretix_sig1_pb2.py"
+ },
+ {
+  "id": 16,
+  "path": "src/pretix/helpers/security.py"
+ },
+ {
+  "id": 17,
+  "path": "src/pretix/base/channels.py"
+ },
+ {
+  "id": 18,
+  "path": "src/pretix/api/views/user.py"
+ },
+ {
+  "id": 19,
+  "path": "src/pretix/_build.py"
+ }
+]

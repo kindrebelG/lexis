@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+photoprism	reversed	0	found	internal/ai/onnx | internal/ai/onnx/color.go :: internal/ai/onnx/color.go
+photoprism	reversed	1	found	internal/ai | internal/ai/vision/face.go :: internal/ai/vision/face.go
+photoprism	reversed	2	found	internal/thumb | internal/thumb/crop/image.go :: internal/thumb/crop/image.go
+photoprism	reversed	3	missed	internal/event | internal/event/system.go :: internal/event/system.go
+photoprism	reversed	4	missed	internal/thumb | internal/thumb/quality.go :: internal/thumb/quality.go
+photoprism	reversed	5	found	internal/entity | internal/entity/query/photo_vision.go :: internal/entity/query/photo_vision.go
+photoprism	tangle	0	found	internal/ai/face | internal/ai/onnx :: internal/ai/onnx/color.go, internal/ai/onnx/cpu_fallback.go, internal/ai/onnx/inspect.go, internal/ai/onnx/provider.go, internal/ai/onnx/run_limit.go, internal/ai/onnx/runtime.go
+photoprism	tangle	1	found	internal/entity | internal/thumb :: internal/thumb/crop/image.go, internal/thumb/viewer.go
+photoprism	tangle	2	found	internal/entity | internal/event :: internal/event/audit.go, internal/event/login.go, internal/event/publish_entities.go, internal/event/session.go, internal/event/system.go
+photoprism	tangle	3	found	internal/entity | internal/event :: internal/event/audit.go, internal/event/login.go, internal/event/publish_entities.go, internal/event/session.go, internal/event/system.go
+photoprism	tangle	4	found	internal/entity | internal/thumb :: internal/thumb/crop/image.go, internal/thumb/viewer.go
+photoprism	tangle	5	found	internal/ai/face | internal/ai/onnx :: internal/ai/onnx/color.go, internal/ai/onnx/cpu_fallback.go, internal/ai/onnx/inspect.go, internal/ai/onnx/provider.go, internal/ai/onnx/run_limit.go, internal/ai/onnx/runtime.go
+photoprism	leak	0	missed	pkg/fs/fastwalk/fastwalk.go :: pkg/fs/fastwalk/fastwalk.go
+photoprism	leak	1	missed	pkg/fs/fastwalk/fastwalk.go :: pkg/fs/fastwalk/fastwalk.go
+photoprism	leak	2	missed	pkg/fs/fastwalk/fastwalk.go :: pkg/fs/fastwalk/fastwalk.go
+photoprism	leak	3	missed	pkg/fs/fastwalk/fastwalk.go :: pkg/fs/fastwalk/fastwalk.go
+photoprism	leak	4	missed	pkg/fs/fastwalk/fastwalk.go :: pkg/fs/fastwalk/fastwalk.go
+photoprism	leak	5	found	pkg/proc/tail.go :: pkg/proc/tail.go
+photoprism	copied-type	0	missed	LightMap :: docker/dummy/oidc/app/lightmap.go
+photoprism	copied-type	1	missed	CliCommandsResource :: pkg/list/ordered/data_cli_commands.go
+photoprism	copied-type	2	missed	FindSearchFiltersOutput :: internal/service/webdav/tool_search_filters.go
+photoprism	copied-type	3	missed	ResultPayload :: internal/photoprism/dl/transport.go
+photoprism	copied-type	4	missed	MetricsResponse :: internal/ffmpeg/apple/response.go
+photoprism	copied-type	5	missed	ToolAccess :: internal/thumb/authorize.go
+photoprism	copied-directory	0	found	internal/ai/classify_v2 :: internal/ai/classify_v2/classify.go, internal/ai/classify_v2/const.go, internal/ai/classify_v2/input.go, internal/ai/classify_v2/label.go, internal/ai/classify_v2/label_rule.go, internal/ai/classify_v2/labels.go, internal/ai/classify_v2/model.go, internal/ai/classify_v2/models.go, internal/ai/classify_v2/rules.go
+photoprism	copied-directory	1	found	internal/photoprism/get_v2 :: internal/photoprism/get_v2/cleanup.go, internal/photoprism/get_v2/convert.go, internal/photoprism/get_v2/cover-cache.go, internal/photoprism/get_v2/faces.go, internal/photoprism/get_v2/files.go, internal/photoprism/get_v2/folder-cache.go, internal/photoprism/get_v2/get.go, internal/photoprism/get_v2/import.go, internal/photoprism/get_v2/index.go, internal/photoprism/g
+photoprism	copied-directory	2	found	pkg/dsn_v2 :: pkg/dsn_v2/dialect.go, pkg/dsn_v2/driver.go, pkg/dsn_v2/dsn.go, pkg/dsn_v2/mask.go, pkg/dsn_v2/params.go, pkg/dsn_v2/parse.go, pkg/dsn_v2/postgres.go, pkg/dsn_v2/sqlite.go, pkg/dsn_v2/valid.go, pkg/dsn_v2/values.go
+photoprism	copied-directory	3	found	internal/entity/migrate_v2 :: internal/entity/migrate_v2/dialect_mysql.go, internal/entity/migrate_v2/dialect_sqlite3.go, internal/entity/migrate_v2/dialects.go, internal/entity/migrate_v2/errors.go, internal/entity/migrate_v2/generate.go, internal/entity/migrate_v2/migrate.go, internal/entity/migrate_v2/migration.go, internal/entity/migrate_v2/migrations.go, internal/entity/migrate_v2/options.go,
+photoprism	copied-directory	4	found	internal/photoprism/batch_v2 :: internal/photoprism/batch_v2/action.go, internal/photoprism/batch_v2/apply_albums.go, internal/photoprism/batch_v2/apply_labels.go, internal/photoprism/batch_v2/batch.go, internal/photoprism/batch_v2/convert.go, internal/photoprism/batch_v2/datelogic.go, internal/photoprism/batch_v2/photos.go, internal/photoprism/batch_v2/request.go, internal/photoprism/batch_v2/res
+photoprism	copied-directory	5	found	pkg/fs/duf_v2 :: pkg/fs/duf_v2/const.go, pkg/fs/duf_v2/duf.go, pkg/fs/duf_v2/filesystems.go, pkg/fs/duf_v2/filesystems_darwin.go, pkg/fs/duf_v2/filesystems_freebsd.go, pkg/fs/duf_v2/filesystems_linux.go, pkg/fs/duf_v2/filesystems_openbsd.go, pkg/fs/duf_v2/filesystems_windows.go, pkg/fs/duf_v2/filters.go, pkg/fs/duf_v2/groups.go, pkg/fs/duf_v2/mounts.go, pkg/fs/duf_v2/mounts_darwin.go, pkg/fs/duf_v
+photoprism	harmless	0	same	

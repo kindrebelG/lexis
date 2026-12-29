@@ -1,0 +1,330 @@
+[
+ {
+  "id": 14,
+  "kind": "many-concerns",
+  "subject": "config/locales/sk.yml",
+  "says": "2797 lines, used by at least 0 files: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "config/locales/sk.yml",
+    "text": "business: `ako`, `sie`, `contact_missing`, `contact_unavailable`, `plan` and 750 more"
+   },
+   {
+    "line": 455,
+    "path": "config/locales/sk.yml",
+    "text": "storage: `media_storage`, `total_storage`, `CSV`, `csv_list`, `pgHero` and 13 more"
+   },
+   {
+    "line": 15,
+    "path": "config/locales/sk.yml",
+    "text": "security: `login_disabled`, `disable_two_factor_authentication`, `login_status`, `reset_password`, `only_password` and 55 more"
+   },
+   {
+    "line": 8,
+    "path": "config/locales/sk.yml",
+    "text": "the network: `hosted_on`, `api_errors`, `server`, `mail`, `header` and 37 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 16,
+  "kind": "many-concerns",
+  "subject": "config/locales/vi.yml",
+  "says": "2703 lines, used by at least 0 files: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "config/locales/vi.yml",
+    "text": "business: `contact_missing`, `contact_unavailable`, `bay`, `chi`, `cho` and 701 more"
+   },
+   {
+    "line": 460,
+    "path": "config/locales/vi.yml",
+    "text": "storage: `media_storage`, `total_storage`, `CSV`, `csv_list`, `pgHero` and 12 more"
+   },
+   {
+    "line": 15,
+    "path": "config/locales/vi.yml",
+    "text": "security: `login_disabled`, `disable_two_factor_authentication`, `login_status`, `reset_password`, `only_password` and 53 more"
+   },
+   {
+    "line": 8,
+    "path": "config/locales/vi.yml",
+    "text": "the network: `hosted_on`, `api_errors`, `header`, `IP`, `ip` and 40 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 18,
+  "kind": "many-concerns",
+  "subject": "config/locales/es-AR.yml",
+  "says": "2761 lines, used by at least 0 files: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "config/locales/es-AR.yml",
+    "text": "business: `contact_missing`, `contact_unavailable`, `claro`, `planetas`, `domain` and 835 more"
+   },
+   {
+    "line": 465,
+    "path": "config/locales/es-AR.yml",
+    "text": "storage: `media_storage`, `total_storage`, `CSV`, `csv_list`, `pgHero` and 12 more"
+   },
+   {
+    "line": 15,
+    "path": "config/locales/es-AR.yml",
+    "text": "security: `login_disabled`, `disable_two_factor_authentication`, `login_status`, `reset_password`, `only_password` and 54 more"
+   },
+   {
+    "line": 8,
+    "path": "config/locales/es-AR.yml",
+    "text": "the network: `hosted_on`, `api_errors`, `header`, `IP`, `ip` and 38 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 20,
+  "kind": "many-concerns",
+  "subject": "config/locales/ga.yml",
+  "says": "2933 lines, used by at least 0 files: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "config/locales/ga.yml",
+    "text": "business: `Gan`, `contact_missing`, `contact_unavailable`, `cart`, `ire` and 762 more"
+   },
+   {
+    "line": 480,
+    "path": "config/locales/ga.yml",
+    "text": "storage: `media_storage`, `total_storage`, `CSV`, `csv_list`, `pgHero` and 12 more"
+   },
+   {
+    "line": 15,
+    "path": "config/locales/ga.yml",
+    "text": "security: `login_disabled`, `disable_two_factor_authentication`, `login_status`, `reset_password`, `only_password` and 55 more"
+   },
+   {
+    "line": 7,
+    "path": "config/locales/ga.yml",
+    "text": "the network: `ip`, `hosted_on`, `api_errors`, `header`, `IP` and 37 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 26,
+  "kind": "many-concerns",
+  "subject": "config/locales/cy.yml",
+  "says": "2910 lines, used by at least 0 files: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "config/locales/cy.yml",
+    "text": "business: `contact_missing`, `contact_unavailable`, `Mae`, `cart`, `choed` and 725 more"
+   },
+   {
+    "line": 466,
+    "path": "config/locales/cy.yml",
+    "text": "storage: `media_storage`, `total_storage`, `CSV`, `csv_list`, `pgHero` and 12 more"
+   },
+   {
+    "line": 15,
+    "path": "config/locales/cy.yml",
+    "text": "security: `login_disabled`, `disable_two_factor_authentication`, `login_status`, `reset_password`, `only_password` and 53 more"
+   },
+   {
+    "line": 8,
+    "path": "config/locales/cy.yml",
+    "text": "the network: `hosted_on`, `api_errors`, `header`, `IP`, `ip` and 33 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 28,
+  "kind": "many-concerns",
+  "subject": "config/locales/gd.yml",
+  "says": "2723 lines, used by at least 0 files: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "config/locales/gd.yml",
+    "text": "business: `Cha`, `contact_missing`, `contact_unavailable`, `Tha`, `ana` and 725 more"
+   },
+   {
+    "line": 455,
+    "path": "config/locales/gd.yml",
+    "text": "storage: `media_storage`, `total_storage`, `CSV`, `csv_list`, `pgHero` and 12 more"
+   },
+   {
+    "line": 15,
+    "path": "config/locales/gd.yml",
+    "text": "security: `login_disabled`, `disable_two_factor_authentication`, `login_status`, `reset_password`, `only_password` and 50 more"
+   },
+   {
+    "line": 8,
+    "path": "config/locales/gd.yml",
+    "text": "the network: `hosted_on`, `api_errors`, `header`, `IP`, `ip` and 32 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 31,
+  "kind": "leak",
+  "subject": "config/initializers/paperclip.rb",
+  "says": "deals with the cloud itself; 1 of the 46 other business files in config/initializers/ does",
+  "exhibits": [
+   {
+    "line": 17,
+    "path": "config/initializers/paperclip.rb",
+    "text": "business: `instance`, `fog`, `fog_credentials`, `openstack_project_id`, `openstack_project_name` and 8 more"
+   },
+   {
+    "line": 41,
+    "path": "config/initializers/paperclip.rb",
+    "text": "the cloud: `s3_region`, `s3_protocol`, `s3_hostname`, `s3`, `s3_host_name` and 14 more"
+   }
+  ],
+  "action": "Move what deals with the cloud out of config/initializers/, and hand this file the result."
+ },
+ {
+  "id": 33,
+  "kind": "hub",
+  "subject": "app/javascript/mastodon/components/",
+  "says": "goes both ways with 6 directories beside it: 742 links in, 210 out",
+  "exhibits": [
+   {
+    "line": 50,
+    "path": "app/javascript/mastodon/components/navigation_focus_target/index.tsx",
+    "text": "`FocusTargetProvider` is taken by 2 of them"
+   },
+   {
+    "line": 14,
+    "path": "app/javascript/mastodon/components/icon.tsx",
+    "text": "`IconProp` is taken by 2 of them"
+   },
+   {
+    "line": 65,
+    "path": "app/javascript/mastodon/components/hashtag.tsx",
+    "text": "`ImmutableHashtag` is taken by 2 of them"
+   }
+  ],
+  "action": "Nothing in it is taken by most of them. See whether what they take and what puts them together are two things that share app/javascript/mastodon/components/."
+ },
+ {
+  "id": 34,
+  "kind": "against-the-grain",
+  "subject": "app/",
+  "says": "is used by lib/ (35 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 171,
+    "path": "app/models/status.rb",
+    "text": "uses `Callbacks` of lib/mastodon/snowflake.rb"
+   }
+  ],
+  "action": "Hand these to app/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 36,
+  "kind": "against-the-grain",
+  "subject": "app/javascript/mastodon/actions/",
+  "says": "is used by app/javascript/mastodon/reducers/ (97 links), but reaches back into it in at least 9 places",
+  "exhibits": [
+   {
+    "line": 19,
+    "path": "app/javascript/mastodon/actions/compose.js",
+    "text": "uses `initializeComposer` of app/javascript/mastodon/reducers/slices/composer.ts"
+   },
+   {
+    "line": 22,
+    "path": "app/javascript/mastodon/actions/compose_typed.ts",
+    "text": "uses `selectComposerIsChanged` of app/javascript/mastodon/reducers/slices/composer.ts"
+   },
+   {
+    "line": 7,
+    "path": "app/javascript/mastodon/actions/importer/index.js",
+    "text": "uses `fetchAccountsForCollectionPreview` of app/javascript/mastodon/reducers/slices/collections.ts"
+   },
+   {
+    "line": 23,
+    "path": "app/javascript/mastodon/actions/interactions_typed.ts",
+    "text": "uses `selectComposerIsChanged` of app/javascript/mastodon/reducers/slices/composer.ts"
+   },
+   {
+    "line": 3,
+    "path": "app/javascript/mastodon/actions/modal.ts",
+    "text": "uses `ModalProps` of app/javascript/mastodon/reducers/modal.ts"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "4 more"
+   }
+  ],
+  "action": "Hand these to app/javascript/mastodon/actions/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 38,
+  "kind": "against-the-grain",
+  "subject": "app/lib/",
+  "says": "is used by app/serializers/ (69 links), but reaches back into it in at least 7 places",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "app/lib/inline_renderer.rb",
+    "text": "uses `AnnouncementSerializer` of app/serializers/rest/announcement_serializer.rb"
+   },
+   {
+    "line": 18,
+    "path": "app/lib/inline_renderer.rb",
+    "text": "uses `ConversationSerializer` of app/serializers/rest/conversation_serializer.rb"
+   },
+   {
+    "line": 16,
+    "path": "app/lib/inline_renderer.rb",
+    "text": "uses `NotificationSerializer` of app/serializers/rest/notification_serializer.rb"
+   },
+   {
+    "line": 22,
+    "path": "app/lib/inline_renderer.rb",
+    "text": "uses `ReactionSerializer` of app/serializers/rest/reaction_serializer.rb"
+   },
+   {
+    "line": 13,
+    "path": "app/lib/inline_renderer.rb",
+    "text": "uses `StatusSerializer` of app/serializers/rest/status_serializer.rb"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "2 more"
+   }
+  ],
+  "action": "Hand these to app/lib/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 51,
+  "kind": "written-twice",
+  "subject": "UndoFollowSerializer",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "app/serializers/activitypub/relay/undo_follow_serializer.rb",
+    "text": "`ActivityPub`, `FollowSerializer`, `Relay`, `Serializer`, `TagManager`, `actor` and 10 more"
+   },
+   {
+    "line": 3,
+    "path": "app/serializers/activitypub/undo_follow_serializer.rb",
+    "text": "has also `account`, `join`, lacks `Relay`, `key`, `virtual_object`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ }
+]

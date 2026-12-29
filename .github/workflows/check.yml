@@ -1,0 +1,74 @@
+# Downloads a release as a user would, on each system, and runs it on this repository. After every release, or by hand.
+name: check
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, name: macos-arm64 }
+          - { os: macos-15-intel, name: macos-x64 }
+          - { os: ubuntu-22.04, name: linux-x64 }
+          - { os: ubuntu-22.04-arm, name: linux-arm64 }
+          - { os: windows-2022, name: windows-x64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults: { run: { shell: bash } }
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 20 }
+      - name: Install
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          if [ "$RUNNER_OS" = Windows ]; then
+            gh release download --pattern 'lexis-${{ matrix.name }}.tar.gz*' && sha256sum -c lexis-${{ matrix.name }}.tar.gz.sha256
+            tar -xzf lexis-${{ matrix.name }}.tar.gz -C "$(cygpath -u "$RUNNER_TEMP")/bin" && mv lexis-${{ matrix.name }}.tar.gz* "$RUNNER_TEMP"
+          else
+            LEXIS_BIN="$RUNNER_TEMP/bin" sh install.sh
+          fi
+      # As somebody who downloaded it in a browser: marked by macOS, then installed by the step inside.
+      - name: Install from the zip
+        if: matrix.name == 'macos-arm64'
+        run: |
+          cd "$RUNNER_TEMP"
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern 'lexis-mac-apple-silicon.zip*'
+          shasum -c lexis-mac-apple-silicon.zip.sha256
+          xattr -w com.apple.quarantine "0081;0;Safari;" lexis-mac-apple-silicon.zip
+          ditto -x -k lexis-mac-apple-silicon.zip unzipped
+          LEXIS_BIN="$RUNNER_TEMP/by-hand" sh unzipped/lexis-mac-apple-silicon/install.sh
+          "$RUNNER_TEMP/by-hand/lexis" --version
+      - name: Use
+        run: |
+          lexis="$RUNNER_TEMP/bin/lexis"
+          "$lexis" --version
+          "$lexis" model . --html "$RUNNER_TEMP/map.html" > "$RUNNER_TEMP/model.txt"
+          sed -n 1,8p "$RUNNER_TEMP/model.txt"
+          grep -q "crates/model" "$RUNNER_TEMP/model.txt"
+          test "$(wc -c < "$RUNNER_TEMP/map.html")" -gt 100000
+          "$lexis" about . Snapshot > "$RUNNER_TEMP/about.txt" && grep -q "src/adapters/git.rs" "$RUNNER_TEMP/about.txt"
+          "$lexis" review HEAD~1..HEAD | head -3
+          "$lexis" conflicts HEAD~2 HEAD > "$RUNNER_TEMP/conflicts.txt"
+          "$lexis" audit . --brief > "$RUNNER_TEMP/audit.txt" && grep -q "COHESION" "$RUNNER_TEMP/audit.txt"
+          "$lexis" fitness HEAD~2..HEAD --allow > "$RUNNER_TEMP/fitness.txt" && grep -q "of directories" "$RUNNER_TEMP/fitness.txt"
+          "$lexis" history . > "$RUNNER_TEMP/history.txt" && grep -q "loops" "$RUNNER_TEMP/history.txt"
+          mkdir "$RUNNER_TEMP/was" "$RUNNER_TEMP/is" && mkdir "$RUNNER_TEMP/was/src" "$RUNNER_TEMP/is/src"
+          echo "export function price() { return 1 }" | tee "$RUNNER_TEMP/was/src/price.ts" > "$RUNNER_TEMP/is/src/cost.ts"
+          echo "import { price } from './price'; export const total = () => price()" | tee "$RUNNER_TEMP/was/src/cart.ts" > "$RUNNER_TEMP/is/src/cart.ts"
+          "$lexis" review "$RUNNER_TEMP/was" "$RUNNER_TEMP/is" > "$RUNNER_TEMP/broken.txt"
+          grep -F 'src/cart.ts:1 `./price` is not there; now in src/cost.ts' "$RUNNER_TEMP/broken.txt"
+          mkdir said && for f in model about conflicts audit fitness history broken; do tr -d '\r' < "$RUNNER_TEMP/$f.txt" > "said/$f.txt"; done
+      - uses: actions/upload-artifact@v4
+        with: { name: "said-${{ matrix.name }}", path: said }
+  same:
+    needs: run
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/download-artifact@v4
+      - name: Every system says the same
+        run: for d in said-*; do echo "$d"; diff -r said-linux-x64 "$d"; done

@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+kanboard	reversed	0	found	libs | libs/jsonrpc/src/JsonRPC/Exception/AccessDeniedException.php :: libs/jsonrpc/src/JsonRPC/Exception/AccessDeniedException.php
+kanboard	reversed	1	found	app/Event | app/Event/ProjectFileEvent.php :: app/Event/ProjectFileEvent.php
+kanboard	reversed	2	found	app/Event | app/Event/TaskLinkEvent.php :: app/Event/TaskLinkEvent.php
+kanboard	reversed	3	found	app/Event | app/Event/CommentEvent.php :: app/Event/CommentEvent.php
+kanboard	reversed	4	found	app/Event | app/Event/GenericEvent.php :: app/Event/GenericEvent.php
+kanboard	reversed	5	found	app/Event | app/Event/TaskEvent.php :: app/Event/TaskEvent.php
+kanboard	tangle	0	found	app/Api/Procedure | app/Api/Authorization :: app/Api/Authorization/ActionAuthorization.php, app/Api/Authorization/ColumnAuthorization.php, app/Api/Authorization/CommentAuthorization.php, app/Api/Authorization/ProcedureAuthorization.php, app/Api/Authorization/ProjectAuthorization.php
+kanboard	tangle	1	found	app/EventBuilder | app/Event :: app/Event/GenericEvent.php, app/Event/ProjectFileEvent.php, app/Event/SubtaskEvent.php, app/Event/TaskEvent.php, app/Event/TaskFileEvent.php
+kanboard	tangle	2	found	app/Job | app/EventBuilder :: app/EventBuilder/CommentEventBuilder.php, app/EventBuilder/ProjectFileEventBuilder.php, app/EventBuilder/SubtaskEventBuilder.php, app/EventBuilder/TaskEventBuilder.php, app/EventBuilder/TaskFileEventBuilder.php, app/EventBuilder/TaskLinkEventBuilder.php
+kanboard	tangle	3	found	app/Helper | app/Model :: app/Model/ColumnRestrictionModel.php, app/Model/ProjectActivityModel.php, app/Model/ProjectRoleRestrictionModel.php, app/Model/SubtaskModel.php, app/Model/UserMetadataModel.php
+kanboard	tangle	4	missed	app/Helper | app/Controller :: app/Controller/BoardAjaxController.php, app/Controller/ExternalTaskCreationController.php, app/Controller/SubtaskController.php, app/Controller/SubtaskRestrictionController.php, app/Controller/SubtaskStatusController.php, app/Controller/TaskAjaxController.php
+kanboard	tangle	5	found	app/EventBuilder | app/Event :: app/Event/GenericEvent.php, app/Event/ProjectFileEvent.php, app/Event/SubtaskEvent.php, app/Event/TaskEvent.php, app/Event/TaskFileEvent.php
+kanboard	leak	0	found	app/Action/TaskAssignCategoryLabel.php :: app/Action/TaskAssignCategoryLabel.php
+kanboard	leak	1	missed	libs/swiftmailer/classes/Swift/CharacterReaderFactory.php :: libs/swiftmailer/classes/Swift/CharacterReaderFactory.php
+kanboard	leak	2	found	app/Core/ExternalTask/ExternalTaskManager.php :: app/Core/ExternalTask/ExternalTaskManager.php
+kanboard	leak	3	found	libs/swiftmailer/classes/Swift/Mime/Headers/PathHeader.php :: libs/swiftmailer/classes/Swift/Mime/Headers/PathHeader.php
+kanboard	leak	4	missed	app/Core/Http/Route.php :: app/Core/Http/Route.php
+kanboard	leak	5	missed	app/Core/Http/RememberMeCookie.php :: app/Core/Http/RememberMeCookie.php
+kanboard	copied-type	0	found	ProjectMetadataModel :: app/Template/external_task_modification/ProjectMetadataModel.php
+kanboard	copied-type	1	found	UpdateBuilder :: app/Template/external_task_modification/UpdateBuilder.php
+kanboard	copied-type	2	found	Swift_Plugins_DecoratorPlugin :: app/Core/User/DecoratorPlugin.php
+kanboard	copied-type	3	found	SchemaHandler :: libs/swiftmailer/classes/Swift/Mime/SchemaHandler.php
+kanboard	copied-type	4	found	Swift_StreamFilters_StringReplacementFilterFactory :: app/Template/project_file/StringReplacementFilterFactory.php
+kanboard	copied-type	5	found	TaskAssigneeFilter :: app/Template/TaskAssigneeFilter.php
+kanboard	copied-directory	0	found	app/Subscriber_v2 :: app/Subscriber_v2/AuthSubscriber.php, app/Subscriber_v2/BaseSubscriber.php, app/Subscriber_v2/BootstrapSubscriber.php, app/Subscriber_v2/LdapUserPhotoSubscriber.php, app/Subscriber_v2/NotificationSubscriber.php, app/Subscriber_v2/ProjectDailySummarySubscriber.php, app/Subscriber_v2/ProjectModificationDateSubscriber.php, app/Subscriber_v2/RecurringTaskSubscriber.php, app/Subscr
+kanboard	copied-directory	1	found	libs/swiftmailer/classes/Swift/Mime/Headers_v2 :: libs/swiftmailer/classes/Swift/Mime/Headers_v2/AbstractHeader.php, libs/swiftmailer/classes/Swift/Mime/Headers_v2/DateHeader.php, libs/swiftmailer/classes/Swift/Mime/Headers_v2/IdentificationHeader.php, libs/swiftmailer/classes/Swift/Mime/Headers_v2/MailboxHeader.php, libs/swiftmailer/classes/Swift/Mime/Headers_v2/OpenDKIMHeader.php, libs/swiftmail
+kanboard	copied-directory	2	found	app/Validator_v2 :: app/Validator_v2/ActionValidator.php, app/Validator_v2/AuthValidator.php, app/Validator_v2/BaseValidator.php, app/Validator_v2/CategoryValidator.php, app/Validator_v2/ColumnMoveRestrictionValidator.php, app/Validator_v2/ColumnRestrictionValidator.php, app/Validator_v2/ColumnValidator.php, app/Validator_v2/CommentValidator.php, app/Validator_v2/ConfigValidator.php, app/Validator
+kanboard	copied-directory	3	found	app/Core/Http_v2 :: app/Core/Http_v2/Client.php, app/Core/Http_v2/ClientException.php, app/Core/Http_v2/InvalidStatusException.php, app/Core/Http_v2/OAuth2.php, app/Core/Http_v2/RememberMeCookie.php, app/Core/Http_v2/Request.php, app/Core/Http_v2/Response.php, app/Core/Http_v2/Route.php, app/Core/Http_v2/Router.php
+kanboard	copied-directory	4	found	app/ExternalLink_v2 :: app/ExternalLink_v2/AttachmentLink.php, app/ExternalLink_v2/AttachmentLinkProvider.php, app/ExternalLink_v2/BaseLink.php, app/ExternalLink_v2/BaseLinkProvider.php, app/ExternalLink_v2/FileLink.php, app/ExternalLink_v2/FileLinkProvider.php, app/ExternalLink_v2/WebLink.php, app/ExternalLink_v2/WebLinkProvider.php
+kanboard	copied-directory	5	found	libs/swiftmailer/classes/Swift/Signers_v2 :: libs/swiftmailer/classes/Swift/Signers_v2/BodySigner.php, libs/swiftmailer/classes/Swift/Signers_v2/DKIMSigner.php, libs/swiftmailer/classes/Swift/Signers_v2/DomainKeySigner.php, libs/swiftmailer/classes/Swift/Signers_v2/HeaderSigner.php, libs/swiftmailer/classes/Swift/Signers_v2/OpenDKIMSigner.php, libs/swiftmailer/classes/Swift/Signers_v2/SMimeSigner.
+kanboard	harmless	0	same	

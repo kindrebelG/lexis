@@ -1,0 +1,62 @@
+[
+ {
+  "id": 1,
+  "label": "false",
+  "note": "LearningPath/index.tsx:65-219 and ColorMode/index.tsx:31-49 also call localStorage directly, so 'none of the other business files' is not so."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "packages/cli/medusa-cli/src/commands/new.ts:134-340 carries pg connection, CREATE DATABASE, env and migration code beside git clone and prompts, and no other CLI source file does."
+ },
+ {
+  "id": 11,
+  "label": "true-idle",
+  "note": "steps/delete-promotion-rules-workflow.ts:3 is a step that intentionally wraps a workflow for composition (used at workflows/batch-promotion-rules.ts:111)."
+ },
+ {
+  "id": 17,
+  "label": "true-useful",
+  "note": "loyalty admin utils/variants.ts:2 imports a form schema type from the one route component that uses it (gift-card-product-create-form.tsx:14), so the helper is misplaced."
+ },
+ {
+  "id": 22,
+  "label": "true-idle",
+  "note": "docs-ui hooks import component types and render components (hooks/use-medusa-suggestions/index.tsx:1), ordinary wiring between two folders of one UI library."
+ },
+ {
+  "id": 27,
+  "label": "true-idle",
+  "note": "figma/types.ts:1-390 is a transcription of Figma API enums and types (no functions or classes), cohesive by design so splitting adds nothing."
+ },
+ {
+  "id": 29,
+  "label": "true-useful",
+  "note": "The redis and in-memory workflow-orchestrator.ts files (about 900-1000 lines each) repeat the same service and have drifted, e.g. error type and onFinish handling (redis:301, 351)."
+ },
+ {
+  "id": 31,
+  "label": "true-useful",
+  "note": "modules/promotion/src/types/application-method.ts:13 and modules/cart/src/types/*.ts redeclare DTOs that core/types (cart/mutations.ts:374, promotion/common/application-method.ts:119) also declares."
+ },
+ {
+  "id": 34,
+  "label": "true-useful",
+  "note": "www/utils/packages/types/lib/index.d.ts:433-570 and www/packages/types/src/references.ts:14-110 separately declare the producer/consumer doc model, already differing (workflowDiagram, FrontMatter)."
+ },
+ {
+  "id": 36,
+  "label": "true-idle",
+  "note": "Both manual-fulfillment.ts files are integration-test provider fixtures that differ on purpose for their suites (modules copy handles exchange/claim/return)."
+ },
+ {
+  "id": 45,
+  "label": "true-idle",
+  "note": "search-postgres/src/utils/plan.ts:14 and search-medusa/utils/plan.ts:13 are small internal types of two independent providers that differ by design (kind vs type/embed)."
+ },
+ {
+  "id": 49,
+  "label": "true-useful",
+  "note": "admin/dashboard/.../workflow-executions/types.ts:1 hand-copies the TransactionStepStatus enum of core/utils/src/orchestration/types.ts:29, a backend contract that can drift."
+ }
+]

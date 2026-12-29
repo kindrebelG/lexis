@@ -1,0 +1,362 @@
+[
+ {
+  "id": 0,
+  "repo": "sealed/gitea",
+  "kind": "leak",
+  "subject": "modelmigration/v1_13/v151.go",
+  "says": "deals with storage itself; names that say so were found in 1 of the 14 other business files in modelmigration/v1_13/, and a single word of it in 1 more",
+  "exhibits": [
+   {
+    "line": 19,
+    "path": "modelmigration/v1_13/v151.go",
+    "text": "business: `base`, `tables`, `Table`, `tableName`, `table` and 6 more"
+   },
+   {
+    "line": 19,
+    "path": "modelmigration/v1_13/v151.go",
+    "text": "storage: `EngineMigration`, `Database`, `IsMySQL`, `IsPostgreSQL`, `IsMSSQL` and 6 more"
+   }
+  ],
+  "action": "Move what deals with storage out of modelmigration/v1_13/, and hand this file the result."
+ },
+ {
+  "id": 1,
+  "repo": "sealed/netbox",
+  "kind": "leak",
+  "subject": "netbox/account/views.py",
+  "says": "deals with security itself; names that say so were found in none of the 3 other business files in netbox/account/, and a single word of it in 1 more",
+  "exhibits": [
+   {
+    "line": 79,
+    "path": "netbox/account/views.py",
+    "text": "business: `POST`, `post`, `get_user`, `user`, `DEFAULT_USER_PREFERENCES` and 28 more"
+   },
+   {
+    "line": 45,
+    "path": "netbox/account/views.py",
+    "text": "security: `LoginView`, `saml_idps`, `AUTHENTICATION_BACKENDS`, `is_authenticated`, `LOGIN_FORM_HIDDEN` and 7 more"
+   }
+  ],
+  "action": "Move what deals with security out of netbox/account/, and hand this file the result."
+ },
+ {
+  "id": 2,
+  "repo": "sealed2/fineract",
+  "kind": "leak",
+  "subject": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/exception/ErrorHandler.java",
+  "says": "deals with storage itself; names that say so were found in none of the 19 other business files in fineract-core/src/main/java/org/apache/fineract/infrastructure/core/exception/",
+  "exhibits": [
+   {
+    "line": 72,
+    "path": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/exception/ErrorHandler.java",
+    "text": "business: `PessimisticLockingFailureCode`, `code`, `messages`, `getMessage`, `message` and 14 more"
+   },
+   {
+    "line": 92,
+    "path": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/exception/ErrorHandler.java",
+    "text": "storage: `getSQLState`, `sqlState`, `isDatabaseUnavailable`, `persistence`"
+   }
+  ],
+  "action": "Move what deals with storage out of fineract-core/src/main/java/org/apache/fineract/infrastructure/core/exception/, and hand this file the result."
+ },
+ {
+  "id": 3,
+  "repo": "sealed2/memos",
+  "kind": "leak",
+  "subject": "store/db/postgres/attachment.go",
+  "says": "deals with storage itself; names that say so were found in 2 of the 25 other business files in store/db/postgres/, and a single word of it in 18 more",
+  "exhibits": [
+   {
+    "line": 17,
+    "path": "store/db/postgres/attachment.go",
+    "text": "business: `Attachment`, `Policy`, `ActorUserID`, `MemoID`, `ErrMemoPermissionDenied` and 37 more"
+   },
+   {
+    "line": 36,
+    "path": "store/db/postgres/attachment.go",
+    "text": "storage: `Commit`, `sql`, `StorageType`, `storageType`, `Filename` and 5 more"
+   }
+  ],
+  "action": "Move what deals with storage out of store/db/postgres/, and hand this file the result."
+ },
+ {
+  "id": 4,
+  "repo": "sealed2/memos",
+  "kind": "leak",
+  "subject": "store/db/postgres/user_delete.go",
+  "says": "deals with storage itself; names that say so were found in 2 of the 25 other business files in store/db/postgres/, and a single word of it in 18 more",
+  "exhibits": [
+   {
+    "line": 14,
+    "path": "store/db/postgres/user_delete.go",
+    "text": "business: `deleteUserBatchSize`, `deleteUserTargetSet`, `memoIDs`, `Attachment`, `attachments` and 45 more"
+   },
+   {
+    "line": 38,
+    "path": "store/db/postgres/user_delete.go",
+    "text": "storage: `sql`, `DeleteUserFailpointBeforeCommit`, `Commit`, `storageType`, `AttachmentStorageType` and 2 more"
+   }
+  ],
+  "action": "Move what deals with storage out of store/db/postgres/, and hand this file the result."
+ },
+ {
+  "id": 5,
+  "repo": "sealed2/memos",
+  "kind": "leak",
+  "subject": "web/src/contexts/ViewContext.tsx",
+  "says": "deals with storage itself; names that say so were found in none of the 9 other business files in web/src/contexts/, and a single word of it in 1 more",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "web/src/contexts/ViewContext.tsx",
+    "text": "business: `MemoTimeBasis`, `MemoMaxColumns`, `orderByTimeAsc`, `sortTimeField`, `setOrderByTimeAsc` and 3 more"
+   },
+   {
+    "line": 29,
+    "path": "web/src/contexts/ViewContext.tsx",
+    "text": "storage: `LOCAL_STORAGE_KEY`, `localStorage`, `cached`, `cachedTimeBasis`, `persistToStorage`"
+   }
+  ],
+  "action": "Move what deals with storage out of web/src/contexts/, and hand this file the result."
+ },
+ {
+  "id": 6,
+  "repo": "sealed2/nopCommerce",
+  "kind": "leak",
+  "subject": "src/Libraries/Nop.Data/Extensions/FluentMigratorExtensions.cs",
+  "says": "deals with storage itself; names that say so were found in none of the 3 other business files in src/Libraries/Nop.Data/Extensions/, and a single word of it in 1 more",
+  "exhibits": [
+   {
+    "line": 23,
+    "path": "src/Libraries/Nop.Data/Extensions/FluentMigratorExtensions.cs",
+    "text": "business: `FluentMigratorExtensions`, `InvariantCultureIgnoreCase`, `endregion`, `Cascade`, `MemberExpression` and 2 more"
+   },
+   {
+    "line": 69,
+    "path": "src/Libraries/Nop.Data/Extensions/FluentMigratorExtensions.cs",
+    "text": "storage: `IsDatabaseInstalled`, `AddSqlServer`, `MySql`, `SqlServer`, `PostgreSQL` and 7 more"
+   }
+  ],
+  "action": "Move what deals with storage out of src/Libraries/Nop.Data/Extensions/, and hand this file the result."
+ },
+ {
+  "id": 7,
+  "repo": "sealed2/nopCommerce",
+  "kind": "leak",
+  "subject": "src/Presentation/Nop.Web.Framework/Mvc/Filters/SaveSelectedTabsAttribute.cs",
+  "says": "deals with storage itself; names that say so were found in 1 of the 26 other business files in src/Presentation/Nop.Web.Framework/Mvc/Filters/, and a single word of it in 18 more",
+  "exhibits": [
+   {
+    "line": 29,
+    "path": "src/Presentation/Nop.Web.Framework/Mvc/Filters/SaveSelectedTabsAttribute.cs",
+    "text": "business: `endregion`, `IsPostRequest`"
+   },
+   {
+    "line": 22,
+    "path": "src/Presentation/Nop.Web.Framework/Mvc/Filters/SaveSelectedTabsAttribute.cs",
+    "text": "storage: `persistForTheNextRequest`, `PersistForTheNextRequest`, `_persistForTheNextRequest`, `IsDatabaseInstalled`"
+   }
+  ],
+  "action": "Move what deals with storage out of src/Presentation/Nop.Web.Framework/Mvc/Filters/, and hand this file the result."
+ },
+ {
+  "id": 8,
+  "repo": "sealed2/polar",
+  "kind": "leak",
+  "subject": "server/polar/customer/service.py",
+  "says": "deals with storage itself; names that say so were found in none of the 7 other business files in server/polar/customer/, and a single word of it in 1 more",
+  "exhibits": [
+   {
+    "line": 72,
+    "path": "server/polar/customer/service.py",
+    "text": "business: `CustomerRepository`, `CustomerState`, `CustomerSortProperty`, `_CustomerStateAdapter`, `CustomerService` and 119 more"
+   },
+   {
+    "line": 329,
+    "path": "server/polar/customer/service.py",
+    "text": "storage: `_persist_customer`, `cache`, `cache_key`, `cached_state`, `get_database_clock`"
+   }
+  ],
+  "action": "Move what deals with storage out of server/polar/customer/, and hand this file the result."
+ },
+ {
+  "id": 9,
+  "repo": "sealed3/spacedrive",
+  "kind": "leak",
+  "subject": "apps/server/src/auth.rs",
+  "says": "deals with security itself; names that say so were found in 1 of the 125 other business files in apps/, and a single word of it in 4 more",
+  "exhibits": [
+   {
+    "line": 26,
+    "path": "apps/server/src/auth.rs",
+    "text": "business: `limiter`, `user`, `verify`, `unsecure`, `unauthorized` and 9 more"
+   },
+   {
+    "line": 25,
+    "path": "apps/server/src/auth.rs",
+    "text": "security: `credentials`, `password`, `WWW_AUTHENTICATE`, `AUTHORIZATION`, `correct_and_missing_credentials`"
+   }
+  ],
+  "action": "Move what deals with security out of apps/server/src/, and hand this file the result."
+ },
+ {
+  "id": 10,
+  "repo": "sealed3/spacedrive",
+  "kind": "leak",
+  "subject": "core/src/service/sync/mod.rs",
+  "says": "deals with storage itself; names that say so were found in none of the 12 other business files in core/src/service/sync/, and a single word of it in 4 more",
+  "exhibits": [
+   {
+    "line": 47,
+    "path": "core/src/service/sync/mod.rs",
+    "text": "business: `MAX_BACKFILL_ATTEMPTS`, `BACKFILL_PAUSE_SECS`, `should_escalate`, `SyncService`, `SyncConfig` and 59 more"
+   },
+   {
+    "line": 188,
+    "path": "core/src/service/sync/mod.rs",
+    "text": "storage: `conn`, `DatabaseConnection`, `sea_orm`, `run_metrics_persistence_task`, `persistence`"
+   }
+  ],
+  "action": "Move what deals with storage out of core/src/service/sync/, and hand this file the result."
+ },
+ {
+  "id": 11,
+  "repo": "sealed4/anki",
+  "kind": "leak",
+  "subject": "qt/aqt/preferences.py",
+  "says": "deals with security itself; names that say so were found in 2 of the 83 other business files in qt/aqt/, and a single word of it in 1 more",
+  "exhibits": [
+   {
+    "line": 43,
+    "path": "qt/aqt/preferences.py",
+    "text": "business: `profile`, `setup_collection`, `setup_profile`, `setup_configurable_answer_keys`, `load_sveltekit_page` and 48 more"
+   },
+   {
+    "line": 249,
+    "path": "qt/aqt/preferences.py",
+    "text": "security: `update_login_status`, `syncLogout`, `sync_logout`, `syncLogin`, `ankihub_sync_logout` and 5 more"
+   }
+  ],
+  "action": "Move what deals with security out of qt/aqt/, and hand this file the result."
+ },
+ {
+  "id": 12,
+  "repo": "sealed4/thingsboard",
+  "kind": "leak",
+  "subject": "application/src/main/java/org/thingsboard/server/exception/ThingsboardErrorResponseHandler.java",
+  "says": "deals with storage itself; names that say so were found in none of the 15 other business files in application/src/main/java/org/thingsboard/server/exception/",
+  "exhibits": [
+   {
+    "line": 68,
+    "path": "application/src/main/java/org/thingsboard/server/exception/ThingsboardErrorResponseHandler.java",
+    "text": "business: `UNAUTHORIZED`, `INVALID_ARGUMENTS`, `SUBSCRIPTION_VIOLATION`, `getOrDefault`, `getAttribute` and 17 more"
+   },
+   {
+    "line": 123,
+    "path": "application/src/main/java/org/thingsboard/server/exception/ThingsboardErrorResponseHandler.java",
+    "text": "storage: `isCommitted`, `DATABASE`, `handleDatabaseException`, `databaseException`, `constraintViolationException` and 3 more"
+   }
+  ],
+  "action": "Move what deals with storage out of application/src/main/java/org/thingsboard/server/exception/, and hand this file the result."
+ },
+ {
+  "id": 13,
+  "repo": "sealed5/forem",
+  "kind": "leak",
+  "subject": "app/controllers/api/v1/articles_controller.rb",
+  "says": "deals with storage itself; names that say so were found in none of the 43 other business files in app/controllers/api/v1/, and a single word of it in 2 more",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "app/controllers/api/v1/articles_controller.rb",
+    "text": "business: `ArticlesController`, `create`, `update`, `validate_article_param_is_hash`, `find_updatable_article` and 63 more"
+   },
+   {
+    "line": 12,
+    "path": "app/controllers/api/v1/articles_controller.rb",
+    "text": "storage: `set_cache_control_headers`, `algolia_ids`, `prerank_and_rerank_algolia_candidates`, `search_and_rerank_database_candidates`, `algolia_available` and 16 more"
+   }
+  ],
+  "action": "Move what deals with storage out of app/controllers/api/v1/, and hand this file the result."
+ },
+ {
+  "id": 14,
+  "repo": "sealed5/openmrs-core",
+  "kind": "leak",
+  "subject": "api/src/main/java/org/openmrs/api/impl/AdministrationServiceImpl.java",
+  "says": "deals with storage itself; names that say so were found in 1 of the 22 other business files in api/src/main/java/org/openmrs/api/impl/, and a single word of it in 3 more",
+  "exhibits": [
+   {
+    "line": 89,
+    "path": "api/src/main/java/org/openmrs/api/impl/AdministrationServiceImpl.java",
+    "text": "business: `AdministrationServiceImpl`, `setAdministrationDAO`, `getMessage`, `OBSCURE_PATIENTS`, `OBSCURE_PATIENTS_FAMILY_NAME` and 49 more"
+   },
+   {
+    "line": 161,
+    "path": "api/src/main/java/org/openmrs/api/impl/AdministrationServiceImpl.java",
+    "text": "storage: `DATABASE_NAME`, `DATABASE_BUSINESS_NAME`, `evict`, `executeSQL`, `sql` and 1 more"
+   }
+  ],
+  "action": "Move what deals with storage out of api/src/main/java/org/openmrs/api/impl/, and hand this file the result."
+ },
+ {
+  "id": 15,
+  "repo": "sealed6/BroadleafCommerce",
+  "kind": "leak",
+  "subject": "admin/broadleaf-contentmanagement-module/src/main/java/org/broadleafcommerce/cms/file/domain/StaticAssetImpl.java",
+  "says": "deals with storage itself; names that say so were found in none of the 8 other business files in admin/broadleaf-contentmanagement-module/src/main/java/org/broadleafcommerce/cms/file/domain/, and a single word of it in 3 more",
+  "exhibits": [
+   {
+    "line": 67,
+    "path": "admin/broadleaf-contentmanagement-module/src/main/java/org/broadleafcommerce/cms/file/domain/StaticAssetImpl.java",
+    "text": "business: `indexes`, `columnList`, `StaticAssetAdminPresentation`, `MULTITENANT_SITE`, `StaticAsset` and 29 more"
+   },
+   {
+    "line": 221,
+    "path": "admin/broadleaf-contentmanagement-module/src/main/java/org/broadleafcommerce/cms/file/domain/StaticAssetImpl.java",
+    "text": "storage: `hibernate`, `storageType`, `getStorageType`, `DATABASE`, `setStorageType`"
+   }
+  ],
+  "action": "Move what deals with storage out of admin/broadleaf-contentmanagement-module/src/main/java/org/broadleafcommerce/cms/file/domain/, and hand this file the result."
+ },
+ {
+  "id": 16,
+  "repo": "sealed7/formbricks",
+  "kind": "leak",
+  "subject": "packages/surveys/src/lib/response-queue.ts",
+  "says": "deals with storage itself; names that say so were found in none of the 49 other business files in packages/surveys/src/lib/, and a single word of it in 4 more",
+  "exhibits": [
+   {
+    "line": 45,
+    "path": "packages/surveys/src/lib/response-queue.ts",
+    "text": "business: `surveyState`, `workspaceId`, `surveyId`, `message`, `setSurveyState` and 16 more"
+   },
+   {
+    "line": 97,
+    "path": "packages/surveys/src/lib/response-queue.ts",
+    "text": "storage: `logOfflinePersistenceError`, `syncPersistedResponsesInBackground`, `countPersistedResponses`, `persistOffline`, `hasOfflinePersistence` and 5 more"
+   }
+  ],
+  "action": "Move what deals with storage out of packages/surveys/src/lib/, and hand this file the result."
+ },
+ {
+  "id": 17,
+  "repo": "sealed7/formbricks",
+  "kind": "leak",
+  "subject": "packages/storage/src/service.ts",
+  "says": "deals with the cloud itself; names that say so were found in none of the 3 other business files in packages/storage/, and a single word of it in 1 more",
+  "exhibits": [
+   {
+    "line": 40,
+    "path": "packages/storage/src/service.ts",
+    "text": "business: `PresignedPost`, `PresignedPostOptions`, `postConditions`"
+   },
+   {
+    "line": 40,
+    "path": "packages/storage/src/service.ts",
+    "text": "the cloud: `PresignedPost`, `presignedFields`, `s3Client`, `S3ClientError`, `PresignedPostOptions` and 2 more"
+   }
+  ],
+  "action": "Move what deals with the cloud out of packages/storage/src/, and hand this file the result."
+ }
+]

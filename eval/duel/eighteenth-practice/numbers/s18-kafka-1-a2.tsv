@@ -1,0 +1,82 @@
+1	reversed	clients/src/main/java/org/apache/kafka/common/protocol/SendBuilder.java
+2	reversed	clients/src/main/java/org/apache/kafka/common/utils/internals/ProducerIdAndEpoch.java
+3	reversed	connect/runtime/src/main/java/org/apache/kafka/connect/util/SinkUtils.java
+4	reversed	streams/src/main/java/org/apache/kafka/streams/processor/api/ProcessorWrapper.java
+5	reversed	clients/src/main/java/org/apache/kafka/common/config/internals/BrokerSecurityConfigs.java
+6	reversed	clients/src/main/java/org/apache/kafka/common/utils/internals/SecurityUtils.java
+7	reversed	streams/src/main/java/org/apache/kafka/streams/internals/metrics/ClientMetrics.java
+8	reversed	clients/src/main/java/org/apache/kafka/common/utils/Utils.java
+9	reversed	trogdor/src/main/java/org/apache/kafka/trogdor/common/Node.java
+10	reversed	clients/src/main/java/org/apache/kafka/common/errors/RecordDeserializationException.java
+11	reversed	clients/src/main/java/org/apache/kafka/common/requests/PushTelemetryRequest.java
+12	reversed	trogdor/src/main/java/org/apache/kafka/trogdor/common/Node.java
+13	reversed	metadata/src/main/java/org/apache/kafka/image/loader/MetadataLoader.java
+14	reversed	streams/src/main/java/org/apache/kafka/streams/internals/ApplicationServerConfigValidator.java
+15	reversed	core/src/main/scala/kafka/network/SocketServer.scala
+16	reversed	shell/src/main/java/org/apache/kafka/shell/glob/GlobVisitor.java
+17	reversed	clients/src/main/java/org/apache/kafka/common/utils/internals/AppInfoParser.java
+18	reversed	group-coordinator/src/main/java/org/apache/kafka/coordinator/group/modern/consumer/ClassicGroupConverter.java
+19	tangle	clients/src/main/java/org/apache/kafka/common/	clients/src/main/java/org/apache/kafka/clients/	clients/src/main/java/org/apache/kafka/common/MessageFormatter.java	clients/src/main/java/org/apache/kafka/common/errors/RecordDeserializationException.java	clients/src/main/java/org/apache/kafka/common/requests/ApiVersionsResponse.java
+20	tangle	streams/src/main/java/org/apache/kafka/streams/processor/	streams/src/main/java/org/apache/kafka/streams/kstream/	streams/src/main/java/org/apache/kafka/streams/processor/ConnectedStoreProvider.java	streams/src/main/java/org/apache/kafka/streams/processor/ProcessorContext.java	streams/src/main/java/org/apache/kafka/streams/processor/RecordContext.java
+21	tangle	clients/src/main/java/org/apache/kafka/common/	clients/src/main/java/org/apache/kafka/server/	clients/src/main/java/org/apache/kafka/common/requests/DeleteAclsResponse.java	clients/src/main/java/org/apache/kafka/common/requests/RequestContext.java
+22	tangle	storage/src/main/java/org/apache/kafka/storage/	storage/src/main/java/org/apache/kafka/server/	storage/src/main/java/org/apache/kafka/storage/internals/log/LogConfig.java	storage/src/main/java/org/apache/kafka/storage/internals/log/UnifiedLog.java
+23	tangle	streams/src/main/java/org/apache/kafka/streams/query/	streams/src/main/java/org/apache/kafka/streams/state/	streams/src/main/java/org/apache/kafka/streams/query/MultiVersionedKeyQuery.java	streams/src/main/java/org/apache/kafka/streams/query/RangeQuery.java	streams/src/main/java/org/apache/kafka/streams/query/TimestampedKeyQuery.java
+24	tangle	metadata/src/main/java/org/apache/kafka/metadata/	metadata/src/main/java/org/apache/kafka/controller/	metadata/src/main/java/org/apache/kafka/metadata/BrokerHeartbeatReply.java	metadata/src/main/java/org/apache/kafka/metadata/BrokerRegistration.java	metadata/src/main/java/org/apache/kafka/metadata/ControllerRegistration.java
+25	tangle	connect/runtime/src/main/java/org/apache/kafka/connect/util/	connect/runtime/src/main/java/org/apache/kafka/connect/runtime/	connect/runtime/src/main/java/org/apache/kafka/connect/util/ConnectUtils.java	connect/runtime/src/main/java/org/apache/kafka/connect/util/SinkUtils.java	connect/runtime/src/main/java/org/apache/kafka/connect/util/TopicCreation.java
+26	tangle	streams/src/main/java/org/apache/kafka/streams/errors/	streams/src/main/java/org/apache/kafka/streams/processor/	streams/src/main/java/org/apache/kafka/streams/errors/DeserializationExceptionHandler.java	streams/src/main/java/org/apache/kafka/streams/errors/ErrorHandlerContext.java	streams/src/main/java/org/apache/kafka/streams/errors/LogAndContinueProcessingExceptionHandler.java
+27	tangle	streams/src/main/java/org/apache/kafka/streams/processor/assignment/	streams/src/main/java/org/apache/kafka/streams/processor/internals/	streams/src/main/java/org/apache/kafka/streams/processor/assignment/TaskAssignmentUtils.java	streams/src/main/java/org/apache/kafka/streams/processor/assignment/assignors/StickyTaskAssignor.java
+28	tangle	server/src/main/java/org/apache/kafka/network/	server/src/main/java/org/apache/kafka/server/	server/src/main/java/org/apache/kafka/network/Processor.java	server/src/main/java/org/apache/kafka/network/Request.java
+29	tangle	raft/src/main/java/org/apache/kafka/snapshot/	raft/src/main/java/org/apache/kafka/raft/	raft/src/main/java/org/apache/kafka/snapshot/RecordsSnapshotReader.java	raft/src/main/java/org/apache/kafka/snapshot/RecordsSnapshotWriter.java	raft/src/main/java/org/apache/kafka/snapshot/SnapshotReader.java
+30	tangle	clients/src/main/java/org/apache/kafka/common/security/kerberos/	clients/src/main/java/org/apache/kafka/common/security/authenticator/	clients/src/main/java/org/apache/kafka/common/security/kerberos/KerberosError.java	clients/src/main/java/org/apache/kafka/common/security/kerberos/KerberosLogin.java
+31	tangle	clients/src/main/java/org/apache/kafka/common/security/scram/	clients/src/main/java/org/apache/kafka/common/security/authenticator/	clients/src/main/java/org/apache/kafka/common/security/scram/internals/ScramSaslServer.java	clients/src/main/java/org/apache/kafka/common/security/scram/internals/ScramServerCallbackHandler.java
+32	tangle	streams/src/main/java/org/apache/kafka/streams/processor/	streams/src/main/java/org/apache/kafka/streams/state/	streams/src/main/java/org/apache/kafka/streams/processor/ConnectedStoreProvider.java	streams/src/main/java/org/apache/kafka/streams/processor/ProcessorContext.java	streams/src/main/java/org/apache/kafka/streams/processor/api/ProcessingContext.java
+33	tangle	clients/src/main/java/org/apache/kafka/common/network/	clients/src/main/java/org/apache/kafka/common/requests/	clients/src/main/java/org/apache/kafka/common/network/ChannelBuilders.java	clients/src/main/java/org/apache/kafka/common/network/SaslChannelBuilder.java
+34	tangle	streams/src/main/java/org/apache/kafka/streams/query/	streams/src/main/java/org/apache/kafka/streams/processor/	streams/src/main/java/org/apache/kafka/streams/query/QueryResult.java	streams/src/main/java/org/apache/kafka/streams/query/TimestampedKeyWithHeadersQuery.java	streams/src/main/java/org/apache/kafka/streams/query/TimestampedRangeWithHeadersQuery.java
+35	tangle	streams/src/main/java/org/apache/kafka/streams/state/	streams/src/main/java/org/apache/kafka/streams/kstream/	streams/src/main/java/org/apache/kafka/streams/state/BuiltInDslStoreSuppliers.java	streams/src/main/java/org/apache/kafka/streams/state/DslSessionParams.java	streams/src/main/java/org/apache/kafka/streams/state/DslWindowParams.java
+36	tangle	clients/src/main/java/org/apache/kafka/common/security/	clients/src/main/java/org/apache/kafka/common/network/	clients/src/main/java/org/apache/kafka/common/security/JaasContext.java	clients/src/main/java/org/apache/kafka/common/security/authenticator/LoginManager.java	clients/src/main/java/org/apache/kafka/common/security/authenticator/SaslClientAuthenticator.java
+37	tangle	clients/src/main/java/org/apache/kafka/common/record/	clients/src/main/java/org/apache/kafka/common/compress/	clients/src/main/java/org/apache/kafka/common/record/internal/AbstractLegacyRecordBatch.java
+38	tangle	clients/src/main/java/org/apache/kafka/common/requests/	clients/src/main/java/org/apache/kafka/common/security/	clients/src/main/java/org/apache/kafka/common/requests/CreateDelegationTokenRequest.java
+39	tangle	core/src/main/scala/kafka/coordinator/	core/src/main/scala/kafka/server/	core/src/main/scala/kafka/coordinator/transaction/TransactionCoordinator.scala
+40	tangle	connect/runtime/src/main/java/org/apache/kafka/connect/runtime/rest/	connect/runtime/src/main/java/org/apache/kafka/connect/runtime/distributed/	connect/runtime/src/main/java/org/apache/kafka/connect/runtime/rest/HerderRequestHandler.java
+41	tangle	clients/src/main/java/org/apache/kafka/common/record/	clients/src/main/java/org/apache/kafka/common/protocol/	clients/src/main/java/org/apache/kafka/common/record/internal/ControlRecordType.java
+42	tangle	clients/src/main/java/org/apache/kafka/common/config/	clients/src/main/java/org/apache/kafka/common/utils/	clients/src/main/java/org/apache/kafka/common/config/AbstractConfig.java
+43	tangle	clients/src/main/java/org/apache/kafka/common/security/token/	clients/src/main/java/org/apache/kafka/common/security/scram/	clients/src/main/java/org/apache/kafka/common/security/token/delegation/internals/DelegationTokenCache.java
+44	tangle	connect/runtime/src/main/java/org/apache/kafka/connect/storage/	connect/runtime/src/main/java/org/apache/kafka/connect/runtime/	connect/runtime/src/main/java/org/apache/kafka/connect/storage/AppliedConnectorConfig.java
+45	tangle	metadata/src/main/java/org/apache/kafka/image/	metadata/src/main/java/org/apache/kafka/metadata/	metadata/src/main/java/org/apache/kafka/image/AclsDelta.java
+46	tangle	core/src/main/scala/	core/src/main/java/	core/src/main/scala/kafka/cluster/Partition.scala
+47	tangle	storage/src/main/java/org/apache/kafka/storage/internals/log/	storage/src/main/java/org/apache/kafka/storage/internals/checkpoint/	storage/src/main/java/org/apache/kafka/storage/internals/log/LogCleanerManager.java
+48	tangle	streams/src/main/java/org/apache/kafka/streams/kstream/	streams/src/main/java/org/apache/kafka/streams/query/	streams/src/main/java/org/apache/kafka/streams/kstream/GlobalKTable.java
+49	leak	connect/basic-auth-extension/src/main/java/org/apache/kafka/connect/rest/basic/auth/extension/PropertyFileLoginModule.java
+50	leak	streams/src/main/java/org/apache/kafka/streams/state/internals/AbstractColumnFamilyAccessor.java
+51	leak	streams/src/main/java/org/apache/kafka/streams/state/internals/DualColumnFamilyAccessor.java
+52	leak	streams/src/main/java/org/apache/kafka/streams/state/internals/LogicalKeyValueSegment.java
+53	leak	streams/src/main/java/org/apache/kafka/streams/state/internals/LogicalSegmentIterator.java
+54	leak	connect/json/src/main/java/org/apache/kafka/connect/json/JsonConverter.java
+55	many-concerns	clients/src/main/java/org/apache/kafka/clients/admin/KafkaAdminClient.java
+56	copied-directory	connect/mirror/src/main/java/org/apache/kafka/connect/mirror/support	connect/transforms/src/main/java/org/apache/kafka/connect/transforms/util
+57	copied-directory	metadata/src/main/java/org/apache/kafka/metadata/placement	server/src/main/java/org/apache/kafka/server/allocation
+58	copied-type	group-coordinator/src/main/java/org/apache/kafka/coordinator/group/Group.java	clients/src/main/java/org/apache/kafka/clients/consumer/internals/AutoOffsetResetStrategy.java	group-coordinator/group-coordinator-api/src/main/java/org/apache/kafka/coordinator/group/api/streams/StreamsGroupTopologyDescription.java
+59	copied-type	connect/runtime/src/main/java/org/apache/kafka/connect/converters/ByteArrayConverter.java	connect/runtime/src/testFixtures/resources/test-plugins/classpath-converter/org/apache/kafka/connect/converters/ByteArrayConverter.java
+60	copied-type	streams/src/main/java/org/apache/kafka/streams/state/internals/WindowedTimestampedHeadersStoreToWindowedTimestampedStoreAdapter.java	streams/src/main/java/org/apache/kafka/streams/kstream/internals/SessionHeadersStoreToSessionStoreAdapter.java	streams/src/main/java/org/apache/kafka/streams/state/internals/KeyValueTimestampedHeaderStoreToKeyValueTimestampStoreAdapter.java
+61	copied-type	server/src/main/java/org/apache/kafka/server/FetchContext.java	server/src/main/java/org/apache/kafka/server/share/context/ShareSessionContext.java
+62	copied-type	streams/src/main/java/org/apache/kafka/streams/kstream/CogroupedKStream.java	streams/streams-scala/src/main/scala/org/apache/kafka/streams/scala/kstream/CogroupedKStream.scala
+63	copied-type	streams/src/main/java/org/apache/kafka/streams/processor/assignment/assignors/StickyTaskAssignor.java	streams/src/main/java/org/apache/kafka/streams/processor/internals/assignment/LegacyStickyTaskAssignor.java
+64	copied-type	streams/src/main/java/org/apache/kafka/streams/CloseOptions.java	clients/src/main/java/org/apache/kafka/clients/consumer/CloseOptions.java
+65	copied-type	streams/test-utils/src/main/java/org/apache/kafka/streams/processor/MockProcessorContext.java	streams/test-utils/src/main/java/org/apache/kafka/streams/processor/api/MockProcessorContext.java
+66	copied-type	group-coordinator/src/main/java/org/apache/kafka/coordinator/group/modern/MemberState.java	group-coordinator/src/main/java/org/apache/kafka/coordinator/group/streams/MemberState.java
+67	copied-type	streams/src/main/java/org/apache/kafka/streams/kstream/ForeachProcessor.java	streams/src/main/java/org/apache/kafka/streams/kstream/internals/ForeachProcessor.java
+68	copied-type	clients/src/main/java/org/apache/kafka/common/header/internals/RecordHeaders.java	connect/api/src/main/java/org/apache/kafka/connect/header/ConnectHeaders.java
+69	unrelated	
+70	copied-type	clients/src/main/java/org/apache/kafka/common/security/oauthbearer/internals/OAuthBearerSaslClient.java	clients/src/main/java/org/apache/kafka/common/security/scram/internals/ScramSaslClient.java
+71	copied-type	streams/src/main/java/org/apache/kafka/streams/processor/api/ProcessorWrapper.java	streams/src/main/java/org/apache/kafka/streams/processor/internals/NoOpProcessorWrapper.java
+72	copied-type	storage/api/src/main/java/org/apache/kafka/server/log/remote/storage/RemoteLogMetadataManager.java	storage/api/src/testFixtures/java/org/apache/kafka/server/log/remote/storage/NoOpRemoteLogMetadataManager.java
+73	copied-type	clients/src/main/java/org/apache/kafka/clients/admin/ConfigEntry.java	clients/src/main/java/org/apache/kafka/common/requests/DescribeConfigsResponse.java
+74	copied-type	clients/src/main/java/org/apache/kafka/clients/consumer/internals/AutoOffsetResetStrategy.java	group-coordinator/src/main/java/org/apache/kafka/coordinator/group/ShareGroupAutoOffsetResetStrategy.java
+75	copied-type	clients/src/main/java/org/apache/kafka/common/record/internal/ControlRecordUtils.java	raft/src/main/java/org/apache/kafka/raft/ControlRecord.java
+76	copied-type	clients/src/main/java/org/apache/kafka/common/GroupType.java	group-coordinator/src/main/java/org/apache/kafka/coordinator/group/Group.java
+77	copied-type	storage/api/src/main/java/org/apache/kafka/server/log/remote/storage/RemoteStorageManager.java	storage/api/src/testFixtures/java/org/apache/kafka/server/log/remote/storage/NoOpRemoteStorageManager.java
+78	copied-type	clients/src/main/java/org/apache/kafka/clients/consumer/internals/AutoOffsetResetStrategy.java	group-coordinator/src/main/java/org/apache/kafka/coordinator/group/ShareGroupAutoOffsetResetStrategy.java
+79	copied-type	connect/runtime/src/main/java/org/apache/kafka/connect/runtime/standalone/StandaloneHerder.java	connect/runtime/src/main/java/org/apache/kafka/connect/storage/ConfigBackingStore.java
+80	copied-type	streams/src/main/java/org/apache/kafka/streams/processor/assignment/assignors/StickyTaskAssignor.java	streams/src/main/java/org/apache/kafka/streams/processor/internals/assignment/LegacyStickyTaskAssignor.java
+81	copied-type	connect/mirror/src/main/java/org/apache/kafka/connect/mirror/rest/MirrorRestServer.java	connect/runtime/src/main/java/org/apache/kafka/connect/runtime/rest/ConnectRestServer.java
+82	copied-type	streams/src/main/java/org/apache/kafka/streams/kstream/KTable.java	streams/streams-scala/src/main/scala/org/apache/kafka/streams/scala/kstream/KTable.scala

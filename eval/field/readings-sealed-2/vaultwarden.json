@@ -1,0 +1,381 @@
+{
+ "repo": "vaultwarden",
+ "summary": "Vaultwarden is a Bitwarden-compatible password manager server in Rust, built on Rocket and Diesel (SQLite, MySQL, PostgreSQL). The layers are api handlers (core vault API, identity, admin, notifications, icons, web), then auth/sso/mail, then db models, over config, util, crypto and storage. The intended direction is api -> db -> infrastructure, but db models import result types, DTOs, sync caches and even two-factor handler code from api. There is no service layer, so business rules sit in large handler files and in the models. The real domain boundaries are vault items, organizations with access control, accounts and devices, authentication/2FA, sends, emergency access and events. The most valuable refactors are an access-control/policy module and splitting organizations.rs.",
+ "layers": [
+  [
+   "src/api"
+  ],
+  [
+   "src/auth",
+   "src/sso",
+   "src/mail"
+  ],
+  [
+   "src/db"
+  ],
+  [
+   "src/config",
+   "src/util",
+   "src/crypto",
+   "src/storage",
+   "src/http_client",
+   "src/error"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "vault items",
+   "paths": [
+    "src/api/core/ciphers.rs",
+    "src/api/core/folders.rs",
+    "src/db/models/cipher.rs",
+    "src/db/models/folder.rs",
+    "src/db/models/favorite.rs",
+    "src/db/models/archive.rs",
+    "src/db/models/attachment.rs"
+   ],
+   "about": "Ciphers, folders, favorites, archive, attachments, sync",
+   "basis": "my own reading"
+  },
+  {
+   "name": "organizations and access control",
+   "paths": [
+    "src/api/core/organizations.rs",
+    "src/api/core/public.rs",
+    "src/db/models/organization.rs",
+    "src/db/models/collection.rs",
+    "src/db/models/group.rs",
+    "src/db/models/org_policy.rs",
+    "src/db/models/org_policy/"
+   ],
+   "about": "Organizations, members, collections, groups, policies, LDAP directory import",
+   "basis": "my own reading"
+  },
+  {
+   "name": "accounts and devices",
+   "paths": [
+    "src/api/core/accounts.rs",
+    "src/api/user_decryption.rs",
+    "src/db/models/user.rs",
+    "src/db/models/device.rs",
+    "src/db/models/auth_request.rs",
+    "src/db/models/user_signature_key_pair.rs"
+   ],
+   "about": "Registration, profile, password/KDF/key rotation, devices, auth requests",
+   "basis": "my own reading"
+  },
+  {
+   "name": "authentication and SSO",
+   "paths": [
+    "src/api/identity.rs",
+    "src/auth.rs",
+    "src/auth/send.rs",
+    "src/sso.rs",
+    "src/sso_client.rs",
+    "src/api/core/webauthn_login.rs",
+    "src/db/models/sso_auth.rs",
+    "src/db/models/webauthn_credential.rs"
+   ],
+   "about": "Token endpoint, JWTs, request guards, SSO/OIDC, passkey login",
+   "basis": "my own reading"
+  },
+  {
+   "name": "two-factor",
+   "paths": [
+    "src/api/core/two_factor/",
+    "src/auth/two_factor.rs",
+    "src/db/models/two_factor.rs",
+    "src/db/models/two_factor_incomplete.rs",
+    "src/db/models/two_factor_duo_context.rs"
+   ],
+   "about": "Second factor providers and 2FA enforcement",
+   "basis": "directory"
+  },
+  {
+   "name": "sends",
+   "paths": [
+    "src/api/core/sends.rs",
+    "src/db/models/send.rs"
+   ],
+   "about": "Time-limited secure sharing",
+   "basis": "my own reading"
+  },
+  {
+   "name": "emergency access",
+   "paths": [
+    "src/api/core/emergency_access.rs",
+    "src/db/models/emergency_access.rs"
+   ],
+   "about": "Trusted-contact account recovery",
+   "basis": "my own reading"
+  },
+  {
+   "name": "event log",
+   "paths": [
+    "src/api/core/events.rs",
+    "src/db/models/event.rs"
+   ],
+   "about": "Organization audit events",
+   "basis": "my own reading"
+  },
+  {
+   "name": "client notifications",
+   "paths": [
+    "src/api/notifications.rs",
+    "src/api/push.rs"
+   ],
+   "about": "WebSocket hub and mobile push relay",
+   "basis": "my own reading"
+  },
+  {
+   "name": "admin panel",
+   "paths": [
+    "src/api/admin.rs",
+    "src/static/templates/admin/",
+    "src/static/scripts/"
+   ],
+   "about": "Server administration and diagnostics",
+   "basis": "directory"
+  },
+  {
+   "name": "website icons",
+   "paths": [
+    "src/api/icons.rs"
+   ],
+   "about": "Favicon discovery, fetching and caching",
+   "basis": "my own reading"
+  },
+  {
+   "name": "web vault serving",
+   "paths": [
+    "src/api/web.rs"
+   ],
+   "about": "Static web client and CSS",
+   "basis": "my own reading"
+  }
+ ],
+ "shared": [
+  "src/main.rs",
+  "src/config.rs",
+  "src/error.rs",
+  "src/util.rs",
+  "src/crypto.rs",
+  "src/mail.rs",
+  "src/storage.rs",
+  "src/http_client.rs",
+  "src/ratelimit.rs",
+  "src/db/mod.rs",
+  "src/db/schema.rs",
+  "src/db/query_logger.rs",
+  "src/db/models/mod.rs",
+  "src/api/mod.rs",
+  "src/api/core/mod.rs",
+  "macros/",
+  "src/static/templates/email/"
+ ],
+ "findings": [
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/db/models/",
+    "src/db/models/cipher.rs",
+    "src/db/models/org_policy.rs",
+    "src/db/models/two_factor.rs",
+    "src/db/models/collection.rs"
+   ],
+   "says": "The persistence layer depends on the HTTP layer: nearly every model returns api::EmptyResult, and several use handler DTOs, sync caches or two-factor handler code. Move result types to error/db and these types and functions below the API.",
+   "evidence": [
+    "src/db/models/cipher.rs:10-12 imports api::core::{CipherData, CipherSyncData, CipherSyncType}",
+    "src/db/models/org_policy.rs:346 the model calls api::core::two_factor::email::find_and_activate_email_2fa",
+    "src/db/models/two_factor.rs:161 migration in the model imports webauthn types and helpers from api::core",
+    "src/db/models/collection.rs:141 takes crate::api::core::CipherSyncData",
+    "src/db/models/folder.rs:7 imports api::EmptyResult"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "src/db/models/cipher.rs",
+    "src/db/models/collection.rs",
+    "src/db/models/group.rs",
+    "src/db/models/organization.rs",
+    "src/auth.rs",
+    "src/api/core/ciphers.rs"
+   ],
+   "says": "Who may read, edit or manage a collection or cipher is decided in Membership predicates, Cipher methods (with a cached and an uncached path), Collection/group queries, large SQL joins and request guards, so the role/group/collection rules are written several times. This is the most valuable module to extract.",
+   "evidence": [
+    "src/db/models/cipher.rs:784 get_access_restrictions, fed either by CipherSyncData or by queries",
+    "src/db/models/cipher.rs:1044 find_by_user encodes the same rules as SQL joins",
+    "src/db/models/collection.rs:200 can_access_collection",
+    "src/db/models/organization.rs:1191 Membership::has_full_access and can_* predicates",
+    "src/auth.rs:988 member_may decides collection actions inside the auth guards",
+    "src/api/core/ciphers.rs:2895 CipherSyncData, the in-memory copy of the access tables"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "src/db/models/cipher.rs",
+    "src/db/models/organization.rs",
+    "src/db/models/collection.rs",
+    "src/db/models/user.rs",
+    "src/db/models/send.rs"
+   ],
+   "says": "Model files combine Diesel queries, access rules and Bitwarden client JSON shaping (to_json with host URLs and compatibility fix-ups), which is why models need CipherSyncData and CONFIG.",
+   "evidence": [
+    "src/db/models/cipher.rs:254 to_json_scoped builds the wire JSON and loads attachments, access flags and more",
+    "src/db/models/cipher.rs:159 validation of client input with CONFIG limits and an HTTP-style error body",
+    "src/db/models/organization.rs:406 Organization::to_json; 416-434 reads feature flags into the response",
+    "src/db/models/cipher.rs:1044 Diesel access query in the same file",
+    "src/db/models/user.rs:404 User::to_json"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "src/api/core/organizations.rs"
+   ],
+   "says": "4558 lines and many separate resources: organization CRUD, collections, members and invitations, policies and their enforcement, groups, account recovery, billing stubs, import/export and API keys. It splits naturally into a directory.",
+   "evidence": [
+    "src/api/core/organizations.rs:546 collection management",
+    "src/api/core/organizations.rs:1302 member invitation",
+    "src/api/core/organizations.rs:2662 put_policy and enforcement",
+    "src/api/core/organizations.rs:3337 group management",
+    "src/api/core/organizations.rs:3706 account recovery",
+    "src/api/core/organizations.rs:4190 API keys"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "src/api/core/accounts.rs"
+   ],
+   "says": "Accounts handles registration, profile, KDF and key rotation, email change and deletion, and also the device endpoints and the passwordless auth-request flow, which are separate features.",
+   "evidence": [
+    "src/api/core/accounts.rs:534 register",
+    "src/api/core/accounts.rs:1721 rotate_account",
+    "src/api/core/accounts.rs:2423 device endpoints start",
+    "src/api/core/accounts.rs:2672 auth-request endpoints start"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "src/api/core/organizations.rs",
+    "src/api/core/public.rs",
+    "src/api/admin.rs"
+   ],
+   "says": "Onboarding a member (create user and Invitation, pick status depending on mail, create Membership, send invite, roll back on mail failure) is written separately in the web invite and LDAP import paths, with a smaller variant in the admin panel.",
+   "evidence": [
+    "src/api/core/organizations.rs:1364 Membership::new with status logic, then send_invite and rollback",
+    "src/api/core/public.rs:114 the same sequence for directory import",
+    "src/api/admin.rs:314 generate_invite repeats the invite-or-Invitation branch"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "src/db/models/org_policy.rs",
+    "src/api/core/two_factor/mod.rs",
+    "src/api/core/organizations.rs",
+    "src/api/core/ciphers.rs",
+    "src/api/core/sends.rs"
+   ],
+   "says": "Organization policy enforcement lives partly in the OrgPolicy model and partly in helpers in each feature handler, including near-parallel revoke-log-mail loops for 2FA and single-org.",
+   "evidence": [
+    "src/db/models/org_policy.rs:328 check_user_allowed enforces 2FA and SingleOrg",
+    "src/api/core/two_factor/mod.rs:139 enforce_2fa_policy revokes, logs and mails",
+    "src/api/core/organizations.rs:2825 enforce_single_org_policy_for_org, the same shape",
+    "src/api/core/ciphers.rs:551 enforce_personal_ownership_policy",
+    "src/api/core/sends.rs:135 enforce_send_policy"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "src/auth.rs"
+   ],
+   "says": "auth.rs holds JWT key setup and every claim type, a set of Rocket request guards, organization/collection authorization rules, client-IP/header extraction and token refresh.",
+   "evidence": [
+    "src/auth.rs:125 encode_jwt and claim types from 200",
+    "src/auth.rs:675 Headers guard",
+    "src/auth.rs:988 member_may authorization rule",
+    "src/auth.rs:1353 ClientIp extraction",
+    "src/auth.rs:1556 refresh_tokens"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "src/config.rs"
+   ],
+   "says": "config.rs combines the make_config macro machinery, all settings, a very long validation function, the config load/update lifecycle, storage operator selection and the Handlebars template registry.",
+   "evidence": [
+    "src/config.rs:58 make_config macro",
+    "src/config.rs:1029 validate_config",
+    "src/config.rs:1672 update_config",
+    "src/config.rs:1889 load_templates"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/mail.rs",
+    "src/config.rs",
+    "src/api/web.rs"
+   ],
+   "says": "Low-level modules reach into the API layer: mail reads embedded images from api::STATIC_FILES and config invalidates the web CSS cache.",
+   "evidence": [
+    "src/mail.rs:751 crate::api::STATIC_FILES for inline logos",
+    "src/config.rs:1709 crate::api::invalidate_css_cache()",
+    "src/config.rs:1799 the same on config deletion"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "src/api/core/two_factor/",
+   "why": "Each provider has its own file with shared state checks in mod.rs; the calls between mod.rs and providers are ordinary."
+  },
+  {
+   "where": "src/api/notifications.rs + src/api/push.rs",
+   "why": "WebSocket and mobile push are two transports behind one send_* interface (WebSocketUsers); the coupling is intentional."
+  },
+  {
+   "where": "src/api/core/events.rs log_event used across handlers",
+   "why": "A single audit-log entry point with the enablement check inside; wide fan-in is expected."
+  },
+  {
+   "where": "src/sso.rs + src/sso_client.rs",
+   "why": "Flow/session logic and the OIDC provider client are cleanly separated despite sharing code and state types."
+  },
+  {
+   "where": "src/api/icons.rs",
+   "why": "HTTP fetching, HTML parsing and caching in one file, but it is a self-contained feature with no tie to the vault domain."
+  },
+  {
+   "where": "src/http_client.rs",
+   "why": "Outbound request building, address blocking and the AWS adapter all serve one hardened HTTP client."
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "A DI/Swagger registration extension class naturally touches these (src/Api/Utilities/ServiceCollectionExtensions.cs:23,101,122)."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "Installer entry point orchestrating files, network and database is expected (util/Setup/Program.cs)."
+ },
+ {
+  "id": 6,
+  "label": "true-useful",
+  "note": "AdminConsole and 13 sibling Core folders depend on each other through widely taken types (src/Core/AdminConsole/Repositories/IOrganizationUserRepository.cs:13)."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "Shared identity enums and constants used across folders (src/Core/Auth/Identity/IdentityClientType.cs:3); the 'reaches User through identityclienttype' lines are just enum members."
+ },
+ {
+  "id": 12,
+  "label": "true-idle",
+  "note": "Seeder generator context taking its own options object is trivial (util/Seeder/Data/GeneratorContext.cs:17)."
+ },
+ {
+  "id": 15,
+  "label": "true-useful",
+  "note": "A Data model depends on an API request model (src/Core/KeyManagement/Models/Data/KeyConnectorKeysData.cs:9), a layering inversion."
+ },
+ {
+  "id": 20,
+  "label": "true-idle",
+  "note": "The licensing service returning the organization license model is ordinary (src/Core/Billing/Services/ILicensingService.cs:19)."
+ },
+ {
+  "id": 21,
+  "label": "true-idle",
+  "note": "Only LoginCipherSeeder is really used (util/Seeder/Models/CipherSeed.cs:185), a small seeder-tool call; CipherSeed.cs:35 and SeedModels.cs:23 are properties merely named CipherEncryption."
+ },
+ {
+  "id": 26,
+  "label": "true-idle",
+  "note": "Directory-level artefact: Core references low-level Libraries projects (src/Core/Core.csproj:80-86) and other Libraries reference Core, with no project cycle."
+ },
+ {
+  "id": 31,
+  "label": "true-idle",
+  "note": "Per-provider EF migrations are generated and intentionally separate (util/PostgresMigrations/Migrations/20220420171153_AddInstallationIdToEvents.cs:5)."
+ },
+ {
+  "id": 37,
+  "label": "true-idle",
+  "note": "Tiny heartbeat job duplicated in a separate seeder service (src/Api/Jobs/AliveJob.cs:7, util/SeederApi/Jobs/AliveJob.cs:7)."
+ },
+ {
+  "id": 45,
+  "label": "false",
+  "note": "Only boilerplate Program.cs, build.sh and entrypoint.sh match; the directories otherwise hold different services (src/Notifications/NotificationsHub.cs versus src/EventsProcessor/DeadLetterCleanupHostedService.cs)."
+ }
+]

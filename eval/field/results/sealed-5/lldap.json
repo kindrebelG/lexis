@@ -1,0 +1,689 @@
+{
+  "claims": [],
+  "contexts": [
+    {
+      "about": [
+        "div",
+        "yew",
+        "link",
+        "onclick",
+        "message"
+      ],
+      "across": [],
+      "files": [
+        "app/Cargo.toml",
+        "app/build.sh",
+        "app/index.html",
+        "app/index_local.html",
+        "app/src/components/add_group_member.rs",
+        "app/src/components/add_user_to_group.rs",
+        "app/src/components/app.rs",
+        "app/src/components/avatar.rs",
+        "app/src/components/banner.rs",
+        "app/src/components/change_password.rs",
+        "app/src/components/create_group.rs",
+        "app/src/components/create_group_attribute.rs",
+        "app/src/components/create_user.rs",
+        "app/src/components/create_user_attribute.rs",
+        "app/src/components/delete_group.rs",
+        "app/src/components/delete_group_attribute.rs",
+        "app/src/components/delete_user.rs",
+        "app/src/components/delete_user_attribute.rs",
+        "app/src/components/form/attribute_input.rs",
+        "app/src/components/form/checkbox.rs",
+        "app/src/components/form/date_input.rs",
+        "app/src/components/form/field.rs",
+        "app/src/components/form/file_input.rs",
+        "app/src/components/form/mod.rs",
+        "app/src/components/form/select.rs",
+        "app/src/components/form/static_value.rs",
+        "app/src/components/form/submit.rs",
+        "app/src/components/fragments/attribute_schema.rs",
+        "app/src/components/fragments/mod.rs",
+        "app/src/components/group_details.rs",
+        "app/src/components/group_details_form.rs",
+        "app/src/components/group_schema_table.rs",
+        "app/src/components/group_table.rs",
+        "app/src/components/login.rs",
+        "app/src/components/logout.rs",
+        "app/src/components/mod.rs",
+        "app/src/components/remove_user_from_group.rs",
+        "app/src/components/reset_password_step1.rs",
+        "app/src/components/reset_password_step2.rs",
+        "app/src/components/router.rs",
+        "app/src/components/select.rs",
+        "app/src/components/user_details.rs",
+        "app/src/components/user_details_form.rs",
+        "app/src/components/user_schema_table.rs",
+        "app/src/components/user_table.rs",
+        "app/src/infra/api.rs",
+        "app/src/infra/attributes.rs",
+        "app/src/infra/common_component.rs",
+        "app/src/infra/cookies.rs",
+        "app/src/infra/form_utils.rs",
+        "app/src/infra/functional.rs",
+        "app/src/infra/graphql.rs",
+        "app/src/infra/mod.rs",
+        "app/src/infra/modal.rs",
+        "app/src/infra/schema.rs",
+        "app/src/infra/tooltip.rs",
+        "app/src/lib.rs",
+        "app/static/main.js"
+      ],
+      "flat": false,
+      "inside": 0.949999988079071,
+      "path": "app",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/auth"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/graphql-server/src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "file",
+        "url",
+        "jwt",
+        "http",
+        "actix"
+      ],
+      "across": [],
+      "files": [
+        "server/Cargo.toml",
+        "server/src/auth_service.rs",
+        "server/src/cli.rs",
+        "server/src/configuration.rs",
+        "server/src/database_string.rs",
+        "server/src/db_cleaner.rs",
+        "server/src/graphql_server.rs",
+        "server/src/healthcheck.rs",
+        "server/src/jwt_sql_tables.rs",
+        "server/src/ldap_server.rs",
+        "server/src/logging.rs",
+        "server/src/mail.rs",
+        "server/src/main.rs",
+        "server/src/mod.rs",
+        "server/src/sql_tcp_backend_handler.rs",
+        "server/src/tcp_backend_handler.rs",
+        "server/src/tcp_server.rs",
+        "server/src/tls.rs"
+      ],
+      "flat": false,
+      "inside": 0.4699999988079071,
+      "path": "server",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/sql-backend-handler/src"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/domain/src"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/auth"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/domain-model/src"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/ldap/src"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "orm",
+        "sea",
+        "blob",
+        "serialization",
+        "mfa"
+      ],
+      "across": [],
+      "files": [
+        "crates/domain-model/src/error.rs",
+        "crates/domain-model/src/lib.rs",
+        "crates/domain-model/src/model/deserialize.rs",
+        "crates/domain-model/src/model/group_attribute_schema.rs",
+        "crates/domain-model/src/model/group_attributes.rs",
+        "crates/domain-model/src/model/group_object_classes.rs",
+        "crates/domain-model/src/model/groups.rs",
+        "crates/domain-model/src/model/jwt_refresh_storage.rs",
+        "crates/domain-model/src/model/jwt_storage.rs",
+        "crates/domain-model/src/model/memberships.rs",
+        "crates/domain-model/src/model/mod.rs",
+        "crates/domain-model/src/model/password_reset_tokens.rs",
+        "crates/domain-model/src/model/prelude.rs",
+        "crates/domain-model/src/model/user_attribute_schema.rs",
+        "crates/domain-model/src/model/user_attributes.rs",
+        "crates/domain-model/src/model/user_object_classes.rs",
+        "crates/domain-model/src/model/users.rs"
+      ],
+      "flat": false,
+      "inside": 0.10000000149011612,
+      "path": "crates/domain-model/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/domain/src"
+          },
+          "links": 8
+        }
+      ]
+    },
+    {
+      "about": [
+        "mock",
+        "ldap",
+        "atype",
+        "message",
+        "test"
+      ],
+      "across": [],
+      "files": [
+        "crates/ldap/src/compare.rs",
+        "crates/ldap/src/core/error.rs",
+        "crates/ldap/src/core/group.rs",
+        "crates/ldap/src/core/mod.rs",
+        "crates/ldap/src/core/user.rs",
+        "crates/ldap/src/core/utils.rs",
+        "crates/ldap/src/create.rs",
+        "crates/ldap/src/delete.rs",
+        "crates/ldap/src/handler.rs",
+        "crates/ldap/src/lib.rs",
+        "crates/ldap/src/modify.rs",
+        "crates/ldap/src/password.rs",
+        "crates/ldap/src/search.rs"
+      ],
+      "flat": false,
+      "inside": 0.49000000953674316,
+      "path": "crates/ldap/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/domain/src"
+          },
+          "links": 18
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/auth"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/domain-model/src"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "email",
+        "avatar",
+        "user",
+        "jpeg",
+        "admin"
+      ],
+      "across": [],
+      "files": [
+        "crates/graphql-server/src/api.rs",
+        "crates/graphql-server/src/lib.rs",
+        "crates/graphql-server/src/mutation/helpers.rs",
+        "crates/graphql-server/src/mutation/inputs.rs",
+        "crates/graphql-server/src/mutation/mod.rs",
+        "crates/graphql-server/src/query/attribute.rs",
+        "crates/graphql-server/src/query/filters.rs",
+        "crates/graphql-server/src/query/group.rs",
+        "crates/graphql-server/src/query/mod.rs",
+        "crates/graphql-server/src/query/schema.rs",
+        "crates/graphql-server/src/query/user.rs"
+      ],
+      "flat": false,
+      "inside": 0.33000001311302185,
+      "path": "crates/graphql-server/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/domain/src"
+          },
+          "links": 16
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/auth"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/ldap/src"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/domain-model/src"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/sql-backend-handler/src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "cargo",
+        "docker",
+        "toml",
+        "euo",
+        "linux"
+      ],
+      "across": [],
+      "files": [
+        "Cargo.toml",
+        "config.toml",
+        "docker-entrypoint-rootless.sh",
+        "docker-entrypoint.sh",
+        "export_schema.sh",
+        "flake.nix",
+        "generate_secrets.sh",
+        "lldap_config.docker_template.toml",
+        "prepare-release.sh",
+        "rust-toolchain.toml"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "",
+      "uses": []
+    },
+    {
+      "about": [
+        "sql",
+        "database",
+        "test",
+        "tokio",
+        "transaction"
+      ],
+      "across": [],
+      "files": [
+        "crates/sql-backend-handler/src/jwt_sql_tables.rs",
+        "crates/sql-backend-handler/src/lib.rs",
+        "crates/sql-backend-handler/src/logging.rs",
+        "crates/sql-backend-handler/src/sql_backend_handler.rs",
+        "crates/sql-backend-handler/src/sql_group_backend_handler.rs",
+        "crates/sql-backend-handler/src/sql_migrations.rs",
+        "crates/sql-backend-handler/src/sql_opaque_handler.rs",
+        "crates/sql-backend-handler/src/sql_schema_backend_handler.rs",
+        "crates/sql-backend-handler/src/sql_tables.rs",
+        "crates/sql-backend-handler/src/sql_user_backend_handler.rs"
+      ],
+      "flat": false,
+      "inside": 0.23000000417232513,
+      "path": "crates/sql-backend-handler/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/domain/src"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/domain-model/src"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/graphql-server/src"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/auth"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "cardinality",
+        "epoch",
+        "less",
+        "image",
+        "encoding"
+      ],
+      "across": [],
+      "files": [
+        "crates/domain/src/deserialize.rs",
+        "crates/domain/src/lib.rs",
+        "crates/domain/src/public_schema.rs",
+        "crates/domain/src/requests.rs",
+        "crates/domain/src/schema.rs",
+        "crates/domain/src/types.rs"
+      ],
+      "flat": false,
+      "inside": 0.07000000029802322,
+      "path": "crates/domain/src",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/auth"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "ssl",
+        "tls",
+        "host",
+        "admin",
+        "member"
+      ],
+      "across": [],
+      "files": [
+        "example_configs/dex_config.yml",
+        "example_configs/grafana_ldap_config.toml",
+        "example_configs/kimai.yaml",
+        "example_configs/lldap-ha-auth.sh",
+        "example_configs/matrix_synapse.yml",
+        "example_configs/xbackbone_config.php"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "example_configs",
+      "uses": []
+    },
+    {
+      "about": [
+        "credential",
+        "server",
+        "client",
+        "argon2",
+        "dalek"
+      ],
+      "across": [],
+      "files": [
+        "crates/auth/Cargo.toml",
+        "crates/auth/src/access_control.rs",
+        "crates/auth/src/lib.rs",
+        "crates/auth/src/opaque.rs"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "crates/auth",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "crates/domain/src"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "answer",
+        "client",
+        "ldap",
+        "message",
+        "question"
+      ],
+      "across": [],
+      "files": [
+        "migration-tool/src/ldap.rs",
+        "migration-tool/src/lldap.rs",
+        "migration-tool/src/main.rs"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "migration-tool/src",
+      "uses": []
+    }
+  ],
+  "files": 180,
+  "layers": [
+    {
+      "apart": [
+        "example_configs",
+        "migration-tool",
+        "scripts",
+        "set-password"
+      ],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "message",
+              "form",
+              "div"
+            ],
+            "altitude": 18,
+            "files": 58,
+            "inside": 0.949999988079071,
+            "path": "app"
+          },
+          {
+            "about": [
+              "server",
+              "jwt",
+              "http"
+            ],
+            "altitude": 16,
+            "files": 18,
+            "inside": 0.4699999988079071,
+            "path": "server"
+          }
+        ],
+        [
+          {
+            "about": [
+              "user",
+              "ldap",
+              "test"
+            ],
+            "altitude": 22,
+            "files": 80,
+            "inside": 0.8600000143051147,
+            "path": "crates"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "crates/frontend-options"
+      ],
+      "path": "crates",
+      "rows": [
+        [
+          {
+            "about": [
+              "login",
+              "request",
+              "dependency"
+            ],
+            "altitude": 29,
+            "files": 2,
+            "inside": 0.0,
+            "path": "crates/opaque-handler"
+          },
+          {
+            "about": [
+              "sql",
+              "fixture",
+              "transaction"
+            ],
+            "altitude": 22,
+            "files": 11,
+            "inside": 0.23000000417232513,
+            "path": "crates/sql-backend-handler"
+          },
+          {
+            "about": [],
+            "altitude": 31,
+            "files": 2,
+            "inside": 0.0,
+            "path": "crates/test-utils"
+          }
+        ],
+        [
+          {
+            "about": [
+              "graphql",
+              "api",
+              "subscription"
+            ],
+            "altitude": 21,
+            "files": 12,
+            "inside": 0.33000001311302185,
+            "path": "crates/graphql-server"
+          }
+        ],
+        [
+          {
+            "about": [
+              "ldap",
+              "mock",
+              "atype"
+            ],
+            "altitude": 21,
+            "files": 14,
+            "inside": 0.49000000953674316,
+            "path": "crates/ldap"
+          },
+          {
+            "about": [
+              "test",
+              "crate",
+              "workspace"
+            ],
+            "altitude": 22,
+            "files": 3,
+            "inside": 0.0,
+            "path": "crates/validation"
+          }
+        ],
+        [
+          {
+            "about": [
+              "user",
+              "lister",
+              "unsafe"
+            ],
+            "altitude": 30,
+            "files": 2,
+            "inside": 0.0,
+            "path": "crates/access-control"
+          },
+          {
+            "about": [
+              "orm",
+              "sea",
+              "storage"
+            ],
+            "altitude": 22,
+            "files": 18,
+            "inside": 0.10000000149011612,
+            "path": "crates/domain-model"
+          }
+        ],
+        [
+          {
+            "about": [
+              "credential",
+              "server",
+              "permission"
+            ],
+            "altitude": 24,
+            "files": 4,
+            "inside": 0.0,
+            "path": "crates/auth"
+          },
+          {
+            "about": [
+              "base64",
+              "member"
+            ],
+            "altitude": 26,
+            "files": 3,
+            "inside": 0.0,
+            "path": "crates/domain-handlers"
+          }
+        ],
+        [
+          {
+            "about": [
+              "jpeg",
+              "cardinality",
+              "image"
+            ],
+            "altitude": 16,
+            "files": 7,
+            "inside": 0.07000000029802322,
+            "path": "crates/domain"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 375,
+  "name": "lldap",
+  "schema": "lexis.audit/1"
+}

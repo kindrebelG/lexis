@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+wallabag	reversed	0	found	src/Form | src/Form/Type/EntryFilterType.php :: src/Form/Type/EntryFilterType.php
+wallabag	reversed	1	found	src/Repository | src/Repository/EntryRepository.php :: src/Repository/EntryRepository.php
+wallabag	reversed	2	found	src/Form | src/Form/Type/SearchEntryType.php :: src/Form/Type/SearchEntryType.php
+wallabag	reversed	3	found	src/Repository | src/Repository/EntryRepository.php :: src/Repository/EntryRepository.php
+wallabag	reversed	4	found	src/Form | src/Form/Type/NewEntryType.php :: src/Form/Type/NewEntryType.php
+wallabag	reversed	5	found	src/Repository | src/Repository/TagRepository.php :: src/Repository/TagRepository.php
+wallabag	tangle	0	no-site	
+wallabag	tangle	1	no-site	
+wallabag	tangle	2	no-site	
+wallabag	tangle	3	no-site	
+wallabag	tangle	4	no-site	
+wallabag	tangle	5	no-site	
+wallabag	leak	0	missed	src/SiteConfig/SiteConfig.php :: src/SiteConfig/SiteConfig.php
+wallabag	leak	1	missed	src/Event/Listener/RegistrationListener.php :: src/Event/Listener/RegistrationListener.php
+wallabag	leak	2	found	src/Entity/User.php :: src/Entity/User.php
+wallabag	leak	3	missed	src/Controller/Api/TagRestController.php :: src/Controller/Api/TagRestController.php
+wallabag	leak	4	missed	src/Entity/Api/AccessToken.php :: src/Entity/Api/AccessToken.php
+wallabag	leak	5	missed	src/SiteConfig/SiteConfigBuilder.php :: src/SiteConfig/SiteConfigBuilder.php
+wallabag	copied-type	0	found	RenameTagType :: src/Controller/RenameTagType.php
+wallabag	copied-type	1	found	FeedsImport :: src/Controller/Import/FeedsImport.php
+wallabag	copied-type	2	found	AnnotationRestController :: src/Operator/PHP/AnnotationRestController.php
+wallabag	copied-type	3	found	SearchUserType :: src/Doctrine/SearchUserType.php
+wallabag	copied-type	4	found	RuleBasedIgnoreOriginProcessor :: src/Command/Import/RuleBasedIgnoreOriginProcessor.php
+wallabag	copied-type	5	found	FirefoxController :: src/Form/DataTransformer/FirefoxController.php
+wallabag	copied-directory	0	found	src/HttpClient_v2 :: src/HttpClient_v2/Authenticator.php, src/HttpClient_v2/HostnameDenyList.php, src/HttpClient_v2/HostnameDenyListHttpClient.php, src/HttpClient_v2/PrivateNetworkClientAdapter.php, src/HttpClient_v2/PrivateNetworkResponse.php, src/HttpClient_v2/WallabagClient.php
+wallabag	copied-directory	1	found	src/Import_v2 :: src/Import_v2/AbstractFileImport.php, src/Import_v2/AbstractImport.php, src/Import_v2/BrowserImport.php, src/Import_v2/ChromeImport.php, src/Import_v2/DeliciousImport.php, src/Import_v2/ElcuratorImport.php, src/Import_v2/FeedsImport.php, src/Import_v2/FirefoxImport.php, src/Import_v2/HtmlImport.php, src/Import_v2/ImportChain.php, src/Import_v2/ImportCompilerPass.php, src/Import_v2
+wallabag	copied-directory	2	found	src/Form/Type_v2 :: src/Form/Type_v2/ChangePasswordType.php, src/Form/Type_v2/CompromisedPasswordExtension.php, src/Form/Type_v2/ConfigType.php, src/Form/Type_v2/EditAnnotationType.php, src/Form/Type_v2/EditEntryType.php, src/Form/Type_v2/EntryFilterType.php, src/Form/Type_v2/FeedType.php, src/Form/Type_v2/FeedUrlType.php, src/Form/Type_v2/IgnoreOriginInstanceRuleType.php, src/Form/Type_v2/IgnoreO
+wallabag	copied-directory	3	found	src/Controller/Api_v2 :: src/Controller/Api_v2/AnnotationRestController.php, src/Controller/Api_v2/ConfigRestController.php, src/Controller/Api_v2/DeveloperController.php, src/Controller/Api_v2/EntryRestController.php, src/Controller/Api_v2/SearchRestController.php, src/Controller/Api_v2/TagRestController.php, src/Controller/Api_v2/TaggingRuleRestController.php, src/Controller/Api_v2/UserRestContr
+wallabag	copied-directory	4	found	src/Security/Voter_v2 :: src/Security/Voter_v2/AdminVoter.php, src/Security/Voter_v2/AnnotationVoter.php, src/Security/Voter_v2/EntryVoter.php, src/Security/Voter_v2/FeedItemVoter.php, src/Security/Voter_v2/FeedSubscriptionVoter.php, src/Security/Voter_v2/IgnoreOriginInstanceRuleVoter.php, src/Security/Voter_v2/IgnoreOriginUserRuleVoter.php, src/Security/Voter_v2/MainVoter.php, src/Security/Voter_
+wallabag	copied-directory	5	found	src/Controller/Api_v2 :: src/Controller/Api_v2/AnnotationRestController.php, src/Controller/Api_v2/ConfigRestController.php, src/Controller/Api_v2/DeveloperController.php, src/Controller/Api_v2/EntryRestController.php, src/Controller/Api_v2/SearchRestController.php, src/Controller/Api_v2/TagRestController.php, src/Controller/Api_v2/TaggingRuleRestController.php, src/Controller/Api_v2/UserRestContr
+wallabag	harmless	0	same	

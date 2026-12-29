@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+atuin	reversed	0	missed	crates/atuin-common/src/os | crates/atuin-common/src/os/unix/process.rs :: crates/atuin-common/src/os/unix/process.rs
+atuin	reversed	1	missed	crates/atuin-common/src/os | crates/atuin-common/src/os/process.rs :: crates/atuin-common/src/os/process.rs
+atuin	reversed	2	found	crates/atuin-common/src/fs | crates/atuin-common/src/fs/private.rs :: crates/atuin-common/src/fs/private.rs
+atuin	reversed	3	found	crates/atuin-common | crates/atuin-common/src/encryption/paseto_v4.rs :: crates/atuin-common/src/encryption/paseto_v4.rs
+atuin	reversed	4	found	crates/atuin-domain | crates/atuin-domain/src/caps/client.rs :: crates/atuin-domain/src/caps/client.rs
+atuin	reversed	5	found	crates/atuin-common/src/path | crates/atuin-common/src/path/mod.rs :: crates/atuin-common/src/path/mod.rs
+atuin	tangle	0	found	crates/atuin-octavo | crates/atuin-client :: crates/atuin-client/src/ai_session/model.rs, crates/atuin-client/src/lua_config/sharing.rs, crates/atuin-client/src/lua_config/upload.rs, crates/atuin-client/src/settings.rs, crates/atuin-client/src/settings/db_location.rs
+atuin	tangle	1	found	crates/atuin-daemon | crates/atuin-domain :: crates/atuin-domain/src/caps/all.rs, crates/atuin-domain/src/caps/client.rs, crates/atuin-domain/src/record/cmd_origin.rs, crates/atuin-domain/src/record/mod.rs, crates/atuin-domain/src/record/tag.rs
+atuin	tangle	2	found	crates/atuin-common/src/harnesstools | crates/atuin-common/src/io :: crates/atuin-common/src/io/follow_lines.rs, crates/atuin-common/src/io/line_reader.rs, crates/atuin-common/src/io/pooled_read_lines.rs
+atuin	tangle	3	found	crates/atuin-common/src/harnesstools | crates/atuin-common/src/io :: crates/atuin-common/src/io/follow_lines.rs, crates/atuin-common/src/io/line_reader.rs, crates/atuin-common/src/io/pooled_read_lines.rs
+atuin	tangle	4	found	crates/atuin-octavo | crates/atuin-client :: crates/atuin-client/src/ai_session/model.rs, crates/atuin-client/src/lua_config/sharing.rs, crates/atuin-client/src/lua_config/upload.rs, crates/atuin-client/src/settings.rs, crates/atuin-client/src/settings/db_location.rs
+atuin	tangle	5	found	crates/atuin-daemon | crates/atuin-domain :: crates/atuin-domain/src/caps/all.rs, crates/atuin-domain/src/caps/client.rs, crates/atuin-domain/src/record/cmd_origin.rs, crates/atuin-domain/src/record/mod.rs, crates/atuin-domain/src/record/tag.rs
+atuin	leak	0	missed	crates/atuin-common/src/os/unix/disk.rs :: crates/atuin-common/src/os/unix/disk.rs
+atuin	leak	1	missed	crates/atuin-common/src/rmp/frame.rs :: crates/atuin-common/src/rmp/frame.rs
+atuin	leak	2	found	crates/atuin-wrapped-gfx/src/pixels.rs :: crates/atuin-wrapped-gfx/src/pixels.rs
+atuin	leak	3	found	crates/atuin-common/src/path/absolute.rs :: crates/atuin-common/src/path/absolute.rs
+atuin	leak	4	found	crates/atuin/assets/wrapped/logotype/cells.py :: crates/atuin/assets/wrapped/logotype/cells.py
+atuin	leak	5	found	crates/atuin-desktop-capture/harness/tools/records.py :: crates/atuin-desktop-capture/harness/tools/records.py
+atuin	copied-type	0	missed	FpsError :: crates/atuin/src/logs/otel/mod.rs
+atuin	copied-type	1	missed	KeptEnds :: crates/atuin/src/command/client/numbering.rs
+atuin	copied-type	2	missed	KeptEnds :: crates/atuin-common/src/path/numbering.rs
+atuin	copied-type	3	missed	FrecencyMultipliers :: crates/atuin-server/src/handlers/v0/index.rs
+atuin	copied-type	4	missed	TomlPath :: crates/atuin/src/command/client/output/path.rs
+atuin	copied-type	5	missed	EagerFuture :: crates/atuin-common/src/os/linux/eager_future_cell.rs
+atuin	copied-directory	0	found	crates/atuin-common/src/harnesstools/session_v2 :: crates/atuin-common/src/harnesstools/session_v2/any.rs, crates/atuin-common/src/harnesstools/session_v2/checkpoint.rs, crates/atuin-common/src/harnesstools/session_v2/error.rs, crates/atuin-common/src/harnesstools/session_v2/mod.rs, crates/atuin-common/src/harnesstools/session_v2/model.rs, crates/atuin-common/src/harnesstools/session_v2/patch.rs, 
+atuin	copied-directory	1	found	crates/atuin-common/src/os/unix_v2 :: crates/atuin-common/src/os/unix_v2/disk.rs, crates/atuin-common/src/os/unix_v2/display.rs, crates/atuin-common/src/os/unix_v2/io.rs, crates/atuin-common/src/os/unix_v2/process.rs, crates/atuin-common/src/os/unix_v2/secure_temp_dir.rs, crates/atuin-common/src/os/unix_v2/socket.rs, crates/atuin-common/src/os/unix_v2/tty.rs
+atuin	copied-directory	2	found	crates/atuin/src/command/client/wrapped/player_v2 :: crates/atuin/src/command/client/wrapped/player_v2/compose.rs, crates/atuin/src/command/client/wrapped/player_v2/draw.rs, crates/atuin/src/command/client/wrapped/player_v2/effects.rs, crates/atuin/src/command/client/wrapped/player_v2/final_card.rs, crates/atuin/src/command/client/wrapped/player_v2/game.rs, crates/atuin/src/command/client/wrapped/
+atuin	copied-directory	3	found	crates/atuin-daemon/src_v2 :: crates/atuin-daemon/src_v2/client.rs, crates/atuin-daemon/src_v2/daemon.rs, crates/atuin-daemon/src_v2/disk_budget.rs, crates/atuin-daemon/src_v2/events.rs, crates/atuin-daemon/src_v2/flusher.rs, crates/atuin-daemon/src_v2/history_journal.rs, crates/atuin-daemon/src_v2/lib.rs, crates/atuin-daemon/src_v2/server.rs
+atuin	copied-directory	4	found	crates/atuin-common/src/harnesstools/hermes_v2 :: crates/atuin-common/src/harnesstools/hermes_v2/cli.rs, crates/atuin-common/src/harnesstools/hermes_v2/home.rs, crates/atuin-common/src/harnesstools/hermes_v2/hooks.rs, crates/atuin-common/src/harnesstools/hermes_v2/mcp.rs, crates/atuin-common/src/harnesstools/hermes_v2/mod.rs, crates/atuin-common/src/harnesstools/hermes_v2/rehydrate.rs, crates/atui
+atuin	copied-directory	5	found	crates/atuin/src/command/client/wrapped/scenes_v2 :: crates/atuin/src/command/client/wrapped/scenes_v2/age.rs, crates/atuin/src/command/client/wrapped/scenes_v2/archetype.rs, crates/atuin/src/command/client/wrapped/scenes_v2/failures.rs, crates/atuin/src/command/client/wrapped/scenes_v2/first_command.rs, crates/atuin/src/command/client/wrapped/scenes_v2/highlights.rs, crates/atuin/src/command/clie
+atuin	harmless	0	CHANGED	written-twice crates/atuin/, crates/atuin-wrapped-gfx/

@@ -1,0 +1,320 @@
+[
+ {
+  "id": 0,
+  "kind": "many-concerns",
+  "subject": "routers/web/web.go",
+  "says": "1814 lines, used by at least 0 files: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 123,
+    "path": "routers/web/web.go",
+    "text": "business: `graceful`, `Service`, `Base`, `StatusUnauthorized`, `Doer` and 468 more"
+   },
+   {
+    "line": 268,
+    "path": "routers/web/web.go",
+    "text": "storage: `Storage`, `avatarStorageHandler`, `storage`, `Migrate`, `MigratePost` and 3 more"
+   },
+   {
+    "line": 69,
+    "path": "routers/web/web.go",
+    "text": "security: `AllowCredentials`, `LoginIsProhibited`, `NeedChangePassword`, `RedirectForLogin`, `RedirectLinkUserLogin` and 32 more"
+   },
+   {
+    "line": 70,
+    "path": "routers/web/web.go",
+    "text": "the network: `AllowedHeaders`, `Headers`, `Header`, `WriteHeader`, `EnableReverseProxyAuth` and 98 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 2,
+  "kind": "many-concerns",
+  "subject": "services/migrations/gitea_uploader.go",
+  "says": "1048 lines, used by at least 2 files: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 46,
+    "path": "services/migrations/gitea_uploader.go",
+    "text": "business: `User`, `doer`, `repoOwner`, `repoName`, `Repository` and 137 more"
+   },
+   {
+    "line": 96,
+    "path": "services/migrations/gitea_uploader.go",
+    "text": "storage: `MigrateOptions`, `MigrateToRepoID`, `MigrateRepositoryGitData`, `getMigrationHTTPClient`, `storage` and 1 more"
+   },
+   {
+    "line": 313,
+    "path": "services/migrations/gitea_uploader.go",
+    "text": "security: `Sha1`, `sha256`, `HashSHA256`, `sha`, `SHA` and 4 more"
+   },
+   {
+    "line": 131,
+    "path": "services/migrations/gitea_uploader.go",
+    "text": "the network: `LFSEndpoint`, `CloneAddr`, `UseOwnerSSHKey`, `getMigrationHTTPClient`, `lb` and 6 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 3,
+  "kind": "many-concerns",
+  "subject": "routers/web/repo/compare.go",
+  "says": "802 lines, used by at least 3 files: speaks of the business and of storage, the network, files and processes",
+  "exhibits": [
+   {
+    "line": 47,
+    "path": "routers/web/repo/compare.go",
+    "text": "business: `tplBlobExcerpt`, `tplDiffBox`, `headOwner`, `owner`, `base` and 125 more"
+   },
+   {
+    "line": 81,
+    "path": "routers/web/repo/compare.go",
+    "text": "storage: `setCsvCompareContext`, `CsvDiffResult`, `csv`, `csvReaderFromCommit`, `CSV` and 3 more"
+   },
+   {
+    "line": 152,
+    "path": "routers/web/repo/compare.go",
+    "text": "the network: `headRefDownloadSuffix`, `compareReq`, `hasDownloadSuffix`, `ServerErrorAuto`, `downloadCompareDiffOrPatch` and 4 more"
+   },
+   {
+    "line": 94,
+    "path": "routers/web/repo/compare.go",
+    "text": "files and processes: `io`, `IsFork`, `GetForkedRepo`, `ownForkRepo`, `EntryInfoFolder` and 1 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 4,
+  "kind": "leak",
+  "subject": "services/actions/artifacts.go",
+  "says": "deals with storage itself; 2 of the 27 other business files in services/actions/ do",
+  "exhibits": [
+   {
+    "line": 21,
+    "path": "services/actions/artifacts.go",
+    "text": "business: `ActionArtifact`, `art`, `ActionsArtifacts`, `Base`, `Actions` and 1 more"
+   },
+   {
+    "line": 27,
+    "path": "services/actions/artifacts.go",
+    "text": "storage: `StoragePath`, `storage`, `ArtifactStorage`, `DownloadArtifactV4ReadStorage`, `Filename`"
+   }
+  ],
+  "action": "Move what deals with storage out of services/actions/, and hand this file the result."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "modules/",
+  "says": "is used by routers/ (712 links), but reaches back into it in 4 places",
+  "exhibits": [
+   {
+    "line": 174,
+    "path": "modules/actions/log.go",
+    "text": "uses `Delete` of routers/web/repo/actions/view_run_ops.go"
+   },
+   {
+    "line": 31,
+    "path": "modules/packages/limited_reader.go",
+    "text": "uses `Packages` of routers/web/user/setting/packages.go"
+   },
+   {
+    "line": 119,
+    "path": "modules/process/manager_stacktraces.go",
+    "text": "uses `Profile` of routers/web/user/setting/profile.go"
+   },
+   {
+    "line": 65,
+    "path": "modules/templates/util_misc.go",
+    "text": "uses `GetBranch` of routers/api/v1/repo/branch.go"
+   }
+  ],
+  "action": "Hand these to modules/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "web_src/js/modules/",
+  "says": "is used by web_src/js/features/ (149 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "web_src/js/modules/fetch-action.ts",
+    "text": "uses `confirmModal`, `createConfirmModal` of web_src/js/features/comp/ConfirmModal.ts"
+   }
+  ],
+  "action": "Move web_src/js/features/comp/ConfirmModal.ts out of web_src/js/features/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "models/",
+  "says": "is used by services/ (260 links), but reaches back into it in 4 places",
+  "exhibits": [
+   {
+    "line": 329,
+    "path": "models/actions/run.go",
+    "text": "uses `workflowFile` of services/actions/oidc.go"
+   },
+   {
+    "line": 24,
+    "path": "models/audit/entity.go",
+    "text": "uses `ScopeSystem` of services/audit/refs.go"
+   },
+   {
+    "line": 11,
+    "path": "models/audit/scopes.go",
+    "text": "uses `ScopeSystem` of services/audit/refs.go"
+   },
+   {
+    "line": 273,
+    "path": "models/user/user.go",
+    "text": "uses `OAuth2` of services/auth/oauth2.go"
+   }
+  ],
+  "action": "Hand these to models/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 10,
+  "kind": "against-the-grain",
+  "subject": "services/",
+  "says": "is used by routers/ (278 links), but reaches back into it in 10 places",
+  "exhibits": [
+   {
+    "line": 148,
+    "path": "services/context/org.go",
+    "text": "uses `Packages` of routers/web/user/setting/packages.go"
+   },
+   {
+    "line": 21,
+    "path": "services/forms/admin.go",
+    "text": "uses `MustChangePassword` of routers/web/auth/password.go"
+   },
+   {
+    "line": 38,
+    "path": "services/forms/repo_form.go",
+    "text": "uses `GitHooks` of routers/web/repo/setting/git_hooks.go"
+   },
+   {
+    "line": 18,
+    "path": "services/forms/repo_form_editor.go",
+    "text": "uses `LastCommit` of routers/web/repo/view.go"
+   },
+   {
+    "line": 355,
+    "path": "services/issue/pull.go",
+    "text": "uses `IsWatching` of routers/api/v1/user/watch.go"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "5 more"
+   }
+  ],
+  "action": "Hand these to services/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 11,
+  "kind": "against-the-grain",
+  "subject": "modules/",
+  "says": "is used by models/ (392 links), but reaches back into it in 23 places",
+  "exhibits": [
+   {
+    "line": 50,
+    "path": "modules/actions/commit_status_info.go",
+    "text": "uses `GetEngine` of models/db/context.go"
+   },
+   {
+    "line": 44,
+    "path": "modules/actions/log.go",
+    "text": "uses `Open`, `OpenFile`, `Remove` of models/dbfs/dbfs.go"
+   },
+   {
+    "line": 29,
+    "path": "modules/indexer/code/internal/indexer.go",
+    "text": "uses `Paginator` of models/db/list.go"
+   },
+   {
+    "line": 13,
+    "path": "modules/indexer/internal/paginator.go",
+    "text": "uses `ListOptions` of models/db/list.go"
+   },
+   {
+    "line": 43,
+    "path": "modules/indexer/issues/dboptions.go",
+    "text": "uses `NoConditionID` of models/db/search.go"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "18 more"
+   }
+  ],
+  "action": "Hand these to modules/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 14,
+  "kind": "entangled",
+  "subject": "models/organization/ and models/perm/",
+  "says": "use each other: 4 links from models/organization/ to models/perm/, 4 back",
+  "exhibits": [
+   {
+    "line": 466,
+    "path": "models/perm/access/repo_permission.go",
+    "text": "uses `HasOrgOrUserVisible` of models/organization/org.go"
+   },
+   {
+    "line": 39,
+    "path": "models/perm/access/repo_permission.go",
+    "text": "uses `Team` of models/organization/team.go"
+   },
+   {
+    "line": 498,
+    "path": "models/perm/access/repo_permission.go",
+    "text": "uses `GetUserOrgTeams`, `GetUserRepoTeams` of models/organization/team_list.go"
+   }
+  ],
+  "action": "Consider models/perm/access_mode.go for models/organization/: nothing in models/organization/ would use models/perm/ any more. Tried on the links only."
+ },
+ {
+  "id": 15,
+  "kind": "two-in-one",
+  "subject": "services/convert/convert.go",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 425,
+    "path": "services/convert/convert.go",
+    "text": "only routers/api/v1/repo/ uses `ToAnnotatedTag`, `ToBranch`, `ToBranchProtection`, `ToChangedFile` and 4 more"
+   },
+   {
+    "line": 38,
+    "path": "services/convert/convert.go",
+    "text": "only routers/api/v1/user/ uses `ToEmail`, `ToGPGKey`, `ToOAuth2Application`, `ToPublicKey`"
+   }
+  ],
+  "action": "Give each place its part. 5 other names are used in several places and can stay."
+ },
+ {
+  "id": 17,
+  "kind": "written-twice",
+  "subject": "OAuth2Application",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 39,
+    "path": "models/auth/oauth2.go",
+    "text": "`ClientID`, `ClientSecret`, `ConfidentialClient`, `CreatedUnix`, `EnableDeviceFlow`, `ID` and 7 more"
+   },
+   {
+    "line": 57,
+    "path": "modules/structs/user_app.go",
+    "text": "has also `Created`, `Time`, `time`, lacks `CreatedUnix`, `TimeStamp`, `UID`, `UpdatedUnix` and 1 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ }
+]

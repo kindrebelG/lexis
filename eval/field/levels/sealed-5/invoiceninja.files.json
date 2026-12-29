@@ -1,0 +1,82 @@
+[
+ {
+  "id": 0,
+  "path": "app/Services/EDocument/Standards/Verifactu/Models/Desglose.php"
+ },
+ {
+  "id": 1,
+  "path": "app/Jobs/EDocument/EInvoicePullDocs.php"
+ },
+ {
+  "id": 2,
+  "path": "app/Services/PurchaseOrder/PurchaseOrderInventory.php"
+ },
+ {
+  "id": 3,
+  "path": "resources/views/portal/ninja2020/gateways/rotessa/components/address.blade.php"
+ },
+ {
+  "id": 4,
+  "path": "lang/cs/emails/einvoice_welcome.php"
+ },
+ {
+  "id": 5,
+  "path": "app/Listeners/Activity/PaymentCreatedActivity.php"
+ },
+ {
+  "id": 6,
+  "path": "app/Models/QuoteInvitation.php"
+ },
+ {
+  "id": 7,
+  "path": "resources/views/portal/ninja2020/gateways/braintree/ach/authorize_livewire.blade.php"
+ },
+ {
+  "id": 8,
+  "path": "app/Services/EDocument/Standards/France/ReportingCalendar.php"
+ },
+ {
+  "id": 9,
+  "path": "app/Console/Commands/RetryFranceReportingSubmission.php"
+ },
+ {
+  "id": 10,
+  "path": "app/Jobs/Invoice/BulkInvoiceJob.php"
+ },
+ {
+  "id": 11,
+  "path": "app/Http/Requests/Square/OAuthConnectRequest.php"
+ },
+ {
+  "id": 12,
+  "path": "app/Http/ValidationRules/Payment/ValidRefundableRequest.php"
+ },
+ {
+  "id": 13,
+  "path": "lang/lo_LA/validation.php"
+ },
+ {
+  "id": 14,
+  "path": "app/Events/Payment/PaymentWasEmailedAndFailed.php"
+ },
+ {
+  "id": 15,
+  "path": "app/Services/EDocument/Jobs/SendEDocument.php"
+ },
+ {
+  "id": 16,
+  "path": "app/Transformers/CompanyTokenTransformer.php"
+ },
+ {
+  "id": 17,
+  "path": "app/Services/Quickbooks/Transformers/ProductTransformer.php"
+ },
+ {
+  "id": 18,
+  "path": "app/Http/Requests/Webhook/StoreWebhookRequest.php"
+ },
+ {
+  "id": 19,
+  "path": "lang/bg/validation.php"
+ }
+]

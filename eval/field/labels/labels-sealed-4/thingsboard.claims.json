@@ -1,0 +1,295 @@
+[
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/secure/ and common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/",
+  "says": "use each other: 10 links from common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/ to common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/secure/, at least 7 back",
+  "exhibits": [
+   {
+    "line": 25,
+    "path": "common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/secure/LwM2mCredentialsSecurityInfoValidator.java",
+    "text": "uses `LwM2MAuthException` of common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/client/LwM2MAuthException.java, as does 1 other file of common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/secure/"
+   },
+   {
+    "line": 24,
+    "path": "common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/secure/LwM2mCredentialsSecurityInfoValidator.java",
+    "text": "uses `LwM2mTransportContext` of common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/LwM2mTransportContext.java"
+   },
+   {
+    "line": 19,
+    "path": "common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/secure/TbLwM2MAuthorizer.java",
+    "text": "uses `LwM2mClientContext` of common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/client/LwM2mClientContext.java"
+   }
+  ],
+  "action": "common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/secure/ takes only `LwM2MAuthException`, `LwM2mClientContext`, `LwM2mTransportContext`, `LwM2mTypeServer`, `TbLwM2MDtlsSessionStore`, `TbMainSecurityStore` from common/transport/lwm2m/src/main/java/org/thingsboard/server/transport/lwm2m/server/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 8,
+  "kind": "entangled",
+  "subject": "ui-ngx/src/app/shared/models/ and ui-ngx/src/app/shared/pipe/",
+  "says": "use each other: 5 links from ui-ngx/src/app/shared/pipe/ to ui-ngx/src/app/shared/models/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 31,
+    "path": "ui-ngx/src/app/shared/models/widget-settings.models.ts",
+    "text": "uses `ImagePipe` of ui-ngx/src/app/shared/pipe/image.pipe.ts, as does 1 other file of ui-ngx/src/app/shared/models/"
+   },
+   {
+    "line": 4,
+    "path": "ui-ngx/src/app/shared/models/dynamic-form.models.ts",
+    "text": "uses `CustomTranslatePipe` of ui-ngx/src/app/shared/pipe/custom-translate.pipe.ts"
+   },
+   {
+    "line": 26,
+    "path": "ui-ngx/src/app/shared/models/widget-settings.models.ts",
+    "text": "uses `DateAgoPipe`, `nextAgoChangeDelay` of ui-ngx/src/app/shared/pipe/date-ago.pipe.ts"
+   }
+  ],
+  "action": "Consider ui-ngx/src/app/shared/pipe/custom-translate.pipe.ts, ui-ngx/src/app/shared/pipe/image.pipe.ts for ui-ngx/src/app/shared/models/: 1 link from ui-ngx/src/app/shared/models/ to ui-ngx/src/app/shared/pipe/ would be left. Tried on the links only."
+ },
+ {
+  "id": 15,
+  "kind": "against-the-grain",
+  "subject": "ui-ngx/src/app/modules/home/components/",
+  "says": "is used by ui-ngx/src/app/modules/home/pages/ (258 links), but reaches back into it in at least 16 places",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "ui-ngx/src/app/modules/home/components/agent/component/agent-app-step-inputs.component.ts",
+    "text": "uses `StepBinding`, `VolumeChoice` of ui-ngx/src/app/modules/home/pages/agent/util/agent-app-step-inputs.ts"
+   },
+   {
+    "line": 19,
+    "path": "ui-ngx/src/app/modules/home/components/agent/component/agent-compose-diff.component.ts",
+    "text": "uses `confineWheelToAceEditor` of ui-ngx/src/app/modules/home/pages/agent/util/ace-wheel-confine.ts"
+   },
+   {
+    "line": 19,
+    "path": "ui-ngx/src/app/modules/home/components/agent/component/agent-compose-editor.component.ts",
+    "text": "uses `confineWheelToAceEditor` of ui-ngx/src/app/modules/home/pages/agent/util/ace-wheel-confine.ts"
+   },
+   {
+    "line": 30,
+    "path": "ui-ngx/src/app/modules/home/components/agent/dialog/agent-auto-provision-dialog.component.ts",
+    "text": "uses `AgentProfileCreateDialogService` of ui-ngx/src/app/modules/home/pages/agent/agent-profile-create-dialog.service.ts"
+   },
+   {
+    "line": 32,
+    "path": "ui-ngx/src/app/modules/home/components/agent/dialog/agent-auto-provision-dialog.component.ts",
+    "text": "uses `AgentProfileAssignProfileDialogComponent`, `AgentProfileAssignProfileDialogData` of ui-ngx/src/app/modules/home/pages/agent/dialog/agent-profile-assign-profile-dialog.component.ts"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "11 more"
+   }
+  ],
+  "action": "Hand these to ui-ngx/src/app/modules/home/components/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 16,
+  "kind": "against-the-grain",
+  "subject": "common/data/",
+  "says": "is used by common/util/ (13 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "common/data/src/main/java/org/thingsboard/server/common/data/util/TypeCastUtil.java",
+    "text": "uses `NumberUtils` of common/util/src/main/java/org/thingsboard/common/util/NumberUtils.java"
+   }
+  ],
+  "action": "Move common/util/src/main/java/org/thingsboard/common/util/NumberUtils.java out of common/util/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 24,
+  "kind": "against-the-grain",
+  "subject": "application/src/main/java/org/thingsboard/server/service/ws/",
+  "says": "is used by application/src/main/java/org/thingsboard/server/service/subscription/ (29 links), but reaches back into it in at least 4 places",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "application/src/main/java/org/thingsboard/server/service/ws/notification/sub/AbstractNotificationSubscription.java",
+    "text": "uses `TbSubscription` of application/src/main/java/org/thingsboard/server/service/subscription/TbSubscription.java"
+   },
+   {
+    "line": 10,
+    "path": "application/src/main/java/org/thingsboard/server/service/ws/notification/sub/AbstractNotificationSubscription.java",
+    "text": "uses `TbSubscriptionType` of application/src/main/java/org/thingsboard/server/service/subscription/TbSubscriptionType.java"
+   },
+   {
+    "line": 9,
+    "path": "application/src/main/java/org/thingsboard/server/service/ws/notification/sub/NotificationsCountSubscription.java",
+    "text": "uses `TbSubscription` of application/src/main/java/org/thingsboard/server/service/subscription/TbSubscription.java"
+   },
+   {
+    "line": 10,
+    "path": "application/src/main/java/org/thingsboard/server/service/ws/notification/sub/NotificationsCountSubscription.java",
+    "text": "uses `TbSubscriptionType` of application/src/main/java/org/thingsboard/server/service/subscription/TbSubscriptionType.java"
+   }
+  ],
+  "action": "Hand these to application/src/main/java/org/thingsboard/server/service/ws/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 25,
+  "kind": "against-the-grain",
+  "subject": "monitoring/src/main/java/org/thingsboard/monitoring/client/",
+  "says": "is used by monitoring/src/main/java/org/thingsboard/monitoring/service/ (7 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "monitoring/src/main/java/org/thingsboard/monitoring/client/WsClientFactory.java",
+    "text": "uses `MonitoringReporter` of monitoring/src/main/java/org/thingsboard/monitoring/service/MonitoringReporter.java"
+   }
+  ],
+  "action": "Hand these to monitoring/src/main/java/org/thingsboard/monitoring/client/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 28,
+  "kind": "against-the-grain",
+  "subject": "ui-ngx/src/app/modules/home/dialogs/",
+  "says": "is used by ui-ngx/src/app/modules/home/components/ (15 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "ui-ngx/src/app/modules/home/dialogs/events-dialog.component.ts",
+    "text": "uses `EventTableComponent` of ui-ngx/src/app/modules/home/components/event/event-table.component.ts"
+   },
+   {
+    "line": 31,
+    "path": "ui-ngx/src/app/modules/home/dialogs/home-dialogs.service.ts",
+    "text": "uses `ManageOwnerAndGroupsDialogComponent`, `ManageOwnerAndGroupsDialogData` of ui-ngx/src/app/modules/home/components/group/manage-owner-and-groups-dialog.component.ts"
+   },
+   {
+    "line": 35,
+    "path": "ui-ngx/src/app/modules/home/dialogs/home-dialogs.service.ts",
+    "text": "uses `EntityGroupWizardDialogComponent`, `EntityGroupWizardDialogData`, `EntityGroupWizardDialogResult` of ui-ngx/src/app/modules/home/components/wizard/entity-group-wizard-dialog.component.ts"
+   }
+  ],
+  "action": "Hand these to ui-ngx/src/app/modules/home/dialogs/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 30,
+  "kind": "hub",
+  "subject": "ui-ngx/src/app/modules/home/pages/group/",
+  "says": "goes both ways with 7 directories beside it: 7 links in, 8 out",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "ui-ngx/src/app/modules/home/pages/group/entity-group.shared.ts",
+    "text": "`EntityGroupResolver` is taken by 7 of them"
+   },
+   {
+    "line": 24,
+    "path": "ui-ngx/src/app/modules/home/pages/group/entity-group.shared.ts",
+    "text": "`groupEntitiesLabelFunction` is taken by 6 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `EntityGroupResolver`, and have ui-ngx/src/app/modules/home/pages/group/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 36,
+  "kind": "leak",
+  "subject": "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/telemetry/TbMsgTimeseriesNode.java",
+  "says": "deals with storage itself; names that say so were found in 1 of the 14 other business files in rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/telemetry/",
+  "exhibits": [
+   {
+    "line": 45,
+    "path": "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/telemetry/TbMsgTimeseriesNode.java",
+    "text": "business: `Saves`, `save`, `subscriptions`, `message`, `originator` and 28 more"
+   },
+   {
+    "line": 45,
+    "path": "rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/telemetry/TbMsgTimeseriesNode.java",
+    "text": "storage: `TTL`, `ts_kv`, `ts_kv_latest`, `connections`, `tenantProfileDefaultStorageTtl` and 7 more"
+   }
+  ],
+  "action": "Move what deals with storage out of rule-engine/rule-engine-components/src/main/java/org/thingsboard/rule/engine/telemetry/, and hand this file the result."
+ },
+ {
+  "id": 39,
+  "kind": "written-twice",
+  "subject": "common/data/src/main/java/org/thingsboard/server/common/data/alarm/, common/data/src/main/java/org/thingsboard/server/common/data/device/, common/data/src/main/java/org/thingsboard/server/common/data/query/",
+  "says": "declare 7 of the same concepts, each for itself; 5 have begun to differ",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "common/data/src/main/java/org/thingsboard/server/common/data/query/ComplexFilterPredicate.java",
+    "text": "`ComplexFilterPredicate`: lacks `REQUIRED`, `RequiredMode`, `requiredMode`"
+   },
+   {
+    "line": 14,
+    "path": "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/CustomTimeSchedule.java",
+    "text": "`CustomTimeSchedule`: has also `DynamicValue`, `dynamicValue`"
+   },
+   {
+    "line": 10,
+    "path": "common/data/src/main/java/org/thingsboard/server/common/data/query/NumericFilterPredicate.java",
+    "text": "`NumericFilterPredicate`: has also `FilterPredicateValue`, lacks `AlarmConditionValue`, `NotNull`, `REQUIRED`, `RequiredMode` and 4 more"
+   },
+   {
+    "line": 14,
+    "path": "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/SpecificTimeSchedule.java",
+    "text": "`SpecificTimeSchedule`: has also `DynamicValue`, `dynamicValue`"
+   },
+   {
+    "line": 11,
+    "path": "common/data/src/main/java/org/thingsboard/server/common/data/query/StringFilterPredicate.java",
+    "text": "`StringFilterPredicate`: has also `FilterPredicateValue`, lacks `AlarmConditionValue`, `NotNull`, `REQUIRED`, `RequiredMode` and 4 more"
+   },
+   {
+    "line": 13,
+    "path": "common/data/src/main/java/org/thingsboard/server/common/data/device/profile/CustomTimeScheduleItem.java",
+    "text": "`CustomTimeScheduleItem`: the same names"
+   },
+   {
+    "line": 23,
+    "path": "common/data/src/main/java/org/thingsboard/server/common/data/query/StringFilterPredicate.java",
+    "text": "`StringOperation`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 40,
+  "kind": "written-twice",
+  "subject": "ApiStatsProxyCallback",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 955,
+    "path": "application/src/main/java/org/thingsboard/server/service/integration/DefaultPlatformIntegrationService.java",
+    "text": "`ApiStatsProxyCallback`, `ApiUsageRecordKey`, `CustomerId`, `IntegrationCallback`, `T`, `TRANSPORT_DP_COUNT` and 13 more"
+   },
+   {
+    "line": 1217,
+    "path": "common/transport/transport-api/src/main/java/org/thingsboard/server/common/transport/service/DefaultTransportService.java",
+    "text": "has also `TransportServiceCallback`, `apiUsageClient`, lacks `IntegrationCallback`, `apiUsageReportClient`"
+   },
+   {
+    "line": 454,
+    "path": "integration/executor/src/main/java/org/thingsboard/integration/service/api/DefaultIntegrationApiService.java",
+    "text": "the same names"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 44,
+  "kind": "written-twice",
+  "subject": "UserProfileResolver",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 20,
+    "path": "ui-ngx/src/app/modules/home/pages/profile/profile-routing.module.ts",
+    "text": "`AppState`, `Observable`, `Store`, `User`, `UserService`, `getCurrentAuthUser` and 5 more"
+   },
+   {
+    "line": 20,
+    "path": "ui-ngx/src/app/modules/home/pages/security/security-routing.module.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ }
+]

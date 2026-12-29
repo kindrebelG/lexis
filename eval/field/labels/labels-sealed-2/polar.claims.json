@@ -1,0 +1,550 @@
+[
+ {
+  "id": 4,
+  "kind": "leak",
+  "subject": "server/polar/outpost/service.py",
+  "says": "deals with storage itself; none of the 4 other business files in server/polar/outpost/ does",
+  "exhibits": [
+   {
+    "line": 41,
+    "path": "server/polar/outpost/service.py",
+    "text": "business: `BenefitGrantsIdentity`, `CustomerBenefitGrantsIdentity`, `CustomerConfirmRequest`, `CustomerMeterUsageIdentity`, `GrantedBenefit` and 58 more"
+   },
+   {
+    "line": 368,
+    "path": "server/polar/outpost/service.py",
+    "text": "storage: `get_database_now`, `connection`"
+   }
+  ],
+  "action": "Move what deals with storage out of server/polar/outpost/, and hand this file the result."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "server/polar/models/",
+  "says": "is used by server/polar/benefit/ (77 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 33,
+    "path": "server/polar/models/benefit_grant.py",
+    "text": "uses `BenefitGrantProperties` of server/polar/benefit/strategies/__init__.py"
+   }
+  ],
+  "action": "Hand these to server/polar/models/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "clients/apps/web/src/components/",
+  "says": "is used by clients/apps/web/src/app/ (224 links), but reaches back into it in at least 5 places",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "clients/apps/web/src/components/Checkout/CheckoutLayout.tsx",
+    "text": "uses `PolarThemeProvider` of clients/apps/web/src/app/providers.tsx"
+   },
+   {
+    "line": 1,
+    "path": "clients/apps/web/src/components/Customer/CreateCustomerModal.tsx",
+    "text": "uses `revalidate` of clients/apps/web/src/app/actions.ts"
+   },
+   {
+    "line": 1,
+    "path": "clients/apps/web/src/components/CustomerPortal/OrderPayment/useHandleOrderPaid.ts",
+    "text": "uses `revalidate` of clients/apps/web/src/app/actions.ts"
+   },
+   {
+    "line": 17,
+    "path": "clients/apps/web/src/components/Feedback/FeedbackForm.tsx",
+    "text": "uses `ValidationStatus` of clients/apps/web/src/app/(main)/feedback/question/validation.ts"
+   },
+   {
+    "line": 3,
+    "path": "clients/apps/web/src/components/Layout/Dashboard/CatalogHoverCard.tsx",
+    "text": "uses `kinds` of clients/apps/web/src/app/(main)/dashboard/[organization]/(header)/products/versions/changes.tsx"
+   }
+  ],
+  "action": "Move clients/apps/web/src/app/(main)/dashboard/[organization]/(header)/products/versions/changes.tsx, clients/apps/web/src/app/(main)/feedback/question/validation.ts, clients/apps/web/src/app/actions.ts and 1 more out of clients/apps/web/src/app/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 19,
+  "kind": "against-the-grain",
+  "subject": "server/polar/meter/",
+  "says": "is used by server/polar/reducer/ (11 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 75,
+    "path": "server/polar/meter/service.py",
+    "text": "uses `reducer` of server/polar/reducer/service.py"
+   }
+  ],
+  "action": "Hand these to server/polar/meter/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 20,
+  "kind": "against-the-grain",
+  "subject": "server/polar/benefit/",
+  "says": "is used by server/polar/declarative_config/ (10 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 21,
+    "path": "server/polar/benefit/service.py",
+    "text": "uses `DeclarativeConfigManaged`, `assert_catalog_editable` of server/polar/declarative_config/guard.py"
+   }
+  ],
+  "action": "Move server/polar/declarative_config/guard.py out of server/polar/declarative_config/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 27,
+  "kind": "against-the-grain",
+  "subject": "server/polar/custom_field/",
+  "says": "is used by server/polar/declarative_config/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 38,
+    "path": "server/polar/custom_field/service.py",
+    "text": "uses `assert_catalog_editable` of server/polar/declarative_config/guard.py"
+   }
+  ],
+  "action": "Move server/polar/declarative_config/guard.py out of server/polar/declarative_config/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 29,
+  "kind": "against-the-grain",
+  "subject": "server/polar/worker/",
+  "says": "is used by server/polar/webhook/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 37,
+    "path": "server/polar/worker/_health.py",
+    "text": "uses `WebhookEventRepository` of server/polar/webhook/repository.py"
+   }
+  ],
+  "action": "Move server/polar/webhook/repository.py out of server/polar/webhook/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 35,
+  "kind": "against-the-grain",
+  "subject": "server/polar/subscription/",
+  "says": "is used by server/polar/customer_portal/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 69,
+    "path": "server/polar/subscription/repository.py",
+    "text": "uses `customer_seat` of server/polar/customer_portal/service/customer_seat.py"
+   }
+  ],
+  "action": "Hand these to server/polar/subscription/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 47,
+  "kind": "written-twice",
+  "subject": "sdk/, server/",
+  "says": "declare 38 of the same concepts, each for itself; 38 have begun to differ",
+  "exhibits": [
+   {
+    "line": 605,
+    "path": "server/polar/event/system.py",
+    "text": "`BalanceCreditOrderMetadata`: has also `NotRequired`, `TypedDict`"
+   },
+   {
+    "line": 658,
+    "path": "server/polar/event/system.py",
+    "text": "`BalanceDisputeMetadata`: has also `NotRequired`, `TypedDict`"
+   },
+   {
+    "line": 581,
+    "path": "server/polar/event/system.py",
+    "text": "`BalanceOrderMetadata`: has also `NotRequired`, `TypedDict`"
+   },
+   {
+    "line": 625,
+    "path": "server/polar/event/system.py",
+    "text": "`BalanceRefundMetadata`: has also `NotRequired`, `TypedDict`"
+   },
+   {
+    "line": 149,
+    "path": "server/polar/event/system.py",
+    "text": "`BenefitGrantMetadata`: has also `NotRequired`, `TypedDict`"
+   },
+   {
+    "line": 13,
+    "path": "server/polar/benefit/strategies/slack_shared_channel/properties.py",
+    "text": "`BenefitGrantSlackSharedChannelProperties`: has also `BenefitGrantProperties`, `total`"
+   },
+   {
+    "line": 16,
+    "path": "server/polar/benefit/strategies/license_keys/properties.py",
+    "text": "`BenefitLicenseKeysProperties`: has also `BenefitProperties`"
+   },
+   {
+    "line": 62,
+    "path": "server/polar/benefit/strategies/license_keys/schemas.py",
+    "text": "`BenefitLicenseKeysSubscriberProperties`: has also `Schema`"
+   },
+   {
+    "line": 4,
+    "path": "server/polar/benefit/strategies/slack_shared_channel/properties.py",
+    "text": "`BenefitSlackSharedChannelProperties`: has also `BenefitProperties`"
+   },
+   {
+    "line": 96,
+    "path": "server/polar/models/checkout.py",
+    "text": "`CheckoutBillingAddressFields`: has also `TypedDict`"
+   },
+   {
+    "line": 77,
+    "path": "server/polar/customer_portal/schemas/customer.py",
+    "text": "`CustomerPaymentMethodCreateSucceededResponse`: has also `Schema`, lacks `typing`"
+   },
+   {
+    "line": 32,
+    "path": "server/polar/customer_portal/schemas/customer.py",
+    "text": "`CustomerPortalCustomer`: has also `IDSchema`, `TaxID`, `TimestampedSchema`, `UUID4`, lacks `created_at`, `id`, `modified_at`, `typing`"
+   },
+   {
+    "line": 202,
+    "path": "server/polar/models/organization.py",
+    "text": "`CustomerPortalSubscriptionSettings`: lacks `typing`"
+   },
+   {
+    "line": 4925,
+    "path": "sdk/python/src/polar/v2026_04/outputs.py",
+    "text": "`CustomerSeat`: has also `created_at`, `modified_at`, `typing`, lacks `Field`, `TimestampedSchema`, `UUID`, `datetime` and 1 more"
+   },
+   {
+    "line": 198,
+    "path": "server/polar/event/system.py",
+    "text": "`CustomerUpdatedFields`: has also `NotRequired`, `TypedDict`"
+   },
+   {
+    "line": 207,
+    "path": "server/polar/event/system.py",
+    "text": "`CustomerUpdatedMetadata`: has also `TypedDict`"
+   },
+   {
+    "line": 41,
+    "path": "server/polar/dispute/schemas.py",
+    "text": "`DisputeEvidenceRequirement`: has also `Annotated`, `Field`, `Schema`, `description`"
+   },
+   {
+    "line": 57,
+    "path": "server/polar/event_type/schemas.py",
+    "text": "`EventTypeWithStats`: has also `Field`, `Schema`, `UUID4`, `datetime` and 1 more"
+   },
+   {
+    "line": 198,
+    "path": "server/polar/oauth2/schemas.py",
+    "text": "`IntrospectTokenResponse`: has also `Literal`, `Schema`, lacks `TokenType`"
+   },
+   {
+    "line": 252,
+    "path": "server/polar/license_key/schemas.py",
+    "text": "`LicenseKeyActivationBase`: has also `Schema`, `UUID4`, `datetime`"
+   },
+   {
+    "line": 505,
+    "path": "server/polar/event/system.py",
+    "text": "`OrderPaidMetadata`: has also `NotRequired`, `TypedDict`"
+   },
+   {
+    "line": 355,
+    "path": "server/polar/models/organization.py",
+    "text": "`OrganizationCapabilities`: has also `TypedDict`"
+   },
+   {
+    "line": 2621,
+    "path": "sdk/python/src/polar/v2026_04/inputs.py",
+    "text": "`OrganizationCustomerEmailSettings`: has also `typing`"
+   },
+   {
+    "line": 2651,
+    "path": "sdk/python/src/polar/v2026_04/inputs.py",
+    "text": "`OrganizationCustomerPortalSettings`: has also `typing`"
+   },
+   {
+    "line": 2659,
+    "path": "sdk/python/src/polar/v2026_04/inputs.py",
+    "text": "`OrganizationDetails`: has also `Literal`, `NotRequired`, `typing`, lacks `total`"
+   },
+   {
+    "line": 1042,
+    "path": "server/polar/product/schemas.py",
+    "text": "`ProductPriceMeter`: has also `Field`, `IDSchema`, `description`, lacks `id`"
+   },
+   {
+    "line": 274,
+    "path": "server/polar/event/system.py",
+    "text": "`SubscriptionCanceledMetadata`: has also `NotRequired`, `TypedDict`"
+   },
+   {
+    "line": 236,
+    "path": "server/polar/event/system.py",
+    "text": "`SubscriptionCreatedMetadata`: has also `TypedDict`"
+   },
+   {
+    "line": 295,
+    "path": "server/polar/event/system.py",
+    "text": "`SubscriptionCycledMetadata`: has also `NotRequired`, `TypedDict`"
+   },
+   {
+    "line": 327,
+    "path": "server/polar/event/system.py",
+    "text": "`SubscriptionPastDueMetadata`: has also `NotRequired`, `TypedDict`"
+   },
+   {
+    "line": 376,
+    "path": "server/polar/event/system.py",
+    "text": "`SubscriptionPausedMetadata`: has also `NotRequired`, `TypedDict`"
+   },
+   {
+    "line": 344,
+    "path": "server/polar/event/system.py",
+    "text": "`SubscriptionReactivatedMetadata`: has also `NotRequired`, `TypedDict`"
+   },
+   {
+    "line": 360,
+    "path": "server/polar/event/system.py",
+    "text": "`SubscriptionReinstatedMetadata`: has also `NotRequired`, `TypedDict`"
+   },
+   {
+    "line": 394,
+    "path": "server/polar/event/system.py",
+    "text": "`SubscriptionResumedMetadata`: has also `NotRequired`, `TypedDict`"
+   },
+   {
+    "line": 311,
+    "path": "server/polar/event/system.py",
+    "text": "`SubscriptionRevokedMetadata`: has also `NotRequired`, `TypedDict`"
+   },
+   {
+    "line": 424,
+    "path": "server/polar/event/system.py",
+    "text": "`SubscriptionUncanceledMetadata`: has also `TypedDict`"
+   },
+   {
+    "line": 172,
+    "path": "server/polar/oauth2/schemas.py",
+    "text": "`TokenResponse`: has also `Schema`, lacks `typing`"
+   },
+   {
+    "line": 30,
+    "path": "server/polar/ucp/schemas.py",
+    "text": "`UCPPaymentHandler`: has also `Field`, `Schema`, `alias`, `schema_`, lacks `schema`"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 48,
+  "kind": "written-twice",
+  "subject": "sdk/python/src/polar/v2026_04/, sdk/python/src/polar/v2027_01/",
+  "says": "declare 33 of the same concepts, each for itself; 3 have begun to differ",
+  "exhibits": [
+   {
+    "line": 177,
+    "path": "sdk/python/src/polar/v2026_04/services/customer_portal/customer_meters.py",
+    "text": "`CustomerMetersAsync`: has also `CustomerCustomerMeter`, `CustomerCustomerMeterSortProperty`, `ListResourceCustomerCustomerMeter`, `query`, lacks `CustomerMeter`, `CustomerMeterSortProperty`, `ListResourceCustomerMeter`, `customer_id` and 2 more"
+   },
+   {
+    "line": 25,
+    "path": "sdk/python/src/polar/v2026_04/services/customer_portal/customer_meters.py",
+    "text": "`CustomerMetersSync`: has also `CustomerCustomerMeter`, `CustomerCustomerMeterSortProperty`, `ListResourceCustomerCustomerMeter`, `query`, lacks `CustomerMeter`, `CustomerMeterSortProperty`, `ListResourceCustomerMeter`, `customer_id` and 2 more"
+   },
+   {
+    "line": 503,
+    "path": "sdk/python/src/polar/v2027_01/services/organizations.py",
+    "text": "`OrganizationsAsync`: has also `AmbiguousExternalOrganizationID`, `OrganizationEmbedHosts`, `OrganizationEmbedHostsAdd`, `OrganizationsUpdate409Error` and 9 more, lacks `SSOEnforcementRequiresConnection`"
+   },
+   {
+    "line": 553,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`AlreadyCanceledSubscription`: the same names"
+   },
+   {
+    "line": 615,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`AmbiguousExternalCustomerID`: the same names"
+   },
+   {
+    "line": 813,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`CannotCreateOrganizationError`: the same names"
+   },
+   {
+    "line": 653,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`CheckoutLocked`: the same names"
+   },
+   {
+    "line": 671,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`CheckoutsClientConfirm403Error`: the same names"
+   },
+   {
+    "line": 644,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`CheckoutsClientUpdate403Error`: the same names"
+   },
+   {
+    "line": 626,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`CheckoutsUpdate403Error`: the same names"
+   },
+   {
+    "line": 165,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`CustomerNotReady`: the same names"
+   },
+   {
+    "line": 573,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`CustomerPortalSubscriptionsUpdate403Error`: the same names"
+   },
+   {
+    "line": 602,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`CustomerPortalSubscriptionsUpdate409Error`: the same names"
+   },
+   {
+    "line": 944,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`DisputeNotOpenError`: the same names"
+   },
+   {
+    "line": 635,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`ExpiredCheckoutError`: the same names"
+   },
+   {
+    "line": 542,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`MissingInvoiceBillingDetails`: the same names"
+   },
+   {
+    "line": 804,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`OrderNotDraft`: the same names"
+   },
+   {
+    "line": 531,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`OrderNotEligibleForInvoice`: the same names"
+   },
+   {
+    "line": 780,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`OrdersFinalize402Error`: the same names"
+   },
+   {
+    "line": 791,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`OrdersFinalize403Error`: the same names"
+   },
+   {
+    "line": 824,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`OrganizationsUpdate403Error`: the same names"
+   },
+   {
+    "line": 500,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`PaymentError`: the same names"
+   },
+   {
+    "line": 564,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`PaymentFailed`: the same names"
+   },
+   {
+    "line": 174,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`PaymentMethodInUseByActiveSubscription`: the same names"
+   },
+   {
+    "line": 156,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`PaymentMethodSetupFailed`: the same names"
+   },
+   {
+    "line": 760,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`ProductNotDeletable`: the same names"
+   },
+   {
+    "line": 962,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`RefundPaymentAlreadyRefundedByStripe`: the same names"
+   },
+   {
+    "line": 953,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`RefundedAlready`: the same names"
+   },
+   {
+    "line": 693,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`SubscriptionLocked`: the same names"
+   },
+   {
+    "line": 702,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`SubscriptionsUpdate402Error`: the same names"
+   },
+   {
+    "line": 713,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`SubscriptionsUpdate403Error`: the same names"
+   },
+   {
+    "line": 736,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`SubscriptionsUpdate409Error`: the same names"
+   },
+   {
+    "line": 347,
+    "path": "sdk/python/src/polar/v2027_01/errors.py",
+    "text": "`Unauthorized`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 54,
+  "kind": "written-twice",
+  "subject": "DeletePayoutAccountForm",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 331,
+    "path": "server/polar/backoffice/organizations_v2/endpoints.py",
+    "text": "`BaseModel`, `ValueError`, `classmethod`, `data`, `field_validator`, `model_validate` and 5 more"
+   },
+   {
+    "line": 6,
+    "path": "server/polar/backoffice/payout_accounts/forms.py",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 56,
+  "kind": "written-twice",
+  "subject": "CustomFieldTextProperties",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 1332,
+    "path": "sdk/python/src/polar/v2026_04/inputs.py",
+    "text": "`NotRequired`, `TypedDict`, `form_help_text`, `form_label`, `form_placeholder`, `max_length` and 3 more"
+   },
+   {
+    "line": 3787,
+    "path": "sdk/python/src/polar/v2026_04/outputs.py",
+    "text": "lacks `NotRequired`, `TypedDict`, `typing`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ }
+]

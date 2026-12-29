@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+anki	reversed	0	missed	rslib/src/error | rslib/src/error/mod.rs :: rslib/src/error/mod.rs
+anki	reversed	1	found	ts/lib/tslib | ts/lib/tslib/cross-browser.ts :: ts/lib/tslib/cross-browser.ts
+anki	reversed	2	found	rslib/src/sync/request | rslib/src/sync/request/mod.rs :: rslib/src/sync/request/mod.rs
+anki	reversed	3	found	rslib/src/sync/request | rslib/src/sync/request/mod.rs :: rslib/src/sync/request/mod.rs
+anki	reversed	4	found	ts/lib/tslib | ts/lib/tslib/cross-browser.ts :: ts/lib/tslib/cross-browser.ts
+anki	reversed	5	missed	rslib/src/error | rslib/src/error/mod.rs :: rslib/src/error/mod.rs
+anki	tangle	0	found	rslib/src/sync/collection | rslib/src/sync/request :: rslib/src/sync/request/header_and_stream.rs, rslib/src/sync/request/mod.rs
+anki	tangle	1	found	rslib/src/sync/collection | rslib/src/sync/request :: rslib/src/sync/request/header_and_stream.rs, rslib/src/sync/request/mod.rs
+anki	tangle	2	found	rslib/src/sync/collection | rslib/src/sync/request :: rslib/src/sync/request/header_and_stream.rs, rslib/src/sync/request/mod.rs
+anki	tangle	3	found	rslib/src/sync/collection | rslib/src/sync/request :: rslib/src/sync/request/header_and_stream.rs, rslib/src/sync/request/mod.rs
+anki	tangle	4	found	rslib/src/sync/collection | rslib/src/sync/request :: rslib/src/sync/request/header_and_stream.rs, rslib/src/sync/request/mod.rs
+anki	tangle	5	found	rslib/src/sync/collection | rslib/src/sync/request :: rslib/src/sync/request/header_and_stream.rs, rslib/src/sync/request/mod.rs
+anki	leak	0	missed	rslib/src/sync/response.rs :: rslib/src/sync/response.rs
+anki	leak	1	found	ts/routes/editor/types.ts :: ts/routes/editor/types.ts
+anki	leak	2	missed	rslib/src/tags/mod.rs :: rslib/src/tags/mod.rs
+anki	leak	3	found	rslib/i18n/typescript.rs :: rslib/i18n/typescript.rs
+anki	leak	4	missed	rslib/src/decks/schema11.rs :: rslib/src/decks/schema11.rs
+anki	leak	5	found	qt/aqt/browser/previewer.py :: qt/aqt/browser/previewer.py
+anki	copied-type	0	found	AnkiLoggerManager :: pylib/anki/log.py
+anki	copied-type	1	found	LinuxZipMixin :: qt/zip.py
+anki	copied-type	2	missed	SyncBeginRequest :: rslib/src/undo/begin.rs
+anki	copied-type	3	missed	PeriodTrueRetentionData :: ts/mathjax/true-retention.ts
+anki	copied-type	4	found	SanityCheckResponse :: rslib/linkchecker/src/sanity.rs
+anki	copied-type	5	missed	OpChanges :: rslib/src/import_export/package/apkg/import/ops.rs
+anki	copied-directory	0	found	ts/lib/sveltelib_v2 :: ts/lib/sveltelib_v2/action-list.ts, ts/lib/sveltelib_v2/closing-click.ts, ts/lib/sveltelib_v2/closing-keyup.ts, ts/lib/sveltelib_v2/composition.ts, ts/lib/sveltelib_v2/context-property.ts, ts/lib/sveltelib_v2/dom-mirror.ts, ts/lib/sveltelib_v2/dynamic-slotting.ts, ts/lib/sveltelib_v2/dynamicComponent.ts, ts/lib/sveltelib_v2/event-store.ts, ts/lib/sveltelib_v2/export-runtime.
+anki	copied-directory	1	found	ts/lib/domlib/surround_v2 :: ts/lib/domlib/surround_v2/flat-range.ts, ts/lib/domlib/surround_v2/index.ts, ts/lib/domlib/surround_v2/match-type.ts, ts/lib/domlib/surround_v2/split-text.ts, ts/lib/domlib/surround_v2/surround-format.ts, ts/lib/domlib/surround_v2/surround.ts, ts/lib/domlib/surround_v2/test-utils.ts
+anki	copied-directory	2	found	tools_v2 :: tools_v2/__init__.py, tools_v2/auto_update_untranslated.py, tools_v2/docs.py, tools_v2/mintlify_hooks.py, tools_v2/prepare_release.py, tools_v2/reload_webviews.py, tools_v2/run.py, tools_v2/validate_version.py
+anki	copied-directory	3	found	ts/reviewer_v2 :: ts/reviewer_v2/answering.ts, ts/reviewer_v2/browser_selector.ts, ts/reviewer_v2/images.ts, ts/reviewer_v2/index.ts, ts/reviewer_v2/index_wrapper.ts, ts/reviewer_v2/preload.ts, ts/reviewer_v2/reviewer_extras.ts
+anki	copied-directory	4	found	ts/routes/editor_v2 :: ts/routes/editor_v2/base.ts, ts/routes/editor_v2/code-mirror.ts, ts/routes/editor_v2/context-menu.svelte.ts, ts/routes/editor_v2/decorated-elements.ts, ts/routes/editor_v2/destroyable.ts, ts/routes/editor_v2/helpers.ts, ts/routes/editor_v2/index.ts, ts/routes/editor_v2/old-editor-adapter.ts, ts/routes/editor_v2/surround.ts, ts/routes/editor_v2/types.ts
+anki	copied-directory	5	found	rslib/src/scheduler/states_v2 :: rslib/src/scheduler/states_v2/filtered.rs, rslib/src/scheduler/states_v2/fuzz.rs, rslib/src/scheduler/states_v2/interval_kind.rs, rslib/src/scheduler/states_v2/learning.rs, rslib/src/scheduler/states_v2/load_balancer.rs, rslib/src/scheduler/states_v2/mod.rs, rslib/src/scheduler/states_v2/new.rs, rslib/src/scheduler/states_v2/normal.rs, rslib/src/scheduler/states_v2
+anki	harmless	0	same	

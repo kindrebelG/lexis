@@ -1,0 +1,298 @@
+{
+ "repo": "CleanArchitecture",
+ "summary": "Two dotnet new templates plus a sample app: the full template (src/), MinimalClean/ (one project, vertical slices) and sample/ (a to-do app). The full template and sample split into Core (aggregates, events, domain services, ports), UseCases (commands, queries, query-service ports), Infrastructure (EF Core, email) and Web (FastEndpoints). Dependencies point inward through project references; Web references Infrastructure as composition root. MinimalClean keeps the same rules by namespace with NsDepCop. The layering largely holds; the weak spots are Web validators reading a persistence constant, wiring split between projects, and drift between the three parallel copies.",
+ "layers": [
+  [
+   "src/Clean.Architecture.AspireHost",
+   "src/Clean.Architecture.Web",
+   "src/Clean.Architecture.Infrastructure",
+   "src/Clean.Architecture.UseCases",
+   "src/Clean.Architecture.Core"
+  ],
+  [
+   "sample/src/NimblePros.SampleToDo.AspireHost",
+   "sample/src/NimblePros.SampleToDo.Web",
+   "sample/src/NimblePros.SampleToDo.Infrastructure",
+   "sample/src/NimblePros.SampleToDo.UseCases",
+   "sample/src/NimblePros.SampleToDo.Core"
+  ],
+  [
+   "MinimalClean/src/MinimalClean.Architecture.Web/Configurations",
+   "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure",
+   "MinimalClean/src/MinimalClean.Architecture.Web/CartFeatures",
+   "MinimalClean/src/MinimalClean.Architecture.Web/Domain"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "template: contributors",
+   "paths": [
+    "src/Clean.Architecture.Core/ContributorAggregate/",
+    "src/Clean.Architecture.Core/Services/",
+    "src/Clean.Architecture.Core/Interfaces/IDeleteContributorService.cs",
+    "src/Clean.Architecture.UseCases/Contributors/",
+    "src/Clean.Architecture.Web/Contributors/",
+    "src/Clean.Architecture.Infrastructure/Data/Queries/",
+    "src/Clean.Architecture.Infrastructure/Data/Config/ContributorConfiguration.cs"
+   ],
+   "about": "Contributor lifecycle in the starter template",
+   "basis": "directory"
+  },
+  {
+   "name": "sample: contributors",
+   "paths": [
+    "sample/src/NimblePros.SampleToDo.Core/ContributorAggregate/",
+    "sample/src/NimblePros.SampleToDo.Core/Services/DeleteContributorService.cs",
+    "sample/src/NimblePros.SampleToDo.UseCases/Contributors/",
+    "sample/src/NimblePros.SampleToDo.Web/Contributors/",
+    "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Config/ContributorConfiguration.cs",
+    "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Queries/ListContributorsQueryService.cs",
+    "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Queries/FakeListContributorsQueryService.cs"
+   ],
+   "about": "Contributors; upstream of Projects",
+   "basis": "documented"
+  },
+  {
+   "name": "sample: projects and to-do items",
+   "paths": [
+    "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/",
+    "sample/src/NimblePros.SampleToDo.Core/Services/ToDoItemSearchService.cs",
+    "sample/src/NimblePros.SampleToDo.UseCases/Projects/",
+    "sample/src/NimblePros.SampleToDo.Web/Projects/",
+    "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Config/ProjectConfiguration.cs",
+    "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Config/ToDoItemConfiguration.cs",
+    "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Queries/ListProjectsShallowQueryService.cs",
+    "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Queries/ListIncompleteItemsQueryService.cs"
+   ],
+   "about": "Projects and their to-do items",
+   "basis": "documented"
+  },
+  {
+   "name": "minimal: cart and checkout",
+   "paths": [
+    "MinimalClean/src/MinimalClean.Architecture.Web/CartFeatures/",
+    "MinimalClean/src/MinimalClean.Architecture.Web/Domain/CartAggregate/"
+   ],
+   "about": "Cart building and checkout",
+   "basis": "documented"
+  },
+  {
+   "name": "minimal: products",
+   "paths": [
+    "MinimalClean/src/MinimalClean.Architecture.Web/ProductFeatures/",
+    "MinimalClean/src/MinimalClean.Architecture.Web/Domain/ProductAggregate/",
+    "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Data/Queries/"
+   ],
+   "about": "Product catalogue",
+   "basis": "documented"
+  },
+  {
+   "name": "minimal: orders",
+   "paths": [
+    "MinimalClean/src/MinimalClean.Architecture.Web/Domain/OrderAggregate/"
+   ],
+   "about": "Orders created at checkout",
+   "basis": "directory"
+  },
+  {
+   "name": "minimal: guest users",
+   "paths": [
+    "MinimalClean/src/MinimalClean.Architecture.Web/Domain/GuestUserAggregate/"
+   ],
+   "about": "Guest identity by email",
+   "basis": "directory"
+  }
+ ],
+ "shared": [
+  "src/Clean.Architecture.ServiceDefaults/",
+  "src/Clean.Architecture.AspireHost/",
+  "src/Clean.Architecture.Infrastructure/Email/",
+  "src/Clean.Architecture.Infrastructure/Data/",
+  "src/Clean.Architecture.Web/Configurations/",
+  "src/Clean.Architecture.Web/Extensions/",
+  "sample/src/NimblePros.SampleToDo.ServiceDefaults/",
+  "sample/src/NimblePros.SampleToDo.AspireHost/",
+  "sample/src/NimblePros.SampleToDo.Infrastructure/Email/",
+  "sample/src/NimblePros.SampleToDo.Infrastructure/Data/",
+  "sample/src/NimblePros.SampleToDo.Web/Configurations/",
+  "sample/src/NimblePros.SampleToDo.Web/Extensions/",
+  "MinimalClean/src/MinimalClean.Architecture.ServiceDefaults/",
+  "MinimalClean/src/MinimalClean.Architecture.AspireHost/",
+  "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/",
+  "MinimalClean/src/MinimalClean.Architecture.Web/Configurations/",
+  "MinimalClean/src/MinimalClean.Architecture.Web/Extensions/"
+ ],
+ "findings": [
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "sample/src/NimblePros.SampleToDo.Web/Projects",
+    "sample/src/NimblePros.SampleToDo.Web/Contributors",
+    "src/Clean.Architecture.Web/Contributors",
+    "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Config/DataSchemaConstants.cs"
+   ],
+   "says": "Request validators in Web take name length limits from an EF schema constant in Infrastructure instead of the value object that owns the rule. In the sample a to-do title is capped by a generic persistence constant and the description by a literal 200.",
+   "evidence": [
+    "src/Clean.Architecture.Web/Contributors/Update.UpdateContributorValidator.cs:18 .MaximumLength(DataSchemaConstants.DEFAULT_NAME_LENGTH)",
+    "sample/src/NimblePros.SampleToDo.Web/Projects/Update.UpdateProjectRequestValidator.cs:2 using ...Infrastructure.Data.Config",
+    "sample/src/NimblePros.SampleToDo.Web/Projects/CreateToDoItem.CreateToDoItemValidator.cs:18 title capped by DataSchemaConstants; :20 MaximumLength(200) // TODO",
+    "sample/src/NimblePros.SampleToDo.Web/Contributors/Update.UpdateContributorValidator.cs:17 same constant",
+    "src/Clean.Architecture.Core/ContributorAggregate/ContributorName.cs:8 MaxLength = 100 already exists in Core"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "src/Clean.Architecture.Infrastructure/Email",
+    "sample/src/NimblePros.SampleToDo.Infrastructure/Email",
+    "MinimalClean/src/MinimalClean.Architecture.Web/Infrastructure/Email"
+   ],
+   "says": "The three solutions carry parallel copies of the same building blocks and they have drifted: the sample's SMTP sender connects with SSL false and no authentication while the template requires STARTTLS and supports credentials; name validation also differs. Separate templates justify copies, but fixes need to be carried across.",
+   "evidence": [
+    "sample/src/NimblePros.SampleToDo.Infrastructure/Email/MimeKitEmailSender.cs:22 ConnectAsync(..., Port, false)",
+    "src/Clean.Architecture.Infrastructure/Email/MimeKitEmailSender.cs:16 ConnectAsync with SecureSocketOptions, then authenticates",
+    "src/Clean.Architecture.Core/ContributorAggregate/ContributorName.cs:10 IsNullOrEmpty",
+    "sample/src/NimblePros.SampleToDo.Core/ContributorAggregate/ContributorName.cs:10 IsNullOrWhiteSpace"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "sample/src/NimblePros.SampleToDo.Web/Program.cs",
+    "sample/src/NimblePros.SampleToDo.Infrastructure/InfrastructureServiceExtensions.cs"
+   ],
+   "says": "The sample's AppDbContext is registered twice: Infrastructure configures it with tracking and the domain-event interceptor, then Program.cs registers it again with only UseSqlite.",
+   "evidence": [
+    "sample/src/NimblePros.SampleToDo.Infrastructure/InfrastructureServiceExtensions.cs:46 AddDbContext with interceptor and tracking",
+    "sample/src/NimblePros.SampleToDo.Web/Program.cs:47 builder.Services.AddDbContext<AppDbContext> again",
+    "sample/src/NimblePros.SampleToDo.Web/Program.cs:36 AddServiceConfigs, which already calls AddInfrastructureServices"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "sample/src/NimblePros.SampleToDo.Core/Localization.cs",
+    "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/ProjectErrorMessages.cs",
+    "sample/src/NimblePros.SampleToDo.Web/Program.cs"
+   ],
+   "says": "Domain validation reads a mutable global localizer that the web host sets after build, so Core behaviour depends on ambient UI state. Returning error codes and translating at the edge would remove the service locator.",
+   "evidence": [
+    "sample/src/NimblePros.SampleToDo.Core/Localization.cs:13 public static ILocalizationContext? Current { get; set; }",
+    "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate/ProjectErrorMessages.cs:27 Localization.Current?.Localizer",
+    "sample/src/NimblePros.SampleToDo.Web/Program.cs:88 Localization.Current = new ..."
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "sample/src/NimblePros.SampleToDo.Core/Services/ToDoItemSearchService.cs",
+    "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Queries/ListIncompleteItemsQueryService.cs"
+   ],
+   "says": "The 'incomplete items' query exists both as a Core domain service with specifications and as a UseCases query service with raw SQL. The domain service is registered, and a grep of the sample's src finds no caller.",
+   "evidence": [
+    "sample/src/NimblePros.SampleToDo.Core/CoreServiceExtensions.cs:12 registers IToDoItemSearchService",
+    "sample/src/NimblePros.SampleToDo.Core/Services/ToDoItemSearchService.cs:16 GetAllIncompleteItemsAsync",
+    "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Queries/ListIncompleteItemsQueryService.cs:21 ... WHERE ProjectId = {projectId} AND IsDone = 0"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "MinimalClean/src/MinimalClean.Architecture.Web/Domain/CartAggregate",
+    "MinimalClean/src/MinimalClean.Architecture.Web/Domain/OrderAggregate",
+    "MinimalClean/src/MinimalClean.Architecture.Web/CartFeatures/Checkout/CheckoutHandler.cs"
+   ],
+   "says": "MinimalClean's cart uses raw int/decimal for product, quantity and price while Order has ProductId, Quantity and Price types, and Order holds a raw Guid for the guest. Checkout converts between the two representations.",
+   "evidence": [
+    "MinimalClean/src/MinimalClean.Architecture.Web/Domain/CartAggregate/CartItem.cs:15 int ProductId",
+    "MinimalClean/src/MinimalClean.Architecture.Web/Domain/OrderAggregate/Order.cs:18 Guid GuestUserId",
+    "MinimalClean/src/MinimalClean.Architecture.Web/CartFeatures/Checkout/CheckoutHandler.cs:48 ProductId.From(cartItem.ProductId)"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "MinimalClean/src/MinimalClean.Architecture.Web/CartFeatures/AddToCart/AddToCartHandler.cs",
+    "MinimalClean/src/MinimalClean.Architecture.Web/CartFeatures/GetById/GetCartHandler.cs"
+   ],
+   "says": "Both handlers build CartDto the same way, including the line and cart total arithmetic. The totals belong on Cart, with one mapping.",
+   "evidence": [
+    "MinimalClean/src/MinimalClean.Architecture.Web/CartFeatures/AddToCart/AddToCartHandler.cs:55 i.Quantity * i.UnitPrice",
+    "MinimalClean/src/MinimalClean.Architecture.Web/CartFeatures/GetById/GetCartHandler.cs:25 i.Quantity * i.UnitPrice"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-abstraction",
+   "where": [
+    "MinimalClean/src/MinimalClean.Architecture.Web/ProductFeatures/Create/CreateEndpoint.cs"
+   ],
+   "says": "Product creation writes to the repository from the endpoint and calls SaveChanges itself, while the other product reads go through a Mediator handler.",
+   "evidence": [
+    "MinimalClean/src/MinimalClean.Architecture.Web/ProductFeatures/Create/CreateEndpoint.cs:15 injects IRepository<Product>",
+    "MinimalClean/src/MinimalClean.Architecture.Web/ProductFeatures/Create/CreateEndpoint.cs:50 AddAsync, :51 SaveChangesAsync",
+    "MinimalClean/src/MinimalClean.Architecture.Web/ProductFeatures/GetById/GetByIdEndpoint.cs:52 mediator.Send"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "src/Clean.Architecture.Web/Configurations/ServiceConfigs.cs",
+    "src/Clean.Architecture.Infrastructure/InfrastructureServiceExtensions.cs"
+   ],
+   "says": "In the template (and MinimalClean) the email sender is registered in Web with two identical environment branches while every other adapter is registered in Infrastructure, which also registers Core's domain service.",
+   "evidence": [
+    "src/Clean.Architecture.Web/Configurations/ServiceConfigs.cs:18 and :25 the same AddScoped<IEmailSender, MimeKitEmailSender>",
+    "src/Clean.Architecture.Infrastructure/InfrastructureServiceExtensions.cs:51 AddScoped<IDeleteContributorService, DeleteContributorService>",
+    "MinimalClean/src/MinimalClean.Architecture.Web/Configurations/ServiceConfigs.cs:18 and :26 same duplication"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "src/Clean.Architecture.Web -> src/Clean.Architecture.Infrastructure",
+   "why": "Web is the composition root: registration, options and migrate/seed at startup need concrete types."
+  },
+  {
+   "where": "src/Clean.Architecture.Infrastructure -> src/Clean.Architecture.UseCases",
+   "why": "Query services implement UseCases ports and return UseCases DTOs; the arrow still points inward and lets reads skip the repository, as documented."
+  },
+  {
+   "where": "sample/src/NimblePros.SampleToDo.Core/ContributorAggregate/Handlers",
+   "why": "It loads and updates the Project aggregate, but cross-aggregate reactions are deliberately put in Handlers and exempted from the NsDepCop rules (docs/content/dependency-rules.md)."
+  },
+  {
+   "where": "sample/src/NimblePros.SampleToDo.Core/ProjectAggregate -> sample/src/NimblePros.SampleToDo.Core/ContributorAggregate",
+   "why": "One-way use of ContributorId only; the reverse direction is forbidden by config."
+  },
+  {
+   "where": "MinimalClean/src/MinimalClean.Architecture.Web/",
+   "why": "Domain, features and infrastructure share one project on purpose; config.nsdepcop enforces the boundaries."
+  },
+  {
+   "where": "sample/src/NimblePros.SampleToDo.Infrastructure/Data/Queries",
+   "why": "Fake and real query services look like copies, but they are environment-specific implementations of the same ports used for testing."
+  },
+  {
+   "where": "src/Clean.Architecture.Web/Contributors and src/Clean.Architecture.UseCases/Contributors",
+   "why": "Request, command, DTO and response types repeat fields; this is the documented REPR plus CQRS separation."
+  }
+ ]
+}

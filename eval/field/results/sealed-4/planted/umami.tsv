@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+umami	reversed	0	found	src/components/common | src/components/common/ComboBox.tsx :: src/components/common/ComboBox.tsx
+umami	reversed	1	found	src/components/hooks | src/components/hooks/useConfig.ts :: src/components/hooks/useConfig.ts
+umami	reversed	2	found	src/components/common | src/components/common/LoadingPanel.tsx :: src/components/common/LoadingPanel.tsx
+umami	reversed	3	found	src/app/(main) | src/app/(main)/pixels/[pixelId]/PixelPage.tsx :: src/app/(main)/pixels/[pixelId]/PixelPage.tsx
+umami	reversed	4	found	packages/mcp/src/lib | packages/mcp/src/lib/limits.ts :: packages/mcp/src/lib/limits.ts
+umami	reversed	5	found	src/app/(main)/websites | src/app/(main)/websites/[websiteId]/WebsiteControls.tsx :: src/app/(main)/websites/[websiteId]/WebsiteControls.tsx
+umami	tangle	0	found	src/components | src/store :: src/store/app.ts, src/store/cache.ts, src/store/websites.ts
+umami	tangle	1	found	src/components/common | src/components/hooks :: src/components/hooks/queries/useWebsiteValuesQuery.ts, src/components/hooks/useConfig.ts, src/components/hooks/useFilters.ts, src/components/hooks/useFormat.ts, src/components/hooks/useMessages.ts
+umami	tangle	2	found	src/components/property-data | src/components/common :: src/components/common/ComboBox.tsx, src/components/common/DateDisplay.tsx, src/components/common/LoadingPanel.tsx, src/components/common/MultiSelect.tsx
+umami	tangle	3	found	src/components | src/queries :: src/queries/prisma/apiKey.ts, src/queries/prisma/report.ts, src/queries/prisma/team.ts, src/queries/prisma/user.ts, src/queries/prisma/website.ts, src/queries/sql/attribution/getAttribution.ts
+umami	tangle	4	found	src/components/property-data | src/components/common :: src/components/common/ComboBox.tsx, src/components/common/DateDisplay.tsx, src/components/common/LoadingPanel.tsx, src/components/common/MultiSelect.tsx
+umami	tangle	5	found	src/components/property-data | src/components/common :: src/components/common/ComboBox.tsx, src/components/common/DateDisplay.tsx, src/components/common/LoadingPanel.tsx, src/components/common/MultiSelect.tsx
+umami	leak	0	found	src/app/(main)/websites/[websiteId]/segments/SegmentDeleteButton.tsx :: src/app/(main)/websites/[websiteId]/segments/SegmentDeleteButton.tsx
+umami	leak	1	found	src/app/(main)/pixels/[pixelId]/PixelPanels.tsx :: src/app/(main)/pixels/[pixelId]/PixelPanels.tsx
+umami	leak	2	missed	packages/mcp/src/server.ts :: packages/mcp/src/server.ts
+umami	leak	3	found	src/permissions/website.ts :: src/permissions/website.ts
+umami	leak	4	found	src/app/(main)/teams/[teamId]/TeamMemberEditForm.tsx :: src/app/(main)/teams/[teamId]/TeamMemberEditForm.tsx
+umami	leak	5	found	src/app/(main)/websites/[websiteId]/google-ads/format.ts :: src/app/(main)/websites/[websiteId]/google-ads/format.ts
+umami	copied-type	0	found	ConfirmationFormProps :: src/app/api/websites/[websiteId]/funnels/stats/ConfirmationForm.tsx
+umami	copied-type	1	missed	ShareSection :: src/app/(compat)/compat/api/reports/retention/share.ts
+umami	copied-type	2	found	SaveEventDataArgs :: src/app/api/realtime/[websiteId]/saveEventData.ts
+umami	copied-type	3	found	FieldFiltersProps :: src/app/(main)/links/FieldFilters.tsx
+umami	copied-type	4	missed	RetentionProps :: src/app/api/websites/[websiteId]/funnels/stats/Retention.tsx
+umami	copied-type	5	missed	PageviewMetricsParameters :: src/app/api/share/id/[shareId]/getPageviewMetrics.ts
+umami	copied-directory	0	found	src/components/charts_v2 :: src/components/charts_v2/BarChart.tsx, src/components/charts_v2/BubbleChart.tsx, src/components/charts_v2/Chart.tsx, src/components/charts_v2/ChartAnnotationMarkers.tsx, src/components/charts_v2/ChartTooltip.tsx, src/components/charts_v2/DistributionBarChart.tsx, src/components/charts_v2/PieChart.tsx
+umami	copied-directory	1	found	src/app/(main)/admin/users_v2 :: src/app/(main)/admin/users_v2/UserAddButton.tsx, src/app/(main)/admin/users_v2/UserAddForm.tsx, src/app/(main)/admin/users_v2/UserDeleteButton.tsx, src/app/(main)/admin/users_v2/UserDeleteForm.tsx, src/app/(main)/admin/users_v2/UsersDataTable.tsx, src/app/(main)/admin/users_v2/UsersPage.tsx, src/app/(main)/admin/users_v2/UsersTable.tsx, src/app/(main)/admin/users_v
+umami	copied-directory	2	found	src/components/common_v2 :: src/components/common_v2/ActionForm.tsx, src/components/common_v2/AnimatedDiv.tsx, src/components/common_v2/Avatar.tsx, src/components/common_v2/Badge.tsx, src/components/common_v2/ComboBox.tsx, src/components/common_v2/ConfirmationForm.tsx, src/components/common_v2/ControlledDialog.tsx, src/components/common_v2/CopyButton.tsx, src/components/common_v2/DataGrid.tsx, src
+umami	copied-directory	3	found	src/components/property-data_v2 :: src/components/property-data_v2/PropertyChart.tsx, src/components/property-data_v2/PropertyDateChart.tsx, src/components/property-data_v2/PropertyFilterBar.tsx, src/components/property-data_v2/PropertyFilterButton.tsx, src/components/property-data_v2/PropertyFilterEditForm.tsx, src/components/property-data_v2/PropertyFilterRecord.tsx, src/components/property-data
+umami	copied-directory	4	found	src/app/(main)/settings/preferences_v2 :: src/app/(main)/settings/preferences_v2/DateRangeSetting.tsx, src/app/(main)/settings/preferences_v2/LanguageSetting.tsx, src/app/(main)/settings/preferences_v2/PreferenceSettings.tsx, src/app/(main)/settings/preferences_v2/PreferencesPage.tsx, src/app/(main)/settings/preferences_v2/ThemeSetting.tsx, src/app/(main)/settings/preferences_v2/TimeFormatSetting.
+umami	copied-directory	5	found	src/app/(main)/websites/[websiteId]_v2 :: src/app/(main)/websites/[websiteId]_v2/ExpandedViewModal.tsx, src/app/(main)/websites/[websiteId]_v2/WebsiteChart.tsx, src/app/(main)/websites/[websiteId]_v2/WebsiteControls.tsx, src/app/(main)/websites/[websiteId]_v2/WebsiteExpandedMenu.tsx, src/app/(main)/websites/[websiteId]_v2/WebsiteExpandedView.tsx, src/app/(main)/websites/[websiteId]_v2/WebsiteHeade
+umami	harmless	0	same	

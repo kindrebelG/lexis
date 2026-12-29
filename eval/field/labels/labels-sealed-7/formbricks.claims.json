@@ -1,0 +1,1096 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "apps/web/app/ and apps/web/modules/",
+  "says": "use each other: 962 links from apps/web/app/ to apps/web/modules/, at least 266 back",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "apps/web/modules/ee/creatives/lib/authorization.ts",
+    "text": "uses `problemForbidden` of apps/web/app/api/v3/lib/problem-response.ts, as do 12 other files of apps/web/modules/"
+   },
+   {
+    "line": 25,
+    "path": "apps/web/modules/mcp/tools/schemas.ts",
+    "text": "uses `V3_BLOCK_REF_MAX_LENGTH`, `V3_SURVEY_MAX_BLOCKS`, `V3_SURVEY_MAX_EMBEDDED_FIELDS` and 8 more of apps/web/app/api/v3/surveys/schemas.ts, as do 12 other files of apps/web/modules/"
+   },
+   {
+    "line": 4,
+    "path": "apps/web/modules/ee/creatives/lib/authorization.ts",
+    "text": "uses `TV3Authentication` of apps/web/app/api/v3/lib/types.ts, as do 9 other files of apps/web/modules/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "apps/web/modules/auth/ and apps/web/modules/mcp/",
+  "says": "use each other: 14 links from apps/web/modules/auth/ to apps/web/modules/mcp/, at least 10 back",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "apps/web/modules/mcp/auth-refusal.ts",
+    "text": "uses `MCP_CHALLENGE_SCOPE`, `getMcpProtectedResourceMetadataUrl` of apps/web/modules/auth/lib/oauth-urls.ts, as do 4 other files of apps/web/modules/mcp/"
+   },
+   {
+    "line": 3,
+    "path": "apps/web/modules/mcp/authorized-apps/lib/edit-grant.ts",
+    "text": "uses `MCP_GRANT_BEYOND_SCOPES_CODE`, `MCP_GRANT_CHANGED_CODE`, `MCP_GRANT_SELECTION_UNAVAILABLE_CODE` and 1 more of apps/web/modules/auth/lib/mcp-grant-consent-errors.ts, as does 1 other file of apps/web/modules/mcp/"
+   },
+   {
+    "line": 1,
+    "path": "apps/web/modules/mcp/grant.ts",
+    "text": "uses `AUTH_REQUEST_MAX_ENTRIES` of apps/web/modules/auth/lib/auth-request-bounds.ts"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "apps/web/modules/survey/formbricks-file/ and apps/web/modules/survey/import/",
+  "says": "use each other: 23 links from apps/web/modules/survey/formbricks-file/ to apps/web/modules/survey/import/, at least 8 back",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "apps/web/modules/survey/import/core/lane.ts",
+    "text": "uses `TFormbricksFileReferences` of apps/web/modules/survey/formbricks-file/envelope.ts, as do 2 other files of apps/web/modules/survey/import/"
+   },
+   {
+    "line": 8,
+    "path": "apps/web/modules/survey/import/core/read-upload.ts",
+    "text": "uses `TFormbricksFileRead`, `readFormbricksFile` of apps/web/modules/survey/formbricks-file/read.ts, as does 1 other file of apps/web/modules/survey/import/"
+   },
+   {
+    "line": 6,
+    "path": "apps/web/modules/survey/import/formbricks/lane.ts",
+    "text": "uses `getFormbricksFileSurveyLanguageCodes` of apps/web/modules/survey/formbricks-file/fit.ts"
+   }
+  ],
+  "action": "apps/web/modules/survey/import/ takes only `TFormbricksFileRead`, `TFormbricksFileReferences`, `findFormbricksFileMatch`, `getFormbricksFileSurveyLanguageCodes`, `previewFormbricksFileImport`, `readFormbricksFile` from apps/web/modules/survey/formbricks-file/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 3,
+  "kind": "entangled",
+  "subject": "apps/web/modules/brand-kits/ and apps/web/modules/ui/",
+  "says": "use each other: 19 links from apps/web/modules/brand-kits/ to apps/web/modules/ui/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "apps/web/modules/ui/components/cardless-preview-logo/index.tsx",
+    "text": "uses `TLogoAlign`, `getLogoRowClassName` of apps/web/modules/brand-kits/lib/logo-placement.ts, as do 3 other files of apps/web/modules/ui/"
+   },
+   {
+    "line": 21,
+    "path": "apps/web/modules/ui/components/preview-survey/index.tsx",
+    "text": "uses `TBrandKitLogoPlacement` of apps/web/modules/brand-kits/types.ts, as does 1 other file of apps/web/modules/ui/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 4,
+  "kind": "entangled",
+  "subject": "apps/web/modules/ee/analysis/api/ and apps/web/modules/ee/analysis/lib/",
+  "says": "use each other: 7 links from apps/web/modules/ee/analysis/api/ to apps/web/modules/ee/analysis/lib/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "apps/web/modules/ee/analysis/lib/ai-data-profile.server.ts",
+    "text": "uses `executeTenantScopedQuery` of apps/web/modules/ee/analysis/api/lib/cube-client.ts, as do 3 other files of apps/web/modules/ee/analysis/lib/"
+   },
+   {
+    "line": 2,
+    "path": "apps/web/modules/ee/analysis/lib/embedded-key-discovery.ts",
+    "text": "uses `TCubeQueryActor` of apps/web/modules/ee/analysis/api/lib/cube-config.ts, as does 1 other file of apps/web/modules/ee/analysis/lib/"
+   }
+  ],
+  "action": "apps/web/modules/ee/analysis/lib/ takes only `CubeQueryError`, `TCubeQueryActor`, `TCubeQuerySource`, `executeTenantScopedQuery` from apps/web/modules/ee/analysis/api/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 5,
+  "kind": "entangled",
+  "subject": "apps/web/modules/ee/workflows/components/ and apps/web/modules/ee/workflows/hooks/",
+  "says": "use each other: 16 links from apps/web/modules/ee/workflows/components/ to apps/web/modules/ee/workflows/hooks/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "apps/web/modules/ee/workflows/hooks/use-append-workflow-step.ts",
+    "text": "uses `useWorkflowEmailAuthoringContext` of apps/web/modules/ee/workflows/components/workflow-email-authoring-context.tsx, as do 2 other files of apps/web/modules/ee/workflows/hooks/"
+   },
+   {
+    "line": 7,
+    "path": "apps/web/modules/ee/workflows/hooks/use-delete-step-shortcut.ts",
+    "text": "uses `showUndoToast` of apps/web/modules/ee/workflows/components/canvas/undo-toast.tsx, as does 1 other file of apps/web/modules/ee/workflows/hooks/"
+   }
+  ],
+  "action": "Consider apps/web/modules/ee/workflows/components/canvas/undo-toast.tsx, apps/web/modules/ee/workflows/components/workflow-email-authoring-context.tsx for apps/web/modules/ee/workflows/hooks/: nothing in apps/web/modules/ee/workflows/hooks/ would use apps/web/modules/ee/workflows/components/ any more. Tried on the links only."
+ },
+ {
+  "id": 6,
+  "kind": "entangled",
+  "subject": "apps/web/modules/ee/workflows/lib/ and apps/web/modules/ee/workflows/state/",
+  "says": "use each other: 9 links from apps/web/modules/ee/workflows/state/ to apps/web/modules/ee/workflows/lib/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "apps/web/modules/ee/workflows/lib/analytics.ts",
+    "text": "uses `TWorkflowValidationProblem` of apps/web/modules/ee/workflows/state/editor.ts, as do 4 other files of apps/web/modules/ee/workflows/lib/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 7,
+  "kind": "entangled",
+  "subject": "packages/sdk-core/src/bridge/ and packages/sdk-core/src/lib/",
+  "says": "use each other: 24 links from packages/sdk-core/src/lib/ to packages/sdk-core/src/bridge/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "packages/sdk-core/src/bridge/cleanup.ts",
+    "text": "uses `closeOpenShows` of packages/sdk-core/src/lib/survey/show.ts, as does 1 other file of packages/sdk-core/src/bridge/"
+   },
+   {
+    "line": 6,
+    "path": "packages/sdk-core/src/bridge/commands.ts",
+    "text": "uses `hasOwn` of packages/sdk-core/src/lib/common/has-own.ts"
+   },
+   {
+    "line": 3,
+    "path": "packages/sdk-core/src/bridge/cleanup.ts",
+    "text": "uses `dropSavedErrorState` of packages/sdk-core/src/lib/common/setup.ts"
+   }
+  ],
+  "action": "Consider packages/sdk-core/src/bridge/cleanup.ts, packages/sdk-core/src/bridge/commands.ts for packages/sdk-core/src/lib/: nothing in packages/sdk-core/src/bridge/ would use packages/sdk-core/src/lib/ any more. Tried on the links only."
+ },
+ {
+  "id": 8,
+  "kind": "entangled",
+  "subject": "apps/web/lib/authorization/ and apps/web/lib/authzed/",
+  "says": "use each other: 18 links from apps/web/lib/authorization/ to apps/web/lib/authzed/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "apps/web/lib/authzed/api-key.ts",
+    "text": "uses `isRelationMissingFromSchema` of apps/web/lib/authorization/schema-drift.ts, as do 3 other files of apps/web/lib/authzed/"
+   }
+  ],
+  "action": "Consider apps/web/lib/authorization/schema-drift.ts for apps/web/lib/authzed/: nothing in apps/web/lib/authzed/ would use apps/web/lib/authorization/ any more. Tried on the links only."
+ },
+ {
+  "id": 9,
+  "kind": "entangled",
+  "subject": "apps/web/modules/account/ and apps/web/modules/auth/",
+  "says": "use each other: 4 links from apps/web/modules/account/ to apps/web/modules/auth/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "apps/web/modules/auth/lib/auth-database-hooks.ts",
+    "text": "uses `accountDeletionAfterUserDelete` of apps/web/modules/account/lib/better-auth-account-deletion.ts, as do 2 other files of apps/web/modules/auth/"
+   },
+   {
+    "line": 2,
+    "path": "apps/web/modules/auth/lib/committed-change-response.ts",
+    "text": "uses `ACCOUNT_DELETED_PATH` of apps/web/modules/account/constants.ts"
+   }
+  ],
+  "action": "apps/web/modules/auth/ takes only `ACCOUNT_DELETED_PATH`, `accountDeletionAfterUserDelete`, `accountDeletionConfig`, `requireDeletionConfirmationBeforeHandler` from apps/web/modules/account/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 10,
+  "kind": "entangled",
+  "subject": "apps/web/modules/ee/contacts/lib/ and apps/web/modules/ee/contacts/segments/",
+  "says": "use each other: 6 links from apps/web/modules/ee/contacts/segments/ to apps/web/modules/ee/contacts/lib/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 14,
+    "path": "apps/web/modules/ee/contacts/lib/contact-attribute-keys.ts",
+    "text": "uses `findSegmentsUsingAttributeKey` of apps/web/modules/ee/contacts/segments/lib/attribute-key-use.ts"
+   },
+   {
+    "line": 29,
+    "path": "apps/web/modules/ee/contacts/lib/contacts.ts",
+    "text": "uses `segmentFilterToPrismaQuery` of apps/web/modules/ee/contacts/segments/lib/filter/prisma-query.ts"
+   },
+   {
+    "line": 30,
+    "path": "apps/web/modules/ee/contacts/lib/contacts.ts",
+    "text": "uses `segmentFiltersReadHiddenSurvey` of apps/web/modules/ee/contacts/segments/lib/helper.ts"
+   }
+  ],
+  "action": "Consider apps/web/modules/ee/contacts/lib/contact-directory.ts, apps/web/modules/ee/contacts/lib/query-keys.ts for apps/web/modules/ee/contacts/segments/: 1 link from apps/web/modules/ee/contacts/segments/ to apps/web/modules/ee/contacts/lib/ would be left. Tried on the links only."
+ },
+ {
+  "id": 11,
+  "kind": "against-the-grain",
+  "subject": "packages/",
+  "says": "is used by apps/ (2308 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "packages/types/surveys/test-fixtures/copied-options-fixtures.ts",
+    "text": "uses `TSurvey`, `ZSurvey` of apps/web/modules/survey/list/types/surveys.ts"
+   },
+   {
+    "line": 5,
+    "path": "packages/types/surveys/test-fixtures/survey-flow-fixture.ts",
+    "text": "uses `TSurvey` of apps/web/modules/survey/list/types/surveys.ts"
+   }
+  ],
+  "action": "Move apps/web/modules/survey/list/types/surveys.ts out of apps/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 12,
+  "kind": "against-the-grain",
+  "subject": "apps/web/app/api/v3/",
+  "says": "is used by apps/web/app/api/internal/ (328 links), but reaches back into it in at least 5 places",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "apps/web/app/api/v3/brand-kits/lib/schemas.ts",
+    "text": "uses `ZBrandKitCreateBody`, `ZBrandKitUpdateBody` of apps/web/app/api/internal/organizations/[organizationId]/brand-kits/schemas.ts"
+   },
+   {
+    "line": 3,
+    "path": "apps/web/app/api/v3/brand-kits/lib/serializers.ts",
+    "text": "uses `serializeBrandKitEmail` of apps/web/app/api/internal/organizations/[organizationId]/brand-kits/serializers.ts"
+   },
+   {
+    "line": 8,
+    "path": "apps/web/app/api/v3/segments/lib/write-schemas.ts",
+    "text": "uses `ZStoredText` of apps/web/app/api/internal/lib/stored-text.ts"
+   },
+   {
+    "line": 10,
+    "path": "apps/web/app/api/v3/segments/lib/write-schemas.ts",
+    "text": "uses `SEGMENT_DESCRIPTION_MAX_LENGTH`, `SEGMENT_TITLE_MAX_LENGTH`, `checkSegmentFilters` of apps/web/app/api/internal/segments/schemas.ts"
+   },
+   {
+    "line": 2,
+    "path": "apps/web/app/api/v3/surveys/stored-size.ts",
+    "text": "uses `SURVEY_SAVE_MAX_BODY_BYTES` of apps/web/app/api/internal/surveys/[surveyId]/lib/limits.ts"
+   }
+  ],
+  "action": "Hand these to apps/web/app/api/v3/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 13,
+  "kind": "against-the-grain",
+  "subject": "apps/web/modules/survey/import/core/",
+  "says": "is used by apps/web/modules/survey/import/qsf/ (35 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 18,
+    "path": "apps/web/modules/survey/import/core/read-upload.ts",
+    "text": "uses `TPreparedQsfImport`, `prepareQsfImport` of apps/web/modules/survey/import/qsf/prepare.ts"
+   }
+  ],
+  "action": "Hand these to apps/web/modules/survey/import/core/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 14,
+  "kind": "against-the-grain",
+  "subject": "apps/web/lingodotdev/",
+  "says": "is used by apps/web/modules/ (29 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "apps/web/lingodotdev/language.ts",
+    "text": "uses `getSession` of apps/web/modules/auth/lib/session.ts"
+   }
+  ],
+  "action": "Hand these to apps/web/lingodotdev/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 15,
+  "kind": "against-the-grain",
+  "subject": "apps/web/modules/ui/",
+  "says": "is used by apps/web/modules/survey/ (192 links), but reaches back into it in at least 9 places",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "apps/web/modules/ui/components/background-styling-card/survey-bg-selector-tab.tsx",
+    "text": "uses `AnimatedSurveyBg` of apps/web/modules/survey/editor/components/animated-survey-bg.tsx"
+   },
+   {
+    "line": 7,
+    "path": "apps/web/modules/ui/components/background-styling-card/survey-bg-selector-tab.tsx",
+    "text": "uses `ColorSurveyBg` of apps/web/modules/survey/editor/components/color-survey-bg.tsx"
+   },
+   {
+    "line": 10,
+    "path": "apps/web/modules/ui/components/background-styling-card/survey-bg-selector-tab.tsx",
+    "text": "uses `UploadImageSurveyBg` of apps/web/modules/survey/editor/components/image-survey-bg.tsx"
+   },
+   {
+    "line": 12,
+    "path": "apps/web/modules/ui/components/background-styling-card/survey-bg-selector-tab.tsx",
+    "text": "uses `ImageFromUnsplashSurveyBg` of apps/web/modules/survey/editor/components/unsplash-images.tsx"
+   },
+   {
+    "line": 29,
+    "path": "apps/web/modules/ui/components/editor/components/editor.tsx",
+    "text": "uses `FallbackInput` of apps/web/modules/survey/components/element-form-input/components/fallback-input.tsx"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "4 more"
+   }
+  ],
+  "action": "Hand these to apps/web/modules/ui/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 16,
+  "kind": "against-the-grain",
+  "subject": "apps/web/modules/ee/analysis/lib/",
+  "says": "is used by apps/web/modules/ee/analysis/charts/ (61 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "apps/web/modules/ee/analysis/lib/dataset-chart-fields.ts",
+    "text": "uses `getAnswerQuestions` of apps/web/modules/ee/analysis/charts/lib/answer-questions.ts"
+   },
+   {
+    "line": 6,
+    "path": "apps/web/modules/ee/analysis/lib/run-chart-query.ts",
+    "text": "uses `dropEmptyMeasureRows`, `withOptionIdFilter`, `withResponseTopicFieldTypeFilter` of apps/web/modules/ee/analysis/charts/lib/empty-measure-rows.ts"
+   },
+   {
+    "line": 10,
+    "path": "apps/web/modules/ee/analysis/lib/run-chart-query.ts",
+    "text": "uses `pruneChartLabels`, `resolveOptionGrouping` of apps/web/modules/ee/analysis/charts/lib/option-grouping.ts"
+   }
+  ],
+  "action": "Move apps/web/modules/ee/analysis/charts/lib/answer-questions.ts, apps/web/modules/ee/analysis/charts/lib/empty-measure-rows.ts, apps/web/modules/ee/analysis/charts/lib/option-grouping.ts out of apps/web/modules/ee/analysis/charts/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 17,
+  "kind": "against-the-grain",
+  "subject": "apps/web/modules/ui/",
+  "says": "is used by apps/web/modules/analysis/ (16 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "apps/web/modules/ui/components/rating-response/index.tsx",
+    "text": "uses `RatingSmiley` of apps/web/modules/analysis/components/RatingSmiley/index.tsx"
+   }
+  ],
+  "action": "Move apps/web/modules/analysis/components/RatingSmiley/index.tsx out of apps/web/modules/analysis/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 18,
+  "kind": "against-the-grain",
+  "subject": "apps/web/modules/brand-kits/",
+  "says": "is used by apps/web/modules/survey/ (11 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 14,
+    "path": "apps/web/modules/brand-kits/components/editor/styling-panels.tsx",
+    "text": "uses `FormStylingSettings` of apps/web/modules/survey/editor/components/form-styling-settings.tsx"
+   }
+  ],
+  "action": "Move apps/web/modules/survey/editor/components/form-styling-settings.tsx out of apps/web/modules/survey/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 19,
+  "kind": "against-the-grain",
+  "subject": "apps/web/modules/survey/import/core/",
+  "says": "is used by apps/web/modules/survey/import/document/ (32 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "apps/web/modules/survey/import/core/read-upload.ts",
+    "text": "uses `TDocumentKind` of apps/web/modules/survey/import/document/model.ts"
+   },
+   {
+    "line": 14,
+    "path": "apps/web/modules/survey/import/core/read-upload.ts",
+    "text": "uses `prepareDocumentImport`, `prepareDocumentModel` of apps/web/modules/survey/import/document/prepare.ts"
+   },
+   {
+    "line": 17,
+    "path": "apps/web/modules/survey/import/core/read-upload.ts",
+    "text": "uses `readCheckedWorkbook`, `sheetDocumentFromBook` of apps/web/modules/survey/import/document/read-sheet.ts"
+   }
+  ],
+  "action": "Hand these to apps/web/modules/survey/import/core/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 20,
+  "kind": "against-the-grain",
+  "subject": "apps/web/lib/",
+  "says": "is used by apps/web/modules/ (705 links), but reaches back into it in at least 67 places",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "apps/web/lib/ai/availability.ts",
+    "text": "uses `TFeatureAccess` of apps/web/modules/entitlements/lib/feature-access-types.ts"
+   },
+   {
+    "line": 3,
+    "path": "apps/web/lib/ai/availability.ts",
+    "text": "uses `organizationSettingsPath` of apps/web/modules/settings/lib/routes.ts"
+   },
+   {
+    "line": 27,
+    "path": "apps/web/lib/ai/service.ts",
+    "text": "uses `isFeatureOn` of apps/web/modules/entitlements/lib/feature-access.ts"
+   },
+   {
+    "line": 3,
+    "path": "apps/web/lib/authorization/permission-action.ts",
+    "text": "uses `TTeamPermission` of apps/web/modules/ee/teams/workspace-teams/types/team.ts"
+   },
+   {
+    "line": 5,
+    "path": "apps/web/lib/authzed/knowledge-graph.ts",
+    "text": "uses `KNOWLEDGE_GRAPH_LIMITS` of apps/web/modules/ee/knowledge-graphs/lib/document.ts"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "62 more"
+   }
+  ],
+  "action": "Hand these to apps/web/lib/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 21,
+  "kind": "against-the-grain",
+  "subject": "apps/web/modules/ee/analysis/lib/",
+  "says": "is used by apps/web/modules/ee/analysis/dashboards/ (54 links), but reaches back into it in at least 6 places",
+  "exhibits": [
+   {
+    "line": 15,
+    "path": "apps/web/modules/ee/analysis/lib/api-client.ts",
+    "text": "uses `TLockedDashboardFilter` of apps/web/modules/ee/analysis/dashboards/lib/dashboard-filters.ts"
+   },
+   {
+    "line": 5,
+    "path": "apps/web/modules/ee/analysis/lib/chart-query-validator.ts",
+    "text": "uses `isRealIsoDate`, `isValidCalendarDateRange` of apps/web/modules/ee/analysis/dashboards/lib/dashboard-date-filter.ts"
+   },
+   {
+    "line": 11,
+    "path": "apps/web/modules/ee/analysis/lib/dashboard-reads.ts",
+    "text": "uses `appendFilterParams` of apps/web/modules/ee/analysis/dashboards/lib/dashboard-filter-state.ts"
+   },
+   {
+    "line": 14,
+    "path": "apps/web/modules/ee/analysis/lib/dashboard-reads.ts",
+    "text": "uses `TDashboardFilter`, `TLockedDashboardFilter` of apps/web/modules/ee/analysis/dashboards/lib/dashboard-filters.ts"
+   },
+   {
+    "line": 17,
+    "path": "apps/web/modules/ee/analysis/lib/dashboard-reads.ts",
+    "text": "uses `DEFAULT_IMAGE_CONTENT` of apps/web/modules/ee/analysis/dashboards/lib/widget-blocks.ts"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "1 more"
+   }
+  ],
+  "action": "Hand these to apps/web/modules/ee/analysis/lib/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 22,
+  "kind": "against-the-grain",
+  "subject": "apps/web/modules/ui/",
+  "says": "is used by apps/web/modules/auth/ (9 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "apps/web/modules/ui/components/client-logout/index.tsx",
+    "text": "uses `useSignOut` of apps/web/modules/auth/hooks/use-sign-out.ts"
+   }
+  ],
+  "action": "Hand these to apps/web/modules/ui/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 23,
+  "kind": "against-the-grain",
+  "subject": "apps/web/modules/api/",
+  "says": "is used by apps/web/modules/organization/ (8 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "apps/web/modules/api/lib/api-key-auth.ts",
+    "text": "uses `getApiKeyWithPermissions` of apps/web/modules/organization/settings/api-keys/lib/api-key.ts"
+   }
+  ],
+  "action": "Hand these to apps/web/modules/api/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 24,
+  "kind": "against-the-grain",
+  "subject": "apps/web/modules/ui/",
+  "says": "is used by apps/web/modules/embedded-data/ (8 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "apps/web/modules/ui/components/editor/components/recall-source.tsx",
+    "text": "uses `createReservedFieldLabeler` of apps/web/modules/embedded-data/lib/field-display.ts"
+   }
+  ],
+  "action": "Move apps/web/modules/embedded-data/lib/field-display.ts out of apps/web/modules/embedded-data/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 25,
+  "kind": "against-the-grain",
+  "subject": "apps/web/app/api/v3/charts/",
+  "says": "is used by apps/web/app/api/v3/dashboards/ (15 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "apps/web/app/api/v3/charts/lib/duplicate-operations.ts",
+    "text": "uses `getDashboardWorkspaceRow` of apps/web/app/api/v3/dashboards/lib/service.ts"
+   },
+   {
+    "line": 2,
+    "path": "apps/web/app/api/v3/charts/lib/duplicate-schemas.ts",
+    "text": "uses `ZV3WidgetLayoutInput` of apps/web/app/api/v3/dashboards/lib/schemas.ts"
+   }
+  ],
+  "action": "Hand these to apps/web/app/api/v3/charts/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 26,
+  "kind": "against-the-grain",
+  "subject": "packages/email/src/",
+  "says": "is used by packages/email/emails/ (148 links), but reaches back into it in at least 21 places",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "packages/email/src/lib/render.ts",
+    "text": "uses `AccountDeletedEmail` of packages/email/emails/auth/account-deleted-email.tsx"
+   },
+   {
+    "line": 3,
+    "path": "packages/email/src/lib/render.ts",
+    "text": "uses `DeleteAccountEmail` of packages/email/emails/auth/delete-account-email.tsx"
+   },
+   {
+    "line": 4,
+    "path": "packages/email/src/lib/render.ts",
+    "text": "uses `ForgotPasswordEmail` of packages/email/emails/auth/forgot-password-email.tsx"
+   },
+   {
+    "line": 5,
+    "path": "packages/email/src/lib/render.ts",
+    "text": "uses `NewEmailVerification` of packages/email/emails/auth/new-email-verification.tsx"
+   },
+   {
+    "line": 6,
+    "path": "packages/email/src/lib/render.ts",
+    "text": "uses `PasswordResetNotifyEmail` of packages/email/emails/auth/password-reset-notify-email.tsx"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "16 more"
+   }
+  ],
+  "action": "Move packages/email/emails/auth/account-deleted-email.tsx, packages/email/emails/auth/delete-account-email.tsx, packages/email/emails/auth/forgot-password-email.tsx and 18 more out of packages/email/emails/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 27,
+  "kind": "against-the-grain",
+  "subject": "apps/web/lib/authorization/",
+  "says": "is used by apps/web/lib/survey/ (7 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "apps/web/lib/authorization/source-scope.ts",
+    "text": "uses `getEffectiveVisibility`, `isAwaitingProjection`, `isNeverAcknowledged` of apps/web/lib/survey/visibility/policy.ts"
+   }
+  ],
+  "action": "Move apps/web/lib/survey/visibility/policy.ts out of apps/web/lib/survey/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 28,
+  "kind": "against-the-grain",
+  "subject": "apps/web/app/api/",
+  "says": "is used by apps/web/app/(app)/ (13 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "apps/web/app/api/internal/users/me/lib/operations.ts",
+    "text": "uses `getNotificationSettingsView` of apps/web/app/(app)/workspaces/[workspaceId]/settings/account/notifications/lib/notification-settings.ts"
+   },
+   {
+    "line": 10,
+    "path": "apps/web/app/api/internal/workspaces/lib/operations.ts",
+    "text": "uses `getWorkspacesByUserId`, `getWritableWorkspacesByUserId` of apps/web/app/(app)/workspaces/[workspaceId]/lib/workspace.ts"
+   }
+  ],
+  "action": "Hand these to apps/web/app/api/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 29,
+  "kind": "against-the-grain",
+  "subject": "apps/web/modules/custom-css/",
+  "says": "is used by apps/web/modules/brand-kits/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 17,
+    "path": "apps/web/modules/custom-css/lib/service.ts",
+    "text": "uses `invalidateBrandKitCaches` of apps/web/modules/brand-kits/lib/kit-cache.ts"
+   }
+  ],
+  "action": "Move apps/web/modules/brand-kits/lib/kit-cache.ts out of apps/web/modules/brand-kits/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 30,
+  "kind": "against-the-grain",
+  "subject": "apps/web/modules/survey/translations-excel/",
+  "says": "is used by apps/web/modules/survey/multi-language-surveys/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "apps/web/modules/survey/translations-excel/apply.ts",
+    "text": "uses `setTranslationAtPathMutable` of apps/web/modules/survey/multi-language-surveys/lib/utils.ts"
+   }
+  ],
+  "action": "Hand these to apps/web/modules/survey/translations-excel/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 31,
+  "kind": "against-the-grain",
+  "subject": "packages/js-core/src/lib/common/",
+  "says": "is used by packages/js-core/src/lib/survey/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "packages/js-core/src/lib/common/event-listeners.ts",
+    "text": "uses `addClickEventListener`, `addExitIntentListener`, `addPageUrlEventListeners` and 6 more of packages/js-core/src/lib/survey/no-code-action.ts"
+   }
+  ],
+  "action": "Hand these to packages/js-core/src/lib/common/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 32,
+  "kind": "against-the-grain",
+  "subject": "apps/web/modules/ee/workflows/lib/",
+  "says": "is used by apps/web/modules/ee/workflows/components/ (50 links), but reaches back into it in at least 9 places",
+  "exhibits": [
+   {
+    "line": 16,
+    "path": "apps/web/modules/ee/workflows/lib/if-else-conditions.ts",
+    "text": "uses `getResponseOptionIcon`, `getResponseSectionLabel` of apps/web/modules/ee/workflows/components/variable-picker/response-option-display.ts"
+   },
+   {
+    "line": 10,
+    "path": "apps/web/modules/ee/workflows/lib/node-registry.ts",
+    "text": "uses `WorkflowCreateInviteForm` of apps/web/modules/ee/workflows/components/inspector/workflow-create-invite-form.tsx"
+   },
+   {
+    "line": 11,
+    "path": "apps/web/modules/ee/workflows/lib/node-registry.ts",
+    "text": "uses `WorkflowEmailActionForm` of apps/web/modules/ee/workflows/components/inspector/workflow-email-action-form.tsx"
+   },
+   {
+    "line": 12,
+    "path": "apps/web/modules/ee/workflows/lib/node-registry.ts",
+    "text": "uses `WorkflowHttpRequestForm` of apps/web/modules/ee/workflows/components/inspector/workflow-http-request-form.tsx"
+   },
+   {
+    "line": 14,
+    "path": "apps/web/modules/ee/workflows/lib/node-registry.ts",
+    "text": "uses `WorkflowFilterForm`, `WorkflowIfElseForm` of apps/web/modules/ee/workflows/components/inspector/workflow-if-else-form.tsx"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "4 more"
+   }
+  ],
+  "action": "Hand these to apps/web/modules/ee/workflows/lib/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 33,
+  "kind": "against-the-grain",
+  "subject": "apps/web/lib/utils/",
+  "says": "is used by apps/web/lib/survey/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 15,
+    "path": "apps/web/lib/utils/recall.ts",
+    "text": "uses `getElementsFromBlocks` of apps/web/lib/survey/utils.ts"
+   }
+  ],
+  "action": "Hand these to apps/web/lib/utils/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 34,
+  "kind": "against-the-grain",
+  "subject": "apps/web/modules/ee/contacts/types/",
+  "says": "is used by apps/web/modules/ee/contacts/lib/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "apps/web/modules/ee/contacts/types/contact.ts",
+    "text": "uses `csv-import-limits` of apps/web/modules/ee/contacts/lib/csv-import-limits.ts"
+   }
+  ],
+  "action": "Move apps/web/modules/ee/contacts/lib/csv-import-limits.ts out of apps/web/modules/ee/contacts/lib/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 35,
+  "kind": "against-the-grain",
+  "subject": "apps/web/modules/storage/",
+  "says": "is used by apps/web/modules/ui/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "apps/web/modules/storage/file-upload-error.tsx",
+    "text": "uses `showStorageNotConfiguredToast` of apps/web/modules/ui/components/storage-not-configured-toast/lib/utils.tsx"
+   }
+  ],
+  "action": "Hand these to apps/web/modules/storage/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 36,
+  "kind": "against-the-grain",
+  "subject": "apps/web/modules/survey/import/",
+  "says": "is used by apps/web/modules/survey/excel-export/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "apps/web/modules/survey/import/core/read-upload.ts",
+    "text": "uses `EXCEL_EXPORT_SHEETS`, `ExcelExportNotRecognizedError`, `excelExportFromBook` and 1 more of apps/web/modules/survey/excel-export/read.ts"
+   }
+  ],
+  "action": "Hand these to apps/web/modules/survey/import/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 37,
+  "kind": "against-the-grain",
+  "subject": "apps/web/modules/ui/",
+  "says": "is used by apps/web/modules/upsell/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "apps/web/modules/ui/components/limits-reached-banner/index.tsx",
+    "text": "uses `UsageMeter` of apps/web/modules/upsell/components/upsell-parts.tsx"
+   }
+  ],
+  "action": "Hand these to apps/web/modules/ui/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 38,
+  "kind": "hub",
+  "subject": "apps/web/modules/ee/",
+  "says": "goes both ways with 16 directories beside it: 210 links in, 1351 out",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "apps/web/modules/ee/audit-logs/types/audit-log.ts",
+    "text": "`UNKNOWN_DATA` is taken by 4 of them"
+   },
+   {
+    "line": 122,
+    "path": "apps/web/modules/ee/audit-logs/types/audit-log.ts",
+    "text": "`TAuditAction` is taken by 3 of them"
+   },
+   {
+    "line": 124,
+    "path": "apps/web/modules/ee/audit-logs/types/audit-log.ts",
+    "text": "`TAuditStatus` is taken by 3 of them"
+   }
+  ],
+  "action": "Nothing in it is taken by most of them. See whether what they take and what puts them together are two things that share apps/web/modules/ee/."
+ },
+ {
+  "id": 39,
+  "kind": "written-twice",
+  "subject": "packages/js-core/, packages/sdk-core/",
+  "says": "declare 14 of the same concepts, each for itself; 6 have begun to differ",
+  "exhibits": [
+   {
+    "line": 32,
+    "path": "packages/sdk-core/src/lib/survey/embedded-data.ts",
+    "text": "`EmbeddedDataStore`: has also `bag`, `embeddedData`, `handOver`, `lastHandedOver` and 6 more"
+   },
+   {
+    "line": 36,
+    "path": "packages/sdk-core/src/types/debug.ts",
+    "text": "`TDebugSurveyEvent`: has also `TDebugFetchError`, `fetchError`"
+   },
+   {
+    "line": 28,
+    "path": "packages/sdk-core/src/lib/common/events.ts",
+    "text": "`TFormbricksEventPayloads`: has also `TSetupFailedReason`, `formbricks_setup_failed`, `formbricks_user_update_failed`, `reason`"
+   },
+   {
+    "line": 171,
+    "path": "packages/sdk-core/src/types/config.ts",
+    "text": "`TWorkspaceState`: has also `TPopupOpenerPayload`, `TPopupPayload`, `TTargetingSurvey`, `popupOpeners` and 1 more, lacks `TWorkspaceStateSurvey`"
+   },
+   {
+    "line": 76,
+    "path": "packages/sdk-core/src/types/config.ts",
+    "text": "`TWorkspaceStateSurvey`: lacks `TWorkspaceStyling`, `brandKitCustomCss`, `resolvedStyling`"
+   },
+   {
+    "line": 17,
+    "path": "packages/sdk-core/src/lib/common/timeout-stack.ts",
+    "text": "`TimeoutStack`: has also `TTimerId`, `cancelTimer`, lacks `clearTimeout`"
+   },
+   {
+    "line": 45,
+    "path": "packages/js-core/src/types/survey.ts",
+    "text": "`TActionClassNoCodeConfig`: the same names"
+   },
+   {
+    "line": 257,
+    "path": "packages/sdk-core/src/types/config.ts",
+    "text": "`TBaseStyling`: the same names"
+   },
+   {
+    "line": 351,
+    "path": "packages/sdk-core/src/types/config.ts",
+    "text": "`TLegacyConfig`: the same names"
+   },
+   {
+    "line": 194,
+    "path": "packages/sdk-core/src/types/config.ts",
+    "text": "`TUserState`: the same names"
+   },
+   {
+    "line": 45,
+    "path": "packages/sdk-core/src/web/visit-store.ts",
+    "text": "`TVisitState`: the same names"
+   },
+   {
+    "line": 64,
+    "path": "packages/sdk-core/src/types/config.ts",
+    "text": "`TWorkspaceStateActionClass`: the same names"
+   },
+   {
+    "line": 49,
+    "path": "packages/sdk-core/src/types/config.ts",
+    "text": "`TWorkspaceStateLanguage`: the same names"
+   },
+   {
+    "line": 158,
+    "path": "packages/sdk-core/src/types/config.ts",
+    "text": "`TWorkspaceStateSettings`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 40,
+  "kind": "written-twice",
+  "subject": "SurveyBaseProps",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "packages/js-core/src/types/survey.ts",
+    "text": "`TFileUploadParams`, `TResponseData`, `TResponseUpdate`, `TSurveyStyling`, `TUploadFileConfig`, `TWorkspaceStateSurvey` and 30 more"
+   },
+   {
+    "line": 75,
+    "path": "packages/types/formbricks-surveys.ts",
+    "text": "has also `TJsFileUploadParams`, `TJsWorkspaceStateSurvey`, `TResponseHiddenFieldValue`, `TSurveyCardLogo` and 13 more, lacks `TFileUploadParams`, `TWorkspaceStateSurvey`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 41,
+  "kind": "written-twice",
+  "subject": "CardProps",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "apps/web/modules/ui/components/card/index.tsx",
+    "text": "`HTMLAttributes`, `HTMLDivElement`, `React`, `ReactNode`, `connectHref`, `connectNewTab` and 9 more"
+   },
+   {
+    "line": 6,
+    "path": "apps/web/modules/ui/components/integration-card/index.tsx",
+    "text": "has also `disabled`, lacks `HTMLAttributes`, `HTMLDivElement`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 42,
+  "kind": "written-twice",
+  "subject": "TExportCounts",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 90,
+    "path": "apps/web/app/(app)/workspaces/[workspaceId]/surveys/[surveyId]/(analysis)/components/export-client.ts",
+    "text": "`TExcelSizeVerdict`, `TExcelSizing`, `TExportColumnGroup`, `columnGroups`, `excel`, `excelSizing` and 5 more"
+   },
+   {
+    "line": 116,
+    "path": "apps/web/app/api/(internal)/surveys/[surveyId]/export/lib/export-response.ts",
+    "text": "lacks `kind`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 43,
+  "kind": "written-twice",
+  "subject": "TConditionValues",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 366,
+    "path": "apps/web/lib/surveyLogic/utils.ts",
+    "text": "`TSingleCondition`, `TSurveyElement`, `condition`, `dateOrder`, `leftField`, `leftValue` and 2 more"
+   },
+   {
+    "line": 321,
+    "path": "packages/surveys/src/lib/logic.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 44,
+  "kind": "written-twice",
+  "subject": "TPrismaSurveyRead",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 31,
+    "path": "apps/web/lib/survey/utils.ts",
+    "text": "`Parameters`, `id`, `sanitizeThemeStyling`, `segment`, `styling`, `surveys` and 1 more"
+   },
+   {
+    "line": 9,
+    "path": "apps/web/modules/survey/lib/utils.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 45,
+  "kind": "written-twice",
+  "subject": "TContactAttributeWithKeyInfo",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 18,
+    "path": "apps/web/modules/ee/contacts/[contactId]/components/contact-control-bar.tsx",
+    "text": "`TContactAttributeDataType`, `dataType`, `key`, `name`, `value`"
+   },
+   {
+    "line": 28,
+    "path": "apps/web/modules/ee/contacts/components/edit-contact-attributes-modal.tsx",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 46,
+  "kind": "leak",
+  "subject": "apps/web/lib/upgrade/online/runtime.ts",
+  "says": "deals with storage itself; names that say so were found in none of the 6 other business files in apps/web/lib/upgrade/online/",
+  "exhibits": [
+   {
+    "line": 37,
+    "path": "apps/web/lib/upgrade/online/runtime.ts",
+    "text": "business: `sessionAffinity`, `preflight`, `retirementStarted`, `retireSourceConsumers`, `jobDrainTimeoutSeconds` and 4 more"
+   },
+   {
+    "line": 47,
+    "path": "apps/web/lib/upgrade/online/runtime.ts",
+    "text": "storage: `sql`, `DATABASE_URL`, `MIGRATE_DATABASE_URL`, `connection`, `getMigrationDatabaseUrl` and 2 more"
+   }
+  ],
+  "action": "Move what deals with storage out of apps/web/lib/upgrade/online/, and hand this file the result."
+ },
+ {
+  "id": 47,
+  "kind": "two-in-one",
+  "subject": "packages/types/surveys/validation-rules.ts",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 16,
+    "path": "packages/types/surveys/validation-rules.ts",
+    "text": "only apps/web/app/api/v3/surveys/ uses `ZValidationRuleType`, `getSurveyCtaUrlIssues`, `getSurveyMaxRankedIssues`"
+   },
+   {
+    "line": 419,
+    "path": "packages/types/surveys/validation-rules.ts",
+    "text": "only packages/surveys/src/lib/validation/ uses `TValidationError`, `TValidationResult`, `TValidationRuleParams`, `TValidationRuleParamsContains` and 22 more"
+   }
+  ],
+  "action": "Give each place its part. 11 other names are used in several places and can stay."
+ },
+ {
+  "id": 48,
+  "kind": "two-in-one",
+  "subject": "packages/surveys/src/lib/utils.ts",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 71,
+    "path": "packages/surveys/src/lib/utils.ts",
+    "text": "only packages/surveys/src/components/elements/ uses `getShuffledChoicesIds`, `getShuffledRowIndices`, `isFileTypeAllowed`"
+   },
+   {
+    "line": 120,
+    "path": "packages/surveys/src/lib/utils.ts",
+    "text": "only packages/surveys/src/components/general/ uses `calculateElementIdx`, `findBlockByElementId`, `getDefaultLanguageCode`, `getSurveyLanguageTag` and 2 more"
+   }
+  ],
+  "action": "Give each place its part. 3 other names are used in several places and can stay."
+ },
+ {
+  "id": 49,
+  "kind": "two-in-one",
+  "subject": "apps/web/modules/ee/data-retention/lib/display.ts",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 54,
+    "path": "apps/web/modules/ee/data-retention/lib/display.ts",
+    "text": "only apps/web/modules/ee/data-retention/components/history/ uses `createRetentionCountFormatter`, `formatRetentionRunTime`, `getRetentionHistoryCounts`"
+   },
+   {
+    "line": 171,
+    "path": "apps/web/modules/ee/data-retention/lib/display.ts",
+    "text": "only apps/web/modules/ee/data-retention/components/survey/ uses `getArchiveSurveyWarning`, `getSurveyRetentionDueWarning`, `getSurveyRetentionExemptLines`, `getSurveyRetentionLines`"
+   }
+  ],
+  "action": "Give each place its part. 3 other names are used in several places and can stay."
+ },
+ {
+  "id": 50,
+  "kind": "two-in-one",
+  "subject": "apps/web/modules/embedded-data/settings/lib/library-field.ts",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 74,
+    "path": "apps/web/modules/embedded-data/settings/lib/library-field.ts",
+    "text": "only apps/web/modules/survey/editor/components/ uses `getAuthorableSources`, `getDataTypesForSource`, `isLockableSource`, `narrowDataTypeToSource`"
+   },
+   {
+    "line": 182,
+    "path": "apps/web/modules/embedded-data/settings/lib/library-field.ts",
+    "text": "only apps/web/modules/survey/editor/lib/ uses `describeRowIssues`, `formatDefaultValueDraft`, `parseDefaultValueDraft`"
+   }
+  ],
+  "action": "Give each place its part: nothing would be left."
+ }
+]

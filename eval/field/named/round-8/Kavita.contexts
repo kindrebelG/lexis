@@ -1,0 +1,14 @@
+library scanning and ingestion: Watching folders and scanning them, parsing filenames, archives, EPUB and PDF metadata, and reporting media errors.
+library catalogue: Libraries, series, volumes, chapters, people, genres, tags, ratings and their editing, browsing and downloading.
+covers and image processing: Cover selection and generation, image conversion and colour extraction.
+reading and progress: The manga, book and PDF readers, progress, bookmarks, reading profiles, sessions and client devices.
+annotations: Highlights, notes and personal tables of contents in the book reader.
+reading lists and collections: Reading lists, CBL import and export, collections and want-to-read.
+Kavita+ and external metadata: Licence, external metadata matching, recommendations, reviews, scrobbling and their audit trail.
+device sync and third-party clients: Kobo, KOReader, OPDS, Tachiyomi and send-to-device.
+search, filters and navigation: Search, filter queries, smart filters and the dashboard and side-nav streams.
+statistics: Server and user reading statistics and charts.
+users and access: Accounts, login, OIDC, auth keys, roles, age restriction, invitations and user preferences.
+themes and fonts: Site and book themes, fonts and key bindings.
+email: Sending mail, templates and email history.
+server administration: Server settings, scheduled tasks, backups, cleanup, updates, logs, activity and debug export.

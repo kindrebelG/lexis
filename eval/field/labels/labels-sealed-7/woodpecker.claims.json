@@ -1,0 +1,88 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "web/src/compositions/ and web/src/store/",
+  "says": "use each other: 4 links from web/src/compositions/ to web/src/store/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "web/src/store/pipelines.ts",
+    "text": "uses `useApiClient` of web/src/compositions/useApiClient.ts, as does 1 other file of web/src/store/"
+   },
+   {
+    "line": 6,
+    "path": "web/src/store/repos.ts",
+    "text": "uses `useConfig` of web/src/compositions/useConfig.ts"
+   },
+   {
+    "line": 7,
+    "path": "web/src/store/repos.ts",
+    "text": "uses `usePaginate` of web/src/compositions/usePaginate.ts"
+   }
+  ],
+  "action": "Consider web/src/compositions/useApiClient.ts, web/src/compositions/useConfig.ts for web/src/store/: 1 link from web/src/store/ to web/src/compositions/ would be left. Tried on the links only."
+ },
+ {
+  "id": 1,
+  "kind": "copied-directory",
+  "subject": "cli/admin, cli/org and 1 more",
+  "says": "3 directories hold nearly the same files: `registry/registry_add.go`, `registry/registry_list.go`, `registry/registry_set.go`, `registry/registry_show.go` and 4 more",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "cli/admin/registry/registry_add.go",
+    "text": "cli/admin/ has 8 of them"
+   },
+   {
+    "line": 1,
+    "path": "cli/org/registry/registry_add.go",
+    "text": "cli/org/ has 8 of them"
+   },
+   {
+    "line": 1,
+    "path": "cli/repo/registry/registry_add.go",
+    "text": "cli/repo/ has 8 of them"
+   }
+  ],
+  "action": "If they are kept as snapshots, leave them out with an `.ignore` file: every number here counts them too. If all are in use, make them one."
+ },
+ {
+  "id": 2,
+  "kind": "copied-directory",
+  "subject": "server/forge/forgejo, server/forge/gitea",
+  "says": "2 directories hold nearly the same files: `helper.go`, `parse.go`, `types.go`",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "server/forge/forgejo/helper.go",
+    "text": "server/forge/forgejo/ has 3 of them"
+   },
+   {
+    "line": 1,
+    "path": "server/forge/gitea/helper.go",
+    "text": "server/forge/gitea/ has 3 of them"
+   }
+  ],
+  "action": "If they are kept as snapshots, leave them out with an `.ignore` file: every number here counts them too. If all are in use, make them one."
+ },
+ {
+  "id": 3,
+  "kind": "two-in-one",
+  "subject": "rpc/proto/woodpecker_grpc.pb.go",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 537,
+    "path": "rpc/proto/woodpecker_grpc.pb.go",
+    "text": "only agent/rpc/ uses `NewWoodpeckerAuthClient`, `NewWoodpeckerClient`, `WoodpeckerAuthClient`, `WoodpeckerClient`"
+   },
+   {
+    "line": 579,
+    "path": "rpc/proto/woodpecker_grpc.pb.go",
+    "text": "only server/rpc/ uses `RegisterWoodpeckerAuthServer`, `RegisterWoodpeckerServer`, `UnimplementedWoodpeckerAuthServer`, `UnimplementedWoodpeckerServer`"
+   }
+  ],
+  "action": "Give each place its part: nothing would be left."
+ }
+]

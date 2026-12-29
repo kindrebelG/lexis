@@ -1,0 +1,22 @@
+# Core business vocabulary: nouns that are common in library code too but
+# almost always mean the business when they appear in application code.
+# Forced to the domain layer before any background-frequency evidence.
+[domain]
+user member customer account person people contact profile team organization company
+tenant workspace project owner admin staff employee role guest visitor subscriber
+recipient sender audience follower friend author editor reviewer approver
+order cart checkout invoice receipt payment refund charge subscription plan price pricing cost amount
+balance credit debit debt loan budget expense income revenue tax discount coupon fee fund wallet
+product sku catalog inventory stock warehouse shipment shipping delivery parcel supplier vendor
+booking reservation appointment schedule shift venue seat ticket trip
+message conversation chat comment reply post article story letter note memo
+campaign newsletter unsubscribe lead deal opportunity proposal quote contract agreement
+policy claim premium patient doctor clinic prescription diagnosis treatment student course lesson grade
+teacher enrollment exam assignment recipe ingredient dish meal restaurant
+game player score quest guild tournament
+language subject topic category review rating feedback survey question answer
+project milestone issue sprint
+spam occurrence
+# modern business nouns missing from older English word lists
+playlist unsubscribe workspace inbox checkout signup onboarding podcast livestream emoji
+storefront marketplace payout payee chargeback paywall waitlist

@@ -1,0 +1,1435 @@
+{
+ "Jackett-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "src/Jackett.Common/Utils",
+    "src/Jackett.Common/Utils/ParseUtil.cs"
+   ],
+   "files": [
+    "src/Jackett.Common/Utils/ParseUtil.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/Jackett.Test",
+    "src/Jackett.Common"
+   ],
+   "files": [
+    "src/Jackett.Common/Indexers/BaseIndexer.cs",
+    "src/Jackett.Common/Indexers/IIndexer.cs",
+    "src/Jackett.Common/Models/Config/RuntimeSettings.cs",
+    "src/Jackett.Common/Models/IndexerConfig/ConfigurationData.cs",
+    "src/Jackett.Common/Models/IndexerConfigurationStatus.cs",
+    "src/Jackett.Common/Models/ReleaseInfo.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/Jackett.Server/Services/ServerService.cs"
+   ],
+   "files": [
+    "src/Jackett.Server/Services/ServerService.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "DownloadController"
+   ],
+   "files": [
+    "src/DateTimeRoutines/DownloadController.cs"
+   ],
+   "source": "src/Jackett.Server/Controllers/DownloadController.cs"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/Jackett.Common/Services_common"
+   ],
+   "files": [
+    "src/Jackett.Common/Services_common/CacheService.cs",
+    "src/Jackett.Common/Services_common/ConfigurationService.cs",
+    "src/Jackett.Common/Services_common/ImdbResolver.cs",
+    "src/Jackett.Common/Services_common/IndexerConfigurationService.cs",
+    "src/Jackett.Common/Services_common/IndexerManagerService.cs",
+    "src/Jackett.Common/Services_common/LogCacheService.cs",
+    "src/Jackett.Common/Services_common/ProcessService.cs",
+    "src/Jackett.Common/Services_common/SerializeService.cs",
+    "src/Jackett.Common/Services_common/SpinService.cs",
+    "src/Jackett.Common/Services_common/TrayLockService.cs",
+    "src/Jackett.Common/Services_common/UpdateService.cs",
+    "src/Jackett.Common/Services_common/WindowsServiceConfigService.cs"
+   ],
+   "source": null
+  }
+ ],
+ "Jackett-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "src/Jackett.Common",
+    "src/Jackett.Common/Services/Interfaces/IServerService.cs"
+   ],
+   "files": [
+    "src/Jackett.Common/Services/Interfaces/IServerService.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/Jackett.Test",
+    "src/Jackett.Common"
+   ],
+   "files": [
+    "src/Jackett.Common/Indexers/BaseIndexer.cs",
+    "src/Jackett.Common/Indexers/IIndexer.cs",
+    "src/Jackett.Common/Models/Config/RuntimeSettings.cs",
+    "src/Jackett.Common/Models/IndexerConfig/ConfigurationData.cs",
+    "src/Jackett.Common/Models/IndexerConfigurationStatus.cs",
+    "src/Jackett.Common/Models/ReleaseInfo.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "src/Jackett.Server/Controllers/IndexerApiController.cs"
+   ],
+   "files": [
+    "src/Jackett.Server/Controllers/IndexerApiController.cs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "StringExtensions"
+   ],
+   "files": [
+    "src/Jackett.Common/Models/Config/StringExtensions.cs"
+   ],
+   "source": "src/Jackett.Common/Extensions/StringExtensions.cs"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "src/Jackett.Common/Models/IndexerConfig_core"
+   ],
+   "files": [
+    "src/Jackett.Common/Models/IndexerConfig_core/ConfigurationData.cs",
+    "src/Jackett.Common/Models/IndexerConfig_core/ConfigurationDataAPIKey.cs",
+    "src/Jackett.Common/Models/IndexerConfig_core/ConfigurationDataAPIKeyAndRSSKey.cs",
+    "src/Jackett.Common/Models/IndexerConfig_core/ConfigurationDataAPILoginWithUserAndPasskeyAndFilter.cs",
+    "src/Jackett.Common/Models/IndexerConfig_core/ConfigurationDataBasicLogin.cs",
+    "src/Jackett.Common/Models/IndexerConfig_core/ConfigurationDataBasicLoginWith2FA.cs",
+    "src/Jackett.Common/Models/IndexerConfig_core/ConfigurationDataBasicLoginWithEmail.cs",
+    "src/Jackett.Common/Models/IndexerConfig_core/ConfigurationDataBasicLoginWithFilter.cs",
+    "src/Jackett.Common/Models/IndexerConfig_core/ConfigurationDataBasicLoginWithPID.cs",
+    "src/Jackett.Common/Models/IndexerConfig_core/ConfigurationDataCaptchaLogin.cs",
+    "src/Jackett.Common/Models/IndexerConfig_core/ConfigurationDataCookie.cs",
+    "src/Jackett.Common/Models/IndexerConfig_core/ConfigurationDataCookieUA.cs",
+    "src/Jackett.Common/Models/IndexerConfig_core/ConfigurationDataPasskey.cs",
+    "src/Jackett.Common/Models/IndexerConfig_core/ConfigurationDataPinNumber.cs",
+    "src/Jackett.Common/Models/IndexerConfig_core/ConfigurationDataUserPasskey.cs"
+   ],
+   "source": null
+  }
+ ],
+ "authelia-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "internal/middlewares",
+    "internal/middlewares/types.go"
+   ],
+   "files": [
+    "internal/middlewares/types.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "internal/handlers",
+    "internal/model"
+   ],
+   "files": [
+    "internal/model/authorization.go",
+    "internal/model/external_identity_link.go",
+    "internal/model/identity_verification.go",
+    "internal/model/oidc.go",
+    "internal/model/one_time_code.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "internal/identity/provider_plex.go"
+   ],
+   "files": [
+    "internal/identity/provider_plex.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "ZXCVBNPasswordPolicyProvider"
+   ],
+   "files": [
+    "internal/cache/password_policy.go"
+   ],
+   "source": "internal/middlewares/password_policy.go"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "internal/identity_common"
+   ],
+   "files": [
+    "internal/identity_common/amr.go",
+    "internal/identity_common/claims_mapping.go",
+    "internal/identity_common/const.go",
+    "internal/identity_common/discovery.go",
+    "internal/identity_common/doc.go",
+    "internal/identity_common/identity.go",
+    "internal/identity_common/par.go",
+    "internal/identity_common/provider_discord.go",
+    "internal/identity_common/provider_github.go",
+    "internal/identity_common/provider_openid_connect.go",
+    "internal/identity_common/provider_plex.go",
+    "internal/identity_common/registry.go",
+    "internal/identity_common/types.go",
+    "internal/identity_common/userinfo.go",
+    "internal/identity_common/validate.go"
+   ],
+   "source": null
+  }
+ ],
+ "authelia-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "internal/configuration",
+    "internal/configuration/validator/keys.go"
+   ],
+   "files": [
+    "internal/configuration/validator/keys.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "internal/handlers",
+    "internal/model"
+   ],
+   "files": [
+    "internal/model/authorization.go",
+    "internal/model/external_identity_link.go",
+    "internal/model/identity_verification.go",
+    "internal/model/oidc.go",
+    "internal/model/one_time_code.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "internal/notification/notifier.go"
+   ],
+   "files": [
+    "internal/notification/notifier.go"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "CommitMessageTmpl"
+   ],
+   "files": [
+    "internal/oidc/conformance/cmd_commit_msg.go"
+   ],
+   "source": "cmd/authelia-gen/cmd_commit_msg.go"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "web/src/services_common"
+   ],
+   "files": [
+    "web/src/services_common/AdminSessionElevation.ts",
+    "web/src/services_common/Api.ts",
+    "web/src/services_common/CapsLock.ts",
+    "web/src/services_common/ChangePassword.ts",
+    "web/src/services_common/Claims.ts",
+    "web/src/services_common/Client.ts",
+    "web/src/services_common/Configuration.ts",
+    "web/src/services_common/ConsentOpenIDConnect.ts",
+    "web/src/services_common/ErrorCode.ts",
+    "web/src/services_common/ExternalIdentity.ts",
+    "web/src/services_common/GroupManagement.ts",
+    "web/src/services_common/LocalStorage.ts",
+    "web/src/services_common/LocaleInformation.ts",
+    "web/src/services_common/OneTimePassword.ts",
+    "web/src/services_common/Password.ts",
+    "web/src/services_common/PasswordPolicyConfiguration.ts",
+    "web/src/services_common/PushNotification.ts",
+    "web/src/services_common/QueryClient.ts",
+    "web/src/services_common/RateLimit.ts",
+    "web/src/services_common/RegisterDevice.ts",
+    "web/src/services_common/ResetPassword.ts",
+    "web/src/services_common/SafeRedirection.ts",
+    "web/src/services_common/ServiceError.ts",
+    "web/src/services_common/SignIn.ts",
+    "web/src/services_common/SignOut.ts",
+    "web/src/services_common/State.ts",
+    "web/src/services_common/UserInfo.ts",
+    "web/src/services_common/UserInfoTOTPConfiguration.ts",
+    "web/src/services_common/UserManagement.ts",
+    "web/src/services_common/UserRecoveryCodes.ts",
+    "web/src/services_common/UserSessionElevation.ts",
+    "web/src/services_common/UserWebAuthnCredentials.ts",
+    "web/src/services_common/WebAuthn.ts"
+   ],
+   "source": null
+  }
+ ],
+ "dawarich-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "app/jobs",
+    "app/jobs/enhanced_import/destroy_job.rb"
+   ],
+   "files": [
+    "app/jobs/enhanced_import/destroy_job.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "db",
+    "config"
+   ],
+   "files": [
+    "config/initializers/03_dawarich_settings.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "app/services/air_trail/connection_tester.rb"
+   ],
+   "files": [
+    "app/services/air_trail/connection_tester.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "none": true
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "app/services/achievements_core"
+   ],
+   "files": [
+    "app/services/achievements_core/api_collection.rb",
+    "app/services/achievements_core/city_artwork.rb",
+    "app/services/achievements_core/city_rule.rb",
+    "app/services/achievements_core/collectible_presenter.rb",
+    "app/services/achievements_core/collection_checker.rb",
+    "app/services/achievements_core/collection_schedule.rb",
+    "app/services/achievements_core/country_dwell_calculator.rb",
+    "app/services/achievements_core/geographic_regions.rb",
+    "app/services/achievements_core/geographic_results.rb",
+    "app/services/achievements_core/globe_artwork.rb",
+    "app/services/achievements_core/grid_dwell_calculator.rb",
+    "app/services/achievements_core/load_disputed_areas.rb",
+    "app/services/achievements_core/load_regions.rb",
+    "app/services/achievements_core/location_timezone.rb",
+    "app/services/achievements_core/merge_selections.rb",
+    "app/services/achievements_core/migrate_exploration_state.rb",
+    "app/services/achievements_core/observation_history.rb",
+    "app/services/achievements_core/observed_time.rb",
+    "app/services/achievements_core/og_image.rb",
+    "app/services/achievements_core/park_artwork.rb",
+    "app/services/achievements_core/place_history.rb",
+    "app/services/achievements_core/planned_rows.rb",
+    "app/services/achievements_core/privacy_fingerprint.rb",
+    "app/services/achievements_core/region_set_checker.rb",
+    "app/services/achievements_core/region_silhouettes.rb",
+    "app/services/achievements_core/registry.rb",
+    "app/services/achievements_core/return_rule.rb",
+    "app/services/achievements_core/seasons_rule.rb",
+    "app/services/achievements_core/series_artwork.rb",
+    "app/services/achievements_core/set_presenter.rb",
+    "app/services/achievements_core/summary_presenter.rb",
+    "app/services/achievements_core/unlock_card_presenter.rb",
+    "app/services/achievements_core/unlock_deck.rb"
+   ],
+   "source": null
+  }
+ ],
+ "dawarich-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "app/jobs",
+    "app/jobs/enhanced_import/extract_job.rb"
+   ],
+   "files": [
+    "app/jobs/enhanced_import/extract_job.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "db",
+    "config"
+   ],
+   "files": [
+    "config/initializers/03_dawarich_settings.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "app/channels/map_edits_channel.rb"
+   ],
+   "files": [
+    "app/channels/map_edits_channel.rb"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "none": true
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "app/controllers/api/v1_common"
+   ],
+   "files": [
+    "app/controllers/api/v1_common/achievements_controller.rb",
+    "app/controllers/api/v1_common/areas_controller.rb",
+    "app/controllers/api/v1_common/demo_data_controller.rb",
+    "app/controllers/api/v1_common/digests_controller.rb",
+    "app/controllers/api/v1_common/flights_controller.rb",
+    "app/controllers/api/v1_common/geofence_events_controller.rb",
+    "app/controllers/api/v1_common/health_controller.rb",
+    "app/controllers/api/v1_common/imports_controller.rb",
+    "app/controllers/api/v1_common/insights_controller.rb",
+    "app/controllers/api/v1_common/locations_controller.rb",
+    "app/controllers/api/v1_common/mcp_controller.rb",
+    "app/controllers/api/v1_common/notes_controller.rb",
+    "app/controllers/api/v1_common/photos_controller.rb",
+    "app/controllers/api/v1_common/places_controller.rb",
+    "app/controllers/api/v1_common/plan_controller.rb",
+    "app/controllers/api/v1_common/points_controller.rb",
+    "app/controllers/api/v1_common/recalculations_controller.rb",
+    "app/controllers/api/v1_common/residency_controller.rb",
+    "app/controllers/api/v1_common/settings_controller.rb",
+    "app/controllers/api/v1_common/stats_controller.rb",
+    "app/controllers/api/v1_common/subscriptions_controller.rb",
+    "app/controllers/api/v1_common/tags_controller.rb",
+    "app/controllers/api/v1_common/timeline_controller.rb",
+    "app/controllers/api/v1_common/tracks_controller.rb",
+    "app/controllers/api/v1_common/trips_controller.rb",
+    "app/controllers/api/v1_common/users_controller.rb",
+    "app/controllers/api/v1_common/visits_controller.rb",
+    "app/controllers/api/v1_common/webhooks_controller.rb"
+   ],
+   "source": null
+  }
+ ],
+ "dolphinscheduler-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "dolphinscheduler-master/src/main/java/org/apache/dolphinscheduler/server/master/engine/graph",
+    "dolphinscheduler-master/src/main/java/org/apache/dolphinscheduler/server/master/engine/graph/WorkflowExecutionGraph.java"
+   ],
+   "files": [
+    "dolphinscheduler-master/src/main/java/org/apache/dolphinscheduler/server/master/engine/graph/WorkflowExecutionGraph.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "dolphinscheduler-task-executor/src/main/java/org/apache/dolphinscheduler/task/executor/eventbus",
+    "dolphinscheduler-task-executor/src/main/java/org/apache/dolphinscheduler/task/executor/events"
+   ],
+   "files": [
+    "dolphinscheduler-task-executor/src/main/java/org/apache/dolphinscheduler/task/executor/events/AbstractTaskExecutorLifecycleEvent.java",
+    "dolphinscheduler-task-executor/src/main/java/org/apache/dolphinscheduler/task/executor/events/IReportableTaskExecutorLifecycleEvent.java",
+    "dolphinscheduler-task-executor/src/main/java/org/apache/dolphinscheduler/task/executor/events/ITaskExecutorLifecycleEvent.java",
+    "dolphinscheduler-task-executor/src/main/java/org/apache/dolphinscheduler/task/executor/events/TaskExecutorDispatchedLifecycleEvent.java",
+    "dolphinscheduler-task-executor/src/main/java/org/apache/dolphinscheduler/task/executor/events/TaskExecutorFailedLifecycleEvent.java",
+    "dolphinscheduler-task-executor/src/main/java/org/apache/dolphinscheduler/task/executor/events/TaskExecutorFinalizeLifecycleEvent.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "dolphinscheduler-master/src/main/java/org/apache/dolphinscheduler/server/master/engine/command/handler/AbstractCommandHandler.java"
+   ],
+   "files": [
+    "dolphinscheduler-master/src/main/java/org/apache/dolphinscheduler/server/master/engine/command/handler/AbstractCommandHandler.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "AlertRegistryClient"
+   ],
+   "files": [
+    "dolphinscheduler-common/src/main/java/org/apache/dolphinscheduler/common/utils/placeholder/AlertRegistryClient.java"
+   ],
+   "source": "dolphinscheduler-alert/dolphinscheduler-alert-server/src/main/java/org/apache/dolphinscheduler/alert/registry/AlertRegistryClient.java"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "dolphinscheduler-registry/dolphinscheduler-registry-api/src/main/java/org/apache/dolphinscheduler/registry/api_shared"
+   ],
+   "files": [
+    "dolphinscheduler-registry/dolphinscheduler-registry-api/src/main/java/org/apache/dolphinscheduler/registry/api_shared/ConnectionListener.java",
+    "dolphinscheduler-registry/dolphinscheduler-registry-api/src/main/java/org/apache/dolphinscheduler/registry/api_shared/ConnectionState.java",
+    "dolphinscheduler-registry/dolphinscheduler-registry-api/src/main/java/org/apache/dolphinscheduler/registry/api_shared/Event.java",
+    "dolphinscheduler-registry/dolphinscheduler-registry-api/src/main/java/org/apache/dolphinscheduler/registry/api_shared/Registry.java",
+    "dolphinscheduler-registry/dolphinscheduler-registry-api/src/main/java/org/apache/dolphinscheduler/registry/api_shared/RegistryClient.java",
+    "dolphinscheduler-registry/dolphinscheduler-registry-api/src/main/java/org/apache/dolphinscheduler/registry/api_shared/RegistryConfiguration.java",
+    "dolphinscheduler-registry/dolphinscheduler-registry-api/src/main/java/org/apache/dolphinscheduler/registry/api_shared/RegistryConstants.java",
+    "dolphinscheduler-registry/dolphinscheduler-registry-api/src/main/java/org/apache/dolphinscheduler/registry/api_shared/RegistryException.java",
+    "dolphinscheduler-registry/dolphinscheduler-registry-api/src/main/java/org/apache/dolphinscheduler/registry/api_shared/RegistryLock.java",
+    "dolphinscheduler-registry/dolphinscheduler-registry-api/src/main/java/org/apache/dolphinscheduler/registry/api_shared/SelfFailoverMonitor.java",
+    "dolphinscheduler-registry/dolphinscheduler-registry-api/src/main/java/org/apache/dolphinscheduler/registry/api_shared/SubscribeListener.java"
+   ],
+   "source": null
+  }
+ ],
+ "dolphinscheduler-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "dolphinscheduler-dao/src/main/java/org/apache/dolphinscheduler/dao/entity",
+    "dolphinscheduler-dao/src/main/java/org/apache/dolphinscheduler/dao/entity/TaskGroupQueue.java"
+   ],
+   "files": [
+    "dolphinscheduler-dao/src/main/java/org/apache/dolphinscheduler/dao/entity/TaskGroupQueue.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "dolphinscheduler-dao",
+    "dolphinscheduler-task-plugin"
+   ],
+   "files": [
+    "dolphinscheduler-task-plugin/dolphinscheduler-task-api/src/main/java/org/apache/dolphinscheduler/plugin/task/api/TaskPluginException.java",
+    "dolphinscheduler-task-plugin/dolphinscheduler-task-api/src/main/java/org/apache/dolphinscheduler/plugin/task/api/enums/DependResult.java",
+    "dolphinscheduler-task-plugin/dolphinscheduler-task-api/src/main/java/org/apache/dolphinscheduler/plugin/task/api/enums/TaskExecutionStatus.java",
+    "dolphinscheduler-task-plugin/dolphinscheduler-task-api/src/main/java/org/apache/dolphinscheduler/plugin/task/api/enums/TaskTimeoutStrategy.java",
+    "dolphinscheduler-task-plugin/dolphinscheduler-task-api/src/main/java/org/apache/dolphinscheduler/plugin/task/api/model/DateInterval.java",
+    "dolphinscheduler-task-plugin/dolphinscheduler-task-api/src/main/java/org/apache/dolphinscheduler/plugin/task/api/model/DependentItem.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/validator/resource/AbstractResourceTransformer.java"
+   ],
+   "files": [
+    "dolphinscheduler-api/src/main/java/org/apache/dolphinscheduler/api/validator/resource/AbstractResourceTransformer.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "RpcAuthenticationHandler"
+   ],
+   "files": [
+    "dolphinscheduler-extract/dolphinscheduler-extract-base/src/main/java/org/apache/dolphinscheduler/extract/base/metrics/RpcAuthenticationHandler.java"
+   ],
+   "source": "dolphinscheduler-extract/dolphinscheduler-extract-base/src/main/java/org/apache/dolphinscheduler/extract/base/authentication/RpcAuthenticationHandler.java"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "dolphinscheduler-task-plugin/dolphinscheduler-task-datax/src/main/java/org/apache/dolphinscheduler/plugin/task/datax_core"
+   ],
+   "files": [
+    "dolphinscheduler-task-plugin/dolphinscheduler-task-datax/src/main/java/org/apache/dolphinscheduler/plugin/task/datax_core/DataxParameters.java",
+    "dolphinscheduler-task-plugin/dolphinscheduler-task-datax/src/main/java/org/apache/dolphinscheduler/plugin/task/datax_core/DataxTask.java",
+    "dolphinscheduler-task-plugin/dolphinscheduler-task-datax/src/main/java/org/apache/dolphinscheduler/plugin/task/datax_core/DataxTaskChannel.java",
+    "dolphinscheduler-task-plugin/dolphinscheduler-task-datax/src/main/java/org/apache/dolphinscheduler/plugin/task/datax_core/DataxTaskChannelFactory.java",
+    "dolphinscheduler-task-plugin/dolphinscheduler-task-datax/src/main/java/org/apache/dolphinscheduler/plugin/task/datax_core/DataxTaskExecutionContext.java",
+    "dolphinscheduler-task-plugin/dolphinscheduler-task-datax/src/main/java/org/apache/dolphinscheduler/plugin/task/datax_core/DataxUtils.java"
+   ],
+   "source": null
+  }
+ ],
+ "metersphere-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "backend/services/case-management/src/main/java/io/metersphere/functional/dto",
+    "backend/services/case-management/src/main/java/io/metersphere/functional/dto/BaseFunctionalCaseBatchDTO.java"
+   ],
+   "files": [
+    "backend/services/case-management/src/main/java/io/metersphere/functional/dto/BaseFunctionalCaseBatchDTO.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "backend/services/system-setting/src/main/java/io/metersphere/system/mapper",
+    "backend/services/system-setting/src/main/java/io/metersphere/system/dto"
+   ],
+   "files": [
+    "backend/services/system-setting/src/main/java/io/metersphere/system/dto/BatchExecTaskReportDTO.java",
+    "backend/services/system-setting/src/main/java/io/metersphere/system/dto/CommentUserInfo.java",
+    "backend/services/system-setting/src/main/java/io/metersphere/system/dto/OperationHistoryDTO.java",
+    "backend/services/system-setting/src/main/java/io/metersphere/system/dto/OptionDisabledDTO.java",
+    "backend/services/system-setting/src/main/java/io/metersphere/system/dto/OrgUserExtend.java",
+    "backend/services/system-setting/src/main/java/io/metersphere/system/dto/OrganizationCountDTO.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "backend/services/system-setting/src/main/java/io/metersphere/system/notice/utils/MessageTemplateUtils.java"
+   ],
+   "files": [
+    "backend/services/system-setting/src/main/java/io/metersphere/system/notice/utils/MessageTemplateUtils.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "CurlHandlerChain"
+   ],
+   "files": [
+    "backend/services/system-setting/src/main/java/io/metersphere/system/uid/buffer/CurlHandlerChain.java"
+   ],
+   "source": "backend/services/api-test/src/main/java/io/metersphere/api/curl/handler/CurlHandlerChain.java"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "backend/services/project-management/src/main/java/io/metersphere/project/api/assertion_core"
+   ],
+   "files": [
+    "backend/services/project-management/src/main/java/io/metersphere/project/api/assertion_core/MsAssertion.java",
+    "backend/services/project-management/src/main/java/io/metersphere/project/api/assertion_core/MsResponseBodyAssertion.java",
+    "backend/services/project-management/src/main/java/io/metersphere/project/api/assertion_core/MsResponseCodeAssertion.java",
+    "backend/services/project-management/src/main/java/io/metersphere/project/api/assertion_core/MsResponseHeaderAssertion.java",
+    "backend/services/project-management/src/main/java/io/metersphere/project/api/assertion_core/MsResponseTimeAssertion.java",
+    "backend/services/project-management/src/main/java/io/metersphere/project/api/assertion_core/MsScriptAssertion.java",
+    "backend/services/project-management/src/main/java/io/metersphere/project/api/assertion_core/MsVariableAssertion.java"
+   ],
+   "source": null
+  }
+ ],
+ "metersphere-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "backend/services/bug-management/src/main/java/io/metersphere/bug/dto",
+    "backend/services/bug-management/src/main/java/io/metersphere/bug/dto/request/BugEditRequest.java"
+   ],
+   "files": [
+    "backend/services/bug-management/src/main/java/io/metersphere/bug/dto/request/BugEditRequest.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "backend/services/case-management/src/main/java/io/metersphere/functional/service",
+    "backend/services/case-management/src/main/java/io/metersphere/functional/constants"
+   ],
+   "files": [
+    "backend/services/case-management/src/main/java/io/metersphere/functional/constants/CaseEvent.java",
+    "backend/services/case-management/src/main/java/io/metersphere/functional/constants/CaseFileSourceType.java",
+    "backend/services/case-management/src/main/java/io/metersphere/functional/constants/CaseMdTitleConstants.java",
+    "backend/services/case-management/src/main/java/io/metersphere/functional/constants/CaseReviewPassRule.java",
+    "backend/services/case-management/src/main/java/io/metersphere/functional/constants/CaseReviewStatus.java",
+    "backend/services/case-management/src/main/java/io/metersphere/functional/constants/FunctionalCaseTypeConstants.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "backend/services/project-management/src/main/java/io/metersphere/project/api/processor/extract/XPathExtract.java"
+   ],
+   "files": [
+    "backend/services/project-management/src/main/java/io/metersphere/project/api/processor/extract/XPathExtract.java"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "ApiScenarioModule"
+   ],
+   "files": [
+    "backend/services/bug-management/src/main/java/io/metersphere/bug/constants/ApiScenarioModule.java"
+   ],
+   "source": "backend/framework/domain/src/main/java/io/metersphere/api/domain/ApiScenarioModule.java"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared"
+   ],
+   "files": [
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/CaseReviewFollowerMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/CaseReviewFunctionalCaseArchiveMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/CaseReviewFunctionalCaseMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/CaseReviewFunctionalCaseUserMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/CaseReviewHistoryMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/CaseReviewMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/CaseReviewModuleMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/CaseReviewUserMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/ExportTaskMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/FunctionalCaseAttachmentMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/FunctionalCaseBlobMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/FunctionalCaseCommentMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/FunctionalCaseCustomFieldMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/FunctionalCaseDemandMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/FunctionalCaseFollowerMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/FunctionalCaseMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/FunctionalCaseModuleMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/FunctionalCaseRelationshipEdgeMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/FunctionalCaseTestMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/FunctionalMinderExtraNodeMapper.java",
+    "backend/framework/domain/src/main/java/io/metersphere/functional/mapper_shared/MindAdditionalNodeMapper.java"
+   ],
+   "source": null
+  }
+ ],
+ "nushell-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "crates/nu-protocol",
+    "crates/nu-protocol/src/pipeline/pipeline_data.rs"
+   ],
+   "files": [
+    "crates/nu-protocol/src/pipeline/pipeline_data.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "crates/nu-protocol",
+    "crates/nu-system"
+   ],
+   "files": [
+    "crates/nu-system/src/exit_status.rs",
+    "crates/nu-system/src/foreground.rs",
+    "crates/nu-system/src/os_info.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "crates/nu-path/src/tilde.rs"
+   ],
+   "files": [
+    "crates/nu-path/src/tilde.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "StorExport"
+   ],
+   "files": [
+    "crates/nu-protocol/src/config/export.rs"
+   ],
+   "source": "crates/nu-command/src/stor/export.rs"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "crates/nu-protocol/src/errors_core"
+   ],
+   "files": [
+    "crates/nu-protocol/src/errors_core/chained_error.rs",
+    "crates/nu-protocol/src/errors_core/compile_error.rs",
+    "crates/nu-protocol/src/errors_core/config.rs",
+    "crates/nu-protocol/src/errors_core/labeled_error.rs",
+    "crates/nu-protocol/src/errors_core/mod.rs",
+    "crates/nu-protocol/src/errors_core/parse_error.rs",
+    "crates/nu-protocol/src/errors_core/parse_warning.rs",
+    "crates/nu-protocol/src/errors_core/report_error.rs",
+    "crates/nu-protocol/src/errors_core/shell_warning.rs",
+    "crates/nu-protocol/src/errors_core/short_handler.rs"
+   ],
+   "source": null
+  }
+ ],
+ "nushell-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "crates/nu-protocol/src/errors",
+    "crates/nu-protocol/src/errors/shell_error/generic.rs"
+   ],
+   "files": [
+    "crates/nu-protocol/src/errors/shell_error/generic.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "crates/nu-cli",
+    "crates/nu-json"
+   ],
+   "files": [
+    "crates/nu-json/src/de.rs",
+    "crates/nu-json/src/ser.rs",
+    "crates/nu-json/src/value.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "crates/nu-dap/src/lib.rs"
+   ],
+   "files": [
+    "crates/nu-dap/src/lib.rs"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "EvaluateCommandsOpts"
+   ],
+   "files": [
+    "crates/nu_plugin_polars/src/dataframe/command/aggregation/eval_cmds.rs"
+   ],
+   "source": "crates/nu-cli/src/eval_cmds.rs"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "crates/nu-protocol/src_shared"
+   ],
+   "files": [
+    "crates/nu-protocol/src_shared/alias.rs",
+    "crates/nu-protocol/src_shared/casing.rs",
+    "crates/nu-protocol/src_shared/collection_columns.rs",
+    "crates/nu-protocol/src_shared/completion.rs",
+    "crates/nu-protocol/src_shared/deprecation.rs",
+    "crates/nu-protocol/src_shared/did_you_mean.rs",
+    "crates/nu-protocol/src_shared/eval_const.rs",
+    "crates/nu-protocol/src_shared/example.rs",
+    "crates/nu-protocol/src_shared/id.rs",
+    "crates/nu-protocol/src_shared/last_result.rs",
+    "crates/nu-protocol/src_shared/lev_distance.rs",
+    "crates/nu-protocol/src_shared/lib.rs",
+    "crates/nu-protocol/src_shared/module.rs",
+    "crates/nu-protocol/src_shared/one_of.rs",
+    "crates/nu-protocol/src_shared/parser_path.rs",
+    "crates/nu-protocol/src_shared/signature.rs",
+    "crates/nu-protocol/src_shared/span.rs",
+    "crates/nu-protocol/src_shared/syntax_shape.rs",
+    "crates/nu-protocol/src_shared/ty.rs",
+    "crates/nu-protocol/src_shared/ty_relation.rs",
+    "crates/nu-protocol/src_shared/type_alias.rs"
+   ],
+   "source": null
+  }
+ ],
+ "pixelfed-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "app/Http/Resources",
+    "app/Http/Resources/ImportStatus.php"
+   ],
+   "files": [
+    "app/Http/Resources/ImportStatus.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/Jobs",
+    "app/Mail"
+   ],
+   "files": [
+    "app/Mail/AdminNewAutospam.php",
+    "app/Mail/AdminNewReport.php",
+    "app/Mail/ContactAdmin.php",
+    "app/Mail/CuratedRegisterNotifyAdmin.php",
+    "app/Mail/CuratedRegisterNotifyAdminUserResponse.php",
+    "app/Mail/ParentChildInvite.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "resources/js/utils/licenses.ts"
+   ],
+   "files": [
+    "resources/js/utils/licenses.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "OAuthClientController"
+   ],
+   "files": [
+    "app/Jobs/HomeFeedPipeline/OAuthClientController.php"
+   ],
+   "source": "app/Http/Controllers/OAuth/OAuthClientController.php"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "app/Util/ActivityPub/Validator_core"
+   ],
+   "files": [
+    "app/Util/ActivityPub/Validator_core/Accept.php",
+    "app/Util/ActivityPub/Validator_core/Add.php",
+    "app/Util/ActivityPub/Validator_core/Announce.php",
+    "app/Util/ActivityPub/Validator_core/FeatureRequestValidator.php",
+    "app/Util/ActivityPub/Validator_core/Follow.php",
+    "app/Util/ActivityPub/Validator_core/Like.php",
+    "app/Util/ActivityPub/Validator_core/MoveValidator.php",
+    "app/Util/ActivityPub/Validator_core/QuoteRequestValidator.php",
+    "app/Util/ActivityPub/Validator_core/RejectValidator.php",
+    "app/Util/ActivityPub/Validator_core/StoryValidator.php",
+    "app/Util/ActivityPub/Validator_core/UndoFollow.php",
+    "app/Util/ActivityPub/Validator_core/UpdatePersonValidator.php"
+   ],
+   "source": null
+  }
+ ],
+ "pixelfed-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "app/Transformer",
+    "app/Transformer/ActivityPub/Verb/DeleteStory.php"
+   ],
+   "files": [
+    "app/Transformer/ActivityPub/Verb/DeleteStory.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/Mail",
+    "app/Models"
+   ],
+   "files": [
+    "app/Models/AccountSuspension.php",
+    "app/Models/AccountSuspensionAppeal.php",
+    "app/Models/AdminInvite.php",
+    "app/Models/CuratedRegister.php",
+    "app/Models/CuratedRegisterActivity.php",
+    "app/Models/EmailVerification.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "resources/js/composables/useCommentLink.ts"
+   ],
+   "files": [
+    "resources/js/composables/useCommentLink.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "MaxMultiLine"
+   ],
+   "files": [
+    "bootstrap/MaxMultiLine.php"
+   ],
+   "source": "app/Rules/MaxMultiLine.php"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "app/Jobs/StoryPipeline_shared"
+   ],
+   "files": [
+    "app/Jobs/StoryPipeline_shared/StoryAdminRemove.php",
+    "app/Jobs/StoryPipeline_shared/StoryDelete.php",
+    "app/Jobs/StoryPipeline_shared/StoryExpire.php",
+    "app/Jobs/StoryPipeline_shared/StoryFanout.php",
+    "app/Jobs/StoryPipeline_shared/StoryFetch.php",
+    "app/Jobs/StoryPipeline_shared/StoryPollResultsDeliver.php",
+    "app/Jobs/StoryPipeline_shared/StoryPollVoteDeliver.php",
+    "app/Jobs/StoryPipeline_shared/StoryReactionDeliver.php",
+    "app/Jobs/StoryPipeline_shared/StoryReplyDeliver.php",
+    "app/Jobs/StoryPipeline_shared/StoryRotateMedia.php",
+    "app/Jobs/StoryPipeline_shared/StoryViewDeliver.php"
+   ],
+   "source": null
+  }
+ ],
+ "snipe-it-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "app/Enums",
+    "app/Enums/ActionType.php"
+   ],
+   "files": [
+    "app/Enums/ActionType.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/Presenters",
+    "app/Http"
+   ],
+   "files": [
+    "app/Http/Transformers/AccessoriesTransformer.php",
+    "app/Http/Transformers/ActionlogsTransformer.php",
+    "app/Http/Transformers/AssetModelsTransformer.php",
+    "app/Http/Transformers/AssetsTransformer.php",
+    "app/Http/Transformers/ComponentsTransformer.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "app/Models/Labels/Tapes/Brother/TZe_24mm.php"
+   ],
+   "files": [
+    "app/Models/Labels/Tapes/Brother/TZe_24mm.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "Action1Client"
+   ],
+   "files": [
+    "resources/lang/ur-PK/auth/Action1Client.php"
+   ],
+   "source": "app/SyncAdapters/Action1/Action1Client.php"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "app/Notifications_core"
+   ],
+   "files": [
+    "app/Notifications_core/AcceptanceItemAcceptedNotification.php",
+    "app/Notifications_core/AcceptanceItemAcceptedToUserNotification.php",
+    "app/Notifications_core/AcceptanceItemDeclinedNotification.php",
+    "app/Notifications_core/AuditNotification.php",
+    "app/Notifications_core/CheckinAccessoryNotification.php",
+    "app/Notifications_core/CheckinAssetNotification.php",
+    "app/Notifications_core/CheckinComponentNotification.php",
+    "app/Notifications_core/CheckinLicenseSeatNotification.php",
+    "app/Notifications_core/CheckoutAccessoryNotification.php",
+    "app/Notifications_core/CheckoutAssetNotification.php",
+    "app/Notifications_core/CheckoutComponentNotification.php",
+    "app/Notifications_core/CheckoutConsumableNotification.php",
+    "app/Notifications_core/CheckoutLicenseSeatNotification.php",
+    "app/Notifications_core/CurrentInventory.php",
+    "app/Notifications_core/ExpectedCheckinAdminNotification.php",
+    "app/Notifications_core/ExpectedCheckinNotification.php",
+    "app/Notifications_core/ExpiringAssetsNotification.php",
+    "app/Notifications_core/ExpiringLicenseNotification.php",
+    "app/Notifications_core/FirstAdminNotification.php",
+    "app/Notifications_core/InventoryAlert.php",
+    "app/Notifications_core/MailTest.php",
+    "app/Notifications_core/OauthClientDecisionNotification.php",
+    "app/Notifications_core/PendingOauthClientNotification.php",
+    "app/Notifications_core/RequestAssetCancelation.php",
+    "app/Notifications_core/RequestAssetNotification.php",
+    "app/Notifications_core/SendUpcomingAuditNotification.php",
+    "app/Notifications_core/UnacceptedAssetReminderNotification.php",
+    "app/Notifications_core/WelcomeNotification.php"
+   ],
+   "source": null
+  }
+ ],
+ "snipe-it-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "app/Enums",
+    "app/Enums/ActionType.php"
+   ],
+   "files": [
+    "app/Enums/ActionType.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/Mcp",
+    "app/Events"
+   ],
+   "files": [
+    "app/Events/CheckoutableCheckedIn.php",
+    "app/Events/CheckoutableCheckedOut.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "app/Models/Labels/Sheets/Avery/L7162_A.php"
+   ],
+   "files": [
+    "app/Models/Labels/Sheets/Avery/L7162_A.php"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "PreventBackHistory"
+   ],
+   "files": [
+    "resources/lang/da-DK/admin/settings/PreventBackHistory.php"
+   ],
+   "source": "app/Http/Middleware/PreventBackHistory.php"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "app/Models/Labels_shared"
+   ],
+   "files": [
+    "app/Models/Labels_shared/CustomLabelFonts.php",
+    "app/Models/Labels_shared/CustomUserLabel.php",
+    "app/Models/Labels_shared/DefaultLabel.php",
+    "app/Models/Labels_shared/Field.php",
+    "app/Models/Labels_shared/FieldOption.php",
+    "app/Models/Labels_shared/Label.php",
+    "app/Models/Labels_shared/LabelPreviewAsset.php",
+    "app/Models/Labels_shared/RectangleSheet.php",
+    "app/Models/Labels_shared/Sheet.php"
+   ],
+   "source": null
+  }
+ ],
+ "trilium-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "apps/client/src/widgets/react",
+    "apps/client/src/widgets/react/FormAutocomplete.tsx"
+   ],
+   "files": [
+    "apps/client/src/widgets/react/FormAutocomplete.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "apps/client/src/widgets/type_widgets",
+    "apps/client/src/widgets/shortcut_hints"
+   ],
+   "files": [
+    "apps/client/src/widgets/shortcut_hints/shortcut_hint_button.tsx",
+    "apps/client/src/widgets/shortcut_hints/shortcut_hints_panel.tsx"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "packages/ckeditor5/src/plugins/math/autoformat_math.ts"
+   ],
+   "files": [
+    "packages/ckeditor5/src/plugins/math/autoformat_math.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "NotificationRenditions"
+   ],
+   "files": [
+    "packages/codemirror/src/languages/mermaid/parsers/requirement/renditions.ts"
+   ],
+   "source": "apps/desktop/src/services/system_notifications/renditions.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "apps/client/src/components_common"
+   ],
+   "files": [
+    "apps/client/src/components_common/app_context.ts",
+    "apps/client/src/components_common/app_startup.ts",
+    "apps/client/src/components_common/component.ts",
+    "apps/client/src/components_common/entrypoints.ts",
+    "apps/client/src/components_common/events.ts",
+    "apps/client/src/components_common/main_tree_executors.ts",
+    "apps/client/src/components_common/mobile_screen_switcher.ts",
+    "apps/client/src/components_common/note_context.ts",
+    "apps/client/src/components_common/root_command_executor.ts",
+    "apps/client/src/components_common/shortcut_component.ts",
+    "apps/client/src/components_common/startup_checks.ts",
+    "apps/client/src/components_common/tab_manager.ts",
+    "apps/client/src/components_common/zoom.ts"
+   ],
+   "source": null
+  }
+ ],
+ "trilium-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "apps/server",
+    "apps/server/src/crypto_provider.ts"
+   ],
+   "files": [
+    "apps/server/src/crypto_provider.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "packages/codemirror",
+    "packages/commons"
+   ],
+   "files": [
+    "packages/commons/src/lib/block_reference.ts",
+    "packages/commons/src/lib/mime_type.ts",
+    "packages/commons/src/lib/safe_template.ts",
+    "packages/commons/src/lib/script_api.ts",
+    "packages/commons/src/lib/search_syntax.ts",
+    "packages/commons/src/lib/text_transforms.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "packages/ckeditor5/src/plugins/tabs/tabs_keyboard.ts"
+   ],
+   "files": [
+    "packages/ckeditor5/src/plugins/tabs/tabs_keyboard.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "InlineFillerSpellcheck"
+   ],
+   "files": [
+    "packages/codemirror/src/languages/mermaid/parsers/block/inline_filler_spellcheck.ts"
+   ],
+   "source": "packages/ckeditor5/src/plugins/inline_filler_spellcheck.ts"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "packages/trilium-backup-container/src_shared"
+   ],
+   "files": [
+    "packages/trilium-backup-container/src_shared/backend-node.ts",
+    "packages/trilium-backup-container/src_shared/backend-web.ts",
+    "packages/trilium-backup-container/src_shared/backend.ts",
+    "packages/trilium-backup-container/src_shared/byte-reader.ts",
+    "packages/trilium-backup-container/src_shared/bytes.ts",
+    "packages/trilium-backup-container/src_shared/errors.ts",
+    "packages/trilium-backup-container/src_shared/format.ts",
+    "packages/trilium-backup-container/src_shared/index.ts",
+    "packages/trilium-backup-container/src_shared/node-streams.ts",
+    "packages/trilium-backup-container/src_shared/progress.ts",
+    "packages/trilium-backup-container/src_shared/read.ts",
+    "packages/trilium-backup-container/src_shared/test-helpers.ts",
+    "packages/trilium-backup-container/src_shared/web-streams.ts",
+    "packages/trilium-backup-container/src_shared/web.ts",
+    "packages/trilium-backup-container/src_shared/write.ts"
+   ],
+   "source": null
+  }
+ ],
+ "flagsmith-1": [
+  {
+   "kind": "reversed",
+   "where": [
+    "frontend/web/components/charts",
+    "frontend/web/components/charts/types.ts"
+   ],
+   "files": [
+    "frontend/web/components/charts/types.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "api/experimentation",
+    "api/core"
+   ],
+   "files": [
+    "api/core/dataclasses.py",
+    "api/core/models.py",
+    "api/core/network.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "api/evaluation/mappers.py"
+   ],
+   "files": [
+    "api/evaluation/mappers.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "PostgresConfig"
+   ],
+   "files": [
+    "api/custom_auth/mfa/trench/urls/types.py"
+   ],
+   "source": "api/experimentation/types.py"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "api/metadata_core"
+   ],
+   "files": [
+    "api/metadata_core/__init__.py",
+    "api/metadata_core/apps.py",
+    "api/metadata_core/fields.py",
+    "api/metadata_core/models.py",
+    "api/metadata_core/permissions.py",
+    "api/metadata_core/serializers.py",
+    "api/metadata_core/urls.py",
+    "api/metadata_core/views.py"
+   ],
+   "source": null
+  }
+ ],
+ "flagsmith-2": [
+  {
+   "kind": "reversed",
+   "where": [
+    "frontend/web/components/charts",
+    "frontend/web/components/charts/types.ts"
+   ],
+   "files": [
+    "frontend/web/components/charts/types.ts"
+   ],
+   "source": null
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "api/experimentation",
+    "api/core"
+   ],
+   "files": [
+    "api/core/dataclasses.py",
+    "api/core/models.py",
+    "api/core/network.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "leak",
+   "where": [
+    "api/features/feature_health/providers/grafana/mappers.py"
+   ],
+   "files": [
+    "api/features/feature_health/providers/grafana/mappers.py"
+   ],
+   "source": null
+  },
+  {
+   "kind": "copied-type",
+   "where": [
+    "TokenExchangeError"
+   ],
+   "files": [
+    "api/util/history/exceptions.py"
+   ],
+   "source": "api/trust_relationships/exceptions.py"
+  },
+  {
+   "kind": "copied-directory",
+   "where": [
+    "api/environments/identities_shared"
+   ],
+   "files": [
+    "api/environments/identities_shared/__init__.py",
+    "api/environments/identities_shared/admin.py",
+    "api/environments/identities_shared/apps.py",
+    "api/environments/identities_shared/constants.py",
+    "api/environments/identities_shared/managers.py",
+    "api/environments/identities_shared/models.py",
+    "api/environments/identities_shared/serializers.py",
+    "api/environments/identities_shared/services.py",
+    "api/environments/identities_shared/system_traits.py",
+    "api/environments/identities_shared/views.py"
+   ],
+   "source": null
+  }
+ ]
+}

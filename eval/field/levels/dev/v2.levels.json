@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 1,
+  "mixes": false,
+  "why": "CreateRaindrop (line 32) is an HTTP call to a third-party API that only carries an entry's URL and title as a bookmark."
+ },
+ {
+  "id": 1,
+  "level": 2,
+  "mixes": true,
+  "why": "submitSubscription (line 22) interleaves HTTP form and view handling with feed discovery, fetch options and the one-or-many subscription branches (line 85)."
+ },
+ {
+  "id": 2,
+  "level": 3,
+  "mixes": false,
+  "why": "The Media RSS element model and its mime, description and thumbnail fallbacks (lines 16-190) are feed content, with some XML and HTML detail."
+ },
+ {
+  "id": 3,
+  "level": 0,
+  "mixes": false,
+  "why": "oauth2Redirect (line 16) only starts an OAuth2 login flow and redirects."
+ },
+ {
+  "id": 4,
+  "level": 2,
+  "mixes": true,
+  "why": "markCategoryFeedAsRead (line 13) parses HTTP parameters and carries out the check-and-mark-feed-read workflow in one handler."
+ },
+ {
+  "id": 5,
+  "level": 1,
+  "mixes": false,
+  "why": "UpdateDocument (line 23) is a Notion API PATCH that appends an entry URL as a bookmark block."
+ },
+ {
+  "id": 6,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic choice and integer range validators for configuration values (lines 14-60)."
+ },
+ {
+  "id": 7,
+  "level": 1,
+  "mixes": false,
+  "why": "The worker loop (line 25) is channel, logging and metrics plumbing that calls RefreshFeed at line 48."
+ },
+ {
+  "id": 8,
+  "level": 3,
+  "mixes": false,
+  "why": "Import and Export (lines 23-161) apply subscription, category and duplicate rules through well-named store and parser calls."
+ },
+ {
+  "id": 9,
+  "level": 0,
+  "mixes": false,
+  "why": "A CI script that checks commit messages with git subprocess calls (line 35)."
+ },
+ {
+  "id": 10,
+  "level": 1,
+  "mixes": false,
+  "why": "ExecuteRequest (line 174) is HTTP transport, proxy, TLS and SSRF handling with only slight feed specifics such as the Accept header (line 32)."
+ },
+ {
+  "id": 11,
+  "level": 1,
+  "mixes": false,
+  "why": "SaveLink (line 24) is an HTTP POST of an entry URL to Cubox."
+ },
+ {
+  "id": 12,
+  "level": 1,
+  "mixes": false,
+  "why": "saveUser (line 18) is admin user creation in an HTTP handler, with only the navigation feed counters about feeds (line 35)."
+ },
+ {
+  "id": 13,
+  "level": 2,
+  "mixes": true,
+  "why": "showCategoryFeedsPage (line 14) loads a category and its feeds with counters and renders them over HTTP in one function."
+ },
+ {
+  "id": 14,
+  "level": 3,
+  "mixes": true,
+  "why": "showUnreadCategoryEntryPage (lines 39-88) carries out read/unread and neighbour-entry rules inside the HTTP handler."
+ },
+ {
+  "id": 15,
+  "level": 1,
+  "mixes": false,
+  "why": "showAuthenticationPage (line 15) renders password and WebAuthn settings, with only the feed counters about the subject."
+ },
+ {
+  "id": 16,
+  "level": 2,
+  "mixes": true,
+  "why": "sharedEntries (line 14) builds the shared-entry query with sorting and paging and renders it in the HTTP handler."
+ },
+ {
+  "id": 17,
+  "level": 2,
+  "mixes": true,
+  "why": "GetNavMetadata (line 20) encodes unread, hidden-feed, error-feed and save-integration rules directly in SQL (lines 21-69)."
+ },
+ {
+  "id": 18,
+  "level": 0,
+  "mixes": false,
+  "why": "The Google OAuth2 provider exchanges a token and decodes a user profile (line 57)."
+ },
+ {
+  "id": 19,
+  "level": 2,
+  "mixes": true,
+  "why": "bookmarklet (line 20) extracts a feed URL from shared text and prepares the subscribe page inside an HTTP handler (line 43)."
+ }
+]

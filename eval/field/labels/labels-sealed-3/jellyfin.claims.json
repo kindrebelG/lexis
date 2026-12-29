@@ -1,0 +1,230 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "MediaBrowser.Controller/ and src/",
+  "says": "use each other: 138 links from src/ to MediaBrowser.Controller/, at least 28 back",
+  "exhibits": [
+   {
+    "line": 128,
+    "path": "MediaBrowser.Controller/Entities/Audio/MusicAlbum.cs",
+    "text": "uses `PreferenceKind` of src/Jellyfin.Database/Jellyfin.Database.Implementations/Enums/PreferenceKind.cs, as do 5 other files of MediaBrowser.Controller/"
+   },
+   {
+    "line": 3053,
+    "path": "MediaBrowser.Controller/Entities/BaseItem.cs",
+    "text": "uses `SortOrder` of src/Jellyfin.Database/Jellyfin.Database.Implementations/Enums/SortOrder.cs, as do 5 other files of MediaBrowser.Controller/"
+   },
+   {
+    "line": 891,
+    "path": "MediaBrowser.Controller/Entities/BaseItem.cs",
+    "text": "uses `PermissionKind` of src/Jellyfin.Database/Jellyfin.Database.Implementations/Enums/PermissionKind.cs, as do 3 other files of MediaBrowser.Controller/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 3,
+  "kind": "entangled",
+  "subject": "Emby.Naming/Common/ and Emby.Naming/Video/",
+  "says": "use each other: 7 links from Emby.Naming/Video/ to Emby.Naming/Common/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 531,
+    "path": "Emby.Naming/Common/NamingOptions.cs",
+    "text": "uses `ExtraRule` of Emby.Naming/Video/ExtraRule.cs"
+   },
+   {
+    "line": 533,
+    "path": "Emby.Naming/Common/NamingOptions.cs",
+    "text": "uses `ExtraRuleType` of Emby.Naming/Video/ExtraRuleType.cs"
+   },
+   {
+    "line": 142,
+    "path": "Emby.Naming/Common/NamingOptions.cs",
+    "text": "uses `FileStackRule` of Emby.Naming/Video/FileStackRule.cs"
+   }
+  ],
+  "action": "Emby.Naming/Common/ takes only `ExtraRule`, `ExtraRuleType`, `FileStackRule`, `Format3DRule`, `StubTypeRule` from Emby.Naming/Video/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "MediaBrowser.Model/",
+  "says": "is used by MediaBrowser.Controller/ (469 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 26,
+    "path": "MediaBrowser.Model/Querying/ItemFields.cs",
+    "text": "uses `ChannelInfo` of MediaBrowser.Controller/LiveTv/ChannelInfo.cs"
+   }
+  ],
+  "action": "Move only `ChannelInfo` below both: the rest of MediaBrowser.Controller/LiveTv/ChannelInfo.cs is used where it is."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "MediaBrowser.Model/",
+  "says": "is used by MediaBrowser.Providers/ (128 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "MediaBrowser.Model/Configuration/MetadataPluginType.cs",
+    "text": "uses `ImageSaver` of MediaBrowser.Providers/Manager/ImageSaver.cs"
+   }
+  ],
+  "action": "Move MediaBrowser.Providers/Manager/ImageSaver.cs out of MediaBrowser.Providers/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "MediaBrowser.Controller/",
+  "says": "is used by MediaBrowser.Providers/ (186 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 256,
+    "path": "MediaBrowser.Controller/Entities/CollectionFolder.cs",
+    "text": "uses `ProviderManager` of MediaBrowser.Providers/Manager/ProviderManager.cs"
+   },
+   {
+    "line": 316,
+    "path": "MediaBrowser.Controller/Entities/Folder.cs",
+    "text": "uses `ProviderManager` of MediaBrowser.Providers/Manager/ProviderManager.cs"
+   },
+   {
+    "line": 409,
+    "path": "MediaBrowser.Controller/Entities/TV/Series.cs",
+    "text": "uses `ProviderManager` of MediaBrowser.Providers/Manager/ProviderManager.cs"
+   }
+  ],
+  "action": "Hand these to MediaBrowser.Controller/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "MediaBrowser.Controller/",
+  "says": "is used by Jellyfin.Server.Implementations/ (39 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 2063,
+    "path": "MediaBrowser.Controller/Entities/Folder.cs",
+    "text": "uses `ItemCountService` of Jellyfin.Server.Implementations/Item/ItemCountService.cs"
+   }
+  ],
+  "action": "Hand these to MediaBrowser.Controller/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 11,
+  "kind": "against-the-grain",
+  "subject": "MediaBrowser.Model/",
+  "says": "is used by MediaBrowser.LocalMetadata/ (15 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "MediaBrowser.Model/Configuration/MetadataPluginType.cs",
+    "text": "uses `LocalImageProvider` of MediaBrowser.LocalMetadata/Images/LocalImageProvider.cs"
+   }
+  ],
+  "action": "Move MediaBrowser.LocalMetadata/Images/LocalImageProvider.cs out of MediaBrowser.LocalMetadata/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 12,
+  "kind": "against-the-grain",
+  "subject": "MediaBrowser.Model/Entities/",
+  "says": "is used by MediaBrowser.Model/Configuration/ (12 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 40,
+    "path": "MediaBrowser.Model/Entities/VirtualFolderInfo.cs",
+    "text": "uses `LibraryOptions` of MediaBrowser.Model/Configuration/LibraryOptions.cs"
+   }
+  ],
+  "action": "Hand these to MediaBrowser.Model/Entities/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 13,
+  "kind": "against-the-grain",
+  "subject": "MediaBrowser.Controller/MediaEncoding/",
+  "says": "is used by MediaBrowser.Controller/Streaming/ (7 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 57,
+    "path": "MediaBrowser.Controller/MediaEncoding/ITranscodeManager.cs",
+    "text": "uses `StreamState` of MediaBrowser.Controller/Streaming/StreamState.cs"
+   }
+  ],
+  "action": "Hand these to MediaBrowser.Controller/MediaEncoding/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 15,
+  "kind": "against-the-grain",
+  "subject": "MediaBrowser.Controller/Entities/",
+  "says": "is used by MediaBrowser.Controller/Persistence/ (11 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 1201,
+    "path": "MediaBrowser.Controller/Entities/BaseItem.cs",
+    "text": "uses `MediaStreamQuery` of MediaBrowser.Controller/Persistence/MediaStreamQuery.cs"
+   },
+   {
+    "line": 751,
+    "path": "MediaBrowser.Controller/Entities/Video.cs",
+    "text": "uses `MediaStreamQuery` of MediaBrowser.Controller/Persistence/MediaStreamQuery.cs"
+   }
+  ],
+  "action": "Move MediaBrowser.Controller/Persistence/MediaStreamQuery.cs out of MediaBrowser.Controller/Persistence/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 16,
+  "kind": "hub",
+  "subject": "MediaBrowser.Controller/Library/",
+  "says": "goes both ways with 6 directories beside it: 23 links in, 39 out",
+  "exhibits": [
+   {
+    "line": 15,
+    "path": "MediaBrowser.Controller/Library/IUserDataManager.cs",
+    "text": "`IUserDataManager` is taken by 2 of them"
+   },
+   {
+    "line": 18,
+    "path": "MediaBrowser.Controller/Library/ItemResolveArgs.cs",
+    "text": "`ItemResolveArgs` is taken by 2 of them"
+   },
+   {
+    "line": 8,
+    "path": "MediaBrowser.Controller/Library/ItemUpdateType.cs",
+    "text": "`ItemUpdateType` is taken by 2 of them"
+   }
+  ],
+  "action": "Nothing in it is taken by most of them. See whether what they take and what puts them together are two things that share MediaBrowser.Controller/Library/."
+ },
+ {
+  "id": 17,
+  "kind": "written-twice",
+  "subject": "Plugin",
+  "says": "is written down in 4 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 14,
+    "path": "MediaBrowser.Providers/Plugins/AudioDb/Plugin.cs",
+    "text": "`BasePlugin`, `ConfigurationFileName`, `Description`, `EmbeddedResourcePath`, `GetPages`, `GetType` and 17 more"
+   },
+   {
+    "line": 14,
+    "path": "MediaBrowser.Providers/Plugins/Omdb/Plugin.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 17,
+    "path": "MediaBrowser.Providers/Plugins/StudioImages/Plugin.cs",
+    "text": "has also `DefaultServer`"
+   },
+   {
+    "line": 16,
+    "path": "MediaBrowser.Providers/Plugins/Tmdb/Plugin.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ }
+]

@@ -1,0 +1,109 @@
+[
+ {
+  "id": 0,
+  "kind": "against-the-grain",
+  "subject": "src/Modules/SimplCommerce.Module.Core/Services/",
+  "says": "is used by src/Modules/SimplCommerce.Module.Core/Areas/ (9 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "src/Modules/SimplCommerce.Module.Core/Services/IThemeService.cs",
+    "text": "uses `ThemeListItem` of src/Modules/SimplCommerce.Module.Core/Areas/Core/ViewModels/ThemeListItem.cs"
+   }
+  ],
+  "action": "Move src/Modules/SimplCommerce.Module.Core/Areas/Core/ViewModels/ThemeListItem.cs out of src/Modules/SimplCommerce.Module.Core/Areas/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 1,
+  "kind": "written-twice",
+  "subject": "ModuleInitializer",
+  "says": "is written down in 13 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "src/Modules/SimplCommerce.Module.Contacts/ModuleInitializer.cs",
+    "text": "`Configure`, `ConfigureServices`, `GlobalConfiguration`, `IApplicationBuilder`, `IModuleInitializer`, `IServiceCollection` and 5 more"
+   },
+   {
+    "line": 10,
+    "path": "src/Modules/SimplCommerce.Module.PaymentBraintree/ModuleInitializer.cs",
+    "text": "has also `AddTransient`, `BraintreeConfiguration`, `IBraintreeConfiguration`"
+   },
+   {
+    "line": 9,
+    "path": "src/Modules/SimplCommerce.Module.PaymentCashfree/ModuleInitializer.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 9,
+    "path": "src/Modules/SimplCommerce.Module.PaymentCoD/ModuleInitializer.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 9,
+    "path": "src/Modules/SimplCommerce.Module.PaymentMomo/ModuleInitializer.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 9,
+    "path": "src/Modules/SimplCommerce.Module.PaymentNganLuong/ModuleInitializer.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 9,
+    "path": "src/Modules/SimplCommerce.Module.PaymentPaypalExpress/ModuleInitializer.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 9,
+    "path": "src/Modules/SimplCommerce.Module.PaymentStripe/ModuleInitializer.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 9,
+    "path": "src/Modules/SimplCommerce.Module.Payments/ModuleInitializer.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 9,
+    "path": "src/Modules/SimplCommerce.Module.Search/ModuleInitializer.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 9,
+    "path": "src/Modules/SimplCommerce.Module.Shipping/ModuleInitializer.cs",
+    "text": "the same names"
+   },
+   {
+    "line": 10,
+    "path": "src/Modules/SimplCommerce.Module.Tax/ModuleInitializer.cs",
+    "text": "has also `AddTransient`, `ITaxService`, `TaxService`"
+   },
+   {
+    "line": 10,
+    "path": "src/Modules/SimplCommerce.Module.Vendors/ModuleInitializer.cs",
+    "text": "has also `AddTransient`, `IVendorService`, `VendorService`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 2,
+  "kind": "written-twice",
+  "subject": "AddressFormVm",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "src/Modules/SimplCommerce.Module.Checkouts/Areas/Checkouts/ViewModels/AddressFormVm.cs",
+    "text": "`AddressLine1`, `AddressLine2`, `City`, `ContactName`, `CountryId`, `DistrictId` and 11 more"
+   },
+   {
+    "line": 8,
+    "path": "src/Modules/SimplCommerce.Module.Orders/Areas/Orders/ViewModels/AddressFormVm.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ }
+]

@@ -1,0 +1,538 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "UI/Web/src/app/_services/ and UI/Web/src/app/shared/",
+  "says": "use each other: 26 links from UI/Web/src/app/shared/ to UI/Web/src/app/_services/, at least 23 back",
+  "exhibits": [
+   {
+    "line": 17,
+    "path": "UI/Web/src/app/_services/annotation.service.ts",
+    "text": "uses `UtilityService` of UI/Web/src/app/shared/_services/utility.service.ts, as do 10 other files of UI/Web/src/app/_services/"
+   },
+   {
+    "line": 37,
+    "path": "UI/Web/src/app/_services/action.service.ts",
+    "text": "uses `DownloadService` of UI/Web/src/app/shared/_services/download.service.ts, as do 3 other files of UI/Web/src/app/_services/"
+   },
+   {
+    "line": 5,
+    "path": "UI/Web/src/app/_services/action.service.ts",
+    "text": "uses `ListSelectModalComponent` of UI/Web/src/app/shared/_components/list-select-modal/list-select-modal.component.ts, as does 1 other file of UI/Web/src/app/_services/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "UI/Web/src/app/_pipes/ and UI/Web/src/app/admin/",
+  "says": "use each other: 15 links from UI/Web/src/app/admin/ to UI/Web/src/app/_pipes/, at least 14 back",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "UI/Web/src/app/_pipes/event-message.pipe.ts",
+    "text": "uses `kepubify-check-status` of UI/Web/src/app/admin/_models/kepubify-check-status.ts, as does 1 other file of UI/Web/src/app/_pipes/"
+   },
+   {
+    "line": 3,
+    "path": "UI/Web/src/app/_pipes/media-error-producer.pipe.ts",
+    "text": "uses `media-error` of UI/Web/src/app/admin/_models/media-error.ts, as does 1 other file of UI/Web/src/app/_pipes/"
+   },
+   {
+    "line": 2,
+    "path": "UI/Web/src/app/_pipes/cover-image-size.pipe.ts",
+    "text": "uses `cover-image-size` of UI/Web/src/app/admin/_models/cover-image-size.ts"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "UI/Web/src/app/_services/ and UI/Web/src/app/book-reader/",
+  "says": "use each other: 16 links from UI/Web/src/app/book-reader/ to UI/Web/src/app/_services/, at least 14 back",
+  "exhibits": [
+   {
+    "line": 18,
+    "path": "UI/Web/src/app/_services/account.service.ts",
+    "text": "uses `Annotation` of UI/Web/src/app/book-reader/_models/annotations/annotation.ts, as do 5 other files of UI/Web/src/app/_services/"
+   },
+   {
+    "line": 10,
+    "path": "UI/Web/src/app/_services/annotation.service.ts",
+    "text": "uses `RgbaColor` of UI/Web/src/app/book-reader/_models/annotations/highlight-slot.ts, as does 1 other file of UI/Web/src/app/_services/"
+   },
+   {
+    "line": 3,
+    "path": "UI/Web/src/app/_services/epub-highlight.service.ts",
+    "text": "uses `EpubHighlightComponent` of UI/Web/src/app/book-reader/_components/_annotations/epub-highlight/epub-highlight.component.ts"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 3,
+  "kind": "entangled",
+  "subject": "UI/Web/src/app/_helpers/ and UI/Web/src/app/_models/",
+  "says": "use each other: 11 links from UI/Web/src/app/_helpers/ to UI/Web/src/app/_models/, at least 7 back",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "UI/Web/src/app/_models/metadata/series-filter.ts",
+    "text": "uses `allEnums` of UI/Web/src/app/_helpers/enum.ts, as do 6 other files of UI/Web/src/app/_models/"
+   }
+  ],
+  "action": "Consider UI/Web/src/app/_helpers/enum.ts for UI/Web/src/app/_models/: nothing in UI/Web/src/app/_models/ would use UI/Web/src/app/_helpers/ any more. Tried on the links only."
+ },
+ {
+  "id": 4,
+  "kind": "entangled",
+  "subject": "UI/Web/src/app/_pipes/ and UI/Web/src/app/_services/",
+  "says": "use each other: 18 links from UI/Web/src/app/_pipes/ to UI/Web/src/app/_services/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 23,
+    "path": "UI/Web/src/app/_services/metadata.service.ts",
+    "text": "uses `AgeRatingPipe` of UI/Web/src/app/_pipes/age-rating.pipe.ts"
+   },
+   {
+    "line": 24,
+    "path": "UI/Web/src/app/_services/metadata.service.ts",
+    "text": "uses `MangaFormatPipe` of UI/Web/src/app/_pipes/manga-format.pipe.ts"
+   },
+   {
+    "line": 34,
+    "path": "UI/Web/src/app/_services/metadata.service.ts",
+    "text": "uses `PersonRolePipe` of UI/Web/src/app/_pipes/person-role.pipe.ts"
+   }
+  ],
+  "action": "UI/Web/src/app/_services/ takes only `AgeRatingPipe`, `MangaFormatPipe`, `PersonRolePipe`, `PublicationStatusPipe`, `ReadingListProviderPipe`, `RelationshipPipe` from UI/Web/src/app/_pipes/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 5,
+  "kind": "entangled",
+  "subject": "UI/Web/src/app/_services/ and UI/Web/src/app/statistics/",
+  "says": "use each other: 14 links from UI/Web/src/app/_services/ to UI/Web/src/app/statistics/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "UI/Web/src/app/statistics/_components/activity-graph/activity-graph.component.ts",
+    "text": "uses `StatisticsService` of UI/Web/src/app/_services/statistics.service.ts, as does 1 other file of UI/Web/src/app/statistics/"
+   },
+   {
+    "line": 1,
+    "path": "UI/Web/src/app/statistics/_models/client-device-breakdown.ts",
+    "text": "uses `client-info` of UI/Web/src/app/_services/client-info.service.ts"
+   },
+   {
+    "line": 24,
+    "path": "UI/Web/src/app/statistics/_components/library-and-time-selector/library-and-time-selector.component.ts",
+    "text": "uses `LibraryService` of UI/Web/src/app/_services/library.service.ts"
+   }
+  ],
+  "action": "UI/Web/src/app/statistics/ takes only `LibraryService`, `ReaderService`, `StatisticsService`, `client-info` from UI/Web/src/app/_services/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 6,
+  "kind": "entangled",
+  "subject": "UI/Web/src/app/ and UI/Web/src/libs/",
+  "says": "use each other: 10 links from UI/Web/src/libs/ to UI/Web/src/app/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "UI/Web/src/app/shared/_services/download-storage.service.ts",
+    "text": "uses `normalizeTimestamp` of UI/Web/src/libs/download-timestamp.ts, as does 1 other file of UI/Web/src/app/"
+   },
+   {
+    "line": 11,
+    "path": "UI/Web/src/app/_single-module/card-actionables/card-actionables.component.ts",
+    "text": "uses `filterActionTree` of UI/Web/src/libs/action-utils.ts"
+   },
+   {
+    "line": 3,
+    "path": "UI/Web/src/app/_single-module/client-device-groups/client-device-groups.component.ts",
+    "text": "uses `patchEntitySignal` of UI/Web/src/libs/patch.ts"
+   }
+  ],
+  "action": "Consider UI/Web/src/libs/action-utils.ts, UI/Web/src/libs/route-util.ts for UI/Web/src/app/: nothing in UI/Web/src/libs/ would use UI/Web/src/app/ any more. Tried on the links only."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "UI/Web/src/environments/",
+  "says": "is used by UI/Web/src/app/ (46 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "UI/Web/src/environments/environment.prod.ts",
+    "text": "uses `getBaseUrl` of UI/Web/src/app/_providers/base-url.provider.ts"
+   }
+  ],
+  "action": "Move UI/Web/src/app/_providers/base-url.provider.ts out of UI/Web/src/app/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "UI/Web/src/app/_pipes/",
+  "says": "is used by UI/Web/src/app/sidenav/ (18 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "UI/Web/src/app/_pipes/setting-fragment.pipe.ts",
+    "text": "uses `SettingsTabId` of UI/Web/src/app/sidenav/preference-nav/preference-nav.component.ts"
+   }
+  ],
+  "action": "Hand these to UI/Web/src/app/_pipes/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "UI/Web/src/app/_services/",
+  "says": "is used by UI/Web/src/app/sidenav/ (31 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 58,
+    "path": "UI/Web/src/app/_services/action.service.ts",
+    "text": "uses `EditSmartFilterModalComponent` of UI/Web/src/app/sidenav/_components/edit-smart-filter-modal/edit-smart-filter-modal.component.ts"
+   },
+   {
+    "line": 12,
+    "path": "UI/Web/src/app/_services/action.service.ts",
+    "text": "uses `LibrarySettingsModalComponent` of UI/Web/src/app/sidenav/_modals/library-settings-modal/library-settings-modal.component.ts"
+   }
+  ],
+  "action": "Hand these to UI/Web/src/app/_services/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 10,
+  "kind": "against-the-grain",
+  "subject": "UI/Web/src/app/_models/",
+  "says": "is used by UI/Web/src/app/_services/ (283 links), but reaches back into it in at least 24 places",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "UI/Web/src/app/_models/actionables/action-item.ts",
+    "text": "uses `Role` of UI/Web/src/app/_services/account.service.ts"
+   },
+   {
+    "line": 4,
+    "path": "UI/Web/src/app/_models/auth/member.ts",
+    "text": "uses `Role` of UI/Web/src/app/_services/account.service.ts"
+   },
+   {
+    "line": 6,
+    "path": "UI/Web/src/app/_models/card/card-configuration.ts",
+    "text": "uses `ActionableEntity` of UI/Web/src/app/_services/action-factory.service.ts"
+   },
+   {
+    "line": 1,
+    "path": "UI/Web/src/app/_models/client-device.ts",
+    "text": "uses `ClientInfo` of UI/Web/src/app/_services/client-info.service.ts"
+   },
+   {
+    "line": 1,
+    "path": "UI/Web/src/app/_models/collection-tag.ts",
+    "text": "uses `ScrobbleProvider` of UI/Web/src/app/_services/scrobbling.service.ts"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "19 more"
+   }
+  ],
+  "action": "Hand these to UI/Web/src/app/_models/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 11,
+  "kind": "against-the-grain",
+  "subject": "UI/Web/src/app/_directives/",
+  "says": "is used by UI/Web/src/app/shared/ (11 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "UI/Web/src/app/_directives/form-field.directive.ts",
+    "text": "uses `AnyField`, `toFieldView` of UI/Web/src/app/shared/_models/field-view.ts"
+   }
+  ],
+  "action": "Move UI/Web/src/app/shared/_models/field-view.ts out of UI/Web/src/app/shared/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 12,
+  "kind": "against-the-grain",
+  "subject": "Kavita.Models/Entities/",
+  "says": "is used by Kavita.Models/DTOs/ (53 links), but reaches back into it in at least 5 places",
+  "exhibits": [
+   {
+    "line": 194,
+    "path": "Kavita.Models/Entities/Enums/ServerSettingKey.cs",
+    "text": "uses `OidcConfigDto` of Kavita.Models/DTOs/Settings/OidcConfigDto.cs"
+   },
+   {
+    "line": 44,
+    "path": "Kavita.Models/Entities/History/KavitaPlusAuditLog.cs",
+    "text": "uses `KavitaPlusAuditPayloads` of Kavita.Models/DTOs/KavitaPlus/Audit/KavitaPlusAuditPayloads.cs"
+   },
+   {
+    "line": 19,
+    "path": "Kavita.Models/Entities/Progress/AppUserReadingHistory.cs",
+    "text": "uses `DailyReadingDataDto` of Kavita.Models/DTOs/Progress/DailyReadingDataDto.cs"
+   },
+   {
+    "line": 62,
+    "path": "Kavita.Models/Entities/Progress/AppUserReadingSessionActivityData.cs",
+    "text": "uses `ProgressDto` of Kavita.Models/DTOs/Progress/ProgressDto.cs"
+   },
+   {
+    "line": 47,
+    "path": "Kavita.Models/Entities/User/AppUserScrobbleProvider.cs",
+    "text": "uses `ScrobbleProviderSettingsDto` of Kavita.Models/DTOs/KavitaPlus/Scrobble/ScrobbleProviderSettingsDto.cs"
+   }
+  ],
+  "action": "Hand these to Kavita.Models/Entities/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 13,
+  "kind": "against-the-grain",
+  "subject": "UI/Web/src/app/_services/",
+  "says": "is used by UI/Web/src/app/_single-module/ (40 links), but reaches back into it in at least 4 places",
+  "exhibits": [
+   {
+    "line": 44,
+    "path": "UI/Web/src/app/_services/action.service.ts",
+    "text": "uses `EditChapterModalComponent` of UI/Web/src/app/_single-module/edit-chapter-modal/edit-chapter-modal.component.ts"
+   },
+   {
+    "line": 36,
+    "path": "UI/Web/src/app/_services/action.service.ts",
+    "text": "uses `EditVolumeModalComponent` of UI/Web/src/app/_single-module/edit-volume-modal/edit-volume-modal.component.ts"
+   },
+   {
+    "line": 31,
+    "path": "UI/Web/src/app/_services/action.service.ts",
+    "text": "uses `MatchSeriesModalComponent` of UI/Web/src/app/_single-module/match-series-modal/match-series-modal.component.ts"
+   },
+   {
+    "line": 26,
+    "path": "UI/Web/src/app/_services/card-config-factory.service.ts",
+    "text": "uses `RelatedSeriesPair` of UI/Web/src/app/_single-module/related-tab/related-tab.component.ts"
+   }
+  ],
+  "action": "Move UI/Web/src/app/_single-module/edit-chapter-modal/edit-chapter-modal.component.ts, UI/Web/src/app/_single-module/edit-volume-modal/edit-volume-modal.component.ts, UI/Web/src/app/_single-module/match-series-modal/match-series-modal.component.ts and 1 more out of UI/Web/src/app/_single-module/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 14,
+  "kind": "against-the-grain",
+  "subject": "UI/Web/src/app/_services/",
+  "says": "is used by UI/Web/src/app/cards/ (28 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 33,
+    "path": "UI/Web/src/app/_services/action.service.ts",
+    "text": "uses `BulkSetReadingProfileModalComponent` of UI/Web/src/app/cards/_modals/bulk-set-reading-profile-modal/bulk-set-reading-profile-modal.component.ts"
+   },
+   {
+    "line": 48,
+    "path": "UI/Web/src/app/_services/action.service.ts",
+    "text": "uses `EditCollectionTagsModalComponent` of UI/Web/src/app/cards/_modals/edit-collection-tags/edit-collection-tags-modal.component.ts"
+   },
+   {
+    "line": 35,
+    "path": "UI/Web/src/app/_services/action.service.ts",
+    "text": "uses `EditSeriesModalComponent` of UI/Web/src/app/cards/_modals/edit-series-modal/edit-series-modal.component.ts"
+   }
+  ],
+  "action": "Hand these to UI/Web/src/app/_services/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 15,
+  "kind": "against-the-grain",
+  "subject": "UI/Web/src/app/_models/",
+  "says": "is used by UI/Web/src/app/admin/ (23 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "UI/Web/src/app/_models/activity/scan-issue-summary-item.ts",
+    "text": "uses `media-error` of UI/Web/src/app/admin/_models/media-error.ts"
+   },
+   {
+    "line": 2,
+    "path": "UI/Web/src/app/_models/events/bodies/kepubify-checked-body.ts",
+    "text": "uses `KepubifyStatus` of UI/Web/src/app/admin/_models/kepubify-status.ts"
+   },
+   {
+    "line": 1,
+    "path": "UI/Web/src/app/_models/import-field-mappings.ts",
+    "text": "uses `metadata-settings` of UI/Web/src/app/admin/_models/metadata-settings.ts"
+   }
+  ],
+  "action": "Hand these to UI/Web/src/app/_models/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 16,
+  "kind": "against-the-grain",
+  "subject": "UI/Web/src/app/_services/",
+  "says": "is used by UI/Web/src/app/admin/ (20 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 24,
+    "path": "UI/Web/src/app/_services/action-factory.service.ts",
+    "text": "uses `SettingsService` of UI/Web/src/app/admin/settings.service.ts"
+   },
+   {
+    "line": 7,
+    "path": "UI/Web/src/app/_services/server.service.ts",
+    "text": "uses `KavitaMediaError` of UI/Web/src/app/admin/_models/media-error.ts"
+   },
+   {
+    "line": 4,
+    "path": "UI/Web/src/app/_services/server.service.ts",
+    "text": "uses `ServerInfoSlim` of UI/Web/src/app/admin/_models/server-info.ts"
+   }
+  ],
+  "action": "Hand these to UI/Web/src/app/_services/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 17,
+  "kind": "against-the-grain",
+  "subject": "UI/Web/src/app/shared/",
+  "says": "is used by UI/Web/src/app/statistics/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "UI/Web/src/app/shared/_charts/pie-chart/pie-chart.component.ts",
+    "text": "uses `stat-count` of UI/Web/src/app/statistics/_models/stat-count.ts"
+   }
+  ],
+  "action": "Move only `stat-count` below both: the rest of UI/Web/src/app/statistics/_models/stat-count.ts is used where it is."
+ },
+ {
+  "id": 18,
+  "kind": "against-the-grain",
+  "subject": "UI/Web/src/app/_services/",
+  "says": "is used by UI/Web/src/app/_guards/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 22,
+    "path": "UI/Web/src/app/_services/nav.service.ts",
+    "text": "uses `AUTH_URL_KEY` of UI/Web/src/app/_guards/auth.guard.ts"
+   }
+  ],
+  "action": "Move UI/Web/src/app/_guards/auth.guard.ts out of UI/Web/src/app/_guards/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 19,
+  "kind": "against-the-grain",
+  "subject": "UI/Web/src/app/_models/",
+  "says": "is used by UI/Web/src/app/book-reader/ (17 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "UI/Web/src/app/_models/events/annotation-update-event.ts",
+    "text": "uses `Annotation` of UI/Web/src/app/book-reader/_models/annotations/annotation.ts"
+   },
+   {
+    "line": 3,
+    "path": "UI/Web/src/app/_models/preferences/preferences.ts",
+    "text": "uses `HighlightSlot` of UI/Web/src/app/book-reader/_models/annotations/highlight-slot.ts"
+   },
+   {
+    "line": 11,
+    "path": "UI/Web/src/app/_models/search/search-result-group.ts",
+    "text": "uses `Annotation` of UI/Web/src/app/book-reader/_models/annotations/annotation.ts"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "only types are taken: nothing breaks when it runs, but neither side can be read or moved alone"
+   }
+  ],
+  "action": "Move UI/Web/src/app/book-reader/_models/annotations/annotation.ts, UI/Web/src/app/book-reader/_models/annotations/highlight-slot.ts out of UI/Web/src/app/book-reader/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 20,
+  "kind": "written-twice",
+  "subject": "CoverDbRepository",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 16,
+    "path": "Kavita.Database/Repositories/CoverDbRepository.cs",
+    "text": "`$`, `Aliases`, `AmazonId`, `AniListId`, `AnilistId`, `Asin` and 38 more"
+   },
+   {
+    "line": 15,
+    "path": "Kavita.Services/Repositories/CoverDbRepository.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 21,
+  "kind": "written-twice",
+  "subject": "MigrateProgressExport.cs",
+  "says": "is nearly the same file in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "Kavita.Server/ManualMigrations/v0.8.0/MigrateProgressExport.cs",
+    "text": "declares `MigrateProgressExport`, `ProgressExport`"
+   },
+   {
+    "line": 1,
+    "path": "Kavita.Server/ManualMigrations/v0.8.5/MigrateProgressExport.cs",
+    "text": "has also `MigrateProgressExportForV085`, `_5`, lacks `Attributes`, `MigrateProgressExport`, `ProgressExport`, `_0`"
+   }
+  ],
+  "action": "Keep one and let the others use it. If they are meant to go their own ways, name them for what sets them apart."
+ },
+ {
+  "id": 22,
+  "kind": "written-twice",
+  "subject": "ManualTime",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 300,
+    "path": "Kavita.Services.Tests/NativeFileWatcherServiceTests.cs",
+    "text": "`Advance`, `DateTimeOffset`, `GetUtcNow`, `TimeProvider`, `TimeSpan`, `Zero` and 2 more"
+   },
+   {
+    "line": 19,
+    "path": "Kavita.Services.Tests/SignalR/ActivityTrackerTests.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 23,
+  "kind": "many-concerns",
+  "subject": "UI/Web/src/app/_services/account.service.ts",
+  "says": "539 lines, used by at least 114 files: speaks of the business and of storage, security, the network",
+  "exhibits": [
+   {
+    "line": 23,
+    "path": "UI/Web/src/app/_services/account.service.ts",
+    "text": "business: `Role`, `Admin`, `Bookmark`, `allRoles`, `AccountService` and 59 more"
+   },
+   {
+    "line": 261,
+    "path": "UI/Web/src/app/_services/account.service.ts",
+    "text": "storage: `refreshConnections`, `localStorage`, `stopHubConnection`, `createHubConnection`, `getUserFromLocalStorage`"
+   },
+   {
+    "line": 25,
+    "path": "UI/Web/src/app/_services/account.service.ts",
+    "text": "security: `ChangePassword`, `Login`, `hasChangePasswordRole`, `login`, `password` and 11 more"
+   },
+   {
+    "line": 27,
+    "path": "UI/Web/src/app/_services/account.service.ts",
+    "text": "the network: `Download`, `httpClient`, `apiUrl`, `baseUrl`, `hasDownloadRole` and 9 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ }
+]

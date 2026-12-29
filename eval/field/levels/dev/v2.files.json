@@ -1,0 +1,82 @@
+[
+ {
+  "id": 0,
+  "path": "internal/integration/raindrop/raindrop.go"
+ },
+ {
+  "id": 1,
+  "path": "internal/ui/subscription_submit.go"
+ },
+ {
+  "id": 2,
+  "path": "internal/reader/media/media.go"
+ },
+ {
+  "id": 3,
+  "path": "internal/ui/oauth2_redirect.go"
+ },
+ {
+  "id": 4,
+  "path": "internal/ui/category_mark_feed_as_read.go"
+ },
+ {
+  "id": 5,
+  "path": "internal/integration/notion/notion.go"
+ },
+ {
+  "id": 6,
+  "path": "internal/config/validators.go"
+ },
+ {
+  "id": 7,
+  "path": "internal/worker/worker.go"
+ },
+ {
+  "id": 8,
+  "path": "internal/reader/opml/handler.go"
+ },
+ {
+  "id": 9,
+  "path": ".github/workflows/scripts/commit-checker.py"
+ },
+ {
+  "id": 10,
+  "path": "internal/reader/fetcher/request_builder.go"
+ },
+ {
+  "id": 11,
+  "path": "internal/integration/cubox/cubox.go"
+ },
+ {
+  "id": 12,
+  "path": "internal/ui/user_save.go"
+ },
+ {
+  "id": 13,
+  "path": "internal/ui/category_feeds.go"
+ },
+ {
+  "id": 14,
+  "path": "internal/ui/unread_entry_category.go"
+ },
+ {
+  "id": 15,
+  "path": "internal/ui/authentication_show.go"
+ },
+ {
+  "id": 16,
+  "path": "internal/ui/shared_entries.go"
+ },
+ {
+  "id": 17,
+  "path": "internal/storage/nav_metadata.go"
+ },
+ {
+  "id": 18,
+  "path": "internal/oauth2/google.go"
+ },
+ {
+  "id": 19,
+  "path": "internal/ui/subscription_bookmarklet.go"
+ }
+]

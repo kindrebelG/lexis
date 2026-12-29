@@ -1,0 +1,72 @@
+1	reversed	src/Umbraco.Web.UI.Client/src/packages/core/section/conditions/section-user-permission/section-user-permission.condition.ts
+2	reversed	src/Umbraco.Web.UI.Client/src/packages/core/search/search-modal/search-modal.element.ts
+3	reversed	src/Umbraco.Core/IO/MediaFileManager.cs
+4	reversed	src/Umbraco.Infrastructure/Cache/DatabaseServerMessengerNotificationHandler.cs
+5	reversed	src/Umbraco.Web.UI.Client/src/packages/media/media-types/entity-actions/import/modal/media-type-import-modal.element.ts
+6	reversed	src/Umbraco.Core/Web/IUmbracoContext.cs
+7	reversed	src/Umbraco.Web.UI.Client/src/packages/clipboard/collection/views/table/clipboard-table-collection-view.element.ts
+8	reversed	src/Umbraco.Web.UI.Client/src/packages/media/dropzone/manifests.ts
+9	reversed	src/Umbraco.Core/Models/UserExtensions.cs
+10	reversed	src/Umbraco.Core/Services/DocumentUrlService.cs
+11	reversed	src/Umbraco.Web.UI.Client/src/packages/core/components/table/table.element.ts
+12	reversed	src/Umbraco.Core/Configuration/Models/HealthChecksNotificationMethodSettings.cs
+13	reversed	src/Umbraco.Web.UI.Client/src/packages/core/http-client/index.ts
+14	reversed	src/Umbraco.Infrastructure/Models/MediaWithCrops.cs
+15	reversed	src/Umbraco.Web.UI.Client/src/packages/core/variant/types.ts
+16	reversed	src/Umbraco.Web.UI.Client/src/packages/language/app-language-select/manifests.ts
+17	tangle	src/Umbraco.Web.UI.Client/src/libs/	src/Umbraco.Web.UI.Client/src/packages/	src/Umbraco.Web.UI.Client/src/libs/extension-api/controller/server-extension-registrator.controller.ts	src/Umbraco.Web.UI.Client/src/libs/localization-api/localization.controller.ts
+18	tangle	src/Umbraco.Web.UI.Client/src/packages/core/	src/Umbraco.Web.UI.Client/src/packages/content/	src/Umbraco.Web.UI.Client/src/packages/core/property/components/property/property.context.ts	src/Umbraco.Web.UI.Client/src/packages/core/property/components/property/property.element.ts	src/Umbraco.Web.UI.Client/src/packages/core/property/property-value-preset/property-value-preset-variant-builder.controller.ts
+19	tangle	src/Umbraco.Cms.Api.Management/Services/	src/Umbraco.Cms.Api.Management/Controllers/	src/Umbraco.Cms.Api.Management/Services/ConflictingRouteService.cs	src/Umbraco.Cms.Api.Management/Services/ContentTypeJsonSchemaService.cs
+20	tangle	src/Umbraco.Infrastructure/Persistence/	src/Umbraco.Infrastructure/Migrations/	src/Umbraco.Infrastructure/Persistence/IUmbracoDatabase.cs	src/Umbraco.Infrastructure/Persistence/UmbracoDatabase.cs	src/Umbraco.Infrastructure/Persistence/UmbracoDatabaseFactory.cs
+21	tangle	src/Umbraco.Core/Models/	src/Umbraco.Core/Services/	src/Umbraco.Core/Models/ContentPublishing/ContentPublishingBranchItemResult.cs	src/Umbraco.Core/Models/ContentTagsExtensions.cs	src/Umbraco.Core/Models/Mapping/CommonMapper.cs
+22	tangle	src/Umbraco.Core/Services/	src/Umbraco.Core/DependencyInjection/	src/Umbraco.Core/Services/DocumentUrlAliasService.cs	src/Umbraco.Core/Services/DocumentUrlServiceContentTreeChangeNotificationHandler.cs	src/Umbraco.Core/Services/ElementService.cs
+23	tangle	src/Umbraco.Web.UI.Client/src/packages/core/	src/Umbraco.Web.UI.Client/src/packages/language/	src/Umbraco.Web.UI.Client/src/packages/core/variant/types.ts	src/Umbraco.Web.UI.Client/src/packages/core/workspace/components/workspace-breadcrumb/workspace-variant-menu-breadcrumb/workspace-variant-menu-breadcrumb.element.ts	src/Umbraco.Web.UI.Client/src/packages/core/workspace/controllers/workspace-variant-options.controller.ts
+24	tangle	src/Umbraco.Core/Models/	src/Umbraco.Core/Cache/	src/Umbraco.Core/Models/Context/HttpContextBackOfficeVariationContextAccessor.cs	src/Umbraco.Core/Models/PublishedContent/HttpContextVariationContextAccessor.cs	src/Umbraco.Core/Models/PublishedContent/HybridPropertyRenderingContextAccessor.cs
+25	tangle	src/Umbraco.Core/Notifications/	src/Umbraco.Core/Services/	src/Umbraco.Core/Notifications/ContentTreeChangeNotification.cs	src/Umbraco.Core/Notifications/ContentTypeChangeNotification.cs	src/Umbraco.Core/Notifications/ContentTypeChangedNotification.cs
+26	tangle	src/Umbraco.Core/Events/	src/Umbraco.Core/Services/	src/Umbraco.Core/Events/AddDomainWarningsWhenPublishingNotificationHandler.cs	src/Umbraco.Core/Events/AddUnroutableContentWarningsWhenPublishingNotificationHandler.cs	src/Umbraco.Core/Events/RelateOnCopyNotificationHandler.cs
+27	tangle	src/Umbraco.Core/Events/	src/Umbraco.Core/Notifications/	src/Umbraco.Core/Events/AddDomainWarningsWhenPublishingNotificationHandler.cs	src/Umbraco.Core/Events/AddUnroutableContentWarningsWhenPublishingNotificationHandler.cs	src/Umbraco.Core/Events/EventAggregator.Notifications.cs
+28	tangle	src/Umbraco.Core/PublishedCache/	src/Umbraco.Core/Cache/	src/Umbraco.Core/PublishedCache/ICacheManager.cs	src/Umbraco.Core/PublishedCache/IDomainCacheService.cs
+29	tangle	src/Umbraco.Web.UI.Client/src/libs/controller-api/	src/Umbraco.Web.UI.Client/src/libs/extension-api/	src/Umbraco.Web.UI.Client/src/libs/controller-api/controller-host-element.mixin.ts	src/Umbraco.Web.UI.Client/src/libs/controller-api/controller-host.mixin.ts
+30	tangle	src/Umbraco.Core/Models/	src/Umbraco.Core/PropertyEditors/	src/Umbraco.Core/Models/ContentRepositoryExtensions.cs	src/Umbraco.Core/Models/ContentTagsExtensions.cs	src/Umbraco.Core/Models/DataType.cs
+31	tangle	src/Umbraco.Infrastructure/Scoping/	src/Umbraco.Infrastructure/Persistence/	src/Umbraco.Infrastructure/Scoping/IScope.cs	src/Umbraco.Infrastructure/Scoping/IScopeProvider.cs	src/Umbraco.Infrastructure/Scoping/LegacyIScope.cs
+32	tangle	src/Umbraco.Core/Routing/	src/Umbraco.Core/DependencyInjection/	src/Umbraco.Core/Routing/DefaultUrlProvider.cs	src/Umbraco.Core/Routing/NewDefaultUrlProvider.cs	src/Umbraco.Core/Routing/PublishedRouter.cs
+33	tangle	src/Umbraco.Core/Cache/	src/Umbraco.Core/DependencyInjection/	src/Umbraco.Core/Cache/Refreshers/Implement/ContentTypeCacheRefresher.cs
+34	tangle	src/Umbraco.Web.UI.Client/src/packages/documents/	src/Umbraco.Web.UI.Client/src/packages/block/	src/Umbraco.Web.UI.Client/src/packages/documents/documents/user-permissions/document-property-value/workspace-context/document-block-property-value-user-permission.workspace-context.ts
+35	tangle	src/Umbraco.Core/Strings/	src/Umbraco.Core/Models/	src/Umbraco.Core/Strings/DefaultUrlSegmentProvider.cs
+36	tangle	src/Umbraco.Cms.Api.Delivery/Indexing/	src/Umbraco.Cms.Api.Delivery/Querying/	src/Umbraco.Cms.Api.Delivery/Indexing/Selectors/AncestorsSelectorIndexer.cs
+37	tangle	src/Umbraco.Web.UI.Client/src/packages/block/	src/Umbraco.Web.UI.Client/src/packages/rte/	src/Umbraco.Web.UI.Client/src/packages/block/block-rte/context/block-rte-entries.context.ts
+38	tangle	src/Umbraco.Core/Models/	src/Umbraco.Core/DependencyInjection/	src/Umbraco.Core/Models/PublishedContent/PublishedContentUrlSegmentResolver.cs
+39	tangle	src/Umbraco.Core/Composing/	src/Umbraco.Core/DependencyInjection/	src/Umbraco.Core/Composing/ComponentComposer.cs
+40	tangle	src/Umbraco.Core/Services/	src/Umbraco.Core/Packaging/	src/Umbraco.Core/Services/IPackageDataInstallation.cs
+41	tangle	src/Umbraco.Web.UI.Client/src/packages/core/validation/context/	src/Umbraco.Web.UI.Client/src/packages/core/validation/controllers/	src/Umbraco.Web.UI.Client/src/packages/core/validation/context/server-model-validator.context.ts
+42	tangle	src/Umbraco.Web.UI.Client/src/packages/tiptap/components/	src/Umbraco.Web.UI.Client/src/packages/tiptap/extensions/	src/Umbraco.Web.UI.Client/src/packages/tiptap/components/input-tiptap/input-tiptap.element.ts
+43	tangle	src/Umbraco.Web.UI.Client/src/packages/core/modal/	src/Umbraco.Web.UI.Client/src/packages/core/router/	src/Umbraco.Web.UI.Client/src/packages/core/modal/component/modal.element.ts
+44	tangle	src/Umbraco.PublishedCache.HybridCache/	src/Umbraco.Infrastructure/	src/Umbraco.PublishedCache.HybridCache/CultureVariation.cs
+45	tangle	src/Umbraco.Core/Installer/	src/Umbraco.Core/Services/	src/Umbraco.Core/Installer/Steps/FilePermissionsStep.cs
+46	leak	src/Umbraco.Cms.Api.Management/Factories/DataTypePresentationFactory.cs
+47	copied-directory	src/Umbraco.Web.UI.Client/mocks/msw-handlers/data-type	src/Umbraco.Web.UI.Client/mocks/msw-handlers/document	src/Umbraco.Web.UI.Client/mocks/msw-handlers/document-blueprint	src/Umbraco.Web.UI.Client/mocks/msw-handlers/document-type
+48	copied-directory	src/Umbraco.Web.UI.Client/src/packages/core/backend-api	templates/UmbracoExtension/Client/src/api
+49	copied-directory	src/Umbraco.Web.UI.Client/mocks/msw-handlers/partial-view	src/Umbraco.Web.UI.Client/mocks/msw-handlers/script	src/Umbraco.Web.UI.Client/mocks/msw-handlers/stylesheet
+50	copied-directory	src/Umbraco.Infrastructure/HostedServices	src/Umbraco.Infrastructure/Scheduling
+51	copied-type	src/Umbraco.Core/PropertyEditors/MultipleDocumentPickerPropertyEditor.cs	src/Umbraco.Core/PropertyEditors/ElementPickerPropertyEditor.cs	src/Umbraco.Core/PropertyEditors/EntityDataPickerPropertyEditor.cs	src/Umbraco.Core/PropertyEditors/MultipleMemberPickerPropertyEditor.cs
+52	copied-type	src/Umbraco.Cms.Imaging.ImageSharp2/Media/ImageSharpImageUrlGenerator.cs
+53	copied-type	src/Umbraco.Web.UI.Client/examples/sorter-with-two-containers/sorter-dashboard.ts	src/Umbraco.Web.UI.Client/examples/sorter-with-two-containers/sorter-group.ts	src/Umbraco.Web.UI.Client/examples/sorter-with-two-containers/sorter-item.ts
+54	copied-type	src/Umbraco.Web.UI.Client/mockServiceWorker.js	src/Umbraco.Web.UI.Client/public/mockServiceWorker.js	src/Umbraco.Web.UI.Login/public/mockServiceWorker.js
+55	copied-type	src/Umbraco.Core/PropertyEditors/MultipleDocumentPickerPropertyEditor.cs	src/Umbraco.Core/PropertyEditors/ElementPickerPropertyEditor.cs
+56	copied-type	src/Umbraco.Cms.Api.Management/Security/Authorization/Feature/FeatureAuthorizeHandler.cs	src/Umbraco.Web.Common/Authorization/FeatureAuthorizeHandler.cs
+57	copied-type	src/Umbraco.Web.UI.Client/src/packages/ufm/formatters/word-limit.filter.ts	src/Umbraco.Web.UI.Client/src/packages/ufm/formatters/strip-html.filter.ts	src/Umbraco.Web.UI.Client/src/packages/ufm/formatters/title-case.filter.ts
+58	copied-type	src/Umbraco.Core/PropertyEditors/IntegerPropertyEditor.cs	src/Umbraco.Core/PropertyEditors/DecimalPropertyEditor.cs
+59	copied-type	src/Umbraco.Cms.Api.Management/Security/AutoLinkSignInResult.cs	src/Umbraco.Web.Common/Security/MemberSignInManager.cs
+60	copied-type	src/Umbraco.Web.UI.Client/src/packages/documents/documents/workspace/context/document-workspace-context.test-utils.ts	src/Umbraco.Web.UI.Client/src/packages/elements/workspace/element-workspace-context.test-utils.ts
+61	copied-type	src/Umbraco.Web.UI.Client/src/packages/core/backend-api/sdk.gen.ts	templates/UmbracoExtension/Client/src/api/sdk.gen.ts
+62	copied-type	src/Umbraco.Web.UI.Client/src/packages/block/block/property-value-resolver/standard-block-value-resolver.api.ts	src/Umbraco.Web.UI.Client/src/packages/rte/property-value-resolver/rte-block-value-resolver.api.ts
+63	copied-type	src/Umbraco.Cms.Persistence.SqlServer/Services/SqlServerSyntaxProvider.cs	src/Umbraco.Infrastructure/Persistence/SqlSyntax/SqlServerVersionName.cs
+64	copied-type	src/Umbraco.Cms.Api.Delivery/Configuration/ConfigureUmbracoDeliveryHttpJsonOptions.cs	src/Umbraco.Cms.Api.Management/Serialization/ConfigureUmbracoBackofficeHttpJsonOptions.cs
+65	copied-type	src/Umbraco.Web.UI.Client/src/packages/ufm/filters/title-case.filter.ts	src/Umbraco.Web.UI.Client/src/packages/ufm/formatters/title-case.filter.ts
+66	copied-type	src/Umbraco.Web.UI.Client/src/packages/ufm/filters/strip-html.filter.ts	src/Umbraco.Web.UI.Client/src/packages/ufm/formatters/strip-html.filter.ts
+67	copied-type	src/Umbraco.Cms.Imaging.ImageSharp/Media/ImageSharpImageUrlGenerator.cs	src/Umbraco.Cms.Imaging.ImageSharp2/Media/ImageSharpImageUrlGenerator.cs
+68	copied-type	src/Umbraco.Web.UI.Client/src/packages/ufm/filters/bytes.filter.ts	src/Umbraco.Web.UI.Client/src/packages/ufm/formatters/bytes.filter.ts
+69	copied-type	src/Umbraco.Web.UI.Client/examples/sorter-with-nested-containers/sorter-dashboard.ts	src/Umbraco.Web.UI.Client/examples/sorter-with-two-containers/sorter-dashboard.ts
+70	copied-type	src/Umbraco.Web.UI.Client/src/packages/content/content/workspace/resolve-stale-variant-route.function.ts	src/Umbraco.Web.UI.Client/src/packages/core/workspace/controllers/resolve-stale-variant-route.function.ts
+71	copied-type	src/Umbraco.Cms.Persistence.Sqlite/Mappers/SqlitePocoDateAndTimeOnlyMapper.cs	src/Umbraco.Infrastructure/Mapping/UmbracoDefaultMapper.cs
+72	copied-type	src/Umbraco.Cms.Api.Management/Controllers/User/UserOrCurrentUserControllerBase.cs	src/Umbraco.Core/Services/OperationStatus/UserOperationStatus.cs

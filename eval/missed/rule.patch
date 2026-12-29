@@ -1,0 +1,233 @@
+diff --git a/crates/insight/src/copies.rs b/crates/insight/src/copies.rs
+index 8cea7ad..d8e8559 100644
+--- a/crates/insight/src/copies.rs
++++ b/crates/insight/src/copies.rs
+@@ -95,23 +95,28 @@ fn join(of: &mut [usize], a: usize, b: usize) {
+ 
+ /// What a function does, a few steps at a time, and how often.
+ fn steps(unit: &Unit, function: u32) -> BTreeMap<u64, u32> {
++    let mut out = BTreeMap::new();
++    runs(unit, function).into_iter().for_each(|(run, _)| *out.entry(run).or_default() += 1);
++    out
++}
++
++/// The same in reading order, each with the node it begins at.
++pub(crate) fn runs(unit: &Unit, function: u32) -> Vec<(u64, u32)> {
+     let own: BTreeSet<&str> = unit.within(function).filter(|i| matches!(unit.nodes[*i as usize].kind, Kind::Param | Kind::Local)).map(|i| unit.name(i)).collect();
+-    let each: Vec<u64> = unit.within(function).map(|i| {
++    let each: Vec<(u64, u32)> = unit.within(function).map(|i| {
+         let (kind, name) = (unit.nodes[i as usize].kind, unit.name(i));
+         let mut hash = DefaultHasher::new();
+         kind.hash(&mut hash);
+         if !own.contains(name) && kind != Kind::Value {
+             name.hash(&mut hash);
+         }
+-        hash.finish()
++        (hash.finish(), i)
+     }).collect();
+-    let mut out = BTreeMap::new();
+-    for run in each.windows(RUN) {
++    each.windows(RUN).map(|run| {
+         let mut hash = DefaultHasher::new();
+-        run.hash(&mut hash);
+-        *out.entry(hash.finish()).or_default() += 1;
+-    }
+-    out
++        run.iter().for_each(|(step, _)| step.hash(&mut hash));
++        (hash.finish(), run[0].1)
++    }).collect()
+ }
+ 
+ fn alike(a: &BTreeMap<u64, u32>, b: &BTreeMap<u64, u32>) -> f32 {
+diff --git a/crates/insight/src/lib.rs b/crates/insight/src/lib.rs
+index 24b01c2..e4903e4 100644
+--- a/crates/insight/src/lib.rs
++++ b/crates/insight/src/lib.rs
+@@ -12,6 +12,7 @@ pub mod fitness;
+ mod groups;
+ mod modules;
+ pub mod loose;
++pub mod missed;
+ pub mod parts;
+ pub mod rings;
+ mod settled;
+diff --git a/crates/insight/src/missed.rs b/crates/insight/src/missed.rs
+new file mode 100644
+index 0000000..a1ae159
+--- /dev/null
++++ b/crates/insight/src/missed.rs
+@@ -0,0 +1,59 @@
++//! A change made to one copy and not to the other. Of the differences between
++//! copies that nobody intended, about every second was a fault (Juergens and
++//! others, "Do Code Clones Matter?", 2009); of all differences far fewer. So
++//! this speaks only where the other copy still has what was replaced.
++
++use crate::copies::{copies, runs};
++use lexis_model::{Model, Place};
++use std::collections::{BTreeSet, HashMap};
++
++/// Of the steps that were replaced, the other copy still has this share.
++const STILL: f32 = 0.9;
++/// Whoever writes most of a function anew does not mend it.
++const MENDED: f32 = 0.5;
++
++pub struct Missed {
++    /// The function that was changed, as it is now.
++    pub changed: Place,
++    /// Where a copy still does it the old way, each as it is now, at the
++    /// first step that was replaced.
++    pub still: Vec<(Place, Place)>,
++}
++
++pub fn missed(before: &Model, after: &Model) -> Vec<Missed> {
++    let paths: HashMap<&str, u32> = after.paths.iter().enumerate().map(|(i, p)| (p.as_str(), i as u32)).collect();
++    // A function by where it is and what it and all around it are called.
++    let called = |m: &Model, p: Place| -> Vec<String> { std::iter::once(p).chain(m.around(p)).map(|a| m.name(a).to_string()).filter(|n| !n.is_empty()).collect() };
++    let now = |p: Place| -> Option<Place> {
++        let file = *paths.get(before.paths[p.file as usize].as_str())?;
++        let (unit, name) = (&after.units[file as usize], called(before, p));
++        let mut same = (0..unit.nodes.len() as u32).map(|node| Place { file, node }).filter(|q| after.kind(*q) == before.kind(p) && after.name(*q) == before.name(p) && called(after, *q) == name);
++        same.next().filter(|_| same.next().is_none())
++    };
++    let does = |m: &Model, p: Place| runs(&m.units[p.file as usize], p.node);
++    let mut out = vec![];
++    for group in copies(before) {
++        let members: Vec<_> = group.at.iter().filter_map(|p| {
++            let q = now(*p)?;
++            let (old, new) = (does(before, *p), does(after, q));
++            let changed = !old.iter().map(|r| r.0).eq(new.iter().map(|r| r.0));
++            Some((q, old, new, changed))
++        }).collect();
++        for (place, old, new, _) in members.iter().filter(|m| m.3) {
++            let kept: BTreeSet<u64> = new.iter().map(|r| r.0).collect();
++            let gone: BTreeSet<u64> = old.iter().map(|r| r.0).filter(|r| !kept.contains(r)).collect();
++            if gone.is_empty() || gone.len() as f32 > MENDED * old.len() as f32 {
++                continue;
++            }
++            let still: Vec<(Place, Place)> = members.iter().filter(|m| !m.3 && m.0.file != place.file).filter_map(|(other, _, has, _)| {
++                let left: Vec<u32> = has.iter().filter(|r| gone.contains(&r.0)).map(|r| r.1).collect();
++                let found = has.iter().map(|r| r.0).filter(|r| gone.contains(r)).collect::<BTreeSet<_>>().len();
++                (found as f32 >= STILL * gone.len() as f32).then(|| (*other, other.beside(left[0])))
++            }).collect();
++            if !still.is_empty() {
++                out.push(Missed { changed: *place, still });
++            }
++        }
++    }
++    out
++}
+diff --git a/src/adapters/presentation/missed.rs b/src/adapters/presentation/missed.rs
+new file mode 100644
+index 0000000..f2ff959
+--- /dev/null
++++ b/src/adapters/presentation/missed.rs
+@@ -0,0 +1,39 @@
++//! A change one copy got and the other did not.
++
++use lexis_insight::missed::Missed;
++use lexis_model::{Model, Place};
++use serde_json::{json, Value};
++use std::fmt::Write;
++
++const SHOWN: usize = 8;
++
++fn at(model: &Model, p: Place) -> String {
++    format!("{}:{}", model.paths[p.file as usize], model.line(p))
++}
++
++/// Nothing, if there is nothing to tell.
++pub fn text(now: &Model, found: &[Missed]) -> String {
++    let mut out = String::new();
++    if found.is_empty() {
++        return out;
++    }
++    let _ = writeln!(out, "CHANGED HERE, NOT IN ITS COPY: does the same change belong there too?");
++    for m in found.iter().take(SHOWN) {
++        let _ = writeln!(out, "  {} `{}`", at(now, m.changed), now.name(m.changed));
++        for (_, step) in &m.still {
++            let _ = writeln!(out, "      {} still does it the old way", at(now, *step));
++        }
++    }
++    if found.len() > SHOWN {
++        let _ = writeln!(out, "  ... {} more, with --json", found.len() - SHOWN);
++    }
++    out.push('\n');
++    out
++}
++
++pub fn json(now: &Model, found: &[Missed]) -> Value {
++    found.iter().map(|m| json!({
++        "name": now.name(m.changed), "changed": at(now, m.changed),
++        "still": m.still.iter().map(|(_, step)| at(now, *step)).collect::<Vec<_>>(),
++    })).collect()
++}
+diff --git a/src/adapters/presentation/mod.rs b/src/adapters/presentation/mod.rs
+index ec71dea..83d5e68 100644
+--- a/src/adapters/presentation/mod.rs
++++ b/src/adapters/presentation/mod.rs
+@@ -8,6 +8,7 @@ pub mod html;
+ pub mod json;
+ pub mod leftover;
+ pub mod loose_end;
++pub mod missed;
+ pub mod model;
+ pub mod packet;
+ pub mod review;
+diff --git a/src/cli/review.rs b/src/cli/review.rs
+index 0742fc0..126807e 100644
+--- a/src/cli/review.rs
++++ b/src/cli/review.rs
+@@ -6,12 +6,13 @@ use super::model::Words;
+ use super::versions::Version;
+ use super::wiring::{dictionary, LANGUAGES};
+ use anyhow::Result;
+-use lexis::adapters::presentation::{leftover, loose_end, review};
++use lexis::adapters::presentation::{leftover, loose_end, missed as copy, review};
+ use lexis::application;
+ use lexis::core::audit::change::{Matter, Review};
+ use lexis_insight::fitness::{breaks, Break, Fitness};
+ use lexis::core::leftovers::{leftovers, Leftover};
+ use lexis_insight::loose::{loose, Loose};
++use lexis_insight::missed::missed;
+ use std::path::{Path, PathBuf};
+ 
+ #[derive(clap::Args)]
+@@ -42,6 +43,7 @@ pub fn review(a: ReviewArgs) -> Result<()> {
+         all["leftovers"] = leftover::json(&found.left);
+         all["loose"] = loose_end::json(&found.loose);
+         all["loops"] = fitness::json(&found.loops);
++        all["missed"] = found.missed.1.clone();
+         println!("{}", serde_json::to_string_pretty(&all)?);
+     } else {
+         print!("{}", text(&found));
+@@ -57,11 +59,13 @@ pub struct Found {
+     loops: Vec<Break>,
+     left: Vec<Leftover>,
+     loose: Vec<Loose>,
++    /// What a copy did not get, as text and as data.
++    missed: (String, serde_json::Value),
+ }
+ 
+ pub fn text(found: &Found) -> String {
+     // What is broken comes before what is unwise.
+-    loose_end::text(&found.loose) + &fitness::loops(&found.loops) + &review::text(&found.review) + &leftover::text(&found.left, "this change")
++    loose_end::text(&found.loose) + &fitness::loops(&found.loops) + &found.missed.0 + &review::text(&found.review) + &leftover::text(&found.left, "this change")
+ }
+ 
+ pub fn found(repo: &Path, before: Option<&str>, after: Option<&str>, tests: bool) -> Result<Found> {
+@@ -71,6 +75,8 @@ pub fn found(repo: &Path, before: Option<&str>, after: Option<&str>, tests: bool
+     let (then, now) = rayon::join(|| old.model(tests), || new.model(tests));
+     let (then, now) = (then?, now?);
+     let mut review = application::review::run(&*old.source(tests)?, &*new.source(tests)?, LANGUAGES, &|| dictionary(&[]), [known(&then), known(&now)])?;
++    let skipped = missed(&then, &now);
++    let missed = (copy::text(&now, &skipped), copy::json(&now, &skipped));
+     let words = Words(dictionary(&[])?);
+     let loops: Vec<Break> = breaks(&Fitness::of(&then, &words), &Fitness::of(&now, &words), &[]).into_iter().filter(|b| matches!(b, Break::Loop { .. })).collect();
+     // What closes a loop says more than that it goes the lesser way.
+@@ -78,5 +84,5 @@ pub fn found(repo: &Path, before: Option<&str>, after: Option<&str>, tests: bool
+     let ((code, rest), (new_code, new_rest)) = (old.texts(tests)?, new.texts(tests)?);
+     // Tests are left behind most easily, so here they always count.
+     let (was, is) = rayon::join(|| old.model(true), || new.model(true));
+-    Ok(Found { review, loops, left: leftovers(&code, &new_code, &rest, &new_rest), loose: loose(&was?, &is?, &|p| new.has(p)) })
++    Ok(Found { missed, review, loops, left: leftovers(&code, &new_code, &rest, &new_rest), loose: loose(&was?, &is?, &|p| new.has(p)) })
+ }

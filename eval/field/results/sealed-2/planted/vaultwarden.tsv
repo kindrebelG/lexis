@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+vaultwarden	reversed	0	no-site	
+vaultwarden	reversed	1	no-site	
+vaultwarden	reversed	2	no-site	
+vaultwarden	reversed	3	no-site	
+vaultwarden	reversed	4	no-site	
+vaultwarden	reversed	5	no-site	
+vaultwarden	tangle	0	no-site	
+vaultwarden	tangle	1	no-site	
+vaultwarden	tangle	2	no-site	
+vaultwarden	tangle	3	no-site	
+vaultwarden	tangle	4	no-site	
+vaultwarden	tangle	5	no-site	
+vaultwarden	leak	0	no-site	
+vaultwarden	leak	1	no-site	
+vaultwarden	leak	2	no-site	
+vaultwarden	leak	3	no-site	
+vaultwarden	leak	4	no-site	
+vaultwarden	leak	5	no-site	
+vaultwarden	copied-type	0	found	UserSignatureKeyPair :: src/api/core/user_signature_key_pair.rs
+vaultwarden	copied-type	1	missed	TwoFactorIncomplete :: src/two_factor_incomplete.rs
+vaultwarden	copied-type	2	found	OIDCAuthenticatedUser :: src/api/core/sso_auth.rs
+vaultwarden	copied-type	3	missed	FolderCipher :: src/auth/folder.rs
+vaultwarden	copied-type	4	missed	PublicToken :: src/db/models/org_policy/public.rs
+vaultwarden	copied-type	5	missed	SendHeaders :: src/api/core/two_factor/send.rs
+vaultwarden	copied-directory	0	found	src/api_v2 :: src/api_v2/admin.rs, src/api_v2/icons.rs, src/api_v2/identity.rs, src/api_v2/mod.rs, src/api_v2/notifications.rs, src/api_v2/push.rs, src/api_v2/test_seeder.rs, src/api_v2/user_decryption.rs, src/api_v2/web.rs
+vaultwarden	copied-directory	1	found	src/api/core_v2 :: src/api/core_v2/accounts.rs, src/api/core_v2/ciphers.rs, src/api/core_v2/emergency_access.rs, src/api/core_v2/events.rs, src/api/core_v2/folders.rs, src/api/core_v2/mod.rs, src/api/core_v2/organizations.rs, src/api/core_v2/public.rs, src/api/core_v2/sends.rs, src/api/core_v2/webauthn_login.rs
+vaultwarden	copied-directory	2	found	src/api/core/two_factor_v2 :: src/api/core/two_factor_v2/authenticator.rs, src/api/core/two_factor_v2/duo.rs, src/api/core/two_factor_v2/duo_oidc.rs, src/api/core/two_factor_v2/email.rs, src/api/core/two_factor_v2/mod.rs, src/api/core/two_factor_v2/protected_actions.rs, src/api/core/two_factor_v2/webauthn.rs, src/api/core/two_factor_v2/yubikey.rs
+vaultwarden	copied-directory	3	found	src/api_v2 :: src/api_v2/admin.rs, src/api_v2/icons.rs, src/api_v2/identity.rs, src/api_v2/mod.rs, src/api_v2/notifications.rs, src/api_v2/push.rs, src/api_v2/test_seeder.rs, src/api_v2/user_decryption.rs, src/api_v2/web.rs
+vaultwarden	copied-directory	4	found	src/api/core/two_factor_v2 :: src/api/core/two_factor_v2/authenticator.rs, src/api/core/two_factor_v2/duo.rs, src/api/core/two_factor_v2/duo_oidc.rs, src/api/core/two_factor_v2/email.rs, src/api/core/two_factor_v2/mod.rs, src/api/core/two_factor_v2/protected_actions.rs, src/api/core/two_factor_v2/webauthn.rs, src/api/core/two_factor_v2/yubikey.rs
+vaultwarden	copied-directory	5	found	src/db/models_v2 :: src/db/models_v2/archive.rs, src/db/models_v2/attachment.rs, src/db/models_v2/auth_request.rs, src/db/models_v2/cipher.rs, src/db/models_v2/collection.rs, src/db/models_v2/device.rs, src/db/models_v2/emergency_access.rs, src/db/models_v2/event.rs, src/db/models_v2/favorite.rs, src/db/models_v2/folder.rs, src/db/models_v2/group.rs, src/db/models_v2/mod.rs, src/db/models_v2/org_p
+vaultwarden	harmless	0	CHANGED	many-concerns src/config.rs

@@ -1,0 +1,90 @@
+1	reversed	packages/nodes-base/utils/sendAndWait/utils.ts
+2	reversed	packages/frontend/editor-ui/src/features/credentials/components/CredentialEdit/CredentialEdit.vue
+3	reversed	packages/@n8n/workflow-sdk/src/types/base.ts
+4	reversed	packages/@n8n/ai-workflow-builder.ee/src/utils/context-builders.ts
+5	reversed	packages/@n8n/engine/src/graph/validate-executable-graph.ts
+6	reversed	packages/frontend/editor-ui/src/features/agents/components/AgentBuilderEditorColumn.vue
+7	reversed	packages/@n8n/agents/src/runtime/model/message-list.ts
+8	reversed	packages/@n8n/agents/src/sdk/agent.ts
+9	reversed	packages/cli/src/modules/n8n-packages/entities/preference/preference.importer.ts
+10	reversed	packages/nodes-base/nodes/Discord/v2/helpers/utils.ts
+11	reversed	packages/cli/src/modules/agents/utils/messages-envelope.ts
+12	reversed	packages/frontend/@n8n/design-system/src/utils/iconOrEmoji.ts
+13	tangle	packages/@n8n/	packages/cli/	packages/@n8n/backend-common/src/modules/modules.config.ts	packages/@n8n/blob-storage/src/azure-blob/azure-blob.config.ts
+14	tangle	packages/frontend/@n8n/	packages/frontend/editor-ui/	packages/frontend/@n8n/chat/src/App.vue	packages/frontend/@n8n/chat/src/components/Chat.vue
+15	tangle	packages/workflow/	packages/frontend/	packages/workflow/src/errors/node-api.error.ts	packages/workflow/src/index.ts
+16	tangle	packages/@n8n/	packages/frontend/	packages/@n8n/ai-utilities/src/node-catalog/index.ts	packages/@n8n/db/src/entities/person.ts
+17	tangle	packages/core/	packages/cli/	packages/core/src/binary-data/binary-data.config.ts	packages/core/src/execution-engine/ssh-clients-manager.ts
+18	tangle	packages/@n8n/nodes-langchain/utils/	packages/@n8n/nodes-langchain/nodes/	packages/@n8n/nodes-langchain/utils/custom-model-endpoint/responses.ts	packages/@n8n/nodes-langchain/utils/google-vertex.ts
+19	tangle	packages/frontend/editor-ui/src/features/agents/utils/	packages/frontend/editor-ui/src/features/agents/components/	packages/frontend/editor-ui/src/features/agents/utils/agent-eval-review.ts	packages/frontend/editor-ui/src/features/agents/utils/quality-models.ts
+20	tangle	packages/@n8n/api-types/src/schemas/	packages/@n8n/api-types/src/dto/	packages/@n8n/api-types/src/schemas/agent-evals.schema.ts	packages/@n8n/api-types/src/schemas/data-table.schema.ts
+21	tangle	packages/frontend/editor-ui/src/app/stores/	packages/frontend/editor-ui/src/app/composables/	packages/frontend/editor-ui/src/app/stores/canvas.store.ts	packages/frontend/editor-ui/src/app/stores/focusPanel.store.ts
+22	tangle	packages/cli/src/executions/	packages/cli/src/modules/	packages/cli/src/executions/execution-list.service.ts	packages/cli/src/executions/execution.service.ts
+23	tangle	packages/cli/src/services/	packages/cli/src/modules/	packages/cli/src/services/ai-gateway.service.ts	packages/cli/src/services/frontend.service.ts
+24	tangle	packages/cli/src/workflows/	packages/cli/src/modules/	packages/cli/src/workflows/workflow-creation.service.ts	packages/cli/src/workflows/workflow.service.ee.ts
+25	tangle	scripts/	packages/	scripts/experimental/rig/src/commands/tools.ts
+26	tangle	packages/frontend/editor-ui/src/features/ai/shared/	packages/frontend/editor-ui/src/features/ai/instanceAi/	packages/frontend/editor-ui/src/features/ai/shared/components/ChatMarkdown/ChatMarkdown.vue
+27	tangle	packages/workflow/	packages/@n8n/	packages/workflow/src/common/map-connections-by-destination.ts
+28	tangle	packages/@n8n/agents/src/types/	packages/@n8n/agents/src/sdk/	packages/@n8n/agents/src/types/runtime/agent-runtime.ts
+29	tangle	packages/frontend/@n8n/design-system/src/types/	packages/frontend/@n8n/design-system/src/components/	packages/frontend/@n8n/design-system/src/types/action-dropdown.ts
+30	tangle	packages/@n8n/typeorm/src/metadata-args/	packages/@n8n/typeorm/src/decorator/	packages/@n8n/typeorm/src/metadata-args/ColumnMetadataArgs.ts
+31	tangle	packages/@n8n/typeorm/src/metadata/	packages/@n8n/typeorm/src/query-builder/	packages/@n8n/typeorm/src/metadata/RelationCountMetadata.ts
+32	tangle	packages/frontend/editor-ui/src/features/credentials/	packages/frontend/editor-ui/src/features/ai/	packages/frontend/editor-ui/src/features/credentials/components/CredentialEdit/CredentialConfig.vue
+33	tangle	packages/@n8n/agents/src/types/	packages/@n8n/agents/src/runtime/	packages/@n8n/agents/src/types/runtime/agent-loop.ts
+34	tangle	packages/frontend/editor-ui/src/features/agents/	packages/frontend/editor-ui/src/features/ndv/	packages/frontend/editor-ui/src/features/agents/channels/teams/AgentChannelTeamsManagedSetup.vue
+35	leak	packages/cli/src/modules/workflow-index/workflow-dependency-query.service.ts
+36	leak	packages/nodes-base/nodes/S3/GenericFunctions.ts
+37	leak	packages/nodes-base/nodes/S3/S3.node.ts
+38	leak	packages/cli/src/config/types.ts
+39	leak	packages/cli/src/crash-loop/crash-loop-recovery.ts
+40	leak	packages/cli/src/user-management/email/node-mailer.ts
+41	leak	packages/cli/src/user-management/email/user-management-mailer.ts
+42	leak	packages/cli/src/modules/agents/agent-task.service.ts
+43	leak	packages/cli/src/modules/agents/agents.module.ts
+44	leak	packages/@n8n/instance-ai/src/index.ts
+45	leak	packages/@n8n/engine/src/runtime/create-engine-runtime.ts
+46	leak	packages/cli/src/modules/breaking-changes/breaking-changes.service.ts
+47	leak	packages/cli/src/modules/mcp/mcp-api-key.service.ts
+48	leak	packages/cli/src/modules/mcp/mcp.settings.service.ts
+49	leak	packages/cli/src/modules/instance-ai/instance-ai-memory.service.ts
+50	leak	packages/cli/src/modules/breaking-changes/owners/workflow-owner.ts
+51	leak	packages/@n8n/ai-workflow-builder.ee/src/session-manager.service.ts
+52	leak	packages/@n8n/ai-workflow-builder.ee/src/subgraphs/discovery.subgraph.ts
+53	leak	packages/@n8n/engine/src/serve.ts
+54	leak	packages/cli/src/modules/instance-ai/event-bus/durable-event-log.ts
+55	leak	packages/cli/src/modules/instance-ai/instance-context.service.ts
+56	leak	packages/cli/src/modules/instance-ai/mcp/instance-ai-mcp-registry.service.ts
+57	leak	packages/cli/src/modules/instance-ai/onboarding.ts
+58	leak	packages/@n8n/agents/src/types/sdk/agent.ts
+59	leak	packages/cli/src/modules/instance-ai/event-bus/durable-event-log.ts
+60	leak	packages/frontend/editor-ui/src/features/agents/components/AgentChannelModal.vue
+61	leak	packages/frontend/@n8n/design-system/src/components/N8nSidebar/Sidebar.vue
+62	leak	scripts/experimental/rig/src/commands/lifecycle.ts
+63	many-concerns	packages/workflow/src/interfaces.ts
+64	many-concerns	packages/cli/src/credentials/credentials.service.ts
+65	many-concerns	packages/@n8n/instance-ai/evaluations/clients/n8n-client.ts
+66	many-concerns	packages/cli/src/modules/agents/agent-runtime-reconstruction.service.ts
+67	copied-directory	packages/nodes-base/nodes/Pipedrive/v2/actions/activity	packages/nodes-base/nodes/Pipedrive/v2/actions/deal	packages/nodes-base/nodes/Pipedrive/v2/actions/organization	packages/nodes-base/nodes/Pipedrive/v2/actions/person
+68	copied-directory	packages/nodes-base/nodes/TheHiveProject/actions/alert	packages/nodes-base/nodes/TheHiveProject/actions/case	packages/nodes-base/nodes/TheHiveProject/actions/log	packages/nodes-base/nodes/TheHiveProject/actions/observable
+69	copied-directory	packages/nodes-base/nodes/Odoo/v2/actions/activity	packages/nodes-base/nodes/Odoo/v2/actions/contact	packages/nodes-base/nodes/Odoo/v2/actions/custom	packages/nodes-base/nodes/Odoo/v2/actions/opportunity
+70	copied-directory	packages/@n8n/backend-services/src/crypto	packages/core/src/encryption
+71	copied-type	packages/@n8n/ai-utilities/src/types/message.ts	packages/@n8n/ai-utilities/src/types/message.ts	packages/@n8n/node-cli/src/template/templates/programmatic/ai/model-ai-custom-example/template/nodes/ExampleChatModel/model.ts	packages/@n8n/ai-utilities/integration-tests/openai.ts	packages/@n8n/ai-utilities/src/types/message.ts	packages/@n8n/node-cli/src/template/templates/programmatic/ai/model-ai-custom-example/template/nodes/ExampleChatModel/model.ts	packages/@n8n/node-cli/src/template/templates/programmatic/ai/model-ai-custom-example/template/nodes/ExampleChatModel/model.ts	packages/@n8n/node-cli/src/template/templates/programmatic/ai/model-ai-custom-example/template/nodes/ExampleChatModel/model.ts	packages/@n8n/node-cli/src/template/templates/programmatic/ai/model-ai-custom-example/template/nodes/ExampleChatModel/model.ts
+72	copied-type	packages/nodes-base/nodes/Todoist/v2/OperationHandler.ts	packages/nodes-base/nodes/Todoist/v2/OperationHandler.ts	packages/nodes-base/nodes/Todoist/v2/OperationHandler.ts	packages/nodes-base/nodes/Todoist/v2/OperationHandler.ts	packages/nodes-base/nodes/Todoist/v2/OperationHandler.ts	packages/nodes-base/nodes/Todoist/v2/OperationHandler.ts	packages/nodes-base/nodes/Todoist/v2/OperationHandler.ts
+73	copied-type	packages/frontend/editor-ui/src/features/execution/executions/executions.types.ts	packages/frontend/@n8n/rest-api-client/src/api/ldap.ts	packages/frontend/@n8n/rest-api-client/src/api/roleMappingRule.ts	packages/frontend/editor-ui/src/app/plugins/telemetry/telemetry.types.ts	packages/frontend/editor-ui/src/features/agents/agent.types.ts	packages/frontend/editor-ui/src/features/agents/composables/useAgentThreadsApi.ts	packages/frontend/editor-ui/src/features/integrations/externalSecrets.ee/externalSecrets.types.ts	packages/frontend/editor-ui/src/features/ai/assistant/assistant.types.ts	packages/frontend/editor-ui/src/features/ai/assistant/assistant.types.ts
+74	copied-type	packages/@n8n/typeorm/sample/sample2-one-to-one/entity/Post.ts	packages/@n8n/typeorm/sample/sample2-one-to-one/entity/PostDetails.ts	packages/@n8n/typeorm/sample/sample2-one-to-one/entity/PostInformation.ts
+75	copied-type	packages/@n8n/expression-runtime/src/extensions/array-extensions.ts	packages/workflow/src/extensions/array-extensions.ts
+76	copied-type	packages/@n8n/node-cli/src/template/templates/shared/credentials/apiKey.credentials.ts	packages/@n8n/node-cli/src/template/templates/shared/credentials/basicAuth.credentials.ts	packages/@n8n/node-cli/src/template/templates/shared/credentials/bearer.credentials.ts	packages/@n8n/node-cli/src/template/templates/shared/credentials/custom.credentials.ts
+77	copied-type	packages/@n8n/node-cli/src/template/templates/programmatic/ai/model-openai-compatible/template/nodes/ExampleChatModel/ExampleChatModel.node.ts	packages/@n8n/node-cli/src/template/templates/programmatic/ai/model-ai-custom/template/nodes/ExampleChatModel/ExampleChatModel.node.ts
+78	copied-type	packages/@n8n/api-types/src/agent-sse.ts	packages/@n8n/app-sdk/src/types.ts
+79	unrelated	packages/nodes-base/nodes/Databricks/actions/helpers.ts	packages/nodes-base/nodes/Databricks/actions/helpers.ts	packages/nodes-base/nodes/Databricks/actions/helpers.ts	packages/nodes-base/nodes/Databricks/actions/helpers.ts	packages/nodes-base/nodes/Databricks/actions/helpers.ts
+80	unrelated	packages/frontend/editor-ui/src/features/ai/chatHub/chat.utils.ts	packages/frontend/editor-ui/src/features/ai/chatHub/chat.utils.ts	packages/frontend/editor-ui/src/features/ai/chatHub/chat.utils.ts	packages/frontend/editor-ui/src/features/ai/chatHub/chat.utils.ts	packages/frontend/editor-ui/src/features/ai/chatHub/chat.utils.ts
+81	unrelated	packages/cli/src/modules/mcp-guard/http-profiles.ts	packages/cli/src/modules/mcp-guard/http-profiles.ts	packages/cli/src/modules/mcp-guard/http-profiles.ts	packages/cli/src/modules/mcp-guard/http-profiles.ts
+82	copied-type	packages/nodes-base/nodes/Hubspot/V1/FormInterface.ts	packages/nodes-base/nodes/Hubspot/V2/FormInterface.ts
+83	copied-type	packages/@n8n/constants/src/index.ts	packages/frontend/@n8n/rest-api-client/src/api/ldap.ts
+84	copied-type	packages/@n8n/db/src/entities/types-db.ts	packages/frontend/@n8n/rest-api-client/src/api/users.ts
+85	copied-type	packages/@n8n/ai-utilities/integration-tests/openai.ts	packages/@n8n/node-cli/src/template/templates/programmatic/ai/model-ai-custom-example/template/nodes/ExampleChatModel/model.ts
+86	copied-type	packages/nodes-base/nodes/Google/Analytics/v1/Interfaces.ts	packages/nodes-base/nodes/Google/Analytics/v2/helpers/Interfaces.ts
+87	copied-type	packages/@n8n/ai-utilities/integration-tests/openai.ts	packages/@n8n/node-cli/src/template/templates/programmatic/ai/model-ai-custom-example/template/nodes/ExampleChatModel/model.ts
+88	copied-type	packages/@n8n/api-types/src/workflow-review-activity.ts	packages/@n8n/db/src/repositories/workflow-review-activity.repository.ts
+89	copied-type	packages/cli/src/controllers/survey-answers.dto.ts	packages/workflow/src/interfaces.ts
+90	copied-type	packages/nodes-base/nodes/SeaTable/v1/Interfaces.ts	packages/nodes-base/nodes/SeaTable/v2/actions/Interfaces.ts

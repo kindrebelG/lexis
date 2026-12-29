@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": false,
+  "why": "createSearchSession (lines 98-255) indexes REST and GraphQL history into a fuzzy search, about half search and UI machinery and half request history."
+ },
+ {
+  "id": 1,
+  "level": 0,
+  "mixes": false,
+  "why": "onServiceInit (lines 20-61) logs container events and exposes services on window."
+ },
+ {
+  "id": 2,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 43-91 are a list of help, docs and social link actions registered with a generic searcher."
+ },
+ {
+  "id": 3,
+  "level": 0,
+  "mixes": false,
+  "why": "changeAppLanguage (lines 158-183) lazy-loads locale files and sets the interface language."
+ },
+ {
+  "id": 4,
+  "level": 2,
+  "mixes": false,
+  "why": "createBaseInputs (lines 31-176) bridges environment, cookie and request methods into the script sandbox, half bridging and half scripting concepts."
+ },
+ {
+  "id": 5,
+  "level": 0,
+  "mixes": false,
+  "why": "init() (lines 35-65) is Tauri plugin registration and state setup."
+ },
+ {
+  "id": 6,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 69-149 define team workspace actions and lines 194-272 wire them and team switching into a fuzzy searcher."
+ },
+ {
+  "id": 7,
+  "level": 0,
+  "mixes": false,
+  "why": "main() (lines 9-64) sets up the log directory and logger and starts the app."
+ },
+ {
+  "id": 8,
+  "level": 0,
+  "mixes": false,
+  "why": "load_bundle (lines 41-60) downloads, verifies, stores and caches a versioned bundle from a server."
+ },
+ {
+  "id": 9,
+  "level": 3,
+  "mixes": false,
+  "why": "lookupCollection and lookupRequest (lines 161-272) resolve names within collections and folders under rules against ambiguous writes."
+ },
+ {
+  "id": 10,
+  "level": 2,
+  "mixes": false,
+  "why": "rewriteSensitiveValues (lines 199-358) is credential-detecting text processing that knows headers, cookies, curl flags, GraphQL and environment placeholders."
+ },
+ {
+  "id": 11,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 5-54 group HTTP content types into the request body categories shown to the user."
+ },
+ {
+  "id": 12,
+  "level": 3,
+  "mixes": false,
+  "why": "up() (lines 43-92) migrates a GraphQL request's OAuth2 grant types to carry the new advanced parameters."
+ },
+ {
+  "id": 13,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 35-86 bootstrap the admin web app with a GraphQL client and auth refresh."
+ },
+ {
+  "id": 14,
+  "level": 2,
+  "mixes": true,
+  "why": "execute() (lines 113-287) performs the axios call and in the same function maps it into relay responses, timing, sizes and error kinds."
+ },
+ {
+  "id": 15,
+  "level": 0,
+  "mixes": false,
+  "why": "initKernel (lines 46-77) selects web or desktop implementations of io, relay, store and log."
+ },
+ {
+  "id": 16,
+  "level": 3,
+  "mixes": false,
+  "why": "addMockUrlToEnvironment (lines 115-356) and createMockServer (359-447) carry out mock server and environment workflows."
+ },
+ {
+  "id": 17,
+  "level": 3,
+  "mixes": false,
+  "why": "addParameter (lines 82-117) turns selected text into query parameters on the current request."
+ },
+ {
+  "id": 18,
+  "level": 2,
+  "mixes": true,
+  "why": "The tooltip function (lines 38-160) both looks up predefined variables and builds the editor DOM by hand."
+ },
+ {
+  "id": 19,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 6-171 declare GraphQL argument classes with validators for creating, moving and importing user collections."
+ }
+]

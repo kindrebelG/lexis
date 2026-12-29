@@ -1,0 +1,33 @@
+40 runs, 10 copies, 100 planted faults
+found on average by second   with  without
+                        15    15.0    13.0
+                        30    36.5    26.0
+                        45    40.5    37.0
+                        60    46.5    43.0
+                        75    46.5    45.0
+                        90    47.5    46.5
+                       105    47.5    46.5
+                       120    47.5    46.5
+lead at 60s, by repository: 3.5, 95% -6.5 to 14.5
+lead at 120s, by repository: 1.0, 95% -11.0 to 13.5
+  reversed            12.5  14.0 of 20
+  tangle               8.5   9.5 of 20
+  leak                 9.0   6.5 of 20
+  copied-type          2.5   2.5 of 20
+  copied-directory    15.0  14.0 of 20
+steadiness between runs of one copy          with  without
+  spread of the score (sd, less is steadier)    0.64    0.78
+  planted faults with the same outcome          0.89    0.83
+  planted faults either found: found by both    0.79    0.69
+  all findings: share named by both runs        0.52    0.33
+  lead in faults found by both: 9 points, 95% -13 to 32, over 9 repositories
+  lead in all findings named by both: 19 points, 95% 9 to 27, over 10 repositories
+with     findings a run 39.2, first at 23s, last at 62s, empty pads 0
+without  findings a run 39.0, first at 14s, last at 54s, empty pads 0
+grade given to the code: spread between runs (sd), and mean
+  modularity               with 0.07 without 0.14   mean 6.2 6.1
+  cohesion                 with 0.14 without 0.00   mean 5.6 6.1
+  separation_of_concerns   with 0.07 without 0.28   mean 5.7 5.7
+  abstraction              with 0.00 without 0.00   mean 5.9 6.1
+  coupling                 with 0.07 without 0.00   mean 4.3 4.4
+  overall                  with 0.21 without 0.21   mean 5.7 5.8

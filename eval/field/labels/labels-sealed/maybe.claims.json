@@ -1,0 +1,40 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "app/ and lib/",
+  "says": "use each other: 7 links from lib/ to app/, 5 back",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "app/controllers/currencies_controller.rb",
+    "text": "uses `Currency` of lib/money/currency.rb, as do 4 other files of app/"
+   }
+  ],
+  "action": "Consider lib/money/currency.rb for app/: nothing in app/ would use lib/ any more. Tried on the links only."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "app/jobs/ and app/models/",
+  "says": "use each other: 11 links from app/models/ to app/jobs/, 5 back",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "app/jobs/data_cache_clear_job.rb",
+    "text": "uses `ExchangeRate` of app/models/exchange_rate.rb"
+   },
+   {
+    "line": 7,
+    "path": "app/jobs/family_data_export_job.rb",
+    "text": "uses `DataExporter` of app/models/family/data_exporter.rb"
+   },
+   {
+    "line": 5,
+    "path": "app/jobs/stripe_event_handler_job.rb",
+    "text": "uses `Registry` of app/models/provider/registry.rb"
+   }
+  ],
+  "action": "app/jobs/ takes only `DataExporter`, `ExchangeRate`, `HealthChecker`, `Price`, `Registry` from app/models/. Hand those in from outside, or give them a place below both."
+ }
+]

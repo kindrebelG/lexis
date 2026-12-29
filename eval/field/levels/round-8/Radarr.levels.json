@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": true,
+  "why": "Lines 71-113 turn Download Station tasks into download items, applying category and status rules amid remote API and path work."
+ },
+ {
+  "id": 1,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 103-155 test that a download client reports queue states correctly through mocked proxies."
+ },
+ {
+  "id": 2,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 51-75 render a generic queued-commands table."
+ },
+ {
+  "id": 3,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 24-47 ignore a tracked movie download by publishing an event with its quality and languages."
+ },
+ {
+  "id": 4,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 145-185 search and monitor movies below the quality cutoff inside paging and table plumbing."
+ },
+ {
+  "id": 5,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 61-100 are settings page toolbar and save wiring around the indexer components."
+ },
+ {
+  "id": 6,
+  "level": 3,
+  "mixes": true,
+  "why": "Lines 108-153 apply monitoring and collection changes to movies directly inside the HTTP action."
+ },
+ {
+  "id": 7,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 40-58 clean subtitle language and title tags against the movie file name."
+ },
+ {
+  "id": 8,
+  "level": 2,
+  "mixes": true,
+  "why": "Lines 44-66 name a file after the movie release and write its bytes to the blackhole folder in one method."
+ },
+ {
+  "id": 9,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 24-113 are generic XML element and date parsing helpers."
+ },
+ {
+  "id": 10,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 120-184 match a download to a movie from history and parsing and derive its state and custom formats."
+ },
+ {
+  "id": 11,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 59-83 test when a movie file's media info is rescanned, with disk and reader mocks."
+ },
+ {
+  "id": 12,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 31-86 detect and kill other running processes of the application."
+ },
+ {
+  "id": 13,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 47-197 are a generic virtualized table with scroll handling."
+ },
+ {
+  "id": 14,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 38-53 select release profiles by tags, enabled state and indexer over a repository."
+ },
+ {
+  "id": 15,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 15-39 are a generic selectable menu item."
+ },
+ {
+  "id": 16,
+  "level": 4,
+  "mixes": false,
+  "why": "Lines 152-173 decide which custom formats a release or movie file matches."
+ },
+ {
+  "id": 17,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 23-72 define and validate connection settings for the Flood client, mostly host, port and credentials."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 23-67 define Deluge connection settings and form fields, with a few movie category and priority options."
+ },
+ {
+  "id": 19,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 11-47 map the delay profile's usenet, torrent and quality-bypass fields to an API resource."
+ }
+]

@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+mealie	reversed	0	found	mealie/db/models/_model_utils | mealie/db/models/_model_utils/auto_init.py :: mealie/db/models/_model_utils/auto_init.py
+mealie	reversed	1	found	frontend/app/lib/api/types | frontend/app/lib/api/types/user.ts :: frontend/app/lib/api/types/user.ts
+mealie	reversed	2	found	mealie/db/models/_model_utils | mealie/db/models/_model_utils/auto_init.py :: mealie/db/models/_model_utils/auto_init.py
+mealie	reversed	3	found	frontend/app/lib/api/types | frontend/app/lib/api/types/admin.ts :: frontend/app/lib/api/types/admin.ts
+mealie	reversed	4	found	mealie/routes/_base | mealie/routes/_base/base_controllers.py :: mealie/routes/_base/base_controllers.py
+mealie	reversed	5	found	mealie/db | mealie/db/db_setup.py :: mealie/db/db_setup.py
+mealie	tangle	0	found	mealie/schema/group | mealie/schema/_mealie :: mealie/schema/_mealie/mealie_model.py, mealie/schema/_mealie/validators.py
+mealie	tangle	1	found	frontend/app/lib/api/public | frontend/app/lib/api/base :: frontend/app/lib/api/base/base-clients.ts
+mealie	tangle	2	missed	mealie/db/models/group | mealie/db/models/_model_utils :: mealie/db/models/_model_utils/auto_init.py, mealie/db/models/_model_utils/datetime.py
+mealie	tangle	3	found	frontend/app/lib/api/public | frontend/app/lib/api/types :: frontend/app/lib/api/types/cookbook.ts, frontend/app/lib/api/types/household.ts, frontend/app/lib/api/types/labels.ts, frontend/app/lib/api/types/non-generated.ts, frontend/app/lib/api/types/recipe.ts, frontend/app/lib/api/types/response.ts
+mealie	tangle	4	missed	mealie/db/models/group | mealie/db/models/_model_utils :: mealie/db/models/_model_utils/auto_init.py, mealie/db/models/_model_utils/datetime.py
+mealie	tangle	5	found	frontend/app/lib/api/admin | frontend/app/lib/api/types :: frontend/app/lib/api/types/admin.ts, frontend/app/lib/api/types/analytics.ts, frontend/app/lib/api/types/group.ts, frontend/app/lib/api/types/household.ts, frontend/app/lib/api/types/response.ts, frontend/app/lib/api/types/user.ts
+mealie	leak	0	missed	frontend/app/lib/api/admin/admin-about.ts :: frontend/app/lib/api/admin/admin-about.ts
+mealie	leak	1	found	dev/code-generation/main.py :: dev/code-generation/main.py
+mealie	leak	2	missed	frontend/app/composables/shopping-list-page/sub-composables/use-shopping-list-sorting.ts :: frontend/app/composables/shopping-list-page/sub-composables/use-shopping-list-sorting.ts
+mealie	leak	3	found	mealie/services/scheduler/runner.py :: mealie/services/scheduler/runner.py
+mealie	leak	4	found	mealie/services/recipe/import_workflow/compilers/image.py :: mealie/services/recipe/import_workflow/compilers/image.py
+mealie	leak	5	missed	frontend/app/lib/validators/password.ts :: frontend/app/lib/validators/password.ts
+mealie	copied-type	0	missed	TagPagination :: mealie/core/settings/recipe_organizers.py
+mealie	copied-type	1	found	AuthCache :: mealie/pkgs/safehttp/auth_cache.py
+mealie	copied-type	2	found	AIPromptOverride :: mealie/db/models/recipe/ai_providers.py
+mealie	copied-type	3	found	EventShoppingListData :: mealie/db/models/users/event_types.py
+mealie	copied-type	4	found	ScrapeRecipe :: mealie/core/recipe_scraper.py
+mealie	copied-type	5	missed	HouseholdRecipeCreate :: mealie/services/recipe/import_workflow/compilers/household.py
+mealie	copied-directory	0	found	mealie/routes/_base_v2 :: mealie/routes/_base_v2/__init__.py, mealie/routes/_base_v2/base_controllers.py, mealie/routes/_base_v2/controller.py, mealie/routes/_base_v2/mixins.py, mealie/routes/_base_v2/pdf.py, mealie/routes/_base_v2/permissions.py, mealie/routes/_base_v2/routers.py
+mealie	copied-directory	1	found	mealie/routes/explore_v2 :: mealie/routes/explore_v2/__init__.py, mealie/routes/explore_v2/controller_public_cookbooks.py, mealie/routes/explore_v2/controller_public_foods.py, mealie/routes/explore_v2/controller_public_households.py, mealie/routes/explore_v2/controller_public_labels.py, mealie/routes/explore_v2/controller_public_organizers.py, mealie/routes/explore_v2/controller_public_recipes.py
+mealie	copied-directory	2	found	mealie/db/models/recipe_v2 :: mealie/db/models/recipe_v2/__init__.py, mealie/db/models/recipe_v2/api_extras.py, mealie/db/models/recipe_v2/assets.py, mealie/db/models/recipe_v2/category.py, mealie/db/models/recipe_v2/comment.py, mealie/db/models/recipe_v2/ingredient.py, mealie/db/models/recipe_v2/instruction.py, mealie/db/models/recipe_v2/labels.py, mealie/db/models/recipe_v2/note.py, mealie/db/mo
+mealie	copied-directory	3	found	mealie/services/recipe_v2 :: mealie/services/recipe_v2/__init__.py, mealie/services/recipe_v2/ai_recipe_service.py, mealie/services/recipe_v2/document_text_extraction.py, mealie/services/recipe_v2/mealie_export.py, mealie/services/recipe_v2/organizer_resolver.py, mealie/services/recipe_v2/recipe_bulk_service.py, mealie/services/recipe_v2/recipe_data_service.py, mealie/services/recipe_v2/recipe_pdf
+mealie	copied-directory	4	found	dev/code-generation_v2 :: dev/code-generation_v2/gen_py_pytest_data_paths.py, dev/code-generation_v2/gen_py_pytest_routes.py, dev/code-generation_v2/gen_py_schema_exports.py, dev/code-generation_v2/gen_ts_locales.py, dev/code-generation_v2/gen_ts_types.py, dev/code-generation_v2/gen_ts_unit_systems.py, dev/code-generation_v2/main.py, dev/code-generation_v2/unit_systems.py
+mealie	copied-directory	5	found	mealie/schema/recipe_v2 :: mealie/schema/recipe_v2/__init__.py, mealie/schema/recipe_v2/recipe.py, mealie/schema/recipe_v2/recipe_asset.py, mealie/schema/recipe_v2/recipe_bulk_actions.py, mealie/schema/recipe_v2/recipe_category.py, mealie/schema/recipe_v2/recipe_comments.py, mealie/schema/recipe_v2/recipe_image_types.py, mealie/schema/recipe_v2/recipe_ingredient.py, mealie/schema/recipe_v2/recipe_
+mealie	harmless	0	same	

@@ -1,0 +1,35 @@
+[
+ {
+  "id": 0,
+  "kind": "leak",
+  "subject": "packages/filesystem/removeFolder.ts",
+  "says": "deals with the cloud itself; names that say so were found in none of the 34 other business files in packages/",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "packages/filesystem/removeFolder.ts",
+    "text": "the cloud: `bucket`, `emptyS3Directory`, `Bucket`, `SPACES_BUCKET_NAME`"
+   }
+  ],
+  "action": "Move what deals with the cloud out of packages/filesystem/, and hand this file the result."
+ },
+ {
+  "id": 1,
+  "kind": "leak",
+  "subject": "apps/mobile/app/_layout.tsx",
+  "says": "deals with storage itself; names that say so were found in 1 of the 16 other business files in apps/mobile/app/",
+  "exhibits": [
+   {
+    "line": 104,
+    "path": "apps/mobile/app/_layout.tsx",
+    "text": "business: `persister`, `dehydrateOptions`, `shouldDehydrateMutation`, `shouldDehydrateQuery`"
+   },
+   {
+    "line": 103,
+    "path": "apps/mobile/app/_layout.tsx",
+    "text": "storage: `persistOptions`, `invalidateQueries`"
+   }
+  ],
+  "action": "Move what deals with storage out of apps/mobile/app/, and hand this file the result."
+ }
+]

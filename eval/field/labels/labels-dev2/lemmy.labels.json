@@ -1,0 +1,32 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "Directory-level only: api/api sits above apub_objects (crates/api/api/src/federation/resolve_object.rs:9) while apub uses the lower api_utils, so there is no crate cycle."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "Intra-crate helpers that act on domain objects (crates/apub/objects/src/utils/functions.rs:3) in a normal Rust module cycle."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "Inherent to activitypub_federation: objects take protocol types (crates/apub/objects/src/objects/community.rs:3) and protocol ids name objects (protocol/group.rs:2)."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "Protocol wire types live in utils (crates/apub/objects/src/utils/protocol.rs:1), which protocol/ imports (protocol/group.rs:3), so moving them is a concrete cohesion fix."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "878-line 'site' file mixes login, user settings, OAuth, tagline and search DTOs (crates/db_views/site/src/api.rs:468,542,659,732)."
+ },
+ {
+  "id": 5,
+  "label": "true-useful",
+  "note": "1322-line utils.rs mixes permissions, TOTP, URL generation, purging, markdown and image proxying (crates/api/api_utils/src/utils.rs:245,558,862,921)."
+ }
+]

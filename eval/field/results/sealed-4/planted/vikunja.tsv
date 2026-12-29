@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+vikunja	reversed	0	found	pkg/files | pkg/files/error.go :: pkg/files/error.go
+vikunja	reversed	1	found	pkg/db | pkg/db/session_cache.go :: pkg/db/session_cache.go
+vikunja	reversed	2	found	pkg/routes/api/shared | pkg/routes/api/shared/admin_user.go :: pkg/routes/api/shared/admin_user.go
+vikunja	reversed	3	found	frontend/src/client | frontend/src/client/queryClient.ts :: frontend/src/client/queryClient.ts
+vikunja	reversed	4	missed	pkg | pkg/routes/api/v1/login.go :: pkg/routes/api/v1/login.go
+vikunja	reversed	5	found	pkg/notifications | pkg/notifications/database.go :: pkg/notifications/database.go
+vikunja	tangle	0	found	pkg/models | pkg/events :: pkg/events/events.go, pkg/events/listeners.go
+vikunja	tangle	1	found	pkg/caldav | pkg/models :: pkg/models/admin_bypass.go, pkg/models/error.go, pkg/models/project.go, pkg/models/saved_filters.go, pkg/models/task_collection.go
+vikunja	tangle	2	missed	pkg/routes/api/v2 | pkg/routes/api/shared :: pkg/routes/api/shared/admin_user.go, pkg/routes/api/shared/auth.go, pkg/routes/api/shared/auth_provider.go, pkg/routes/api/shared/info.go, pkg/routes/api/shared/testing.go
+vikunja	tangle	3	found	pkg/models | pkg/db :: pkg/db/db.go, pkg/db/helpers.go, pkg/db/session_cache.go, pkg/db/test.go
+vikunja	tangle	4	found	pkg/models | pkg/events :: pkg/events/events.go, pkg/events/listeners.go
+vikunja	tangle	5	found	pkg/modules | pkg/utils :: pkg/utils/avatar.go, pkg/utils/httpclient.go, pkg/utils/md5_string.go, pkg/utils/random.go, pkg/utils/sha256.go
+vikunja	leak	0	missed	frontend/src/modules/quickAddMagic/prefixParser.ts :: frontend/src/modules/quickAddMagic/prefixParser.ts
+vikunja	leak	1	found	frontend/src/helpers/time/calendarGrid.ts :: frontend/src/helpers/time/calendarGrid.ts
+vikunja	leak	2	found	frontend/src/components/input/editor/emoji/emojiSupport.ts :: frontend/src/components/input/editor/emoji/emojiSupport.ts
+vikunja	leak	3	missed	frontend/src/modules/quickAddMagic/prefixParser.ts :: frontend/src/modules/quickAddMagic/prefixParser.ts
+vikunja	leak	4	found	frontend/src/components/input/editor/emoji/emojiSemanticSearch.ts :: frontend/src/components/input/editor/emoji/emojiSemanticSearch.ts
+vikunja	leak	5	missed	frontend/src/helpers/color/colorIsDark.ts :: frontend/src/helpers/color/colorIsDark.ts
+vikunja	copied-type	0	found	ExtraSettingsLink :: frontend/src/components/input/editor/mention/userSettings.ts
+vikunja	copied-type	1	missed	NotificationPages :: frontend/src/client/notifications.ts
+vikunja	copied-type	2	missed	APITokenExpiringDayNotification :: pkg/modules/auth/api_tokens_expiry_notification.go
+vikunja	copied-type	3	missed	ErrFileDoesNotExist :: veans/internal/trust/error.go
+vikunja	copied-type	4	missed	CalendarInfo :: veans/internal/client/calendars.go
+vikunja	copied-type	5	found	UseGanttBarOptions :: frontend/src/i18n/useGanttBar.ts
+vikunja	copied-directory	0	found	frontend/src/modules/quickAddMagic_v2 :: frontend/src/modules/quickAddMagic_v2/dateParser.ts, frontend/src/modules/quickAddMagic_v2/index.ts, frontend/src/modules/quickAddMagic_v2/numberWords.ts, frontend/src/modules/quickAddMagic_v2/prefixParser.ts, frontend/src/modules/quickAddMagic_v2/prefixes.ts, frontend/src/modules/quickAddMagic_v2/priorityParser.ts, frontend/src/modules/quickAddMagic_v2/qui
+vikunja	copied-directory	1	missed	frontend/src/constants_v2 :: frontend/src/constants_v2/auth.ts, frontend/src/constants_v2/authRouteNames.ts, frontend/src/constants_v2/date.ts, frontend/src/constants_v2/dateDisplay.ts, frontend/src/constants_v2/linkShareHash.ts, frontend/src/constants_v2/permissions.ts, frontend/src/constants_v2/priorities.ts, frontend/src/constants_v2/proFeatures.ts, frontend/src/constants_v2/projectView.ts, fro
+vikunja	copied-directory	2	found	frontend/src/client_v2 :: frontend/src/client_v2/http.ts, frontend/src/client_v2/inviteLink.ts, frontend/src/client_v2/problem.ts, frontend/src/client_v2/publicClient.ts, frontend/src/client_v2/queryClient.ts, frontend/src/client_v2/requestContext.ts
+vikunja	copied-directory	3	found	frontend/src/components/input/editor_v2 :: frontend/src/components/input/editor_v2/blockquoteWithCommentId.ts, frontend/src/components/input/editor_v2/clipboardHtml.ts, frontend/src/components/input/editor_v2/clipboardText.ts, frontend/src/components/input/editor_v2/commands.ts, frontend/src/components/input/editor_v2/contentRepair.ts, frontend/src/components/input/editor_v2/deleteSelectionBeforeE
+vikunja	copied-directory	4	found	pkg/routes/api/v1/admin_v2 :: pkg/routes/api/v1/admin_v2/overview.go, pkg/routes/api/v1/admin_v2/projects.go, pkg/routes/api/v1/admin_v2/user_create.go, pkg/routes/api/v1/admin_v2/users.go, pkg/routes/api/v1/admin_v2/users_admin.go, pkg/routes/api/v1/admin_v2/users_mgmt.go
+vikunja	copied-directory	5	found	pkg/log_v2 :: pkg/log_v2/echo_logger.go, pkg/log_v2/logging.go, pkg/log_v2/mail_logger.go, pkg/log_v2/noop.go, pkg/log_v2/redact.go, pkg/log_v2/watermill_logger.go, pkg/log_v2/xorm_logger.go
+vikunja	harmless	0	same	

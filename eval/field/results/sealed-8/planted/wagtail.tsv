@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+wagtail	reversed	0	missed	wagtail/admin/api | wagtail/admin/api/v3/explorer.py :: wagtail/admin/api/v3/explorer.py
+wagtail	reversed	1	found	wagtail/admin/widgets | wagtail/admin/widgets/button.py :: wagtail/admin/widgets/button.py
+wagtail	reversed	2	found	wagtail/admin/views | wagtail/admin/views/generic/chooser.py :: wagtail/admin/views/generic/chooser.py
+wagtail	reversed	3	found	wagtail/admin/widgets | wagtail/admin/widgets/chooser.py :: wagtail/admin/widgets/chooser.py
+wagtail	reversed	4	found	wagtail/admin/ui | wagtail/admin/ui/tables/__init__.py :: wagtail/admin/ui/tables/__init__.py
+wagtail	reversed	5	found	wagtail/admin | wagtail/admin/forms/collections.py :: wagtail/admin/forms/collections.py
+wagtail	tangle	0	found	client/src/controllers | client/src/utils :: client/src/utils/castArray.ts, client/src/utils/contentPath.ts, client/src/utils/debounce.ts, client/src/utils/forceFocus.ts, client/src/utils/interval.ts, client/src/utils/message.ts
+wagtail	tangle	1	found	client/src/controllers | client/src/utils :: client/src/utils/castArray.ts, client/src/utils/contentPath.ts, client/src/utils/debounce.ts, client/src/utils/forceFocus.ts, client/src/utils/interval.ts, client/src/utils/message.ts
+wagtail	tangle	2	found	client/src/controllers | client/src/utils :: client/src/utils/castArray.ts, client/src/utils/contentPath.ts, client/src/utils/debounce.ts, client/src/utils/forceFocus.ts, client/src/utils/interval.ts, client/src/utils/message.ts
+wagtail	tangle	3	found	client/src/controllers | client/src/utils :: client/src/utils/castArray.ts, client/src/utils/contentPath.ts, client/src/utils/debounce.ts, client/src/utils/forceFocus.ts, client/src/utils/interval.ts, client/src/utils/message.ts
+wagtail	tangle	4	found	client/src/controllers | client/src/utils :: client/src/utils/castArray.ts, client/src/utils/contentPath.ts, client/src/utils/debounce.ts, client/src/utils/forceFocus.ts, client/src/utils/interval.ts, client/src/utils/message.ts
+wagtail	tangle	5	found	client/src/controllers | client/src/utils :: client/src/utils/castArray.ts, client/src/utils/contentPath.ts, client/src/utils/debounce.ts, client/src/utils/forceFocus.ts, client/src/utils/interval.ts, client/src/utils/message.ts
+wagtail	leak	0	found	wagtail/admin/views/pages/bulk_actions/delete.py :: wagtail/admin/views/pages/bulk_actions/delete.py
+wagtail	leak	1	found	wagtail/admin/ui/side_panels.py :: wagtail/admin/ui/side_panels.py
+wagtail	leak	2	found	wagtail/documents/views/bulk_actions/add_to_collection.py :: wagtail/documents/views/bulk_actions/add_to_collection.py
+wagtail	leak	3	found	wagtail/admin/views/pages/bulk_actions/page_bulk_action.py :: wagtail/admin/views/pages/bulk_actions/page_bulk_action.py
+wagtail	leak	4	found	wagtail/images/api/v3/registry.py :: wagtail/images/api/v3/registry.py
+wagtail	leak	5	found	wagtail/snippets/widgets.py :: wagtail/snippets/widgets.py
+wagtail	copied-type	0	found	DocumentsSummaryItem :: wagtail/images/api/v2/wagtail_hooks.py
+wagtail	copied-type	1	found	SetActiveStateBulkAction :: wagtail/contrib/set_active_state.py
+wagtail	copied-type	2	found	BaseSnippetChooseView :: wagtail/embeds/rich_text/chooser.py
+wagtail	copied-type	3	found	RevertToRevisionPermissionError :: wagtail/api/v3/schemas/generators/revert_to_revision.py
+wagtail	copied-type	4	found	AdminTimeInputAdapter :: wagtail/admin/datetime.py
+wagtail	copied-type	5	found	UnpublishPagePermissionError :: wagtail/users/unpublish_page.py
+wagtail	copied-directory	0	found	wagtail/documents_v2 :: wagtail/documents_v2/__init__.py, wagtail/documents_v2/admin.py, wagtail/documents_v2/admin_urls.py, wagtail/documents_v2/apps.py, wagtail/documents_v2/blocks.py, wagtail/documents_v2/components.py, wagtail/documents_v2/fields.py, wagtail/documents_v2/forms.py, wagtail/documents_v2/models.py, wagtail/documents_v2/permissions.py, wagtail/documents_v2/signal_handlers.py, wagt
+wagtail	copied-directory	1	found	wagtail/utils_v2 :: wagtail/utils_v2/__init__.py, wagtail/utils_v2/apps.py, wagtail/utils_v2/decorators.py, wagtail/utils_v2/deprecation.py, wagtail/utils_v2/file.py, wagtail/utils_v2/forms.py, wagtail/utils_v2/loading.py, wagtail/utils_v2/registry.py, wagtail/utils_v2/sendfile.py, wagtail/utils_v2/sendfile_streaming_backend.py, wagtail/utils_v2/templates.py, wagtail/utils_v2/text.py, wagtail/util
+wagtail	copied-directory	2	found	wagtail/admin/widgets_v2 :: wagtail/admin/widgets_v2/__init__.py, wagtail/admin/widgets_v2/auto_height_text.py, wagtail/admin/widgets_v2/boolean_radio_select.py, wagtail/admin/widgets_v2/button.py, wagtail/admin/widgets_v2/chooser.py, wagtail/admin/widgets_v2/datetime.py, wagtail/admin/widgets_v2/filtered_select.py, wagtail/admin/widgets_v2/slug.py, wagtail/admin/widgets_v2/switch.py, wagtail/admi
+wagtail	copied-directory	3	found	wagtail/admin/views/pages/bulk_actions_v2 :: wagtail/admin/views/pages/bulk_actions_v2/__init__.py, wagtail/admin/views/pages/bulk_actions_v2/delete.py, wagtail/admin/views/pages/bulk_actions_v2/move.py, wagtail/admin/views/pages/bulk_actions_v2/page_bulk_action.py, wagtail/admin/views/pages/bulk_actions_v2/publish.py, wagtail/admin/views/pages/bulk_actions_v2/unpublish.py
+wagtail	copied-directory	4	found	wagtail/embeds/finders_v2 :: wagtail/embeds/finders_v2/__init__.py, wagtail/embeds/finders_v2/base.py, wagtail/embeds/finders_v2/embedly.py, wagtail/embeds/finders_v2/facebook.py, wagtail/embeds/finders_v2/instagram.py, wagtail/embeds/finders_v2/oembed.py
+wagtail	copied-directory	5	found	wagtail/admin/panels_v2 :: wagtail/admin/panels_v2/__init__.py, wagtail/admin/panels_v2/base.py, wagtail/admin/panels_v2/comment_panel.py, wagtail/admin/panels_v2/field_panel.py, wagtail/admin/panels_v2/group.py, wagtail/admin/panels_v2/help_panel.py, wagtail/admin/panels_v2/inline_panel.py, wagtail/admin/panels_v2/model_utils.py, wagtail/admin/panels_v2/multiple_chooser_panel.py, wagtail/admin/pa
+wagtail	harmless	0	CHANGED	written-twice wagtail/documents/, wagtail/images/

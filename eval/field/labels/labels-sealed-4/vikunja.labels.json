@@ -1,0 +1,52 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "Only a directory-level loop: modules use pkg/web interfaces while pkg/web/handler reads auth (pkg/web/handler/create.go:26), with no Go package cycle."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "Ordinary Vue wiring of stores and composables (frontend/src/stores/base.ts:11,17; composables/useColorScheme.ts:4)."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "Deliberate: MCP replays the v2 API and the placement is documented (pkg/routes/api/v2/mcp.go:30)."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "CRUD handlers naturally sit above models and take little (ErrInvalidModel, pkg/web/handler/create.go:25)."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "What models takes are mostly utility modules such as keyvalue and imageutils (pkg/models/task_attachment.go:41-42)."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "The only back-use is test support (pkg/files/testing.go:79)."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "pkg/user uses only the key-value store, plain infrastructure that lives under modules (pkg/user/lockout.go:25)."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "Low-level helpers reach into stores and components (frontend/src/helpers/checkAndSetApiUrl.ts:1-2, createAsyncComponent.ts:3-4)."
+ },
+ {
+  "id": 8,
+  "label": "false",
+  "note": "Both sets are the same saved-filter concern, draft types and the mutations that consume them (frontend/src/client/queries/savedFilters.ts:37,221)."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "The separate veans client deliberately mirrors the server envelope (veans/internal/client/client.go:161-165); only int vs int64 differs."
+ }
+]

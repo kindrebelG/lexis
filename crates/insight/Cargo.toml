@@ -1,0 +1,15 @@
+[package]
+name = "lexis-insight"
+version = "0.1.0"
+edition = "2024"
+description = "What the model of a repository says about its design."
+license = "MIT"
+
+[dependencies]
+lexis-tree = { path = "../tree" }
+lexis-model = { path = "../model" }
+rayon = "1"
+
+[dev-dependencies]
+lexis-lang-rust = { path = "../lang-rust" }
+lexis-lang-typescript = { path = "../lang-typescript" }

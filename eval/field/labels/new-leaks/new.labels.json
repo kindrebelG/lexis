@@ -1,0 +1,92 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "modelmigration/v1_13/v151.go:20-30 runs per-dialect ALTER TABLE, which is exactly a schema migration's job (siblings v145.go:44-75 and v148.go:13 do raw SQL too), so there is nothing to move."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "netbox/account/views.py:45 and LogoutView are the account app's own login/logout views, with backend logic already imported from netbox.authentication (:27)."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "ErrorHandler.java:80-95 and the DataAccess/Persistence branches do inspect SQL state and persistence exceptions, but translating them is the central error handler's intended job."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "store/db/postgres/attachment.go:17-70 is the Postgres storage driver itself; SQL and transactions belong here."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "store/db/postgres/user_delete.go:27-90 is the Postgres storage driver itself; SQL and transactions belong here."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "web/src/contexts/ViewContext.tsx:36 and :63 read and write localStorage directly (hooks/useLocalStorage.ts:18 exists), but it is a few lines persisting the context's own view preferences."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "Nop.Data/Extensions/FluentMigratorExtensions.cs:69 onward is migration helpers inside the data layer project."
+ },
+ {
+  "id": 7,
+  "label": "false",
+  "note": "SaveSelectedTabsAttribute.cs does no storage: the misleading evidence is the flag name persistForTheNextRequest (:22, a TempData-style option passed on at :108) and an IsDatabaseInstalled guard (:91)."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "customer/service.py:1063-1108 manages a Redis cache of customer state directly while persistence goes through CustomerRepository (:386-400); ordinary service-level caching."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "apps/server/src/auth.rs:1-8 is the server's HTTP Basic auth middleware, so handling credentials is its whole purpose."
+ },
+ {
+  "id": 10,
+  "label": "true-idle",
+  "note": "sync/mod.rs:705-708 deletes tombstones through sea_orm in one small pruning helper, which matches the directory's norm (peer.rs:722 does the same, despite the 'none of the others' wording)."
+ },
+ {
+  "id": 11,
+  "label": "true-idle",
+  "note": "preferences.py:288-295 clears syncKey on logout and toggles buttons, with login delegated to aqt.sync (:286); normal preferences-dialog wiring."
+ },
+ {
+  "id": 12,
+  "label": "true-idle",
+  "note": "ThingsboardErrorResponseHandler.java handleDatabaseException maps database errors to HTTP responses, which is the global error handler's intended job."
+ },
+ {
+  "id": 13,
+  "label": "true-useful",
+  "note": "articles_controller.rb:37-370 puts Algolia search, embedding caching (:148), raw pgvector SQL and hybrid ranking directly in an API controller."
+ },
+ {
+  "id": 14,
+  "label": "false",
+  "note": "AdministrationServiceImpl.java:424 just forwards executeSQL to the DAO and persistence goes through dao (:300); the evidence was DATABASE_NAME system-variable strings (:161) and evict on an in-memory property cache (:301)."
+ },
+ {
+  "id": 15,
+  "label": "true-idle",
+  "note": "StaticAssetImpl.java is a JPA/Hibernate entity whose storageType column (and DATABASE default) is ordinary mapping, as in sibling StaticAssetStorageImpl.java:38."
+ },
+ {
+  "id": 16,
+  "label": "true-idle",
+  "note": "response-queue.ts coordinates offline replay but all IndexedDB access is already behind ./offline-storage (import at :7-15), so the queue's persistence bookkeeping is by design."
+ },
+ {
+  "id": 17,
+  "label": "true-idle",
+  "note": "packages/storage/src/service.ts is the S3 wrapper package's service; using the AWS SDK is its purpose (client.ts does too)."
+ }
+]

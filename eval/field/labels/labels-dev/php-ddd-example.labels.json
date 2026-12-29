@@ -1,0 +1,12 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "src/Shared/Infrastructure/Symfony/BasicHttpAuthMiddleware.php:7-9 imports Backoffice Auth command and exceptions, making the shared kernel depend on one bounded context."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "The three controllers (apps/*/*/src/Controller/Metrics/MetricsController.php:12) are identical but are trivial per-app endpoint wiring over the shared PrometheusMonitor."
+ }
+]

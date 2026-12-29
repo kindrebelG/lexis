@@ -1,0 +1,27 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "libs/common/src/lib/helper.ts:99-886 mixes asset, date, locale, colour, account, user and DOM download functions in one widely imported file."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "requires-scope.decorator.ts:3 and scope.guard.ts:1 do import each other, but composed NestJS decorators plus guards reading their metadata keys is ordinary design."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "libs/common/src/lib/types/user-with-settings.type.ts:2 and impersonation-context.type.ts:1 take only types from interfaces, a file-organisation convention with no runtime effect."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "The two-way links hold (e.g. services/portfolio-table/portfolio-table.service.ts:2), but the exhibits are ordinary DI of ConfigurationService and ExchangeRateDataService, and the advice would not help."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "apps/api/src/app/endpoints/symbols/get-lookup.dto.ts:6 and data-providers/ghostfolio/get-lookup.dto.ts:6 are identical classes with the same validation."
+ }
+]

@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+lemmy	reversed	0	found	crates/db_schema | crates/db_schema/src/source/local_user.rs :: crates/db_schema/src/source/local_user.rs
+lemmy	reversed	1	found	crates/db_schema_file | crates/db_schema_file/src/joins.rs :: crates/db_schema_file/src/joins.rs
+lemmy	reversed	2	missed	crates/db_schema/src/source | crates/db_schema/src/source/person.rs :: crates/db_schema/src/source/person.rs
+lemmy	reversed	3	found	crates/utils | crates/utils/src/utils/slurs.rs :: crates/utils/src/utils/slurs.rs
+lemmy	reversed	4	missed	crates/apub/activities/src/protocol | crates/apub/activities/src/protocol/community/announce.rs :: crates/apub/activities/src/protocol/community/announce.rs
+lemmy	reversed	5	found	crates/apub/objects | crates/apub/objects/src/utils/protocol.rs :: crates/apub/objects/src/utils/protocol.rs
+lemmy	tangle	0	no-site	
+lemmy	tangle	1	no-site	
+lemmy	tangle	2	no-site	
+lemmy	tangle	3	no-site	
+lemmy	tangle	4	no-site	
+lemmy	tangle	5	no-site	
+lemmy	leak	0	found	crates/apub/activities/src/following/mod.rs :: crates/apub/activities/src/following/mod.rs
+lemmy	leak	1	found	crates/apub/activities/src/protocol/community/collection_remove.rs :: crates/apub/activities/src/protocol/community/collection_remove.rs
+lemmy	leak	2	missed	crates/utils/src/response.rs :: crates/utils/src/response.rs
+lemmy	leak	3	found	crates/apub/apub/src/protocol/collections/group_moderators.rs :: crates/apub/apub/src/protocol/collections/group_moderators.rs
+lemmy	leak	4	found	crates/utils/src/utils/markdown/link_rule.rs :: crates/utils/src/utils/markdown/link_rule.rs
+lemmy	leak	5	found	crates/email/src/notifications.rs :: crates/email/src/notifications.rs
+lemmy	copied-type	0	missed	PurgePerson :: crates/api/api/src/local_user/api.rs
+lemmy	copied-type	1	found	PublicOAuthProvider :: crates/db_schema/src/utils/oauth_provider.rs
+lemmy	copied-type	2	found	CreateOrUpdateNote :: crates/db_schema/src/source/note.rs
+lemmy	copied-type	3	missed	MentionData :: crates/apub/objects/src/protocol/mention.rs
+lemmy	copied-type	4	missed	CommunityLanguage :: crates/db_views/person_liked_combined/src/actor_language.rs
+lemmy	copied-type	5	found	CommentUpdateForm :: crates/api/routes_v3/src/comment.rs
+lemmy	copied-directory	0	found	crates/diesel_utils/src_v2 :: crates/diesel_utils/src_v2/connection.rs, crates/diesel_utils/src_v2/dburl.rs, crates/diesel_utils/src_v2/lib.rs, crates/diesel_utils/src_v2/main.rs, crates/diesel_utils/src_v2/pagination.rs, crates/diesel_utils/src_v2/sensitive.rs, crates/diesel_utils/src_v2/traits.rs, crates/diesel_utils/src_v2/utils.rs
+lemmy	copied-directory	1	found	crates/api/api/src/federation_v2 :: crates/api/api/src/federation_v2/fetcher.rs, crates/api/api/src/federation_v2/list_comments.rs, crates/api/api/src/federation_v2/list_person_content.rs, crates/api/api/src/federation_v2/list_persons.rs, crates/api/api/src/federation_v2/list_posts.rs, crates/api/api/src/federation_v2/mod.rs, crates/api/api/src/federation_v2/read_community.rs, crates/api/api/src/f
+lemmy	copied-directory	2	found	crates/api/api/src/community_v2 :: crates/api/api/src/community_v2/add_mod.rs, crates/api/api/src/community_v2/ban.rs, crates/api/api/src/community_v2/block.rs, crates/api/api/src/community_v2/follow.rs, crates/api/api/src/community_v2/mod.rs, crates/api/api/src/community_v2/multi_community_follow.rs, crates/api/api/src/community_v2/random.rs, crates/api/api/src/community_v2/tag.rs, crates/api/api
+lemmy	copied-directory	3	found	crates/api/api/src/site/purge_v2 :: crates/api/api/src/site/purge_v2/comment.rs, crates/api/api/src/site/purge_v2/community.rs, crates/api/api/src/site/purge_v2/mod.rs, crates/api/api/src/site/purge_v2/person.rs, crates/api/api/src/site/purge_v2/post.rs, crates/api/api/src/site/purge_v2/tag.rs
+lemmy	copied-directory	4	found	crates/api/api_crud/src/multi_community_v2 :: crates/api/api_crud/src/multi_community_v2/create.rs, crates/api/api_crud/src/multi_community_v2/create_entry.rs, crates/api/api_crud/src/multi_community_v2/delete_entry.rs, crates/api/api_crud/src/multi_community_v2/list.rs, crates/api/api_crud/src/multi_community_v2/mod.rs, crates/api/api_crud/src/multi_community_v2/update.rs
+lemmy	copied-directory	5	found	crates/utils/src/utils/markdown_v2 :: crates/utils/src/utils/markdown_v2/code_links.rs, crates/utils/src/utils/markdown_v2/identifier_rule.rs, crates/utils/src/utils/markdown_v2/image_links.rs, crates/utils/src/utils/markdown_v2/link_rule.rs, crates/utils/src/utils/markdown_v2/mod.rs
+lemmy	harmless	0	same	

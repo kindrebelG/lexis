@@ -1,0 +1,513 @@
+[
+ {
+  "id": 0,
+  "kind": "against-the-grain",
+  "subject": "packages/hoppscotch-backend/src/team/",
+  "says": "is used by packages/hoppscotch-backend/src/admin/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 26,
+    "path": "packages/hoppscotch-backend/src/team/team.resolver.ts",
+    "text": "uses `GqlAdminGuard` of packages/hoppscotch-backend/src/admin/guards/gql-admin.guard.ts"
+   }
+  ],
+  "action": "Move packages/hoppscotch-backend/src/admin/guards/gql-admin.guard.ts out of packages/hoppscotch-backend/src/admin/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 1,
+  "kind": "against-the-grain",
+  "subject": "packages/hoppscotch-backend/src/user/",
+  "says": "is used by packages/hoppscotch-backend/src/team/ (6 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 24,
+    "path": "packages/hoppscotch-backend/src/user/user.service.ts",
+    "text": "uses `TeamAccessRole` of packages/hoppscotch-backend/src/team/team.model.ts"
+   }
+  ],
+  "action": "Move only `TeamAccessRole` below both: the rest of packages/hoppscotch-backend/src/team/team.model.ts is used where it is."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "packages/hoppscotch-data/src/rest/",
+  "says": "is used by packages/hoppscotch-data/src/rest-request-response/ (10 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 28,
+    "path": "packages/hoppscotch-data/src/rest/index.ts",
+    "text": "uses `HoppRESTRequestResponse`, `HoppRESTRequestResponses` of packages/hoppscotch-data/src/rest-request-response/index.ts"
+   },
+   {
+    "line": 6,
+    "path": "packages/hoppscotch-data/src/rest/v/8/index.ts",
+    "text": "uses `HoppRESTRequestResponses` of packages/hoppscotch-data/src/rest-request-response/index.ts"
+   }
+  ],
+  "action": "Hand these to packages/hoppscotch-data/src/rest/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 3,
+  "kind": "hub",
+  "subject": "packages/hoppscotch-backend/src/pubsub/",
+  "says": "goes both ways with 12 directories beside it: 25 links in, 12 out",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "packages/hoppscotch-backend/src/pubsub/pubsub.service.ts",
+    "text": "`PubSubService` is taken by 12 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `PubSubService`, and have packages/hoppscotch-backend/src/pubsub/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 4,
+  "kind": "hub",
+  "subject": "packages/hoppscotch-common/src/helpers/",
+  "says": "goes both ways with 7 directories beside it: 442 links in, 75 out",
+  "exhibits": [
+   {
+    "line": 205,
+    "path": "packages/hoppscotch-common/src/helpers/backend/GQLClient.ts",
+    "text": "`GQLError` is taken by 4 of them"
+   },
+   {
+    "line": 410,
+    "path": "packages/hoppscotch-common/src/helpers/tab/document.ts",
+    "text": "`HoppTabDocument` is taken by 4 of them"
+   },
+   {
+    "line": 7,
+    "path": "packages/hoppscotch-common/src/helpers/backend/types/MockServer.ts",
+    "text": "`MockServer` is taken by 4 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `GQLError`, and have packages/hoppscotch-common/src/helpers/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 5,
+  "kind": "hub",
+  "subject": "packages/hoppscotch-common/src/services/",
+  "says": "goes both ways with 6 directories beside it: 197 links in, 42 out",
+  "exhibits": [
+   {
+    "line": 21,
+    "path": "packages/hoppscotch-common/src/services/current-environment-value.service.ts",
+    "text": "`CurrentValueService` is taken by 4 of them"
+   },
+   {
+    "line": 253,
+    "path": "packages/hoppscotch-common/src/services/persistence/index.ts",
+    "text": "`PersistenceService` is taken by 3 of them"
+   },
+   {
+    "line": 23,
+    "path": "packages/hoppscotch-common/src/services/secret-environment.service.ts",
+    "text": "`SecretEnvironmentService` is taken by 3 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "packages/hoppscotch-common/src/composables/ reaches at least `addEnvironment`, `removeEnvironmentVariable` through `currentvalueservice`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `CurrentValueService`, and have packages/hoppscotch-common/src/services/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 6,
+  "kind": "written-twice",
+  "subject": "packages/hoppscotch-desktop/, packages/hoppscotch-kernel/",
+  "says": "declare 3 of the same concepts, each for itself; all have the same names inside",
+  "exhibits": [
+   {
+    "line": 130,
+    "path": "packages/hoppscotch-kernel/src/relay/v/1.ts",
+    "text": "`AuthType`: the same names"
+   },
+   {
+    "line": 87,
+    "path": "packages/hoppscotch-desktop/plugin-workspace/tauri-plugin-relay/guest-js/index.ts",
+    "text": "`MediaType`: the same names"
+   },
+   {
+    "line": 315,
+    "path": "packages/hoppscotch-kernel/src/relay/v/1.ts",
+    "text": "`RelayError`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 7,
+  "kind": "written-twice",
+  "subject": "EmbedOption",
+  "says": "is written down in 6 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 116,
+    "path": "packages/hoppscotch-common/src/components/share/CreateModal.vue",
+    "text": "`Tabs`, `boolean`, `enabled`, `label`, `selectedTab`, `string` and 3 more"
+   },
+   {
+    "line": 297,
+    "path": "packages/hoppscotch-common/src/components/share/CustomizeModal.vue",
+    "text": "has also `EmbedTabs`, lacks `Tabs`"
+   },
+   {
+    "line": 81,
+    "path": "packages/hoppscotch-common/src/components/share/Modal.vue",
+    "text": "has also `EmbedTabs`, lacks `Tabs`"
+   },
+   {
+    "line": 303,
+    "path": "packages/hoppscotch-common/src/components/share/index.vue",
+    "text": "has also `EmbedTabs`, lacks `Tabs`"
+   },
+   {
+    "line": 63,
+    "path": "packages/hoppscotch-common/src/components/share/templates/Embeds.vue",
+    "text": "the same names"
+   },
+   {
+    "line": 65,
+    "path": "packages/hoppscotch-common/src/components/share/templates/EmbedsGQL.vue",
+    "text": "the same names"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 8,
+  "kind": "written-twice",
+  "subject": "packages/hoppscotch-common/, packages/hoppscotch-sh-admin/",
+  "says": "declare 4 of the same concepts, each for itself; 2 have begun to differ",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "packages/hoppscotch-sh-admin/src/modules/index.ts",
+    "text": "`HoppModule`: has also `NavigationGuardNext`, `next`, lacks `deprecated`"
+   },
+   {
+    "line": 15,
+    "path": "packages/hoppscotch-sh-admin/src/helpers/auth.ts",
+    "text": "`HoppUser`: has also `isAdmin`"
+   },
+   {
+    "line": 133,
+    "path": "packages/hoppscotch-sh-admin/src/composables/stream.ts",
+    "text": "`StreamSubscriberFunc`: the same names"
+   },
+   {
+    "line": 10,
+    "path": "packages/hoppscotch-sh-admin/src/modules/tippy.ts",
+    "text": "`TippyElement`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 9,
+  "kind": "written-twice",
+  "subject": "mod.rs",
+  "says": "is nearly the same file in 2 places",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "packages/hoppscotch-agent/src-tauri/src/webview/mod.rs",
+    "text": "declares `TAURI_WEBVIEW_REF`, `WINDOWS_WEBVIEW_REF`, `get_filename_from_response`, `init_webview`, `install`, `is_available` and 1 more"
+   },
+   {
+    "line": 1,
+    "path": "packages/hoppscotch-desktop/src-tauri/src/webview/mod.rs",
+    "text": "the same names"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "so are `dialog.rs`"
+   }
+  ],
+  "action": "Keep one and let the others use it. If they are meant to go their own ways, name them for what sets them apart."
+ },
+ {
+  "id": 10,
+  "kind": "written-twice",
+  "subject": "GenerateModal.vue",
+  "says": "is nearly the same file in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "packages/hoppscotch-common/src/components/accessTokens/GenerateModal.vue",
+    "text": "declares `accessTokenLabel`, `copyAccessToken`, `copyIcon`, `emit`, `expiration`, `expirationDateText` and 7 more"
+   },
+   {
+    "line": 1,
+    "path": "packages/hoppscotch-sh-admin/src/components/tokens/GenerateModal.vue",
+    "text": "has also `copyInfraToken`, `generateInfraToken`, `infraToken`, `infraTokenLabel`, lacks `accessToken`, `accessTokenLabel`, `br`, `copyAccessToken` and 1 more"
+   }
+  ],
+  "action": "Keep one and let the others use it. If they are meant to go their own ways, name them for what sets them apart."
+ },
+ {
+  "id": 11,
+  "kind": "written-twice",
+  "subject": "MediaType",
+  "says": "is written down in 3 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 14,
+    "path": "packages/hoppscotch-desktop/plugin-workspace/tauri-plugin-relay/dist-js/index.d.ts",
+    "text": "`APPLICATION_FORM`, `APPLICATION_JSON`, `APPLICATION_LD_JSON`, `APPLICATION_OCTET`, `APPLICATION_XML`, `MULTIPART_FORM` and 5 more"
+   },
+   {
+    "line": 87,
+    "path": "packages/hoppscotch-desktop/plugin-workspace/tauri-plugin-relay/guest-js/index.ts",
+    "text": "the same names"
+   },
+   {
+    "line": 93,
+    "path": "packages/hoppscotch-kernel/src/relay/v/1.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 12,
+  "kind": "written-twice",
+  "subject": "GQLResponseEvent",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 56,
+    "path": "packages/hoppscotch-common/src/helpers/graphql/connection.ts",
+    "text": "`Component`, `OperationType`, `RunQueryOptions`, `component`, `data`, `document` and 11 more"
+   },
+   {
+    "line": 74,
+    "path": "packages/hoppscotch-common/src/services/gql-tab-connection.service.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 13,
+  "kind": "written-twice",
+  "subject": "DigestAuthParams",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "packages/hoppscotch-cli/src/utils/auth/digest.ts",
+    "text": "`algorithm`, `cnonce`, `endpoint`, `method`, `nc`, `nonce` and 6 more"
+   },
+   {
+    "line": 8,
+    "path": "packages/hoppscotch-common/src/helpers/auth/digest.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 14,
+  "kind": "written-twice",
+  "subject": "RunQueryOptions",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 44,
+    "path": "packages/hoppscotch-common/src/helpers/graphql/connection.ts",
+    "text": "`HoppGQLAuth`, `HoppGQLRequest`, `OperationType`, `inheritedAuth`, `inheritedHeaders`, `name` and 6 more"
+   },
+   {
+    "line": 143,
+    "path": "packages/hoppscotch-common/src/services/gql-tab-connection.service.ts",
+    "text": "has also `HoppInheritedProperty`, `inheritedScripts`, `inheritedVariables`, `isolatedEnvs`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 15,
+  "kind": "written-twice",
+  "subject": "TypeLink.vue",
+  "says": "is nearly the same file in 2 places",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "packages/hoppscotch-common/src/components/gql/TypeLink.vue",
+    "text": "declares `handleTypeClick`, `props`, `renderedComponent`"
+   },
+   {
+    "line": 1,
+    "path": "packages/hoppscotch-common/src/components/graphql/TypeLink.vue",
+    "text": "the same names"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "so are `DefaultValue.vue`"
+   }
+  ],
+  "action": "Keep one and let the others use it. If they are meant to go their own ways, name them for what sets them apart."
+ },
+ {
+  "id": 16,
+  "kind": "written-twice",
+  "subject": "SearchResult",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 49,
+    "path": "packages/hoppscotch-common/src/components/gql/SchemaSearch.vue",
+    "text": "`GraphQLArgument`, `GraphQLField`, `GraphQLInputField`, `GraphQLNamedType`, `def`, `name` and 5 more"
+   },
+   {
+    "line": 48,
+    "path": "packages/hoppscotch-common/src/components/graphql/SchemaSearch.vue",
+    "text": "lacks `parentField`, `parentTypeName`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 17,
+  "kind": "written-twice",
+  "subject": "WebViewError",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "packages/hoppscotch-agent/src-tauri/src/webview/error.rs",
+    "text": "`Download`, `Error`, `Installation`, `Request`, `UrlOpen`, `error` and 3 more"
+   },
+   {
+    "line": 6,
+    "path": "packages/hoppscotch-desktop/src-tauri/src/webview/error.rs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 18,
+  "kind": "written-twice",
+  "subject": "DocumentationItem",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 83,
+    "path": "packages/hoppscotch-common/src/components/documentation/Content.vue",
+    "text": "`DocRequest`, `HoppCollection`, `HoppInheritedProperty`, `id`, `inheritedProperties`, `item` and 2 more"
+   },
+   {
+    "line": 109,
+    "path": "packages/hoppscotch-common/src/pages/view/_id/_version.vue",
+    "text": "has also `HoppGQLRequest`, `HoppRESTRequest`, lacks `DocRequest`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 19,
+  "kind": "written-twice",
+  "subject": "relay.ts",
+  "says": "is nearly the same file in 3 places",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "packages/hoppscotch-common/src/kernel/relay.ts",
+    "text": "declares `Relay`"
+   },
+   {
+    "line": 1,
+    "path": "packages/hoppscotch-desktop/src/kernel/relay.ts",
+    "text": "the same names"
+   },
+   {
+    "line": 1,
+    "path": "packages/hoppscotch-selfhost-web/src/kernel/relay.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Keep one and let the others use it. If they are meant to go their own ways, name them for what sets them apart."
+ },
+ {
+  "id": 20,
+  "kind": "written-twice",
+  "subject": "UpdateEvent",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 74,
+    "path": "packages/hoppscotch-common/src/composables/update-check.ts",
+    "text": "`UpdateInfo`, `WireDownloadProgress`, `error`, `info`, `message`, `progress` and 1 more"
+   },
+   {
+    "line": 18,
+    "path": "packages/hoppscotch-desktop/src/services/updater.client.ts",
+    "text": "has also `DownloadProgress`, lacks `WireDownloadProgress`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 21,
+  "kind": "written-twice",
+  "subject": "rollup.config.js",
+  "says": "is nearly the same file in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "packages/hoppscotch-desktop/plugin-workspace/tauri-plugin-appload/rollup.config.js",
+    "text": "declares `pkg`"
+   },
+   {
+    "line": 1,
+    "path": "packages/hoppscotch-desktop/plugin-workspace/tauri-plugin-relay/rollup.config.js",
+    "text": "lacks `tsconfig`"
+   }
+  ],
+  "action": "Keep one and let the others use it. If they are meant to go their own ways, name them for what sets them apart."
+ },
+ {
+  "id": 22,
+  "kind": "written-twice",
+  "subject": "meta.ts",
+  "says": "is nearly the same file in 2 places",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "packages/hoppscotch-common/meta.ts",
+    "text": "declares `APP_INFO`, `META_TAGS`"
+   },
+   {
+    "line": 1,
+    "path": "packages/hoppscotch-selfhost-web/meta.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Keep one and let the others use it. If they are meant to go their own ways, name them for what sets them apart."
+ },
+ {
+  "id": 23,
+  "kind": "written-twice",
+  "subject": "eq.ts",
+  "says": "is nearly the same file in 2 places",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "packages/hoppscotch-common/src/helpers/graphql/eq.ts",
+    "text": "declares `lodashIsEqualEq`, `mapThenEq`, `stringCaseInsensitiveEq`, `undefinedEq`"
+   },
+   {
+    "line": 1,
+    "path": "packages/hoppscotch-data/src/utils/eq.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Keep one and let the others use it. If they are meant to go their own ways, name them for what sets them apart."
+ }
+]

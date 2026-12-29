@@ -1,0 +1,237 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "apps/login/src/lib/server/zitadel.ts:102-1493 is one 1530-line wrapper over settings, session, user, IdP, OIDC and SAML services."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "backend/v3/domain/instance_domain_add.go:12-15 imports internal/authz, eventstore and repository while 89 internal files import backend/."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "internal/query/permission.go imports internal/api/authz while internal/api depends on internal/query."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "internal/command/command.go imports api/authz and api/http while internal/api depends on internal/command."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "backend/v3/storage/database/repository implements interfaces declared in backend/v3/domain and domain uses the storage/database abstractions (user_human.go:85), which is deliberate dependency inversion."
+ },
+ {
+  "id": 5,
+  "label": "true-useful",
+  "note": "internal/eventstore/search_query.go imports internal/api/authz while internal/api/oidc/op.go:80 holds an Eventstore; the action's name list omits WriteModel, ColumnsEvent and others."
+ },
+ {
+  "id": 6,
+  "label": "true-useful",
+  "note": "internal/notification/types/init_code.go imports api/ui/login while internal/api/grpc/admin/smtp.go:131 uses notification smtp.Config."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "internal/repository/session/session.go:373 uses senders.CodeGeneratorInfo while notification handlers import repository; the smtp_config.go:220 exhibit is wrong (smtpUser is a parameter name)."
+ },
+ {
+  "id": 8,
+  "label": "true-useful",
+  "note": "internal/eventstore/handler/v2/handler.go:678 builds pseudo.NewScheduledEvent, so the generic store reaches into concrete events."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "internal/api/authz/context.go:186 only calls the three-line header helper in internal/api/grpc/header.go:16."
+ },
+ {
+  "id": 10,
+  "label": "true-useful",
+  "note": "console/src/app/modules/app-radio/app-type-radio/app-type-radio.component.ts:2 imports from pages/projects/apps/authtypes."
+ },
+ {
+  "id": 11,
+  "label": "true-useful",
+  "note": "internal/domain/application_oidc.go, browser_info.go, roles.go and token.go import internal/api packages."
+ },
+ {
+  "id": 12,
+  "label": "true-useful",
+  "note": "apps/login/src/lib/server/flow-initiation.ts:9 imports sendLoginname from lib/actions, inverting the layering."
+ },
+ {
+  "id": 13,
+  "label": "true-useful",
+  "note": "console/src/app/services/exhausted.service.ts:4 and overlay.service.ts:5 import UI components from modules/."
+ },
+ {
+  "id": 14,
+  "label": "true-idle",
+  "note": "internal/actions/log_module.go:71 only reads the instance from context via the ubiquitous authz.GetInstance."
+ },
+ {
+  "id": 15,
+  "label": "true-useful",
+  "note": "internal/i18n/translator.go:19,142 depends on api/http cookie handling and api/authz context data."
+ },
+ {
+  "id": 16,
+  "label": "true-idle",
+  "note": "internal/notification/projections.go:38 takes *command.Commands as ordinary wiring for handlers that issue commands."
+ },
+ {
+  "id": 17,
+  "label": "true-idle",
+  "note": "internal/api/grpc/project/v2 and v2beta are deliberately parallel API versions."
+ },
+ {
+  "id": 18,
+  "label": "true-idle",
+  "note": "internal/user/repository/view/model/user.go:72 holds gorm view rows mapped to the domain-side internal/user/model types by design."
+ },
+ {
+  "id": 19,
+  "label": "true-useful",
+  "note": "Email/phone/password codes and ProjectGrant/Role are redeclared across internal/domain and the legacy project/user models (e.g. internal/user/model/email.go:17)."
+ },
+ {
+  "id": 20,
+  "label": "true-idle",
+  "note": "settings/v2 and v2beta settings_converter.go serve two API versions and differ because only v2 grows."
+ },
+ {
+  "id": 21,
+  "label": "true-idle",
+  "note": "internal/integration/scim/client.go:45-115 is the integration-test client mirroring the server's SCIM DTOs."
+ },
+ {
+  "id": 22,
+  "label": "true-useful",
+  "note": "backend/v3/storage/cache duplicates internal/cache (both declare PrunerCache at pruner.go:18 and mapCache at gomap.go:16)."
+ },
+ {
+  "id": 23,
+  "label": "true-idle",
+  "note": "internal/database/mock/sql_mock.go and its v2 copy are test support."
+ },
+ {
+  "id": 24,
+  "label": "true-useful",
+  "note": "internal/user/model/notify_user.go:9 declares a NotifyUser no code references, beside the live internal/query/user.go:103."
+ },
+ {
+  "id": 25,
+  "label": "true-useful",
+  "note": "apps/docs/scripts/generate-error-reference.ts:67 and apps/docs/components/ErrorReference/index.tsx:21 hand-maintain the same JSON schema."
+ },
+ {
+  "id": 26,
+  "label": "true-idle",
+  "note": "internal/command feature/OIDC structs are write inputs while internal/query's are read results, the CQRS split."
+ },
+ {
+  "id": 27,
+  "label": "true-useful",
+  "note": "internal/domain/human_profile.go:10 and internal/user/model/profile.go:9 are nearly identical Profile structs, with a third patch form at command/user_v2_human.go:41."
+ },
+ {
+  "id": 28,
+  "label": "true-idle",
+  "note": "webkey v2 and v2beta converters are parallel API versions."
+ },
+ {
+  "id": 29,
+  "label": "true-useful",
+  "note": "Three user-detail components each declare an identical WebAuthNOptions interface (auth-passwordless.component.ts:15)."
+ },
+ {
+  "id": 30,
+  "label": "true-useful",
+  "note": "OrgDomain is declared in internal/domain/org_domain.go:13, internal/org/model/domain.go:8 and the eventsourcing model."
+ },
+ {
+  "id": 31,
+  "label": "true-idle",
+  "note": "user v2 and v2beta u2f.go/totp.go are parallel API versions; v2beta simply lacks RemoveU2F."
+ },
+ {
+  "id": 32,
+  "label": "true-idle",
+  "note": "oidcsession and samlsession AddedEvent (oidc_session.go:23, saml_session.go:20) are intentionally separate persisted events of two protocols."
+ },
+ {
+  "id": 33,
+  "label": "true-idle",
+  "note": "instance and org idp_oidc_config.go differ only by aggregate prefix (line 13), the intended per-aggregate event wrappers."
+ },
+ {
+  "id": 34,
+  "label": "true-useful",
+  "note": "ProjectGrant is declared in domain/project_grant.go:9, project/model/project_grant.go:7 and the eventsourcing model."
+ },
+ {
+  "id": 35,
+  "label": "true-idle",
+  "note": "Each idp provider's Session (oauth/session.go:25, jwt/session.go:29, oidc/session.go:22) is its own implementation of idp.Session."
+ },
+ {
+  "id": 36,
+  "label": "true-useful",
+  "note": "The two type-safe-cell-def.directive.ts files are identical."
+ },
+ {
+  "id": 37,
+  "label": "true-useful",
+  "note": "Application is declared in project/model/application.go:7 and again with int32 state/type in the eventsourcing model."
+ },
+ {
+  "id": 38,
+  "label": "true-useful",
+  "note": "ContextInfoResponse is identical in connect_middleware and middleware execution_interceptor.go."
+ },
+ {
+  "id": 39,
+  "label": "true-useful",
+  "note": "ContextInfoRequest is identical in connect_middleware and middleware execution_interceptor.go."
+ },
+ {
+  "id": 40,
+  "label": "true-useful",
+  "note": "command/user_machine_key.go:23 repeats domain/machine_key.go:11 MachineKey plus PermissionCheck."
+ },
+ {
+  "id": 41,
+  "label": "true-idle",
+  "note": "authrequest and samlrequest SessionLinkedEvent are intentionally separate persisted events per aggregate."
+ },
+ {
+  "id": 42,
+  "label": "true-useful",
+  "note": "logstore access and execution database.go repeat the same databaseLogStorage, already drifting on tracing."
+ },
+ {
+  "id": 43,
+  "label": "true-idle",
+  "note": "instance and org HostedLoginTranslationSetEvent are the usual per-aggregate event pattern."
+ },
+ {
+  "id": 44,
+  "label": "true-idle",
+  "note": "userSearch is copied between session v2 and v2beta, parallel API versions."
+ },
+ {
+  "id": 45,
+  "label": "true-idle",
+  "note": "createProject sits in two acceptance-test apps (oidcrp/main.go:197, samlsp/main.go:186)."
+ },
+ {
+  "id": 46,
+  "label": "true-idle",
+  "note": "org/converter.go is a small shared converter file; splitting org from domain converters by caller would improve little."
+ }
+]

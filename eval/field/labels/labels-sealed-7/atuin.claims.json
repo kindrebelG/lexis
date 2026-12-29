@@ -1,0 +1,260 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "crates/atuin-wrapped-gfx/src/play/ and crates/atuin-wrapped-gfx/src/term/",
+  "says": "use each other: 8 links from crates/atuin-wrapped-gfx/src/term/ to crates/atuin-wrapped-gfx/src/play/, at least 7 back",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "crates/atuin-wrapped-gfx/src/play/event.rs",
+    "text": "uses `WindowSize` of crates/atuin-wrapped-gfx/src/term/mod.rs, as do 4 other files of crates/atuin-wrapped-gfx/src/play/"
+   },
+   {
+    "line": 27,
+    "path": "crates/atuin-wrapped-gfx/src/play/mod.rs",
+    "text": "uses `Unfit` of crates/atuin-wrapped-gfx/src/term/geometry.rs"
+   },
+   {
+    "line": 7,
+    "path": "crates/atuin-wrapped-gfx/src/play/event.rs",
+    "text": "uses `Focus`, `Key`, `KittyAnswer` of crates/atuin-wrapped-gfx/src/term/parse.rs"
+   }
+  ],
+  "action": "Consider crates/atuin-wrapped-gfx/src/term/input.rs, crates/atuin-wrapped-gfx/src/term/writer.rs for crates/atuin-wrapped-gfx/src/play/: 1 link from crates/atuin-wrapped-gfx/src/term/ to crates/atuin-wrapped-gfx/src/play/ would be left. Tried on the links only."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "crates/atuin-daemon/ and crates/atuin-desktop-capture/",
+  "says": "use each other: 8 links from crates/atuin-desktop-capture/ to crates/atuin-daemon/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "crates/atuin-daemon/src/desktop_capture/supervisor/helper.rs",
+    "text": "uses `DaemonFrame`, `HelperFrame`, `HelperStatus` and 1 more of crates/atuin-desktop-capture/src/link.rs, as do 3 other files of crates/atuin-daemon/"
+   },
+   {
+    "line": 7,
+    "path": "crates/atuin-daemon/src/desktop_capture/supervisor/helper.rs",
+    "text": "uses `CaptureExit` of crates/atuin-desktop-capture/src/link/process.rs"
+   }
+  ],
+  "action": "crates/atuin-daemon/ takes only `CaptureExit`, `DaemonFrame`, `HelperFrame`, `HelperStatus`, `LinkConfig` from crates/atuin-desktop-capture/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "crates/atuin-wrapped-gfx/src/kitty/ and crates/atuin-wrapped-gfx/src/term/",
+  "says": "use each other: 5 links from crates/atuin-wrapped-gfx/src/term/ to crates/atuin-wrapped-gfx/src/kitty/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "crates/atuin-wrapped-gfx/src/kitty/direct.rs",
+    "text": "uses `Zlib` of crates/atuin-wrapped-gfx/src/term/mod.rs, as does 1 other file of crates/atuin-wrapped-gfx/src/kitty/"
+   },
+   {
+    "line": 33,
+    "path": "crates/atuin-wrapped-gfx/src/kitty/mod.rs",
+    "text": "uses `KittyAnswer` of crates/atuin-wrapped-gfx/src/term/parse.rs"
+   },
+   {
+    "line": 171,
+    "path": "crates/atuin-wrapped-gfx/src/kitty/mod.rs",
+    "text": "uses `wrap` of crates/atuin-wrapped-gfx/src/term/tmux.rs"
+   }
+  ],
+  "action": "crates/atuin-wrapped-gfx/src/kitty/ takes only `KittyAnswer`, `KittyMedium`, `KittyPlacement`, `Transient`, `Zlib`, `wrap` from crates/atuin-wrapped-gfx/src/term/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "crates/atuin-common/",
+  "says": "is used by crates/atuin-daemon/ (156 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 30,
+    "path": "crates/atuin-common/src/harnesstools/grok/host.rs",
+    "text": "uses `StoreError` of crates/atuin-daemon/src/desktop_capture/store/model.rs"
+   }
+  ],
+  "action": "Hand these to crates/atuin-common/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "crates/atuin-client/",
+  "says": "is used by crates/atuin/ (118 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 254,
+    "path": "crates/atuin-client/src/ai_session/database/maintainer.rs",
+    "text": "uses `Smolqlite` of crates/atuin/src/command/client/config/smolqlite.rs"
+   }
+  ],
+  "action": "Hand these to crates/atuin-client/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "crates/atuin/src/command/client/wrapped/content/",
+  "says": "is used by crates/atuin/src/command/client/wrapped/player/ (10 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 19,
+    "path": "crates/atuin/src/command/client/wrapped/content/logotype.rs",
+    "text": "uses `ART_MARGIN`, `MIN_WIDTH` of crates/atuin/src/command/client/wrapped/player/timing.rs"
+   }
+  ],
+  "action": "Move only `ART_MARGIN`, `MIN_WIDTH` below both: the rest of crates/atuin/src/command/client/wrapped/player/timing.rs is used where it is."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "crates/atuin/src/command/client/wrapped/player/",
+  "says": "is used by crates/atuin/src/command/client/wrapped/scenes/ (16 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 495,
+    "path": "crates/atuin/src/command/client/wrapped/player/terminal.rs",
+    "text": "uses `intro` of crates/atuin/src/command/client/wrapped/scenes/intro.rs"
+   },
+   {
+    "line": 496,
+    "path": "crates/atuin/src/command/client/wrapped/player/terminal.rs",
+    "text": "uses `SceneEnv` of crates/atuin/src/command/client/wrapped/scenes/mod.rs"
+   }
+  ],
+  "action": "Hand these to crates/atuin/src/command/client/wrapped/player/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "crates/atuin/src/command/client/wrapped/facts/",
+  "says": "is used by crates/atuin/src/command/client/wrapped/verdict/ (10 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 281,
+    "path": "crates/atuin/src/command/client/wrapped/facts/load.rs",
+    "text": "uses `CommandsArchetype`, `Verdicts` of crates/atuin/src/command/client/wrapped/verdict/mod.rs"
+   },
+   {
+    "line": 281,
+    "path": "crates/atuin/src/command/client/wrapped/facts/load.rs",
+    "text": "uses `SleepSchedule` of crates/atuin/src/command/client/wrapped/verdict/sleep.rs"
+   }
+  ],
+  "action": "Hand these to crates/atuin/src/command/client/wrapped/facts/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 8,
+  "kind": "hub",
+  "subject": "crates/atuin-common/src/harnesstools/session/",
+  "says": "goes both ways with 10 directories beside it: 106 links in, 24 out",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "crates/atuin-common/src/harnesstools/session/checkpoint.rs",
+    "text": "`Checkpoint` is taken by 10 of them"
+   },
+   {
+    "line": 51,
+    "path": "crates/atuin-common/src/harnesstools/session/model.rs",
+    "text": "`Content` is taken by 10 of them"
+   },
+   {
+    "line": 219,
+    "path": "crates/atuin-common/src/harnesstools/session/mod.rs",
+    "text": "`Listener` is taken by 10 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "crates/atuin-common/src/harnesstools/copilot/ reaches at least `after` through `checkpoint`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "crates/atuin-common/src/harnesstools/kiro/ reaches at least `after` through `checkpoint`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `Checkpoint`, and have crates/atuin-common/src/harnesstools/session/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 9,
+  "kind": "written-twice",
+  "subject": "crates/atuin/, crates/atuin-wrapped-gfx/",
+  "says": "declare 4 of the same concepts, each for itself; 3 have begun to differ",
+  "exhibits": [
+   {
+    "line": 68,
+    "path": "crates/atuin/src/command/client/wrapped/verdict/rival.rs",
+    "text": "`Rival`: lacks `Other`, `other`, `serde`"
+   },
+   {
+    "line": 28,
+    "path": "crates/atuin/src/command/client/wrapped/player/prose.rs",
+    "text": "`Role`: has also `Accent`, `Color`, lacks `Other`, `other`, `serde`"
+   },
+   {
+    "line": 36,
+    "path": "crates/atuin/src/command/client/wrapped/player/playback/reel.rs",
+    "text": "`ScreenScript`: has also `end`, `reported`, `start`, lacks `hashed`, `seed`, `shown`"
+   },
+   {
+    "line": 90,
+    "path": "crates/atuin/src/command/client/wrapped/facts/history.rs",
+    "text": "`AuthorStats`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 10,
+  "kind": "written-twice",
+  "subject": "WrittenRow",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 272,
+    "path": "crates/atuin-common/src/harnesstools/antigravity/rehydrate.rs",
+    "text": "`Content`, `PathBuf`, `Role`, `StopReason`, `Timestamp`, `content` and 8 more"
+   },
+   {
+    "line": 119,
+    "path": "crates/atuin-common/src/harnesstools/vibe/session.rs",
+    "text": "has also `default`, `serde`, `skip_serializing_if`, lacks `parent`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 11,
+  "kind": "many-concerns",
+  "subject": "crates/atuin-octavo/src/hub.rs",
+  "says": "532 lines, used by at least 10 files: speaks of the business and of security, the network, concurrency",
+  "exhibits": [
+   {
+    "line": 37,
+    "path": "crates/atuin-octavo/src/hub.rs",
+    "text": "business: `HubCallError`, `eyre`, `SelfHostedHub`, `HubChanged`, `OctavoOff` and 34 more"
+   },
+   {
+    "line": 199,
+    "path": "crates/atuin-octavo/src/hub.rs",
+    "text": "security: `login`, `login_as`, `expose_secret`, `authorization`, `HubLogin`"
+   },
+   {
+    "line": 28,
+    "path": "crates/atuin-octavo/src/hub.rs",
+    "text": "the network: `address`, `tonic`, `Tls`, `native_tls`, `SelfHostedHub` and 24 more"
+   },
+   {
+    "line": 39,
+    "path": "crates/atuin-octavo/src/hub.rs",
+    "text": "concurrency: `ThreadNotStored`, `channel`, `ThreadBatch`, `upload_thread_messages`, `InsertThreadMessagesRequest` and 6 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ }
+]

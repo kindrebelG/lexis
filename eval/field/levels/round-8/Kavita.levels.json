@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 26-65 define the book metadata shape sent to a Kobo device, half sync wire format and half book concepts."
+ },
+ {
+  "id": 1,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 30-58 are ordinary EF queries and updates for a user's external sources."
+ },
+ {
+  "id": 2,
+  "level": 3,
+  "mixes": true,
+  "why": "Lines 161-199 apply the rules for chapter people while querying, attaching and committing through the database."
+ },
+ {
+  "id": 3,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 55-97 probe which file reads trigger the filesystem watcher, only lightly tied to comic archives."
+ },
+ {
+  "id": 4,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 66-77 proxy Kobo store endpoints according to one user sync preference."
+ },
+ {
+  "id": 5,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 136-166 are HTTP calls and caching named after library operations such as scan and refresh metadata."
+ },
+ {
+  "id": 6,
+  "level": 1,
+  "mixes": true,
+  "why": "Lines 184-211 decide which e-reader pages pass through while encoding and measuring raw images in the same class."
+ },
+ {
+  "id": 7,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 17-52 keep a user's side navigation in step with libraries and expose the age restriction."
+ },
+ {
+  "id": 8,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 114-181 drive import of comic reading lists through modals, uploads and toasts."
+ },
+ {
+  "id": 9,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 36-64 are a generic swipe gesture directive."
+ },
+ {
+  "id": 10,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 203-269 run bulk scan, refresh, delete and copy-settings on libraries inside table selection plumbing."
+ },
+ {
+  "id": 11,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 18-80 record rows in a manual migration history table."
+ },
+ {
+  "id": 12,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 3-51 are generic modal size presets."
+ },
+ {
+  "id": 13,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 40-95 are a generic email confirmation registration form."
+ },
+ {
+  "id": 14,
+  "level": 2,
+  "mixes": true,
+  "why": "Lines 26-58 and 73-80 compare filesystem sizes and timestamps to decide whether a series' files changed."
+ },
+ {
+  "id": 15,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 93-141 are HTTP calls and signal updates for creating, editing and deleting book annotations."
+ },
+ {
+  "id": 16,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 96-121 are a server settings form for ports, directories and backups with a few reading-server options."
+ },
+ {
+  "id": 17,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 39-49 shape a generic count-and-percentage breakdown for a bar chart, touching reads only in name."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 56-106 auto-save media settings (encode format, cover size, PDF resolution) through generic form handling."
+ },
+ {
+  "id": 19,
+  "level": 2,
+  "mixes": true,
+  "why": "Lines 58-72 and 217-226 encode scrobbling rules, such as latest chapter per group and purging on newer reading, directly in database queries."
+ }
+]

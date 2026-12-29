@@ -1,0 +1,57 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "Base Model, AppVersion and MailNotification are ordinary framework base/helper classes used app-wide beside service providers (app/App/Model.php:9)."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "User being used widely, with User also using other domains, is normal Laravel wiring (app/Users/Models/User.php:48)."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "Entities is the core domain and its two-way Eloquent ties are expected; the advice to hand Entity in would not help (app/Entities/Models/Entity.php:55)."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "An exception class holds LoginService and decides redirects in toResponse, while Access depends on Exceptions (app/Exceptions/StoppedAuthenticationException.php:25)."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "The component registry importing the Component base, and drawio importing a dialog for typing, is small wiring (resources/js/services/components.ts:2, drawio.ts:3)."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "PermissionsRepo only uses ActivityType constants to log role changes (app/Permissions/PermissionsRepo.php:61)."
+ },
+ {
+  "id": 6,
+  "label": "true-useful",
+  "note": "The vendored-and-forked lexical editor core imports the app's UI layer (resources/js/wysiwyg/lexical/core/LexicalEditor.ts:48)."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "Models deliberately return small per-entity wrapper objects from Tools via accessors (app/Entities/Models/Book.php:93-105)."
+ },
+ {
+  "id": 8,
+  "label": "true-useful",
+  "note": "The lexical core depends on the app's wysiwyg utils in many node files (resources/js/wysiwyg/lexical/clipboard/clipboard.ts:34)."
+ },
+ {
+  "id": 9,
+  "label": "true-useful",
+  "note": "Cloner and HierarchyTransformer in Tools use Repos while Repos use Tools, a real directory cycle (app/Entities/Tools/Cloner.php:12)."
+ },
+ {
+  "id": 10,
+  "label": "true-useful",
+  "note": "wysiwyg reaches app components through the global registry while components create wysiwyg editors (resources/js/wysiwyg/utils/images.ts:14)."
+ }
+]

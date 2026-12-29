@@ -1,0 +1,49 @@
+case	docs	answer	layout	planted	found	gone	false_alarms	adapter_alarms	notes	introduced	cosmetic_same	shuffled
+one-giant-s-0	26	one-vocabulary	unknown					0	0	0	true	0
+one-giant-s-1	26	one-vocabulary	unknown					0	0	0	true	0
+one-giant-m-0	52	one-vocabulary	unknown					0	0	0	true	0
+one-giant-m-1	52	one-vocabulary	unknown					0	0	0	true	0
+one-giant-l-0	150	candidates	something-else					0	6	0	true	0
+one-giant-l-1	150	candidates	something-else					0	2	0	true	0
+path-echo-s-0	14	candidates	contexts					0	0	0	true	0
+path-echo-s-1	17	candidates	contexts					0	2	0	true	0
+path-echo-m-0	46	candidates	contexts					0	2	0	true	0
+path-echo-m-1	47	candidates	contexts					0	3	0	true	0
+path-echo-l-0	166	candidates	contexts					0	6	0	true	0
+path-echo-l-1	169	candidates	contexts					0	3	0	true	0
+twins-in-crowd-s-0	12	candidates	partly				split-context:1	0	0	0	true	0
+twins-in-crowd-s-1	14	candidates	partly				split-context:1	0	0	0	true	0
+twins-in-crowd-m-0	48	candidates	contexts				split-context:1	0	3	0	true	0
+twins-in-crowd-m-1	47	candidates	contexts				split-context:1	0	1	0	true	0
+twins-in-crowd-l-0	156	candidates	contexts				split-context:1	0	1	0	true	0
+twins-in-crowd-l-1	160	candidates	contexts				split-context:1	0	20	0	true	0
+boilerplate-s-0	18	one-vocabulary	unknown					0	0	0	true	0
+boilerplate-s-1	13	one-vocabulary	unknown					0	0	0	true	0
+boilerplate-m-0	53	one-vocabulary	unknown					0	0	0	true	0
+boilerplate-m-1	44	candidates	something-else					0	0	0	true	0
+boilerplate-l-0	154	candidates	something-else					0	0	0	true	0
+boilerplate-l-1	172	candidates	something-else				mixed-concerns:1	0	2	0	true	0
+quiet-single-s-0	18	one-vocabulary	unknown					0	0	0	true	0
+quiet-single-s-1	12	candidates	something-else					0	2	0	true	0
+quiet-single-m-0	38	one-vocabulary	unknown					0	0	0	true	0
+quiet-single-m-1	39	one-vocabulary	unknown					0	0	0	true	0
+quiet-single-l-0	186	one-vocabulary	unknown					0	0	0	true	0
+quiet-single-l-1	138	one-vocabulary	unknown					0	0	0	true	0
+messy-s-0	14	candidates	contexts	misplaced-file,mixed-concerns	true,true	true,true		0	0	0	true	0
+messy-s-1	15	candidates	contexts	misplaced-file,mixed-concerns	true,true	true,true		0	1	0	true	0
+messy-m-0	47	candidates	contexts	misplaced-file,misplaced-file,mixed-concerns,mixed-concerns	true,true,true,true	true,true,true,true		0	5	0	true	0
+messy-m-1	47	candidates	contexts	misplaced-file,misplaced-file,mixed-concerns,mixed-concerns	true,true,true,true	true,true,true,true		0	1	0	true	0
+messy-l-0	155	candidates	contexts	misplaced-file,misplaced-file,misplaced-file,misplaced-file,misplaced-file,misplaced-file,misplaced-file,mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns	true,true,true,true,true,true,true,true,true,true,true,true,true,true	true,true,true,true,true,true,true,true,true,true,true,true,true,true		0	21	0	true	0
+messy-l-1	160	candidates	contexts	misplaced-file,misplaced-file,misplaced-file,misplaced-file,misplaced-file,misplaced-file,misplaced-file,misplaced-file,mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns,mixed-concerns	true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true	true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true		0	20	0	true	0
+uneven-merge-s-0	12	candidates	contexts	mixed-directory	true	true		0	1	0	true	0
+uneven-merge-s-1	13	candidates	contexts	mixed-directory	true	true		0	0	0	true	0
+uneven-merge-m-0	41	candidates	contexts	mixed-directory	true	true		0	2	0	true	0
+uneven-merge-m-1	39	candidates	contexts	mixed-directory	true	true		0	0	0	true	0
+uneven-merge-l-0	159	candidates	contexts	mixed-directory	true	true		0	9	0	true	0
+uneven-merge-l-1	159	candidates	contexts	mixed-directory	true	true		0	7	0	true	0
+three-way-split-s-0	16	candidates	contexts	split-context	false	–		0	0	0	true	0
+three-way-split-s-1	18	candidates	contexts	split-context	true	true		0	0	0	true	0
+three-way-split-m-0	46	candidates	contexts	split-context	true	true		0	2	0	true	0
+three-way-split-m-1	49	candidates	contexts	split-context	true	true		0	0	0	true	0
+three-way-split-l-0	157	candidates	contexts	split-context	true	true		0	6	0	true	0
+three-way-split-l-1	149	candidates	contexts	split-context	true	true		0	3	0	true	0

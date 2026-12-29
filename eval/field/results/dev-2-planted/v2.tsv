@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+v2	reversed	0	found	internal/http | internal/http/response/json.go :: internal/http/response/json.go
+v2	reversed	1	found	internal/validator | internal/validator/validator.go :: internal/validator/validator.go
+v2	reversed	2	found	internal/validator | internal/validator/filter.go :: internal/validator/filter.go
+v2	reversed	3	found	internal/validator | internal/validator/scraper.go :: internal/validator/scraper.go
+v2	reversed	4	found	internal/urllib | internal/urllib/url.go :: internal/urllib/url.go
+v2	reversed	5	found	internal/model | internal/model/webauthn.go :: internal/model/webauthn.go
+v2	tangle	0	no-site	
+v2	tangle	1	no-site	
+v2	tangle	2	no-site	
+v2	tangle	3	no-site	
+v2	tangle	4	no-site	
+v2	tangle	5	no-site	
+v2	leak	0	found	internal/oauth2/manager.go :: internal/oauth2/manager.go
+v2	leak	1	missed	internal/reader/opml/handler.go :: internal/reader/opml/handler.go
+v2	leak	2	found	internal/oauth2/profile.go :: internal/oauth2/profile.go
+v2	leak	3	found	internal/reader/rewrite/content_rewrite_validation.go :: internal/reader/rewrite/content_rewrite_validation.go
+v2	leak	4	found	internal/reader/atom/parser.go :: internal/reader/atom/parser.go
+v2	leak	5	missed	internal/reader/opml/handler.go :: internal/reader/opml/handler.go
+v2	copied-type	0	missed	UserForm :: internal/config/user.go
+v2	copied-type	1	missed	UserResponse :: internal/ui/form/client.go
+v2	copied-type	2	missed	UserIdentifier :: internal/ui/client.go
+v2	copied-type	3	missed	EnclosureList :: internal/reader/dublincore/enclosure.go
+v2	copied-type	4	missed	GooglePlayChannelElement :: internal/reader/date/googleplay.go
+v2	copied-type	5	missed	EntriesStatusUpdateRequest :: internal/integration/pinboard/entry.go
+v2	copied-directory	0	found	internal/http/response_v2 :: internal/http/response_v2/builder.go, internal/http/response_v2/encoding.go, internal/http/response_v2/html.go, internal/http/response_v2/json.go, internal/http/response_v2/response.go, internal/http/response_v2/text.go, internal/http/response_v2/xml.go
+v2	copied-directory	1	found	internal/ui/form_v2 :: internal/ui/form_v2/api_key.go, internal/ui/form_v2/auth.go, internal/ui/form_v2/auth_settings.go, internal/ui/form_v2/category.go, internal/ui/form_v2/feed.go, internal/ui/form_v2/integration.go, internal/ui/form_v2/settings.go, internal/ui/form_v2/subscription.go, internal/ui/form_v2/user.go, internal/ui/form_v2/webauthn.go
+v2	copied-directory	2	found	internal/reader/sanitizer_v2 :: internal/reader/sanitizer_v2/sanitizer.go, internal/reader/sanitizer_v2/srcset.go, internal/reader/sanitizer_v2/strip_tags.go, internal/reader/sanitizer_v2/truncate.go, internal/reader/sanitizer_v2/url.go
+v2	copied-directory	3	found	internal/http/response_v2 :: internal/http/response_v2/builder.go, internal/http/response_v2/encoding.go, internal/http/response_v2/html.go, internal/http/response_v2/json.go, internal/http/response_v2/response.go, internal/http/response_v2/text.go, internal/http/response_v2/xml.go
+v2	copied-directory	4	found	internal/ui/form_v2 :: internal/ui/form_v2/api_key.go, internal/ui/form_v2/auth.go, internal/ui/form_v2/auth_settings.go, internal/ui/form_v2/category.go, internal/ui/form_v2/feed.go, internal/ui/form_v2/integration.go, internal/ui/form_v2/settings.go, internal/ui/form_v2/subscription.go, internal/ui/form_v2/user.go, internal/ui/form_v2/webauthn.go
+v2	copied-directory	5	found	internal/ui/form_v2 :: internal/ui/form_v2/api_key.go, internal/ui/form_v2/auth.go, internal/ui/form_v2/auth_settings.go, internal/ui/form_v2/category.go, internal/ui/form_v2/feed.go, internal/ui/form_v2/integration.go, internal/ui/form_v2/settings.go, internal/ui/form_v2/subscription.go, internal/ui/form_v2/user.go, internal/ui/form_v2/webauthn.go
+v2	harmless	0	same	

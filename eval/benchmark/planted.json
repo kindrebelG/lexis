@@ -1,0 +1,1255 @@
+[
+ {
+  "repo": "dokploy-1",
+  "faults": [
+   {
+    "kind": "reversed",
+    "a": "packages/server/src/utils/restore",
+    "b": "packages/server/src/utils/backups",
+    "edited": [
+     "packages/server/src/utils/backups/compose.ts"
+    ],
+    "created": [],
+    "why": "The compose backup now uses getComposeSearchCommand from restore/utils to check that the service container is running before it backs up."
+   },
+   {
+    "kind": "reversed",
+    "a": "apps/dokploy/src/routes/_app/infrastructure/$serverId",
+    "b": "apps/dokploy/src/components/dashboard/infrastructure",
+    "edited": [
+     "apps/dokploy/src/components/dashboard/infrastructure/remote-server-actions.tsx"
+    ],
+    "created": [],
+    "why": "The server actions component imports the Route object from the route file and uses Route.useNavigate() instead of the generic useNavigate."
+   },
+   {
+    "kind": "tangle",
+    "a": "packages/server/src/utils/volume-backups",
+    "b": "packages/server/src/services",
+    "edited": [
+     "packages/server/src/services/volume-backups.ts",
+     "packages/server/src/services/compose.ts",
+     "packages/server/src/services/destination.ts"
+    ],
+    "created": [],
+    "why": "Three services now call removeVolumeBackupJob from utils/volume-backups when a volume backup, compose service or destination is removed."
+   },
+   {
+    "kind": "tangle",
+    "a": "apps/dokploy/src/components/dashboard/infrastructure",
+    "b": "apps/dokploy/src/components/dashboard/settings/servers",
+    "edited": [
+     "apps/dokploy/src/components/dashboard/settings/servers/handle-servers.tsx",
+     "apps/dokploy/src/components/dashboard/settings/servers/validate-server.tsx",
+     "apps/dokploy/src/components/dashboard/settings/servers/setup-server.tsx"
+    ],
+    "created": [],
+    "why": "Three server settings components import SECTION_PATHS and SECTION_LABELS from the infrastructure directory to navigate or link to its pages."
+   },
+   {
+    "kind": "leak",
+    "a": "packages/server/src/utils/access-log",
+    "b": "drizzle-orm (PostgreSQL query)",
+    "edited": [
+     "packages/server/src/utils/access-log/handler.ts"
+    ],
+    "created": [],
+    "why": "getLogCleanupStatus now queries the webServerSettings table directly instead of going through the web-server-settings service."
+   },
+   {
+    "kind": "leak",
+    "a": "apps/agent",
+    "b": "github.com/redis/go-redis/v9 (Redis publish)",
+    "edited": [
+     "apps/agent/docker.go",
+     "apps/agent/go.mod"
+    ],
+    "created": [],
+    "why": "The Docker stats collector creates a Redis client and publishes the names of unhealthy containers to a channel during Collect."
+   },
+   {
+    "kind": "copied-type",
+    "a": "packages/server/src/services/docker-volume.ts",
+    "b": "apps/dokploy/src/components/dashboard/docker/volumes/volume-types.ts",
+    "edited": [
+     "apps/dokploy/src/components/dashboard/docker/volumes/show-volumes.tsx"
+    ],
+    "created": [
+     "apps/dokploy/src/components/dashboard/docker/volumes/volume-types.ts"
+    ],
+    "why": "DockerVolume is redeclared as VolumeInfo with an added CreatedAt field, and the volumes table uses it instead of the inferred router type."
+   },
+   {
+    "kind": "copied-type",
+    "a": "packages/server/src/services/proprietary/audit-log.ts",
+    "b": "apps/dokploy/server/api/utils/audit-entry.ts",
+    "edited": [
+     "apps/dokploy/server/api/utils/audit.ts"
+    ],
+    "created": [
+     "apps/dokploy/server/api/utils/audit-entry.ts"
+    ],
+    "why": "CreateAuditLogInput is redeclared as AuditLogEntry (userRole renamed to role, projectId added), and AuditEvent in audit.ts is now a Pick of it."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "packages/server/src/utils/docker/compose",
+    "b": "packages/server/src/utils/docker/isolation",
+    "edited": [],
+    "created": [
+     "packages/server/src/utils/docker/isolation/configs.ts",
+     "packages/server/src/utils/docker/isolation/network.ts",
+     "packages/server/src/utils/docker/isolation/secrets.ts",
+     "packages/server/src/utils/docker/isolation/service.ts",
+     "packages/server/src/utils/docker/isolation/volume.ts"
+    ],
+    "why": "The compose suffixing helpers are duplicated; the copy also leaves the default network and external volumes unsuffixed at root level."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "apps/dokploy/src/components/proprietary/resource-limits",
+    "b": "apps/dokploy/src/components/dashboard/settings/quotas",
+    "edited": [],
+    "created": [
+     "apps/dokploy/src/components/dashboard/settings/quotas/compose-resource-limits.tsx",
+     "apps/dokploy/src/components/dashboard/settings/quotas/handle-resource-profile.tsx",
+     "apps/dokploy/src/components/dashboard/settings/quotas/resource-limits-settings.tsx",
+     "apps/dokploy/src/components/dashboard/settings/quotas/resource-profile-notice.tsx",
+     "apps/dokploy/src/components/dashboard/settings/quotas/units.ts"
+    ],
+    "why": "The resource limits UI is duplicated, with an adjusted import path and a different MB-to-GB threshold in units.ts."
+   }
+  ]
+ },
+ {
+  "repo": "pangolin-1",
+  "faults": [
+   {
+    "kind": "reversed",
+    "a": "src/components/resource-launcher",
+    "b": "src/lib",
+    "edited": [
+     "src/lib/queries.ts"
+    ],
+    "created": [],
+    "why": "The launcherQueries.aiBudgets query in src/lib now types its params with LauncherInferenceBudgetParams imported from a resource-launcher component."
+   },
+   {
+    "kind": "reversed",
+    "a": "server/private/routers/orgIdp",
+    "b": "server/private/lib/idpAPI",
+    "edited": [
+     "server/private/lib/idpAPI/syncSummary.ts"
+    ],
+    "created": [],
+    "why": "The library's countSyncEntries and summarizeEntries now take their types from the route handler's SyncOrgIdpResponse in syncOrgIdp."
+   },
+   {
+    "kind": "tangle",
+    "a": "server/routers/launcher",
+    "b": "server/lib",
+    "edited": [
+     "server/lib/userOrg.ts",
+     "server/lib/userOrgRoles.ts",
+     "server/lib/deleteResource.ts",
+     "server/routers/launcher/invalidateLauncherCache.ts"
+    ],
+    "created": [],
+    "why": "Three server/lib files now invalidate the launcher cache through functions in the launcher router module when a user is removed, their roles change or a resource is deleted."
+   },
+   {
+    "kind": "tangle",
+    "a": "server/routers/user",
+    "b": "server/lib",
+    "edited": [
+     "server/lib/callerIsOrgAdmin.ts",
+     "server/lib/aiBudgetView.ts",
+     "server/lib/idp/previewIdpLogin.ts"
+    ],
+    "created": [],
+    "why": "Three server/lib files now load a user's admin status and roles by calling queryUser from the getOrgUser route module."
+   },
+   {
+    "kind": "leak",
+    "a": "src/lib",
+    "b": "Redis (ioredis)",
+    "edited": [
+     "src/lib/loadOrgLoginPageBranding.ts"
+    ],
+    "created": [],
+    "why": "The login page branding loader now creates its own Redis client and reads and writes a cached primary colour inside its logic."
+   },
+   {
+    "kind": "leak",
+    "a": "install",
+    "b": "SMTP mail server (Go net/smtp)",
+    "edited": [
+     "install/main.go"
+    ],
+    "created": [],
+    "why": "The installer's input collection now connects to the configured SMTP server and sends a test email itself."
+   },
+   {
+    "kind": "copied-type",
+    "a": "server/routers/launcher/types.ts",
+    "b": "src/components/resource-launcher/launcherEntry.ts",
+    "edited": [
+     "src/components/resource-launcher/LauncherResourceRow.tsx"
+    ],
+    "created": [
+     "src/components/resource-launcher/launcherEntry.ts"
+    ],
+    "why": "LauncherEntry is a drifted copy of LauncherResource (launcherResourceKey dropped, description added) and LauncherResourceRow uses it for its prop."
+   },
+   {
+    "kind": "copied-type",
+    "a": "server/lib/aiModelDiscovery.ts",
+    "b": "server/routers/aiGateway/modelListTypes.ts",
+    "edited": [
+     "server/routers/aiGateway/v1Models.ts"
+    ],
+    "created": [
+     "server/routers/aiGateway/modelListTypes.ts"
+    ],
+    "why": "GatewayModelEntry is a drifted copy of AnthropicModelInfo (max_output_tokens added, capabilities retyped) and toOpenAiModel uses it."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "src/components/tags",
+    "b": "src/components/chip-input",
+    "edited": [],
+    "created": [
+     "src/components/chip-input/autocomplete.tsx",
+     "src/components/chip-input/tag-input.tsx",
+     "src/components/chip-input/tag-list.tsx",
+     "src/components/chip-input/tag-popover.tsx",
+     "src/components/chip-input/tag.tsx"
+    ],
+    "why": "The tag input component directory is duplicated, with a changed class string in tag.tsx and a changed default placeholder in tag-input.tsx."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "server/routers/labels",
+    "b": "server/routers/tagging",
+    "edited": [],
+    "created": [
+     "server/routers/tagging/attachLabelToItem.ts",
+     "server/routers/tagging/createOrgLabel.ts",
+     "server/routers/tagging/deleteOrgLabel.ts",
+     "server/routers/tagging/detachLabelFromItem.ts",
+     "server/routers/tagging/index.ts",
+     "server/routers/tagging/listOrgLabels.ts",
+     "server/routers/tagging/types.ts",
+     "server/routers/tagging/updateOrgLabel.ts"
+    ],
+    "why": "The label route handlers are duplicated, with imports pointing at the new directory and the default page size in listOrgLabels.ts changed from 20 to 50."
+   }
+  ]
+ },
+ {
+  "repo": "OpenWA-1",
+  "faults": [
+   {
+    "kind": "reversed",
+    "a": "src/engine/adapters",
+    "b": "src/engine/identity",
+    "edited": [
+     "src/engine/identity/lid-mapping-store.service.ts"
+    ],
+    "created": [],
+    "why": "LidMappingStoreService.findPhoneForLid now strips the device suffix with withoutDevice imported from adapters/baileys-secret-payload, so identity depends back on adapters."
+   },
+   {
+    "kind": "reversed",
+    "a": "src/core/agent-tools",
+    "b": "src/modules/message",
+    "edited": [
+     "src/modules/message/bulk-message.service.ts"
+    ],
+    "created": [],
+    "why": "BulkMessageService.createBatch validates each batch chatId with chatIdSchema imported from core/agent-tools."
+   },
+   {
+    "kind": "tangle",
+    "a": "dashboard/src/hooks",
+    "b": "dashboard/src/utils",
+    "edited": [
+     "dashboard/src/utils/messagePages.ts",
+     "dashboard/src/utils/sessionMutation.ts",
+     "dashboard/src/utils/messageAlerts.ts"
+    ],
+    "created": [],
+    "why": "Three utils now import from hooks: MESSAGE_PAGE_SIZE as a default page size, queryKeys.statsOverview for an extra invalidation, and the ChatUpdateEvent type for the chat flags patch."
+   },
+   {
+    "kind": "tangle",
+    "a": "src/modules/session",
+    "b": "src/modules/status-store",
+    "edited": [
+     "src/modules/status-store/entities/status-update.entity.ts",
+     "src/modules/status-store/incoming-status.ts",
+     "src/modules/status-store/status-store.service.ts"
+    ],
+    "created": [],
+    "why": "Three status-store files now import from session: SessionPushNameTransformer on a column, clampCodePoints for the contact name, and storedSpellings for contact candidate ids."
+   },
+   {
+    "kind": "leak",
+    "a": "src/modules/catalog",
+    "b": "ioredis (Redis)",
+    "edited": [
+     "src/modules/catalog/catalog.service.ts"
+    ],
+    "created": [],
+    "why": "CatalogService.getCatalog creates its own Redis client and caches the catalog for five minutes inside the service."
+   },
+   {
+    "kind": "leak",
+    "a": "src/modules/contact",
+    "b": "TypeORM repository (database, LidMapping table)",
+    "edited": [
+     "src/modules/contact/contact.service.ts",
+     "src/modules/contact/contact.module.ts"
+    ],
+    "created": [],
+    "why": "ContactService.resolveContactPhone queries the lid_mappings table directly through an injected repository when the engine returns no phone for a lid."
+   },
+   {
+    "kind": "copied-type",
+    "a": "src/engine/interfaces/whatsapp-engine.interface.ts",
+    "b": "src/modules/group/group-details.ts",
+    "edited": [
+     "src/modules/group/group.service.ts"
+    ],
+    "created": [
+     "src/modules/group/group-details.ts"
+    ],
+    "why": "GroupDetails is a drifted copy of GroupInfo (createdAt renamed to createdTimestamp, inviteCode added), used as the return type of GroupService.getGroupInfo."
+   },
+   {
+    "kind": "copied-type",
+    "a": "dashboard/src/services/api.ts",
+    "b": "dashboard/src/types/session.ts",
+    "edited": [
+     "dashboard/src/components/SessionScopePicker.tsx"
+    ],
+    "created": [
+     "dashboard/src/types/session.ts"
+    ],
+    "why": "SessionSummary is a drifted copy of Session (lastActive renamed to lastActiveAt, avatarUrl added), used for the SessionScopePicker props."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "src/modules/channel",
+    "b": "src/modules/newsletter",
+    "edited": [],
+    "created": [
+     "src/modules/newsletter/channel.controller.ts",
+     "src/modules/newsletter/channel.module.ts",
+     "src/modules/newsletter/channel.service.ts",
+     "src/modules/newsletter/dto/channel-response.dto.ts",
+     "src/modules/newsletter/dto/create-channel.dto.ts",
+     "src/modules/newsletter/dto/demote-channel-admin.dto.ts",
+     "src/modules/newsletter/dto/mute-channel.dto.ts",
+     "src/modules/newsletter/dto/subscribe-channel.dto.ts",
+     "src/modules/newsletter/dto/transfer-channel-ownership.dto.ts"
+    ],
+    "why": "The channel module's production files are duplicated as a newsletter module, differing only in the route and tag in the controller and the default message limit in the service."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "sdk/python/openwa/resources",
+    "b": "sdk/python/openwa/endpoints",
+    "edited": [],
+    "created": [
+     "sdk/python/openwa/endpoints/__init__.py",
+     "sdk/python/openwa/endpoints/calls.py",
+     "sdk/python/openwa/endpoints/catalog.py",
+     "sdk/python/openwa/endpoints/channels.py",
+     "sdk/python/openwa/endpoints/chats.py",
+     "sdk/python/openwa/endpoints/contacts.py",
+     "sdk/python/openwa/endpoints/groups.py",
+     "sdk/python/openwa/endpoints/health.py",
+     "sdk/python/openwa/endpoints/labels.py",
+     "sdk/python/openwa/endpoints/media.py",
+     "sdk/python/openwa/endpoints/messages.py",
+     "sdk/python/openwa/endpoints/profile.py",
+     "sdk/python/openwa/endpoints/py.typed",
+     "sdk/python/openwa/endpoints/search.py",
+     "sdk/python/openwa/endpoints/sessions.py",
+     "sdk/python/openwa/endpoints/status.py",
+     "sdk/python/openwa/endpoints/templates.py",
+     "sdk/python/openwa/endpoints/webhooks.py"
+    ],
+    "why": "The Python SDK resources package is duplicated as endpoints, with search.py changed to drop None query parameters."
+   }
+  ]
+ },
+ {
+  "repo": "nanobot-1",
+  "faults": [
+   {
+    "kind": "reversed",
+    "a": "nanobot/webui",
+    "b": "nanobot/cron",
+    "edited": [
+     "nanobot/cron/session_delivery.py"
+    ],
+    "created": [],
+    "why": "cron's delivery context now imports WebUI turn metadata keys from nanobot/webui/metadata.py and strips them from origin metadata, although webui is the side that depends on cron."
+   },
+   {
+    "kind": "reversed",
+    "a": "webui/src/components/settings/models",
+    "b": "webui/src/components/settings/shared",
+    "edited": [
+     "webui/src/components/settings/shared/ModelControls.tsx"
+    ],
+    "created": [],
+    "why": "The shared ModelControls imports positiveTokens from models/presetForm to normalize context window sizes, although models is the side that depends on shared."
+   },
+   {
+    "kind": "tangle",
+    "a": "nanobot/agent/tools",
+    "b": "nanobot/execution",
+    "edited": [
+     "nanobot/execution/sandbox.py",
+     "nanobot/execution/processes.py",
+     "nanobot/execution/files.py"
+    ],
+    "created": [],
+    "why": "Three execution modules now import from agent/tools: sandbox resolves cwd with resolve_workspace_path, processes logs current_request_session_key, and files gates a rollback warning on tool_log_content_allowed."
+   },
+   {
+    "kind": "tangle",
+    "a": "webui/src/hooks",
+    "b": "webui/src/lib",
+    "edited": [
+     "webui/src/lib/imageEncode.ts",
+     "webui/src/lib/session-intelligence.ts",
+     "webui/src/lib/composer-draft.ts"
+    ],
+    "created": [],
+    "why": "Three lib modules now import constants from hooks: the default image byte limit, the recent-conversation window used to skip cleanup, and the attachment cap applied to restored drafts."
+   },
+   {
+    "kind": "leak",
+    "a": "nanobot/pairing",
+    "b": "sqlite3",
+    "edited": [
+     "nanobot/pairing/store.py"
+    ],
+    "created": [],
+    "why": "approve_code opens a SQLite database directly and inserts an approval history row inside the pairing logic."
+   },
+   {
+    "kind": "leak",
+    "a": "nanobot/cron",
+    "b": "smtplib (SMTP mail server)",
+    "edited": [
+     "nanobot/cron/service.py"
+    ],
+    "created": [],
+    "why": "CronService._execute_job now builds and sends a failure alert email over SMTP when a job ends in error."
+   },
+   {
+    "kind": "copied-type",
+    "a": "nanobot/cron/types.py",
+    "b": "nanobot/webui/automation_run.py",
+    "edited": [
+     "nanobot/webui/session_automations.py"
+    ],
+    "created": [
+     "nanobot/webui/automation_run.py"
+    ],
+    "why": "AutomationRunRecord duplicates CronRunRecord with duration_ms renamed to elapsed_ms and webui_session_key added, and session_automations uses it to build run history."
+   },
+   {
+    "kind": "copied-type",
+    "a": "tui/src/client/types.ts",
+    "b": "tui/src/views/context-snapshot.ts",
+    "edited": [
+     "tui/src/views/context-panel.ts"
+    ],
+    "created": [
+     "tui/src/views/context-snapshot.ts"
+    ],
+    "why": "PanelSnapshot duplicates SessionContextSnapshot with lastUsage renamed to latestUsage and windowTokens added, and ContextPanel.show now takes it."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "nanobot/llm_usage",
+    "b": "nanobot/metering",
+    "edited": [],
+    "created": [
+     "nanobot/metering/__init__.py",
+     "nanobot/metering/context.py",
+     "nanobot/metering/models.py",
+     "nanobot/metering/service.py",
+     "nanobot/metering/store.py",
+     "nanobot/metering/types.py"
+    ],
+    "why": "The LLM usage package is duplicated as metering, with a different database filename and trigger: session keys also counted as cron."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "webui/src/components/markdown-diagrams",
+    "b": "webui/src/components/diagrams",
+    "edited": [],
+    "created": [
+     "webui/src/components/diagrams/context.tsx",
+     "webui/src/components/diagrams/DiagramLoadRetry.tsx",
+     "webui/src/components/diagrams/MarkdownCodeBlock.tsx",
+     "webui/src/components/diagrams/mermaid-theme.css",
+     "webui/src/components/diagrams/MermaidBlock.tsx",
+     "webui/src/components/diagrams/pele.worker.ts",
+     "webui/src/components/diagrams/render.ts",
+     "webui/src/components/diagrams/runtime.ts",
+     "webui/src/components/diagrams/svg-image.ts",
+     "webui/src/components/diagrams/types.ts"
+    ],
+    "why": "The markdown diagram components are duplicated under components/diagrams, with a larger source limit and a smaller retry button."
+   }
+  ]
+ },
+ {
+  "repo": "QuantDinger-1",
+  "faults": [
+   {
+    "kind": "reversed",
+    "a": "backend_api_python/app/services/strategy_v2",
+    "b": "backend_api_python/app/services/factors",
+    "edited": [
+     "backend_api_python/app/services/factors/research.py"
+    ],
+    "created": [],
+    "why": "factors/research.quantile_returns now imports periods_per_year from strategy_v2.frequencies to annualize bucket returns, although strategy_v2 already depends heavily on factors."
+   },
+   {
+    "kind": "reversed",
+    "a": "backend_api_python/app/services/asset_overview",
+    "b": "backend_api_python/app/services/market",
+    "edited": [
+     "backend_api_python/app/services/market/watchlist.py"
+    ],
+    "created": [],
+    "why": "market/watchlist.list_watchlist now imports manual_rows from asset_overview.storage to flag held assets, although asset_overview already depends on market."
+   },
+   {
+    "kind": "tangle",
+    "a": "backend_api_python/app/services/execution_streams",
+    "b": "backend_api_python/app/services/live_trading",
+    "edited": [
+     "backend_api_python/app/services/live_trading/open_orders.py",
+     "backend_api_python/app/services/live_trading/funding_reconciliation.py",
+     "backend_api_python/app/services/live_trading/fill_recovery.py"
+    ],
+    "created": [],
+    "why": "Three live_trading files now use execution_streams.events helpers (as_float, normalize_symbol, as_millis_datetime, normalize_status), while execution_streams already depends heavily on live_trading."
+   },
+   {
+    "kind": "tangle",
+    "a": "backend_api_python/app/services/quick_trade",
+    "b": "backend_api_python/app/services/pending_orders",
+    "edited": [
+     "backend_api_python/app/services/pending_orders/error_classification.py",
+     "backend_api_python/app/services/pending_orders/position_sync_cache.py",
+     "backend_api_python/app/services/pending_orders/unresolved.py"
+    ],
+    "created": [],
+    "why": "Three pending_orders files now use quick_trade.errors.parse_trade_error_hint, while quick_trade already imports from pending_orders."
+   },
+   {
+    "kind": "leak",
+    "a": "backend_api_python/app/services/strategy_evolution",
+    "b": "redis (redis-py)",
+    "edited": [
+     "backend_api_python/app/services/strategy_evolution/advisor.py"
+    ],
+    "created": [],
+    "why": "EvolutionAdvisor.propose now reads and writes cached AI proposals directly through a Redis client."
+   },
+   {
+    "kind": "leak",
+    "a": "backend_api_python/app/professional_report",
+    "b": "PostgreSQL (psycopg2)",
+    "edited": [
+     "backend_api_python/app/professional_report/quality.py"
+    ],
+    "created": [],
+    "why": "assess_snapshot_quality now opens its own psycopg2 connection and queries qd_fundamental_snapshots when no statement periods were collected."
+   },
+   {
+    "kind": "copied-type",
+    "a": "backend_api_python/app/services/search_models.py",
+    "b": "backend_api_python/app/data_providers/news_item.py",
+    "edited": [
+     "backend_api_python/app/data_providers/news.py"
+    ],
+    "created": [
+     "backend_api_python/app/data_providers/news_item.py"
+    ],
+    "why": "NewsItem is a drifted copy of SearchResult (url renamed to link, category and lang added) and is used by fetch_financial_news."
+   },
+   {
+    "kind": "copied-type",
+    "a": "backend_api_python/app/services/instrument_rules.py",
+    "b": "backend_api_python/app/services/grid/instrument_limits.py",
+    "edited": [
+     "backend_api_python/app/services/grid/exchange_orders.py"
+    ],
+    "created": [
+     "backend_api_python/app/services/grid/instrument_limits.py"
+    ],
+    "why": "GridInstrumentLimits is a drifted copy of InstrumentRules (amount_step renamed to quantity_step, max_amount added) and is used when normalizing grid order quantities."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "backend_api_python/app/services/usdt_payment/watchers",
+    "b": "backend_api_python/app/services/usdt_payment/scanners",
+    "edited": [],
+    "created": [
+     "backend_api_python/app/services/usdt_payment/scanners/__init__.py",
+     "backend_api_python/app/services/usdt_payment/scanners/base.py",
+     "backend_api_python/app/services/usdt_payment/scanners/evm.py",
+     "backend_api_python/app/services/usdt_payment/scanners/solana.py",
+     "backend_api_python/app/services/usdt_payment/scanners/tron.py"
+    ],
+    "why": "The chain watcher package is duplicated as scanners, with a changed docstring and a different TRC20 default page limit."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "backend_api_python/app/services/settings/schema",
+    "b": "backend_api_python/app/services/settings/field_definitions",
+    "edited": [],
+    "created": [
+     "backend_api_python/app/services/settings/field_definitions/__init__.py",
+     "backend_api_python/app/services/settings/field_definitions/ai.py",
+     "backend_api_python/app/services/settings/field_definitions/billing.py",
+     "backend_api_python/app/services/settings/field_definitions/operations.py",
+     "backend_api_python/app/services/settings/field_definitions/policy.py",
+     "backend_api_python/app/services/settings/field_definitions/product.py",
+     "backend_api_python/app/services/settings/field_definitions/research.py",
+     "backend_api_python/app/services/settings/field_definitions/trading.py"
+    ],
+    "why": "The settings schema package is duplicated as field_definitions, with a changed docstring and the aggregate renamed to FIELD_DEFINITIONS."
+   }
+  ]
+ },
+ {
+  "repo": "PraisonAI-1",
+  "faults": [
+   {
+    "kind": "reversed",
+    "a": "src/praisonai/praisonai/code/tools",
+    "b": "src/praisonai/praisonai/code/utils",
+    "edited": [
+     "src/praisonai/praisonai/code/utils/ignore_utils.py"
+    ],
+    "created": [],
+    "why": "load_gitignore_patterns in code/utils now reads .gitignore through code/tools' read_file (lazy import), although code/tools is built on code/utils."
+   },
+   {
+    "kind": "reversed",
+    "a": "src/praisonai-mobile/adapters/src",
+    "b": "src/praisonai-mobile/core/src",
+    "edited": [
+     "src/praisonai-mobile/core/src/run/controller.ts"
+    ],
+    "created": [],
+    "why": "The core run controller makes its time dependency optional and falls back to createWebTime imported from the web adapter."
+   },
+   {
+    "kind": "tangle",
+    "a": "src/praisonai-train/praisonai_train/cli",
+    "b": "src/praisonai-train/praisonai_train/train",
+    "edited": [
+     "src/praisonai-train/praisonai_train/train/_ollama.py",
+     "src/praisonai-train/praisonai_train/train/llm/token_preview.py",
+     "src/praisonai-train/praisonai_train/train/llm/model_compat.py"
+    ],
+    "created": [],
+    "why": "Three training modules now print through the CLI's get_output_controller, while the CLI already depends on train."
+   },
+   {
+    "kind": "tangle",
+    "a": "src/praisonai-ts/src/gateway",
+    "b": "src/praisonai-ts/src/bots",
+    "edited": [
+     "src/praisonai-ts/src/bots/base.ts",
+     "src/praisonai-ts/src/bots/chat-bot.ts",
+     "src/praisonai-ts/src/bots/bot.ts"
+    ],
+    "created": [],
+    "why": "The bot adapter base, ChatBot and BotOS now create and update the gateway's GatewayMetrics, while the gateway already depends on bots."
+   },
+   {
+    "kind": "leak",
+    "a": "src/praisonai-agents/praisonaiagents/policy",
+    "b": "redis (redis-py)",
+    "edited": [
+     "src/praisonai-agents/praisonaiagents/policy/engine.py"
+    ],
+    "created": [],
+    "why": "PolicyEngine.check pushes each denied decision from a matched policy onto a Redis list when REDIS_URL is set."
+   },
+   {
+    "kind": "leak",
+    "a": "src/praisonai-ts/src/guardrails",
+    "b": "redis (node-redis)",
+    "edited": [
+     "src/praisonai-ts/src/guardrails/llm-guardrail.ts"
+    ],
+    "created": [],
+    "why": "LLMGuardrail.check connects to Redis when REDIS_URL is set and caches the judge's answer for an hour."
+   },
+   {
+    "kind": "copied-type",
+    "a": "src/praisonai-agents/praisonaiagents/compaction/result.py",
+    "b": "src/praisonai-agents/praisonaiagents/context/compaction_result.py",
+    "edited": [
+     "src/praisonai-agents/praisonaiagents/context/manager.py"
+    ],
+    "created": [
+     "src/praisonai-agents/praisonaiagents/context/compaction_result.py"
+    ],
+    "why": "CompactionResult is duplicated with messages_kept renamed to messages_retained, session_id added and another strategy enum, and ContextManager records it and reports it in get_stats."
+   },
+   {
+    "kind": "copied-type",
+    "a": "src/praisonai-rust/praisonai/src/thinking/mod.rs",
+    "b": "src/praisonai-rust/praisonai/src/telemetry/thinking_usage.rs",
+    "edited": [
+     "src/praisonai-rust/praisonai/src/telemetry/mod.rs"
+    ],
+    "created": [
+     "src/praisonai-rust/praisonai/src/telemetry/thinking_usage.rs"
+    ],
+    "why": "The ThinkingUsage struct is duplicated in telemetry with session_id added and time_seconds renamed to duration_seconds, and is declared and re-exported by telemetry/mod.rs."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "src/praisonai-agents/praisonaiagents/thinking",
+    "b": "src/praisonai-agents/praisonaiagents/reasoning",
+    "edited": [],
+    "created": [
+     "src/praisonai-agents/praisonaiagents/reasoning/__init__.py",
+     "src/praisonai-agents/praisonaiagents/reasoning/budget.py",
+     "src/praisonai-agents/praisonaiagents/reasoning/config.py",
+     "src/praisonai-agents/praisonaiagents/reasoning/effort.py",
+     "src/praisonai-agents/praisonaiagents/reasoning/tracker.py"
+    ],
+    "why": "The thinking package is duplicated as reasoning, with its lazy import paths and title changed and the MAXIMUM token budget raised to 64000."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "src/praisonai-mobile/ui/src/i18n",
+    "b": "src/praisonai-mobile/ui/src/localization",
+    "edited": [],
+    "created": [
+     "src/praisonai-mobile/ui/src/localization/bundle.ts",
+     "src/praisonai-mobile/ui/src/localization/format-intl.ts",
+     "src/praisonai-mobile/ui/src/localization/locale.ts",
+     "src/praisonai-mobile/ui/src/localization/plural.ts",
+     "src/praisonai-mobile/ui/src/localization/segment.ts",
+     "src/praisonai-mobile/ui/src/localization/strings.ts"
+    ],
+    "why": "The six i18n source files are duplicated as localization, with the plural fallback chain for 'two' changed."
+   }
+  ]
+ },
+ {
+  "repo": "YesPlayMusic-1",
+  "faults": [
+   {
+    "kind": "reversed",
+    "a": "mygo/internal/ui",
+    "b": "mygo/internal/app",
+    "edited": [
+     "mygo/internal/app/settings/choices.go"
+    ],
+    "created": [],
+    "why": "Settings.Lang now returns l10n.System, so the app layer imports the UI's l10n package, while ui uses app throughout and nothing else in app imports ui."
+   },
+   {
+    "kind": "reversed",
+    "a": "mygo/internal/app",
+    "b": "mygo/internal/plugin",
+    "edited": [
+     "mygo/internal/plugin/installer.go"
+    ],
+    "created": [],
+    "why": "Package.Blocked compares versions with app/about.Compare, so the plugin backend imports the app layer that otherwise only depends on it."
+   },
+   {
+    "kind": "tangle",
+    "a": "mygo/internal/app",
+    "b": "mygo/internal/cache",
+    "edited": [
+     "mygo/internal/cache/audio.go",
+     "mygo/internal/cache/colors.go",
+     "mygo/internal/cache/trim.go"
+    ],
+    "created": [],
+    "why": "The cache takes its default size limit from app/settings (audio.go, trim.go) and asserts that Colors implements app/artwork.ColorStore, while app/online already uses cache."
+   },
+   {
+    "kind": "tangle",
+    "a": "mygo/internal/ui",
+    "b": "mygo/internal/mcp",
+    "edited": [
+     "mygo/internal/mcp/config.go",
+     "mygo/internal/mcp/http.go",
+     "mygo/internal/mcp/server.go"
+    ],
+    "created": [],
+    "why": "The MCP server takes the app name and the current interface language from ui/l10n, while ui/agent and ui/pages already use mcp."
+   },
+   {
+    "kind": "leak",
+    "a": "mygo/internal/app/likes",
+    "b": "Redis (github.com/redis/go-redis/v9)",
+    "edited": [
+     "mygo/internal/app/likes/likes.go",
+     "mygo/go.mod"
+    ],
+    "created": [],
+    "why": "Likes opens a Redis client when YPM_REDIS_ADDR is set and adds or removes each liked key in a Redis set inside its own set method (go.sum was not regenerated)."
+   },
+   {
+    "kind": "leak",
+    "a": "mygo/internal/app/plugins",
+    "b": "SMTP mail (net/smtp)",
+    "edited": [
+     "mygo/internal/app/plugins/update.go"
+    ],
+    "created": [],
+    "why": "The plugin manager's autoUpdate sends an email over SMTP itself after it installs a plugin update, when a server and address are set in the environment."
+   },
+   {
+    "kind": "copied-type",
+    "a": "mygo/internal/model/online.go",
+    "b": "mygo/internal/ui/agent/comments.go",
+    "edited": [
+     "mygo/internal/ui/agent/lazy.go"
+    ],
+    "created": [
+     "mygo/internal/ui/agent/comments.go"
+    ],
+    "why": "A drifted copy of model.Comment (UserName renamed to User, Time as a string, ReplyTo as a map, JSON tags) is what the get_comments tool now builds and returns."
+   },
+   {
+    "kind": "copied-type",
+    "a": "mygo/internal/model/online.go",
+    "b": "mygo/internal/player/stream.go",
+    "edited": [],
+    "created": [
+     "mygo/internal/player/stream.go"
+    ],
+    "why": "player.Stream is a copy of model.AudioStream with BitRate renamed to Bitrate and a Cached field added; nothing uses it yet."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "mygo/internal/library",
+    "b": "mygo/internal/collection",
+    "edited": [],
+    "created": [
+     "mygo/internal/collection/covers.go",
+     "mygo/internal/collection/index.go",
+     "mygo/internal/collection/library.go",
+     "mygo/internal/collection/lyrics.go",
+     "mygo/internal/collection/names.go",
+     "mygo/internal/collection/scan.go",
+     "mygo/internal/collection/tags.go"
+    ],
+    "why": "The local music library package is duplicated as package collection (tests left out), with an extra cover name 'thumb' in covers.go and an extra '.wv' audio extension in scan.go."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "landing/src/components",
+    "b": "landing/src/sections",
+    "edited": [],
+    "created": [
+     "landing/src/sections/Carousel.tsx",
+     "landing/src/sections/Icon.astro",
+     "landing/src/sections/Icon.tsx",
+     "landing/src/sections/LangMenu.tsx",
+     "landing/src/sections/Landing.astro"
+    ],
+    "why": "The landing page components are duplicated under sections, with a shorter language cookie lifetime in LangMenu.tsx."
+   }
+  ]
+ },
+ {
+  "repo": "pentagi-1",
+  "faults": [
+   {
+    "kind": "reversed",
+    "a": "frontend/src/features/resources",
+    "b": "frontend/src/components/shared/file-manager",
+    "edited": [
+     "frontend/src/components/shared/file-manager/use-file-manager-dnd.ts"
+    ],
+    "created": [],
+    "why": "The shared file manager's drag hook now imports buildResourcesDownloadHref from features/resources and puts a download URL on the drag payload."
+   },
+   {
+    "kind": "reversed",
+    "a": "frontend/src/features/knowledges",
+    "b": "frontend/src/providers",
+    "edited": [
+     "frontend/src/providers/knowledges-provider.tsx"
+    ],
+    "created": [],
+    "why": "The knowledges provider imports KNOWLEDGE_LIMITS from features/knowledges/knowledge-form to reject over-long names on rename."
+   },
+   {
+    "kind": "tangle",
+    "a": "frontend/src/features/flows/files",
+    "b": "frontend/src/features/resources",
+    "edited": [
+     "frontend/src/features/resources/use-resources-search.ts",
+     "frontend/src/features/resources/resources-mkdir-dialog.tsx",
+     "frontend/src/features/resources/use-resources-upload.ts"
+    ],
+    "created": [],
+    "why": "Three resources files now use SEARCH_DEBOUNCE_MS and stripFlowRootPrefix from features/flows/files, which already depends on features/resources."
+   },
+   {
+    "kind": "tangle",
+    "a": "frontend/src/hooks",
+    "b": "frontend/src/lib",
+    "edited": [
+     "frontend/src/lib/routes.ts",
+     "frontend/src/lib/url-params.ts",
+     "frontend/src/lib/table-state.ts"
+    ],
+    "created": [],
+    "why": "Three lib modules now use FLOW_TAB_VALUES, SIDE_TAB_PARAM and breakpoints from hooks, which already depends on lib."
+   },
+   {
+    "kind": "leak",
+    "a": "backend/pkg/csum",
+    "b": "github.com/jackc/pgx/v5/pgxpool (PostgreSQL)",
+    "edited": [
+     "backend/pkg/csum/chain_summary.go"
+    ],
+    "created": [
+     "backend/migrations/sql/20260725_120000_summary_cache.sql"
+    ],
+    "why": "GenerateSummary opens a PostgreSQL pool and reads and writes a summary_cache table around the summarizer call."
+   },
+   {
+    "kind": "leak",
+    "a": "backend/pkg/resources",
+    "b": "github.com/jinzhu/gorm (PostgreSQL)",
+    "edited": [
+     "backend/pkg/resources/resources.go"
+    ],
+    "created": [],
+    "why": "DeleteBlob opens its own database connection and counts user_resources rows for the hash before removing the file."
+   },
+   {
+    "kind": "copied-type",
+    "a": "frontend/src/models/user.ts",
+    "b": "frontend/src/features/authentication/account-profile.ts",
+    "edited": [
+     "frontend/src/features/authentication/name-change-form.tsx"
+    ],
+    "created": [
+     "frontend/src/features/authentication/account-profile.ts"
+    ],
+    "why": "AccountProfile copies User, adding last_login_at and renaming password_change_required to must_change_password, and the name change form uses it."
+   },
+   {
+    "kind": "copied-type",
+    "a": "backend/pkg/providers/pconfig/config.go",
+    "b": "backend/pkg/server/models/model_options.go",
+    "edited": [],
+    "created": [
+     "backend/pkg/server/models/model_options.go"
+    ],
+    "why": "ModelOption copies pconfig.ModelConfig, adding Provider and changing the MaxOutputTokens JSON name to max_tokens; nothing uses it yet."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "backend/pkg/system",
+    "b": "backend/cmd/installer/hostinfo",
+    "edited": [],
+    "created": [
+     "backend/cmd/installer/hostinfo/host_id.go",
+     "backend/cmd/installer/hostinfo/utils.go",
+     "backend/cmd/installer/hostinfo/utils_darwin.go",
+     "backend/cmd/installer/hostinfo/utils_linux.go",
+     "backend/cmd/installer/hostinfo/utils_windows.go"
+    ],
+    "why": "The system package is duplicated as hostinfo, with a different default HTTP timeout and hostname fallback in utils.go."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "frontend/src/components/dashboard",
+    "b": "frontend/src/components/analytics",
+    "edited": [],
+    "created": [
+     "frontend/src/components/analytics/chart-card.tsx",
+     "frontend/src/components/analytics/chart-tooltip.tsx",
+     "frontend/src/components/analytics/dashboard-error.tsx",
+     "frontend/src/components/analytics/index.ts",
+     "frontend/src/components/analytics/metric-card.tsx",
+     "frontend/src/components/analytics/usage-table.tsx"
+    ],
+    "why": "The dashboard components are duplicated under analytics, with small changes to chart-card.tsx and metric-card.tsx."
+   }
+  ]
+ },
+ {
+  "repo": "coral-1",
+  "faults": [
+   {
+    "kind": "reversed",
+    "a": "apps/reef/app/views/tools",
+    "b": "apps/reef/app/views/providers",
+    "edited": [
+     "apps/reef/app/views/providers/setup-steps.tsx"
+    ],
+    "created": [],
+    "why": "setup-steps.tsx in providers now imports FAILED_TOOLS from views/tools/tool-labels and uses it as two error titles, while tools already depends heavily on providers."
+   },
+   {
+    "kind": "reversed",
+    "a": "apps/reef/app/views/activity/summary",
+    "b": "apps/reef/app/lib",
+    "edited": [
+     "apps/reef/app/lib/activity-summary.server.ts"
+    ],
+    "created": [],
+    "why": "lib/activity-summary.server.ts now imports isYou from views/activity/summary/format to sort callers, while the summary views depend on lib."
+   },
+   {
+    "kind": "tangle",
+    "a": "apps/reef/app/views/tools",
+    "b": "apps/reef/app/views/management",
+    "edited": [
+     "apps/reef/app/views/management/workspace-overview.tsx",
+     "apps/reef/app/views/management/agent-activity-page.tsx",
+     "apps/reef/app/views/management/agent-settings-page.tsx"
+    ],
+    "created": [],
+    "why": "Three management pages now import sharedToolsPath or privateToolsPath from views/tools/addresses to render links, while tools already depends on management."
+   },
+   {
+    "kind": "tangle",
+    "a": "apps/reef/app/views/approvals",
+    "b": "apps/reef/app/views/activity",
+    "edited": [
+     "apps/reef/app/views/activity/detail-header.tsx",
+     "apps/reef/app/views/activity/task-drawer.tsx",
+     "apps/reef/app/views/activity/source-pane.tsx",
+     "apps/reef/app/views/activity/waterfall.tsx"
+    ],
+    "created": [],
+    "why": "Four activity components now import approvals.css and apply its meta style, while the approvals page depends on activity."
+   },
+   {
+    "kind": "leak",
+    "a": "apps/reef/app/lib",
+    "b": "ioredis (Redis)",
+    "edited": [
+     "apps/reef/app/lib/organization.server.ts",
+     "apps/reef/package.json"
+    ],
+    "created": [],
+    "why": "enabledOrganizationPeople now reads and writes a 30-second Redis cache of organization members directly."
+   },
+   {
+    "kind": "leak",
+    "a": "crates/coral-catalog/src/openapi",
+    "b": "reqwest (blocking HTTP)",
+    "edited": [
+     "crates/coral-catalog/src/openapi/materialize.rs",
+     "crates/coral-catalog/Cargo.toml"
+    ],
+    "created": [],
+    "why": "Credential selection during OpenAPI materialization now fetches an openIdConnect discovery document over HTTP with reqwest to build the OAuth contract."
+   },
+   {
+    "kind": "copied-type",
+    "a": "apps/desktop/src/main/runtime.ts",
+    "b": "apps/desktop/src/shared/reef-env.ts",
+    "edited": [],
+    "created": [
+     "apps/desktop/src/shared/reef-env.ts"
+    ],
+    "why": "ReefEnv is duplicated in desktop shared, with CORAL_ENDPOINT renamed to CORAL_URL and an optional CORAL_WEB_CONSOLE_URL added; the copy is not imported anywhere."
+   },
+   {
+    "kind": "copied-type",
+    "a": "crates/coral-run/src/usage.rs",
+    "b": "crates/coral-usage/src/run_endings.rs",
+    "edited": [
+     "crates/coral-usage/src/compose.rs",
+     "crates/coral-usage/src/lib.rs"
+    ],
+    "created": [
+     "crates/coral-usage/src/run_endings.rs"
+    ],
+    "why": "RunEndings is duplicated in coral-usage, with timed_out renamed to timeout and a compile field added, and compose.rs builds the report from the copy."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "apps/reef/app/wax/components/date-picker",
+    "b": "apps/reef/app/components/calendar-field",
+    "edited": [],
+    "created": [
+     "apps/reef/app/components/calendar-field/calendar-field.tsx",
+     "apps/reef/app/components/calendar-field/calendar.tsx",
+     "apps/reef/app/components/calendar-field/calendar.css.ts",
+     "apps/reef/app/components/calendar-field/popover.tsx",
+     "apps/reef/app/components/calendar-field/popover.css.ts",
+     "apps/reef/app/components/calendar-field/index.ts"
+    ],
+    "why": "The date picker's source files (without stories) are duplicated as CalendarField, with a different placeholder and date format."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "crates/coral-catalog/src/mcp",
+    "b": "crates/coral-catalog/src/remote_tools",
+    "edited": [],
+    "created": [
+     "crates/coral-catalog/src/remote_tools/mod.rs",
+     "crates/coral-catalog/src/remote_tools/binding.rs",
+     "crates/coral-catalog/src/remote_tools/input.rs",
+     "crates/coral-catalog/src/remote_tools/materialize.rs",
+     "crates/coral-catalog/src/remote_tools/projection.rs"
+    ],
+    "why": "The catalog's MCP module is duplicated (not declared in lib.rs), with a larger snapshot size limit in input.rs and a super:: import path in materialize.rs."
+   }
+  ]
+ },
+ {
+  "repo": "Piik-1",
+  "faults": [
+   {
+    "kind": "reversed",
+    "a": "src/client/components/living",
+    "b": "src/client/remote-control",
+    "edited": [
+     "src/client/remote-control/viewport.ts"
+    ],
+    "created": [],
+    "why": "RemoteViewport now imports isPictureInPicture from components/living/use-picture-in-picture and skips refresh while the video is in picture-in-picture."
+   },
+   {
+    "kind": "reversed",
+    "a": "src/client/channel",
+    "b": "src/client/webrtc",
+    "edited": [
+     "src/client/webrtc/sender-codec.ts"
+    ],
+    "created": [],
+    "why": "changeSenderCodec now imports roomRequestTimeout from channel/channel-requests to bound its setParameters wait."
+   },
+   {
+    "kind": "tangle",
+    "a": "src/client/channel",
+    "b": "src/client/native",
+    "edited": [
+     "src/client/native/discovery.ts",
+     "src/client/native/temporary-address.ts",
+     "src/client/native/activation.ts"
+    ],
+    "created": [],
+    "why": "Three native files now use channel's PRODUCT_VERSION, ChannelCommandRejected and requestBrowserRoomPersistence."
+   },
+   {
+    "kind": "tangle",
+    "a": "src/client/channel",
+    "b": "src/client/media",
+    "edited": [
+     "src/client/media/capture-devices.ts",
+     "src/client/media/host-audio.ts",
+     "src/client/media/viewer-audio.ts"
+    ],
+    "created": [],
+    "why": "Three media files now use channel's duplicateMemberNames, scheduleFeedbackCue and PRODUCT_VERSION."
+   },
+   {
+    "kind": "leak",
+    "a": "src/client/media",
+    "b": "Supabase (@supabase/supabase-js)",
+    "edited": [
+     "src/client/media/candidate-quality-probe.ts",
+     "package.json"
+    ],
+    "created": [],
+    "why": "P2pQualityProbe inserts a row into a Supabase table from inside its approval logic when a candidate reaches the approved window count."
+   },
+   {
+    "kind": "leak",
+    "a": "crates/mpd/src",
+    "b": "SQLite (rusqlite)",
+    "edited": [
+     "crates/mpd/src/lib.rs",
+     "crates/mpd/Cargo.toml"
+    ],
+    "created": [],
+    "why": "MpdSnapshot::inspect opens a SQLite database in the temp directory and reads and writes cached inspection results directly."
+   },
+   {
+    "kind": "copied-type",
+    "a": "src/client/native/capture-selection.ts",
+    "b": "src/client/components/living/use-source-options.tsx",
+    "edited": [
+     "src/client/components/living/use-source-options.tsx"
+    ],
+    "created": [],
+    "why": "SourceSelection duplicates NativeCaptureSelection with an added sourceName field and is used as the return type of the selection builder."
+   },
+   {
+    "kind": "copied-type",
+    "a": "crates/mpd/src/lib.rs",
+    "b": "crates/server/src/app_page/mpd_selection.rs",
+    "edited": [
+     "crates/server/src/app_page/mpd_selection.rs"
+    ],
+    "created": [],
+    "why": "MpdTrack duplicates the public fields of ChoiceInfo (kind renamed to media_kind, id added) and is built in inspect_mpd for the reply."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "src/client/remote-control",
+    "b": "src/client/device-input",
+    "edited": [],
+    "created": [
+     "src/client/device-input/gamepad.ts",
+     "src/client/device-input/input-route.ts",
+     "src/client/device-input/input-session.ts",
+     "src/client/device-input/keyboard.ts",
+     "src/client/device-input/protocol.ts",
+     "src/client/device-input/stick-mouse.ts",
+     "src/client/device-input/touchpad.ts",
+     "src/client/device-input/viewport.ts"
+    ],
+    "why": "A copy of the original remote-control directory with a different key-repeat delay in keyboard.ts and different dead zone and speed in stick-mouse.ts."
+   },
+   {
+    "kind": "copied-directory",
+    "a": "crates/nat/src",
+    "b": "crates/traversal/src",
+    "edited": [],
+    "created": [
+     "crates/traversal/Cargo.toml",
+     "crates/traversal/src/lib.rs",
+     "crates/traversal/src/main.rs",
+     "crates/traversal/src/mapping.rs",
+     "crates/traversal/src/plan.rs",
+     "crates/traversal/src/search.rs",
+     "crates/traversal/src/sim.rs",
+     "crates/traversal/src/stun.rs",
+     "crates/traversal/src/bin/observer.rs"
+    ],
+    "why": "A copy of the NAT crate under the name piik-traversal, with the crate name updated and a shorter survey interval in plan.rs."
+   }
+  ]
+ }
+]

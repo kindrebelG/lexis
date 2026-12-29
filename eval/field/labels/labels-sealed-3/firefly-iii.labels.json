@@ -1,0 +1,62 @@
+[
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "Factories and internal services import each other both ways, e.g. app/Factory/TransactionJournalFactory.php:49-50 and app/Factory/AccountFactory.php:36-38, with Services importing many factories back."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "The Eloquent model evaluates rule-engine expressions itself (app/Models/RuleAction.php:80), pulling TransactionRules into the model layer."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "Real (app/Support/Http/Controllers/CreateStuff.php:28), but these are controller traits that are HTTP-layer code by design."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "Only the Periodicity enum is used (app/Exceptions/IntervalException.php:38,49); the second exhibit is wrong, since Periodicity::Monthly is an enum case and not the Monthly class."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "One static call to a tiny decryption utility (app/Helpers/Attachments/AttachmentHelper.php:86)."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "Repositories call factories (app/Repositories/Account/AccountRepository.php:30) while factories import repositories back, a real layer cycle."
+ },
+ {
+  "id": 8,
+  "label": "true-useful",
+  "note": "Repositories call internal destroy/update services (app/Repositories/Account/AccountRepository.php:39-40) that themselves use repositories, a real cycle."
+ },
+ {
+  "id": 13,
+  "label": "true-idle",
+  "note": "The per-resource controllers are a real copied template (app/Api/V1/Controllers/Models/Budget/ShowController.php:43) whose differences are the intended resource types."
+ },
+ {
+  "id": 14,
+  "label": "true-idle",
+  "note": "Per-model delete controllers repeat one Laravel pattern (app/Http/Controllers/Bill/DeleteController.php:39); the differences are by design."
+ },
+ {
+  "id": 15,
+  "label": "true-idle",
+  "note": "These are per-report-type implementations of ReportGeneratorInterface with repeated setters (app/Generator/Report/Tag/MonthReportGenerator.php:38), differing by design."
+ },
+ {
+  "id": 20,
+  "label": "true-useful",
+  "note": "The mirrored sum logic has drifted in currency conversion (app/Api/V1/Controllers/Insight/Expense/PeriodController.php:54-73 versus Income/PeriodController.php:54-76)."
+ },
+ {
+  "id": 23,
+  "label": "true-useful",
+  "note": "The two requests are near copies that already differ: only Rule validates accounts (app/Api/V1/Requests/Models/Rule/TriggerRequest.php:52-53; absent in RuleGroup)."
+ }
+]

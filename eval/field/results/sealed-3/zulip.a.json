@@ -1,0 +1,4353 @@
+{
+  "claims": [
+    {
+      "action": "No small change settles this. Treat them as one module, or give what both need a place of its own.",
+      "exhibits": [
+        {
+          "line": 5,
+          "path": "zilencer/management/commands/downgrade_small_realms_behind_on_payments.py",
+          "text": "uses `downgrade_small_realms_behind_on_payments_as_needed` of corporate/lib/stripe.py, as do 3 other files of zilencer/"
+        },
+        {
+          "line": 11,
+          "path": "zilencer/management/commands/switch_realm_from_standard_to_plus_plan.py",
+          "text": "uses `CustomerPlan` of corporate/models/plans.py, as does 1 other file of zilencer/"
+        },
+        {
+          "line": 8,
+          "path": "zilencer/lib/communities_directory.py",
+          "text": "uses `meets_communities_directory_base_criteria` of corporate/lib/communities_directory.py"
+        }
+      ],
+      "kind": "entangled",
+      "says": "use each other: 12 links from corporate/ to zilencer/, at least 9 back",
+      "subject": "corporate/ and zilencer/",
+      "weight": 9.0
+    },
+    {
+      "action": "Move corporate/views/realm_activity.py, corporate/views/remote_billing_page.py, corporate/views/user_activity.py out of corporate/views/: what is taken needs nothing else in there.",
+      "exhibits": [
+        {
+          "line": 128,
+          "path": "corporate/lib/activity.py",
+          "text": "uses `get_realm_activity`, `realm_activity` of corporate/views/realm_activity.py"
+        },
+        {
+          "line": 119,
+          "path": "corporate/lib/activity.py",
+          "text": "uses `get_user_activity` of corporate/views/user_activity.py"
+        },
+        {
+          "line": 159,
+          "path": "corporate/lib/decorator.py",
+          "text": "uses `VALID_NEXT_PAGES`, `remote_billing_page` of corporate/views/remote_billing_page.py"
+        }
+      ],
+      "kind": "against-the-grain",
+      "says": "is used by corporate/views/ (15 links), but reaches back into it in at least 3 places",
+      "subject": "corporate/lib/",
+      "weight": 5.0
+    },
+    {
+      "action": "Let each of them name the few things it needs of `JsonableError`, and have zerver/lib/ hand them in. Start with the one that needs least.",
+      "exhibits": [
+        {
+          "line": 75,
+          "path": "zerver/lib/exceptions.py",
+          "text": "`JsonableError` is taken by 5 of them"
+        },
+        {
+          "line": 428,
+          "path": "zerver/lib/cache.py",
+          "text": "`cache_delete` is taken by 4 of them"
+        },
+        {
+          "line": 359,
+          "path": "zerver/lib/send_email.py",
+          "text": "`send_email` is taken by 4 of them"
+        }
+      ],
+      "kind": "hub",
+      "says": "goes both ways with 7 directories beside it: 1213 links in, 315 out",
+      "subject": "zerver/lib/",
+      "weight": 7.0
+    },
+    {
+      "action": "Let each of them name the few things it needs of `UserProfile`, and have zerver/ hand them in. Start with the one that needs least.",
+      "exhibits": [
+        {
+          "line": 471,
+          "path": "zerver/models/users.py",
+          "text": "`UserProfile` is taken by 5 of them"
+        },
+        {
+          "line": 75,
+          "path": "zerver/lib/exceptions.py",
+          "text": "`JsonableError` is taken by 4 of them"
+        },
+        {
+          "line": 171,
+          "path": "zerver/models/realms.py",
+          "text": "`Realm` is taken by 4 of them"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "analytics/ reaches at least `ROLE_GUEST`, `ROLE_REALM_OWNER`, `objects` through `userprofile`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "corporate/ reaches at least `BOT_TYPES`, `ROLE_GUEST`, `ROLE_ID_TO_API_NAME`, `ROLE_REALM_ADMINISTRATOR`, `ROLE_REALM_OWNER` and 1 more through `userprofile`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "zproject/ reaches at least `API_KEY_LENGTH`, `AVATAR_FROM_USER`, `DoesNotExist`, `ROLE_API_NAME_TO_ID`, `ROLE_ID_TO_API_NAME` and 3 more through `userprofile`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "zilencer/ reaches at least `AUTOMATICALLY_CHANGE_VISIBILITY_POLICY_NEVER`, `AVATAR_FROM_USER`, `DEFAULT_BOT`, `DoesNotExist`, `INCOMING_WEBHOOK_BOT` and 8 more through `userprofile`"
+        }
+      ],
+      "kind": "hub",
+      "says": "goes both ways with 6 directories beside it: 372 links in, 104 out",
+      "subject": "zerver/",
+      "weight": 6.0
+    },
+    {
+      "action": "Split it by what its parts are about; the lines above are a start.",
+      "exhibits": [
+        {
+          "line": 255,
+          "path": "web/src/util.ts",
+          "text": "topic: `get_match_topic`, `get_edit_event_topic`, `get_edit_event_orig_topic`, `is_topic_synonym` and 2 more"
+        },
+        {
+          "line": 273,
+          "path": "web/src/util.ts",
+          "text": "synonym: `is_topic_synonym`, `is_channel_synonym`, `is_channels_synonym`"
+        },
+        {
+          "line": 277,
+          "path": "web/src/util.ts",
+          "text": "channel: `is_channel_synonym`, `is_channels_synonym`"
+        },
+        {
+          "line": 479,
+          "path": "web/src/util.ts",
+          "text": "input: `check_time_input`, `validate_custom_time_input`"
+        },
+        {
+          "line": 434,
+          "path": "web/src/util.ts",
+          "text": "list: `format_array_as_list`, `format_array_as_list_with_conjunction`"
+        }
+      ],
+      "kind": "grab-bag",
+      "says": "688 lines, used by at least 148 files: 45 functions and classes in 39 groups that do not use each other",
+      "subject": "web/src/util.ts",
+      "weight": 39.0
+    },
+    {
+      "action": "Split it by what its parts are about; the lines above are a start.",
+      "exhibits": [
+        {
+          "line": 73,
+          "path": "web/src/compose_ui.ts",
+          "text": "rewire: `rewire_compose_spinner_visible`, `rewire_autosize_textarea`, `rewire_insert_and_scroll_into_view`, `rewire_smart_insert_inline` and 4 more"
+        },
+        {
+          "line": 1578,
+          "path": "web/src/compose_ui.ts",
+          "text": "thumbnail: `extract_thumbnail_paths`, `check_thumbnail_status`, `poll_thumbnail_status`, `clear_thumbnail_polling`"
+        },
+        {
+          "line": 95,
+          "path": "web/src/compose_ui.ts",
+          "text": "button: `set_code_formatting_button_triggered`, `maybe_show_scrolling_formatting_buttons`, `handle_scrolling_formatting_buttons`"
+        },
+        {
+          "line": 205,
+          "path": "web/src/compose_ui.ts",
+          "text": "focus: `get_focus_area`, `set_focus`, `rewire_insert_syntax_and_focus`"
+        },
+        {
+          "line": 775,
+          "path": "web/src/compose_ui.ts",
+          "text": "reverse: `expand_reverse_template`, `reverse_linkify_segment`, `reverse_linkify_text`"
+        }
+      ],
+      "kind": "grab-bag",
+      "says": "1881 lines, used by at least 19 files: 47 functions and classes in 27 groups that do not use each other",
+      "subject": "web/src/compose_ui.ts",
+      "weight": 27.0
+    },
+    {
+      "action": "Split it by what its parts are about; the lines above are a start.",
+      "exhibits": [
+        {
+          "line": 91,
+          "path": "web/src/typeahead_helper.ts",
+          "text": "rewire: `rewire_render_typeahead_item`, `rewire_render_person`, `rewire_render_topic_state`, `rewire_render_user_group` and 8 more"
+        },
+        {
+          "line": 231,
+          "path": "web/src/typeahead_helper.ts",
+          "text": "stream: `rewire_render_stream`, `compare_users_for_streams`, `compare_stream_or_group_members_options`, `rewire_sort_stream_or_group_members_options` and 3 more"
+        },
+        {
+          "line": 202,
+          "path": "web/src/typeahead_helper.ts",
+          "text": "user: `rewire_render_user_group`, `render_person_or_user_group`, `compare_users_for_streams`, `compare_users_for_dms` and 3 more"
+        },
+        {
+          "line": 182,
+          "path": "web/src/typeahead_helper.ts",
+          "text": "person: `rewire_render_person`, `render_person_or_user_group`, `compare_people_for_relevance`, `sort_people_for_relevance` and 2 more"
+        },
+        {
+          "line": 438,
+          "path": "web/src/typeahead_helper.ts",
+          "text": "language: `compare_language_by_popularity`, `compare_language`, `retain_unique_language_aliases`, `sort_languages`"
+        }
+      ],
+      "kind": "grab-bag",
+      "says": "1280 lines, used by at least 25 files: 35 functions and classes in 25 groups that do not use each other",
+      "subject": "web/src/typeahead_helper.ts",
+      "weight": 25.0
+    },
+    {
+      "action": "Split it by what its parts are about; the lines above are a start.",
+      "exhibits": [
+        {
+          "line": 86,
+          "path": "web/src/compose_actions.ts",
+          "text": "rewire: `rewire_blur_compose_inputs`, `rewire_clear_textarea`, `rewire_autosize_message_content`, `rewire_expand_compose_box` and 4 more"
+        },
+        {
+          "line": 196,
+          "path": "web/src/compose_actions.ts",
+          "text": "message: `rewire_autosize_message_content`, `maybe_scroll_up_selected_message`"
+        },
+        {
+          "line": 612,
+          "path": "web/src/compose_actions.ts",
+          "text": "narrow: `rewire_on_topic_narrow`, `on_narrow`"
+        }
+      ],
+      "kind": "grab-bag",
+      "says": "700 lines, used by at least 18 files: 20 functions and classes in 17 groups that do not use each other",
+      "subject": "web/src/compose_actions.ts",
+      "weight": 17.0
+    },
+    {
+      "action": "Split it by what its parts are about; the lines above are a start.",
+      "exhibits": [
+        {
+          "line": 207,
+          "path": "zerver/openapi/openapi.py",
+          "text": "openapi: `get_openapi_fixture`, `generate_openapi_fixture`, `get_openapi_description`, `get_openapi_summary` and 5 more"
+        },
+        {
+          "line": 38,
+          "path": "zerver/openapi/openapi.py",
+          "text": "naively: `naively_merge`, `naively_merge_allOf`, `naively_merge_allOf_dict`"
+        },
+        {
+          "line": 327,
+          "path": "zerver/openapi/openapi.py",
+          "text": "endpoint: `get_endpoint_from_operationid`, `find_openapi_endpoint`"
+        },
+        {
+          "line": 207,
+          "path": "zerver/openapi/openapi.py",
+          "text": "fixture: `get_openapi_fixture`, `generate_openapi_fixture`"
+        },
+        {
+          "line": 557,
+          "path": "zerver/openapi/openapi.py",
+          "text": "request: `validate_request`, `validate_test_request`"
+        }
+      ],
+      "kind": "grab-bag",
+      "says": "629 lines, used by at least 7 files: 30 functions and classes in 16 groups that do not use each other",
+      "subject": "zerver/openapi/openapi.py",
+      "weight": 16.0
+    },
+    {
+      "action": "Split it by what its parts are about; the lines above are a start.",
+      "exhibits": [
+        {
+          "line": 58,
+          "path": "zerver/middleware.py",
+          "text": "request: `record_request_stop_data`, `async_request_timer_stop`, `record_request_restart_data`, `async_request_timer_restart` and 3 more"
+        },
+        {
+          "line": 475,
+          "path": "zerver/middleware.py",
+          "text": "csrf: `CsrfFailureError`, `csrf_failure`"
+        },
+        {
+          "line": 134,
+          "path": "zerver/middleware.py",
+          "text": "log: `write_log_line`, `LogRequests`"
+        },
+        {
+          "line": 649,
+          "path": "zerver/middleware.py",
+          "text": "misconfiguration: `ProxyMisconfigurationError`, `DetectProxyMisconfiguration`"
+        },
+        {
+          "line": 723,
+          "path": "zerver/middleware.py",
+          "text": "scim: `validate_scim_bearer_token`, `ZulipSCIMAuthCheckMiddleware`"
+        }
+      ],
+      "kind": "grab-bag",
+      "says": "789 lines, used by at least 3 files: 25 functions and classes in 15 groups that do not use each other",
+      "subject": "zerver/middleware.py",
+      "weight": 15.0
+    },
+    {
+      "action": "Split it by what its parts are about; the lines above are a start.",
+      "exhibits": [
+        {
+          "line": 175,
+          "path": "web/src/message_view.ts",
+          "text": "message: `create_and_update_message_list`, `handle_post_message_list_change`, `get_selected_message_top_offset`, `navigate_to_anchor_message` and 4 more"
+        },
+        {
+          "line": 363,
+          "path": "web/src/message_view.ts",
+          "text": "narrow: `try_rendering_locally_for_same_narrow`, `narrow_to_next_topic`, `narrow_to_next_pm_string`, `narrow_by_topic` and 2 more"
+        },
+        {
+          "line": 175,
+          "path": "web/src/message_view.ts",
+          "text": "list: `create_and_update_message_list`, `handle_post_message_list_change`, `fast_track_current_msg_list_to_anchor`, `render_message_list_with_selected_message`"
+        },
+        {
+          "line": 1498,
+          "path": "web/src/message_view.ts",
+          "text": "stream: `activate_stream_for_cycle_hotkey`, `stream_cycle_backward`, `stream_cycle_forward`"
+        },
+        {
+          "line": 163,
+          "path": "web/src/message_view.ts",
+          "text": "topic: `preserves_topics_kept_unread_by_user`, `narrow_to_next_topic`, `narrow_by_topic`"
+        }
+      ],
+      "kind": "grab-bag",
+      "says": "1816 lines, used by at least 19 files: 27 functions and classes in 12 groups that do not use each other",
+      "subject": "web/src/message_view.ts",
+      "weight": 12.0
+    },
+    {
+      "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest.",
+      "exhibits": [
+        {
+          "line": 120,
+          "path": "zerver/lib/export.py",
+          "text": "business: `MessagePartial`, `zerver_message`, `realm_id`, `MESSAGE_BATCH_CHUNK_SIZE`, `MESSAGE_TABLES` and 206 more"
+        },
+        {
+          "line": 345,
+          "path": "zerver/lib/export.py",
+          "text": "storage: `cache`, `message_filename`, `filename`, `Filename`, `filenames` and 6 more"
+        },
+        {
+          "line": 1337,
+          "path": "zerver/lib/export.py",
+          "text": "the network: `get_randomized_exported_user_dummy_email_address`, `host`, `EMAIL_ADDRESS_VISIBILITY_NOBODY`, `chunked_cursor`, `export_uploads_and_avatars` and 14 more"
+        },
+        {
+          "line": 2118,
+          "path": "zerver/lib/export.py",
+          "text": "the cloud: `S3_AUTH_UPLOADS_BUCKET`, `bucket_name`, `S3_AVATAR_BUCKET`, `_get_exported_s3_record`, `s3_obj` and 7 more"
+        },
+        {
+          "line": 109,
+          "path": "zerver/lib/export.py",
+          "text": "files and processes: `Path`, `output_file`, `write_data_to_file`, `write_records_json_file`, `unsafe_direct_message_group_recipient_ids` and 42 more"
+        }
+      ],
+      "kind": "many-concerns",
+      "says": "3292 lines, used by at least 10 files: speaks of the business and of storage, the network, the cloud, files and processes",
+      "subject": "zerver/lib/export.py",
+      "weight": 89.0
+    },
+    {
+      "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest.",
+      "exhibits": [
+        {
+          "line": 134,
+          "path": "zilencer/views.py",
+          "text": "business: `validate_bouncer_token_request`, `billing_session`, `deactivated`, `ServerAdminEmailError`, `contact_email` and 132 more"
+        },
+        {
+          "line": 195,
+          "path": "zilencer/views.py",
+          "text": "security: `verification_secret`, `new_secret_key`, `check_transfer_challenge_response_secret_not_prepared`, `secret_not_prepared`, `encrypted_push_registration` and 5 more"
+        },
+        {
+          "line": 154,
+          "path": "zilencer/views.py",
+          "text": "the network: `hostname`, `validate_hostname_or_raise_error`, `http_status_code`, `API_KEY_LENGTH`, `HOSTNAME_MAX_LENGTH` and 13 more"
+        },
+        {
+          "line": 171,
+          "path": "zilencer/views.py",
+          "text": "files and processes: `path`, `get_remote_push_device_token`, `register_remote_push_device`, `do_register_remote_push_device`, `remote_push_device_exists` and 15 more"
+        }
+      ],
+      "kind": "many-concerns",
+      "says": "1947 lines, used by at least 5 files: speaks of the business and of security, the network, files and processes",
+      "subject": "zilencer/views.py",
+      "weight": 48.0
+    },
+    {
+      "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest.",
+      "exhibits": [
+        {
+          "line": 78,
+          "path": "zerver/lib/upload/s3.py",
+          "text": "business: `user_profile`, `target_realm`, `construct_public_upload_url_base`, `public_upload_url_base`, `generate_message_upload_path` and 21 more"
+        },
+        {
+          "line": 81,
+          "path": "zerver/lib/upload/s3.py",
+          "text": "storage: `storage_class`, `cache_control`, `filename`, `StorageClass`, `S3_UPLOADS_STORAGE_CLASS` and 6 more"
+        },
+        {
+          "line": 30,
+          "path": "zerver/lib/upload/s3.py",
+          "text": "the network: `SIGNED_UPLOAD_URL_DURATION`, `S3_ENDPOINT_URL`, `endpoint_url`, `S3_ADDRESSING_STYLE`, `upload_content_to_s3` and 13 more"
+        },
+        {
+          "line": 54,
+          "path": "zerver/lib/upload/s3.py",
+          "text": "the cloud: `bucket_name`, `get_bucket`, `S3_SKIP_CHECKSUM`, `S3_KEY`, `aws_access_key_id` and 23 more"
+        }
+      ],
+      "kind": "many-concerns",
+      "says": "555 lines, used by at least 6 files: speaks of the business and of storage, the network, the cloud",
+      "subject": "zerver/lib/upload/s3.py",
+      "weight": 26.0
+    },
+    {
+      "action": "Move what deals with storage out of zerver/actions/, and hand this file the result.",
+      "exhibits": [
+        {
+          "line": 27,
+          "path": "zerver/actions/presence.py",
+          "text": "business: `user_profile`, `CAN_ACCESS_ALL_USERS_GROUP_LIMITS_PRESENCE`, `user_ids`, `USER_LIMIT_FOR_SENDING_PRESENCE_UPDATE_EVENTS`, `user_id` and 8 more"
+        },
+        {
+          "line": 219,
+          "path": "zerver/actions/presence.py",
+          "text": "storage: `SQL`, `on_commit`"
+        }
+      ],
+      "kind": "leak",
+      "says": "deals with storage itself; 2 of the 42 other business files in zerver/actions/ do",
+      "subject": "zerver/actions/presence.py",
+      "weight": 2.0
+    },
+    {
+      "action": "Move what deals with storage out of zerver/models/, and hand this file the result.",
+      "exhibits": [
+        {
+          "line": 12,
+          "path": "zerver/models/lookups.py",
+          "text": "storage: `as_sql`, `connection`"
+        }
+      ],
+      "kind": "leak",
+      "says": "deals with storage itself; 1 of the 29 other business files in zerver/models/ does",
+      "subject": "zerver/models/lookups.py",
+      "weight": 2.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "message",
+        "button",
+        "list",
+        "default",
+        "widget"
+      ],
+      "across": [],
+      "files": [
+        "web/src/about_zulip.ts",
+        "web/src/abstract_gif_network.ts",
+        "web/src/activity.ts",
+        "web/src/activity_ui.ts",
+        "web/src/add_group_members_pill.ts",
+        "web/src/add_stream_options_popover.ts",
+        "web/src/add_subscribers_pill.ts",
+        "web/src/admin.ts",
+        "web/src/alert_words.ts",
+        "web/src/alert_words_ui.ts",
+        "web/src/animate.ts",
+        "web/src/assets.d.ts",
+        "web/src/attachments.ts",
+        "web/src/attachments_ui.ts",
+        "web/src/audible_notifications.ts",
+        "web/src/avatar.ts",
+        "web/src/background_task.ts",
+        "web/src/banners.ts",
+        "web/src/base_page_params.ts",
+        "web/src/billing/billing.ts",
+        "web/src/billing/deactivate_server.ts",
+        "web/src/billing/event_status.ts",
+        "web/src/billing/helpers.ts",
+        "web/src/billing/page_params.ts",
+        "web/src/billing/remote_billing_auth.ts",
+        "web/src/billing/sponsorship.ts",
+        "web/src/billing/upgrade.ts",
+        "web/src/blueslip.ts",
+        "web/src/blueslip_stacktrace.ts",
+        "web/src/bootstrap_typeahead.ts",
+        "web/src/bot_data.ts",
+        "web/src/bot_helper.ts",
+        "web/src/bot_type_values.ts",
+        "web/src/bot_types.ts",
+        "web/src/box_resize.ts",
+        "web/src/browser_history.ts",
+        "web/src/browser_support.ts",
+        "web/src/buddy_data.ts",
+        "web/src/buddy_list.ts",
+        "web/src/buddy_list_presence.ts",
+        "web/src/bulleted_numbered_list_util.ts",
+        "web/src/bundles/app.ts",
+        "web/src/bundles/common.ts",
+        "web/src/bundles/hello.ts",
+        "web/src/bundles/help_bundle.ts",
+        "web/src/bundles/integrations_bundle.ts",
+        "web/src/bundles/legacy_portico_bundle.ts",
+        "web/src/bundles/marketing_page_bundle.ts",
+        "web/src/bundles/showroom.ts",
+        "web/src/buttons.ts",
+        "web/src/channel.ts",
+        "web/src/channel_folders.ts",
+        "web/src/channel_folders_popover.ts",
+        "web/src/channel_folders_ui.ts",
+        "web/src/click_handlers.ts",
+        "web/src/clipboard_handler.ts",
+        "web/src/color_data.ts",
+        "web/src/color_picker_popover.ts",
+        "web/src/common.ts",
+        "web/src/components.ts",
+        "web/src/compose.ts",
+        "web/src/compose_actions.ts",
+        "web/src/compose_banner.ts",
+        "web/src/compose_call.ts",
+        "web/src/compose_call_session.ts",
+        "web/src/compose_call_ui.ts",
+        "web/src/compose_closed_ui.ts",
+        "web/src/compose_fade.ts",
+        "web/src/compose_fade_helper.ts",
+        "web/src/compose_icon_session.ts",
+        "web/src/compose_notifications.ts",
+        "web/src/compose_paste.ts",
+        "web/src/compose_pm_pill.ts",
+        "web/src/compose_recipient.ts",
+        "web/src/compose_reply.ts",
+        "web/src/compose_send_menu_popover.ts",
+        "web/src/compose_setup.ts",
+        "web/src/compose_state.ts",
+        "web/src/compose_textarea.ts",
+        "web/src/compose_tooltips.ts",
+        "web/src/compose_ui.ts",
+        "web/src/compose_validate.ts",
+        "web/src/composebox_typeahead.ts",
+        "web/src/condense.ts",
+        "web/src/confirm_dialog.ts",
+        "web/src/conversation_participants.ts",
+        "web/src/copied_tooltip.ts",
+        "web/src/copy_messages.ts",
+        "web/src/csrf.ts",
+        "web/src/css_variables.ts",
+        "web/src/custom_profile_fields_ui.ts",
+        "web/src/date_util.ts",
+        "web/src/debug.ts",
+        "web/src/demo_organizations_ui.ts",
+        "web/src/deprecated_feature_notice.ts",
+        "web/src/desktop_integration.ts",
+        "web/src/desktop_notifications.ts",
+        "web/src/dialog_widget.ts",
+        "web/src/direct_message_group_data.ts",
+        "web/src/drafts.ts",
+        "web/src/drafts_overlay_ui.ts",
+        "web/src/dropdown_widget.ts",
+        "web/src/echo.ts",
+        "web/src/echo_state.ts",
+        "web/src/electron_bridge.ts",
+        "web/src/email_pill.ts",
+        "web/src/emoji.ts",
+        "web/src/emoji_frequency.ts",
+        "web/src/emoji_frequency_data.ts",
+        "web/src/emoji_picker.ts",
+        "web/src/emoji_tooltip.ts",
+        "web/src/emojisets.ts",
+        "web/src/favicon.ts",
+        "web/src/feedback_widget.ts",
+        "web/src/fenced_code.ts",
+        "web/src/fetch_status.ts",
+        "web/src/filter.ts",
+        "web/src/filter_util.ts",
+        "web/src/flatpickr.ts",
+        "web/src/focus_outline_util.ts",
+        "web/src/fold_dict.ts",
+        "web/src/folder_dropdown_widget.ts",
+        "web/src/gear_menu.ts",
+        "web/src/gear_menu_util.ts",
+        "web/src/generic_widget.ts",
+        "web/src/gif_picker_popover_content.ts",
+        "web/src/gif_picker_ui.ts",
+        "web/src/gif_state.ts",
+        "web/src/giphy_network.ts",
+        "web/src/global.ts",
+        "web/src/group_permission_settings.ts",
+        "web/src/group_setting_pill.ts",
+        "web/src/hash_parser.ts",
+        "web/src/hash_util.ts",
+        "web/src/hashchange.ts",
+        "web/src/hbs.d.ts",
+        "web/src/hotkey.ts",
+        "web/src/i18n.ts",
+        "web/src/inbox_ui.ts",
+        "web/src/inbox_util.ts",
+        "web/src/info_overlay.ts",
+        "web/src/information_density.ts",
+        "web/src/input_pill.ts",
+        "web/src/inputs.ts",
+        "web/src/integration_branch_pill.ts",
+        "web/src/integration_url_modal.ts",
+        "web/src/internal_url.ts",
+        "web/src/invite.ts",
+        "web/src/invite_stream_picker_pill.ts",
+        "web/src/keydown_util.ts",
+        "web/src/klipy_network.ts",
+        "web/src/lazy_set.ts",
+        "web/src/left_sidebar_navigation_area.ts",
+        "web/src/left_sidebar_navigation_area_popovers.ts",
+        "web/src/left_sidebar_tooltips.ts",
+        "web/src/lightbox.ts",
+        "web/src/linkifiers.ts",
+        "web/src/list_cursor.ts",
+        "web/src/list_util.ts",
+        "web/src/list_widget.ts",
+        "web/src/loading.ts",
+        "web/src/loading_error.ts",
+        "web/src/local_message.ts",
+        "web/src/localstorage.ts",
+        "web/src/markdown.ts",
+        "web/src/markdown_config.ts",
+        "web/src/message_actions_popover.ts",
+        "web/src/message_delete.ts",
+        "web/src/message_edit.ts",
+        "web/src/message_edit_history.ts",
+        "web/src/message_events.ts",
+        "web/src/message_events_util.ts",
+        "web/src/message_feed_loading.ts",
+        "web/src/message_feed_top_notices.ts",
+        "web/src/message_fetch.ts",
+        "web/src/message_fetch_raw_content.ts",
+        "web/src/message_flags.ts",
+        "web/src/message_helper.ts",
+        "web/src/message_list.ts",
+        "web/src/message_list_data.ts",
+        "web/src/message_list_data_cache.ts",
+        "web/src/message_list_hover.ts",
+        "web/src/message_list_tooltips.ts",
+        "web/src/message_list_view.ts",
+        "web/src/message_lists.ts",
+        "web/src/message_live_update.ts",
+        "web/src/message_notifications.ts",
+        "web/src/message_parser.ts",
+        "web/src/message_reminder.ts",
+        "web/src/message_report.ts",
+        "web/src/message_scroll.ts",
+        "web/src/message_scroll_state.ts",
+        "web/src/message_store.ts",
+        "web/src/message_summary.ts",
+        "web/src/message_user_ids.ts",
+        "web/src/message_util.ts",
+        "web/src/message_view.ts",
+        "web/src/message_view_header.ts",
+        "web/src/message_viewport.ts",
+        "web/src/messages_overlay_ui.ts",
+        "web/src/modals.ts",
+        "web/src/mouse_drag.ts",
+        "web/src/muted_users.ts",
+        "web/src/muted_users_ui.ts",
+        "web/src/narrow_banner.ts",
+        "web/src/narrow_error.ts",
+        "web/src/narrow_history.ts",
+        "web/src/narrow_state.ts",
+        "web/src/narrow_title.ts",
+        "web/src/navbar_alerts.ts",
+        "web/src/navbar_help_menu.ts",
+        "web/src/navbar_menus.ts",
+        "web/src/navigate.ts",
+        "web/src/navigation_views.ts",
+        "web/src/onboarding_steps.ts",
+        "web/src/overlay_util.ts",
+        "web/src/overlays.ts",
+        "web/src/padded_widget.ts",
+        "web/src/page_params.ts",
+        "web/src/password_quality.ts",
+        "web/src/peer_data.ts",
+        "web/src/people.ts",
+        "web/src/personal_menu_popover.ts",
+        "web/src/pill_typeahead.ts",
+        "web/src/playground_links_popover.ts",
+        "web/src/pm_conversations.ts",
+        "web/src/pm_conversations_util.ts",
+        "web/src/pm_list.ts",
+        "web/src/pm_list_data.ts",
+        "web/src/pm_list_dom.ts",
+        "web/src/poll_data.ts",
+        "web/src/poll_widget.ts",
+        "web/src/popover_menus.ts",
+        "web/src/popover_menus_data.ts",
+        "web/src/popovers.ts",
+        "web/src/popup_banners.ts",
+        "web/src/portico/communities.ts",
+        "web/src/portico/desktop-login.ts",
+        "web/src/portico/desktop-redirect.ts",
+        "web/src/portico/dev-login.ts",
+        "web/src/portico/email_log.ts",
+        "web/src/portico/ga-gtag.d.ts",
+        "web/src/portico/google-analytics.ts",
+        "web/src/portico/header.ts",
+        "web/src/portico/hello.ts",
+        "web/src/portico/help.ts",
+        "web/src/portico/integrations.ts",
+        "web/src/portico/integrations_dev_panel.ts",
+        "web/src/portico/legacy_header.ts",
+        "web/src/portico/legacy_landing_page.ts",
+        "web/src/portico/portico_modals.ts",
+        "web/src/portico/redirect-to-post.ts",
+        "web/src/portico/showroom.ts",
+        "web/src/portico/signup.ts",
+        "web/src/portico/slack-import.ts",
+        "web/src/portico/tabbed-instructions.ts",
+        "web/src/portico/team.ts",
+        "web/src/portico/tippyjs.ts",
+        "web/src/postprocess_content.ts",
+        "web/src/presence.ts",
+        "web/src/pygments_data.ts",
+        "web/src/reactions.ts",
+        "web/src/read_receipts.ts",
+        "web/src/realm_export_types.ts",
+        "web/src/realm_icon.ts",
+        "web/src/realm_logo.ts",
+        "web/src/realm_playground.ts",
+        "web/src/realm_user_settings_defaults.ts",
+        "web/src/recent_senders.ts",
+        "web/src/recent_view_data.ts",
+        "web/src/recent_view_messages_data.ts",
+        "web/src/recent_view_ui.ts",
+        "web/src/recent_view_util.ts",
+        "web/src/reload.ts",
+        "web/src/reload_setup.ts",
+        "web/src/reload_state.ts",
+        "web/src/reminders_overlay_ui.ts",
+        "web/src/rendered_markdown.ts",
+        "web/src/resize.ts",
+        "web/src/resize_handler.ts",
+        "web/src/resolved_topic.ts",
+        "web/src/retry_backoff.ts",
+        "web/src/rows.ts",
+        "web/src/rtl.ts",
+        "web/src/saved_snippets.ts",
+        "web/src/saved_snippets_ui.ts",
+        "web/src/scheduled_messages.ts",
+        "web/src/scheduled_messages_feed_ui.ts",
+        "web/src/scheduled_messages_overlay_ui.ts",
+        "web/src/scheduled_messages_ui.ts",
+        "web/src/scroll_bar.ts",
+        "web/src/scroll_to_bottom_button.ts",
+        "web/src/scroll_util.ts",
+        "web/src/search.ts",
+        "web/src/search_pill.ts",
+        "web/src/search_suggestion.ts",
+        "web/src/search_util.ts",
+        "web/src/sent_messages.ts",
+        "web/src/sentry.ts",
+        "web/src/server_event_types.ts",
+        "web/src/server_events.js",
+        "web/src/server_events_dispatch.js",
+        "web/src/server_events_state.ts",
+        "web/src/server_message.ts",
+        "web/src/settings.ts",
+        "web/src/settings_account.ts",
+        "web/src/settings_banner.ts",
+        "web/src/settings_bots.ts",
+        "web/src/settings_components.ts",
+        "web/src/settings_config.ts",
+        "web/src/settings_data.ts",
+        "web/src/settings_emoji.ts",
+        "web/src/settings_exports.ts",
+        "web/src/settings_folders.ts",
+        "web/src/settings_invites.ts",
+        "web/src/settings_linkifiers.ts",
+        "web/src/settings_muted_users.ts",
+        "web/src/settings_notifications.ts",
+        "web/src/settings_org.ts",
+        "web/src/settings_panel_menu.ts",
+        "web/src/settings_playgrounds.ts",
+        "web/src/settings_preferences.ts",
+        "web/src/settings_profile_fields.ts",
+        "web/src/settings_realm_domains.ts",
+        "web/src/settings_realm_user_settings_defaults.ts",
+        "web/src/settings_sections.ts",
+        "web/src/settings_streams.ts",
+        "web/src/settings_toggle.ts",
+        "web/src/settings_ui.ts",
+        "web/src/settings_user_topics.ts",
+        "web/src/settings_users.ts",
+        "web/src/setup.ts",
+        "web/src/sidebar_header_sticky_shadow.ts",
+        "web/src/sidebar_tooltip_helpers.ts",
+        "web/src/sidebar_ui.ts",
+        "web/src/spectators.ts",
+        "web/src/spoilers.ts",
+        "web/src/starred_messages.ts",
+        "web/src/starred_messages_ui.ts",
+        "web/src/state_data.ts",
+        "web/src/stats/page_params.ts",
+        "web/src/stats/stats.ts",
+        "web/src/stream_card_popover.ts",
+        "web/src/stream_color.ts",
+        "web/src/stream_color_events.ts",
+        "web/src/stream_create.ts",
+        "web/src/stream_create_subscribers.ts",
+        "web/src/stream_create_subscribers_data.ts",
+        "web/src/stream_data.ts",
+        "web/src/stream_edit.ts",
+        "web/src/stream_edit_subscribers.ts",
+        "web/src/stream_edit_toggler.ts",
+        "web/src/stream_events.ts",
+        "web/src/stream_list.ts",
+        "web/src/stream_list_sort.ts",
+        "web/src/stream_muting.ts",
+        "web/src/stream_pill.ts",
+        "web/src/stream_popover.ts",
+        "web/src/stream_settings_api.ts",
+        "web/src/stream_settings_components.ts",
+        "web/src/stream_settings_containers.ts",
+        "web/src/stream_settings_data.ts",
+        "web/src/stream_settings_ui.ts",
+        "web/src/stream_topic_history.ts",
+        "web/src/stream_topic_history_util.ts",
+        "web/src/stream_types.ts",
+        "web/src/stream_ui_updates.ts",
+        "web/src/sub_store.ts",
+        "web/src/submessage.ts",
+        "web/src/subscriber_api.ts",
+        "web/src/support/support.ts",
+        "web/src/templates.ts",
+        "web/src/tenor_network.ts",
+        "web/src/theme.ts",
+        "web/src/thumbnail.ts",
+        "web/src/timerender.ts",
+        "web/src/tippyjs.ts",
+        "web/src/todo_data.ts",
+        "web/src/todo_widget.ts",
+        "web/src/topic_filter_pill.ts",
+        "web/src/topic_generator.ts",
+        "web/src/topic_link_util.ts",
+        "web/src/topic_list.ts",
+        "web/src/topic_list_data.ts",
+        "web/src/topic_popover.ts",
+        "web/src/transmit.ts",
+        "web/src/typeahead.ts",
+        "web/src/typeahead_helper.ts",
+        "web/src/types.ts",
+        "web/src/types/@fontsource-variable/open-sans.d.ts",
+        "web/src/types/eslint-plugin-no-jquery.d.ts",
+        "web/src/types/eslint-plugin-promise.d.ts",
+        "web/src/types/postcss-extend-rule.d.ts",
+        "web/src/typing.ts",
+        "web/src/typing_data.ts",
+        "web/src/typing_events.ts",
+        "web/src/typing_status.ts",
+        "web/src/ui_init.js",
+        "web/src/ui_report.ts",
+        "web/src/ui_util.ts",
+        "web/src/unread.ts",
+        "web/src/unread_ops.ts",
+        "web/src/unread_ui.ts",
+        "web/src/upload.ts",
+        "web/src/upload_widget.ts",
+        "web/src/user_card_popover.ts",
+        "web/src/user_deactivation_ui.ts",
+        "web/src/user_events.ts",
+        "web/src/user_group_components.ts",
+        "web/src/user_group_create.ts",
+        "web/src/user_group_create_members.ts",
+        "web/src/user_group_create_members_data.ts",
+        "web/src/user_group_edit.ts",
+        "web/src/user_group_edit_members.ts",
+        "web/src/user_group_picker_pill.ts",
+        "web/src/user_group_pill.ts",
+        "web/src/user_group_popover.ts",
+        "web/src/user_groups.ts",
+        "web/src/user_pill.ts",
+        "web/src/user_profile.ts",
+        "web/src/user_search.ts",
+        "web/src/user_settings.ts",
+        "web/src/user_sort.ts",
+        "web/src/user_status.ts",
+        "web/src/user_status_types.ts",
+        "web/src/user_status_ui.ts",
+        "web/src/user_topic_popover.ts",
+        "web/src/user_topics.ts",
+        "web/src/user_topics_ui.ts",
+        "web/src/util.ts",
+        "web/src/vdom.ts",
+        "web/src/views_util.ts",
+        "web/src/watchdog.ts",
+        "web/src/widget_context.ts",
+        "web/src/widget_data.ts",
+        "web/src/widget_modal.ts",
+        "web/src/widget_schema.ts",
+        "web/src/widgetize.ts",
+        "web/src/widgets.ts",
+        "web/src/zcommand.ts",
+        "web/src/zform.ts",
+        "web/src/zform_data.ts",
+        "web/src/zulip_test.ts"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "web/src",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "web"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "web/third"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "endblock",
+        "page",
+        "endtran",
+        "img",
+        "portico"
+      ],
+      "across": [
+        "docs/_templates",
+        "templates"
+      ],
+      "files": [
+        "docs/_templates/layout.html",
+        "templates/404.html",
+        "templates/4xx.html",
+        "templates/500.html",
+        "templates/analytics/stats.html",
+        "templates/confirmation/confirm_email_change.html",
+        "templates/confirmation/confirm_preregistrationuser.html",
+        "templates/confirmation/link_does_not_exist.html",
+        "templates/confirmation/link_expired.html",
+        "templates/confirmation/link_malformed.html",
+        "templates/confirmation/redirect_to_post.html",
+        "templates/corporate/activity/activity.html",
+        "templates/corporate/activity/activity_table.html",
+        "templates/corporate/activity/installation_activity_table.html",
+        "templates/corporate/activity/remote_activity_key.html",
+        "templates/corporate/apps.html",
+        "templates/corporate/attribution.html",
+        "templates/corporate/billing/billing.html",
+        "templates/corporate/billing/demo_organization_billing_disabled.html",
+        "templates/corporate/billing/event_status.html",
+        "templates/corporate/billing/legacy_server_login.html",
+        "templates/corporate/billing/remote_billing_confirm_email_form.html",
+        "templates/corporate/billing/remote_billing_email_confirmation_sent.html",
+        "templates/corporate/billing/remote_billing_finalize_login_confirmation.html",
+        "templates/corporate/billing/remote_billing_server_deactivate.html",
+        "templates/corporate/billing/remote_billing_server_deactivated_success.html",
+        "templates/corporate/billing/remote_realm_login_error_for_server_on_active_plan.html",
+        "templates/corporate/billing/remote_server_login_error_for_any_realm_on_active_plan.html",
+        "templates/corporate/billing/remote_server_rate_limit_exceeded.html",
+        "templates/corporate/billing/server_not_uploading_data.html",
+        "templates/corporate/billing/sponsorship.html",
+        "templates/corporate/billing/upgrade.html",
+        "templates/corporate/case-studies/asciidoctor-case-study.html",
+        "templates/corporate/case-studies/atolio-case-study.html",
+        "templates/corporate/case-studies/case-studies.html",
+        "templates/corporate/case-studies/end-point-case-study.html",
+        "templates/corporate/case-studies/gut-contact-case-study.html",
+        "templates/corporate/case-studies/idrift-case-study.html",
+        "templates/corporate/case-studies/lean-case-study.html",
+        "templates/corporate/case-studies/mixxx-case-study.html",
+        "templates/corporate/case-studies/recurse-center-case-study.html",
+        "templates/corporate/case-studies/rush-stack-case-study.html",
+        "templates/corporate/case-studies/rust-case-study.html",
+        "templates/corporate/case-studies/semsee-case-study.html",
+        "templates/corporate/case-studies/tum-case-study.html",
+        "templates/corporate/case-studies/ucsd-case-study.html",
+        "templates/corporate/case-studies/university-of-cordoba-case-study.html",
+        "templates/corporate/case-studies/windborne-case-study.html",
+        "templates/corporate/choosing-a-team-chat-app.html",
+        "templates/corporate/communities.html",
+        "templates/corporate/compare-education.html",
+        "templates/corporate/comparison_table_integrated.html",
+        "templates/corporate/development-community.html",
+        "templates/corporate/features.html",
+        "templates/corporate/for/business.html",
+        "templates/corporate/for/communities.html",
+        "templates/corporate/for/education.html",
+        "templates/corporate/for/events.html",
+        "templates/corporate/for/open-source.html",
+        "templates/corporate/for/research.html",
+        "templates/corporate/for/use-cases.html",
+        "templates/corporate/hello.html",
+        "templates/corporate/history.html",
+        "templates/corporate/jobs.html",
+        "templates/corporate/partners.html",
+        "templates/corporate/plans.html",
+        "templates/corporate/pricing_model.html",
+        "templates/corporate/role/engineers.html",
+        "templates/corporate/security.html",
+        "templates/corporate/self-hosting.html",
+        "templates/corporate/slack-alternative.html",
+        "templates/corporate/support/basic_realm_data.html",
+        "templates/corporate/support/current_plan_details.html",
+        "templates/corporate/support/current_plan_forms_support.html",
+        "templates/corporate/support/deactivation_data.html",
+        "templates/corporate/support/demo_request.html",
+        "templates/corporate/support/next_plan_details.html",
+        "templates/corporate/support/next_plan_forms_support.html",
+        "templates/corporate/support/push_status_details.html",
+        "templates/corporate/support/realm_details.html",
+        "templates/corporate/support/remote_realm_details.html",
+        "templates/corporate/support/remote_server_support.html",
+        "templates/corporate/support/sales_support_request.html",
+        "templates/corporate/support/sponsorship_details.html",
+        "templates/corporate/support/sponsorship_discount_forms.html",
+        "templates/corporate/support/sponsorship_forms_support.html",
+        "templates/corporate/support/sponsorship_request_details.html",
+        "templates/corporate/support/support.html",
+        "templates/corporate/support/support_request.html",
+        "templates/corporate/support/support_request_thanks.html",
+        "templates/corporate/team.html",
+        "templates/corporate/try-zulip.html",
+        "templates/corporate/values.html",
+        "templates/corporate/why-zulip.html",
+        "templates/corporate/zulip-cloud.html",
+        "templates/corporate/zulipchat_migration_tos.html",
+        "templates/two_factor/_wizard_forms.html",
+        "templates/zerver/accounts_accept_terms.html",
+        "templates/zerver/accounts_send_confirm.html",
+        "templates/zerver/altcha_form_field.html",
+        "templates/zerver/app/index.html",
+        "templates/zerver/base.html",
+        "templates/zerver/close_window.html",
+        "templates/zerver/config_error/apple.html",
+        "templates/zerver/config_error/container.html",
+        "templates/zerver/config_error/dev_not_supported.html",
+        "templates/zerver/config_error/discord.html",
+        "templates/zerver/config_error/github.html",
+        "templates/zerver/config_error/gitlab.html",
+        "templates/zerver/config_error/google.html",
+        "templates/zerver/config_error/ldap.html",
+        "templates/zerver/config_error/oidc.html",
+        "templates/zerver/config_error/proxy.html",
+        "templates/zerver/config_error/remote_billing_bouncer_not_configured.html",
+        "templates/zerver/config_error/remote_user_backend_disabled.html",
+        "templates/zerver/config_error/remote_user_header_missing.html",
+        "templates/zerver/config_error/saml.html",
+        "templates/zerver/config_error/smtp.html",
+        "templates/zerver/config_error/social-container.html",
+        "templates/zerver/confirm_continue_registration.html",
+        "templates/zerver/create_realm/create_demo_realm.html",
+        "templates/zerver/create_realm/create_realm.html",
+        "templates/zerver/create_realm/found_zulip_form_field.html",
+        "templates/zerver/create_realm/realm_creation_base_form_fields.html",
+        "templates/zerver/create_realm/realm_creation_import_form_field.html",
+        "templates/zerver/create_realm/realm_creation_name_form_field.html",
+        "templates/zerver/create_realm/realm_creation_subdomain_form_field.html",
+        "templates/zerver/create_user/accounts_home.html",
+        "templates/zerver/create_user/change_email_address_visibility_modal.html",
+        "templates/zerver/create_user/new_user_email_address_visibility.html",
+        "templates/zerver/create_user/register.html",
+        "templates/zerver/create_user/terms_of_service_form_field.html",
+        "templates/zerver/deactivated.html",
+        "templates/zerver/desktop_login.html",
+        "templates/zerver/desktop_redirect.html",
+        "templates/zerver/dev_env_email_access_details.html",
+        "templates/zerver/development/dev_help.html",
+        "templates/zerver/development/dev_login.html",
+        "templates/zerver/development/dev_tools.html",
+        "templates/zerver/development/email_log.html",
+        "templates/zerver/development/help_center_instructions_macro.html",
+        "templates/zerver/development/integrations_dev_panel.html",
+        "templates/zerver/development/showroom/banners.html",
+        "templates/zerver/development/showroom/buttons.html",
+        "templates/zerver/development/showroom/inputs.html",
+        "templates/zerver/digest_base.html",
+        "templates/zerver/documentation_main.html",
+        "templates/zerver/email.html",
+        "templates/zerver/emails/account_registered.html",
+        "templates/zerver/emails/confirm_demo_organization_email.html",
+        "templates/zerver/emails/confirm_new_email.html",
+        "templates/zerver/emails/confirm_registration.html",
+        "templates/zerver/emails/custom_email_base.pre.html",
+        "templates/zerver/emails/deactivate.html",
+        "templates/zerver/emails/demo_request.html",
+        "templates/zerver/emails/digest.html",
+        "templates/zerver/emails/email_base_default.html",
+        "templates/zerver/emails/email_base_marketing.html",
+        "templates/zerver/emails/email_base_messages.html",
+        "templates/zerver/emails/error_processing_invoice.html",
+        "templates/zerver/emails/find_team.html",
+        "templates/zerver/emails/internal_billing_notice.html",
+        "templates/zerver/emails/invitation.html",
+        "templates/zerver/emails/invitation_reminder.html",
+        "templates/zerver/emails/macros.html",
+        "templates/zerver/emails/missed_message.html",
+        "templates/zerver/emails/notify_change_in_email.html",
+        "templates/zerver/emails/notify_new_login.html",
+        "templates/zerver/emails/onboarding_team_to_zulip.html",
+        "templates/zerver/emails/onboarding_zulip_guide.html",
+        "templates/zerver/emails/onboarding_zulip_topics.html",
+        "templates/zerver/emails/password_reset.html",
+        "templates/zerver/emails/realm_auto_downgraded.html",
+        "templates/zerver/emails/realm_deactivated.html",
+        "templates/zerver/emails/realm_reactivation.html",
+        "templates/zerver/emails/remote_billing_legacy_server_confirm_login.html",
+        "templates/zerver/emails/remote_realm_billing_confirm_login.html",
+        "templates/zerver/emails/sales_support_request.html",
+        "templates/zerver/emails/sponsorship_approved_community_plan.html",
+        "templates/zerver/emails/sponsorship_request.html",
+        "templates/zerver/emails/stylelint.config.js",
+        "templates/zerver/emails/support_request.html",
+        "templates/zerver/find_account.html",
+        "templates/zerver/footer.html",
+        "templates/zerver/gradients.html",
+        "templates/zerver/include/back_to_login_component.html",
+        "templates/zerver/integrations/catalog.html",
+        "templates/zerver/integrations/doc.html",
+        "templates/zerver/integrations/macros.html",
+        "templates/zerver/invalid_email.html",
+        "templates/zerver/invalid_realm.html",
+        "templates/zerver/log_into_subdomain_token_invalid.html",
+        "templates/zerver/login.html",
+        "templates/zerver/marketing_nav.html",
+        "templates/zerver/marketing_page.html",
+        "templates/zerver/meta_tags.html",
+        "templates/zerver/no_spare_licenses.html",
+        "templates/zerver/portico-header-dropdown.html",
+        "templates/zerver/portico-header.html",
+        "templates/zerver/portico-help.html",
+        "templates/zerver/portico.html",
+        "templates/zerver/portico_error_pages/auth_subdomain.html",
+        "templates/zerver/portico_error_pages/demo_creation_disabled.html",
+        "templates/zerver/portico_error_pages/insecure_desktop_app.html",
+        "templates/zerver/portico_error_pages/portico_error_page.html",
+        "templates/zerver/portico_error_pages/rate_limit_exceeded.html",
+        "templates/zerver/portico_error_pages/realm_creation_disabled.html",
+        "templates/zerver/portico_error_pages/realm_creation_link_invalid.html",
+        "templates/zerver/portico_error_pages/remote_realm_server_mismatch_error.html",
+        "templates/zerver/portico_error_pages/unsupported_browser.html",
+        "templates/zerver/portico_error_pages/user_deactivated.html",
+        "templates/zerver/portico_signup.html",
+        "templates/zerver/realm_import_post_process.html",
+        "templates/zerver/realm_reactivation.html",
+        "templates/zerver/realm_reactivation_link_error.html",
+        "templates/zerver/realm_redirect.html",
+        "templates/zerver/reset.html",
+        "templates/zerver/reset_confirm.html",
+        "templates/zerver/reset_done.html",
+        "templates/zerver/reset_emailed.html",
+        "templates/zerver/slack_import.html",
+        "templates/zerver/slack_import_file_upload_instruction.html",
+        "templates/zerver/social_auth_select_email.html",
+        "templates/zerver/unsubscribe_link_error.html",
+        "templates/zerver/unsubscribe_success.html"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "templates",
+      "uses": []
+    },
+    {
+      "about": [
+        "webhook",
+        "topic",
+        "message",
+        "tame",
+        "test"
+      ],
+      "across": [],
+      "files": [
+        "zerver/webhooks/airbrake/tests.py",
+        "zerver/webhooks/airbrake/view.py",
+        "zerver/webhooks/airbyte/tests.py",
+        "zerver/webhooks/airbyte/view.py",
+        "zerver/webhooks/alertmanager/tests.py",
+        "zerver/webhooks/alertmanager/view.py",
+        "zerver/webhooks/ansibletower/tests.py",
+        "zerver/webhooks/ansibletower/view.py",
+        "zerver/webhooks/appfollow/tests.py",
+        "zerver/webhooks/appfollow/view.py",
+        "zerver/webhooks/appveyor/tests.py",
+        "zerver/webhooks/appveyor/view.py",
+        "zerver/webhooks/azuredevops/tests.py",
+        "zerver/webhooks/azuredevops/view.py",
+        "zerver/webhooks/basecamp/support_event.py",
+        "zerver/webhooks/basecamp/tests.py",
+        "zerver/webhooks/basecamp/view.py",
+        "zerver/webhooks/beanstalk/tests.py",
+        "zerver/webhooks/beanstalk/view.py",
+        "zerver/webhooks/beeminder/tests.py",
+        "zerver/webhooks/beeminder/view.py",
+        "zerver/webhooks/bitbucket/tests.py",
+        "zerver/webhooks/bitbucket/view.py",
+        "zerver/webhooks/bitbucketdatacenter/tests.py",
+        "zerver/webhooks/bitbucketdatacenter/view.py",
+        "zerver/webhooks/buildbot/tests.py",
+        "zerver/webhooks/buildbot/view.py",
+        "zerver/webhooks/canarytoken/tests.py",
+        "zerver/webhooks/canarytoken/view.py",
+        "zerver/webhooks/circleci/tests.py",
+        "zerver/webhooks/circleci/view.py",
+        "zerver/webhooks/codeship/tests.py",
+        "zerver/webhooks/codeship/view.py",
+        "zerver/webhooks/crashlytics/tests.py",
+        "zerver/webhooks/crashlytics/view.py",
+        "zerver/webhooks/dbt/tests.py",
+        "zerver/webhooks/dbt/view.py",
+        "zerver/webhooks/delighted/tests.py",
+        "zerver/webhooks/delighted/view.py",
+        "zerver/webhooks/dialogflow/tests.py",
+        "zerver/webhooks/dialogflow/view.py",
+        "zerver/webhooks/dropbox/tests.py",
+        "zerver/webhooks/dropbox/view.py",
+        "zerver/webhooks/dropboxsign/tests.py",
+        "zerver/webhooks/dropboxsign/view.py",
+        "zerver/webhooks/errbit/tests.py",
+        "zerver/webhooks/errbit/view.py",
+        "zerver/webhooks/fixtureless_integrations.py",
+        "zerver/webhooks/flock/tests.py",
+        "zerver/webhooks/flock/view.py",
+        "zerver/webhooks/freshdesk/tests.py",
+        "zerver/webhooks/freshdesk/view.py",
+        "zerver/webhooks/freshping/tests.py",
+        "zerver/webhooks/freshping/view.py",
+        "zerver/webhooks/freshstatus/tests.py",
+        "zerver/webhooks/freshstatus/view.py",
+        "zerver/webhooks/front/tests.py",
+        "zerver/webhooks/front/view.py",
+        "zerver/webhooks/gitea/tests.py",
+        "zerver/webhooks/gitea/view.py",
+        "zerver/webhooks/github/tests.py",
+        "zerver/webhooks/github/view.py",
+        "zerver/webhooks/gitlab/tests.py",
+        "zerver/webhooks/gitlab/view.py",
+        "zerver/webhooks/gocd/tests.py",
+        "zerver/webhooks/gocd/view.py",
+        "zerver/webhooks/gogs/tests.py",
+        "zerver/webhooks/gogs/view.py",
+        "zerver/webhooks/gong/tests.py",
+        "zerver/webhooks/gong/view.py",
+        "zerver/webhooks/gosquared/tests.py",
+        "zerver/webhooks/gosquared/view.py",
+        "zerver/webhooks/grafana/tests.py",
+        "zerver/webhooks/grafana/view.py",
+        "zerver/webhooks/greenhouse/tests.py",
+        "zerver/webhooks/greenhouse/view.py",
+        "zerver/webhooks/groove/tests.py",
+        "zerver/webhooks/groove/view.py",
+        "zerver/webhooks/harbor/tests.py",
+        "zerver/webhooks/harbor/view.py",
+        "zerver/webhooks/helloworld/tests.py",
+        "zerver/webhooks/helloworld/view.py",
+        "zerver/webhooks/heroku/tests.py",
+        "zerver/webhooks/heroku/view.py",
+        "zerver/webhooks/homeassistant/tests.py",
+        "zerver/webhooks/homeassistant/view.py",
+        "zerver/webhooks/ifttt/tests.py",
+        "zerver/webhooks/ifttt/view.py",
+        "zerver/webhooks/intercom/tests.py",
+        "zerver/webhooks/intercom/view.py",
+        "zerver/webhooks/jira/tests.py",
+        "zerver/webhooks/jira/view.py",
+        "zerver/webhooks/jotform/tests.py",
+        "zerver/webhooks/jotform/view.py",
+        "zerver/webhooks/json/tests.py",
+        "zerver/webhooks/json/view.py",
+        "zerver/webhooks/librato/tests.py",
+        "zerver/webhooks/librato/view.py",
+        "zerver/webhooks/lidarr/tests.py",
+        "zerver/webhooks/lidarr/view.py",
+        "zerver/webhooks/linear/tests.py",
+        "zerver/webhooks/linear/view.py",
+        "zerver/webhooks/mention/tests.py",
+        "zerver/webhooks/mention/view.py",
+        "zerver/webhooks/netlify/tests.py",
+        "zerver/webhooks/netlify/view.py",
+        "zerver/webhooks/newrelic/tests.py",
+        "zerver/webhooks/newrelic/view.py",
+        "zerver/webhooks/notion/tests.py",
+        "zerver/webhooks/notion/view.py",
+        "zerver/webhooks/opencollective/tests.py",
+        "zerver/webhooks/opencollective/view.py",
+        "zerver/webhooks/openproject/tests.py",
+        "zerver/webhooks/openproject/view.py",
+        "zerver/webhooks/opensearch/tests.py",
+        "zerver/webhooks/opensearch/view.py",
+        "zerver/webhooks/opsgenie/tests.py",
+        "zerver/webhooks/opsgenie/view.py",
+        "zerver/webhooks/pagerduty/tests.py",
+        "zerver/webhooks/pagerduty/view.py",
+        "zerver/webhooks/papertrail/tests.py",
+        "zerver/webhooks/papertrail/view.py",
+        "zerver/webhooks/patreon/tests.py",
+        "zerver/webhooks/patreon/view.py",
+        "zerver/webhooks/pingdom/tests.py",
+        "zerver/webhooks/pingdom/view.py",
+        "zerver/webhooks/radarr/tests.py",
+        "zerver/webhooks/radarr/view.py",
+        "zerver/webhooks/raygun/tests.py",
+        "zerver/webhooks/raygun/view.py",
+        "zerver/webhooks/redmine/tests.py",
+        "zerver/webhooks/redmine/view.py",
+        "zerver/webhooks/reviewboard/tests.py",
+        "zerver/webhooks/reviewboard/view.py",
+        "zerver/webhooks/rhodecode/tests.py",
+        "zerver/webhooks/rhodecode/view.py",
+        "zerver/webhooks/rundeck/tests.py",
+        "zerver/webhooks/rundeck/view.py",
+        "zerver/webhooks/semaphore/tests.py",
+        "zerver/webhooks/semaphore/view.py",
+        "zerver/webhooks/sentry/tests.py",
+        "zerver/webhooks/sentry/view.py",
+        "zerver/webhooks/shortcut/tests.py",
+        "zerver/webhooks/shortcut/view.py",
+        "zerver/webhooks/slack/tests.py",
+        "zerver/webhooks/slack/view.py",
+        "zerver/webhooks/slack_incoming/tests.py",
+        "zerver/webhooks/slack_incoming/view.py",
+        "zerver/webhooks/sonarqube/tests.py",
+        "zerver/webhooks/sonarqube/view.py",
+        "zerver/webhooks/sonarr/tests.py",
+        "zerver/webhooks/sonarr/view.py",
+        "zerver/webhooks/splunk/tests.py",
+        "zerver/webhooks/splunk/view.py",
+        "zerver/webhooks/statuspage/tests.py",
+        "zerver/webhooks/statuspage/view.py",
+        "zerver/webhooks/stripe/tests.py",
+        "zerver/webhooks/stripe/view.py",
+        "zerver/webhooks/taiga/tests.py",
+        "zerver/webhooks/taiga/view.py",
+        "zerver/webhooks/teamcity/tests.py",
+        "zerver/webhooks/teamcity/view.py",
+        "zerver/webhooks/thinkst/tests.py",
+        "zerver/webhooks/thinkst/view.py",
+        "zerver/webhooks/transifex/tests.py",
+        "zerver/webhooks/transifex/view.py",
+        "zerver/webhooks/travis/tests.py",
+        "zerver/webhooks/travis/view.py",
+        "zerver/webhooks/trello/tests.py",
+        "zerver/webhooks/trello/view/__init__.py",
+        "zerver/webhooks/trello/view/board_actions.py",
+        "zerver/webhooks/trello/view/card_actions.py",
+        "zerver/webhooks/updown/tests.py",
+        "zerver/webhooks/updown/view.py",
+        "zerver/webhooks/uptimerobot/tests.py",
+        "zerver/webhooks/uptimerobot/view.py",
+        "zerver/webhooks/wekan/tests.py",
+        "zerver/webhooks/wekan/view.py",
+        "zerver/webhooks/wordpress/tests.py",
+        "zerver/webhooks/wordpress/view.py",
+        "zerver/webhooks/zabbix/tests.py",
+        "zerver/webhooks/zabbix/view.py",
+        "zerver/webhooks/zapier/tests.py",
+        "zerver/webhooks/zapier/view.py",
+        "zerver/webhooks/zendesk/tests.py",
+        "zerver/webhooks/zendesk/view.py"
+      ],
+      "flat": false,
+      "inside": 0.019999999552965164,
+      "path": "zerver/webhooks",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 472
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/models"
+          },
+          "links": 102
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zerver"
+          },
+          "links": 91
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/actions"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/data_import"
+          },
+          "links": 3
+        }
+      ]
+    },
+    {
+      "about": [
+        "realm",
+        "profile",
+        "user",
+        "list",
+        "recipient"
+      ],
+      "across": [],
+      "files": [
+        "zerver/lib/addressee.py",
+        "zerver/lib/alert_words.py",
+        "zerver/lib/async_utils.py",
+        "zerver/lib/attachments.py",
+        "zerver/lib/avatar.py",
+        "zerver/lib/avatar_hash.py",
+        "zerver/lib/bot_config.py",
+        "zerver/lib/bot_lib.py",
+        "zerver/lib/bot_storage.py",
+        "zerver/lib/bulk_create.py",
+        "zerver/lib/cache.py",
+        "zerver/lib/cache_helpers.py",
+        "zerver/lib/cache_invalidation_buffer.py",
+        "zerver/lib/camo.py",
+        "zerver/lib/captcha.py",
+        "zerver/lib/channel_folders.py",
+        "zerver/lib/compatibility.py",
+        "zerver/lib/compose_reply.py",
+        "zerver/lib/context_managers.py",
+        "zerver/lib/create_user.py",
+        "zerver/lib/db.py",
+        "zerver/lib/db_connections.py",
+        "zerver/lib/debug.py",
+        "zerver/lib/default_streams.py",
+        "zerver/lib/demo_organizations.py",
+        "zerver/lib/dev_ldap_directory.py",
+        "zerver/lib/devices.py",
+        "zerver/lib/digest.py",
+        "zerver/lib/display_recipient.py",
+        "zerver/lib/domains.py",
+        "zerver/lib/drafts.py",
+        "zerver/lib/email_mirror.py",
+        "zerver/lib/email_mirror_helpers.py",
+        "zerver/lib/email_mirror_server.py",
+        "zerver/lib/email_notifications.py",
+        "zerver/lib/email_validation.py",
+        "zerver/lib/emoji.py",
+        "zerver/lib/emoji_utils.py",
+        "zerver/lib/event_schema.py",
+        "zerver/lib/event_types.py",
+        "zerver/lib/events.py",
+        "zerver/lib/exceptions.py",
+        "zerver/lib/export.py",
+        "zerver/lib/external_accounts.py",
+        "zerver/lib/fix_unreads.py",
+        "zerver/lib/generate_test_data.py",
+        "zerver/lib/github.py",
+        "zerver/lib/home.py",
+        "zerver/lib/html_diff.py",
+        "zerver/lib/html_to_text.py",
+        "zerver/lib/i18n.py",
+        "zerver/lib/idempotency.py",
+        "zerver/lib/import_realm.py",
+        "zerver/lib/initial_password.py",
+        "zerver/lib/integrations.py",
+        "zerver/lib/internal_event_types.py",
+        "zerver/lib/invites.py",
+        "zerver/lib/logging_util.py",
+        "zerver/lib/management.py",
+        "zerver/lib/markdown/__init__.py",
+        "zerver/lib/markdown/api_arguments_table_generator.py",
+        "zerver/lib/markdown/api_return_values_table_generator.py",
+        "zerver/lib/markdown/fenced_code.py",
+        "zerver/lib/markdown/from_html.py",
+        "zerver/lib/markdown/help_settings_links.py",
+        "zerver/lib/markdown/include.py",
+        "zerver/lib/markdown/nested_code_blocks.py",
+        "zerver/lib/markdown/priorities.py",
+        "zerver/lib/markdown/static.py",
+        "zerver/lib/markdown/tabbed_sections.py",
+        "zerver/lib/mdiff.py",
+        "zerver/lib/mention.py",
+        "zerver/lib/message.py",
+        "zerver/lib/message_cache.py",
+        "zerver/lib/message_report.py",
+        "zerver/lib/migrate.py",
+        "zerver/lib/migration_status.py",
+        "zerver/lib/mime_types.py",
+        "zerver/lib/mobile_auth_otp.py",
+        "zerver/lib/muted_users.py",
+        "zerver/lib/name_restrictions.py",
+        "zerver/lib/narrow.py",
+        "zerver/lib/narrow_helpers.py",
+        "zerver/lib/narrow_predicate.py",
+        "zerver/lib/navigation_views.py",
+        "zerver/lib/notes.py",
+        "zerver/lib/notification_data.py",
+        "zerver/lib/onboarding.py",
+        "zerver/lib/onboarding_steps.py",
+        "zerver/lib/outgoing_http.py",
+        "zerver/lib/outgoing_webhook.py",
+        "zerver/lib/parallel.py",
+        "zerver/lib/partial.py",
+        "zerver/lib/per_request_cache.py",
+        "zerver/lib/presence.py",
+        "zerver/lib/profile.py",
+        "zerver/lib/push_notifications.py",
+        "zerver/lib/push_registration.py",
+        "zerver/lib/pysa.py",
+        "zerver/lib/query_helpers.py",
+        "zerver/lib/queue.py",
+        "zerver/lib/rate_limiter.lua",
+        "zerver/lib/rate_limiter.py",
+        "zerver/lib/realm_description.py",
+        "zerver/lib/realm_icon.py",
+        "zerver/lib/realm_logo.py",
+        "zerver/lib/recipient_parsing.py",
+        "zerver/lib/recipient_users.py",
+        "zerver/lib/redis_utils.py",
+        "zerver/lib/reminders.py",
+        "zerver/lib/remote_server.py",
+        "zerver/lib/request.py",
+        "zerver/lib/response.py",
+        "zerver/lib/rest.py",
+        "zerver/lib/retention.py",
+        "zerver/lib/safe_session_cached_db.py",
+        "zerver/lib/scheduled_messages.py",
+        "zerver/lib/scim.py",
+        "zerver/lib/scim_filter.py",
+        "zerver/lib/send_email.py",
+        "zerver/lib/server_initialization.py",
+        "zerver/lib/sessions.py",
+        "zerver/lib/singleton_bmemcached.py",
+        "zerver/lib/soft_deactivation.py",
+        "zerver/lib/sounds.py",
+        "zerver/lib/storage.py",
+        "zerver/lib/stream_color.py",
+        "zerver/lib/stream_subscription.py",
+        "zerver/lib/stream_topic.py",
+        "zerver/lib/stream_traffic.py",
+        "zerver/lib/streams.py",
+        "zerver/lib/string_validation.py",
+        "zerver/lib/subdomains.py",
+        "zerver/lib/subscription_info.py",
+        "zerver/lib/templates.py",
+        "zerver/lib/tex.py",
+        "zerver/lib/thumbnail.py",
+        "zerver/lib/timeout.py",
+        "zerver/lib/timestamp.py",
+        "zerver/lib/timezone.py",
+        "zerver/lib/topic.py",
+        "zerver/lib/topic_link_util.py",
+        "zerver/lib/transfer.py",
+        "zerver/lib/typed_endpoint.py",
+        "zerver/lib/typed_endpoint_validators.py",
+        "zerver/lib/types.py",
+        "zerver/lib/upload/__init__.py",
+        "zerver/lib/upload/base.py",
+        "zerver/lib/upload/local.py",
+        "zerver/lib/upload/s3.py",
+        "zerver/lib/url_decoding.py",
+        "zerver/lib/url_encoding.py",
+        "zerver/lib/url_preview/oembed.py",
+        "zerver/lib/url_preview/parsers/__init__.py",
+        "zerver/lib/url_preview/parsers/base.py",
+        "zerver/lib/url_preview/parsers/generic.py",
+        "zerver/lib/url_preview/parsers/open_graph.py",
+        "zerver/lib/url_preview/preview.py",
+        "zerver/lib/url_preview/types.py",
+        "zerver/lib/url_redirects.py",
+        "zerver/lib/user_agent.py",
+        "zerver/lib/user_counts.py",
+        "zerver/lib/user_groups.py",
+        "zerver/lib/user_message.py",
+        "zerver/lib/user_status.py",
+        "zerver/lib/user_topics.py",
+        "zerver/lib/users.py",
+        "zerver/lib/utils.py",
+        "zerver/lib/validator.py",
+        "zerver/lib/webhooks/common.py",
+        "zerver/lib/webhooks/git.py",
+        "zerver/lib/widget.py",
+        "zerver/lib/workplace_users.py",
+        "zerver/lib/zcommand.py",
+        "zerver/lib/zstd_level9.py",
+        "zerver/lib/zulip_update_announcements.py"
+      ],
+      "flat": false,
+      "inside": 0.2199999988079071,
+      "path": "zerver/lib",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/models"
+          },
+          "links": 266
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/actions"
+          },
+          "links": 32
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "analytics"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/tornado"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": ""
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zproject"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "corporate"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zerver"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zilencer"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "scripts"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/openapi"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "confirmation"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/webhooks"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/views"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/worker"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "dependency",
+        "migration",
+        "editor",
+        "python",
+        "reverse"
+      ],
+      "across": [
+        "confirmation/migrations",
+        "zerver/migrations"
+      ],
+      "files": [
+        "confirmation/migrations/0001_initial.py",
+        "confirmation/migrations/0002_realmcreationkey.py",
+        "confirmation/migrations/0008_confirmation_expiry_date.py",
+        "confirmation/migrations/0012_alter_confirmation_id.py",
+        "confirmation/migrations/0013_alter_realmcreationkey_id.py",
+        "confirmation/migrations/0014_confirmation_confirmatio_content_80155a_idx.py",
+        "confirmation/migrations/0015_alter_confirmation_object_id.py",
+        "zerver/migrations/0029_realm_subdomain.py",
+        "zerver/migrations/0030_realm_org_type.py",
+        "zerver/migrations/0031_remove_system_avatar_source.py",
+        "zerver/migrations/0032_verify_all_medium_avatar_images.py",
+        "zerver/migrations/0033_migrate_domain_to_realmalias.py",
+        "zerver/migrations/0034_userprofile_enable_online_push_notifications.py",
+        "zerver/migrations/0035_realm_message_retention_period_days.py",
+        "zerver/migrations/0036_rename_subdomain_to_string_id.py",
+        "zerver/migrations/0037_disallow_null_string_id.py",
+        "zerver/migrations/0038_realm_change_to_community_defaults.py",
+        "zerver/migrations/0039_realmalias_drop_uniqueness.py",
+        "zerver/migrations/0040_realm_authentication_methods.py",
+        "zerver/migrations/0041_create_attachments_for_old_messages.py",
+        "zerver/migrations/0042_attachment_file_name_length.py",
+        "zerver/migrations/0043_realm_filter_validators.py",
+        "zerver/migrations/0044_reaction.py",
+        "zerver/migrations/0045_realm_waiting_period_threshold.py",
+        "zerver/migrations/0049_userprofile_pm_content_in_desktop_notifications.py",
+        "zerver/migrations/0082_index_starred_user_messages.py",
+        "zerver/migrations/0083_index_mentioned_user_messages.py",
+        "zerver/migrations/0093_subscription_event_log_backfill.py",
+        "zerver/migrations/0095_index_unread_user_messages.py",
+        "zerver/migrations/0098_index_has_alert_word_user_messages.py",
+        "zerver/migrations/0099_index_wildcard_mentioned_user_messages.py",
+        "zerver/migrations/0109_mark_tutorial_status_finished.py",
+        "zerver/migrations/0112_index_muted_topics.py",
+        "zerver/migrations/0127_disallow_chars_in_stream_and_user_name.py",
+        "zerver/migrations/0130_text_choice_in_emojiset.py",
+        "zerver/migrations/0139_fill_last_message_id_in_subscription_logs.py",
+        "zerver/migrations/0145_reactions_realm_emoji_name_to_id.py",
+        "zerver/migrations/0149_realm_emoji_drop_unique_constraint.py",
+        "zerver/migrations/0175_change_realm_audit_log_event_type_tense.py",
+        "zerver/migrations/0181_userprofile_change_emojiset.py",
+        "zerver/migrations/0182_set_initial_value_is_private_flag.py",
+        "zerver/migrations/0206_stream_rendered_description.py",
+        "zerver/migrations/0232_make_archive_transaction_field_not_nullable.py",
+        "zerver/migrations/0237_rename_zulip_realm_to_zulipinternal.py",
+        "zerver/migrations/0244_message_copy_pub_date_to_date_sent.py",
+        "zerver/migrations/0256_userprofile_stream_set_recipient_column_values.py",
+        "zerver/migrations/0260_missed_message_addresses_from_redis_to_db.py",
+        "zerver/migrations/0267_backfill_userpresence_realm_id.py",
+        "zerver/migrations/0271_huddle_set_recipient_column_values.py",
+        "zerver/migrations/0273_migrate_old_bot_messages.py",
+        "zerver/migrations/0276_alertword.py",
+        "zerver/migrations/0277_migrate_alert_word.py",
+        "zerver/migrations/0287_clear_duplicate_reactions.py",
+        "zerver/migrations/0295_case_insensitive_email_indexes.py",
+        "zerver/migrations/0301_fix_unread_messages_in_deactivated_streams.py",
+        "zerver/migrations/0302_case_insensitive_stream_name_index.py",
+        "zerver/migrations/0306_custom_profile_field_date_format.py",
+        "zerver/migrations/0358_split_create_stream_policy.py",
+        "zerver/migrations/0359_re2_linkifiers.py",
+        "zerver/migrations/0371_invalid_characters_in_topics.py",
+        "zerver/migrations/0373_fix_deleteduser_dummies.py",
+        "zerver/migrations/0374_backfill_user_delete_realmauditlog.py",
+        "zerver/migrations/0375_invalid_characters_in_stream_names.py",
+        "zerver/migrations/0376_set_realmemoji_author_and_reupload_realmemoji.py",
+        "zerver/migrations/0377_message_edit_history_format.py",
+        "zerver/migrations/0380_userprofile_uuid_backfill.py",
+        "zerver/migrations/0383_revoke_invitations_from_deactivated_users.py",
+        "zerver/migrations/0387_reupload_realmemoji_again.py",
+        "zerver/migrations/0390_fix_stream_history_public_to_subscribers.py",
+        "zerver/migrations/0401_migrate_old_realm_reactivation_links.py",
+        "zerver/migrations/0416_set_default_emoji_style.py",
+        "zerver/migrations/0419_backfill_message_realm.py",
+        "zerver/migrations/0423_fix_email_gateway_attachment_owner.py",
+        "zerver/migrations/0442_remove_realmfilter_url_format_string.py",
+        "zerver/migrations/0443_userpresence_new_table_schema.py",
+        "zerver/migrations/0444_userpresence_fill_data.py",
+        "zerver/migrations/0445_drop_userpresenceold.py",
+        "zerver/migrations/0463_backfill_realmplayground_url_template.py",
+        "zerver/migrations/0472_add_message_realm_id_indexes.py",
+        "zerver/migrations/0473_remove_message_non_realm_id_indexes.py",
+        "zerver/migrations/0480_realm_backfill_uuid_and_secret.py",
+        "zerver/migrations/0486_clear_old_data_for_unused_usermessage_flags.py",
+        "zerver/migrations/0497_resort_edit_history.py",
+        "zerver/migrations/0501_delete_dangling_usermessages.py",
+        "zerver/migrations/0509_fix_emoji_metadata.py",
+        "zerver/migrations/0517_resort_edit_history.py",
+        "zerver/migrations/0518_merge.py",
+        "zerver/migrations/0526_user_presence_backfill_last_update_id_to_0.py",
+        "zerver/migrations/0528_realmauditlog_zerver_realmauditlog_user_activations_idx.py",
+        "zerver/migrations/0529_fts_bigint_id.py",
+        "zerver/migrations/0530_alter_useractivity_id_alter_useractivityinterval_id.py",
+        "zerver/migrations/0531_convert_most_ids_to_bigints.py",
+        "zerver/migrations/0544_copy_avatar_images.py",
+        "zerver/migrations/0545_attachment_content_type.py",
+        "zerver/migrations/0553_copy_emoji_images.py",
+        "zerver/migrations/0554_imageattachment.py",
+        "zerver/migrations/0563_zulipinternal_can_delete.py",
+        "zerver/migrations/0564_purge_nagios_messages.py",
+        "zerver/migrations/0576_backfill_imageattachment.py",
+        "zerver/migrations/0577_merge_20240829_0153.py",
+        "zerver/migrations/0617_remove_prefix_from_archived_streams.py",
+        "zerver/migrations/0622_backfill_imageattachment_again.py",
+        "zerver/migrations/0657_set_default_value_for_can_create_bots_group_and_more.py",
+        "zerver/migrations/0660_add_imageattachment_content_type.py",
+        "zerver/migrations/0669_set_default_value_for_can_mention_many_users_group.py",
+        "zerver/migrations/0672_fix_attachment_realm.py",
+        "zerver/migrations/0677_set_default_message_edit_history_visibility_policy.py",
+        "zerver/migrations/0680_rename_general_chat_to_empty_string_topic.py",
+        "zerver/migrations/0682_set_default_value_for_can_manage_billing_group.py",
+        "zerver/migrations/0690_message_is_channel_message.py",
+        "zerver/migrations/0691_backfill_message_is_channel_message.py",
+        "zerver/migrations/0692_alter_message_is_channel_message.py",
+        "zerver/migrations/0693_add_conditional_indexes_for_topic.py",
+        "zerver/migrations/0694_remove_message_unconditional_topic_indexes.py",
+        "zerver/migrations/0695_is_channel_message_stats.py",
+        "zerver/migrations/0696_rename_no_topic_to_empty_string_topic.py",
+        "zerver/migrations/0700_fix_user_role_system_groups.py",
+        "zerver/migrations/0701_merge.py",
+        "zerver/migrations/0702_rename_populate_db_client_to_zulip_data_import.py",
+        "zerver/migrations/0705_stream_subscriber_count_data_migration.py",
+        "zerver/migrations/0711_set_default_value_for_realm_topics_policy.py",
+        "zerver/migrations/0715_set_default_value_for_can_set_topics_policy_group.py",
+        "zerver/migrations/0720_set_default_value_for_can_move_messages_within_channel_group.py",
+        "zerver/migrations/0723_set_default_value_for_can_move_messages_out_of_channel_group.py",
+        "zerver/migrations/0732_set_default_value_for_can_delete_any_message_group.py",
+        "zerver/migrations/0735_set_default_value_for_can_delete_own_message_group.py",
+        "zerver/migrations/0738_set_default_value_for_can_set_delete_message_policy_group.py",
+        "zerver/migrations/0740_pushdevicetoken_apns_case_insensitive.py",
+        "zerver/migrations/0742_usermessage_zerver_usermessage_is_private_unread_message_id.py",
+        "zerver/migrations/0763_migrate_realms_using_y_rating_to_use_a_g_rating_for_giphy.py",
+        "zerver/migrations/0769_rename_profile_field_twitter_to_x.py",
+        "zerver/migrations/0770_recreate_missing_realmemoji.py",
+        "zerver/migrations/0772_clean_up_imageattachments.py",
+        "zerver/migrations/0774_rename_recent_topics_to_recent.py",
+        "zerver/migrations/0781_realm_image_thumbnail_size.py",
+        "zerver/migrations/0783_realmfilter_example_input.py",
+        "zerver/migrations/0784_realmfilter_reverse_template.py",
+        "zerver/migrations/0788_realmfilter_alternative_url_templates.py",
+        "zerver/migrations/0791_alter_archivedusermessage_user_profile_and_more.py",
+        "zerver/migrations/0792_fix_animated_emoji_still_images.py",
+        "zerver/migrations/0793_alter_directmessagegroup_huddle_hash_and_more.py",
+        "zerver/migrations/0794_alter_directmessagegroup_recipient_and_more.py",
+        "zerver/migrations/0795_rename_old_twitter_profile_fields.py",
+        "zerver/migrations/0796_fix_corrupted_named_user_group_creator.py",
+        "zerver/migrations/0798_remove_userprofile_recipient_and_personal_recipients.py",
+        "zerver/migrations/0799_remove_realm_emoji_from_audit_log_extra_data.py",
+        "zerver/migrations/0800_cleanup_case_mismatched_legacy_apns_tokens.py",
+        "zerver/migrations/0801_realmexport_backfill_export_from_prior_server_status.py",
+        "zerver/migrations/0802_realmexport_restore_command_line_export_status.py",
+        "zerver/migrations/0803_delete_orphan_recipients_and_huddles.py",
+        "zerver/migrations/0804_backfill_user_created_audit_logs.py",
+        "zerver/migrations/0805_fix_deleteduser_email.py",
+        "zerver/migrations/0806_stream_default_push_notifications.py",
+        "zerver/migrations/0808_message_topic_indexes_nulls_first.py",
+        "zerver/migrations/0809_remove_message_nulls_last_topic_indexes.py",
+        "zerver/migrations/0810_delete_unused_anonymous_groups.py",
+        "zerver/migrations/0812_delete_inaccessible_user_topics.py",
+        "zerver/migrations/0814_backfill_userprofile_is_deleted.py",
+        "zerver/migrations/0815_merge.py",
+        "zerver/migrations/0816_usersetting_web_left_sidebar_topics_order.py",
+        "zerver/migrations/0817_subscription_web_left_sidebar_topics_order.py",
+        "zerver/migrations/0818_usersetting_web_right_click_opens_message_actions_menu.py",
+        "zerver/migrations/0819_clear_is_imported_stub_for_logged_in_users.py",
+        "zerver/migrations/0820_reset_attachment_public_caches.py",
+        "zerver/migrations/0821_merge.py",
+        "zerver/migrations/0822_merge.py",
+        "zerver/migrations/0824_stream_default_code_block_language.py",
+        "zerver/migrations/0826_set_default_value_for_can_create_calls_group.py"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "zerver/migrations",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 18
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/models"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "realm",
+        "deactivated",
+        "parallelism",
+        "default",
+        "list"
+      ],
+      "across": [],
+      "files": [
+        "zerver/management/commands/add_users_to_streams.py",
+        "zerver/management/commands/archive_messages.py",
+        "zerver/management/commands/audit_fts_indexes.py",
+        "zerver/management/commands/backup.py",
+        "zerver/management/commands/bulk_change_user_name.py",
+        "zerver/management/commands/change_auth_backends.py",
+        "zerver/management/commands/change_password.py",
+        "zerver/management/commands/change_realm_subdomain.py",
+        "zerver/management/commands/change_user_email.py",
+        "zerver/management/commands/change_user_role.py",
+        "zerver/management/commands/check_redis.py",
+        "zerver/management/commands/compilemessages.py",
+        "zerver/management/commands/convert_mattermost_data.py",
+        "zerver/management/commands/convert_microsoft_teams_data.py",
+        "zerver/management/commands/convert_rocketchat_data.py",
+        "zerver/management/commands/convert_slack_data.py",
+        "zerver/management/commands/create_default_stream_groups.py",
+        "zerver/management/commands/create_realm.py",
+        "zerver/management/commands/create_realm_internal_bots.py",
+        "zerver/management/commands/create_stream.py",
+        "zerver/management/commands/create_user.py",
+        "zerver/management/commands/deactivate_realm.py",
+        "zerver/management/commands/deactivate_user.py",
+        "zerver/management/commands/delete_external_auth_ids.py",
+        "zerver/management/commands/delete_old_idempotent_requests.py",
+        "zerver/management/commands/delete_old_unclaimed_attachments.py",
+        "zerver/management/commands/delete_realm.py",
+        "zerver/management/commands/delete_user.py",
+        "zerver/management/commands/deliver_scheduled_emails.py",
+        "zerver/management/commands/deliver_scheduled_messages.py",
+        "zerver/management/commands/edit_linkifiers.py",
+        "zerver/management/commands/email_mirror.py",
+        "zerver/management/commands/email_server.py",
+        "zerver/management/commands/enqueue_digest_emails.py",
+        "zerver/management/commands/enqueue_file.py",
+        "zerver/management/commands/export.py",
+        "zerver/management/commands/export_search.py",
+        "zerver/management/commands/export_single_user.py",
+        "zerver/management/commands/fetch_tor_exit_nodes.py",
+        "zerver/management/commands/fill_memcached_caches.py",
+        "zerver/management/commands/generate_realm_creation_link.py",
+        "zerver/management/commands/get_migration_status.py",
+        "zerver/management/commands/import.py",
+        "zerver/management/commands/list_realms.py",
+        "zerver/management/commands/logout_all_users.py",
+        "zerver/management/commands/makemessages.py",
+        "zerver/management/commands/merge_streams.py",
+        "zerver/management/commands/process_queue.py",
+        "zerver/management/commands/promote_new_full_members.py",
+        "zerver/management/commands/purge_queue.py",
+        "zerver/management/commands/query_ldap.py",
+        "zerver/management/commands/rate_limit.py",
+        "zerver/management/commands/reactivate_realm.py",
+        "zerver/management/commands/realm_domain.py",
+        "zerver/management/commands/register_server.py",
+        "zerver/management/commands/remove_users_from_stream.py",
+        "zerver/management/commands/reset_authentication_attempt_count.py",
+        "zerver/management/commands/restore_messages.py",
+        "zerver/management/commands/runtornado.py",
+        "zerver/management/commands/runtusd.py",
+        "zerver/management/commands/scrub_realm.py",
+        "zerver/management/commands/send_custom_email.py",
+        "zerver/management/commands/send_password_reset_email.py",
+        "zerver/management/commands/send_realm_reactivation_email.py",
+        "zerver/management/commands/send_test_email.py",
+        "zerver/management/commands/send_to_email_mirror.py",
+        "zerver/management/commands/send_webhook_fixture_message.py",
+        "zerver/management/commands/send_welcome_bot_message.py",
+        "zerver/management/commands/send_zulip_update_announcements.py",
+        "zerver/management/commands/set_owner_full_content_access.py",
+        "zerver/management/commands/show_admins.py",
+        "zerver/management/commands/soft_deactivate_users.py",
+        "zerver/management/commands/sync_ldap_user_data.py",
+        "zerver/management/commands/thumbnail.py",
+        "zerver/management/commands/transfer_uploads_to_s3.py",
+        "zerver/management/commands/unarchive_channel.py",
+        "zerver/management/commands/update_channel_recently_active_status.py",
+        "zerver/management/commands/update_subscriber_counts.py"
+      ],
+      "flat": false,
+      "inside": 0.029999999329447746,
+      "path": "zerver/management",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 128
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/models"
+          },
+          "links": 34
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/actions"
+          },
+          "links": 28
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/tornado"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "corporate"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zproject"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "scripts"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/worker"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zerver"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/data_import"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "confirmation"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zilencer"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": ""
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "request",
+        "profile",
+        "user",
+        "realm",
+        "durable"
+      ],
+      "across": [],
+      "files": [
+        "zerver/views/alert_words.py",
+        "zerver/views/antispam.py",
+        "zerver/views/attachments.py",
+        "zerver/views/auth.py",
+        "zerver/views/channel_folders.py",
+        "zerver/views/compatibility.py",
+        "zerver/views/custom_profile_fields.py",
+        "zerver/views/development/cache.py",
+        "zerver/views/development/camo.py",
+        "zerver/views/development/dev_login.py",
+        "zerver/views/development/email_log.py",
+        "zerver/views/development/help.py",
+        "zerver/views/development/integrations.py",
+        "zerver/views/development/registration.py",
+        "zerver/views/development/showroom.py",
+        "zerver/views/devices.py",
+        "zerver/views/digest.py",
+        "zerver/views/documentation.py",
+        "zerver/views/drafts.py",
+        "zerver/views/errors.py",
+        "zerver/views/events_register.py",
+        "zerver/views/health.py",
+        "zerver/views/home.py",
+        "zerver/views/invite.py",
+        "zerver/views/llms_txt.py",
+        "zerver/views/message_edit.py",
+        "zerver/views/message_fetch.py",
+        "zerver/views/message_flags.py",
+        "zerver/views/message_report.py",
+        "zerver/views/message_send.py",
+        "zerver/views/message_summary.py",
+        "zerver/views/muted_users.py",
+        "zerver/views/navigation_views.py",
+        "zerver/views/onboarding_steps.py",
+        "zerver/views/presence.py",
+        "zerver/views/push_notifications.py",
+        "zerver/views/reactions.py",
+        "zerver/views/read_receipts.py",
+        "zerver/views/realm.py",
+        "zerver/views/realm_domains.py",
+        "zerver/views/realm_emoji.py",
+        "zerver/views/realm_export.py",
+        "zerver/views/realm_icon.py",
+        "zerver/views/realm_linkifiers.py",
+        "zerver/views/realm_logo.py",
+        "zerver/views/realm_playgrounds.py",
+        "zerver/views/registration.py",
+        "zerver/views/reminders.py",
+        "zerver/views/report.py",
+        "zerver/views/saved_snippets.py",
+        "zerver/views/scheduled_messages.py",
+        "zerver/views/sentry.py",
+        "zerver/views/storage.py",
+        "zerver/views/streams.py",
+        "zerver/views/submessage.py",
+        "zerver/views/thumbnail.py",
+        "zerver/views/tusd.py",
+        "zerver/views/typing.py",
+        "zerver/views/unsubscribe.py",
+        "zerver/views/upload.py",
+        "zerver/views/user_groups.py",
+        "zerver/views/user_settings.py",
+        "zerver/views/user_topics.py",
+        "zerver/views/users.py",
+        "zerver/views/video_calls.py",
+        "zerver/views/welcome_bot_custom_message.py"
+      ],
+      "flat": false,
+      "inside": 0.09000000357627869,
+      "path": "zerver/views",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 373
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/models"
+          },
+          "links": 117
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/actions"
+          },
+          "links": 65
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zerver"
+          },
+          "links": 50
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zproject"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "confirmation"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "corporate"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "analytics"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/worker"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/data_import"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/tornado"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/openapi"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": ""
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "realm",
+        "atomic",
+        "durable",
+        "user",
+        "profile"
+      ],
+      "across": [],
+      "files": [
+        "zerver/actions/alert_words.py",
+        "zerver/actions/bots.py",
+        "zerver/actions/channel_folders.py",
+        "zerver/actions/create_realm.py",
+        "zerver/actions/create_user.py",
+        "zerver/actions/custom_profile_fields.py",
+        "zerver/actions/data_import.py",
+        "zerver/actions/default_streams.py",
+        "zerver/actions/devices.py",
+        "zerver/actions/invites.py",
+        "zerver/actions/message_delete.py",
+        "zerver/actions/message_edit.py",
+        "zerver/actions/message_flags.py",
+        "zerver/actions/message_send.py",
+        "zerver/actions/message_summary.py",
+        "zerver/actions/muted_users.py",
+        "zerver/actions/navigation_views.py",
+        "zerver/actions/onboarding_steps.py",
+        "zerver/actions/presence.py",
+        "zerver/actions/push_notifications.py",
+        "zerver/actions/reactions.py",
+        "zerver/actions/realm_domains.py",
+        "zerver/actions/realm_emoji.py",
+        "zerver/actions/realm_export.py",
+        "zerver/actions/realm_icon.py",
+        "zerver/actions/realm_linkifiers.py",
+        "zerver/actions/realm_logo.py",
+        "zerver/actions/realm_playgrounds.py",
+        "zerver/actions/realm_settings.py",
+        "zerver/actions/reminders.py",
+        "zerver/actions/saved_snippets.py",
+        "zerver/actions/scheduled_messages.py",
+        "zerver/actions/streams.py",
+        "zerver/actions/submessage.py",
+        "zerver/actions/typing.py",
+        "zerver/actions/uploads.py",
+        "zerver/actions/user_activity.py",
+        "zerver/actions/user_groups.py",
+        "zerver/actions/user_settings.py",
+        "zerver/actions/user_status.py",
+        "zerver/actions/user_topics.py",
+        "zerver/actions/users.py",
+        "zerver/actions/video_calls.py"
+      ],
+      "flat": false,
+      "inside": 0.12999999523162842,
+      "path": "zerver/actions",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 279
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/models"
+          },
+          "links": 145
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/tornado"
+          },
+          "links": 37
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "corporate"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "analytics"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "confirmation"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zerver"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zproject"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/data_import"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "billing",
+        "plan",
+        "customer",
+        "realm",
+        "server"
+      ],
+      "across": [],
+      "files": [
+        "corporate/lib/activity.py",
+        "corporate/lib/billing_management.py",
+        "corporate/lib/billing_types.py",
+        "corporate/lib/communities_directory.py",
+        "corporate/lib/decorator.py",
+        "corporate/lib/registration.py",
+        "corporate/lib/remote_billing_util.py",
+        "corporate/lib/stripe.py",
+        "corporate/lib/stripe_event_handler.py",
+        "corporate/lib/support.py",
+        "corporate/management/commands/initialize_fixed_price_plan.py",
+        "corporate/management/commands/link_customer_to_stripe_id.py",
+        "corporate/migrations/0024_zulipsponsorshiprequest_fill_customer_data.py",
+        "corporate/migrations/0044_convert_ids_to_bigints.py",
+        "corporate/migrations/0048_licenseledger_external_licenses.py",
+        "corporate/models/__init__.py",
+        "corporate/models/customers.py",
+        "corporate/models/licenses.py",
+        "corporate/models/plans.py",
+        "corporate/models/sponsorships.py",
+        "corporate/models/stripe_state.py",
+        "corporate/urls.py",
+        "corporate/views/audit_logs.py",
+        "corporate/views/billing_page.py",
+        "corporate/views/event_status.py",
+        "corporate/views/installation_activity.py",
+        "corporate/views/plan_activity.py",
+        "corporate/views/portico.py",
+        "corporate/views/realm_activity.py",
+        "corporate/views/remote_activity.py",
+        "corporate/views/remote_billing_page.py",
+        "corporate/views/session.py",
+        "corporate/views/sitemap.py",
+        "corporate/views/sponsorship.py",
+        "corporate/views/support.py",
+        "corporate/views/upgrade.py",
+        "corporate/views/user_activity.py",
+        "corporate/views/webhook.py"
+      ],
+      "flat": false,
+      "inside": 0.3799999952316284,
+      "path": "corporate",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 54
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/models"
+          },
+          "links": 28
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zilencer"
+          },
+          "links": 19
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zerver"
+          },
+          "links": 14
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/actions"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "confirmation"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/views"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "analytics"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zproject"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "migration",
+        "dependency",
+        "push",
+        "log",
+        "realm"
+      ],
+      "across": [],
+      "files": [
+        "zilencer/auth.py",
+        "zilencer/lib/communities_directory.py",
+        "zilencer/lib/push_notifications.py",
+        "zilencer/lib/remote_counts.py",
+        "zilencer/management/commands/add_mock_conversation.py",
+        "zilencer/management/commands/calculate_first_visible_message_id.py",
+        "zilencer/management/commands/compare_messages.py",
+        "zilencer/management/commands/downgrade_small_realms_behind_on_payments.py",
+        "zilencer/management/commands/invoice_plans.py",
+        "zilencer/management/commands/manage_push_registration_encryption_keys.py",
+        "zilencer/management/commands/mark_all_messages_unread.py",
+        "zilencer/management/commands/populate_billing_realms.py",
+        "zilencer/management/commands/populate_db.py",
+        "zilencer/management/commands/print_initial_password.py",
+        "zilencer/management/commands/probe_remote_realms_for_communities_directory.py",
+        "zilencer/management/commands/profile_request.py",
+        "zilencer/management/commands/queue_rate.py",
+        "zilencer/management/commands/render_messages.py",
+        "zilencer/management/commands/rundjangoserver.py",
+        "zilencer/management/commands/switch_realm_from_standard_to_plus_plan.py",
+        "zilencer/management/commands/sync_api_key.py",
+        "zilencer/migrations/0001_initial.py",
+        "zilencer/migrations/0002_remote_zulip_server.py",
+        "zilencer/migrations/0022_remotezulipserver_create_audit_log_backfill.py",
+        "zilencer/migrations/0032_remotepushdevicetoken_backfill_ios_app_id.py",
+        "zilencer/migrations/0037_alter_remoteinstallationcount_unique_together_and_more.py",
+        "zilencer/migrations/0038_unique_server_remote_id.py",
+        "zilencer/migrations/0061_clean_count_tables.py",
+        "zilencer/migrations/0062_alter_remoteinstallationcount_id_and_more.py",
+        "zilencer/migrations/0063_convert_ids_to_bigints.py",
+        "zilencer/migrations/0067_remotepushdevicetoken_apns_case_insensitive.py",
+        "zilencer/models.py",
+        "zilencer/urls.py",
+        "zilencer/views.py"
+      ],
+      "flat": false,
+      "inside": 0.07999999821186066,
+      "path": "zilencer",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 61
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/models"
+          },
+          "links": 29
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/actions"
+          },
+          "links": 20
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "corporate"
+          },
+          "links": 13
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zerver"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "analytics"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "scripts"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/views"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/worker"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zproject"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "foreign",
+        "default",
+        "user",
+        "profile",
+        "realm"
+      ],
+      "across": [],
+      "files": [
+        "zerver/models/__init__.py",
+        "zerver/models/alert_words.py",
+        "zerver/models/bots.py",
+        "zerver/models/channel_folders.py",
+        "zerver/models/clients.py",
+        "zerver/models/constants.py",
+        "zerver/models/custom_profile_fields.py",
+        "zerver/models/devices.py",
+        "zerver/models/drafts.py",
+        "zerver/models/groups.py",
+        "zerver/models/idempotent_requests.py",
+        "zerver/models/linkifiers.py",
+        "zerver/models/lookups.py",
+        "zerver/models/messages.py",
+        "zerver/models/muted_users.py",
+        "zerver/models/navigation_views.py",
+        "zerver/models/onboarding_steps.py",
+        "zerver/models/prereg_users.py",
+        "zerver/models/presence.py",
+        "zerver/models/push_notifications.py",
+        "zerver/models/realm_audit_logs.py",
+        "zerver/models/realm_emoji.py",
+        "zerver/models/realm_playgrounds.py",
+        "zerver/models/realms.py",
+        "zerver/models/recipients.py",
+        "zerver/models/saved_snippets.py",
+        "zerver/models/scheduled_jobs.py",
+        "zerver/models/streams.py",
+        "zerver/models/user_activity.py",
+        "zerver/models/user_topics.py",
+        "zerver/models/users.py"
+      ],
+      "flat": false,
+      "inside": 0.10000000149011612,
+      "path": "zerver/models",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 33
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "corporate"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "analytics"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zproject"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "confirmation"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "dependency",
+        "migration",
+        "frequency",
+        "stream",
+        "analytic"
+      ],
+      "across": [],
+      "files": [
+        "analytics/lib/counts.py",
+        "analytics/lib/fixtures.py",
+        "analytics/lib/time_utils.py",
+        "analytics/management/commands/check_analytics_state.py",
+        "analytics/management/commands/clear_analytics_tables.py",
+        "analytics/management/commands/clear_single_stat.py",
+        "analytics/management/commands/populate_analytics_db.py",
+        "analytics/management/commands/update_analytics_counts.py",
+        "analytics/migrations/0001_initial.py",
+        "analytics/migrations/0002_remove_huddlecount.py",
+        "analytics/migrations/0003_fillstate.py",
+        "analytics/migrations/0004_add_subgroup.py",
+        "analytics/migrations/0005_alter_field_size.py",
+        "analytics/migrations/0006_add_subgroup_to_unique_constraints.py",
+        "analytics/migrations/0009_remove_messages_to_stream_stat.py",
+        "analytics/migrations/0010_clear_messages_sent_values.py",
+        "analytics/migrations/0011_clear_analytics_tables.py",
+        "analytics/migrations/0015_clear_duplicate_counts.py",
+        "analytics/migrations/0017_regenerate_partial_indexes.py",
+        "analytics/migrations/0018_remove_usercount_active_users_audit.py",
+        "analytics/migrations/0019_remove_unused_counts.py",
+        "analytics/migrations/0020_alter_installationcount_id_alter_realmcount_id_and_more.py",
+        "analytics/migrations/0021_alter_fillstate_id.py",
+        "analytics/models.py",
+        "analytics/urls.py",
+        "analytics/views/stats.py"
+      ],
+      "flat": false,
+      "inside": 0.20999999344348907,
+      "path": "analytics",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 24
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/models"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zilencer"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zerver"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/actions"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "scripts"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "puppet",
+        "facter",
+        "pipefail",
+        "crudini",
+        "ensurable"
+      ],
+      "across": [],
+      "files": [
+        "puppet/deps.yaml",
+        "puppet/kandra/files/postgresql/analytics_reader.sql",
+        "puppet/kandra/files/postgresql/setup_data.sh",
+        "puppet/kandra/files/postgresql/setup_disks.sh",
+        "puppet/kandra/files/process_exporter.yaml",
+        "puppet/kandra/files/tbot.yaml",
+        "puppet/kandra/files/teleport_app.yaml",
+        "puppet/kandra/files/teleport_server.yaml",
+        "puppet/zulip/files/hooks/common/sentry.sh",
+        "puppet/zulip/files/hooks/common/zulip_notify.sh",
+        "puppet/zulip/files/letsencrypt/020-symlink.sh",
+        "puppet/zulip/files/letsencrypt/050-nginx.sh",
+        "puppet/zulip/files/letsencrypt/055-email-server.sh",
+        "puppet/zulip/lib/facter/container_memory_limit.rb",
+        "puppet/zulip/lib/facter/io_uring_available.rb",
+        "puppet/zulip/lib/facter/zulip_version.rb",
+        "puppet/zulip/lib/puppet/functions/get_django_setting_slow.rb",
+        "puppet/zulip/lib/puppet/functions/resolver_ip.rb",
+        "puppet/zulip/lib/puppet/functions/zulipconf.rb",
+        "puppet/zulip/lib/puppet/functions/zulipconf_keys.rb",
+        "puppet/zulip/lib/puppet/functions/zulipconf_nagios_hosts.rb",
+        "puppet/zulip/lib/puppet/functions/zulipsecret.rb",
+        "puppet/zulip/lib/puppet/type/apache2conf.rb",
+        "puppet/zulip/lib/puppet/type/apache2mod.rb",
+        "puppet/zulip/lib/puppet/type/apache2site.rb"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "puppet",
+      "uses": []
+    },
+    {
+      "about": [
+        "logger",
+        "threaded",
+        "profile",
+        "frame",
+        "message"
+      ],
+      "across": [],
+      "files": [
+        "zerver/worker/base.py",
+        "zerver/worker/deferred_email_senders.py",
+        "zerver/worker/deferred_work.py",
+        "zerver/worker/deferred_work_high_latency.py",
+        "zerver/worker/digest_emails.py",
+        "zerver/worker/email_mirror.py",
+        "zerver/worker/email_senders.py",
+        "zerver/worker/email_senders_base.py",
+        "zerver/worker/embed_links.py",
+        "zerver/worker/embedded_bots.py",
+        "zerver/worker/missedmessage_emails.py",
+        "zerver/worker/missedmessage_mobile_notifications.py",
+        "zerver/worker/outgoing_webhooks.py",
+        "zerver/worker/queue_processors.py",
+        "zerver/worker/soft_reactivation.py",
+        "zerver/worker/test.py",
+        "zerver/worker/thumbnail.py",
+        "zerver/worker/user_activity.py",
+        "zerver/worker/user_activity_interval.py"
+      ],
+      "flat": false,
+      "inside": 0.25,
+      "path": "zerver/worker",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 32
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/actions"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/models"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zproject"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/openapi"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "astro",
+        "icon",
+        "aside",
+        "fragment",
+        "gear"
+      ],
+      "across": [],
+      "files": [
+        "starlight_help/astro.config.mjs",
+        "starlight_help/src/components/EmoticonTranslations.astro",
+        "starlight_help/src/components/FlattenedList.astro",
+        "starlight_help/src/components/FlattenedSteps.astro",
+        "starlight_help/src/components/Footer.astro",
+        "starlight_help/src/components/Head.astro",
+        "starlight_help/src/components/KeyboardTip.astro",
+        "starlight_help/src/components/NavigationSteps.astro",
+        "starlight_help/src/components/RelativeSteps.astro",
+        "starlight_help/src/components/SettingsSteps.astro",
+        "starlight_help/src/components/Sidebar.astro",
+        "starlight_help/src/components/ZulipNote.astro",
+        "starlight_help/src/components/ZulipTip.astro",
+        "starlight_help/src/content.config.ts",
+        "starlight_help/src/env.d.ts",
+        "starlight_help/src/route_data.ts",
+        "starlight_help/src/scripts/client/adjust_mac_kbd_tags.ts"
+      ],
+      "flat": false,
+      "inside": 0.6000000238418579,
+      "path": "starlight_help",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "zproject"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "saml",
+        "authentication",
+        "secret",
+        "uri",
+        "ldap"
+      ],
+      "across": [],
+      "files": [
+        "zproject/backends.py",
+        "zproject/computed_settings.py",
+        "zproject/config.py",
+        "zproject/configured_settings.py",
+        "zproject/default_settings.py",
+        "zproject/dev_settings.py",
+        "zproject/dev_urls.py",
+        "zproject/email_backends.py",
+        "zproject/prod_settings.pyi",
+        "zproject/prod_settings_template.py",
+        "zproject/sentry.py",
+        "zproject/settings.py",
+        "zproject/settings_types.py",
+        "zproject/template_loaders.py",
+        "zproject/tornado_urls.py",
+        "zproject/urls.py",
+        "zproject/wsgi.py"
+      ],
+      "flat": true,
+      "inside": 0.029999999329447746,
+      "path": "zproject",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/views"
+          },
+          "links": 68
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 22
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/models"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/actions"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "scripts"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zerver"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/tornado"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": ""
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "file",
+        "path",
+        "base",
+        "host",
+        "cache"
+      ],
+      "across": [],
+      "files": [
+        "scripts/lib/check_rabbitmq_queue.py",
+        "scripts/lib/clean_emoji_cache.py",
+        "scripts/lib/clean_unused_caches.py",
+        "scripts/lib/node_cache.py",
+        "scripts/lib/puppet_cache.py",
+        "scripts/lib/queue_workers.py",
+        "scripts/lib/run_hooks.py",
+        "scripts/lib/setup_path.py",
+        "scripts/lib/setup_venv.py",
+        "scripts/lib/sharding.py",
+        "scripts/lib/supervisor.py",
+        "scripts/lib/zulip_tools.py",
+        "scripts/setup/apt-repos/zulip/custom.sh",
+        "scripts/setup/create-db.sql",
+        "scripts/setup/create-pgroonga.sql",
+        "scripts/setup/generate_secrets.py"
+      ],
+      "flat": false,
+      "inside": 0.3199999928474426,
+      "path": "scripts",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/worker"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": ""
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "venv",
+        "new",
+        "assertion",
+        "tokenize",
+        "tarball"
+      ],
+      "across": [],
+      "files": [
+        "tools/lib/api_design_links.py",
+        "tools/lib/capitalization.py",
+        "tools/lib/git-tools.bash",
+        "tools/lib/gitlint_rules.py",
+        "tools/lib/html_branches.py",
+        "tools/lib/html_elements.py",
+        "tools/lib/pretty_print.py",
+        "tools/lib/provision.py",
+        "tools/lib/provision_inner.py",
+        "tools/lib/sanity_check.py",
+        "tools/lib/template_parser.py"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "tools/lib",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "scripts"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": ""
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "tools/setup"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "subdomain",
+        "request",
+        "rate",
+        "login",
+        "upload"
+      ],
+      "across": [],
+      "files": [
+        "zerver/apps.py",
+        "zerver/checks.py",
+        "zerver/context_processors.py",
+        "zerver/decorator.py",
+        "zerver/filters.py",
+        "zerver/forms.py",
+        "zerver/logging_handlers.py",
+        "zerver/middleware.py",
+        "zerver/signals.py",
+        "zerver/upload_handler.py"
+      ],
+      "flat": true,
+      "inside": 0.009999999776482582,
+      "path": "zerver",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 44
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/models"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zproject"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/actions"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "corporate"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": ""
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "confirmation"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "image",
+        "zerver",
+        "attachment",
+        "channel",
+        "link"
+      ],
+      "across": [],
+      "files": [
+        "zerver/data_import/import_util.py",
+        "zerver/data_import/mattermost.py",
+        "zerver/data_import/microsoft_teams.py",
+        "zerver/data_import/microsoft_teams_message_conversion.py",
+        "zerver/data_import/rocketchat.py",
+        "zerver/data_import/sequencer.py",
+        "zerver/data_import/slack.py",
+        "zerver/data_import/slack_message_conversion.py",
+        "zerver/data_import/user_handler.py"
+      ],
+      "flat": false,
+      "inside": 0.18000000715255737,
+      "path": "zerver/data_import",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 40
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/models"
+          },
+          "links": 17
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zproject"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "tornado",
+        "client",
+        "port",
+        "log",
+        "descriptor"
+      ],
+      "across": [],
+      "files": [
+        "zerver/tornado/application.py",
+        "zerver/tornado/descriptors.py",
+        "zerver/tornado/django_api.py",
+        "zerver/tornado/event_queue.py",
+        "zerver/tornado/exceptions.py",
+        "zerver/tornado/handlers.py",
+        "zerver/tornado/ioloop_logging.py",
+        "zerver/tornado/sharding.py",
+        "zerver/tornado/views.py"
+      ],
+      "flat": false,
+      "inside": 0.12999999523162842,
+      "path": "zerver/tornado",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 19
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/models"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "zerver"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": ""
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "api",
+        "response",
+        "test",
+        "endpoint",
+        "openapi"
+      ],
+      "across": [],
+      "files": [
+        "zerver/openapi/curl_param_value_generators.py",
+        "zerver/openapi/javascript_examples.js",
+        "zerver/openapi/javascript_examples.py",
+        "zerver/openapi/markdown_extension.py",
+        "zerver/openapi/merge_api_changelogs.py",
+        "zerver/openapi/openapi.py",
+        "zerver/openapi/python_examples.py",
+        "zerver/openapi/testing.yaml"
+      ],
+      "flat": false,
+      "inside": 0.17000000178813934,
+      "path": "zerver/openapi",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/actions"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/models"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 5
+        }
+      ]
+    },
+    {
+      "about": [
+        "base",
+        "file",
+        "project",
+        "path",
+        "style"
+      ],
+      "across": [],
+      "files": [
+        "eslint.config.js",
+        "manage.py",
+        "pnpm-workspace.yaml",
+        "prettier.config.js",
+        "pyproject.toml",
+        "stylelint.config.js",
+        "version.py"
+      ],
+      "flat": true,
+      "inside": 0.05000000074505806,
+      "path": "",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "scripts"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "spider",
+        "base",
+        "url",
+        "crawler",
+        "errback"
+      ],
+      "across": [],
+      "files": [
+        "tools/documentation_crawler/documentation_crawler/commands/crawl_with_status.py",
+        "tools/documentation_crawler/documentation_crawler/settings.py",
+        "tools/documentation_crawler/documentation_crawler/spiders/__init__.py",
+        "tools/documentation_crawler/documentation_crawler/spiders/check_documentation.py",
+        "tools/documentation_crawler/documentation_crawler/spiders/check_help_documentation.py",
+        "tools/documentation_crawler/documentation_crawler/spiders/common/spiders.py"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "tools/documentation_crawler",
+      "uses": []
+    },
+    {
+      "about": [
+        "webpack",
+        "preset",
+        "request",
+        "test",
+        "eot"
+      ],
+      "across": [],
+      "files": [
+        "web/babel.config.js",
+        "web/debug-require-webpack-plugin.ts",
+        "web/debug-require.cjs",
+        "web/postcss.config.js",
+        "web/webpack.config.ts"
+      ],
+      "flat": true,
+      "inside": 0.4000000059604645,
+      "path": "web",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "web/src"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "path",
+        "file",
+        "width",
+        "height",
+        "logo"
+      ],
+      "across": [],
+      "files": [
+        "tools/setup/build_supported_browser_regex.ts",
+        "tools/setup/generate_bots_integrations_static_files.py",
+        "tools/setup/generate_integration_bots_avatars.py",
+        "tools/setup/generate_landing_page_images.py"
+      ],
+      "flat": true,
+      "inside": 0.0,
+      "path": "tools/setup",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "scripts"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "maintainer",
+        "author",
+        "comment",
+        "commit",
+        "bot"
+      ],
+      "across": [],
+      "files": [
+        "tools/triage_bot/assemble.py",
+        "tools/triage_bot/gather.py",
+        "tools/triage_bot/status_update.py",
+        "tools/triage_bot/triage_bot.py"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "tools/triage_bot",
+      "uses": []
+    },
+    {
+      "about": [
+        "revoked",
+        "presume",
+        "unsubscribe",
+        "multiuse",
+        "reactivation"
+      ],
+      "across": [],
+      "files": [
+        "confirmation/__init__.py",
+        "confirmation/models.py",
+        "confirmation/settings.py"
+      ],
+      "flat": true,
+      "inside": 0.0,
+      "path": "confirmation",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/models"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/views"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "zilencer"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "reverse",
+        "dependency",
+        "migration",
+        "sql",
+        "atomic"
+      ],
+      "across": [],
+      "files": [
+        "pgroonga/migrations/0001_enable.py",
+        "pgroonga/migrations/0002_html_escape_subject.py",
+        "pgroonga/migrations/0003_v2_api_upgrade.py"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "pgroonga",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "file",
+        "message",
+        "concurrency",
+        "markupsafe",
+        "metavariable"
+      ],
+      "across": [],
+      "files": [
+        "tools/check-openapi.ts",
+        "tools/python-warnings.bash",
+        "tools/semgrep-py.yml"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "tools",
+      "uses": []
+    },
+    {
+      "about": [
+        "path",
+        "ipv6",
+        "droplet",
+        "address",
+        "new"
+      ],
+      "across": [],
+      "files": [
+        "tools/droplets/add_mentor.py",
+        "tools/droplets/cleanup.py",
+        "tools/droplets/create.py"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "tools/droplets",
+      "uses": []
+    },
+    {
+      "about": [
+        "emoji",
+        "remapped",
+        "picker",
+        "category",
+        "catalog"
+      ],
+      "across": [],
+      "files": [
+        "tools/setup/emoji/custom_emoji_names.py",
+        "tools/setup/emoji/emoji_names.py",
+        "tools/setup/emoji/emoji_setup_utils.py"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "tools/setup/emoji",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "zerver/lib"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "autolink",
+        "groupmention",
+        "nolink",
+        "nptable",
+        "reflink"
+      ],
+      "across": [],
+      "files": [
+        "web/third/marked/lib/marked.cjs",
+        "web/third/marked/lib/marked.d.cts",
+        "web/third/marked/lib/re2js.d.ts"
+      ],
+      "flat": false,
+      "inside": 0.5,
+      "path": "web/third",
+      "uses": []
+    }
+  ],
+  "files": 1712,
+  "layers": [
+    {
+      "apart": [
+        "docs",
+        "puppet",
+        "templates",
+        "web"
+      ],
+      "path": "",
+      "rows": [
+        [
+          {
+            "about": [
+              "plan",
+              "billing",
+              "customer"
+            ],
+            "altitude": 65,
+            "files": 38,
+            "inside": 0.3799999952316284,
+            "path": "corporate"
+          },
+          {
+            "about": [
+              "migration",
+              "pgroonga",
+              "sql"
+            ],
+            "altitude": 9,
+            "files": 3,
+            "inside": 0.0,
+            "path": "pgroonga"
+          },
+          {
+            "about": [
+              "link",
+              "icon",
+              "starlight"
+            ],
+            "altitude": 25,
+            "files": 17,
+            "inside": 0.6000000238418579,
+            "path": "starlight_help"
+          },
+          {
+            "about": [
+              "comment",
+              "author",
+              "droplet"
+            ],
+            "altitude": 33,
+            "files": 40,
+            "inside": 0.4099999964237213,
+            "path": "tools"
+          }
+        ],
+        [
+          {
+            "about": [
+              "analytic",
+              "fixture",
+              "chart"
+            ],
+            "altitude": 47,
+            "files": 26,
+            "inside": 0.20999999344348907,
+            "path": "analytics"
+          }
+        ],
+        [
+          {
+            "about": [
+              "realm",
+              "server",
+              "push"
+            ],
+            "altitude": 54,
+            "files": 34,
+            "inside": 0.07999999821186066,
+            "path": "zilencer"
+          }
+        ],
+        [
+          {
+            "about": [
+              "authentication",
+              "ldap",
+              "email"
+            ],
+            "altitude": 33,
+            "files": 18,
+            "inside": 0.029999999329447746,
+            "path": "zproject"
+          }
+        ],
+        [
+          {
+            "about": [
+              "message",
+              "topic",
+              "test"
+            ],
+            "altitude": 54,
+            "files": 796,
+            "inside": 0.8700000047683716,
+            "path": "zerver"
+          }
+        ],
+        [
+          {
+            "about": [
+              "url",
+              "preregistration",
+              "unsubscribe"
+            ],
+            "altitude": 31,
+            "files": 10,
+            "inside": 0.0,
+            "path": "confirmation"
+          },
+          {
+            "about": [
+              "path",
+              "os",
+              "cache"
+            ],
+            "altitude": 12,
+            "files": 16,
+            "inside": 0.3199999928474426,
+            "path": "scripts"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "zerver",
+      "rows": [
+        [
+          {
+            "about": [
+              "os",
+              "server",
+              "path"
+            ],
+            "altitude": 45,
+            "files": 78,
+            "inside": 0.029999999329447746,
+            "path": "zerver/management"
+          },
+          {
+            "about": [
+              "migration",
+              "database",
+              "editor"
+            ],
+            "altitude": 40,
+            "files": 161,
+            "inside": 0.0,
+            "path": "zerver/migrations"
+          },
+          {
+            "about": [
+              "request",
+              "http",
+              "json"
+            ],
+            "altitude": 49,
+            "files": 66,
+            "inside": 0.09000000357627869,
+            "path": "zerver/views"
+          },
+          {
+            "about": [
+              "webhook",
+              "test",
+              "tame"
+            ],
+            "altitude": 45,
+            "files": 186,
+            "inside": 0.019999999552965164,
+            "path": "zerver/webhooks"
+          }
+        ],
+        [
+          {
+            "about": [
+              "logger",
+              "thumbnail",
+              "logging"
+            ],
+            "altitude": 32,
+            "files": 19,
+            "inside": 0.25,
+            "path": "zerver/worker"
+          }
+        ],
+        [
+          {
+            "about": [
+              "openapi",
+              "client",
+              "endpoint"
+            ],
+            "altitude": 32,
+            "files": 8,
+            "inside": 0.17000000178813934,
+            "path": "zerver/openapi"
+          }
+        ],
+        [
+          {
+            "about": [
+              "user",
+              "stream",
+              "realm"
+            ],
+            "altitude": 76,
+            "files": 43,
+            "inside": 0.12999999523162842,
+            "path": "zerver/actions"
+          }
+        ],
+        [
+          {
+            "about": [
+              "team",
+              "slack",
+              "channel"
+            ],
+            "altitude": 52,
+            "files": 9,
+            "inside": 0.18000000715255737,
+            "path": "zerver/data_import"
+          },
+          {
+            "about": [
+              "tornado",
+              "descriptor",
+              "port"
+            ],
+            "altitude": 50,
+            "files": 9,
+            "inside": 0.12999999523162842,
+            "path": "zerver/tornado"
+          }
+        ],
+        [
+          {
+            "about": [
+              "cas",
+              "screenshot",
+              "device"
+            ],
+            "altitude": 59,
+            "files": 176,
+            "inside": 0.2199999988079071,
+            "path": "zerver/lib"
+          }
+        ],
+        [
+          {
+            "about": [
+              "default",
+              "foreign",
+              "cascade"
+            ],
+            "altitude": 66,
+            "files": 31,
+            "inside": 0.10000000149011612,
+            "path": "zerver/models"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "web/html"
+      ],
+      "path": "web",
+      "rows": [
+        [
+          {
+            "about": [
+              "message",
+              "user",
+              "stream"
+            ],
+            "altitude": 63,
+            "files": 443,
+            "inside": 1.0,
+            "path": "web/src"
+          }
+        ],
+        [
+          {
+            "about": [
+              "icon",
+              "font"
+            ],
+            "altitude": 10,
+            "files": 1,
+            "inside": 0.0,
+            "path": "web/icons"
+          },
+          {
+            "about": [
+              "link",
+              "stub",
+              "lexer"
+            ],
+            "altitude": 30,
+            "files": 3,
+            "inside": 0.5,
+            "path": "web/third"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "web/src/stats",
+        "web/src/types"
+      ],
+      "path": "web/src",
+      "rows": [
+        [
+          {
+            "about": [
+              "billing",
+              "form",
+              "stripe"
+            ],
+            "altitude": 43,
+            "files": 8,
+            "inside": 0.3799999952316284,
+            "path": "web/src/billing"
+          },
+          {
+            "about": [
+              "bundle"
+            ],
+            "altitude": 18,
+            "files": 8,
+            "inside": 0.18000000715255737,
+            "path": "web/src/bundles"
+          }
+        ],
+        [
+          {
+            "about": [
+              "button",
+              "banner",
+              "fixture"
+            ],
+            "altitude": 18,
+            "files": 22,
+            "inside": 0.10999999940395355,
+            "path": "web/src/portico"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "corporate/migrations"
+      ],
+      "path": "corporate",
+      "rows": [
+        [
+          {
+            "about": [
+              "billing",
+              "prompt",
+              "anchor"
+            ],
+            "altitude": 71,
+            "files": 2,
+            "inside": 0.0,
+            "path": "corporate/management"
+          },
+          {
+            "about": [
+              "request",
+              "realm",
+              "server"
+            ],
+            "altitude": 50,
+            "files": 16,
+            "inside": 0.009999999776482582,
+            "path": "corporate/views"
+          }
+        ],
+        [
+          {
+            "about": [
+              "plan",
+              "invoice",
+              "log"
+            ],
+            "altitude": 75,
+            "files": 10,
+            "inside": 0.07000000029802322,
+            "path": "corporate/lib"
+          }
+        ],
+        [
+          {
+            "about": [
+              "default",
+              "intent",
+              "cascade"
+            ],
+            "altitude": 73,
+            "files": 6,
+            "inside": 0.20000000298023224,
+            "path": "corporate/models"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "zerver/lib/upload"
+      ],
+      "path": "zerver/lib",
+      "rows": [
+        [
+          {
+            "about": [
+              "message",
+              "commit",
+              "user"
+            ],
+            "altitude": 52,
+            "files": 2,
+            "inside": 0.0,
+            "path": "zerver/lib/webhooks"
+          }
+        ],
+        [
+          {
+            "about": [
+              "zmd",
+              "database",
+              "tab"
+            ],
+            "altitude": 30,
+            "files": 11,
+            "inside": 0.1599999964237213,
+            "path": "zerver/lib/markdown"
+          }
+        ],
+        [
+          {
+            "about": [
+              "url",
+              "embed",
+              "cache"
+            ],
+            "altitude": 12,
+            "files": 7,
+            "inside": 0.550000011920929,
+            "path": "zerver/lib/url_preview"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "analytics/migrations"
+      ],
+      "path": "analytics",
+      "rows": [
+        [
+          {
+            "about": [
+              "fixture",
+              "analytic",
+              "nagio"
+            ],
+            "altitude": 50,
+            "files": 5,
+            "inside": 0.0,
+            "path": "analytics/management"
+          },
+          {
+            "about": [
+              "chart",
+              "request",
+              "server"
+            ],
+            "altitude": 54,
+            "files": 1,
+            "inside": 0.0,
+            "path": "analytics/views"
+          }
+        ],
+        [
+          {
+            "about": [
+              "sql",
+              "realm",
+              "logging"
+            ],
+            "altitude": 56,
+            "files": 3,
+            "inside": 0.07000000029802322,
+            "path": "analytics/lib"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "zerver/webhooks/airbrake",
+        "zerver/webhooks/airbyte",
+        "zerver/webhooks/alertmanager",
+        "zerver/webhooks/ansibletower",
+        "zerver/webhooks/appfollow",
+        "zerver/webhooks/appveyor",
+        "zerver/webhooks/azuredevops",
+        "zerver/webhooks/basecamp",
+        "zerver/webhooks/beanstalk",
+        "zerver/webhooks/beeminder",
+        "zerver/webhooks/buildbot",
+        "zerver/webhooks/canarytoken",
+        "zerver/webhooks/circleci",
+        "zerver/webhooks/codeship",
+        "zerver/webhooks/crashlytics",
+        "zerver/webhooks/dbt",
+        "zerver/webhooks/delighted",
+        "zerver/webhooks/dialogflow",
+        "zerver/webhooks/dropbox",
+        "zerver/webhooks/dropboxsign",
+        "zerver/webhooks/errbit",
+        "zerver/webhooks/flock",
+        "zerver/webhooks/freshdesk",
+        "zerver/webhooks/freshping",
+        "zerver/webhooks/freshstatus",
+        "zerver/webhooks/front",
+        "zerver/webhooks/github",
+        "zerver/webhooks/gitlab",
+        "zerver/webhooks/gocd",
+        "zerver/webhooks/gong",
+        "zerver/webhooks/gosquared",
+        "zerver/webhooks/grafana",
+        "zerver/webhooks/greenhouse",
+        "zerver/webhooks/groove",
+        "zerver/webhooks/harbor",
+        "zerver/webhooks/helloworld",
+        "zerver/webhooks/heroku",
+        "zerver/webhooks/homeassistant",
+        "zerver/webhooks/ifttt",
+        "zerver/webhooks/intercom",
+        "zerver/webhooks/jira",
+        "zerver/webhooks/jotform",
+        "zerver/webhooks/json",
+        "zerver/webhooks/librato",
+        "zerver/webhooks/lidarr",
+        "zerver/webhooks/linear",
+        "zerver/webhooks/mention",
+        "zerver/webhooks/netlify",
+        "zerver/webhooks/newrelic",
+        "zerver/webhooks/notion",
+        "zerver/webhooks/opencollective",
+        "zerver/webhooks/openproject",
+        "zerver/webhooks/opensearch",
+        "zerver/webhooks/opsgenie",
+        "zerver/webhooks/pagerduty",
+        "zerver/webhooks/papertrail",
+        "zerver/webhooks/patreon",
+        "zerver/webhooks/pingdom",
+        "zerver/webhooks/radarr",
+        "zerver/webhooks/raygun",
+        "zerver/webhooks/redmine",
+        "zerver/webhooks/reviewboard",
+        "zerver/webhooks/rhodecode",
+        "zerver/webhooks/rundeck",
+        "zerver/webhooks/semaphore",
+        "zerver/webhooks/sentry",
+        "zerver/webhooks/shortcut",
+        "zerver/webhooks/slack",
+        "zerver/webhooks/slack_incoming",
+        "zerver/webhooks/sonarqube",
+        "zerver/webhooks/sonarr",
+        "zerver/webhooks/splunk",
+        "zerver/webhooks/statuspage",
+        "zerver/webhooks/stripe",
+        "zerver/webhooks/taiga",
+        "zerver/webhooks/teamcity",
+        "zerver/webhooks/thinkst",
+        "zerver/webhooks/transifex",
+        "zerver/webhooks/travis",
+        "zerver/webhooks/trello",
+        "zerver/webhooks/updown",
+        "zerver/webhooks/uptimerobot",
+        "zerver/webhooks/wekan",
+        "zerver/webhooks/wordpress",
+        "zerver/webhooks/zabbix",
+        "zerver/webhooks/zapier",
+        "zerver/webhooks/zendesk"
+      ],
+      "path": "zerver/webhooks",
+      "rows": [
+        [
+          {
+            "about": [
+              "reviewer",
+              "reassigned",
+              "ping"
+            ],
+            "altitude": 52,
+            "files": 2,
+            "inside": 0.0,
+            "path": "zerver/webhooks/bitbucketdatacenter"
+          },
+          {
+            "about": [
+              "test",
+              "webhook",
+              "gitea"
+            ],
+            "altitude": 44,
+            "files": 2,
+            "inside": 0.0,
+            "path": "zerver/webhooks/gitea"
+          }
+        ],
+        [
+          {
+            "about": [
+              "push",
+              "request",
+              "actor"
+            ],
+            "altitude": 44,
+            "files": 2,
+            "inside": 0.05999999865889549,
+            "path": "zerver/webhooks/bitbucket"
+          },
+          {
+            "about": [
+              "gog",
+              "tame",
+              "url"
+            ],
+            "altitude": 49,
+            "files": 2,
+            "inside": 0.0,
+            "path": "zerver/webhooks/gogs"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 8287,
+  "name": "zulip",
+  "schema": "lexis.audit/1"
+}

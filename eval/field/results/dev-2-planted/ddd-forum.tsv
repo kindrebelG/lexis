@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+ddd-forum	reversed	0	found	src/modules/forum/domain | src/modules/forum/domain/postVote.ts :: src/modules/forum/domain/postVote.ts
+ddd-forum	reversed	1	found	src/modules/users | src/modules/users/infra/http/models/decodedRequest.ts :: src/modules/users/infra/http/models/decodedRequest.ts
+ddd-forum	reversed	2	found	src/modules/forum/domain | src/modules/forum/domain/commentVote.ts :: src/modules/forum/domain/commentVote.ts
+ddd-forum	reversed	3	missed	src/modules/forum/domain | src/modules/forum/domain/postVote.ts :: src/modules/forum/domain/postVote.ts
+ddd-forum	reversed	4	found	src/modules/forum/domain | src/modules/forum/domain/commentText.ts :: src/modules/forum/domain/commentText.ts
+ddd-forum	reversed	5	found	src/modules/users | src/modules/users/infra/http/models/decodedRequest.ts :: src/modules/users/infra/http/models/decodedRequest.ts
+ddd-forum	tangle	0	found	src/modules/forum/useCases | src/modules/forum/mappers :: src/modules/forum/mappers/commentDetailsMap.ts, src/modules/forum/mappers/memberDetailsMap.ts, src/modules/forum/mappers/postDetailsMap.ts
+ddd-forum	tangle	1	found	src/modules/users/useCases | src/modules/users/infra :: src/modules/users/infra/http/models/decodedRequest.ts
+ddd-forum	tangle	2	found	src/modules/users/useCases | src/modules/users/repos :: src/modules/users/repos/userRepo.ts
+ddd-forum	tangle	3	found	src/modules/forum/mappers | src/modules/forum/domain :: src/modules/forum/domain/commentDetails.ts, src/modules/forum/domain/commentId.ts, src/modules/forum/domain/commentText.ts, src/modules/forum/domain/commentVote.ts, src/modules/forum/domain/commentVotes.ts, src/modules/forum/domain/memberDetails.ts
+ddd-forum	tangle	4	found	src/modules/users/useCases | src/modules/users/infra :: src/modules/users/infra/http/models/decodedRequest.ts
+ddd-forum	tangle	5	found	src/modules/forum/useCases | src/modules/forum/repos :: src/modules/forum/repos/commentRepo.ts, src/modules/forum/repos/commentVotesRepo.ts, src/modules/forum/repos/memberRepo.ts, src/modules/forum/repos/postRepo.ts, src/modules/forum/repos/postVotesRepo.ts
+ddd-forum	leak	0	found	src/modules/forum/useCases/post/getRecentPosts/GetRecentPostsResponseDTO.ts :: src/modules/forum/useCases/post/getRecentPosts/GetRecentPostsResponseDTO.ts
+ddd-forum	leak	1	missed	src/modules/forum/useCases/comments/getCommentByCommentId/GetCommentByCommentIdController.ts :: src/modules/forum/useCases/comments/getCommentByCommentId/GetCommentByCommentIdController.ts
+ddd-forum	leak	2	missed	src/modules/forum/useCases/post/downvotePost/DownvotePostController.ts :: src/modules/forum/useCases/post/downvotePost/DownvotePostController.ts
+ddd-forum	leak	3	found	src/modules/forum/useCases/comments/getCommentByCommentId/GetCommentByCommentId.ts :: src/modules/forum/useCases/comments/getCommentByCommentId/GetCommentByCommentId.ts
+ddd-forum	leak	4	found	src/modules/users/domain/userPassword.ts :: src/modules/users/domain/userPassword.ts
+ddd-forum	leak	5	found	src/modules/forum/useCases/post/getPopularPosts/GetPopularPostsRequestDTO.ts :: src/modules/forum/useCases/post/getPopularPosts/GetPopularPostsRequestDTO.ts
+ddd-forum	copied-type	0	found	GetPostBySlug :: public/app/src/modules/forum/services/GetPostBySlug.ts
+ddd-forum	copied-type	1	found	PostText :: src/shared/domain/postText.ts
+ddd-forum	copied-type	2	found	QueryTimeRange :: public/app/src/shared/components/text-input/DateUtil.tsx
+ddd-forum	copied-type	3	missed	CommentId :: public/app/src/modules/forum/components/posts/filters/commentId.ts
+ddd-forum	copied-type	4	found	RefreshAccessToken :: public/app/src/config/RefreshAccessToken.ts
+ddd-forum	copied-type	5	found	UsersService :: public/app/src/modules/users/components/onboarding/onboardTemplate/components/userService.ts
+ddd-forum	copied-directory	0	found	src/modules/forum/repos_v2 :: src/modules/forum/repos_v2/commentRepo.ts, src/modules/forum/repos_v2/commentVotesRepo.ts, src/modules/forum/repos_v2/index.ts, src/modules/forum/repos_v2/memberRepo.ts, src/modules/forum/repos_v2/postRepo.ts, src/modules/forum/repos_v2/postVotesRepo.ts
+ddd-forum	copied-directory	1	found	src/modules/forum/repos_v2 :: src/modules/forum/repos_v2/commentRepo.ts, src/modules/forum/repos_v2/commentVotesRepo.ts, src/modules/forum/repos_v2/index.ts, src/modules/forum/repos_v2/memberRepo.ts, src/modules/forum/repos_v2/postRepo.ts, src/modules/forum/repos_v2/postVotesRepo.ts
+ddd-forum	copied-directory	2	found	src/modules/forum/domain_v2 :: src/modules/forum/domain_v2/comment.ts, src/modules/forum/domain_v2/commentDetails.ts, src/modules/forum/domain_v2/commentId.ts, src/modules/forum/domain_v2/commentText.ts, src/modules/forum/domain_v2/commentVote.ts, src/modules/forum/domain_v2/commentVotes.ts, src/modules/forum/domain_v2/comments.ts, src/modules/forum/domain_v2/member.ts, src/modules/forum/domain_v2
+ddd-forum	copied-directory	3	found	src/modules/users/domain_v2 :: src/modules/users/domain_v2/emailVerificationToken.ts, src/modules/users/domain_v2/jwt.ts, src/modules/users/domain_v2/user.ts, src/modules/users/domain_v2/userEmail.ts, src/modules/users/domain_v2/userId.ts, src/modules/users/domain_v2/userName.ts, src/modules/users/domain_v2/userPassword.ts
+ddd-forum	copied-directory	4	found	src/modules/users/domain_v2 :: src/modules/users/domain_v2/emailVerificationToken.ts, src/modules/users/domain_v2/jwt.ts, src/modules/users/domain_v2/user.ts, src/modules/users/domain_v2/userEmail.ts, src/modules/users/domain_v2/userId.ts, src/modules/users/domain_v2/userName.ts, src/modules/users/domain_v2/userPassword.ts
+ddd-forum	copied-directory	5	found	src/modules/users/domain_v2 :: src/modules/users/domain_v2/emailVerificationToken.ts, src/modules/users/domain_v2/jwt.ts, src/modules/users/domain_v2/user.ts, src/modules/users/domain_v2/userEmail.ts, src/modules/users/domain_v2/userId.ts, src/modules/users/domain_v2/userName.ts, src/modules/users/domain_v2/userPassword.ts
+ddd-forum	harmless	0	same	

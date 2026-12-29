@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 47 validates and saves currency rates within ordinary HTTP controller handling."
+ },
+ {
+  "id": 1,
+  "level": 4,
+  "mixes": false,
+  "why": "Line 23 converts a subtask into a linked task purely in domain terms."
+ },
+ {
+  "id": 2,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 18 renders project and global tags and their actions in HTML."
+ },
+ {
+  "id": 3,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 79 is a general tokenizer for filter strings."
+ },
+ {
+  "id": 4,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 93 carries LDAP directory attributes into the application's user provider contract."
+ },
+ {
+  "id": 5,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 35 handles file uploads for a project, half HTTP handling and half project files."
+ },
+ {
+  "id": 6,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 13 is a trivial URL holder base for external links."
+ },
+ {
+  "id": 7,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 93 is a lazy helper container."
+ },
+ {
+  "id": 8,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 23 configures a sendmail mail transport."
+ },
+ {
+  "id": 9,
+  "level": 2,
+  "mixes": true,
+  "why": "Line 206 parses a JSON request and enforces that the subtask belongs to the task and project access allows moving it."
+ },
+ {
+  "id": 10,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 48 is CRUD request handling for custom project roles."
+ },
+ {
+  "id": 11,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 171 registers classes in the dependency container."
+ },
+ {
+  "id": 12,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 58 is CRUD request handling for board columns."
+ },
+ {
+  "id": 13,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 25 runs the middleware chain and dispatches to a controller."
+ },
+ {
+  "id": 14,
+  "level": 3,
+  "mixes": true,
+  "why": "Line 42 reads request values and applies ownership and role rules before closing a column's tasks."
+ },
+ {
+  "id": 15,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 1 lays out a task's fields for a notification email."
+ },
+ {
+  "id": 16,
+  "level": 2,
+  "mixes": true,
+  "why": "Line 34 records project events as JSON rows and line 52 builds the joined query."
+ },
+ {
+  "id": 17,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 4 presents project status, columns and task limits in HTML."
+ },
+ {
+  "id": 18,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 61 fires task events and queues a user-mention job, half job plumbing."
+ },
+ {
+  "id": 19,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 52 handles task file uploads and removal over HTTP."
+ }
+]

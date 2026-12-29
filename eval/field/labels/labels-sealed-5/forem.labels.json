@@ -1,0 +1,72 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "Real both ways (config/initializers/ahoy.rb:19, config/routes.rb:85, ApplicationConfig used throughout app/), but this is ordinary Rails wiring."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "Real cycle (app/controllers/application_controller.rb:639, general_settings_controller.rb:40; lib/data_update_scripts use app models), mostly by design and the proposed move is cosmetic."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "lib/omni_auth/strategies/forem.rb:9 and lib/data_update_scripts/20200901085230:34 use constants from config/initializers, which is normal Rails boot wiring."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "app/javascript/utilities/billboardInteractivity.jsx:2 and dragAndUpload.js:2 import from packs/, a real layering inversion."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "crayons/MarkdownToolbar/MarkdownToolbar.jsx:3 imports article-form's ImageUploader into the design-system layer."
+ },
+ {
+  "id": 5,
+  "label": "true-useful",
+  "note": "app/javascript/utilities/dragAndUpload.js:1 imports generateMainImage from article-form/actions."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "Settings::General/Community and OrganizationMembership are widely read (app/models/settings/general.rb:2), the expected use of global settings and models in Rails."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "FeatureFlag::Actor (app/services/feature_flag.rb:5) is a tiny id wrapper, so handing it in from outside would improve nothing."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "v0 and v1 controllers are thin versioned shells over shared Api concerns (api/v1/badges_controller.rb:5); auth differences are deliberate."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "Admin HTML controller and admin JSON API controller for one resource (api/v1/admin/request_redirects_controller.rb:1) differ by design."
+ },
+ {
+  "id": 10,
+  "label": "true-useful",
+  "note": "subforem_moderators/add_trusted_role.rb:2 and tag_moderators/add_trusted_role.rb:2 have identical bodies."
+ },
+ {
+  "id": 11,
+  "label": "false",
+  "note": "Different concepts: notification_subscriptions/update_worker.rb:15 updates subscriptions, notifications/update_worker.rb:15 updates notifications."
+ },
+ {
+  "id": 12,
+  "label": "true-useful",
+  "note": "app/services/moderator/merge_user.rb:213-238 and 336-360 hand-write SQL and counter recalculation inside a moderation service."
+ },
+ {
+  "id": 13,
+  "label": "false",
+  "note": "Persistence is already in draftStorage.js; articleForm.jsx:186,389 only calls read/write and schedules saves."
+ }
+]

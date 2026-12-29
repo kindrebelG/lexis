@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": false,
+  "why": "GetItems (lines 64-115) translates Download Station tasks into download items, with HTTP work left to proxies."
+ },
+ {
+  "id": 1,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 40-67 and 95-310 test how NzbVortex queue states, paths and API versions become download items."
+ },
+ {
+  "id": 2,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 51-74 fetch queued background commands and render them in a table."
+ },
+ {
+  "id": 3,
+  "level": 4,
+  "mixes": false,
+  "why": "IgnoreDownload (lines 24-47) publishes an ignored-download event for a movie."
+ },
+ {
+  "id": 4,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 145-186 search for or toggle monitoring of movies below the quality cutoff, amid paging and table UI."
+ },
+ {
+  "id": 5,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 61-99 are a settings page shell with test-all and manage-indexers buttons and save state handling."
+ },
+ {
+  "id": 6,
+  "level": 3,
+  "mixes": true,
+  "why": "UpdateCollections (lines 108-153) is an HTTP endpoint that itself applies monitoring, profile and root folder changes to collections and movies."
+ },
+ {
+  "id": 7,
+  "level": 4,
+  "mixes": false,
+  "why": "CleanSubtitleTitleInfo (lines 38-60) removes title words and language tags that duplicate the movie file name."
+ },
+ {
+  "id": 8,
+  "level": 2,
+  "mixes": true,
+  "why": "AddFromMagnetLink (lines 44-65) builds the file name from the release title and writes the magnet file in the same method."
+ },
+ {
+  "id": 9,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 19-111 are XML element reading and date parsing helpers."
+ },
+ {
+  "id": 10,
+  "level": 3,
+  "mixes": false,
+  "why": "TrackDownload (lines 95-209) reconstructs a download's movie and state from history and parsing, using an in-memory cache."
+ },
+ {
+  "id": 11,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 59-83 check which movie files get media info rescanned according to schema revision."
+ },
+ {
+  "id": 12,
+  "level": 0,
+  "mixes": false,
+  "why": "GetOtherNzbDroneProcessIds (lines 62-84) finds other running processes so they can be blocked or killed."
+ },
+ {
+  "id": 13,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 82-197 manage scrolling and sizing of a virtualised grid."
+ },
+ {
+  "id": 14,
+  "level": 3,
+  "mixes": false,
+  "why": "EnabledForTags (lines 48-52) selects release profiles by tag, enabled flag and indexer over plain repository CRUD."
+ },
+ {
+  "id": 15,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 23-37 are a menu item that shows a check icon when selected."
+ },
+ {
+  "id": 16,
+  "level": 4,
+  "mixes": false,
+  "why": "Lines 152-172 decide which custom formats match by grouping specifications, fed by movie, history and blocklist data."
+ },
+ {
+  "id": 17,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 40-73 declare host, port and credential fields alongside tags, post-import tags and destination for the Flood client."
+ },
+ {
+  "id": 18,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 31-67 declare connection fields alongside movie categories and priorities for the Deluge client."
+ },
+ {
+  "id": 19,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 25-70 map delay profile fields such as protocol delays and custom format score between model and API resource."
+ }
+]

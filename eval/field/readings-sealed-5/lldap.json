@@ -1,0 +1,233 @@
+{
+ "repo": "lldap",
+ "summary": "LLDAP is a small Rust LDAP authentication server with a web UI for managing users and groups. It is a Cargo workspace: domain and domain-model hold types, domain-handlers the backend traits, sql-backend-handler implements them with SeaORM, ldap and graphql-server are two front ends over those traits, server composes everything, and app is a Yew WASM client that talks GraphQL and shares the auth, validation and frontend-options crates. Dependencies point inward to the domain crates (docs/architecture.md), so the maintainers' boundaries are the crates; the user, group, attribute and authentication areas cut across them.",
+ "contexts": [
+  {
+   "name": "authentication-and-passwords",
+   "paths": [
+    "app/src/components/change_password.rs",
+    "app/src/components/login.rs",
+    "app/src/components/logout.rs",
+    "app/src/components/reset_password_step1.rs",
+    "app/src/components/reset_password_step2.rs",
+    "app/src/infra/cookies.rs",
+    "crates/auth/src/lib.rs",
+    "crates/auth/src/opaque.rs",
+    "crates/domain-model/src/model/jwt_refresh_storage.rs",
+    "crates/domain-model/src/model/jwt_storage.rs",
+    "crates/domain-model/src/model/password_reset_tokens.rs",
+    "crates/ldap/src/password.rs",
+    "crates/opaque-handler/",
+    "crates/sql-backend-handler/src/jwt_sql_tables.rs",
+    "crates/sql-backend-handler/src/sql_opaque_handler.rs",
+    "server/src/auth_service.rs",
+    "server/src/db_cleaner.rs",
+    "server/src/jwt_sql_tables.rs",
+    "server/src/sql_tcp_backend_handler.rs",
+    "server/src/tcp_backend_handler.rs",
+    "set-password/"
+   ],
+   "about": "Login, OPAQUE password protocol, JWT and refresh tokens, password reset and change",
+   "basis": "my own reading"
+  },
+  {
+   "name": "users",
+   "paths": [
+    "app/queries/create_user.graphql",
+    "app/queries/delete_user.graphql",
+    "app/queries/get_user_details.graphql",
+    "app/queries/list_users.graphql",
+    "app/queries/update_user.graphql",
+    "app/src/components/avatar.rs",
+    "app/src/components/create_user.rs",
+    "app/src/components/delete_user.rs",
+    "app/src/components/user_details.rs",
+    "app/src/components/user_details_form.rs",
+    "app/src/components/user_table.rs",
+    "crates/domain-model/src/model/user_attributes.rs",
+    "crates/domain-model/src/model/users.rs",
+    "crates/graphql-server/src/query/user.rs",
+    "crates/ldap/src/core/user.rs",
+    "crates/sql-backend-handler/src/sql_user_backend_handler.rs"
+   ],
+   "about": "User accounts across storage, LDAP, GraphQL and web UI",
+   "basis": "my own reading"
+  },
+  {
+   "name": "groups-and-memberships",
+   "paths": [
+    "app/queries/add_user_to_group.graphql",
+    "app/queries/create_group.graphql",
+    "app/queries/delete_group.graphql",
+    "app/queries/get_group_details.graphql",
+    "app/queries/get_group_list.graphql",
+    "app/queries/remove_user_from_group.graphql",
+    "app/queries/update_group.graphql",
+    "app/src/components/add_group_member.rs",
+    "app/src/components/add_user_to_group.rs",
+    "app/src/components/create_group.rs",
+    "app/src/components/delete_group.rs",
+    "app/src/components/group_details.rs",
+    "app/src/components/group_details_form.rs",
+    "app/src/components/group_table.rs",
+    "app/src/components/remove_user_from_group.rs",
+    "crates/domain-model/src/model/group_attributes.rs",
+    "crates/domain-model/src/model/groups.rs",
+    "crates/domain-model/src/model/memberships.rs",
+    "crates/graphql-server/src/query/group.rs",
+    "crates/ldap/src/core/group.rs",
+    "crates/sql-backend-handler/src/sql_group_backend_handler.rs"
+   ],
+   "about": "Groups and membership across storage, LDAP, GraphQL and web UI",
+   "basis": "my own reading"
+  },
+  {
+   "name": "attribute-schema",
+   "paths": [
+    "app/queries/create_group_attribute.graphql",
+    "app/queries/create_user_attribute.graphql",
+    "app/queries/delete_group_attribute.graphql",
+    "app/queries/delete_user_attribute.graphql",
+    "app/queries/get_group_attributes_schema.graphql",
+    "app/queries/get_user_attributes_schema.graphql",
+    "app/src/components/create_group_attribute.rs",
+    "app/src/components/create_user_attribute.rs",
+    "app/src/components/delete_group_attribute.rs",
+    "app/src/components/delete_user_attribute.rs",
+    "app/src/components/fragments/",
+    "app/src/components/group_schema_table.rs",
+    "app/src/components/user_schema_table.rs",
+    "app/src/infra/attributes.rs",
+    "app/src/infra/schema.rs",
+    "crates/domain-model/src/model/group_attribute_schema.rs",
+    "crates/domain-model/src/model/group_object_classes.rs",
+    "crates/domain-model/src/model/user_attribute_schema.rs",
+    "crates/domain-model/src/model/user_object_classes.rs",
+    "crates/domain/src/public_schema.rs",
+    "crates/domain/src/schema.rs",
+    "crates/graphql-server/src/query/attribute.rs",
+    "crates/graphql-server/src/query/schema.rs",
+    "crates/sql-backend-handler/src/sql_schema_backend_handler.rs",
+    "crates/validation/"
+   ],
+   "about": "Custom user/group attributes and object classes: definition, validation and management UI",
+   "basis": "my own reading"
+  },
+  {
+   "name": "ldap-protocol",
+   "paths": [
+    "crates/ldap/src/compare.rs",
+    "crates/ldap/src/core/error.rs",
+    "crates/ldap/src/core/mod.rs",
+    "crates/ldap/src/core/utils.rs",
+    "crates/ldap/src/create.rs",
+    "crates/ldap/src/delete.rs",
+    "crates/ldap/src/handler.rs",
+    "crates/ldap/src/lib.rs",
+    "crates/ldap/src/modify.rs",
+    "crates/ldap/src/search.rs",
+    "server/src/ldap_server.rs"
+   ],
+   "about": "LDAP server front end: bind, search, compare, create, modify, delete",
+   "basis": "directory"
+  },
+  {
+   "name": "graphql-api",
+   "paths": [
+    "crates/graphql-server/src/api.rs",
+    "crates/graphql-server/src/lib.rs",
+    "crates/graphql-server/src/mutation/",
+    "crates/graphql-server/src/query/filters.rs",
+    "crates/graphql-server/src/query/mod.rs",
+    "schema.graphql",
+    "server/src/graphql_server.rs",
+    "server/src/schema.rs"
+   ],
+   "about": "GraphQL administration API",
+   "basis": "documented"
+  },
+  {
+   "name": "sql-storage",
+   "paths": [
+    "crates/sql-backend-handler/src/lib.rs",
+    "crates/sql-backend-handler/src/logging.rs",
+    "crates/sql-backend-handler/src/sql_backend_handler.rs",
+    "crates/sql-backend-handler/src/sql_migrations.rs",
+    "crates/sql-backend-handler/src/sql_tables.rs"
+   ],
+   "about": "SQL implementation of the backend handlers: tables, migrations, connection",
+   "basis": "documented"
+  },
+  {
+   "name": "web-frontend-shell",
+   "paths": [
+    "app/src/components/app.rs",
+    "app/src/components/banner.rs",
+    "app/src/components/router.rs",
+    "app/src/lib.rs"
+   ],
+   "about": "Yew single-page app shell: routing, banner and app entry",
+   "basis": "documented"
+  },
+  {
+   "name": "email",
+   "paths": [
+    "server/src/mail.rs"
+   ],
+   "about": "Password-reset and test mail",
+   "basis": "my own reading"
+  },
+  {
+   "name": "server-runtime",
+   "paths": [
+    "server/src/cli.rs",
+    "server/src/configuration.rs",
+    "server/src/database_string.rs",
+    "server/src/healthcheck.rs",
+    "server/src/logging.rs",
+    "server/src/main.rs",
+    "server/src/mod.rs",
+    "server/src/tcp_server.rs",
+    "server/src/tls.rs"
+   ],
+   "about": "Binary entry point, CLI, configuration, TLS, HTTP server, healthcheck, logging",
+   "basis": "documented"
+  },
+  {
+   "name": "legacy-migration-tool",
+   "paths": [
+    "migration-tool/"
+   ],
+   "about": "Imports users and groups from another LDAP server via GraphQL",
+   "basis": "directory"
+  }
+ ],
+ "shared": [
+  "app/src/components/form/",
+  "app/src/components/mod.rs",
+  "app/src/components/select.rs",
+  "app/src/infra/api.rs",
+  "app/src/infra/common_component.rs",
+  "app/src/infra/form_utils.rs",
+  "app/src/infra/functional.rs",
+  "app/src/infra/graphql.rs",
+  "app/src/infra/mod.rs",
+  "app/src/infra/modal.rs",
+  "app/src/infra/tooltip.rs",
+  "crates/access-control/",
+  "crates/auth/src/access_control.rs",
+  "crates/domain-handlers/",
+  "crates/domain-model/src/error.rs",
+  "crates/domain-model/src/lib.rs",
+  "crates/domain-model/src/model/deserialize.rs",
+  "crates/domain-model/src/model/mod.rs",
+  "crates/domain-model/src/model/prelude.rs",
+  "crates/domain/src/deserialize.rs",
+  "crates/domain/src/lib.rs",
+  "crates/domain/src/requests.rs",
+  "crates/domain/src/types.rs",
+  "crates/frontend-options/",
+  "crates/sql-backend-handler/src/test_utils.rs",
+  "crates/test-utils/"
+ ]
+}

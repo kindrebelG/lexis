@@ -1,0 +1,172 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "Server code really imports web types both ways, e.g. admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/module/provider/RuleFieldExtractionUtility.java:27 (EntityFormModifier.java:20-21 are javadoc-mostly)."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "Entity code calls the pricing service context at core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/ProductOptionValueImpl.java:138-141, a real domain-service cycle."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/Category.java:462-484 exposes search-domain facet types while search uses catalog, a real cycle between features."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "order/domain takes only service/type enums and one DTO (core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/FulfillmentGroup.java:24-25, NullOrderImpl.java:33), the project's package convention."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "offer/domain imports only offer/service/type enums (core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/offer/domain/Offer.java:23-25), a layout convention."
+ },
+ {
+  "id": 5,
+  "label": "true-useful",
+  "note": "Payment service API returns web-layer handler types (common/src/main/java/org/broadleafcommerce/common/payment/service/AbstractPaymentGatewayConfigurationService.java:92-102)."
+ },
+ {
+  "id": 6,
+  "label": "true-useful",
+  "note": "A date utility reads the web request context (common/src/main/java/org/broadleafcommerce/common/util/BLCDateUtils.java:52)."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "module and validation are tightly cooperating halves of persistence (admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/service/persistence/module/BasicPersistenceModule.java:153-159)."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "catalog mostly takes just the InventoryType enum (core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/Category.java:599); Sku.java:27 is a javadoc-only import."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "form/component and form/entity are sibling parts of one view model (admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/form/component/ListGrid.java:53)."
+ },
+ {
+  "id": 10,
+  "label": "false",
+  "note": "module/ uses the condition types only in javadoc (common/src/main/java/org/broadleafcommerce/common/module/BroadleafModuleRegistration.java:28,43-44; ModulePresentUtil.java:38-39), so the dependency is one-way."
+ },
+ {
+  "id": 11,
+  "label": "true-idle",
+  "note": "Weaved enterprise templates mapping fulfillment band entities are ordinary JPA wiring (core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/weave/OptionalEnterpriseBandedPriceFulfillmentOptionTemplate.java:42-45)."
+ },
+ {
+  "id": 12,
+  "label": "false",
+  "note": "common/src/main/resources/common_style/js/lib/jquery-3.5.1.js:253 defines jQuery's own extend; it does not use the admin orbit plugin's."
+ },
+ {
+  "id": 13,
+  "label": "true-useful",
+  "note": "A DTO holds web form Tab objects (admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/dto/DynamicResultSet.java:21,79)."
+ },
+ {
+  "id": 14,
+  "label": "false",
+  "note": "common imports its own common.vendor.service.exception.PaymentException (common/src/main/java/org/broadleafcommerce/common/payment/service/AbstractExternalPaymentGatewayCall.java:20), not core's, and imports nothing from core."
+ },
+ {
+  "id": 15,
+  "label": "true-useful",
+  "note": "DTOs depend on server persistence types (admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/dto/CriteriaTransferObject.java:48, DynamicResultSet.java:70)."
+ },
+ {
+  "id": 16,
+  "label": "false",
+  "note": "XssRequestWrapper.java:24 imports org.owasp.esapi.errors.ValidationException, not openadmin's."
+ },
+ {
+  "id": 17,
+  "label": "false",
+  "note": "common/src/main/java/org/broadleafcommerce/common/extension/NativeMethodEntityExtensionHandler.java:49-50 mentions BroadleafRequestContext only in javadoc."
+ },
+ {
+  "id": 18,
+  "label": "true-useful",
+  "note": "The generic workflow package hosts a checkout-specific handler (core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/workflow/state/NullCheckoutRollbackHandler.java:33)."
+ },
+ {
+  "id": 19,
+  "label": "false",
+  "note": "SparseTranslationOverrideStrategy appears only in a javadoc link (common/src/main/java/org/broadleafcommerce/common/extension/TemplateOnlyQueryExtensionHandler.java:34)."
+ },
+ {
+  "id": 20,
+  "label": "true-idle",
+  "note": "An annotation naming the standard enumeration entity as its default is by design (common/src/main/java/org/broadleafcommerce/common/presentation/AdminPresentationDataDrivenEnumeration.java:44)."
+ },
+ {
+  "id": 21,
+  "label": "true-idle",
+  "note": "It is one call to a log sanitising utility (common/src/main/java/org/broadleafcommerce/common/locale/dao/LocaleDaoImpl.java:59)."
+ },
+ {
+  "id": 22,
+  "label": "true-idle",
+  "note": "Domain using an enum kept in service/type is the project's convention (common/src/main/java/org/broadleafcommerce/common/site/domain/Site.java:99)."
+ },
+ {
+  "id": 23,
+  "label": "false",
+  "note": "SiteImpl appears only in a javadoc link (common/src/main/java/org/broadleafcommerce/common/extension/NativeMethodEntityExtensionHandler.java:53)."
+ },
+ {
+  "id": 24,
+  "label": "true-idle",
+  "note": "Order is the central aggregate that pricing, offer and payment necessarily work on (core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/order/domain/Order.java:63)."
+ },
+ {
+  "id": 25,
+  "label": "true-idle",
+  "note": "PermissionType is an enumeration type (admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/security/service/type/PermissionType.java:32); handing it in would improve nothing."
+ },
+ {
+  "id": 26,
+  "label": "true-useful",
+  "note": "A static PersistenceManagerFactory locator is reached from factory and security, which service also uses (admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/server/factory/PersistencePackageFactoryImpl.java:188)."
+ },
+ {
+  "id": 27,
+  "label": "true-idle",
+  "note": "Two tiny classes differ only in the generic seed type (core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/checkout/service/workflow/CompositeActivity.java:24 vs pricing's :25)."
+ },
+ {
+  "id": 28,
+  "label": "true-useful",
+  "note": "Product and Sku admin forms repeat the same group keys with drift (core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/ProductAdminPresentation.java:130, SkuAdminPresentation.java:125)."
+ },
+ {
+  "id": 29,
+  "label": "true-useful",
+  "note": "The matching group order values are duplicated and must agree (core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/ProductAdminPresentation.java:155, SkuAdminPresentation.java:146)."
+ },
+ {
+  "id": 30,
+  "label": "true-useful",
+  "note": "Tab order constants are duplicated, Product lacking Advanced (core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/catalog/domain/SkuAdminPresentation.java:113, ProductAdminPresentation.java:119)."
+ },
+ {
+  "id": 31,
+  "label": "true-idle",
+  "note": "Small per-entity annotation ordering constants (core/broadleaf-framework/src/main/java/org/broadleafcommerce/core/search/domain/FieldAdminPresentation.java:51, IndexFieldAdminPresentation.java:51)."
+ },
+ {
+  "id": 32,
+  "label": "true-useful",
+  "note": "A 2620-line controller mixes request URL handling, DAO access and business rules (admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/controller/entity/AdminBasicEntityController.java:225,461,2555), though the 'files' evidence is only paths."
+ },
+ {
+  "id": 33,
+  "label": "false",
+  "note": "The cited 'storage' names are form metadata getters (admin/broadleaf-open-admin-platform/src/main/java/org/broadleafcommerce/openadmin/web/service/FormBuilderServiceImpl.java:342-367); its only DAO call is a class lookup at :1833."
+ }
+]

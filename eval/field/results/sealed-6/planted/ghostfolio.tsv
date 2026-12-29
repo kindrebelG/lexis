@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+ghostfolio	reversed	0	missed	apps/api/src/decorators | apps/api/src/decorators/allow-during-impersonation.decorator.ts :: apps/api/src/decorators/allow-during-impersonation.decorator.ts
+ghostfolio	reversed	1	missed	apps/api/src/decorators | apps/api/src/decorators/allow-during-impersonation.decorator.ts :: apps/api/src/decorators/allow-during-impersonation.decorator.ts
+ghostfolio	reversed	2	found	libs/common | libs/common/src/lib/enums/confirmation-dialog.type.ts :: libs/common/src/lib/enums/confirmation-dialog.type.ts
+ghostfolio	reversed	3	missed	apps/client/src/app/components | apps/client/src/app/components/account-detail-dialog/interfaces/interfaces.ts :: apps/client/src/app/components/account-detail-dialog/interfaces/interfaces.ts
+ghostfolio	reversed	4	missed	apps/api/src/decorators | apps/api/src/decorators/has-permission.decorator.ts :: apps/api/src/decorators/has-permission.decorator.ts
+ghostfolio	reversed	5	missed	apps/api/src/guards | apps/api/src/guards/has-permission.guard.ts :: apps/api/src/guards/has-permission.guard.ts
+ghostfolio	tangle	0	found	apps/api/src/app | apps/api/src/dtos :: apps/api/src/dtos/date-range-filter.dto.ts, apps/api/src/dtos/filter.dto.ts
+ghostfolio	tangle	1	found	apps/api/src/app | apps/api/src/guards :: apps/api/src/guards/custom-throttler.guard.ts, apps/api/src/guards/has-permission.guard.ts, apps/api/src/guards/impersonation-write.guard.ts, apps/api/src/guards/impersonation.guard.ts, apps/api/src/guards/oauth-callback.guard.ts, apps/api/src/guards/scope.guard.ts
+ghostfolio	tangle	2	found	apps/api/src/app | apps/api/src/dtos :: apps/api/src/dtos/date-range-filter.dto.ts, apps/api/src/dtos/filter.dto.ts
+ghostfolio	tangle	3	found	apps/api/src/app | apps/api/src/dtos :: apps/api/src/dtos/date-range-filter.dto.ts, apps/api/src/dtos/filter.dto.ts
+ghostfolio	tangle	4	found	apps/api/src/app/endpoints | apps/api/src/app/portfolio :: apps/api/src/app/portfolio/interfaces/snapshot-value.interface.ts, apps/api/src/app/portfolio/portfolio.module.ts, apps/api/src/app/portfolio/portfolio.service.ts
+ghostfolio	tangle	5	found	apps/api/src/guards | apps/api/src/helper :: apps/api/src/helper/bearer-token.helper.ts, apps/api/src/helper/execution-context.helper.ts
+ghostfolio	leak	0	found	apps/api/src/app/endpoints/oauth/interfaces/oauth-token-response.interface.ts :: apps/api/src/app/endpoints/oauth/interfaces/oauth-token-response.interface.ts
+ghostfolio	leak	1	found	libs/common/src/lib/dtos/oauth-authorize-preview.dto.ts :: libs/common/src/lib/dtos/oauth-authorize-preview.dto.ts
+ghostfolio	leak	2	found	apps/api/src/models/rules/regional-market-cluster-risk/emerging-markets.ts :: apps/api/src/models/rules/regional-market-cluster-risk/emerging-markets.ts
+ghostfolio	leak	3	found	apps/api/src/guards/has-permission.guard.ts :: apps/api/src/guards/has-permission.guard.ts
+ghostfolio	leak	4	missed	libs/common/src/lib/dtos/scraper-configuration.dto.ts :: libs/common/src/lib/dtos/scraper-configuration.dto.ts
+ghostfolio	leak	5	missed	apps/api/src/decorators/requires-scope.decorator.ts :: apps/api/src/decorators/requires-scope.decorator.ts
+ghostfolio	copied-type	0	found	AccessService :: apps/api/src/app/endpoints/ai/access.service.ts
+ghostfolio	copied-type	1	found	AssetController :: apps/client/src/app/pages/landing/asset.controller.ts
+ghostfolio	copied-type	2	found	GfZenPageComponent :: apps/client/src/app/pages/blog/2026/11/black-weeks-2026/zen-page.component.ts
+ghostfolio	copied-type	3	missed	PublicKeyCredentialUserEntityJSON :: apps/api/src/models/rules/regional-market-cluster-risk/interfaces/simplewebauthn.interface.ts
+ghostfolio	copied-type	4	found	FeeRatioTotalInvestmentVolume :: apps/api/src/models/rules/currency-cluster-risk/fee-ratio-total-investment-volume.ts
+ghostfolio	copied-type	5	found	OAuthAuthorizeConsentDto :: libs/ui/src/lib/tags-selector/interfaces/oauth-authorize-consent.dto.ts
+ghostfolio	copied-directory	0	found	apps/api/src/app/endpoints/mcp_v2 :: apps/api/src/app/endpoints/mcp_v2/mcp.controller.ts, apps/api/src/app/endpoints/mcp_v2/mcp.module.ts, apps/api/src/app/endpoints/mcp_v2/mcp.schemas.ts, apps/api/src/app/endpoints/mcp_v2/mcp.service.ts, apps/api/src/app/endpoints/mcp_v2/mcp.test-utils.ts
+ghostfolio	copied-directory	1	found	apps/api/src/app/portfolio/interfaces_v2 :: apps/api/src/app/portfolio/interfaces_v2/accumulated-values.interface.ts, apps/api/src/app/portfolio/interfaces_v2/average-investment-item.interface.ts, apps/api/src/app/portfolio/interfaces_v2/date-query.interface.ts, apps/api/src/app/portfolio/interfaces_v2/date-range-interval.interface.ts, apps/api/src/app/portfolio/interfaces_v2/get-value-object.inte
+ghostfolio	copied-directory	2	found	apps/api/src/app/endpoints/auth_v2 :: apps/api/src/app/endpoints/auth_v2/access-token-login.dto.ts, apps/api/src/app/endpoints/auth_v2/api-key.strategy.ts, apps/api/src/app/endpoints/auth_v2/auth.controller.ts, apps/api/src/app/endpoints/auth_v2/auth.module.ts, apps/api/src/app/endpoints/auth_v2/auth.service.ts, apps/api/src/app/endpoints/auth_v2/exchange-oauth-login-code.dto.ts, apps/api/src/app/
+ghostfolio	copied-directory	3	found	apps/api/src/app/endpoints/auth_v2 :: apps/api/src/app/endpoints/auth_v2/access-token-login.dto.ts, apps/api/src/app/endpoints/auth_v2/api-key.strategy.ts, apps/api/src/app/endpoints/auth_v2/auth.controller.ts, apps/api/src/app/endpoints/auth_v2/auth.module.ts, apps/api/src/app/endpoints/auth_v2/auth.service.ts, apps/api/src/app/endpoints/auth_v2/exchange-oauth-login-code.dto.ts, apps/api/src/app/
+ghostfolio	copied-directory	4	found	libs/common/src/lib_v2 :: libs/common/src/lib_v2/calculation-helper.ts, libs/common/src/lib_v2/chart-helper.ts, libs/common/src/lib_v2/class-transformer.ts, libs/common/src/lib_v2/config.ts, libs/common/src/lib_v2/helper.ts, libs/common/src/lib_v2/permissions.ts, libs/common/src/lib_v2/personal-finance-tools.ts, libs/common/src/lib_v2/scopes.ts
+ghostfolio	copied-directory	5	found	apps/api/src/app/endpoints/oauth_v2 :: apps/api/src/app/endpoints/oauth_v2/oauth-authorize.controller.ts, apps/api/src/app/endpoints/oauth_v2/oauth-authorize.service.ts, apps/api/src/app/endpoints/oauth_v2/oauth-client.service.ts, apps/api/src/app/endpoints/oauth_v2/oauth-metadata.controller.ts, apps/api/src/app/endpoints/oauth_v2/oauth-storage.service.ts, apps/api/src/app/endpoints/oauth_v2/oauth
+ghostfolio	harmless	0	same	

@@ -1,0 +1,1190 @@
+[
+ {
+  "id": 2,
+  "kind": "many-concerns",
+  "subject": "src/Api/Utilities/ServiceCollectionExtensions.cs",
+  "says": "137 lines, used by at least 0 files: speaks of the business and of security, the network, files and processes",
+  "exhibits": [
+   {
+    "line": 18,
+    "path": "src/Api/Utilities/ServiceCollectionExtensions.cs",
+    "text": "business: `ServiceCollectionExtensions`, `IServiceCollection`, `ApiExplorerGroupConvention`, `PublicGroupName`, `Contact` and 18 more"
+   },
+   {
+    "line": 43,
+    "path": "src/Api/Utilities/ServiceCollectionExtensions.cs",
+    "text": "security: `authorization`, `BearerFormat`, `IAuthorizationHandler`, `VaultExportAuthorizationHandler`, `SecurityTaskAuthorizationHandler` and 3 more"
+   },
+   {
+    "line": 23,
+    "path": "src/Api/Utilities/ServiceCollectionExtensions.cs",
+    "text": "the network: `IWebHostEnvironment`, `ApiExplorerGroupConvention`, `OpenApiInfo`, `OpenApiContact`, `Uri` and 21 more"
+   },
+   {
+    "line": 39,
+    "path": "src/Api/Utilities/ServiceCollectionExtensions.cs",
+    "text": "files and processes: `folders`, `BaseDirectory`, `Directory`, `EnumerateFiles`, `File` and 2 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 3,
+  "kind": "many-concerns",
+  "subject": "util/Setup/Program.cs",
+  "says": "470 lines, used by at least 0 files: speaks of the business and of storage, the network, files and processes",
+  "exhibits": [
+   {
+    "line": 14,
+    "path": "util/Setup/Program.cs",
+    "text": "business: `ReadQuestion`, `CultureInfo`, `DefaultThreadCurrentCulture`, `domain`, `Domain` and 12 more"
+   },
+   {
+    "line": 105,
+    "path": "util/Setup/Program.cs",
+    "text": "storage: `database`, `Database`, `PrepareAndMigrateDatabase`, `vaultConnectionString`, `MigrateMsSqlDatabaseWithRetries`"
+   },
+   {
+    "line": 16,
+    "path": "util/Setup/Program.cs",
+    "text": "the network: `GetHttpClient`, `HttpClient`, `HostOS`, `sslManagedLetsEncrypt`, `SslManagedLetsEncrypt` and 12 more"
+   },
+   {
+    "line": 13,
+    "path": "util/Setup/Program.cs",
+    "text": "files and processes: `RootDirectory`, `os`, `HostOS`, `EnvironmentFileBuilder`, `environmentFileBuilder` and 3 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 6,
+  "kind": "hub",
+  "subject": "src/Core/AdminConsole/",
+  "says": "goes both ways with 13 directories beside it: 413 links in, 549 out",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "src/Core/AdminConsole/Repositories/IOrganizationUserRepository.cs",
+    "text": "`IOrganizationUserRepository` is taken by 9 of them"
+   },
+   {
+    "line": 3,
+    "path": "src/Core/AdminConsole/Enums/OrganizationUserType.cs",
+    "text": "`OrganizationUserType` is taken by 9 of them"
+   },
+   {
+    "line": 14,
+    "path": "src/Core/AdminConsole/Repositories/IOrganizationRepository.cs",
+    "text": "`IOrganizationRepository` is taken by 8 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `IOrganizationUserRepository`, and have src/Core/AdminConsole/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 7,
+  "kind": "hub",
+  "subject": "src/Core/Auth/",
+  "says": "goes both ways with 12 directories beside it: 78 links in, 220 out",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "src/Core/Auth/Identity/IdentityClientType.cs",
+    "text": "`IdentityClientType` is taken by 4 of them"
+   },
+   {
+    "line": 3,
+    "path": "src/Core/Auth/Enums/TwoFactorProviderType.cs",
+    "text": "`TwoFactorProviderType` is taken by 3 of them"
+   },
+   {
+    "line": 5,
+    "path": "src/Core/Auth/IdentityServer/ApiScopes.cs",
+    "text": "`ApiScopes` is taken by 2 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/Core/Dirt/ reaches at least `User` through `identityclienttype`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/Core/Context/ reaches at least `AccessConnector`, `Send`, `ServiceAccount` through `identityclienttype`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "src/Core/Services/ reaches at least `AccessConnector`, `Organization`, `Send`, `ServiceAccount`, `User` through `identityclienttype`"
+   }
+  ],
+  "action": "Nothing in it is taken by most of them. See whether what they take and what puts them together are two things that share src/Core/Auth/."
+ },
+ {
+  "id": 12,
+  "kind": "against-the-grain",
+  "subject": "util/Seeder/Data/",
+  "says": "is used by util/Seeder/Options/ (15 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 17,
+    "path": "util/Seeder/Data/GeneratorContext.cs",
+    "text": "uses `OrganizationVaultOptions` of util/Seeder/Options/OrganizationVaultOptions.cs"
+   }
+  ],
+  "action": "Hand these to util/Seeder/Data/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 15,
+  "kind": "against-the-grain",
+  "subject": "src/Core/KeyManagement/Models/Data/",
+  "says": "is used by src/Core/KeyManagement/Models/Api/ (13 links), but reaches back into it in 1 place",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "src/Core/KeyManagement/Models/Data/KeyConnectorKeysData.cs",
+    "text": "uses `AccountKeysRequestModel` of src/Core/KeyManagement/Models/Api/Request/AccountKeysRequestModel.cs"
+   }
+  ],
+  "action": "Hand these to src/Core/KeyManagement/Models/Data/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 20,
+  "kind": "against-the-grain",
+  "subject": "src/Core/Billing/Services/",
+  "says": "is used by src/Core/Billing/Organizations/ (15 links), but reaches back into it in 2 places",
+  "exhibits": [
+   {
+    "line": 19,
+    "path": "src/Core/Billing/Services/ILicensingService.cs",
+    "text": "uses `OrganizationLicense` of src/Core/Billing/Organizations/Models/OrganizationLicense.cs"
+   },
+   {
+    "line": 355,
+    "path": "src/Core/Billing/Services/Implementations/LicensingService.cs",
+    "text": "uses `OrganizationLicense` of src/Core/Billing/Organizations/Models/OrganizationLicense.cs"
+   }
+  ],
+  "action": "Move src/Core/Billing/Organizations/Models/OrganizationLicense.cs out of src/Core/Billing/Organizations/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 21,
+  "kind": "against-the-grain",
+  "subject": "util/Seeder/Models/",
+  "says": "is used by util/Seeder/Factories/ (22 links), but reaches back into it in 3 places",
+  "exhibits": [
+   {
+    "line": 35,
+    "path": "util/Seeder/Models/CipherSeed.cs",
+    "text": "uses `CipherEncryption` of util/Seeder/Factories/CipherEncryption.cs"
+   },
+   {
+    "line": 185,
+    "path": "util/Seeder/Models/CipherSeed.cs",
+    "text": "uses `LoginCipherSeeder` of util/Seeder/Factories/LoginCipherSeeder.cs"
+   },
+   {
+    "line": 23,
+    "path": "util/Seeder/Models/SeedModels.cs",
+    "text": "uses `CipherEncryption` of util/Seeder/Factories/CipherEncryption.cs"
+   }
+  ],
+  "action": "Hand these to util/Seeder/Models/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 26,
+  "kind": "entangled",
+  "subject": "src/Core/ and src/Libraries/",
+  "says": "use each other: 133 links from src/Libraries/ to src/Core/, 76 back",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "src/Core/AdminConsole/Repositories/ICollectionRepository.cs",
+    "text": "uses `IRepository` of src/Libraries/Data/Repositories/IRepository.cs, as do 41 other files of src/Core/"
+   },
+   {
+    "line": 10,
+    "path": "src/Core/AdminConsole/Entities/OrganizationInviteLink.cs",
+    "text": "uses `ITableObject` of src/Libraries/Data/Entities/ITableObject.cs, as do 25 other files of src/Core/"
+   },
+   {
+    "line": 181,
+    "path": "src/Core/Billing/Premium/Commands/UpgradePremiumToOrganizationCommand.cs",
+    "text": "uses `NotificationTarget` of src/Libraries/Push.Infrastructure/NotificationTarget.cs, as do 4 other files of src/Core/"
+   }
+  ],
+  "action": "src/Core/ takes only `CombGuid`, `IBaseRepository`, `IRepository`, `ITableObject`, `NotificationTarget` from src/Libraries/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 31,
+  "kind": "written-twice",
+  "subject": "util/MySqlMigrations/, util/PostgresMigrations/, util/SqliteMigrations/",
+  "says": "declare 185 of the same concepts, each for itself; 100 have begun to differ",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20261124094506_AccessAuditEventIpAddressDeviceType.cs",
+    "text": "`AccessAuditEventIpAddressDeviceType`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20261116104944_AccessLeaseSweptDate.cs",
+    "text": "`AccessLeaseSweptDate`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260925154519_AddAccessAuditEvent.cs",
+    "text": "`AddAccessAuditEvent`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260812123326_AddAccessRequestAndLease.cs",
+    "text": "`AddAccessRequestAndLease`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260810104512_AddAccessRule.cs",
+    "text": "`AddAccessRule`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20240112180915_AddAuthTableIndexes.cs",
+    "text": "`AddAuthTableIndexes`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20240104162658_AddCipherIdToSend.cs",
+    "text": "`AddCipherIdToSend`: has also `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20240703182722_AddClientIdToProviderInvoiceItem.cs",
+    "text": "`AddClientIdToProviderInvoiceItem`: has also `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20241004154527_AddClientOrganizationMigrationRecordTable.cs",
+    "text": "`AddClientOrganizationMigrationRecordTable`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20250213140357_AddColumn_ProviderDiscountId.cs",
+    "text": "`AddColumn_ProviderDiscountId`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260514203232_AddDeviceClientVersion.cs",
+    "text": "`AddDeviceClientVersion`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20261022181720_AddEventPamAccessIds.cs",
+    "text": "`AddEventPamAccessIds`: has also `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260710120000_AddEventSendId.cs",
+    "text": "`AddEventSendId`: has also `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20261118150241_AddExternalNameToOrganizationUser.cs",
+    "text": "`AddExternalNameToOrganizationUser`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20250619185012_AddFiltersToOrganizationIntegrationConfiguration.cs",
+    "text": "`AddFiltersToOrganizationIntegrationConfiguration`: has also `Annotation`"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20260204232320_AddGatewayIndexes.Designer.cs",
+    "text": "`AddGatewayIndexes`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 5,
+    "path": "util/PostgresMigrations/Migrations/20220420171153_AddInstallationIdToEvents.cs",
+    "text": "`AddInstallationIdToEvents`: lacks `OldAnnotation`, `collation`"
+   },
+   {
+    "line": 7,
+    "path": "util/MySqlMigrations/Migrations/20230522030836_AddKeysToDevice.cs",
+    "text": "`AddKeysToDevice`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260303152538_AddMasterPasswordSaltToUserTable.cs",
+    "text": "`AddMasterPasswordSaltToUserTable`: has also `Annotation`"
+   },
+   {
+    "line": 5,
+    "path": "util/PostgresMigrations/Migrations/20210920201829_AddMaxAutoscaleSeatsToOrganization.cs",
+    "text": "`AddMaxAutoscaleSeatsToOrganization`: lacks `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20250207204741_AddOptionalNotificationTaskId.cs",
+    "text": "`AddOptionalNotifificationTaskId`: has also `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20250603133713_AddOrgUserDefaultCollection.cs",
+    "text": "`AddOrgUserDefaultCollection`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260814175742_AddOrganizationDeleteTask.cs",
+    "text": "`AddOrganizationDeleteTask`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20261015191938_AddOrganizationKeyIdToOrganization.cs",
+    "text": "`AddOrganizationKeyIdToOrganization`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260518143207_AddOrganizationPlanMigrationCohort.cs",
+    "text": "`AddOrganizationPlanMigrationCohort`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260227221956_AddOrganizationReportFileColumn.cs",
+    "text": "`AddOrganizationReportFileColumn`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20261124163854_AddPamPendingAccessEnd.cs",
+    "text": "`AddPamPendingAccessEnd`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20261014151653_AddPamRotation.cs",
+    "text": "`AddPamRotation`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20261021190131_AddPamWrappedKey.cs",
+    "text": "`AddPamWrappedKey`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260721182222_AddProviderIdToPlayItem.cs",
+    "text": "`AddProviderIdToPlayItem`: has also `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20261208065923_AddResetPasswordKeyContainedKeyIdToOrganizationUser.cs",
+    "text": "`AddResetPasswordKeyContainedKeyIdToOrganizationUser`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20240216170327_AddSecretAccessPolicies.cs",
+    "text": "`AddSecretAccessPolicies`: has also `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260203083629_AddSubscriptionDiscountTable.cs",
+    "text": "`AddSubscriptionDiscountTable`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20240109215338_AddTableIndexes.cs",
+    "text": "`AddTableIndexes`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20241126185456_AddTable_OrganizationInstallation.cs",
+    "text": "`AddTable_OrganizationInstallation`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260731132733_AddUserKeyIdToUser.cs",
+    "text": "`AddUserKeyIdToUser`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260814084834_AddV2UpgradeTokenToOrganizationUser.cs",
+    "text": "`AddV2UpgradeTokenToOrganizationUser`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20250910211149_AddingMAEventLog.cs",
+    "text": "`AddingMAEventLog`: has also `collation`"
+   },
+   {
+    "line": 6,
+    "path": "util/MySqlMigrations/Migrations/20221115030843_AvatarColor.cs",
+    "text": "`AvatarColor`: has also `Annotation`"
+   },
+   {
+    "line": 7,
+    "path": "util/MySqlMigrations/Migrations/20230208212115_CipherKeyUpdate.cs",
+    "text": "`CipherKeyUpdate`: has also `Annotation`"
+   },
+   {
+    "line": 7,
+    "path": "util/MySqlMigrations/Migrations/20230523223530_ClientSecretHash.cs",
+    "text": "`ClientSecretHash`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260407135050_CreateOrganizationInviteLink.cs",
+    "text": "`CreateOrganizationInviteLink`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260108193951_CreatePlayItem.cs",
+    "text": "`CreatePlayItem`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20261017122324_CreateTwoFactorRememberToken.cs",
+    "text": "`CreateTwoFactorRememberToken`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20251009152659_CreatingSecretVersionTables.cs",
+    "text": "`CreatingSecretVersionTables`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 7,
+    "path": "src/Libraries/DataMigrations/DataMigrationState.cs",
+    "text": "`DataMigrationState`: lacks `Column`, `CreateIndex`, `CreateTable`, `Down` and 15 more"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20240702142224_DistributedCache.cs",
+    "text": "`DistributedCache`: has also `Annotation`"
+   },
+   {
+    "line": 16,
+    "path": "util/PostgresMigrations/Migrations/20230428130737_EFUpdate.Designer.cs",
+    "text": "`EFUpdate`: has also `NpgsqlModelBuilderExtensions`, `NpgsqlPropertyBuilderExtensions`, `UseCollation`, `UseIdentityByDefaultColumn` and 1 more"
+   },
+   {
+    "line": 7,
+    "path": "util/PostgresMigrations/Migrations/20221209020447_EventsDomainName.cs",
+    "text": "`EventsDomainName`: lacks `Annotation`"
+   },
+   {
+    "line": 7,
+    "path": "util/MySqlMigrations/Migrations/20230113175447_Fix Navigation Properties.cs",
+    "text": "`FixNavigationProperties`: has also `collation`"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20241105195202_FixPasswordHealthReportApplication.Designer.cs",
+    "text": "`FixPasswordHealthReportApplication`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20240909181805_GenerateDuoSDKVersion4TwoFactorMetadata.Designer.cs",
+    "text": "`GenerateDuoSDKVersion4TwoFactorMetadata`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 16,
+    "path": "util/PostgresMigrations/Migrations/20231214162542_GrantIdWithIndexes.Designer.cs",
+    "text": "`GrantIdWithIndexes`: has also `NpgsqlModelBuilderExtensions`, `NpgsqlPropertyBuilderExtensions`, `UseCollation`, `UseIdentityByDefaultColumn` and 1 more"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20240701175219_Net8Sync.Designer.cs",
+    "text": "`Net8Sync`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20240909133252_NotificationCenter.cs",
+    "text": "`NotificationCenter`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20250213120818_NotificationCenterBodyLength.Designer.cs",
+    "text": "`NotificationCenterBodyLength`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20250422201106_OICCascadeDelete.Designer.cs",
+    "text": "`OICCascadeDelete`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 7,
+    "path": "util/PostgresMigrations/Migrations/20221114192912_OrganizationDomainClaim.cs",
+    "text": "`OrganizationDomainClaim`: lacks `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20250325231708_OrganizationIntegrations.cs",
+    "text": "`OrganizationIntegrations`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20260721105844_OrganizationInviteLinkCodeProtection.Designer.cs",
+    "text": "`OrganizationInviteLinkCodeProtection`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260630144227_OrganizationInviteLinkInviteBlob.cs",
+    "text": "`OrganizationInviteLinkInviteBlob`: has also `Annotation`"
+   },
+   {
+    "line": 5,
+    "path": "util/MySqlMigrations/Migrations/20211108225243_OrganizationSponsorship.cs",
+    "text": "`OrganizationSponsorship`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20240826231350_OrganizationUserAccessAllDefaultValue.cs",
+    "text": "`OrganizationUserAccessAllDefaultValue`: has also `Annotation`"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20251212171212_OrganizationUsersGetPremiumIndex.Designer.cs",
+    "text": "`OrganizationUsersGetPremiumIndex`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20250326092653_PM17830_AdminInitiatedSponsorships.cs",
+    "text": "`PM17830_AdminInitiatedSponsorships`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20241031154652_PasswordHealthReportApplication.cs",
+    "text": "`PasswordHealthReportApplication`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 7,
+    "path": "util/PostgresMigrations/Migrations/20220830163921_PasswordlessAuthRequests.cs",
+    "text": "`PasswordlessAuthRequests`: has also `AlterColumn`, `oldClrType`, `oldNullable`, `oldType`, lacks `Annotation`, `collation`, `maxLength`"
+   },
+   {
+    "line": 7,
+    "path": "util/MySqlMigrations/Migrations/20221226164641_ProviderAddProviderTypeBillingPhone.cs",
+    "text": "`ProviderAddProviderTypeBillingPhone`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20240606152409_ProviderInvoiceItem.cs",
+    "text": "`ProviderInvoiceItem`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 5,
+    "path": "util/PostgresMigrations/Migrations/20210709092227_RemoveProviderOrganizationProviderUser.cs",
+    "text": "`RemoveProviderOrganizationProviderUser`: lacks `Annotation`, `collation`, `defaultValue`"
+   },
+   {
+    "line": 13,
+    "path": "util/MySqlMigrations/Migrations/20220121092546_RemoveU2F.Designer.cs",
+    "text": "`RemoveU2F`: lacks `IdentityByDefaultColumn`, `NpgsqlValueGenerationStrategy`, `UseCollation`"
+   },
+   {
+    "line": 7,
+    "path": "util/MySqlMigrations/Migrations/20230106122006_SecretsManager.cs",
+    "text": "`SecretsManager`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 7,
+    "path": "util/MySqlMigrations/Migrations/20230213133250_SecretsManagerEvent.cs",
+    "text": "`SecretsManagerEvent`: has also `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20241112001902_SecurityTasks.cs",
+    "text": "`SecurityTasks`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 6,
+    "path": "util/PostgresMigrations/Migrations/20220322183505_SelfHostF4E.cs",
+    "text": "`SelfHostF4E`: lacks `Annotation`, `collation`"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20251218153214_SendAuthTypeAndEmailLength.Designer.cs",
+    "text": "`SendAuthTypeAndEmailLength`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260508004721_SendKeyAndDataNotNull.cs",
+    "text": "`SendKeyAndDataNotNull`: has also `Annotation`, `OldAnnotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20240308141726_SetupProviderBilling.cs",
+    "text": "`SetupProviderBilling`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 5,
+    "path": "util/PostgresMigrations/Migrations/20220411190525_SponsorshipBulkActions.cs",
+    "text": "`SponsorshipBulkActions`: lacks `OldAnnotation`, `collation`"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20250429113731_SsoExternalId.Designer.cs",
+    "text": "`SsoExternalId`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 7,
+    "path": "util/MySqlMigrations/Migrations/20230605183142_TdeAdminApproval.cs",
+    "text": "`TdeAdminApproval`: has also `collation`"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20240703192754_UpdateNullConstraints.Designer.cs",
+    "text": "`UpdateNullConstraints`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20240703205907_UpdateNullConstraintsAdminConsole.Designer.cs",
+    "text": "`UpdateNullConstraintsAdminConsole`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20260212191908_UpdateProviderGatewayColumnLengths.Designer.cs",
+    "text": "`UpdateProviderGatewayColumnLengths`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20260224100001_UseMyItemsDataMigration.Designer.cs",
+    "text": "`UseMyItemsDataMigration`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20251013083703_UserCryptoV2.cs",
+    "text": "`UserCryptoV2`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260219164247_V2UpgradeToken.cs",
+    "text": "`V2UpgradeToken`: has also `Annotation`"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20261215185527_WebAuthnCredentialEncryptedUserKeyMaxLength.Designer.cs",
+    "text": "`WebAuthnCredentialEncryptedUserKeyMaxLength`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20261207043457_WebAuthnCredentialPublicKeyLength.Designer.cs",
+    "text": "`WebAuthnCredentialPublicKeyLength`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20231213032050_WebAuthnLoginCredentials.cs",
+    "text": "`WebAuthnLoginCredentials`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20250522205018_2025-05-20_00_AddSendEmails.cs",
+    "text": "`_20250520_00_AddSendEmails`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20250609182150_2025-06-09_00_AddMemberAccessReportStoreProcedure.sql.cs",
+    "text": "`_20250609_00_AddMemberAccessReportStoreProceduresql`: has also `Annotation`, `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20250613215532_2025-06-13-00_OrganizationReport.sql.cs",
+    "text": "`_2025061300_OrganizationReportsql`: has also `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20250702155123_2025-06-26_00_AlterOrganizationReport.sql.cs",
+    "text": "`_20250626_00_AlterOrganizationReportsql`: has also `Annotation`, lacks `defaultValue`"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20250702155151_2025-07-01_00_AlterOrganizationApplication.sql.Designer.cs",
+    "text": "`_20250701_00_AlterOrganizationApplicationsql`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20250717164642_20250717_AddingProjectIdToEvent.cs",
+    "text": "`_20250717_AddingProjectIdToEvent`: has also `collation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20250825064449_2025-08-22_00_AlterOrganizationReport.cs",
+    "text": "`_20250822_00_AlterOrganizationReport`: has also `Annotation`"
+   },
+   {
+    "line": 16,
+    "path": "util/MySqlMigrations/Migrations/20250829194438_2025-08-22_01_AddOrganizationReportStoredProcedures.Designer.cs",
+    "text": "`_20250822_01_AddOrganizationReportStoredProcedures`: has also `AutoIncrementColumns`, `MySqlModelBuilderExtensions`, `MySqlPropertyBuilderExtensions`, `UseMySqlIdentityColumn`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260117234040_2026-01-17_00_Send_EmailHashes.cs",
+    "text": "`_20260117_00_Send_EmailHashes`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/MySqlMigrations/Migrations/20260204191943_2026-02-03_00_Send_Remove_EmailHashes_Column.cs",
+    "text": "`_20260203_00_Send_Remove_EmailHashes_Column`: has also `Annotation`"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20230824202447_ACCESSPOLICY_ADD_DELETE_CASCADE.cs",
+    "text": "`ACCESSPOLICY_ADD_DELETE_CASCADE`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20261113145148_AccessAuditEventSubjectIndexes.cs",
+    "text": "`AccessAuditEventSubjectIndexes`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20261113114056_AccessLeaseCollectionIdActionNotAfterIndex.cs",
+    "text": "`AccessLeaseCollectionIdActionNotAfterIndex`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20250829152204_AddArchivedDateToCipher.cs",
+    "text": "`AddArchivedDateToCipher`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20251217190840_AddAuthTypeToSend.cs",
+    "text": "`AddAuthTypeToSend`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20251010142249_AddAutoConfirmUserToOrg.cs",
+    "text": "`AddAutoConfirmUserToOrg`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20251203174911_AddCipherArchives.cs",
+    "text": "`AddCipherArchives`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20260622125833_AddCohortAssignmentExportByCohortId.cs",
+    "text": "`AddCohortAssignmentExportByCohortId`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20260414141858_AddDeviceLastActivityDate.cs",
+    "text": "`AddDeviceLastActivityDate`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20260710120001_AddEventSendIdIndex.cs",
+    "text": "`AddEventSendIdIndex`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20260410132659_AddExemptFromBillingAutomationToOrganization.cs",
+    "text": "`AddExemptFromBillingAutomationToOrganization`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20241202201943_AddInstallationLastActivityDateColumn.cs",
+    "text": "`AddInstallationLastActivityDateColumn`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20261023133455_AddInviteReminderColumnsToOrganizationUser.cs",
+    "text": "`AddInviteReminderColumnsToOrganizationUser`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20260514011437_AddLastApiKeyRotationDateToUserTable.cs",
+    "text": "`AddLastApiKeyRotationDateToUserTable`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20251112155845_AddMaxStorageGbIncreasedColumn.cs",
+    "text": "`AddMaxStorageGbIncreasedColumn`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20260723174900_AddPamOrganizationUser.cs",
+    "text": "`AddPamOrganizationUser`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20261123105245_AddPamRotationJobConfigCreationDateIndex.cs",
+    "text": "`AddPamRotationJobConfigCreationDateIndex`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20261006141605_AddPamSeatMinimumToOrganization.cs",
+    "text": "`AddPamSeatMinimumToOrganization`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20260921161629_AddPamSeatsToOrganization.cs",
+    "text": "`AddPamSeatsToOrganization`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20260723180301_AddRenewalNotificationSentDateToOrganizationPlanMigrationCohortAssignment.cs",
+    "text": "`AddRenewalNotificationSentDateToOrganizationPlanMigrationCohortAssignment`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20261130174605_AddReversePremiumTrialToUser.cs",
+    "text": "`AddReversePremiumTrialToUser`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20260409143838_AddRevocationReasonToOrganizationUser.cs",
+    "text": "`AddRevocationReasonToOrganizationUser`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "util/PostgresMigrations/Migrations/20230530114251_AddSecretsManagerBillingFieldToOrganization.cs",
+    "text": "`AddSecretsManagerBillingFieldToOrganization`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20261211183852_AddSendCipherIdIndex.cs",
+    "text": "`AddSendCipherIdIndex`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20260518153215_AddStatusNewToOrganizationUser.cs",
+    "text": "`AddStatusNewToOrganizationUser`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20231229202259_AddToolsTableIndexes.cs",
+    "text": "`AddToolsTableIndexes`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20260416150559_AddUseInviteLinksToOrganization.cs",
+    "text": "`AddUseInviteLinksToOrganization`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20260224100000_AddUseMyItemsToOrganization.cs",
+    "text": "`AddUseMyItemsToOrganization`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20250513151148_AddUseOrganizationDomains.cs",
+    "text": "`AddUseOrganizationDomains`: the same names"
+   },
+   {
+    "line": 9,
+    "path": "util/PostgresMigrations/Migrations/20250513151149_AddUseOrganizationDomainsData.cs",
+    "text": "`AddUseOrganizationDomainsData`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20260616115825_AddUsePamToOrganization.cs",
+    "text": "`AddUsePamToOrganization`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20241125185635_AddUseRiskInsightsFlag.cs",
+    "text": "`AddUseRiskInsightsFlag`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20250926144506_AddingIndexToEvents.cs",
+    "text": "`AddingIndexToEvents`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20251126165420_AddingdisableSMAdsForUsersToLicense.cs",
+    "text": "`AddingdisableSMAdsForUsersToLicense`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20231025225548_AdminCollectionItemAccess.cs",
+    "text": "`AdminCollectionItemAccess`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20250716205125_AllowNullEventTypeOrganizationIntegrationConfiguration.cs",
+    "text": "`AllowNullEventTypeOrganizationIntegrationConfiguration`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/SqliteMigrations/Migrations/20250304204635_AlterAuthRequestTable.cs",
+    "text": "`AlterAuthRequestTable`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20241219035734_AlterUser_AddVerifyDevice.cs",
+    "text": "`AlterUser_AddVerifyDevice`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "util/SqliteMigrations/Migrations/20230315121314_AuthRequestRemoveFingerprintPhrase.cs",
+    "text": "`AuthRequestRemoveFingerprintPhrase`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20261119190410_DeleteSecretVersionHistory.cs",
+    "text": "`DeleteSecretVersionHistory`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20260922110129_DerivePamStatusFromAction.cs",
+    "text": "`DerivePamStatusFromAction`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20241031170505_DeviceActivation.cs",
+    "text": "`DeviceActivation`: the same names"
+   },
+   {
+    "line": 5,
+    "path": "util/PostgresMigrations/Migrations/20220524170740_DeviceUnknownVerification.cs",
+    "text": "`DeviceUnknownVerification`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20240902034902_DropGroupAccessAll.cs",
+    "text": "`DropGroupAccessAll`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20250116163219_DropLimitCollectionCreationDeletion.cs",
+    "text": "`DropLimitCollectionCreationDeletion`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20240723011507_DropOrganizationFlexibleCollections.cs",
+    "text": "`DropOrganizationFlexibleCollections`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20240924010547_DropOrganizationUserAccessAll.cs",
+    "text": "`DropOrganizationUserAccessAll`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20240425111446_EnableOrgsCollectionEnhancements.cs",
+    "text": "`EnableOrgsCollectionEnhancements`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "util/PostgresMigrations/Migrations/20220927142152_EventsSystemUser.cs",
+    "text": "`EventsSystemUser`: the same names"
+   },
+   {
+    "line": 5,
+    "path": "util/PostgresMigrations/Migrations/20220301211818_FailedLoginCaptcha.cs",
+    "text": "`FailedLoginCaptcha`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20240828101424_FinalFlexibleCollectionsDataMigrations.cs",
+    "text": "`FinalFlexibleCollectionsDataMigrations`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20240811224848_GroupAccessAllDefaultValue.cs",
+    "text": "`GroupAccessAllDefaultValue`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "util/PostgresMigrations/Migrations/20230124132215_KDFOptions.cs",
+    "text": "`KDFOptions`: the same names"
+   },
+   {
+    "line": 5,
+    "path": "util/PostgresMigrations/Migrations/20211108041547_KeyConnector.cs",
+    "text": "`KeyConnector`: the same names"
+   },
+   {
+    "line": 5,
+    "path": "util/PostgresMigrations/Migrations/20211115142623_KeyConnectorFlag.cs",
+    "text": "`KeyConnectorFlag`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "util/PostgresMigrations/Migrations/20230201192558_LastUserDates.cs",
+    "text": "`LastUserDates`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20230807181653_LimitCollectionCreateDelete.cs",
+    "text": "`LimitCollectionCreateDelete`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20250116221314_LimitItemDeletion.cs",
+    "text": "`LimitItemDeletion`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20240724001647_MakeBlobNonNull.cs",
+    "text": "`MakeBlobNonNull`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20250422181741_NotificationCascadeDelete.cs",
+    "text": "`NotificationCascadeDelete`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "util/PostgresMigrations/Migrations/20221129032517_OrganizationDomainClaimRenameNextRunCount.cs",
+    "text": "`OrganizationDomainClaimRenameNextRunCount`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "util/PostgresMigrations/Migrations/20221209194623_OrganizationDomainLastCheckedDate.cs",
+    "text": "`OrganizationDomainLastCheckedDate`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20240111034857_OrganizationFlexibleCollectionsColumn.cs",
+    "text": "`OrganizationFlexibleCollectionsColumn`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "util/PostgresMigrations/Migrations/20230120160253_OrganizationStatus.cs",
+    "text": "`OrganizationStatus`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20250718154906_Organization_Add_Sync_Seats.cs",
+    "text": "`Organization_Add_Sync_Seats`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "util/PostgresMigrations/Migrations/20221025033204_PasswordlessAuthRequestAddApprovedColumn.cs",
+    "text": "`PasswordlessAuthRequestAddApprovedColumn`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20260619194940_PopulateOrganizationUserRevocationReason.cs",
+    "text": "`PopulateOrganizationUserRevocationReason`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "util/PostgresMigrations/Migrations/20230118224536_RemoveDeviceUnknownVerification.cs",
+    "text": "`RemoveDeviceUnknownVerification`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20240131215356_RemoveSMBetaFromOrganization.cs",
+    "text": "`RemoveSMBetaFromOrganization`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20230726191555_SecretsManagerBetaColumn.cs",
+    "text": "`SecretsManagerBetaColumn`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "util/PostgresMigrations/Migrations/20230201175207_SecretsManagerOrganizationUser.cs",
+    "text": "`SecretsManagerOrganizationUser`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20250422183847_SecurityTaskCascadeDelete.cs",
+    "text": "`SecurityTaskCascadeDelete`: the same names"
+   },
+   {
+    "line": 6,
+    "path": "util/PostgresMigrations/Migrations/20211021204521_SetMaxAutoscaleSeatsToCurrentSeatCount.cs",
+    "text": "`SetMaxAutoscaleSeatsToCurrentSeatCount`: the same names"
+   },
+   {
+    "line": 6,
+    "path": "util/PostgresMigrations/Migrations/20211011145128_SplitManageCollectionsPermissions2.cs",
+    "text": "`SplitManageCollectionsPermissions2`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20240925201832_SplitOrganizationLimitCollectionCreationDeletionColumn.cs",
+    "text": "`SplitOrganizationLimitCollectionCreationDeletionColumn`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20240925202400_SyncOrganizationLimitCollectionCreationDeletionColumn.cs",
+    "text": "`SyncOrganizationLimitCollectionCreationDeletionColumn`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20240507185430_UpdateProviderGatewayType.cs",
+    "text": "`UpdateProviderGatewayType`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "util/PostgresMigrations/Migrations/20221116102326_UseCustomPermissionsFlag.cs",
+    "text": "`UseCustomPermissionsFlag`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20260416151359_UseInviteLinksDataMigration.cs",
+    "text": "`UseInviteLinksDataMigration`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20260706164709_UseRiskInsightsDataMigration.cs",
+    "text": "`UseRiskInsightsDataMigration`: the same names"
+   },
+   {
+    "line": 7,
+    "path": "util/PostgresMigrations/Migrations/20220707162231_UseScimFlag.cs",
+    "text": "`UseScimFlag`: the same names"
+   },
+   {
+    "line": 5,
+    "path": "util/PostgresMigrations/Migrations/20210716141748_UserForcePasswordReset.cs",
+    "text": "`UserForcePasswordReset`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20230720200747_2023-07-11_00_CollectionManagePermission.sql.cs",
+    "text": "`_20230711_00_CollectionManagePermissionsql`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20251028135613_2025-10-28_00_AddOrganizationReportMetricColumns.cs",
+    "text": "`_20251028_00_AddOrganizationReportMetricColumns`: the same names"
+   },
+   {
+    "line": 8,
+    "path": "util/PostgresMigrations/Migrations/20251121193002_2025-11-21_00_AddUsePhishingBlockerToOrganization.cs",
+    "text": "`_20251121_00_AddUsePhishingBlockerToOrganization`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 37,
+  "kind": "written-twice",
+  "subject": "AliveJob",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "src/Api/Jobs/AliveJob.cs",
+    "text": "`AliveJob`, `BaseJob`, `BypassFiltersEventId`, `Constants`, `ExecuteJobAsync`, `FromResult` and 6 more"
+   },
+   {
+    "line": 7,
+    "path": "util/SeederApi/Jobs/AliveJob.cs",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 45,
+  "kind": "copied-directory",
+  "subject": "src/EventsProcessor, src/Notifications",
+  "says": "2 directories hold nearly the same files: `Program.cs`, `build.sh`, `entrypoint.sh`",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "src/EventsProcessor/Program.cs",
+    "text": "src/EventsProcessor/ has 3 of them"
+   },
+   {
+    "line": 1,
+    "path": "src/Notifications/Program.cs",
+    "text": "src/Notifications/ has 3 of them"
+   }
+  ],
+  "action": "If they are kept as snapshots, leave them out with an `.ignore` file: every number here counts them too. If all are in use, make them one."
+ }
+]

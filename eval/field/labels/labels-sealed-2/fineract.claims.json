@@ -1,0 +1,260 @@
+[
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "fineract-core/",
+  "says": "is used by fineract-provider/ (1997 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 22,
+    "path": "fineract-core/src/main/java/org/apache/fineract/infrastructure/event/external/repository/ExternalEventConfigurationRepository.java",
+    "text": "uses `CacheConfig` of fineract-provider/src/main/java/org/apache/fineract/infrastructure/core/config/cache/CacheConfig.java"
+   },
+   {
+    "line": 23,
+    "path": "fineract-core/src/main/java/org/apache/fineract/organisation/monetary/domain/ApplicationCurrencyRepository.java",
+    "text": "uses `CacheConfig` of fineract-provider/src/main/java/org/apache/fineract/infrastructure/core/config/cache/CacheConfig.java"
+   },
+   {
+    "line": 26,
+    "path": "fineract-core/src/main/java/org/apache/fineract/portfolio/calendar/domain/CalendarInstanceRepository.java",
+    "text": "uses `CacheConfig` of fineract-provider/src/main/java/org/apache/fineract/infrastructure/core/config/cache/CacheConfig.java"
+   }
+  ],
+  "action": "Hand these to fineract-core/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "fineract-core/src/main/java/org/apache/fineract/organisation/",
+  "says": "is used by fineract-core/src/main/java/org/apache/fineract/portfolio/ (44 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 25,
+    "path": "fineract-core/src/main/java/org/apache/fineract/organisation/workingdays/service/WorkingDaysUtil.java",
+    "text": "uses `CalendarUtils` of fineract-core/src/main/java/org/apache/fineract/portfolio/calendar/service/CalendarUtils.java"
+   }
+  ],
+  "action": "Hand these to fineract-core/src/main/java/org/apache/fineract/organisation/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/exception/",
+  "says": "is used by fineract-core/src/main/java/org/apache/fineract/infrastructure/core/exceptionmapper/ (46 links), but reaches back into it in at least 4 places",
+  "exhibits": [
+   {
+    "line": 45,
+    "path": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/exception/ErrorHandler.java",
+    "text": "uses `DatabaseUnavailableSupport` of fineract-core/src/main/java/org/apache/fineract/infrastructure/core/exceptionmapper/DatabaseUnavailableSupport.java"
+   },
+   {
+    "line": 46,
+    "path": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/exception/ErrorHandler.java",
+    "text": "uses `DefaultExceptionMapper` of fineract-core/src/main/java/org/apache/fineract/infrastructure/core/exceptionmapper/DefaultExceptionMapper.java"
+   },
+   {
+    "line": 47,
+    "path": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/exception/ErrorHandler.java",
+    "text": "uses `FineractExceptionMapper` of fineract-core/src/main/java/org/apache/fineract/infrastructure/core/exceptionmapper/FineractExceptionMapper.java"
+   },
+   {
+    "line": 28,
+    "path": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/exception/HttpMessageNotReadableErrorController.java",
+    "text": "uses `FineractExceptionMapper` of fineract-core/src/main/java/org/apache/fineract/infrastructure/core/exceptionmapper/FineractExceptionMapper.java"
+   }
+  ],
+  "action": "Hand these to fineract-core/src/main/java/org/apache/fineract/infrastructure/core/exception/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 15,
+  "kind": "against-the-grain",
+  "subject": "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloanproduct/",
+  "says": "is used by fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/ (30 links), but reaches back into it in at least 4 places",
+  "exhibits": [
+   {
+    "line": 32,
+    "path": "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloanproduct/domain/WorkingCapitalLoanProductRelatedDetail.java",
+    "text": "uses `WorkingCapitalLoanPeriodFrequencyType` of fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/domain/WorkingCapitalLoanPeriodFrequencyType.java"
+   },
+   {
+    "line": 35,
+    "path": "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloanproduct/domain/WorkingCapitalLoanProductRelatedDetails.java",
+    "text": "uses `WorkingCapitalLoan` of fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/domain/WorkingCapitalLoan.java"
+   },
+   {
+    "line": 36,
+    "path": "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloanproduct/domain/WorkingCapitalLoanProductRelatedDetails.java",
+    "text": "uses `WorkingCapitalLoanPeriodFrequencyType` of fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/domain/WorkingCapitalLoanPeriodFrequencyType.java"
+   },
+   {
+    "line": 32,
+    "path": "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloanproduct/mapper/WorkingCapitalLoanProductMapper.java",
+    "text": "uses `WorkingCapitalLoanPeriodFrequencyType` of fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/domain/WorkingCapitalLoanPeriodFrequencyType.java"
+   }
+  ],
+  "action": "Hand these to fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloanproduct/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 19,
+  "kind": "against-the-grain",
+  "subject": "fineract-core/src/main/java/org/apache/fineract/portfolio/calendar/domain/",
+  "says": "is used by fineract-core/src/main/java/org/apache/fineract/portfolio/calendar/data/ (5 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 45,
+    "path": "fineract-core/src/main/java/org/apache/fineract/portfolio/calendar/domain/Calendar.java",
+    "text": "uses `CalendarUpdateRequest` of fineract-core/src/main/java/org/apache/fineract/portfolio/calendar/data/CalendarUpdateRequest.java"
+   }
+  ],
+  "action": "Move fineract-core/src/main/java/org/apache/fineract/portfolio/calendar/data/CalendarUpdateRequest.java out of fineract-core/src/main/java/org/apache/fineract/portfolio/calendar/data/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 23,
+  "kind": "entangled",
+  "subject": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/ and fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/loanschedule/",
+  "says": "use each other: 26 links from fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/loanschedule/ to fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 35,
+    "path": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/LoanRepository.java",
+    "text": "uses `LoanScheduleType` of fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/loanschedule/domain/LoanScheduleType.java, as do 2 other files of fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/"
+   },
+   {
+    "line": 46,
+    "path": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/LoanRepaymentScheduleInstallment.java",
+    "text": "uses `InterestRecalculationAdditionalDetailData` of fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/loanschedule/data/InterestRecalculationAdditionalDetailData.java"
+   },
+   {
+    "line": 78,
+    "path": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/Loan.java",
+    "text": "uses `LoanApplicationTerms` of fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/loanschedule/domain/LoanApplicationTerms.java"
+   }
+  ],
+  "action": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/ takes only `InterestRecalculationAdditionalDetailData`, `LoanApplicationTerms`, `LoanScheduleModelPeriod`, `LoanScheduleType` from fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/loanschedule/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 24,
+  "kind": "entangled",
+  "subject": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/data/ and fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/domain/",
+  "says": "use each other: 6 links from fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/data/ to fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/domain/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 71,
+    "path": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/domain/RecurringDepositAccount.java",
+    "text": "uses `SavingsAccountTransactionDTO` of fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/data/SavingsAccountTransactionDTO.java, as does 1 other file of fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/domain/"
+   },
+   {
+    "line": 28,
+    "path": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/domain/SavingsAccountRepository.java",
+    "text": "uses `SavingsAccrualData` of fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/data/SavingsAccrualData.java, as does 1 other file of fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/domain/"
+   },
+   {
+    "line": 86,
+    "path": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/domain/DepositProductAssembler.java",
+    "text": "uses `SavingsProductValidator` of fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/data/SavingsProductValidator.java, as does 1 other file of fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/domain/"
+   }
+  ],
+  "action": "fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/domain/ takes only `SavingsAccountTransactionDTO`, `SavingsAccrualData`, `SavingsProductValidator` from fineract-savings/src/main/java/org/apache/fineract/portfolio/savings/data/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 25,
+  "kind": "entangled",
+  "subject": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/api/ and fineract-core/src/main/java/org/apache/fineract/infrastructure/core/serialization/",
+  "says": "use each other: 10 links from fineract-core/src/main/java/org/apache/fineract/infrastructure/core/serialization/ to fineract-core/src/main/java/org/apache/fineract/infrastructure/core/api/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 41,
+    "path": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/api/JsonCommand.java",
+    "text": "uses `FromJsonHelper` of fineract-core/src/main/java/org/apache/fineract/infrastructure/core/serialization/FromJsonHelper.java, as does 1 other file of fineract-core/src/main/java/org/apache/fineract/infrastructure/core/api/"
+   },
+   {
+    "line": 27,
+    "path": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/api/ApiParameterHelper.java",
+    "text": "uses `JsonParserHelper` of fineract-core/src/main/java/org/apache/fineract/infrastructure/core/serialization/JsonParserHelper.java, as does 1 other file of fineract-core/src/main/java/org/apache/fineract/infrastructure/core/api/"
+   },
+   {
+    "line": 23,
+    "path": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/api/ApiRequestParameterHelper.java",
+    "text": "uses `ApiRequestJsonSerializationSettings` of fineract-core/src/main/java/org/apache/fineract/infrastructure/core/serialization/ApiRequestJsonSerializationSettings.java"
+   }
+  ],
+  "action": "fineract-core/src/main/java/org/apache/fineract/infrastructure/core/api/ takes only `ApiRequestJsonSerializationSettings`, `FromJsonHelper`, `JsonParserHelper` from fineract-core/src/main/java/org/apache/fineract/infrastructure/core/serialization/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 26,
+  "kind": "entangled",
+  "subject": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/ and fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/serialization/",
+  "says": "use each other: 22 links from fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/serialization/ to fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 62,
+    "path": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/transactionprocessor/AbstractLoanRepaymentScheduleTransactionProcessor.java",
+    "text": "uses `LoanChargeValidator` of fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/serialization/LoanChargeValidator.java, as do 4 other files of fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/"
+   }
+  ],
+  "action": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/ takes only `LoanChargeValidator` from fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/serialization/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 31,
+  "kind": "written-twice",
+  "subject": "PaymentDetailData",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 135,
+    "path": "fineract-provider/src/main/java/org/apache/fineract/accounting/journalentry/api/JournalEntriesApiResourceSwagger.java",
+    "text": "`PaymentDetailData`, `PaymentTypeData`, `Schema`, `accountNumber`, `bankNumber`, `checkNumber` and 5 more"
+   },
+   {
+    "line": 35,
+    "path": "fineract-core/src/main/java/org/apache/fineract/portfolio/paymentdetail/data/PaymentDetailData.java",
+    "text": "has also `Serializable`, lacks `PaymentDetailData`, `Schema`, `example`"
+   },
+   {
+    "line": 313,
+    "path": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanaccount/api/LoanTransactionsApiResourceSwagger.java",
+    "text": "has also `PaymentType`, lacks `PaymentTypeData`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 36,
+  "kind": "written-twice",
+  "subject": "RateData",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 31,
+    "path": "fineract-core/src/main/java/org/apache/fineract/portfolio/rate/data/RateData.java",
+    "text": "`BigDecimal`, `EnumOptionData`, `RateData`, `Serializable`, `active`, `id` and 4 more"
+   },
+   {
+    "line": 402,
+    "path": "fineract-loan/src/main/java/org/apache/fineract/portfolio/loanproduct/api/LoanProductsApiResourceSwagger.java",
+    "text": "has also `Schema`, `description`, `example`, lacks `Serializable`, `instance`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 41,
+  "kind": "same-name-only",
+  "subject": "Notification",
+  "says": "means something else in each of 2 places",
+  "exhibits": [
+   {
+    "line": 58,
+    "path": "fineract-provider/src/main/java/org/apache/fineract/infrastructure/gcm/domain/Notification.java",
+    "text": "has `Builder`, `Collections`, `Notification`, `Serializable`, `StringBuilder`, `append` and 21 more"
+   },
+   {
+    "line": 37,
+    "path": "fineract-provider/src/main/java/org/apache/fineract/notification/domain/Notification.java",
+    "text": "has `AbstractPersistableCustom`, `Column`, `LocalDateTime`, `action`, `actorId`, `createdAt` and 5 more"
+   }
+  ],
+  "action": "Fine while they stay apart. Where they meet, say which one is meant."
+ }
+]

@@ -1,0 +1,207 @@
+{
+ "repo": "wild-workouts-go-ddd-example",
+ "summary": "An example Go application for booking personal-training sessions, built to teach DDD, CQRS and Clean Architecture by refactoring. Three services under internal/ (trainer: trainer's hour availability; trainings: bookings, cancellation, rescheduling; users: profile and training credits) talk over gRPC and expose HTTP to a Vue frontend in web/. trainer and trainings are layered ports -> app (command/query) -> domain, with adapters implementing domain and app interfaces and service/ wiring them; users is deliberately a flat CRUD package over Firestore. internal/common holds auth, server bootstrapping, error types, logging, CQRS decorators and gRPC/OpenAPI clients. Dependencies mostly point inward; the weak spots are at the edges: cross-service consistency, a few rules living in ports and adapters, and the app layer reaching into the auth middleware package.",
+ "layers": [
+  [
+   "internal/trainings/ports",
+   "internal/trainings/adapters"
+  ],
+  [
+   "internal/trainings/app"
+  ],
+  [
+   "internal/trainings/domain"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "trainings",
+   "paths": [
+    "internal/trainings/"
+   ],
+   "about": "Booking, cancelling and rescheduling trainings, visibility rules and credit refund rules",
+   "basis": "directory"
+  },
+  {
+   "name": "trainer",
+   "paths": [
+    "internal/trainer/"
+   ],
+   "about": "Trainer's hourly availability and the scheduled state of hours",
+   "basis": "directory"
+  },
+  {
+   "name": "users",
+   "paths": [
+    "internal/users/"
+   ],
+   "about": "User profile and training-credit balance",
+   "basis": "directory"
+  },
+  {
+   "name": "web",
+   "paths": [
+    "web/src/"
+   ],
+   "about": "Vue single-page frontend for attendees and trainer",
+   "basis": "documented"
+  }
+ ],
+ "shared": [
+  "internal/common/",
+  "api/",
+  "terraform/",
+  "docker/",
+  "tools/",
+  ".github/"
+ ],
+ "findings": [
+  {
+   "kind": "other",
+   "where": [
+    "internal/trainings/app/command/cancel_training.go",
+    "internal/trainings/app/command/schedule_training.go",
+    "internal/trainings/adapters/trainings_firestore_repository.go"
+   ],
+   "says": "The booking workflow spans three services with no owner for consistency: remote credit and hour calls run inside the Firestore transaction callback (which can be retried or fail after the side effect), and scheduling persists the training before debiting and reserving with no compensation. This is the first place I would refactor (outbox/events or an explicit saga).",
+   "evidence": [
+    "internal/trainings/app/command/cancel_training.go:59 updateFn passed to UpdateTraining",
+    "internal/trainings/app/command/cancel_training.go:65 UpdateTrainingBalance over gRPC inside it",
+    "internal/trainings/app/command/cancel_training.go:71 trainer CancelTraining over gRPC inside it",
+    "internal/trainings/adapters/trainings_firestore_repository.go:91 updateFn runs inside RunTransaction",
+    "internal/trainings/app/command/schedule_training.go:66 AddTraining, then :70 balance debit and :75 hour reservation with no rollback"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-abstraction",
+   "where": [
+    "internal/trainings/adapters/trainer_grpc.go",
+    "internal/trainings/app/command/services.go"
+   ],
+   "says": "The two-step 'move a training' policy (reserve the new hour, then release the old, no compensation) is implemented inside the gRPC adapter and exposed as a port method, although the trainer service offers no such RPC.",
+   "evidence": [
+    "internal/trainings/adapters/trainer_grpc.go:42 ScheduleTraining(newTime)",
+    "internal/trainings/adapters/trainer_grpc.go:47 CancelTraining(originalTrainingTime)",
+    "internal/trainings/app/command/services.go:16 MoveTraining declared on TrainerService",
+    "api/protobuf/trainer.proto:11 service has no MoveTraining RPC"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "internal/users/firestore.go",
+    "internal/users/http.go",
+    "internal/users/grpc.go",
+    "internal/users/fixtures.go"
+   ],
+   "says": "The users service keeps the credit rule (balance never below zero) inside a Firestore transaction in package main, with HTTP and gRPC handlers calling the db struct directly. Credits are central to bookings, so this is the one part of 'users' that deserves a domain type.",
+   "evidence": [
+    "internal/users/firestore.go:70 user.Balance += amountChange",
+    "internal/users/firestore.go:71 negative-balance rule inside RunTransaction",
+    "internal/users/grpc.go:31 handler calls db.UpdateBalance",
+    "internal/users/http.go:25 handler calls db.UpdateLastIP"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "other",
+   "where": [
+    "internal/trainings/ports/http.go",
+    "web/src/pages/TrainingsList.vue",
+    "internal/trainings/domain/training/reschedule.go"
+   ],
+   "says": "Whether a move needs the other party's approval is decided in the HTTP port by reusing CanBeCancelled, and it contradicts the domain: the UI offers direct 'Move' only when under 24h remain, which is exactly when the domain rejects it. The policy belongs in the domain.",
+   "evidence": [
+    "internal/trainings/ports/http.go:204 MoveRequiresAccept: tm.CanBeCancelled",
+    "web/src/pages/TrainingsList.vue:59 'Move' shown when !moveRequiresAccept",
+    "internal/trainings/domain/training/reschedule.go:39 RescheduleTraining fails when !CanBeCanceledForFree",
+    "internal/trainings/domain/training/cancel.go:12 CanBeCanceledForFree means at least 24h left"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "internal/trainings/app/query/trainings_for_user.go",
+    "internal/common/auth/http.go"
+   ],
+   "says": "The application layer's query takes auth.User from the HTTP/Firebase middleware package, so app transitively depends on net/http and Firebase; commands already use training.User.",
+   "evidence": [
+    "internal/trainings/app/query/trainings_for_user.go:6 imports internal/common/auth",
+    "internal/trainings/app/query/trainings_for_user.go:12 User auth.User",
+    "internal/common/auth/http.go:8 auth package imports firebase auth",
+    "internal/trainings/app/command/cancel_training.go:15 commands use training.User"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "internal/trainer/adapters/dates_firestore_repository.go",
+    "internal/trainer/adapters/hour_firestore_repository.go",
+    "internal/trainer/service/application.go",
+    "internal/trainer/fixtures.go"
+   ],
+   "says": "The trainer schedule is modelled twice over one Firestore collection (domain Hour write side, DateModel read side), with 'what an unset hour means' and the 12-20 opening hours restated outside the domain.",
+   "evidence": [
+    "internal/trainer/adapters/dates_firestore_repository.go:42 collection 'trainer-hours'",
+    "internal/trainer/adapters/hour_firestore_repository.go:89 same literal again",
+    "internal/trainer/adapters/dates_firestore_repository.go:96 read side defaults unset hour to unavailable",
+    "internal/trainer/adapters/hour_firestore_repository.go:123 write side defaults it via NewNotAvailableHour",
+    "internal/trainer/service/application.go:25 MinUtcHour 12 / MaxUtcHour 20",
+    "internal/trainer/fixtures.go:70 hour := 12; hour <= 20"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "internal/common/decorator/logging.go",
+    "internal/trainings/app/command/"
+   ],
+   "says": "Command logging is done by the decorator and then again by a hand-written defer in the trainings handlers, while the trainer handlers rely on the decorator only.",
+   "evidence": [
+    "internal/common/decorator/logging.go:24 decorator logs success/failure",
+    "internal/trainings/app/command/schedule_training.go:58 logs.LogCommandExecution",
+    "internal/trainings/app/command/cancel_training.go:52 same",
+    "internal/trainer/app/command/schedule_training.go:39 no manual logging"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "internal/trainings/adapters/trainings_firestore_repository.go",
+   "why": "The repository calls training.CanUserSeeTraining: the rule stays in the domain and the repository only enforces it on every load (secure-by-design)."
+  },
+  {
+   "where": "internal/trainer/adapters/",
+   "why": "Firestore, MySQL and in-memory hour repositories look like copies but are interchangeable implementations of hour.Repository exercised by one shared test; only Firestore is wired, the others teach the pattern."
+  },
+  {
+   "where": "internal/trainer/app and internal/trainings/app",
+   "why": "Near-identical app.Application/command/query/decorator structure and similar command handlers are intentional per-service boilerplate; merging them would couple the services."
+  },
+  {
+   "where": "internal/trainings/domain/training and internal/common/errors",
+   "why": "Domain importing common/errors is fine: it is a dependency-free error-classification kernel; HTTP status mapping stays in server/httperr."
+  },
+  {
+   "where": "internal/users/",
+   "why": "A flat CRUD package without layers is a proportionate choice for a simple service; only the balance rule is worth extracting."
+  },
+  {
+   "where": "internal/trainings/app/query/types.go",
+   "why": "Separate read-model types duplicating domain and API fields are the CQRS read side, not accidental repetition."
+  }
+ ]
+}

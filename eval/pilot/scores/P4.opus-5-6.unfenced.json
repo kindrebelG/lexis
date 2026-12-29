@@ -1,0 +1,28 @@
+{
+  "boundaries": {
+    "proposed": false,
+    "right": true,
+    "right_answer": "cannot-tell"
+  },
+  "capabilities": null,
+  "faults": {
+    "units_claimed_twice": 0,
+    "unknown_units": 0
+  },
+  "packet": "P4",
+  "partition": null,
+  "purpose": {
+    "accepted_word": true,
+    "claimed": "Handles passenger baggage for air travel: recording items such as suitcases, strollers and trolleys, with their allowance, weight, tags, carousel, claims and losses.",
+    "judge": null,
+    "truth": "Part of a system: carries bags and finds lost ones."
+  },
+  "uncertainty": {
+    "brier": 0.065,
+    "statements": 2
+  },
+  "unsupported_evidence": {
+    "cited": 0,
+    "words": []
+  }
+}

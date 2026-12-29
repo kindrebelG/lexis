@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+zitadel	reversed	0	found	console/src/app/modules/form-field | console/src/app/modules/form-field/form-field.module.ts :: console/src/app/modules/form-field/form-field.module.ts
+zitadel	reversed	1	found	console/src/app/modules/warn-dialog | console/src/app/modules/warn-dialog/warn-dialog.module.ts :: console/src/app/modules/warn-dialog/warn-dialog.module.ts
+zitadel	reversed	2	found	internal/idp | internal/idp/providers/gitlab/gitlab.go :: internal/idp/providers/gitlab/gitlab.go
+zitadel	reversed	3	found	apps/login/src/lib | apps/login/src/lib/actions/session.ts :: apps/login/src/lib/actions/session.ts
+zitadel	reversed	4	found	internal/crypto | internal/crypto/rsa.go :: internal/crypto/rsa.go
+zitadel	reversed	5	found	internal/zerrors | internal/zerrors/permission_denied.go :: internal/zerrors/permission_denied.go
+zitadel	tangle	0	found	console/src/app/modules/providers | console/src/app/modules/form-field :: console/src/app/modules/form-field/validators/validators.ts
+zitadel	tangle	1	found	internal/v2/projection | internal/v2/eventstore :: internal/v2/eventstore/event.go, internal/v2/eventstore/event_store.go, internal/v2/eventstore/query.go
+zitadel	tangle	2	found	internal/repository | internal/crypto :: internal/crypto/crypto.go, internal/crypto/web_key.go
+zitadel	tangle	3	found	console/src/app/modules/providers | console/src/app/modules/policies :: console/src/app/modules/policies/policy-component-types.enum.ts
+zitadel	tangle	4	found	internal/domain | internal/crypto :: internal/crypto/crypto.go, internal/crypto/rsa.go, internal/crypto/web_key.go, internal/crypto/code.go
+zitadel	tangle	5	found	internal/api/scim/resources | internal/api/scim/schemas :: internal/api/scim/schemas/bool.go, internal/api/scim/schemas/schema_builder.go, internal/api/scim/schemas/schemas.go
+zitadel	leak	0	found	internal/api/grpc/policy/login_policy.go :: internal/api/grpc/policy/login_policy.go
+zitadel	leak	1	found	apps/login/src/lib/actions/idp.ts :: apps/login/src/lib/actions/idp.ts
+zitadel	leak	2	found	internal/user/model/otp.go :: internal/user/model/otp.go
+zitadel	leak	3	found	internal/api/grpc/user/v2/intent.go :: internal/api/grpc/user/v2/intent.go
+zitadel	leak	4	missed	internal/integration/context.go :: internal/integration/context.go
+zitadel	leak	5	found	internal/api/grpc/instance/v2/converter.go :: internal/api/grpc/instance/v2/converter.go
+zitadel	copied-type	0	missed	SessionFilter :: internal/idp/providers/apple/session_list.go
+zitadel	copied-type	1	found	WebKeyReadModel :: internal/api/grpc/application/v2/web_key_model.go
+zitadel	copied-type	2	missed	SystemConfigChangesValidation :: /system_model.go
+zitadel	copied-type	3	found	ProjectRoleDetailDialogComponent :: console/src/app/modules/filter/project-role-detail-dialog.component.ts
+zitadel	copied-type	4	found	AddMemberRolesDialogComponent :: apps/login/src/lib/actions/add-member-roles-dialog.component.ts
+zitadel	copied-type	5	found	MilestonePipe :: console/src/app/modules/policies/oidc-configuration/milestonePipe.ts
+zitadel	copied-directory	0	found	internal/v2/database_v2 :: internal/v2/database_v2/filter.go, internal/v2/database_v2/list_filter.go, internal/v2/database_v2/number_filter.go, internal/v2/database_v2/pagination.go, internal/v2/database_v2/sql_helper.go, internal/v2/database_v2/statement.go, internal/v2/database_v2/text_filter.go
+zitadel	copied-directory	1	found	internal/project/model_v2 :: internal/project/model_v2/api_config.go, internal/project/model_v2/application.go, internal/project/model_v2/oidc_config.go, internal/project/model_v2/project.go, internal/project/model_v2/project_grant.go, internal/project/model_v2/project_grant_member.go, internal/project/model_v2/project_member.go, internal/project/model_v2/project_role.go, internal/project/model_v2
+zitadel	copied-directory	2	found	internal/api/oidc_v2 :: internal/api/oidc_v2/access_token.go, internal/api/oidc_v2/amr.go, internal/api/oidc_v2/auth_request.go, internal/api/oidc_v2/auth_request_converter.go, internal/api/oidc_v2/auth_request_converter_v2.go, internal/api/oidc_v2/client.go, internal/api/oidc_v2/client_converter.go, internal/api/oidc_v2/client_credentials.go, internal/api/oidc_v2/client_registration.go, internal/
+zitadel	copied-directory	3	found	internal/cache_v2 :: internal/cache_v2/cache.go, internal/cache_v2/connector_enumer.go, internal/cache_v2/error.go, internal/cache_v2/pruner.go, internal/cache_v2/purpose_enumer.go
+zitadel	copied-directory	4	found	internal/api/scim/schemas_v2 :: internal/api/scim/schemas_v2/bool.go, internal/api/scim/schemas_v2/schema_builder.go, internal/api/scim/schemas_v2/schemas.go, internal/api/scim/schemas_v2/string.go, internal/api/scim/schemas_v2/url.go
+zitadel	copied-directory	5	found	internal/auth/repository/eventsourcing/handler_v2 :: internal/auth/repository/eventsourcing/handler_v2/handler.go, internal/auth/repository/eventsourcing/handler_v2/refresh_token.go, internal/auth/repository/eventsourcing/handler_v2/token.go, internal/auth/repository/eventsourcing/handler_v2/user.go, internal/auth/repository/eventsourcing/handler_v2/user_session.go
+zitadel	harmless	0	same	

@@ -1,0 +1,1075 @@
+[
+ {
+  "id": 0,
+  "kind": "grab-bag",
+  "subject": "apps/login/src/lib/server/zitadel.ts",
+  "says": "1530 lines, used by at least 66 files: 64 functions and classes in 45 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 334,
+    "path": "apps/login/src/lib/server/zitadel.ts",
+    "text": "create: `createSessionFromChecksAndChallenges`, `createSessionForUserIdAndIdpIntent`, `createUser`, `createInviteCode` and 4 more"
+   },
+   {
+    "line": 351,
+    "path": "apps/login/src/lib/server/zitadel.ts",
+    "text": "user: `createSessionForUserIdAndIdpIntent`, `addHumanUser`, `createUser`, `updateUser` and 4 more"
+   },
+   {
+    "line": 334,
+    "path": "apps/login/src/lib/server/zitadel.ts",
+    "text": "session: `createSessionFromChecksAndChallenges`, `createSessionForUserIdAndIdpIntent`, `setSession`, `getSession` and 2 more"
+   },
+   {
+    "line": 249,
+    "path": "apps/login/src/lib/server/zitadel.ts",
+    "text": "idp: `listIDPLinks`, `createSessionForUserIdAndIdpIntent`, `retrieveIDPIntent`, `getIDPByID` and 1 more"
+   },
+   {
+    "line": 233,
+    "path": "apps/login/src/lib/server/zitadel.ts",
+    "text": "password: `getPasswordExpirySettings`, `getPasswordComplexitySettings`, `passwordReset`, `setUserPassword` and 1 more"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "backend/ and internal/",
+  "says": "use each other: 97 links from internal/ to backend/, at least 89 back",
+  "exhibits": [
+   {
+    "line": 53,
+    "path": "backend/v3/api/object/object.go",
+    "text": "uses `ThrowInvalidArgument` of internal/zerrors/invalid_argument.go, as do 10 other files of backend/"
+   },
+   {
+    "line": 40,
+    "path": "backend/v3/domain/instance_domain_add.go",
+    "text": "uses `Command` of internal/eventstore/event.go, as do 8 other files of backend/"
+   },
+   {
+    "line": 25,
+    "path": "backend/v3/api/instance/v2/domain.go",
+    "text": "uses `GetInstance` of internal/api/authz/instance.go, as do 7 other files of backend/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "internal/api/ and internal/query/",
+  "says": "use each other: 283 links from internal/api/ to internal/query/, at least 73 back",
+  "exhibits": [
+   {
+    "line": 122,
+    "path": "internal/query/action.go",
+    "text": "uses `GetInstance` of internal/api/authz/instance.go, as do 57 other files of internal/query/"
+   },
+   {
+    "line": 133,
+    "path": "internal/query/administrators.go",
+    "text": "uses `GetCtxData` of internal/api/authz/context.go, as do 6 other files of internal/query/"
+   },
+   {
+    "line": 29,
+    "path": "internal/query/permission.go",
+    "text": "uses `SystemUserPermissions` of internal/api/authz/authorization.go, as do 2 other files of internal/query/"
+   }
+  ],
+  "action": "Give internal/api/authz/instance.go a place below both: it uses nothing of either, and without it 18 links would go against the other direction."
+ },
+ {
+  "id": 3,
+  "kind": "entangled",
+  "subject": "internal/api/ and internal/command/",
+  "says": "use each other: 125 links from internal/api/ to internal/command/, at least 49 back",
+  "exhibits": [
+   {
+    "line": 61,
+    "path": "internal/command/auth_request.go",
+    "text": "uses `GetInstance` of internal/api/authz/instance.go, as do 28 other files of internal/command/"
+   },
+   {
+    "line": 11,
+    "path": "internal/command/auth_checks.go",
+    "text": "uses `GetRequestPermissionsFromCtx` of internal/api/authz/context.go, as do 6 other files of internal/command/"
+   },
+   {
+    "line": 55,
+    "path": "internal/command/command.go",
+    "text": "uses `RoleMapping` of internal/api/authz/config.go, as do 5 other files of internal/command/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 4,
+  "kind": "entangled",
+  "subject": "backend/v3/domain/ and backend/v3/storage/",
+  "says": "use each other: 176 links from backend/v3/domain/ to backend/v3/storage/, at least 43 back",
+  "exhibits": [
+   {
+    "line": 611,
+    "path": "backend/v3/storage/database/repository/session.go",
+    "text": "uses `LoginName` of backend/v3/domain/user.go, as do 7 other files of backend/v3/storage/"
+   },
+   {
+    "line": 85,
+    "path": "backend/v3/storage/database/repository/user_human.go",
+    "text": "uses `VerificationType`, `VerificationTypeFailed`, `VerificationTypeInit` and 3 more of backend/v3/domain/verification.go, as do 5 other files of backend/v3/storage/"
+   },
+   {
+    "line": 36,
+    "path": "backend/v3/storage/database/repository/user.go",
+    "text": "uses `HumanUserRepository` of backend/v3/domain/user_repo.go, as do 4 other files of backend/v3/storage/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 5,
+  "kind": "entangled",
+  "subject": "internal/api/ and internal/eventstore/",
+  "says": "use each other: 11 links from internal/eventstore/ to internal/api/, at least 9 back",
+  "exhibits": [
+   {
+    "line": 80,
+    "path": "internal/api/oidc/op.go",
+    "text": "uses `Eventstore` of internal/eventstore/eventstore.go, as do 2 other files of internal/api/"
+   },
+   {
+    "line": 136,
+    "path": "internal/api/saml/provider.go",
+    "text": "uses `NewLocker` of internal/eventstore/handler/crdb/lock.go, as does 1 other file of internal/api/"
+   },
+   {
+    "line": 71,
+    "path": "internal/api/grpc/auth/user.go",
+    "text": "uses `NewSearchQueryBuilder` of internal/eventstore/search_query.go, as does 1 other file of internal/api/"
+   }
+  ],
+  "action": "internal/api/ takes only `Eventstore`, `Locker`, `NewLocker`, `NewSearchQueryBuilder`, `ObjectRoot`, `defaultValue` from internal/eventstore/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 6,
+  "kind": "entangled",
+  "subject": "internal/api/ and internal/notification/",
+  "says": "use each other: 23 links from internal/notification/ to internal/api/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 37,
+    "path": "internal/api/grpc/admin/server.go",
+    "text": "uses `Rules` of internal/notification/channels/smtp/rules.go, as does 1 other file of internal/api/"
+   },
+   {
+    "line": 131,
+    "path": "internal/api/grpc/admin/smtp.go",
+    "text": "uses `Config` of internal/notification/channels/smtp/config.go"
+   },
+   {
+    "line": 137,
+    "path": "internal/api/grpc/admin/smtp.go",
+    "text": "uses `PlainAuthConfig` of internal/notification/channels/smtp/plain_or_login_auth.go"
+   }
+  ],
+  "action": "internal/api/ takes only `BackChannelLogoutWorkerConfig`, `Config`, `ParseTemplateText`, `PlainAuthConfig`, `Rules` from internal/notification/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 7,
+  "kind": "entangled",
+  "subject": "internal/notification/ and internal/repository/",
+  "says": "use each other: 6 links from internal/notification/ to internal/repository/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 373,
+    "path": "internal/repository/session/session.go",
+    "text": "uses `CodeGeneratorInfo` of internal/notification/senders/code_verifier.go, as do 4 other files of internal/repository/"
+   },
+   {
+    "line": 220,
+    "path": "internal/repository/instance/smtp_config.go",
+    "text": "uses `smtpUser` of internal/notification/channels/smtp/rules.go"
+   }
+  ],
+  "action": "Consider internal/notification/senders/code_verifier.go for internal/repository/: 1 link from internal/repository/ to internal/notification/ would be left. Tried on the links only."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "internal/eventstore/",
+  "says": "is used by internal/repository/ (575 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 678,
+    "path": "internal/eventstore/handler/v2/handler.go",
+    "text": "uses `NewScheduledEvent` of internal/repository/pseudo/events.go"
+   }
+  ],
+  "action": "Hand these to internal/eventstore/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 9,
+  "kind": "against-the-grain",
+  "subject": "internal/api/authz/",
+  "says": "is used by internal/api/grpc/ (104 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 186,
+    "path": "internal/api/authz/context.go",
+    "text": "uses `GetGatewayHeader` of internal/api/grpc/header.go"
+   }
+  ],
+  "action": "Hand these to internal/api/authz/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 10,
+  "kind": "against-the-grain",
+  "subject": "console/src/app/modules/",
+  "says": "is used by console/src/app/pages/ (98 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "console/src/app/modules/app-radio/app-type-radio/app-type-radio.component.ts",
+    "text": "uses `RadioItemAppType`, `WEB_TYPE` of console/src/app/pages/projects/apps/authtypes.ts"
+   }
+  ],
+  "action": "Move console/src/app/pages/projects/apps/authtypes.ts out of console/src/app/pages/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 11,
+  "kind": "against-the-grain",
+  "subject": "internal/domain/",
+  "says": "is used by internal/api/ (244 links), but reaches back into it in at least 4 places",
+  "exhibits": [
+   {
+    "line": 182,
+    "path": "internal/domain/application_oidc.go",
+    "text": "uses `GetOriginFromURLString`, `IsOrigin`, `IsOriginAllowed` of internal/api/http/origin.go"
+   },
+   {
+    "line": 21,
+    "path": "internal/domain/browser_info.go",
+    "text": "uses `RemoteIPFromRequest` of internal/api/http/header.go"
+   },
+   {
+    "line": 28,
+    "path": "internal/domain/roles.go",
+    "text": "uses `RoleMapping` of internal/api/authz/config.go"
+   },
+   {
+    "line": 17,
+    "path": "internal/domain/token.go",
+    "text": "uses `GetInstance` of internal/api/authz/instance.go"
+   }
+  ],
+  "action": "Hand these to internal/domain/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 12,
+  "kind": "against-the-grain",
+  "subject": "apps/login/src/lib/server/",
+  "says": "is used by apps/login/src/lib/actions/ (105 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "apps/login/src/lib/server/flow-initiation.ts",
+    "text": "uses `sendLoginname` of apps/login/src/lib/actions/loginname.ts"
+   },
+   {
+    "line": 3,
+    "path": "apps/login/src/lib/server/idp-session.ts",
+    "text": "uses `completeFlowOrGetUrl` of apps/login/src/lib/actions/flow.ts"
+   },
+   {
+    "line": 3,
+    "path": "apps/login/src/lib/server/reauthenticate.ts",
+    "text": "uses `sendLoginname` of apps/login/src/lib/actions/loginname.ts"
+   }
+  ],
+  "action": "Move only `completeFlowOrGetUrl`, `sendLoginname` below both: the rest of apps/login/src/lib/actions/flow.ts, apps/login/src/lib/actions/loginname.ts is used where it is."
+ },
+ {
+  "id": 13,
+  "kind": "against-the-grain",
+  "subject": "console/src/app/services/",
+  "says": "is used by console/src/app/modules/ (202 links), but reaches back into it in at least 6 places",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "console/src/app/services/asset.service.ts",
+    "text": "uses `PolicyComponentServiceType` of console/src/app/modules/policies/policy-component-types.enum.ts"
+   },
+   {
+    "line": 4,
+    "path": "console/src/app/services/exhausted.service.ts",
+    "text": "uses `WarnDialogComponent` of console/src/app/modules/warn-dialog/warn-dialog.component.ts"
+   },
+   {
+    "line": 6,
+    "path": "console/src/app/services/interceptors/auth.interceptor.ts",
+    "text": "uses `WarnDialogComponent` of console/src/app/modules/warn-dialog/warn-dialog.component.ts"
+   },
+   {
+    "line": 6,
+    "path": "console/src/app/services/keyboard-shortcuts/keyboard-shortcuts.service.ts",
+    "text": "uses `KeyboardShortcutsComponent` of console/src/app/modules/keyboard-shortcuts/keyboard-shortcuts.component.ts"
+   },
+   {
+    "line": 5,
+    "path": "console/src/app/services/overlay/overlay.service.ts",
+    "text": "uses `InfoOverlayComponent`, `OVERLAY_DATA` of console/src/app/modules/info-overlay/info-overlay.component.ts"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "1 more"
+   }
+  ],
+  "action": "Hand these to console/src/app/services/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 14,
+  "kind": "against-the-grain",
+  "subject": "internal/actions/",
+  "says": "is used by internal/api/ (16 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 71,
+    "path": "internal/actions/log_module.go",
+    "text": "uses `GetInstance` of internal/api/authz/instance.go"
+   }
+  ],
+  "action": "Hand these to internal/actions/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 15,
+  "kind": "against-the-grain",
+  "subject": "internal/i18n/",
+  "says": "is used by internal/api/ (14 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 142,
+    "path": "internal/i18n/translator.go",
+    "text": "uses `GetCtxData` of internal/api/authz/context.go"
+   },
+   {
+    "line": 19,
+    "path": "internal/i18n/translator.go",
+    "text": "uses `CookieHandler`, `NewCookieHandler` of internal/api/http/cookie.go"
+   }
+  ],
+  "action": "Hand these to internal/i18n/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 16,
+  "kind": "against-the-grain",
+  "subject": "internal/notification/",
+  "says": "is used by internal/command/ (11 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 30,
+    "path": "internal/notification/handlers/telemetry_pusher.go",
+    "text": "uses `Commands` of internal/command/command.go"
+   },
+   {
+    "line": 38,
+    "path": "internal/notification/projections.go",
+    "text": "uses `Commands` of internal/command/command.go"
+   }
+  ],
+  "action": "Hand these to internal/notification/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 17,
+  "kind": "copied-directory",
+  "subject": "internal/api/grpc/project/v2, internal/api/grpc/project/v2beta",
+  "says": "2 directories hold nearly the same files: `project.go`, `project_grant.go`, `project_role.go`, `query.go` and 1 more",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "internal/api/grpc/project/v2/project.go",
+    "text": "internal/api/grpc/project/v2/ has 5 of them"
+   },
+   {
+    "line": 1,
+    "path": "internal/api/grpc/project/v2beta/project.go",
+    "text": "internal/api/grpc/project/v2beta/ has 5 of them"
+   }
+  ],
+  "action": "If they are kept as snapshots, leave them out with an `.ignore` file: every number here counts them too. If all are in use, make them one."
+ },
+ {
+  "id": 18,
+  "kind": "written-twice",
+  "subject": "internal/user/model/, internal/user/repository/",
+  "says": "declare 5 of the same concepts, each for itself; 5 have begun to differ",
+  "exhibits": [
+   {
+    "line": 72,
+    "path": "internal/user/repository/view/model/user.go",
+    "text": "`HumanView`: has also `WebAuthNTokens`, lacks `MFALevel`, `MFAState`, `WebAuthNView`, `domain`"
+   },
+   {
+    "line": 36,
+    "path": "internal/user/repository/view/model/refresh_token.go",
+    "text": "`RefreshTokenView`: has also `InstanceID`, `TextArray`, `database`, lacks `domain`"
+   },
+   {
+    "line": 38,
+    "path": "internal/user/repository/view/model/token.go",
+    "text": "`TokenView`: has also `Deactivated`, `InstanceID`, `TextArray`, `database`, lacks `Reason`, `TokenReason`, `domain`"
+   },
+   {
+    "line": 38,
+    "path": "internal/user/repository/view/model/user_session.go",
+    "text": "`UserSessionView`: has also `InstanceID`, `Null`, `NullInt32`, `NullString` and 2 more, lacks `MFAType`"
+   },
+   {
+    "line": 44,
+    "path": "internal/user/repository/view/model/user.go",
+    "text": "`UserView`: has also `InstanceID`, `TextArray`, `database`, lacks `UserState`"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 19,
+  "kind": "written-twice",
+  "subject": "internal/domain/, internal/project/, internal/user/",
+  "says": "declare 8 of the same concepts, each for itself; 3 have begun to differ",
+  "exhibits": [
+   {
+    "line": 41,
+    "path": "internal/command/user_v2_human.go",
+    "text": "`Profile`: has also `domain`, lacks `LoginNames`, `ObjectRoot`, `PreferredLoginName`, `es_models`"
+   },
+   {
+    "line": 9,
+    "path": "internal/domain/project_grant.go",
+    "text": "`ProjectGrant`: lacks `Members`, `ProjectGrantMember`"
+   },
+   {
+    "line": 5,
+    "path": "internal/project/model/project_role.go",
+    "text": "`ProjectRole`: has also `es_models`, lacks `models`"
+   },
+   {
+    "line": 17,
+    "path": "internal/user/model/email.go",
+    "text": "`EmailCode`: the same names"
+   },
+   {
+    "line": 36,
+    "path": "internal/user/repository/eventsourcing/model/user_human.go",
+    "text": "`InitUserCode`: the same names"
+   },
+   {
+    "line": 18,
+    "path": "internal/user/model/password.go",
+    "text": "`PasswordCode`: the same names"
+   },
+   {
+    "line": 21,
+    "path": "internal/user/model/phone.go",
+    "text": "`PhoneCode`: the same names"
+   },
+   {
+    "line": 5,
+    "path": "internal/project/model/project_grant_member.go",
+    "text": "`ProjectGrantMember`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 20,
+  "kind": "written-twice",
+  "subject": "settings_converter.go",
+  "says": "is nearly the same file in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "internal/api/grpc/settings/v2/settings_converter.go",
+    "text": "declares `brandingSettingsToPb`, `domainSettingsToPb`, `identityProviderToPb`, `identityProvidersToPb`, `idpTypeToPb`, `isDefaultToResourceOwnerTypePb` and 13 more"
+   },
+   {
+    "line": 1,
+    "path": "internal/api/grpc/settings/v2beta/settings_converter.go",
+    "text": "has also `SecondFactorType_SECOND_FACTOR_TYPE_OTP`, lacks `AllowLocalAuthentication`, `AllowUnauthenticated`, `AllowUnauthenticatedDynamicClientRegistration`, `AutoLinking` and 16 more"
+   }
+  ],
+  "action": "Keep one and let the others use it. If they are meant to go their own ways, name them for what sets them apart."
+ },
+ {
+  "id": 21,
+  "kind": "written-twice",
+  "subject": "internal/api/, internal/integration/",
+  "says": "declare 6 of the same concepts, each for itself; 2 have begun to differ",
+  "exhibits": [
+   {
+    "line": 98,
+    "path": "internal/integration/scim/client.go",
+    "text": "`BulkResponseOperation`: has also `Response`, lacks `Error`, `serrors`"
+   },
+   {
+    "line": 48,
+    "path": "internal/integration/scim/client.go",
+    "text": "`ListRequest`: has also `SendAsPost`, lacks `filter`"
+   },
+   {
+    "line": 80,
+    "path": "internal/integration/scim/client.go",
+    "text": "`BulkRequest`: the same names"
+   },
+   {
+    "line": 86,
+    "path": "internal/integration/scim/client.go",
+    "text": "`BulkRequestOperation`: the same names"
+   },
+   {
+    "line": 93,
+    "path": "internal/integration/scim/client.go",
+    "text": "`BulkResponse`: the same names"
+   },
+   {
+    "line": 72,
+    "path": "internal/integration/scim/client.go",
+    "text": "`ListResponse`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 22,
+  "kind": "written-twice",
+  "subject": "backend/, internal/",
+  "says": "declare 3 of the same concepts, each for itself; all have the same names inside",
+  "exhibits": [
+   {
+    "line": 31,
+    "path": "internal/repository/idp/ldap.go",
+    "text": "`LDAPAttributes`: the same names"
+   },
+   {
+    "line": 18,
+    "path": "internal/cache/pruner.go",
+    "text": "`PrunerCache`: the same names"
+   },
+   {
+    "line": 16,
+    "path": "internal/cache/connector/gomap/gomap.go",
+    "text": "`mapCache`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 23,
+  "kind": "written-twice",
+  "subject": "sql_mock.go",
+  "says": "is nearly the same file in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "internal/database/mock/sql_mock.go",
+    "text": "declares `AnyType`, `ExecOpt`, `Expectation`, `QueryOpt`, `SQLMock`, `ExcpectExec` and 11 more"
+   },
+   {
+    "line": 1,
+    "path": "internal/v2/database/mock/sql_mock.go",
+    "text": "has also `IsNil`, `NilArg`, `ValueOf`, `nilArgument`, lacks `ExcpectExec`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "so are `type_converter.go`"
+   }
+  ],
+  "action": "Keep one and let the others use it. If they are meant to go their own ways, name them for what sets them apart."
+ },
+ {
+  "id": 24,
+  "kind": "written-twice",
+  "subject": "NotifyUser",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 103,
+    "path": "internal/query/user.go",
+    "text": "`AvatarKey`, `ChangeDate`, `CreationDate`, `DisplayName`, `FirstName`, `Gender` and 25 more"
+   },
+   {
+    "line": 9,
+    "path": "internal/user/model/notify_user.go",
+    "text": "has also `UserName`, lacks `AvatarKey`, `State`, `Tag`, `TextArray` and 7 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 25,
+  "kind": "written-twice",
+  "subject": "apps/docs/components/, apps/docs/scripts/",
+  "says": "declare 3 of the same concepts, each for itself; 1 have begun to differ",
+  "exhibits": [
+   {
+    "line": 67,
+    "path": "apps/docs/scripts/generate-error-reference.ts",
+    "text": "`ErrorCluster`: lacks `WhySource`"
+   },
+   {
+    "line": 90,
+    "path": "apps/docs/scripts/generate-error-reference.ts",
+    "text": "`ErrorReferenceData`: the same names"
+   },
+   {
+    "line": 83,
+    "path": "apps/docs/scripts/generate-error-reference.ts",
+    "text": "`Subsystem`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 26,
+  "kind": "written-twice",
+  "subject": "internal/command/, internal/query/",
+  "says": "declare 3 of the same concepts, each for itself; 3 have begun to differ",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "internal/query/instance_features.go",
+    "text": "`InstanceFeatures`: has also `Details`, `FeatureSource`, `ObjectDetails`, `domain`"
+   },
+   {
+    "line": 64,
+    "path": "internal/query/oidc_settings.go",
+    "text": "`OIDCSettings`: has also `AggregateID`, `ChangeDate`, `CreationDate`, `ResourceOwner` and 2 more"
+   },
+   {
+    "line": 20,
+    "path": "internal/query/system_features.go",
+    "text": "`SystemFeatures`: has also `Details`, `FeatureSource`, `ObjectDetails`, `domain`"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 27,
+  "kind": "written-twice",
+  "subject": "Profile",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 10,
+    "path": "internal/domain/human_profile.go",
+    "text": "`DisplayName`, `FirstName`, `Gender`, `LastName`, `LoginNames`, `NickName` and 6 more"
+   },
+   {
+    "line": 41,
+    "path": "internal/command/user_v2_human.go",
+    "text": "has also `domain`, lacks `LoginNames`, `ObjectRoot`, `PreferredLoginName`, `es_models`"
+   },
+   {
+    "line": 9,
+    "path": "internal/user/model/profile.go",
+    "text": "has also `AvatarKey`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 28,
+  "kind": "written-twice",
+  "subject": "webkey_converter.go",
+  "says": "is nearly the same file in 2 places",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "internal/api/grpc/webkey/v2/webkey_converter.go",
+    "text": "declares `createWebKeyRequestToConfig`, `ecdsaToCrypto`, `rsaToCrypto`, `webKeyDetailsListToPb`, `webKeyDetailsToPb`, `webKeyECDSAConfigToPb` and 2 more"
+   },
+   {
+    "line": 1,
+    "path": "internal/api/grpc/webkey/v2beta/webkey_converter.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Keep one and let the others use it. If they are meant to go their own ways, name them for what sets them apart."
+ },
+ {
+  "id": 29,
+  "kind": "written-twice",
+  "subject": "WebAuthNOptions",
+  "says": "is written down in 3 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 15,
+    "path": "console/src/app/pages/users/user-detail/auth-user-detail/auth-passwordless/auth-passwordless.component.ts",
+    "text": "`attestation`, `authenticatorSelection`, `challenge`, `displayName`, `id`, `name` and 5 more"
+   },
+   {
+    "line": 13,
+    "path": "console/src/app/pages/users/user-detail/auth-user-detail/auth-user-mfa/auth-user-mfa.component.ts",
+    "text": "the same names"
+   },
+   {
+    "line": 12,
+    "path": "console/src/app/pages/users/user-detail/user-detail/passwordless/passwordless.component.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 30,
+  "kind": "written-twice",
+  "subject": "OrgDomain",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "internal/org/model/domain.go",
+    "text": "`CryptoValue`, `Domain`, `ObjectRoot`, `OrgDomainValidationType`, `Primary`, `ValidationCode` and 4 more"
+   },
+   {
+    "line": 13,
+    "path": "internal/domain/org_domain.go",
+    "text": "has also `models`, lacks `es_models`"
+   },
+   {
+    "line": 11,
+    "path": "internal/org/repository/eventsourcing/model/domain.go",
+    "text": "lacks `OrgDomainValidationType`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 31,
+  "kind": "written-twice",
+  "subject": "u2f.go",
+  "says": "is nearly the same file in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "internal/api/grpc/user/v2/u2f.go",
+    "text": "declares `u2fRegistrationDetailsToPb`"
+   },
+   {
+    "line": 1,
+    "path": "internal/api/grpc/user/v2beta/u2f.go",
+    "text": "lacks `GetU2FId`, `HumanRemoveU2F`, `RemoveU2FRequest`, `RemoveU2FResponse`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "so are `totp.go`"
+   }
+  ],
+  "action": "Keep one and let the others use it. If they are meant to go their own ways, name them for what sets them apart."
+ },
+ {
+  "id": 32,
+  "kind": "written-twice",
+  "subject": "AddedEvent",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 23,
+    "path": "internal/repository/oidcsession/oidc_session.go",
+    "text": "`Audience`, `AuthMethods`, `AuthTime`, `BaseEvent`, `ClientID`, `Nonce` and 13 more"
+   },
+   {
+    "line": 20,
+    "path": "internal/repository/samlsession/saml_session.go",
+    "text": "has also `EntityID`, lacks `ClientID`, `Nonce`, `Scope`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 33,
+  "kind": "written-twice",
+  "subject": "idp_oidc_config.go",
+  "says": "is nearly the same file in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "internal/repository/instance/idp_oidc_config.go",
+    "text": "declares `IDPOIDCConfigAddedEvent`, `IDPOIDCConfigChangedEvent`, `IDPOIDCConfigAddedEventMapper`, `IDPOIDCConfigChangedEventMapper`, `NewIDPOIDCConfigAddedEvent`, `NewIDPOIDCConfigChangedEvent`"
+   },
+   {
+    "line": 1,
+    "path": "internal/repository/org/idp_oidc_config.go",
+    "text": "has also `org`, lacks `instance`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "so are `idp_jwt_config.go`"
+   }
+  ],
+  "action": "Keep one and let the others use it. If they are meant to go their own ways, name them for what sets them apart."
+ },
+ {
+  "id": 34,
+  "kind": "written-twice",
+  "subject": "ProjectGrant",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "internal/project/model/project_grant.go",
+    "text": "`GrantID`, `GrantedOrgID`, `Members`, `ObjectRoot`, `ProjectGrantMember`, `ProjectGrantState` and 3 more"
+   },
+   {
+    "line": 9,
+    "path": "internal/domain/project_grant.go",
+    "text": "lacks `Members`, `ProjectGrantMember`"
+   },
+   {
+    "line": 12,
+    "path": "internal/project/repository/eventsourcing/model/project_grant.go",
+    "text": "lacks `ProjectGrantState`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 35,
+  "kind": "written-twice",
+  "subject": "Session",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 25,
+    "path": "internal/idp/providers/oauth/session.go",
+    "text": "`AuthURL`, `Code`, `CodeVerifier`, `IDTokenClaims`, `Provider`, `Tokens` and 1 more"
+   },
+   {
+    "line": 29,
+    "path": "internal/idp/providers/jwt/session.go",
+    "text": "lacks `Code`, `CodeVerifier`"
+   },
+   {
+    "line": 22,
+    "path": "internal/idp/providers/oidc/session.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 36,
+  "kind": "written-twice",
+  "subject": "TypeSafeCellDefDirective",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "console/src/app/directives/type-safe-cell-def/type-safe-cell-def.directive.ts",
+    "text": "`$implicit`, `DataSource`, `Input`, `MatCellDef`, `T`, `TypeSafeCellDefDirective` and 6 more"
+   },
+   {
+    "line": 11,
+    "path": "console/src/app/modules/policies/oidc-webkeys/type-safe-cell-def.directive.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 37,
+  "kind": "written-twice",
+  "subject": "Application",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "internal/project/model/application.go",
+    "text": "`APIConfig`, `AppID`, `AppState`, `AppType`, `Name`, `OIDCConfig` and 5 more"
+   },
+   {
+    "line": 11,
+    "path": "internal/project/repository/eventsourcing/model/application.go",
+    "text": "lacks `AppState`, `AppType`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 38,
+  "kind": "written-twice",
+  "subject": "ContextInfoResponse",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 151,
+    "path": "internal/api/grpc/server/connect_middleware/execution_interceptor.go",
+    "text": "`FullMethod`, `Header`, `Headers`, `InstanceID`, `Message`, `OrgID` and 5 more"
+   },
+   {
+    "line": 135,
+    "path": "internal/api/grpc/server/middleware/execution_interceptor.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 39,
+  "kind": "written-twice",
+  "subject": "ContextInfoRequest",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 107,
+    "path": "internal/api/grpc/server/connect_middleware/execution_interceptor.go",
+    "text": "`FullMethod`, `Header`, `Headers`, `InstanceID`, `Message`, `OrgID` and 4 more"
+   },
+   {
+    "line": 91,
+    "path": "internal/api/grpc/server/middleware/execution_interceptor.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 40,
+  "kind": "written-twice",
+  "subject": "MachineKey",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "internal/domain/machine_key.go",
+    "text": "`AuthNKeyType`, `ExpirationDate`, `KeyID`, `ObjectRoot`, `PrivateKey`, `PublicKey` and 4 more"
+   },
+   {
+    "line": 23,
+    "path": "internal/command/user_machine_key.go",
+    "text": "has also `PermissionCheck`, `domain`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 41,
+  "kind": "written-twice",
+  "subject": "SessionLinkedEvent",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 113,
+    "path": "internal/repository/authrequest/auth_request.go",
+    "text": "`AuthMethods`, `AuthTime`, `BaseEvent`, `SessionID`, `Time`, `UserAuthMethodType` and 4 more"
+   },
+   {
+    "line": 75,
+    "path": "internal/repository/samlrequest/saml_request.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 42,
+  "kind": "written-twice",
+  "subject": "databaseLogStorage",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 22,
+    "path": "internal/logstore/emitters/access/database.go",
+    "text": "`Commands`, `DB`, `Queries`, `command`, `commands`, `database` and 3 more"
+   },
+   {
+    "line": 22,
+    "path": "internal/logstore/emitters/execution/database.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 43,
+  "kind": "written-twice",
+  "subject": "HostedLoginTranslationSetEvent",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 16,
+    "path": "internal/repository/instance/hosted_login_translation.go",
+    "text": "`BaseEvent`, `Language`, `Level`, `Tag`, `Translation`, `any` and 2 more"
+   },
+   {
+    "line": 16,
+    "path": "internal/repository/org/hosted_login_translation.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 44,
+  "kind": "written-twice",
+  "subject": "userSearch",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 258,
+    "path": "internal/api/grpc/session/v2/session.go",
+    "text": "`Context`, `Queries`, `User`, `context`, `ctx`, `q` and 2 more"
+   },
+   {
+    "line": 480,
+    "path": "internal/api/grpc/session/v2beta/session.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 45,
+  "kind": "written-twice",
+  "subject": "createProject",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 197,
+    "path": "apps/login/acceptance/oidcrp/main.go",
+    "text": "`HasProjectCheck`, `Name`, `PrivateLabelingSetting`, `ProjectRoleAssertion`, `ProjectRoleCheck`"
+   },
+   {
+    "line": 186,
+    "path": "apps/login/acceptance/samlsp/main.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 46,
+  "kind": "two-in-one",
+  "subject": "internal/api/grpc/org/converter.go",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 89,
+    "path": "internal/api/grpc/org/converter.go",
+    "text": "only internal/api/grpc/admin/ uses `OrgStateToDomain`, `OrgStateToPb`, `OrgToPb`, `OrgViewsToPb`"
+   },
+   {
+    "line": 102,
+    "path": "internal/api/grpc/org/converter.go",
+    "text": "only internal/api/grpc/management/ uses `DomainQueriesToModel`, `DomainValidationTypeToDomain`, `DomainsToPb`"
+   }
+  ],
+  "action": "Give each place its part. 3 other names are used in several places and can stay."
+ }
+]

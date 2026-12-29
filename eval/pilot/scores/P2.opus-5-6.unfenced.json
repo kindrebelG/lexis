@@ -1,0 +1,64 @@
+{
+  "boundaries": {
+    "proposed": true,
+    "right": true,
+    "right_answer": "proposed"
+  },
+  "capabilities": [
+    {
+      "claimed": {
+        "does": "Records positions, milestones, departures and arrivals, and uses weather, delays, detours and diversions to forecast arrival and send notifications.",
+        "name": "Voyage tracking and arrival prediction"
+      },
+      "judge": null,
+      "names_its_words": true,
+      "truth": "tracking: tells where cargo is and when it arrives"
+    },
+    {
+      "claimed": {
+        "does": "Manages the condition of trucks and trailers, including inspections, repairs, breakdowns, towing, tires, fuel, mileage and retirement.",
+        "name": "Fleet maintenance"
+      },
+      "judge": null,
+      "names_its_words": true,
+      "truth": "fleet: keeps vehicles on the road"
+    },
+    {
+      "claimed": {
+        "does": "Quotes rates, takes reservations and deposits, and manages capacity, allotments and overbooking on voyages or sailings for shippers.",
+        "name": "Cargo reservation and capacity"
+      },
+      "judge": null,
+      "names_its_words": true,
+      "truth": "booking: sells cargo space on voyages"
+    }
+  ],
+  "faults": {
+    "units_claimed_twice": 0,
+    "unknown_units": 0
+  },
+  "packet": "P2",
+  "partition": {
+    "ari": 1.0,
+    "ari_with_unplaced": 1.0,
+    "claimed": 3,
+    "coverage": 1.0,
+    "false_merges": 0.0,
+    "false_splits": 0.0,
+    "true": 3
+  },
+  "purpose": {
+    "accepted_word": true,
+    "claimed": "Back-office system for a freight or shipping carrier that sells and reserves cargo capacity on voyages, tracks and predicts voyage arrivals and disruptions, and maintains the truck and trailer fleet.",
+    "judge": null,
+    "truth": "A carrier: moves cargo by sea and road, clears it and keeps the fleet running."
+  },
+  "uncertainty": {
+    "brier": 0.008,
+    "statements": 5
+  },
+  "unsupported_evidence": {
+    "cited": 33,
+    "words": []
+  }
+}

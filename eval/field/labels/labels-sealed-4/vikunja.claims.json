@@ -1,0 +1,252 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "pkg/modules/ and pkg/web/",
+  "says": "use each other: 5 links from pkg/modules/ to pkg/web/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 52,
+    "path": "pkg/web/handler/create.go",
+    "text": "uses `GetAuthFromClaims` of pkg/modules/auth/auth.go, as do 4 other files of pkg/web/"
+   }
+  ],
+  "action": "Consider pkg/web/web.go for pkg/modules/: 1 link from pkg/modules/ to pkg/web/ would be left. Tried on the links only."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "frontend/src/composables/ and frontend/src/stores/",
+  "says": "use each other: 18 links from frontend/src/composables/ to frontend/src/stores/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 11,
+    "path": "frontend/src/stores/base.ts",
+    "text": "uses `useMenuActive` of frontend/src/composables/useMenuActive.ts"
+   },
+   {
+    "line": 17,
+    "path": "frontend/src/stores/base.ts",
+    "text": "uses `useProjectBackground` of frontend/src/composables/useProjectBackground.ts"
+   },
+   {
+    "line": 33,
+    "path": "frontend/src/stores/auth.ts",
+    "text": "uses `redirectToLastVisited` of frontend/src/composables/useRedirectToLastVisited.ts"
+   }
+  ],
+  "action": "frontend/src/stores/ takes only `redirectToLastVisited`, `useMenuActive`, `useProjectBackground`, `useWebSocket` from frontend/src/composables/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "pkg/modules/",
+  "says": "is used by pkg/routes/ (56 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 31,
+    "path": "pkg/modules/mcp/info.go",
+    "text": "uses `ConnectionSettings`, `TokenPresets` of pkg/routes/api/v2/mcp.go"
+   },
+   {
+    "line": 44,
+    "path": "pkg/modules/mcp/mcp.go",
+    "text": "uses `GroupPrefix` of pkg/routes/api/v2/huma.go"
+   }
+  ],
+  "action": "Hand these to pkg/modules/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "pkg/web/",
+  "says": "is used by pkg/models/ (73 links), but reaches back into it in at least 6 places",
+  "exhibits": [
+   {
+    "line": 45,
+    "path": "pkg/web/files/task_attachment.go",
+    "text": "uses `TaskAttachment`, `TaskAttachmentPreview` of pkg/models/task_attachment.go"
+   },
+   {
+    "line": 41,
+    "path": "pkg/web/handler/create.go",
+    "text": "uses `ErrInvalidModel` of pkg/models/error.go"
+   },
+   {
+    "line": 46,
+    "path": "pkg/web/handler/delete.go",
+    "text": "uses `ErrInvalidModel` of pkg/models/error.go"
+   },
+   {
+    "line": 50,
+    "path": "pkg/web/handler/read_all.go",
+    "text": "uses `ErrInvalidModel` of pkg/models/error.go"
+   },
+   {
+    "line": 42,
+    "path": "pkg/web/handler/read_one.go",
+    "text": "uses `ErrInvalidModel` of pkg/models/error.go"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "1 more"
+   }
+  ],
+  "action": "Hand these to pkg/web/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "pkg/models/",
+  "says": "is used by pkg/modules/ (63 links), but reaches back into it in at least 6 places",
+  "exhibits": [
+   {
+    "line": 134,
+    "path": "pkg/models/mentions.go",
+    "text": "uses `GetProvider` of pkg/modules/avatar/avatar.go"
+   },
+   {
+    "line": 49,
+    "path": "pkg/models/notifications.go",
+    "text": "uses `GetProvider` of pkg/modules/avatar/avatar.go"
+   },
+   {
+    "line": 403,
+    "path": "pkg/models/task_attachment.go",
+    "text": "uses `Decode`, `ErrUndecodable`, `Opener` of pkg/modules/imageutils/decode.go"
+   },
+   {
+    "line": 542,
+    "path": "pkg/models/task_attachment.go",
+    "text": "uses `IsErrImageTooLarge` of pkg/modules/imageutils/errors.go"
+   },
+   {
+    "line": 373,
+    "path": "pkg/models/task_attachment.go",
+    "text": "uses `DelPrefix` of pkg/modules/keyvalue/keyvalue.go"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "1 more"
+   }
+  ],
+  "action": "Hand these to pkg/models/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "pkg/files/",
+  "says": "is used by pkg/modules/ (10 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 79,
+    "path": "pkg/files/testing.go",
+    "text": "uses `InitStorage` of pkg/modules/keyvalue/keyvalue.go"
+   }
+  ],
+  "action": "Hand these to pkg/files/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "pkg/user/",
+  "says": "is used by pkg/modules/ (39 links), but reaches back into it in at least 6 places",
+  "exhibits": [
+   {
+    "line": 70,
+    "path": "pkg/user/lockout.go",
+    "text": "uses `Del` of pkg/modules/keyvalue/keyvalue.go"
+   },
+   {
+    "line": 43,
+    "path": "pkg/user/reauth.go",
+    "text": "uses `IncrByWithTTL` of pkg/modules/keyvalue/keyvalue.go"
+   },
+   {
+    "line": 39,
+    "path": "pkg/user/session_auth_cache.go",
+    "text": "uses `GetInt64`, `IncrBy` of pkg/modules/keyvalue/keyvalue.go"
+   },
+   {
+    "line": 185,
+    "path": "pkg/user/totp.go",
+    "text": "uses `Claim`, `GetInt64`, `IncrBy` of pkg/modules/keyvalue/keyvalue.go"
+   },
+   {
+    "line": 156,
+    "path": "pkg/user/update_email.go",
+    "text": "uses `GetInt64`, `Put` of pkg/modules/keyvalue/keyvalue.go"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "1 more"
+   }
+  ],
+  "action": "Hand these to pkg/user/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 7,
+  "kind": "hub",
+  "subject": "frontend/src/helpers/",
+  "says": "goes both ways with 6 directories beside it: 210 links in, 43 out",
+  "exhibits": [
+   {
+    "line": 9,
+    "path": "frontend/src/helpers/parseDateOrNull.ts",
+    "text": "`parseDateOrNull` is taken by 4 of them"
+   },
+   {
+    "line": 16,
+    "path": "frontend/src/helpers/apiUrl.ts",
+    "text": "`getApiBaseUrl` is taken by 3 of them"
+   },
+   {
+    "line": 5,
+    "path": "frontend/src/helpers/user.ts",
+    "text": "`getDisplayName` is taken by 3 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `parseDateOrNull`, and have frontend/src/helpers/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 8,
+  "kind": "two-in-one",
+  "subject": "frontend/src/client/queries/savedFilters.ts",
+  "says": "holds 2 sets of names, each used by one place only and about something else",
+  "exhibits": [
+   {
+    "line": 37,
+    "path": "frontend/src/client/queries/savedFilters.ts",
+    "text": "only frontend/src/composables/ uses `SavedFilterDraft`, `SavedFilterResponse`, `UpdateSavedFilterInput`, `newSavedFilterDraft`"
+   },
+   {
+    "line": 221,
+    "path": "frontend/src/client/queries/savedFilters.ts",
+    "text": "only frontend/src/views/filters/ uses `useCreateSavedFilterMutation`, `useDeleteSavedFilterMutation`, `useUpdateSavedFilterMutation`"
+   }
+  ],
+  "action": "Give each place its part. 1 other name are used in several places and can stay."
+ },
+ {
+  "id": 9,
+  "kind": "written-twice",
+  "subject": "Paginated",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 31,
+    "path": "pkg/routes/api/v2/types.go",
+    "text": "`Items`, `Page`, `PerPage`, `T`, `Total`, `TotalPages` and 1 more"
+   },
+   {
+    "line": 165,
+    "path": "veans/internal/client/client.go",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ }
+]

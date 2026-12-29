@@ -1,0 +1,217 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "Engine app/ and lib/ using each other is normal Rails layout (spree/core/app/workflows/spree/carts/merge.rb:12 subclasses the lib Workflow)."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "core reaches into the api gem at spree/core/app/models/spree/search_provider/database.rb:91-93 behind a defined? guard, and at lib/spree/testing_support/extension_rake.rb:9."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "Models calling orchestration workflows is ordinary (spree/core/app/models/spree/order_merger.rb:77; bogus.rb:246 is a test gateway)."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "Models naming constants of the concerns they mix in is ordinary (spree/core/app/models/spree/delivery_rate.rb:8)."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "Deliberate lazy import for code splitting (packages/dashboard-core/src/providers/developer-inspector-provider.tsx:21-26)."
+ },
+ {
+  "id": 5,
+  "label": "true-useful",
+  "note": "A lib helper imports a command module (packages/cli/src/lib/eject-first.ts:3), a real layering inversion."
+ },
+ {
+  "id": 6,
+  "label": "false",
+  "note": "The cited names are Ruby Spree::Api::V3 modules, not the TypeScript files (spree/api/app/controllers/spree/api/v3/admin/base_controller.rb:6)."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "A query-key hook helper reading the tenant id from context is small intended wiring (packages/dashboard-core/src/lib/query-keys.ts:3)."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "Deliberate introspection of routed controllers to build the filter table (spree/api/app/services/spree/api/v3/filter_table.rb:76)."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "ui/ imports icons from the package's documented single icon re-export file (packages/dashboard-ui/src/spree/icons.ts:1-10)."
+ },
+ {
+  "id": 10,
+  "label": "true-idle",
+  "note": "Presenters reading models is expected (spree/core/app/presenters/spree/csv/customer_presenter.rb:49)."
+ },
+ {
+  "id": 11,
+  "label": "true-idle",
+  "note": "Models enqueuing jobs is standard Rails (spree/core/app/models/spree/cart.rb:685)."
+ },
+ {
+  "id": 12,
+  "label": "true-idle",
+  "note": "A components folder whose pieces each serve their own consumer is expected (packages/dashboard/src/components/spree/company-kind-badge.tsx:5)."
+ },
+ {
+  "id": 13,
+  "label": "true-idle",
+  "note": "A services folder used both ways is ordinary; TemplateResolver is a plain shared class (spree/core/app/services/spree/emails/template_resolver.rb:11)."
+ },
+ {
+  "id": 14,
+  "label": "true-useful",
+  "note": "Admin and seller controllers copy real logic, e.g. complete_mapping, download and apply_mappings! in spree/api/app/controllers/spree/api/v3/seller/imports_controller.rb versus the admin one."
+ },
+ {
+  "id": 15,
+  "label": "true-idle",
+  "note": "Mostly generated types for separately published SDKs with intentionally different API surfaces (packages/seller-sdk/src/types/params/FileUploadCreateParams.ts:1)."
+ },
+ {
+  "id": 16,
+  "label": "true-idle",
+  "note": "Admin and seller serializers differ by design to expose different fields per audience (spree/api/app/serializers/spree/api/v3/seller/export_serializer.rb and admin counterpart)."
+ },
+ {
+  "id": 17,
+  "label": "true-idle",
+  "note": "Generated route tree in a starter template (packages/seller-dashboard/src/routeTree.gen.ts:188)."
+ },
+ {
+  "id": 18,
+  "label": "true-idle",
+  "note": "Generated route trees (packages/dashboard/src/routeTree.gen.ts:1093)."
+ },
+ {
+  "id": 19,
+  "label": "true-idle",
+  "note": "Admin and store controllers differ in authorization and serializer and already share CompanyAddressWrites (spree/api/app/controllers/spree/api/v3/store/companies/addresses_controller.rb:9)."
+ },
+ {
+  "id": 20,
+  "label": "true-idle",
+  "note": "Three tiny STI rule subclasses for different rule hierarchies (spree/core/app/models/spree/payment_method_rules/channel_rule.rb:5)."
+ },
+ {
+  "id": 21,
+  "label": "true-useful",
+  "note": "The two dashboards' fulfillment forms differ almost only in imports and comments (packages/seller-dashboard/src/components/orders/fulfillment-fulfill-form.tsx:1)."
+ },
+ {
+  "id": 22,
+  "label": "true-idle",
+  "note": "Two thin nested-resource controllers already sharing TaxIdentifierValidation (spree/api/app/controllers/spree/api/v3/admin/companies/tax_identifiers_controller.rb:12)."
+ },
+ {
+  "id": 23,
+  "label": "false",
+  "note": "These are base controllers for different parents (company, catalog, customer) sharing only a conventional name (spree/api/app/controllers/spree/api/v3/admin/catalogs/base_controller.rb:9)."
+ },
+ {
+  "id": 24,
+  "label": "true-idle",
+  "note": "Admin and store invitation controllers differ intentionally in permissions and serializer (spree/api/app/controllers/spree/api/v3/store/companies/invitations_controller.rb:8)."
+ },
+ {
+  "id": 25,
+  "label": "true-idle",
+  "note": "Store-wide and market-scoped country endpoints are small intended variants (spree/api/app/controllers/spree/api/v3/store/markets/countries_controller.rb:7)."
+ },
+ {
+  "id": 26,
+  "label": "true-idle",
+  "note": "Each Approve is a few lines over the shared Spree::PostSale::Approval (spree/core/app/workflows/spree/claims/approve.rb:3)."
+ },
+ {
+  "id": 27,
+  "label": "true-idle",
+  "note": "Generated by the router in each app (packages/dashboard/src/routeTree.gen.ts:1093)."
+ },
+ {
+  "id": 28,
+  "label": "false",
+  "note": "Categories::Create and Collections::Create create different entities; only the shape and conventional name match (spree/core/app/workflows/spree/collections/create.rb:8)."
+ },
+ {
+  "id": 29,
+  "label": "true-useful",
+  "note": "Store::AddressRequestSchema redeclares the shared fields, against the base's stated 'one list' intent (spree/api/app/request_schemas/spree/api/v3/address_request_schema.rb:4-8)."
+ },
+ {
+  "id": 30,
+  "label": "true-idle",
+  "note": "The copy lives in legacy taxon rules, and Taxon is deprecated for removal (spree/core/app/models/spree/taxon.rb:16)."
+ },
+ {
+  "id": 31,
+  "label": "true-idle",
+  "note": "Three-line controllers already factored into ChannelPublications (spree/api/app/controllers/spree/api/v3/admin/categories/publications_controller.rb:6)."
+ },
+ {
+  "id": 32,
+  "label": "false",
+  "note": "Categories::Update and Collections::Update update different entities; only the shape and conventional name match (spree/core/app/workflows/spree/collections/update.rb:7)."
+ },
+ {
+  "id": 33,
+  "label": "true-useful",
+  "note": "sdk-core's AddressParams has drifted, using state_abbr (deprecated on the server) instead of state_code (packages/sdk-core/src/types.ts:101)."
+ },
+ {
+  "id": 34,
+  "label": "true-idle",
+  "note": "Seller schema differs on purpose, documented as currency optional (spree/api/app/request_schemas/spree/api/v3/seller/price_request_schema.rb:5)."
+ },
+ {
+  "id": 35,
+  "label": "true-idle",
+  "note": "Two copies are generated and sdk-core's is a deliberately narrower presigned-upload shape (packages/sdk-core/src/uploads.ts:1)."
+ },
+ {
+  "id": 36,
+  "label": "true-idle",
+  "note": "Separate request schemas for different API audiences (spree/api/app/request_schemas/spree/api/v3/admin/tax_identifier_request_schema.rb:6)."
+ },
+ {
+  "id": 37,
+  "label": "true-idle",
+  "note": "Tiny local prop type; the names are not quite identical since sdk-core also has `in` (packages/sdk-core/src/types.ts:13)."
+ },
+ {
+  "id": 38,
+  "label": "true-idle",
+  "note": "Persisting the locale choice through small private guarded helpers is part of this i18n module's job (packages/dashboard-core/src/lib/i18n.ts:22)."
+ },
+ {
+  "id": 39,
+  "label": "true-idle",
+  "note": "Both sets are customer data hooks, cohesive by entity (packages/dashboard/src/hooks/use-customers.ts:107)."
+ },
+ {
+  "id": 40,
+  "label": "true-idle",
+  "note": "One promotions data-hook module split only by who calls it (packages/dashboard/src/hooks/use-promotions.ts:34)."
+ },
+ {
+  "id": 41,
+  "label": "true-idle",
+  "note": "One small option-type hook module, cohesive by entity (packages/dashboard/src/hooks/use-option-types.ts:25)."
+ },
+ {
+  "id": 42,
+  "label": "true-idle",
+  "note": "Order form schema helpers for one domain; splitting gains little (packages/dashboard/src/schemas/order.ts:65)."
+ }
+]

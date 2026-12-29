@@ -1,0 +1,186 @@
+{
+ "repo": "domain-driven-hexagon",
+ "summary": "A NestJS teaching example of DDD with hexagonal architecture and vertical slices, using Slonik/Postgres. Two modules: user (create, delete, find, over HTTP, CLI, message and GraphQL adapters) and wallet (created in reaction to a user-created domain event). Inside a module the intended direction is adapters (controllers, resolvers, repositories) to application services to domain, with repository ports between application and persistence. src/libs holds the shared DDD base classes, exceptions, API DTO bases and the SQL repository base. The README asks for modules to avoid direct imports and to talk through events, and .dependency-cruiser.js encodes the layer rules. In practice the leaks are on the persistence-model side (read path and mappers) and in the shared kernel, which reaches into a request-context singleton.",
+ "layers": [
+  [
+   "src/app.module.ts",
+   "src/modules/user/commands",
+   "src/modules/user/domain",
+   "src/libs/ddd"
+  ],
+  [
+   "src/modules/user/database",
+   "src/libs/db",
+   "src/libs/ddd"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "user",
+   "paths": [
+    "src/modules/user/"
+   ],
+   "about": "User registration, deletion, role and address, user search",
+   "basis": "documented"
+  },
+  {
+   "name": "wallet",
+   "paths": [
+    "src/modules/wallet/"
+   ],
+   "about": "Wallet and balance; created when a user is created",
+   "basis": "documented"
+  }
+ ],
+ "shared": [
+  "src/libs/",
+  "src/configs/",
+  "src/app.module.ts",
+  "src/main.ts",
+  "database/"
+ ],
+ "findings": [
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/modules/user/queries/find-users",
+    "src/modules/user/database/user.repository.ts"
+   ],
+   "says": "The read side's public contract is the database row type: controller and resolver import UserModel from the concrete repository file and receive raw rows, so a column change reaches both API adapters. The query handler's own SQL bypassing the domain is deliberate; the adapters depending on the persistence file is not.",
+   "evidence": [
+    "src/modules/user/queries/find-users/find-users.http.controller.ts:11 imports UserModel from ../../database/user.repository",
+    "src/modules/user/queries/find-users/find-users.graphql-resolver.ts:7 same import",
+    "src/modules/user/queries/find-users/find-users.query-handler.ts:39 returns Result<Paginated<UserModel>, Error>",
+    "src/modules/user/database/user.repository.ts:28 UserModel is inferred from the runtime row schema"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "src/modules/user/queries/find-users/find-users.http.controller.ts",
+    "src/modules/user/queries/find-users/find-users.graphql-resolver.ts",
+    "src/modules/user/user.mapper.ts"
+   ],
+   "says": "The row-to-response mapping is written by hand twice, identically, in the two find-users adapters, while UserMapper.toResponse is the documented whitelist for the same fields. A new user field must be added in three places.",
+   "evidence": [
+    "src/modules/user/queries/find-users/find-users.http.controller.ts:43 data: paginated.data.map(...) listing email, country, street, postalCode",
+    "src/modules/user/queries/find-users/find-users.graphql-resolver.ts:28 the same map",
+    "src/modules/user/user.mapper.ts:52 toResponse whitelists the same fields"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "src/modules/user/user.mapper.ts",
+    "src/modules/user/database/user.repository.ts",
+    "src/modules/wallet/wallet.mapper.ts",
+    "src/modules/wallet/database/wallet.repository.ts"
+   ],
+   "says": "Each mapper imports its schema and row type from the repository file, and each repository imports the mapper: a file-level cycle in both modules. Moving the schema/model to its own persistence-model file removes it.",
+   "evidence": [
+    "src/modules/user/user.mapper.ts:2 import { UserModel, userSchema } from './database/user.repository'",
+    "src/modules/user/database/user.repository.ts:5 import { UserMapper } from '../user.mapper'",
+    "src/modules/wallet/wallet.mapper.ts:4 imports from ./database/wallet.repository",
+    "src/modules/wallet/database/wallet.repository.ts:7 imports ../wallet.mapper"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/libs/ddd",
+    "src/libs/exceptions",
+    "src/libs/application/context"
+   ],
+   "says": "The domain base classes and base exception reach up into the application-layer RequestContextService, a static facade over nestjs-request-context that also carries a Slonik transaction type. Entities, events, commands and errors therefore need a live request context to be constructed.",
+   "evidence": [
+    "src/libs/ddd/domain-event.base.ts:48 correlationId falls back to RequestContextService.getRequestId()",
+    "src/libs/ddd/command.base.ts:45 RequestContextService.getContext()",
+    "src/libs/exceptions/exception.base.ts:46 reads the context in every exception constructor",
+    "src/libs/ddd/aggregate-root.base.ts:29 request id used when publishing",
+    "src/libs/application/context/AppRequestContext.ts:2 imports DatabaseTransactionConnection from slonik"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "src/libs/ddd/aggregate-root.base.ts",
+    "src/libs/db/sql-repository.base.ts"
+   ],
+   "says": "The aggregate base class does event dispatch itself, taking NestJS EventEmitter2 and a logger, so the domain kernel depends on the framework; the repository then drives it. A publisher in infrastructure reading domainEvents would keep the aggregate pure.",
+   "evidence": [
+    "src/libs/ddd/aggregate-root.base.ts:3 imports EventEmitter2",
+    "src/libs/ddd/aggregate-root.base.ts:22 publishEvents(logger, eventEmitter)",
+    "src/libs/db/sql-repository.base.ts:158 repository calls entity.publishEvents"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "src/modules/user/commands/create-user/create-user.request.dto.ts",
+    "src/modules/user/commands/create-user/graphql-example/dtos/create-user.gql-request.dto.ts",
+    "src/modules/user/domain/value-objects/address.value-object.ts",
+    "src/modules/user/database/user.repository.ts"
+   ],
+   "says": "Email/address constraints are written four times with different bounds (country min 4 in the DTOs, 2 in the value object, 1..255 in the row schema). Edge validation on top of domain invariants is intended, but the two request DTOs are verbatim copies and the numbers disagree.",
+   "evidence": [
+    "src/modules/user/commands/create-user/create-user.request.dto.ts:22 country MaxLength(50) MinLength(4)",
+    "src/modules/user/commands/create-user/graphql-example/dtos/create-user.gql-request.dto.ts:20 the same decorators repeated",
+    "src/modules/user/domain/value-objects/address.value-object.ts:37 country length 2..50",
+    "src/modules/user/database/user.repository.ts:22 country min(1).max(255)"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "other",
+   "where": [
+    "src/libs/db/sql-repository.base.ts",
+    "src/modules/user/queries/find-users/find-users.query-handler.ts"
+   ],
+   "says": "Pagination 'count' is the number of rows on the returned page, not the total the response documents; the same mistake is in the repository base and in the hand-written query because pagination is implemented twice.",
+   "evidence": [
+    "src/libs/db/sql-repository.base.ts:73 count: result.rowCount after LIMIT/OFFSET",
+    "src/modules/user/queries/find-users/find-users.query-handler.ts:60 count: records.rowCount",
+    "src/libs/api/paginated.response.base.ts:7 described as 'Total number of items'"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "src/modules/wallet/application/event-handlers/create-wallet-when-user-is-created.domain-event-handler.ts",
+   "why": "Imports user's UserCreatedDomainEvent, which looks like a cross-module reach, but subscribing to another module's events is the README's recommended way to communicate; the event is the only thing imported."
+  },
+  {
+   "where": "src/modules/user/queries/find-users/find-users.query-handler.ts",
+   "why": "SQL directly in the query handler, skipping domain and repository, is a documented CQRS read-model choice."
+  },
+  {
+   "where": "src/modules/user/database/user.repository.port.ts",
+   "why": "Application services import from database/, but only the port interface; .dependency-cruiser.js exempts port.ts explicitly."
+  },
+  {
+   "where": "src/modules/user/commands/create-user",
+   "why": "Four inbound adapters (HTTP, CLI, message, GraphQL) beside the service is the intended vertical slice demonstrating hexagonal ports."
+  },
+  {
+   "where": "src/libs/db/sql-repository.base.ts",
+   "why": "SQL, logging and transaction handling in one base class is infrastructure doing infrastructure work; no business rules are in it."
+  },
+  {
+   "where": "src/modules/user/user.mapper.ts",
+   "why": "Knows entity, row and response DTO at once; that is the mapper's declared job in this design."
+  }
+ ]
+}

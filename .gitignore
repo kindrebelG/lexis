@@ -1,0 +1,11 @@
+/target
+lexis-*.html
+*.lexis.json
+.DS_Store
+*.profraw
+/dist
+site/dist/
+__pycache__/
+*.pyc
+# Records of agent runs hold local paths and prompts.
+*answers*.json

@@ -1,0 +1,348 @@
+{
+ "repo": "BookStack",
+ "summary": "BookStack is a self-hosted documentation wiki organised as shelves, books, chapters and pages. It is a Laravel application grouped by feature under app/, with controllers over repos, query classes and Eloquent models, plus server-rendered views and a JavaScript front end with two WYSIWYG editors and a Markdown editor. Entities is the central content module; Permissions, Users and Activity are closely tied to it. App, Http, Util, Facades and Exceptions form the shared base, though dependencies between feature directories run both ways and are not enforced.",
+ "layers": [
+  [
+   "routes",
+   "app/Console"
+  ],
+  [
+   "app/Entities",
+   "app/Exports",
+   "app/Sorting",
+   "app/Access",
+   "app/Search",
+   "app/References",
+   "app/Activity",
+   "app/Uploads",
+   "app/Settings"
+  ],
+  [
+   "app/Permissions",
+   "app/Users"
+  ],
+  [
+   "app/App",
+   "app/Http",
+   "app/Theming"
+  ],
+  [
+   "app/Util",
+   "app/Exceptions"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "content",
+   "paths": [
+    "app/Entities/"
+   ],
+   "about": "Shelves, books, chapters, pages, drafts, revisions, recycle bin and page content processing",
+   "basis": "directory"
+  },
+  {
+   "name": "sorting",
+   "paths": [
+    "app/Sorting/"
+   ],
+   "about": "Manual and rule-based ordering of book contents",
+   "basis": "directory"
+  },
+  {
+   "name": "authentication",
+   "paths": [
+    "app/Access/"
+   ],
+   "about": "Login, registration, invites, MFA, LDAP, SAML, OIDC, social auth",
+   "basis": "directory"
+  },
+  {
+   "name": "users",
+   "paths": [
+    "app/Users/"
+   ],
+   "about": "User and role records and their management screens",
+   "basis": "directory"
+  },
+  {
+   "name": "permissions",
+   "paths": [
+    "app/Permissions/"
+   ],
+   "about": "Role and content permissions and the joint-permission cache used to filter queries",
+   "basis": "directory"
+  },
+  {
+   "name": "activity",
+   "paths": [
+    "app/Activity/"
+   ],
+   "about": "Audit log, comments, tags, favourites, views, watches, notifications and webhooks",
+   "basis": "directory"
+  },
+  {
+   "name": "search",
+   "paths": [
+    "app/Search/"
+   ],
+   "about": "Search term indexing and query running",
+   "basis": "directory"
+  },
+  {
+   "name": "references",
+   "paths": [
+    "app/References/"
+   ],
+   "about": "Tracking and rewriting of cross-links between content",
+   "basis": "directory"
+  },
+  {
+   "name": "uploads",
+   "paths": [
+    "app/Uploads/"
+   ],
+   "about": "Images, attachments, avatars, favicons and their storage",
+   "basis": "directory"
+  },
+  {
+   "name": "export-import",
+   "paths": [
+    "app/Exports/"
+   ],
+   "about": "HTML, PDF, text and Markdown export; portable ZIP export and import",
+   "basis": "directory"
+  },
+  {
+   "name": "settings",
+   "paths": [
+    "app/Settings/"
+   ],
+   "about": "App and per-user settings, maintenance and status pages",
+   "basis": "directory"
+  },
+  {
+   "name": "theming",
+   "paths": [
+    "app/Theming/"
+   ],
+   "about": "Logical theme events, view overrides and theme modules",
+   "basis": "directory"
+  },
+  {
+   "name": "api",
+   "paths": [
+    "app/Api/"
+   ],
+   "about": "API tokens, token guard, API docs generation and listing responses",
+   "basis": "my own reading"
+  },
+  {
+   "name": "view-blocks",
+   "paths": [
+    "app/View/"
+   ],
+   "about": "Configurable layout blocks on pages",
+   "basis": "my own reading"
+  },
+  {
+   "name": "wysiwyg-editor",
+   "paths": [
+    "resources/js/wysiwyg/",
+    "resources/js/wysiwyg-tinymce/"
+   ],
+   "about": "Browser page editors: the Lexical-based one and the TinyMCE one",
+   "basis": "directory"
+  },
+  {
+   "name": "markdown-editor",
+   "paths": [
+    "resources/js/markdown/"
+   ],
+   "about": "Browser Markdown editor",
+   "basis": "directory"
+  },
+  {
+   "name": "code-editor",
+   "paths": [
+    "resources/js/code/"
+   ],
+   "about": "Browser code block editor",
+   "basis": "directory"
+  },
+  {
+   "name": "frontend-components",
+   "paths": [
+    "resources/js/components/",
+    "resources/js/services/"
+   ],
+   "about": "Page behaviour components and shared browser services",
+   "basis": "documented"
+  }
+ ],
+ "shared": [
+  "app/App/",
+  "app/Config/",
+  "app/Console/",
+  "app/Exceptions/",
+  "app/Facades/",
+  "app/Http/",
+  "app/Translation/",
+  "app/Util/",
+  "routes/",
+  "bootstrap/"
+ ],
+ "findings": [
+  {
+   "kind": "hub",
+   "where": [
+    "app/Entities/Models/Entity.php"
+   ],
+   "says": "The base content model knows activity, comments, tags, permissions, references and search, and service-locates the permission builder and search indexer itself. Every feature depends on it and it depends on them back.",
+   "evidence": [
+    "app/Entities/Models/Entity.php:5 imports Activity models",
+    "app/Entities/Models/Entity.php:16 imports JointPermissionBuilder",
+    "app/Entities/Models/Entity.php:152 app()->make(PermissionApplicator::class)",
+    "app/Entities/Models/Entity.php:399 app()->make(JointPermissionBuilder::class)->rebuildForEntity",
+    "app/Entities/Models/Entity.php:407 app()->make(SearchIndex::class)->indexEntity"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "two-in-one",
+   "where": [
+    "app/Entities/Tools/PageContent.php"
+   ],
+   "says": "One class converts Markdown and HTML on save, extracts base64 images and uploads them, rewrites element ids, resolves page includes, filters HTML, caches the result and builds heading navigation. Store-time and render-time processing are natural separate units.",
+   "evidence": [
+    "app/Entities/Tools/PageContent.php:58 setNewMarkdown",
+    "app/Entities/Tools/PageContent.php:139 resolves ImageRepo to upload extracted images",
+    "app/Entities/Tools/PageContent.php:314 render() with include parsing",
+    "app/Entities/Tools/PageContent.php:343 content filtering and cache put follow",
+    "app/Entities/Tools/PageContent.php:406 getNavigation"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "app/Uploads/ImageService.php"
+   ],
+   "says": "Image storage service also scans page, revision and draft HTML with raw table queries, decides who may see an image via page and book queries, and builds the HTTP streaming response.",
+   "evidence": [
+    "app/Uploads/ImageService.php:192 DB::table('entity_page_data') LIKE scan",
+    "app/Uploads/ImageService.php:196 DB::table('page_revisions')",
+    "app/Uploads/ImageService.php:362 visibleForList permission check per relation type",
+    "app/Uploads/ImageService.php:380 streamImageFromStorageResponse returns StreamedResponse"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "tangle",
+   "where": [
+    "app/Activity/",
+    "app/Entities/"
+   ],
+   "says": "Content and activity import each other heavily (about 40 imports each way): content models and controllers use views, comments, tags and watch types, while activity tools and notification handlers reach into content models.",
+   "evidence": [
+    "app/Entities/Models/Entity.php:11 imports Activity\\Models\\View",
+    "app/Entities/Repos/BaseRepo.php:25 injects TagRepo",
+    "app/Activity/Tools/ActivityLogger.php:10 imports Entities\\Models\\Entity",
+    "app/Activity/Notifications/Handlers/BaseNotificationHandler.php:7 imports Entity"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "app/Entities/Repos/",
+    "app/Entities/Tools/",
+    "app/Sorting/BookSorter.php"
+   ],
+   "says": "The follow-up work after a content change (rebuild permissions, index for search, update references) is invoked by hand in repos, tools and the sorter, in differing subsets. A single content-changed step would keep them consistent.",
+   "evidence": [
+    "app/Entities/Repos/BaseRepo.php:64 rebuildPermissions, indexForSearch, references on create",
+    "app/Entities/Repos/BaseRepo.php:100 index and references only on update",
+    "app/Entities/Repos/PageRepo.php:255 indexForSearch and references again",
+    "app/Entities/Tools/Cloner.php:164 rebuildPermissions",
+    "app/Sorting/BookSorter.php:113 rebuildPermissions"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  },
+  {
+   "kind": "scattered",
+   "where": [
+    "resources/js/wysiwyg/",
+    "resources/js/wysiwyg-tinymce/"
+   ],
+   "says": "Two complete WYSIWYG editor integrations are maintained side by side, so editor features such as drawings, images and code blocks have two homes.",
+   "evidence": [
+    "resources/js/components/index.ts:66 exports WysiwygEditorTinymce",
+    "resources/views/pages/parts/form.blade.php:44 includes the TinyMCE editor",
+    "resources/js/wysiwyg/lexical/readme.md:3 the other editor is built on a forked Lexical"
+   ],
+   "worth": "low",
+   "confidence": "medium"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "app/Util/"
+   ],
+   "says": "The low-level utility directory reaches up into the theme facade, the application exception handler and app classes in a few places.",
+   "evidence": [
+    "app/Util/SvgIcon.php:5 uses Facades\\Theme",
+    "app/Util/OutOfMemoryHandler.php:5 uses Exceptions\\Handler",
+    "app/Util/SsrUrlValidator.php:5 uses Exceptions\\HttpFetchException"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  },
+  {
+   "kind": "hub",
+   "where": [
+    "app/App/helpers.php",
+    "app/App/"
+   ],
+   "says": "Global helpers hide dependencies on permissions, settings and the current user from their callers, and app/App mixes this kernel with the home page controller and providers.",
+   "evidence": [
+    "app/App/helpers.php:35 user()",
+    "app/App/helpers.php:44 userCan() resolves PermissionApplicator",
+    "app/App/helpers.php:72 setting() resolves SettingService",
+    "app/App/HomeController.php:5 app/App controller reads content pages"
+   ],
+   "worth": "low",
+   "confidence": "medium"
+  }
+ ],
+ "fine": [
+  {
+   "where": "app/Permissions/",
+   "why": "Mutual use with Entities and Users is inherent: the joint-permission cache is computed over the content hierarchy and roles, and query restriction is centralised here."
+  },
+  {
+   "where": "app/Search/SearchRunner.php",
+   "why": "Raw SQL assembly mixed with scoring looks like mixed concerns, but it is the query engine itself; values are bound and the logic is cohesive."
+  },
+  {
+   "where": "resources/js/wysiwyg/lexical/",
+   "why": "Very large tree, but a documented fork of an upstream editor (readme.md), effectively vendored."
+  },
+  {
+   "where": "app/Activity/Tools/ActivityLogger.php",
+   "why": "Writes the log, sends webhooks and notifications and fires theme events in one method, but it is deliberately the single fan-out point for activity events."
+  },
+  {
+   "where": "app/Entities/Controllers/",
+   "why": "Web and API controllers for each content type look repetitive, but they are thin adapters over shared repos and queries with differing validation and responses."
+  },
+  {
+   "where": "app/Access/",
+   "why": "LDAP, SAML, OIDC and social login side by side are separate protocols behind shared login and registration services."
+  }
+ ]
+}

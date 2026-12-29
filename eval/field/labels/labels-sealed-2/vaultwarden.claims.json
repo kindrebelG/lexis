@@ -1,0 +1,142 @@
+[
+ {
+  "id": 0,
+  "kind": "many-concerns",
+  "subject": "src/config.rs",
+  "says": "2048 lines, used by at least 16 files: speaks of the business and of security, the network, files and processes",
+  "exhibits": [
+   {
+    "line": 152,
+    "path": "src/config.rs",
+    "text": "business: `FieldVisitor`, `ConfigBuilderVisitor`, `sends_folder`, `push_relay_uri`, `send_purge_schedule` and 65 more"
+   },
+   {
+    "line": 246,
+    "path": "src/config.rs",
+    "text": "security: `PermissionDenied`, `rsa_key_filename`, `incomplete_2fa_schedule`, `purge_incomplete_sso_auth`, `purge_sends_otp` and 52 more"
+   },
+   {
+    "line": 39,
+    "path": "src/config.rs",
+    "text": "the network: `tokio`, `rocket`, `rocket_shutdown_handle`, `database_url`, `ws` and 64 more"
+   },
+   {
+    "line": 24,
+    "path": "src/config.rs",
+    "text": "files and processes: `CONFIG_FILE`, `data_folder`, `join_path`, `CONFIG_FILE_PARENT_DIR`, `file_name` and 36 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 1,
+  "kind": "many-concerns",
+  "subject": "src/api/core/ciphers.rs",
+  "says": "3232 lines, used by at least 7 files: speaks of the business and of security, the network, files and processes",
+  "exhibits": [
+   {
+    "line": 112,
+    "path": "src/api/core/ciphers.rs",
+    "text": "business: `purge_trashed_ciphers`, `purge_trash`, `find_by_user_visible`, `find_by_user_uuid`, `collections` and 148 more"
+   },
+   {
+    "line": 180,
+    "path": "src/api/core/ciphers.rs",
+    "text": "security: `build_sync_user_decryption`, `user_decryption`, `encrypted_for`, `encrypted_by_key_id`, `login` and 10 more"
+   },
+   {
+    "line": 35,
+    "path": "src/api/core/ciphers.rs",
+    "text": "the network: `routes`, `client_version`, `show_ssh_keys`, `api`, `ssh_key` and 9 more"
+   },
+   {
+    "line": 184,
+    "path": "src/api/core/ciphers.rs",
+    "text": "files and processes: `folders_json`, `folder_id`, `drivers_license`, `file_name`, `move_to_folder` and 22 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 2,
+  "kind": "many-concerns",
+  "subject": "src/api/core/sends.rs",
+  "says": "689 lines, used by at least 4 files: speaks of the business and of security, the network, files and processes",
+  "exhibits": [
+   {
+    "line": 23,
+    "path": "src/api/core/sends.rs",
+    "text": "business: `SEND_INACCESSIBLE_MSG`, `user_uuid`, `encrypted_user_key`, `purge_sends`, `send` and 59 more"
+   },
+   {
+    "line": 37,
+    "path": "src/api/core/sends.rs",
+    "text": "security: `encrypted_private_key`, `encrypted_public_key`, `encrypted_user_key`, `password_hash`, `SendCreatedTextWithPasswordProtection` and 9 more"
+   },
+   {
+    "line": 46,
+    "path": "src/api/core/sends.rs",
+    "text": "the network: `Route`, `rocket`, `routes`, `Server`, `mail_enabled` and 8 more"
+   },
+   {
+    "line": 68,
+    "path": "src/api/core/sends.rs",
+    "text": "files and processes: `SendDeletedFile`, `file`, `File`, `SendCreatedFileWithEmailVerification`, `SendCreatedFileWithPasswordProtection` and 18 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 3,
+  "kind": "entangled",
+  "subject": "src/api/ and src/db/",
+  "says": "use each other: 97 links from src/api/ to src/db/, at least 25 back",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "src/db/models/archive.rs",
+    "text": "uses `EmptyResult` of src/api/mod.rs, as do 20 other files of src/db/"
+   },
+   {
+    "line": 886,
+    "path": "src/db/mod.rs",
+    "text": "uses `CipherSyncData`, `CipherSyncType` of src/api/core/ciphers.rs, as does 1 other file of src/db/"
+   },
+   {
+    "line": 346,
+    "path": "src/db/models/org_policy.rs",
+    "text": "uses `email` of src/api/core/two_factor/email.rs"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 4,
+  "kind": "grab-bag",
+  "subject": "src/util.rs",
+  "says": "1136 lines, used by at least 28 files: 43 functions and classes in 25 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 200,
+    "path": "src/util.rs",
+    "text": "cached: `Cached`, `EtagCached`"
+   },
+   {
+    "line": 995,
+    "path": "src/util.rs",
+    "text": "encrypted: `is_valid_rsa_encrypted_string`, `is_valid_symmetric_encrypted_string`"
+   },
+   {
+    "line": 744,
+    "path": "src/util.rs",
+    "text": "json: `process_json_key`, `convert_json_key_lcase_first`"
+   },
+   {
+    "line": 444,
+    "path": "src/util.rs",
+    "text": "lcase: `lcase_first`, `convert_json_key_lcase_first`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ }
+]

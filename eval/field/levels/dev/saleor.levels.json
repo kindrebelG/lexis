@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 76-105 declare promotion rule predicates and rewards as GraphQL inputs."
+ },
+ {
+  "id": 1,
+  "level": 3,
+  "mixes": false,
+  "why": "Lines 16-91 name the shop's permissions, with only small lookup queries from line 162."
+ },
+ {
+  "id": 2,
+  "level": 1,
+  "mixes": false,
+  "why": "Each Celery task from line 9 builds an email config and sends, with order and export events as the only subject matter."
+ },
+ {
+  "id": 3,
+  "level": 3,
+  "mixes": false,
+  "why": "perform_mutation (line 72) removes vouchers or gift cards from a checkout, mostly through named calls under GraphQL error handling."
+ },
+ {
+  "id": 4,
+  "level": 3,
+  "mixes": true,
+  "why": "perform_mutation (line 40) removes products from a collection and queries channel listings at line 70 to mark promotions dirty."
+ },
+ {
+  "id": 5,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 63 onwards is the rule for who may detach a customer from a checkout."
+ },
+ {
+  "id": 6,
+  "level": 3,
+  "mixes": false,
+  "why": "perform_mutation (line 51) deletes a voucher and emits its event through framework calls."
+ },
+ {
+  "id": 7,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 82-180 are mostly atomic JSONB metadata updates, with subject type names at line 24."
+ },
+ {
+  "id": 8,
+  "level": 2,
+  "mixes": true,
+  "why": "prepare_order_search_vector_value (line 23) decides what of an order is searchable and builds Postgres search vectors with weights."
+ },
+ {
+  "id": 9,
+  "level": 3,
+  "mixes": true,
+  "why": "delete_categories (line 38) unpublishes products and fires events using locks, transactions and queryset updates."
+ },
+ {
+  "id": 10,
+  "level": 2,
+  "mixes": true,
+  "why": "_overwrite_values (line 187) applies attribute assignment rules through detailed ORM queries and bulk writes."
+ },
+ {
+  "id": 11,
+  "level": 1,
+  "mixes": false,
+  "why": "From line 28 it is GraphQL types and resolvers for webhooks and their delivery records."
+ },
+ {
+  "id": 12,
+  "level": 2,
+  "mixes": true,
+  "why": "filter_tax_classes_by_country (line 16) expresses the tax rate condition as an Exists subquery."
+ },
+ {
+  "id": 13,
+  "level": 3,
+  "mixes": false,
+  "why": "validate_order_discount_input (line 57) holds order discount limits, lightly wrapped in GraphQL types."
+ },
+ {
+  "id": 14,
+  "level": 3,
+  "mixes": false,
+  "why": "serialize_checkout_lines (line 37) computes discounted line prices and shapes product attributes."
+ },
+ {
+  "id": 15,
+  "level": 2,
+  "mixes": true,
+  "why": "TaxClassByVariantIdLoader (line 107) applies the product-type tax class fallback inside promise-based batch loading."
+ },
+ {
+  "id": 16,
+  "level": 3,
+  "mixes": false,
+  "why": "_perform_mutation (line 65) passes a payment method tokenization request to a named handler."
+ },
+ {
+  "id": 17,
+  "level": 4,
+  "mixes": false,
+  "why": "Lines 45-114 are country postcode matching and include or exclude rules for shipping methods."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "mixes": false,
+  "why": "clean_input (line 110) validates webhook subscriptions: headers, query, app and events."
+ },
+ {
+  "id": 19,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 16-209 are abstract model bases, sort ordering and event payload file storage."
+ }
+]

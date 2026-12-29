@@ -1,0 +1,10 @@
+[package]
+name = "lexis-sitter"
+version = "0.1.0"
+edition = "2024"
+description = "What language plugins built on tree-sitter share."
+license = "MIT"
+
+[dependencies]
+lexis-tree = { path = "../tree" }
+tree-sitter = "0.27"

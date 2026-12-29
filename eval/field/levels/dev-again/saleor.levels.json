@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 3,
+  "mixes": false,
+  "why": "Declares discount predicate and promotion rule inputs (line 76) in domain terms with a little GraphQL schema machinery."
+ },
+ {
+  "id": 1,
+  "level": 3,
+  "mixes": false,
+  "why": "Mostly lists the shop's permissions (line 16), with helpers that query Permission rows (line 173)."
+ },
+ {
+  "id": 2,
+  "level": 1,
+  "mixes": false,
+  "why": "Celery tasks that build an email config and send mail (line 8), with staff, order and export events as slight subject content."
+ },
+ {
+  "id": 3,
+  "level": 3,
+  "mixes": true,
+  "why": "perform_mutation and remove_promo_code_by_id_or_error (lines 72, 159) apply voucher and gift-card removal rules while doing ORM writes and GraphQL ID handling."
+ },
+ {
+  "id": 4,
+  "level": 3,
+  "mixes": true,
+  "why": "perform_mutation (line 40) removes products, queries channel listings through the ORM (line 70) and marks promotion rules dirty."
+ },
+ {
+  "id": 5,
+  "level": 3,
+  "mixes": true,
+  "why": "perform_mutation (line 58) enforces who may detach a checkout's customer and saves the model fields itself (line 72)."
+ },
+ {
+  "id": 6,
+  "level": 3,
+  "mixes": true,
+  "why": "VoucherDelete.perform_mutation (line 51) deletes the ORM row, preserves the ID and code and emits the voucher webhook."
+ },
+ {
+  "id": 7,
+  "level": 1,
+  "mixes": true,
+  "why": "Atomic JSONB metadata update and delete queries (lines 82, 121) sit beside a table of which shop types track updates (line 24)."
+ },
+ {
+  "id": 8,
+  "level": 3,
+  "mixes": true,
+  "why": "prepare_order_search_vector_value (line 23) chooses which order data is searchable and with what weight while prefetching and building Postgres search vectors."
+ },
+ {
+  "id": 9,
+  "level": 3,
+  "mixes": true,
+  "why": "delete_categories (line 38) unpublishes products and emits events while doing locking and ORM bulk updates."
+ },
+ {
+  "id": 10,
+  "level": 2,
+  "mixes": true,
+  "why": "Attribute value assignment and PII cleanup rules (lines 26, 187) are carried out as ORM locks, bulk creates and deletes."
+ },
+ {
+  "id": 11,
+  "level": 2,
+  "mixes": false,
+  "why": "GraphQL types and resolvers for webhooks and event deliveries (line 156), an integration facility expressed largely as schema plumbing."
+ },
+ {
+  "id": 12,
+  "level": 2,
+  "mixes": true,
+  "why": "filter_tax_classes_by_country (line 16) builds the ORM subquery for tax rates, alongside filter class declarations."
+ },
+ {
+  "id": 13,
+  "level": 3,
+  "mixes": false,
+  "why": "Validates that only draft or unconfirmed orders are discounted and caps the discount value (lines 38, 57)."
+ },
+ {
+  "id": 14,
+  "level": 3,
+  "mixes": false,
+  "why": "Serializes checkout lines, discounted prices and product attributes for webhook payloads (line 37)."
+ },
+ {
+  "id": 15,
+  "level": 2,
+  "mixes": true,
+  "why": "Tax dataloaders batch ORM queries and also apply the product-over-product-type tax class fallback (line 99)."
+ },
+ {
+  "id": 16,
+  "level": 2,
+  "mixes": false,
+  "why": "A GraphQL mutation for payment method tokenization that validates the channel and delegates to the payment app (line 65)."
+ },
+ {
+  "id": 17,
+  "level": 3,
+  "mixes": false,
+  "why": "Postal code range and include/exclude rules for shipping methods (line 96), with little regex and queryset detail."
+ },
+ {
+  "id": 18,
+  "level": 2,
+  "mixes": true,
+  "why": "WebhookCreate cleans app, subscription query and header rules and bulk-creates event rows (lines 110, 207)."
+ },
+ {
+  "id": 19,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic abstract models for sorting, publishing, metadata, jobs and event payload file storage (line 16)."
+ }
+]

@@ -1,0 +1,222 @@
+{
+ "repo": "php-ddd-example",
+ "summary": "A teaching example of hexagonal architecture, DDD and CQRS in PHP: a MOOC platform (courses, videos, steps, course counter) plus a backoffice with its own course projection and auth, and an analytics event store. Each module is split into Domain, Application and Infrastructure, with dependencies pointing inward, and contexts communicate mainly through domain events. src/Shared holds bus contracts, value objects and criteria plus their Symfony, Doctrine, RabbitMQ, MySQL and Elasticsearch adapters; apps/ holds three Symfony applications that wire everything. Retention and Mooc/Notifications are empty skeletons and Steps and video trimming are stubs. The domain layering is clean; the leaks are in shared and wiring code (Shared reaching into Backoffice and into tests, Mooc owning the database of Backoffice).",
+ "layers": [
+  [
+   "apps"
+  ],
+  [
+   "src/Mooc/Courses/Infrastructure",
+   "src/Backoffice/Courses/Infrastructure",
+   "src/Shared/Infrastructure"
+  ],
+  [
+   "src/Mooc/Courses/Application",
+   "src/Backoffice/Courses/Application"
+  ],
+  [
+   "src/Mooc/Courses/Domain",
+   "src/Backoffice/Courses/Domain"
+  ],
+  [
+   "src/Shared/Domain"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "mooc-courses",
+   "paths": [
+    "src/Mooc/Courses/"
+   ],
+   "about": "Course aggregate, creation and renaming",
+   "basis": "documented"
+  },
+  {
+   "name": "mooc-courses-counter",
+   "paths": [
+    "src/Mooc/CoursesCounter/"
+   ],
+   "about": "Counts created courses from events",
+   "basis": "directory"
+  },
+  {
+   "name": "mooc-videos",
+   "paths": [
+    "src/Mooc/Videos/"
+   ],
+   "about": "Video aggregate",
+   "basis": "documented"
+  },
+  {
+   "name": "mooc-steps",
+   "paths": [
+    "src/Mooc/Steps/"
+   ],
+   "about": "Course steps: video, exercise, quiz",
+   "basis": "directory"
+  },
+  {
+   "name": "mooc-notifications",
+   "paths": [
+    "src/Mooc/Notifications/"
+   ],
+   "about": "Empty placeholder",
+   "basis": "directory"
+  },
+  {
+   "name": "backoffice-courses",
+   "paths": [
+    "src/Backoffice/Courses/"
+   ],
+   "about": "Course read projection and search",
+   "basis": "directory"
+  },
+  {
+   "name": "backoffice-auth",
+   "paths": [
+    "src/Backoffice/Auth/"
+   ],
+   "about": "Basic authentication of backoffice users",
+   "basis": "directory"
+  },
+  {
+   "name": "analytics",
+   "paths": [
+    "src/Analytics/"
+   ],
+   "about": "Stores every domain event",
+   "basis": "directory"
+  },
+  {
+   "name": "retention",
+   "paths": [
+    "src/Retention/"
+   ],
+   "about": "Campaign, email, push and SMS skeleton (no code)",
+   "basis": "directory"
+  }
+ ],
+ "shared": [
+  "src/Shared/",
+  "src/Mooc/Shared/",
+  "src/Backoffice/Shared/",
+  "apps/"
+ ],
+ "findings": [
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/Shared/Infrastructure/Symfony/BasicHttpAuthMiddleware.php"
+   ],
+   "says": "The shared kernel imports Backoffice Auth commands and exceptions. The middleware belongs in Backoffice; the project's own architecture test carries an exclusion for it.",
+   "evidence": [
+    "src/Shared/Infrastructure/Symfony/BasicHttpAuthMiddleware.php:7 use Backoffice AuthenticateUserCommand",
+    "src/Shared/Infrastructure/Symfony/BasicHttpAuthMiddleware.php:41 dispatches it",
+    "tests/Shared/SharedArchitectureTest.php:42 'This need to be refactored' exclusions"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/Shared/Infrastructure/Doctrine/DatabaseConnections.php",
+    "tests/Shared/Infrastructure/Doctrine/MySqlDatabaseCleaner.php"
+   ],
+   "says": "Production code imports a class from the tests tree. truncate() is a test concern and should move to tests, leaving only clear() in src.",
+   "evidence": [
+    "src/Shared/Infrastructure/Doctrine/DatabaseConnections.php:8 use CodelyTv\\Tests\\...\\MySqlDatabaseCleaner",
+    "src/Shared/Infrastructure/Doctrine/DatabaseConnections.php:30 instantiates it",
+    "tests/Shared/SharedArchitectureTest.php:43 excluded from the rule"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/Backoffice/Shared/Infrastructure/Symfony/DependencyInjection/backoffice_services.yaml",
+    "src/Mooc/Shared/Infrastructure/Doctrine/MoocEntityManagerFactory.php",
+    "etc/databases/mooc.sql"
+   ],
+   "says": "Backoffice has no persistence of its own: it uses the Mooc entity manager factory, database and schema file, and that Mooc factory scans Backoffice mappings. The two bounded contexts are coupled through wiring.",
+   "evidence": [
+    "src/Backoffice/Shared/Infrastructure/Symfony/DependencyInjection/backoffice_services.yaml:3 '@todo this should be from backoffice, no mooc'",
+    "src/Mooc/Shared/Infrastructure/Doctrine/MoocEntityManagerFactory.php:20 scans src/Backoffice",
+    "etc/databases/mooc.sql:122 backoffice_courses table"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "apps/mooc/backend/config/services.yaml",
+    "apps/backoffice/backend/config/services.yaml",
+    "apps/backoffice/frontend/config/services.yaml"
+   ],
+   "says": "The three apps repeat the same bus tagging, RabbitMQ connection, listeners and monitored event bus definitions. A shared services file imported by each would leave only the per-app differences.",
+   "evidence": [
+    "apps/mooc/backend/config/services.yaml:67 RabbitMqConnection block",
+    "apps/backoffice/backend/config/services.yaml:79 RabbitMqEventBus block",
+    "apps/backoffice/backend/config/services.yaml:92 same monitored bus definition"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "apps/mooc/backend/src/Command/DomainEvents/PublishDomainEventsFromMutationsCommand.php"
+   ],
+   "says": "A console command holds the whole change-data-capture relay: a hard-coded table-to-transformer registry, locking SQL, transaction, publishing and deletion. It could be a consumer class in Shared/Infrastructure/Cdc with transformers injected.",
+   "evidence": [
+    "apps/mooc/backend/src/Command/DomainEvents/PublishDomainEventsFromMutationsCommand.php:34 hard-coded 'courses' registry",
+    "apps/mooc/backend/src/Command/DomainEvents/PublishDomainEventsFromMutationsCommand.php:53 SELECT ... FOR UPDATE",
+    "apps/mooc/backend/src/Command/DomainEvents/PublishDomainEventsFromMutationsCommand.php:77 findTransformer"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "other",
+   "where": [
+    "src/Shared/Infrastructure/Persistence/Elasticsearch/ElasticQueryGenerator.php"
+   ],
+   "says": "The Elasticsearch adapter does not faithfully implement the Criteria operators: NOT_EQUAL maps to a query level literally named '!=', and GT/LT produce a range clause with no gt or lt bound. The same Criteria therefore behaves differently from the Doctrine adapter.",
+   "evidence": [
+    "src/Shared/Infrastructure/Persistence/Elasticsearch/ElasticQueryGenerator.php:47 NOT_EQUAL => '!='",
+    "src/Shared/Infrastructure/Persistence/Elasticsearch/ElasticQueryGenerator.php:48 GT, LT => range",
+    "src/Shared/Infrastructure/Persistence/Elasticsearch/ElasticQueryGenerator.php:20 value is inserted directly under the field"
+   ],
+   "worth": "medium",
+   "confidence": "medium"
+  }
+ ],
+ "fine": [
+  {
+   "where": "src/Backoffice/Courses/Application/Create/CreateBackofficeCourseOnCourseCreated.php",
+   "why": "Backoffice imports a Mooc domain class, but it is only the published CourseCreated event: the intended integration between contexts."
+  },
+  {
+   "where": "src/Backoffice/Courses vs src/Mooc/Courses",
+   "why": "A second course type and repository look like duplication, but it is a separate read model with its own search needs."
+  },
+  {
+   "where": "src/Backoffice/Courses/Infrastructure/Persistence",
+   "why": "MySQL, Elasticsearch and in-memory cache repositories are alternative adapters of one port, not copies."
+  },
+  {
+   "where": "src/Shared/Infrastructure/Bus/Event",
+   "why": "In-memory, MySQL, RabbitMQ and monitoring buses side by side are implementations and decorators of one EventBus interface; RabbitMQ falling back to MySQL is intentional."
+  },
+  {
+   "where": "apps/backoffice/frontend/src/Controller/Courses",
+   "why": "The backoffice app imports Mooc commands and queries, but only as messages sent through the buses from a composition-layer app."
+  },
+  {
+   "where": "src/Analytics/DomainEvents",
+   "why": "Subscribing to the base DomainEvent looks like depending on everything, but it only uses the shared abstract contract."
+  }
+ ]
+}

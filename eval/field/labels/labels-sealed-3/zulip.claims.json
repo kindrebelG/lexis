@@ -1,0 +1,355 @@
+[
+ {
+  "id": 1,
+  "kind": "against-the-grain",
+  "subject": "corporate/lib/",
+  "says": "is used by corporate/views/ (15 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 128,
+    "path": "corporate/lib/activity.py",
+    "text": "uses `get_realm_activity`, `realm_activity` of corporate/views/realm_activity.py"
+   },
+   {
+    "line": 119,
+    "path": "corporate/lib/activity.py",
+    "text": "uses `get_user_activity` of corporate/views/user_activity.py"
+   },
+   {
+    "line": 159,
+    "path": "corporate/lib/decorator.py",
+    "text": "uses `VALID_NEXT_PAGES`, `remote_billing_page` of corporate/views/remote_billing_page.py"
+   }
+  ],
+  "action": "Move corporate/views/realm_activity.py, corporate/views/remote_billing_page.py, corporate/views/user_activity.py out of corporate/views/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 2,
+  "kind": "hub",
+  "subject": "zerver/lib/",
+  "says": "goes both ways with 7 directories beside it: 1213 links in, 315 out",
+  "exhibits": [
+   {
+    "line": 75,
+    "path": "zerver/lib/exceptions.py",
+    "text": "`JsonableError` is taken by 5 of them"
+   },
+   {
+    "line": 428,
+    "path": "zerver/lib/cache.py",
+    "text": "`cache_delete` is taken by 4 of them"
+   },
+   {
+    "line": 359,
+    "path": "zerver/lib/send_email.py",
+    "text": "`send_email` is taken by 4 of them"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `JsonableError`, and have zerver/lib/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 3,
+  "kind": "hub",
+  "subject": "zerver/",
+  "says": "goes both ways with 6 directories beside it: 372 links in, 104 out",
+  "exhibits": [
+   {
+    "line": 471,
+    "path": "zerver/models/users.py",
+    "text": "`UserProfile` is taken by 5 of them"
+   },
+   {
+    "line": 75,
+    "path": "zerver/lib/exceptions.py",
+    "text": "`JsonableError` is taken by 4 of them"
+   },
+   {
+    "line": 171,
+    "path": "zerver/models/realms.py",
+    "text": "`Realm` is taken by 4 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "analytics/ reaches at least `ROLE_GUEST`, `ROLE_REALM_OWNER`, `objects` through `userprofile`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "corporate/ reaches at least `BOT_TYPES`, `ROLE_GUEST`, `ROLE_ID_TO_API_NAME`, `ROLE_REALM_ADMINISTRATOR`, `ROLE_REALM_OWNER` and 1 more through `userprofile`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "zproject/ reaches at least `API_KEY_LENGTH`, `AVATAR_FROM_USER`, `DoesNotExist`, `ROLE_API_NAME_TO_ID`, `ROLE_ID_TO_API_NAME` and 3 more through `userprofile`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "zilencer/ reaches at least `AUTOMATICALLY_CHANGE_VISIBILITY_POLICY_NEVER`, `AVATAR_FROM_USER`, `DEFAULT_BOT`, `DoesNotExist`, `INCOMING_WEBHOOK_BOT` and 8 more through `userprofile`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `UserProfile`, and have zerver/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 4,
+  "kind": "grab-bag",
+  "subject": "web/src/util.ts",
+  "says": "688 lines, used by at least 148 files: 45 functions and classes in 39 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 255,
+    "path": "web/src/util.ts",
+    "text": "topic: `get_match_topic`, `get_edit_event_topic`, `get_edit_event_orig_topic`, `is_topic_synonym` and 2 more"
+   },
+   {
+    "line": 273,
+    "path": "web/src/util.ts",
+    "text": "synonym: `is_topic_synonym`, `is_channel_synonym`, `is_channels_synonym`"
+   },
+   {
+    "line": 277,
+    "path": "web/src/util.ts",
+    "text": "channel: `is_channel_synonym`, `is_channels_synonym`"
+   },
+   {
+    "line": 479,
+    "path": "web/src/util.ts",
+    "text": "input: `check_time_input`, `validate_custom_time_input`"
+   },
+   {
+    "line": 434,
+    "path": "web/src/util.ts",
+    "text": "list: `format_array_as_list`, `format_array_as_list_with_conjunction`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 5,
+  "kind": "grab-bag",
+  "subject": "web/src/compose_ui.ts",
+  "says": "1881 lines, used by at least 19 files: 47 functions and classes in 27 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 73,
+    "path": "web/src/compose_ui.ts",
+    "text": "rewire: `rewire_compose_spinner_visible`, `rewire_autosize_textarea`, `rewire_insert_and_scroll_into_view`, `rewire_smart_insert_inline` and 4 more"
+   },
+   {
+    "line": 1578,
+    "path": "web/src/compose_ui.ts",
+    "text": "thumbnail: `extract_thumbnail_paths`, `check_thumbnail_status`, `poll_thumbnail_status`, `clear_thumbnail_polling`"
+   },
+   {
+    "line": 95,
+    "path": "web/src/compose_ui.ts",
+    "text": "button: `set_code_formatting_button_triggered`, `maybe_show_scrolling_formatting_buttons`, `handle_scrolling_formatting_buttons`"
+   },
+   {
+    "line": 205,
+    "path": "web/src/compose_ui.ts",
+    "text": "focus: `get_focus_area`, `set_focus`, `rewire_insert_syntax_and_focus`"
+   },
+   {
+    "line": 775,
+    "path": "web/src/compose_ui.ts",
+    "text": "reverse: `expand_reverse_template`, `reverse_linkify_segment`, `reverse_linkify_text`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 8,
+  "kind": "grab-bag",
+  "subject": "zerver/openapi/openapi.py",
+  "says": "629 lines, used by at least 7 files: 30 functions and classes in 16 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 207,
+    "path": "zerver/openapi/openapi.py",
+    "text": "openapi: `get_openapi_fixture`, `generate_openapi_fixture`, `get_openapi_description`, `get_openapi_summary` and 5 more"
+   },
+   {
+    "line": 38,
+    "path": "zerver/openapi/openapi.py",
+    "text": "naively: `naively_merge`, `naively_merge_allOf`, `naively_merge_allOf_dict`"
+   },
+   {
+    "line": 327,
+    "path": "zerver/openapi/openapi.py",
+    "text": "endpoint: `get_endpoint_from_operationid`, `find_openapi_endpoint`"
+   },
+   {
+    "line": 207,
+    "path": "zerver/openapi/openapi.py",
+    "text": "fixture: `get_openapi_fixture`, `generate_openapi_fixture`"
+   },
+   {
+    "line": 557,
+    "path": "zerver/openapi/openapi.py",
+    "text": "request: `validate_request`, `validate_test_request`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 9,
+  "kind": "grab-bag",
+  "subject": "zerver/middleware.py",
+  "says": "789 lines, used by at least 3 files: 25 functions and classes in 15 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 58,
+    "path": "zerver/middleware.py",
+    "text": "request: `record_request_stop_data`, `async_request_timer_stop`, `record_request_restart_data`, `async_request_timer_restart` and 3 more"
+   },
+   {
+    "line": 475,
+    "path": "zerver/middleware.py",
+    "text": "csrf: `CsrfFailureError`, `csrf_failure`"
+   },
+   {
+    "line": 134,
+    "path": "zerver/middleware.py",
+    "text": "log: `write_log_line`, `LogRequests`"
+   },
+   {
+    "line": 649,
+    "path": "zerver/middleware.py",
+    "text": "misconfiguration: `ProxyMisconfigurationError`, `DetectProxyMisconfiguration`"
+   },
+   {
+    "line": 723,
+    "path": "zerver/middleware.py",
+    "text": "scim: `validate_scim_bearer_token`, `ZulipSCIMAuthCheckMiddleware`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 11,
+  "kind": "many-concerns",
+  "subject": "zerver/lib/export.py",
+  "says": "3292 lines, used by at least 10 files: speaks of the business and of storage, the network, the cloud, files and processes",
+  "exhibits": [
+   {
+    "line": 120,
+    "path": "zerver/lib/export.py",
+    "text": "business: `MessagePartial`, `zerver_message`, `realm_id`, `MESSAGE_BATCH_CHUNK_SIZE`, `MESSAGE_TABLES` and 206 more"
+   },
+   {
+    "line": 345,
+    "path": "zerver/lib/export.py",
+    "text": "storage: `cache`, `message_filename`, `filename`, `Filename`, `filenames` and 6 more"
+   },
+   {
+    "line": 1337,
+    "path": "zerver/lib/export.py",
+    "text": "the network: `get_randomized_exported_user_dummy_email_address`, `host`, `EMAIL_ADDRESS_VISIBILITY_NOBODY`, `chunked_cursor`, `export_uploads_and_avatars` and 14 more"
+   },
+   {
+    "line": 2118,
+    "path": "zerver/lib/export.py",
+    "text": "the cloud: `S3_AUTH_UPLOADS_BUCKET`, `bucket_name`, `S3_AVATAR_BUCKET`, `_get_exported_s3_record`, `s3_obj` and 7 more"
+   },
+   {
+    "line": 109,
+    "path": "zerver/lib/export.py",
+    "text": "files and processes: `Path`, `output_file`, `write_data_to_file`, `write_records_json_file`, `unsafe_direct_message_group_recipient_ids` and 42 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 12,
+  "kind": "many-concerns",
+  "subject": "zilencer/views.py",
+  "says": "1947 lines, used by at least 5 files: speaks of the business and of security, the network, files and processes",
+  "exhibits": [
+   {
+    "line": 134,
+    "path": "zilencer/views.py",
+    "text": "business: `validate_bouncer_token_request`, `billing_session`, `deactivated`, `ServerAdminEmailError`, `contact_email` and 132 more"
+   },
+   {
+    "line": 195,
+    "path": "zilencer/views.py",
+    "text": "security: `verification_secret`, `new_secret_key`, `check_transfer_challenge_response_secret_not_prepared`, `secret_not_prepared`, `encrypted_push_registration` and 5 more"
+   },
+   {
+    "line": 154,
+    "path": "zilencer/views.py",
+    "text": "the network: `hostname`, `validate_hostname_or_raise_error`, `http_status_code`, `API_KEY_LENGTH`, `HOSTNAME_MAX_LENGTH` and 13 more"
+   },
+   {
+    "line": 171,
+    "path": "zilencer/views.py",
+    "text": "files and processes: `path`, `get_remote_push_device_token`, `register_remote_push_device`, `do_register_remote_push_device`, `remote_push_device_exists` and 15 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 13,
+  "kind": "many-concerns",
+  "subject": "zerver/lib/upload/s3.py",
+  "says": "555 lines, used by at least 6 files: speaks of the business and of storage, the network, the cloud",
+  "exhibits": [
+   {
+    "line": 78,
+    "path": "zerver/lib/upload/s3.py",
+    "text": "business: `user_profile`, `target_realm`, `construct_public_upload_url_base`, `public_upload_url_base`, `generate_message_upload_path` and 21 more"
+   },
+   {
+    "line": 81,
+    "path": "zerver/lib/upload/s3.py",
+    "text": "storage: `storage_class`, `cache_control`, `filename`, `StorageClass`, `S3_UPLOADS_STORAGE_CLASS` and 6 more"
+   },
+   {
+    "line": 30,
+    "path": "zerver/lib/upload/s3.py",
+    "text": "the network: `SIGNED_UPLOAD_URL_DURATION`, `S3_ENDPOINT_URL`, `endpoint_url`, `S3_ADDRESSING_STYLE`, `upload_content_to_s3` and 13 more"
+   },
+   {
+    "line": 54,
+    "path": "zerver/lib/upload/s3.py",
+    "text": "the cloud: `bucket_name`, `get_bucket`, `S3_SKIP_CHECKSUM`, `S3_KEY`, `aws_access_key_id` and 23 more"
+   }
+  ],
+  "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest."
+ },
+ {
+  "id": 14,
+  "kind": "leak",
+  "subject": "zerver/actions/presence.py",
+  "says": "deals with storage itself; 2 of the 42 other business files in zerver/actions/ do",
+  "exhibits": [
+   {
+    "line": 27,
+    "path": "zerver/actions/presence.py",
+    "text": "business: `user_profile`, `CAN_ACCESS_ALL_USERS_GROUP_LIMITS_PRESENCE`, `user_ids`, `USER_LIMIT_FOR_SENDING_PRESENCE_UPDATE_EVENTS`, `user_id` and 8 more"
+   },
+   {
+    "line": 219,
+    "path": "zerver/actions/presence.py",
+    "text": "storage: `SQL`, `on_commit`"
+   }
+  ],
+  "action": "Move what deals with storage out of zerver/actions/, and hand this file the result."
+ },
+ {
+  "id": 15,
+  "kind": "leak",
+  "subject": "zerver/models/lookups.py",
+  "says": "deals with storage itself; 1 of the 29 other business files in zerver/models/ does",
+  "exhibits": [
+   {
+    "line": 12,
+    "path": "zerver/models/lookups.py",
+    "text": "storage: `as_sql`, `connection`"
+   }
+  ],
+  "action": "Move what deals with storage out of zerver/models/, and hand this file the result."
+ }
+]

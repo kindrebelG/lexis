@@ -1,0 +1,185 @@
+{
+ "repo": "modular-monolith-with-ddd",
+ "summary": "A meetup-style system (meeting groups, meetings, comments, subscriptions, registration, access) built as a .NET modular monolith. Five modules each have Domain, Application, Infrastructure and IntegrationEvents projects, over shared BuildingBlocks (Domain, Application, Infrastructure), with a thin ASP.NET API and a separate Database project. Dependencies run API -> module Infrastructure -> Application -> Domain, and modules are meant to talk only through each other's IntegrationEvents over an in-memory bus. Those boundaries are real and mostly kept; the clear exception is Registrations, which calls UserAccess directly and is missing from the architecture tests. The main refactoring target is the per-module technical plumbing (outbox, inbox, internal commands, decorators, Quartz, startup), copied five times and already drifting. Application projects also reach into BuildingBlocks.Infrastructure for the event bus, and Payments keeps SQL projectors in its Application layer.",
+ "layers": [
+  [
+   "src/API"
+  ],
+  [
+   "src/Modules/*/Infrastructure",
+   "src/BuildingBlocks/Infrastructure"
+  ],
+  [
+   "src/Modules/*/Application",
+   "src/BuildingBlocks/Application"
+  ],
+  [
+   "src/Modules/*/Domain",
+   "src/BuildingBlocks/Domain"
+  ]
+ ],
+ "contexts": [
+  {
+   "name": "administration",
+   "paths": [
+    "src/Modules/Administration/"
+   ],
+   "about": "Verifying and accepting or rejecting meeting group proposals",
+   "basis": "documented"
+  },
+  {
+   "name": "meetings",
+   "paths": [
+    "src/Modules/Meetings/"
+   ],
+   "about": "Meeting groups, meetings, attendance, waitlists, comments, members",
+   "basis": "documented"
+  },
+  {
+   "name": "payments",
+   "paths": [
+    "src/Modules/Payments/"
+   ],
+   "about": "Subscriptions, meeting fees, payers, price list (event sourced)",
+   "basis": "documented"
+  },
+  {
+   "name": "registrations",
+   "paths": [
+    "src/Modules/Registrations/"
+   ],
+   "about": "New user registration and confirmation",
+   "basis": "documented"
+  },
+  {
+   "name": "useraccess",
+   "paths": [
+    "src/Modules/UserAccess/"
+   ],
+   "about": "Users, authentication, roles and permissions",
+   "basis": "documented"
+  }
+ ],
+ "shared": [
+  "src/BuildingBlocks/",
+  "src/API/",
+  "src/Database/"
+ ],
+ "findings": [
+  {
+   "kind": "copied",
+   "where": [
+    "src/Modules/Administration/Infrastructure/Configuration/",
+    "src/Modules/Meetings/Infrastructure/Configuration/",
+    "src/Modules/Payments/Infrastructure/Configuration/",
+    "src/Modules/Registrations/Infrastructure/Configuration/",
+    "src/Modules/UserAccess/Infrastructure/Configuration/",
+    "src/BuildingBlocks/Infrastructure/"
+   ],
+   "says": "Each module carries its own copy of the processing pipeline (decorators, inbox, outbox, internal commands, mediation, Quartz, logging, startup), about 6,700 non-blank lines in total including small Application contracts, mostly identical apart from module name and schema. Generic versions in BuildingBlocks, parameterised by schema and DbContext, would keep module isolation and remove the copies; they have already drifted.",
+   "evidence": [
+    "src/Modules/Meetings/Infrastructure/Configuration/Processing/InternalCommands/CommandsScheduler.cs:40 EnqueueAsync<T> throws NotImplementedException",
+    "src/Modules/Payments/Infrastructure/Configuration/Processing/InternalCommands/CommandsScheduler.cs:38 same method is implemented",
+    "src/Modules/Meetings/Infrastructure/Configuration/Processing/UnitOfWorkCommandHandlerDecorator.cs:31 marks the internal command processed through MeetingsContext",
+    "src/Modules/Payments/Infrastructure/Configuration/Processing/UnitOfWorkCommandHandlerDecorator.cs:32 passes the id to the unit of work instead",
+    "src/Modules/Meetings/Infrastructure/Configuration/Processing/Outbox/ProcessOutboxCommandHandler.cs:40 same handler as the other modules except the schema name",
+    "src/BuildingBlocks/Infrastructure/DomainEventsDispatching/UnitOfWorkCommandHandlerDecorator.cs:5 a shared decorator exists but modules define their own"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/Modules/Registrations/Infrastructure/Users/UserAccessGateway.cs",
+    "src/Modules/Registrations/Infrastructure/Configuration/UserAccess/UserAccessAutofacModule.cs",
+    "src/Modules/Registrations/Infrastructure/CompanyName.MyMeetings.Modules.Registrations.Infrastructure.csproj",
+    "src/Tests/ArchTests/Modules/ModuleTests.cs"
+   ],
+   "says": "Registrations references UserAccess Application and Infrastructure and runs CreateUserCommand synchronously, breaking the documented rule that modules talk only through integration events. The module architecture tests have no Registrations case, so nothing catches it.",
+   "evidence": [
+    "src/Modules/Registrations/Infrastructure/Users/UserAccessGateway.cs:24 executes a UserAccess command",
+    "src/Modules/Registrations/Infrastructure/Configuration/UserAccess/UserAccessAutofacModule.cs:11 registers UserAccessModule inside the Registrations container",
+    "src/Modules/Registrations/Infrastructure/CompanyName.MyMeetings.Modules.Registrations.Infrastructure.csproj:3 project file holding the UserAccess project references",
+    "README.md:345 section 3.1 key assumption 4: modules communicate only asynchronously",
+    "src/Tests/ArchTests/Modules/ModuleTests.cs:25 tests exist for Administration, Meetings, Payments and UserAccess only (lines 25, 48, 71, 94)"
+   ],
+   "worth": "high",
+   "confidence": "high"
+  },
+  {
+   "kind": "wrong-direction",
+   "where": [
+    "src/BuildingBlocks/Infrastructure/EventBus/",
+    "src/Modules/Meetings/Application/",
+    "src/Modules/Payments/Application/",
+    "src/Modules/Administration/Application/",
+    "src/Modules/Registrations/Application/"
+   ],
+   "says": "The event bus contracts (IEventsBus, IntegrationEvent) live in BuildingBlocks.Infrastructure, so Application handlers and the IntegrationEvents contract projects depend on Infrastructure. Move the abstractions to BuildingBlocks.Application or a contracts project.",
+   "evidence": [
+    "src/Modules/Meetings/Application/MeetingGroupProposals/MeetingGroupProposedNotificationHandler.cs:1 imports BuildingBlocks.Infrastructure.EventBus",
+    "src/BuildingBlocks/Infrastructure/EventBus/IntegrationEvent.cs:5 base class of published contracts sits in Infrastructure",
+    "src/Directory.Build.targets:39 gives every module IntegrationEvents project a reference to BuildingBlocks.Infrastructure"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "copied",
+   "where": [
+    "src/Modules/Registrations/Application/UserRegistrations/RegisterNewUser/PasswordManager.cs",
+    "src/Modules/UserAccess/Application/Authentication/Authenticate/PasswordManager.cs"
+   ],
+   "says": "The password hashing and verification code is duplicated line for line in two modules; registration hashes and UserAccess verifies, so a change to one silently breaks login. It is security code that should have one owner.",
+   "evidence": [
+    "src/Modules/Registrations/Application/UserRegistrations/RegisterNewUser/PasswordManager.cs:6 class PasswordManager",
+    "src/Modules/UserAccess/Application/Authentication/Authenticate/PasswordManager.cs:6 identical class, differing only in namespace"
+   ],
+   "worth": "medium",
+   "confidence": "high"
+  },
+  {
+   "kind": "mixed-concerns",
+   "where": [
+    "src/Modules/Payments/Application/Subscriptions/GetSubscriptionDetails/SubscriptionDetailsProjector.cs",
+    "src/Modules/Payments/Application/MeetingFees/GetMeetingFees/MeetingFeesProjector.cs",
+    "src/Modules/Payments/Application/Configuration/Projections/"
+   ],
+   "says": "Payments' write side of its read model (projectors issuing INSERT/UPDATE SQL) sits in Application inside Get* query folders, while the subscription and checkpoint machinery that drives it is in Infrastructure. Projectors would be clearer as their own area or in Infrastructure.",
+   "evidence": [
+    "src/Modules/Payments/Application/Subscriptions/GetSubscriptionDetails/SubscriptionDetailsProjector.cs:30 UPDATE payments.SubscriptionDetails",
+    "src/Modules/Payments/Application/Subscriptions/GetSubscriptionDetails/SubscriptionDetailsProjector.cs:64 INSERT INTO payments.SubscriptionDetails",
+    "src/Modules/Payments/Infrastructure/AggregateStore/SubscriptionsManager.cs:49 Infrastructure resolves and runs the projectors"
+   ],
+   "worth": "low",
+   "confidence": "high"
+  }
+ ],
+ "fine": [
+  {
+   "where": "src/Modules/Administration/Domain/MeetingGroupProposals/ and src/Modules/Meetings/Domain/MeetingGroupProposals/",
+   "why": "Same names and value objects twice, but they are separate bounded contexts with different behaviour, synchronised by integration events."
+  },
+  {
+   "where": "src/Modules/*/Application/ query handlers",
+   "why": "Raw SQL in Application looks like mixing, but it is the documented CQRS read model over database views."
+  },
+  {
+   "where": "src/Modules/Payments/Domain/SeedWork/ and src/Modules/Payments/Infrastructure/AggregateStore/",
+   "why": "Payments does persistence differently (event sourcing, own SeedWork and unit of work) on purpose."
+  },
+  {
+   "where": "cross-module references to */IntegrationEvents",
+   "why": "Modules referencing each other's IntegrationEvents, in both directions for some pairs, is the intended contract and not a tangle."
+  },
+  {
+   "where": "src/Directory.Build.targets (API -> Modules/*/Infrastructure)",
+   "why": "The API referencing every module's Infrastructure is host and composition-root wiring; requests still go through the module interfaces."
+  },
+  {
+   "where": "src/API/CompanyName.MyMeetings.API/Configuration/Authorization/",
+   "why": "The API depending on UserAccess for permission checks is the documented role of that module."
+  }
+ ]
+}

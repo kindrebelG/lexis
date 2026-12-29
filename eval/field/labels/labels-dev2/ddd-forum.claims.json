@@ -1,0 +1,137 @@
+[
+ {
+  "id": 0,
+  "kind": "against-the-grain",
+  "subject": "src/shared/",
+  "says": "is used by src/modules/ (262 links), but reaches back into it in 11 places",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "src/shared/infra/http/api/v1.ts",
+    "text": "uses `commentRouter` of src/modules/forum/infra/http/routes/comment.ts"
+   },
+   {
+    "line": 4,
+    "path": "src/shared/infra/http/api/v1.ts",
+    "text": "uses `memberRouter` of src/modules/forum/infra/http/routes/member.ts"
+   },
+   {
+    "line": 5,
+    "path": "src/shared/infra/http/api/v1.ts",
+    "text": "uses `postRouter` of src/modules/forum/infra/http/routes/post.ts"
+   },
+   {
+    "line": 3,
+    "path": "src/shared/infra/http/api/v1.ts",
+    "text": "uses `userRouter` of src/modules/users/infra/http/routes/index.ts"
+   },
+   {
+    "line": 6,
+    "path": "src/shared/infra/http/graphql/server.ts",
+    "text": "uses `MemberDetailsMap` of src/modules/forum/mappers/memberDetailsMap.ts"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "6 more"
+   }
+  ],
+  "action": "Hand these to src/shared/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 1,
+  "kind": "against-the-grain",
+  "subject": "src/modules/forum/domain/",
+  "says": "is used by src/modules/forum/useCases/ (58 links), but reaches back into it in 5 places",
+  "exhibits": [
+   {
+    "line": 22,
+    "path": "src/modules/forum/domain/post.ts",
+    "text": "uses `EditPostErrors`, `InvalidPostTypeOperationError`, `PostSealedError` of src/modules/forum/useCases/post/editPost/EditPostErrors.ts"
+   },
+   {
+    "line": 12,
+    "path": "src/modules/forum/domain/services/postService.ts",
+    "text": "uses `DownvoteCommentResponse` of src/modules/forum/useCases/comments/downvoteComment/DownvoteCommentResponse.ts"
+   },
+   {
+    "line": 11,
+    "path": "src/modules/forum/domain/services/postService.ts",
+    "text": "uses `UpvoteCommentResponse` of src/modules/forum/useCases/comments/upvoteComment/UpvoteCommentResonse.ts"
+   },
+   {
+    "line": 9,
+    "path": "src/modules/forum/domain/services/postService.ts",
+    "text": "uses `DownvotePostResponse` of src/modules/forum/useCases/post/downvotePost/DownvotePostResponse.ts"
+   },
+   {
+    "line": 8,
+    "path": "src/modules/forum/domain/services/postService.ts",
+    "text": "uses `UpvotePostResponse` of src/modules/forum/useCases/post/upvotePost/UpvotePostResponse.ts"
+   }
+  ],
+  "action": "Hand these to src/modules/forum/domain/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "public/app/src/modules/ and public/app/src/shared/",
+  "says": "use each other: 14 links from public/app/src/modules/ to public/app/src/shared/, 12 back",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "public/app/src/shared/infra/router/AuthenticatedRoute.tsx",
+    "text": "uses `operators` of public/app/src/modules/users/redux/operators/index.tsx, as does 1 other file of public/app/src/shared/"
+   },
+   {
+    "line": 4,
+    "path": "public/app/src/shared/infra/router/AuthenticatedRoute.tsx",
+    "text": "uses `UsersState` of public/app/src/modules/users/redux/states.tsx, as does 1 other file of public/app/src/shared/"
+   },
+   {
+    "line": 6,
+    "path": "public/app/src/shared/components/header/components/Header.tsx",
+    "text": "uses `Points` of public/app/src/modules/forum/components/posts/points/components/Points.tsx"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 3,
+  "kind": "written-twice",
+  "subject": "PostDTO",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "public/app/src/modules/forum/dtos/postDTO.ts",
+    "text": "`MemberDTO`, `PostType`, `createdAt`, `link`, `memberPostedBy`, `numComments` and 6 more"
+   },
+   {
+    "line": 5,
+    "path": "src/modules/forum/dtos/postDTO.ts",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 4,
+  "kind": "written-twice",
+  "subject": "CommentDTO",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "public/app/src/modules/forum/dtos/commentDTO.ts",
+    "text": "`CommentDTO`, `MemberDTO`, `childComments`, `commentId`, `createdAt`, `member` and 5 more"
+   },
+   {
+    "line": 4,
+    "path": "src/modules/forum/dtos/commentDTO.ts",
+    "text": "has also `wasDownvotedByMe`, `wasUpvotedByMe`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ }
+]

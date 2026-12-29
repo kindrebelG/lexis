@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 1,
+  "mixes": false,
+  "why": "Lines 26-272 are queryset filters for data sources, jobs and change records."
+ },
+ {
+  "id": 1,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 18 is a base form for filtering object lists, with custom field handling."
+ },
+ {
+  "id": 2,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 52 adds option descriptions to Django choice fields."
+ },
+ {
+  "id": 3,
+  "level": 2,
+  "mixes": false,
+  "why": "Lines 62-199 declare GraphQL filters for tenants and contacts and their network object relations."
+ },
+ {
+  "id": 4,
+  "level": 1,
+  "mixes": false,
+  "why": "custom_links (line 33) queries configured links and renders button HTML."
+ },
+ {
+  "id": 5,
+  "level": 0,
+  "mixes": false,
+  "why": "main (line 62) is command line dispatch."
+ },
+ {
+  "id": 6,
+  "level": 1,
+  "mixes": true,
+  "why": "terminate and enqueue (lines 329 and 400) mix job lifecycle rules with database locks and RQ queue work."
+ },
+ {
+  "id": 7,
+  "level": 0,
+  "mixes": false,
+  "why": "render_jinja2 (line 115) is sandboxed template rendering."
+ },
+ {
+  "id": 8,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 24 is a model tracking a file on disk and its storage."
+ },
+ {
+  "id": 9,
+  "level": 3,
+  "mixes": true,
+  "why": "InterfaceCommonForm.clean (line 53) applies VLAN and MAC rules with permission checks, queries and writes."
+ },
+ {
+  "id": 10,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 35 onwards is a UI panel rendering framework."
+ },
+ {
+  "id": 11,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 45-393 are view mixins, permissions, redirects and view registration."
+ },
+ {
+  "id": 12,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 16-55 register GraphQL types for users, groups and owners."
+ },
+ {
+  "id": 13,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 19 is a form widget adding lookup modifiers."
+ },
+ {
+  "id": 14,
+  "level": 1,
+  "mixes": false,
+  "why": "enqueue_event (line 109) and process_event_rules (line 167) are a generic change event pipeline."
+ },
+ {
+  "id": 15,
+  "level": 0,
+  "mixes": false,
+  "why": "_get_registered_content (line 12) renders plugin template hooks."
+ },
+ {
+  "id": 16,
+  "level": 2,
+  "mixes": true,
+  "why": "create and update (lines 55-73) combine primary MAC rules with permissions, transactions and API errors."
+ },
+ {
+  "id": 17,
+  "level": 0,
+  "mixes": false,
+  "why": "chunked_update (line 17) and RestrictedQuerySet (line 114) are database and permission helpers."
+ },
+ {
+  "id": 18,
+  "level": 3,
+  "mixes": true,
+  "why": "L2VPNTermination.clean (line 124) enforces termination limits using ORM queries."
+ },
+ {
+  "id": 19,
+  "level": 0,
+  "mixes": false,
+  "why": "Lines 20-121 are navigation menu data classes."
+ }
+]

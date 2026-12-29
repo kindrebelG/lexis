@@ -1,0 +1,82 @@
+{
+  "boundaries": {
+    "proposed": true,
+    "right": true,
+    "right_answer": "proposed"
+  },
+  "capabilities": [
+    {
+      "claimed": {
+        "does": "Records marks for exams and essays, applies rubrics, weights and averages to produce grades, and handles moderation, appeals, resits, certificates and transcripts.",
+        "name": "Exams and grading"
+      },
+      "judge": null,
+      "names_its_words": true,
+      "truth": "grading: grades exams and reports to parents"
+    },
+    {
+      "claimed": {
+        "does": "Records nurse visits for injuries and symptoms, the treatment given, inhaler and medicine use, isolation, and vaccinations.",
+        "name": "School nurse and pupil health"
+      },
+      "judge": null,
+      "names_its_words": true,
+      "truth": "nursing: looks after pupils who fall ill"
+    },
+    {
+      "claimed": {
+        "does": "Manages lunch menus, recipes, allergens, cooking, portions, orders and serving, along with kitchen tasks such as peeling and cleaning.",
+        "name": "Canteen and school meals"
+      },
+      "judge": null,
+      "names_its_words": true,
+      "truth": "canteen: cooks and sells lunches"
+    },
+    {
+      "claimed": {
+        "does": "Plans periods, slots, classrooms and bell times, detects clashes, and handles swaps, shortened periods, substitute teachers and announcements of changes.",
+        "name": "Timetabling and substitution"
+      },
+      "judge": null,
+      "names_its_words": true,
+      "truth": "timetable: plans who teaches what and when"
+    },
+    {
+      "claimed": {
+        "does": "Tracks absence, truancy and excuses, and handles bullying and conduct cases through warnings, detention, suspension, hearings, mediation and mentoring.",
+        "name": "Attendance and pupil conduct"
+      },
+      "judge": null,
+      "names_its_words": true,
+      "truth": "discipline: follows up absence and trouble"
+    }
+  ],
+  "faults": {
+    "units_claimed_twice": 0,
+    "unknown_units": 0
+  },
+  "packet": "P6",
+  "partition": {
+    "ari": 1.0,
+    "ari_with_unplaced": 1.0,
+    "claimed": 5,
+    "coverage": 1.0,
+    "false_merges": 0.0,
+    "false_splits": 0.0,
+    "true": 5
+  },
+  "purpose": {
+    "accepted_word": true,
+    "claimed": "A school administration system that covers timetabling, exams and grading, attendance and pupil conduct, the school nurse's office, and the canteen.",
+    "judge": null,
+    "truth": "A school: teaches pupils, grades their work and runs the building."
+  },
+  "uncertainty": {
+    "brier": 0.003,
+    "statements": 7
+  },
+  "unsupported_evidence": {
+    "cited": 59,
+    "words": []
+  }
+}

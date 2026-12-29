@@ -1,0 +1,57 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "convert.go:200-260 only maps instance-setting DTOs (storage, S3, email fields) between API and store, so the 'network/cloud' names are data of one cohesive converter."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "router/routes.ts:4 is a leaf route-constant module meant to be shared, and router/index.tsx:2-9 is the composition root, so the two-way links are ordinary."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "hooks/useAttachmentLibrary.ts:9 imports pure attachment helpers from a component folder (though the useLocation exhibit is react-router's, useDateFilterNavigation.ts:2)."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "contexts/GlobalMemoEditorContext.tsx:4-6 imports and renders MemoEditor from components (but useLocation is react-router's at AppSidebarContext.tsx:2 and the count of 10 is inflated)."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "RelationRow.tsx:4 takes a helper from MemoView/navigation.ts, a routing module also used by pages, MapView, AttachmentLibrary and others, so it belongs outside MemoView."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "Contexts use query hooks (contexts/AuthContext.tsx:6) and hooks use useAuth and the like (hooks/useCurrentUser.ts:1), standard React layering."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "lib/ and utils/ are two generic helper folders importing a few functions from each other (utils/sso.ts:1, lib/error.ts:4-5) with no real consequence."
+ },
+ {
+  "id": 7,
+  "label": "true-idle",
+  "note": "edit/types/components.ts:66-160 is a conventional central props-type file for one editor module (and two other interfaces would remain, lines 10 and 77)."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "reading-copy.ts:75-285 exports for Settings and contexts all concern the same offline reading copy and share its state."
+ },
+ {
+  "id": 9,
+  "label": "true-idle",
+  "note": "executor.go:10, user_delete.go:16 and memo_attachment.go:188 are tiny private helper types repeated in deliberately parallel database drivers."
+ },
+ {
+  "id": 10,
+  "label": "true-idle",
+  "note": "store/db/{postgres,sqlite}/user_identity.go:15 declare a one-method private interface, trivially small."
+ }
+]

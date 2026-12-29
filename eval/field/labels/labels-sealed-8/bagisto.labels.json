@@ -1,0 +1,112 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "Each model references its factory in the standard Laravel newFactory() hook (Product/src/Models/ProductAttributeValue.php:93)."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "Each model references its factory in the standard Laravel newFactory() hook (Sales/src/Models/Invoice.php:145)."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "Each model references its factory in the standard Laravel newFactory() hook (Core/src/Models/Channel.php:190)."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "DataGrid/src/Enums/ColumnTypeEnum.php getClassName() is a small deliberate factory while column types read filter enums."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "Each model references its factory in the standard Laravel newFactory() hook (Marketing/src/Models/Campaign.php:11 import)."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "Theme/src/Enums/SectionTypeEnum.php getClassName() maps cases to sections that read their code from the enum, an intended registry."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "Each model references its factory in the standard Laravel newFactory() hook (Checkout/src/Models/CartItem.php:12 import)."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "The base Core package depends on Customer (Core/src/Models/Address.php:53, Core.php:19,21), though line 19 imports Webkul\\Customer\\AddressSettings rather than the facade."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "Each model references its factory in the standard Laravel newFactory() hook (Customer/src/Models/Customer.php:320)."
+ },
+ {
+  "id": 9,
+  "label": "true-useful",
+  "note": "Customer/src/Models/Customer.php:23,113 makes the domain model depend on a Shop storefront mail class."
+ },
+ {
+  "id": 10,
+  "label": "true-idle",
+  "note": "Attribute/src/Models/AttributeFamily.php:98 is an ordinary inverse products() relation through a proxy."
+ },
+ {
+  "id": 11,
+  "label": "true-useful",
+  "note": "Core/src/Console/Commands/InvoiceOverdueCron.php:40 puts a Sales invoice command in the base Core package."
+ },
+ {
+  "id": 12,
+  "label": "true-useful",
+  "note": "Sales/src/Traits/InvoiceReminder.php:52 has the Sales domain queue a Shop mailable."
+ },
+ {
+  "id": 13,
+  "label": "true-idle",
+  "note": "Core/src/Repositories/ChannelRepository.php:12 just uses a self-contained filename helper."
+ },
+ {
+  "id": 14,
+  "label": "true-useful",
+  "note": "Product/src/Helpers/Indexers/Price/AbstractType.php:6 makes core price indexing depend on the CatalogRule promotion module."
+ },
+ {
+  "id": 15,
+  "label": "true-useful",
+  "note": "Admin and Shop duplicate listeners, resources and mail classes, e.g. Listeners/Base.php is identical but for its namespace."
+ },
+ {
+  "id": 16,
+  "label": "true-useful",
+  "note": "Admin/src/DataGrids/Customers/View/OrderDataGrid.php and Sales/OrderDataGrid.php repeat status labels and columns and have drifted."
+ },
+ {
+  "id": 17,
+  "label": "true-useful",
+  "note": "Admin/src/DataGrids/Customers/ReviewDataGrid.php and Customers/View/ReviewDataGrid.php repeat the query and status rendering with drift."
+ },
+ {
+  "id": 18,
+  "label": "true-useful",
+  "note": "Admin/src/Enums/Components/DateRangeOptionEnum.php and DataGrid/src/Enums/DateRangeOptionEnum.php are the same presets, differing by one option and label keys."
+ },
+ {
+  "id": 19,
+  "label": "true-useful",
+  "note": "Admin, Marketing and Shop Mail/Mailable.php are identical classes apart from namespace."
+ },
+ {
+  "id": 20,
+  "label": "false",
+  "note": "These are unrelated packages' providers registering different view hooks (SocialLogin, Paypal, SocialShare EventServiceProvider boot()), sharing only the Laravel boilerplate name."
+ },
+ {
+  "id": 21,
+  "label": "true-useful",
+  "note": "Admin and Shop Listeners/Base.php differ only in namespace, and GDPR.php only in imports and comments."
+ }
+]

@@ -1,0 +1,295 @@
+[
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "app/Factory/ and app/Services/",
+  "says": "use each other: 16 links from app/Services/ to app/Factory/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 49,
+    "path": "app/Factory/TransactionJournalFactory.php",
+    "text": "uses `JournalDestroyService` of app/Services/Internal/Destroy/JournalDestroyService.php"
+   },
+   {
+    "line": 36,
+    "path": "app/Factory/AccountFactory.php",
+    "text": "uses `AccountServiceTrait` of app/Services/Internal/Support/AccountServiceTrait.php"
+   },
+   {
+    "line": 31,
+    "path": "app/Factory/BillFactory.php",
+    "text": "uses `BillServiceTrait` of app/Services/Internal/Support/BillServiceTrait.php"
+   }
+  ],
+  "action": "app/Factory/ takes only `AccountServiceTrait`, `AccountUpdateService`, `BillServiceTrait`, `JournalDestroyService`, `JournalServiceTrait`, `LocationServiceTrait` from app/Services/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "app/Models/",
+  "says": "is used by app/TransactionRules/ (32 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 29,
+    "path": "app/Models/RuleAction.php",
+    "text": "uses `ActionExpression` of app/TransactionRules/Expressions/ActionExpression.php"
+   }
+  ],
+  "action": "Hand these to app/Models/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "app/Support/",
+  "says": "is used by app/Http/ (75 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 28,
+    "path": "app/Support/Http/Controllers/CreateStuff.php",
+    "text": "uses `NewUserFormRequest` of app/Http/Requests/NewUserFormRequest.php"
+   },
+   {
+    "line": 29,
+    "path": "app/Support/Http/Controllers/RequestInformation.php",
+    "text": "uses `RuleFormRequest` of app/Http/Requests/RuleFormRequest.php"
+   },
+   {
+    "line": 30,
+    "path": "app/Support/Http/Controllers/RequestInformation.php",
+    "text": "uses `TestRuleFormRequest` of app/Http/Requests/TestRuleFormRequest.php"
+   }
+  ],
+  "action": "Move app/Http/Requests/NewUserFormRequest.php, app/Http/Requests/RuleFormRequest.php, app/Http/Requests/TestRuleFormRequest.php out of app/Http/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "app/Exceptions/",
+  "says": "is used by app/Support/ (39 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 28,
+    "path": "app/Exceptions/IntervalException.php",
+    "text": "uses `Periodicity` of app/Support/Calendar/Periodicity.php"
+   },
+   {
+    "line": 38,
+    "path": "app/Exceptions/IntervalException.php",
+    "text": "uses `Monthly` of app/Support/Calendar/Periodicity/Monthly.php"
+   }
+  ],
+  "action": "Hand these to app/Exceptions/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "app/Helpers/",
+  "says": "is used by app/Support/ (10 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 29,
+    "path": "app/Helpers/Attachments/AttachmentHelper.php",
+    "text": "uses `SafeDecrypter` of app/Support/System/SafeDecrypter.php"
+   }
+  ],
+  "action": "Move app/Support/System/SafeDecrypter.php out of app/Support/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "app/Repositories/",
+  "says": "is used by app/Factory/ (15 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 30,
+    "path": "app/Repositories/Account/AccountRepository.php",
+    "text": "uses `AccountFactory` of app/Factory/AccountFactory.php"
+   },
+   {
+    "line": 33,
+    "path": "app/Repositories/Budget/BudgetLimitRepository.php",
+    "text": "uses `TransactionCurrencyFactory` of app/Factory/TransactionCurrencyFactory.php"
+   },
+   {
+    "line": 36,
+    "path": "app/Repositories/TransactionGroup/TransactionGroupRepository.php",
+    "text": "uses `TransactionGroupFactory` of app/Factory/TransactionGroupFactory.php"
+   }
+  ],
+  "action": "Hand these to app/Repositories/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 8,
+  "kind": "against-the-grain",
+  "subject": "app/Repositories/",
+  "says": "is used by app/Services/ (20 links), but reaches back into it in at least 4 places",
+  "exhibits": [
+   {
+    "line": 39,
+    "path": "app/Repositories/Account/AccountRepository.php",
+    "text": "uses `AccountDestroyService` of app/Services/Internal/Destroy/AccountDestroyService.php"
+   },
+   {
+    "line": 40,
+    "path": "app/Repositories/Account/AccountRepository.php",
+    "text": "uses `AccountUpdateService` of app/Services/Internal/Update/AccountUpdateService.php"
+   },
+   {
+    "line": 47,
+    "path": "app/Repositories/TransactionGroup/TransactionGroupRepository.php",
+    "text": "uses `TransactionGroupDestroyService` of app/Services/Internal/Destroy/TransactionGroupDestroyService.php"
+   },
+   {
+    "line": 48,
+    "path": "app/Repositories/TransactionGroup/TransactionGroupRepository.php",
+    "text": "uses `GroupUpdateService` of app/Services/Internal/Update/GroupUpdateService.php"
+   }
+  ],
+  "action": "Hand these to app/Repositories/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 13,
+  "kind": "written-twice",
+  "subject": "ShowController",
+  "says": "is written down in 5 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 42,
+    "path": "app/Api/V1/Controllers/Models/Recurrence/ShowController.php",
+    "text": "`$admin`, `$collection`, `$count`, `$enrichment`, `$manager`, `$next` and 48 more"
+   },
+   {
+    "line": 43,
+    "path": "app/Api/V1/Controllers/Models/Budget/ShowController.php",
+    "text": "has also `$blRepository`, `$budget`, `$budgets`, `Budget` and 8 more, lacks `$recurrence`, `$recurrences`, `Recurrence`, `RecurrenceTransformer` and 2 more"
+   },
+   {
+    "line": 42,
+    "path": "app/Api/V1/Controllers/Models/PiggyBank/ShowController.php",
+    "text": "has also `$piggyBank`, `$piggyBanks`, `PiggyBank`, `PiggyBankEnrichment` and 3 more, lacks `$recurrence`, `$recurrences`, `Recurrence`, `RecurrenceTransformer` and 2 more"
+   },
+   {
+    "line": 41,
+    "path": "app/Api/V1/Controllers/Models/Tag/ShowController.php",
+    "text": "has also `$rules`, `$tag`, `$user`, `Tag` and 2 more, lacks `$admin`, `$enrichment`, `$recurrence`, `$recurrences` and 6 more"
+   },
+   {
+    "line": 42,
+    "path": "app/Api/V1/Controllers/Models/TransactionLinkType/ShowController.php",
+    "text": "has also `$linkType`, `$linkTypes`, `$user`, `LinkType` and 3 more, lacks `$admin`, `$enrichment`, `$recurrence`, `$recurrences` and 6 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 14,
+  "kind": "written-twice",
+  "subject": "DeleteController",
+  "says": "is written down in 6 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 39,
+    "path": "app/Http/Controllers/Budget/DeleteController.php",
+    "text": "`$budget`, `$name`, `$next`, `$repository`, `$request`, `$subTitle` and 30 more"
+   },
+   {
+    "line": 39,
+    "path": "app/Http/Controllers/Bill/DeleteController.php",
+    "text": "has also `$bill`, `Bill`, `BillRepositoryInterface`, lacks `$budget`, `Budget`, `BudgetRepositoryInterface`"
+   },
+   {
+    "line": 39,
+    "path": "app/Http/Controllers/Category/DeleteController.php",
+    "text": "has also `$category`, `Category`, `CategoryRepositoryInterface`, lacks `$budget`, `Budget`, `BudgetRepositoryInterface`"
+   },
+   {
+    "line": 38,
+    "path": "app/Http/Controllers/PiggyBank/DeleteController.php",
+    "text": "has also `$piggyBank`, `$piggyRepos`, `PiggyBank`, `PiggyBankRepositoryInterface` and 1 more, lacks `$budget`, `$name`, `$repository`, `Budget` and 3 more"
+   },
+   {
+    "line": 39,
+    "path": "app/Http/Controllers/Recurring/DeleteController.php",
+    "text": "has also `$journalsCreated`, `$recurrence`, `Recurrence`, `RecurringRepositoryInterface` and 3 more, lacks `$budget`, `$name`, `Budget`, `BudgetRepositoryInterface` and 1 more"
+   },
+   {
+    "line": 39,
+    "path": "app/Http/Controllers/RuleGroup/DeleteController.php",
+    "text": "has also `$moveTo`, `$ruleGroup`, `$title`, `RuleGroup` and 5 more, lacks `$budget`, `$name`, `Budget`, `BudgetRepositoryInterface` and 1 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 15,
+  "kind": "written-twice",
+  "subject": "MonthReportGenerator",
+  "says": "is written down in 5 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 37,
+    "path": "app/Generator/Report/Standard/MonthReportGenerator.php",
+    "text": "`$accountIds`, `$accounts`, `$budgets`, `$categories`, `$date`, `$e` and 35 more"
+   },
+   {
+    "line": 37,
+    "path": "app/Generator/Report/Account/MonthReportGenerator.php",
+    "text": "has also `$doubleIds`, `$preferredPeriod`, `expense`, `preferredPeriod`"
+   },
+   {
+    "line": 40,
+    "path": "app/Generator/Report/Budget/MonthReportGenerator.php",
+    "text": "has also `$budgetIds`, `$collector`, `$expenses`, `$journals` and 15 more, lacks `$reportType`"
+   },
+   {
+    "line": 40,
+    "path": "app/Generator/Report/Category/MonthReportGenerator.php",
+    "text": "has also `$categoryIds`, `$collector`, `$expenses`, `$income` and 19 more"
+   },
+   {
+    "line": 38,
+    "path": "app/Generator/Report/Tag/MonthReportGenerator.php",
+    "text": "has also `$tagIds`, `__construct`, `tags`, lacks `with`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 20,
+  "kind": "written-twice",
+  "subject": "PeriodController",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 38,
+    "path": "app/Api/V1/Controllers/Insight/Expense/PeriodController.php",
+    "text": "`$accounts`, `$amount`, `$collector`, `$convertToPrimary`, `$currencyCode`, `$currencyId` and 39 more"
+   },
+   {
+    "line": 38,
+    "path": "app/Api/V1/Controllers/Insight/Income/PeriodController.php",
+    "text": "has also `$field`, `DEPOSIT`, `Steam`, `positive` and 1 more, lacks `$amount`, `Log`, `WITHDRAWAL`, `debug` and 4 more"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 23,
+  "kind": "written-twice",
+  "subject": "TriggerRequest",
+  "says": "is written down in 2 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 35,
+    "path": "app/Api/V1/Requests/Models/Rule/TriggerRequest.php",
+    "text": "`$acceptedRoles`, `$field`, `$this`, `$value`, `Carbon`, `ChecksLogin` and 12 more"
+   },
+   {
+    "line": 35,
+    "path": "app/Api/V1/Requests/Models/RuleGroup/TriggerRequest.php",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ }
+]

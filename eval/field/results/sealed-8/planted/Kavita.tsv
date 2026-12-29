@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+Kavita	reversed	0	missed	scripts/ProbeCommon | scripts/ProbeCommon/FileListing.cs :: scripts/ProbeCommon/FileListing.cs
+Kavita	reversed	1	found	Kavita.Models/Entities | Kavita.Models/Entities/Enums/LibraryType.cs :: Kavita.Models/Entities/Enums/LibraryType.cs
+Kavita	reversed	2	found	UI/Web/src/app/_models | UI/Web/src/app/_models/preferences/reading-profiles.ts :: UI/Web/src/app/_models/preferences/reading-profiles.ts
+Kavita	reversed	3	found	UI/Web/src/app/_models | UI/Web/src/app/_models/preferences/pdf-layout-mode.ts :: UI/Web/src/app/_models/preferences/pdf-layout-mode.ts
+Kavita	reversed	4	found	UI/Web/src/app/_pipes | UI/Web/src/app/_pipes/setting-fragment.pipe.ts :: UI/Web/src/app/_pipes/setting-fragment.pipe.ts
+Kavita	reversed	5	missed	Kavita.Common | Kavita.Common/Helpers/UserParams.cs :: Kavita.Common/Helpers/UserParams.cs
+Kavita	tangle	0	found	UI/Web/src/app/profile | UI/Web/src/app/shared :: UI/Web/src/app/shared/_components/empty-state/empty-state.component.ts, UI/Web/src/app/shared/icon-and-title/icon-and-title.component.ts, UI/Web/src/app/shared/image/image.component.ts, UI/Web/src/app/shared/loading/loading.component.ts, UI/Web/src/app/shared/read-more/read-more.component.ts, UI/Web/src/app/shared/reading-history-viewer/reading-his
+Kavita	tangle	1	found	UI/Web/src/app/_resolvers | UI/Web/src/app/_services :: UI/Web/src/app/_services/chapter.service.ts, UI/Web/src/app/_services/collection-tag.service.ts, UI/Web/src/app/_services/library.service.ts, UI/Web/src/app/_services/member.service.ts, UI/Web/src/app/_services/person.service.ts, UI/Web/src/app/_services/reading-list.service.ts
+Kavita	tangle	2	found	Kavita.Services.Tests | Kavita.API :: Kavita.API/Database/IDataContext.cs, Kavita.API/Database/IUnitOfWork.cs, Kavita.API/Services/IBookService.cs, Kavita.API/Services/ICacheService.cs, Kavita.API/Services/ICompositeCoverService.cs, Kavita.API/Services/IDirectoryService.cs
+Kavita	tangle	3	found	UI/Web/src/app/registration | UI/Web/src/app/shared :: UI/Web/src/app/shared/_components/validation-errors/validation-errors.component.ts, UI/Web/src/app/shared/image/image.component.ts
+Kavita	tangle	4	found	UI/Web/src/app/manga-reader/_components | UI/Web/src/app/manga-reader/_models :: UI/Web/src/app/manga-reader/_models/layout-mode.ts, UI/Web/src/app/manga-reader/_models/reader-setting.ts, UI/Web/src/app/manga-reader/_models/renderer.ts, UI/Web/src/app/manga-reader/_models/webtoon-image.ts
+Kavita	tangle	5	found	UI/Web/src/app/manga-reader/_components | UI/Web/src/app/manga-reader/_service :: UI/Web/src/app/manga-reader/_service/manga-reader.service.ts
+Kavita	leak	0	found	UI/Web/src/app/_models/preferences/writing-style.ts :: UI/Web/src/app/_models/preferences/writing-style.ts
+Kavita	leak	1	missed	UI/Web/src/app/_resolvers/volume.resolver.ts :: UI/Web/src/app/_resolvers/volume.resolver.ts
+Kavita	leak	2	found	Kavita.Models/DTOs/Statistics/Count.cs :: Kavita.Models/DTOs/Statistics/Count.cs
+Kavita	leak	3	found	Kavita.Models/Entities/Scrobble/ScrobbleEventFilter.cs :: Kavita.Models/Entities/Scrobble/ScrobbleEventFilter.cs
+Kavita	leak	4	found	UI/Web/src/app/_models/collection-tag.ts :: UI/Web/src/app/_models/collection-tag.ts
+Kavita	leak	5	found	Kavita.Models/DTOs/OPDS/Requests/IOpdsRequest.cs :: Kavita.Models/DTOs/OPDS/Requests/IOpdsRequest.cs
+Kavita	copied-type	0	found	BulkOperationsComponent :: UI/Web/src/app/sidenav/_components/side-nav-item/bulk-operations.component.ts
+Kavita	copied-type	1	found	ReadingActivityData :: UI/Web/src/app/admin/manage-metadata-settings/reading-session.ts
+Kavita	copied-type	2	found	ReadingList :: Kavita.Models/Helpers/ReadingList.cs
+Kavita	copied-type	3	found	BrowseGenresComponent :: UI/Web/src/app/statistics/_components/reading-activity/browse-genres.component.ts
+Kavita	copied-type	4	found	FileCacheService :: scripts/ProbeCommon/FileCacheService.cs
+Kavita	copied-type	5	found	ISettingsService :: Kavita.Server/Attributes/ISettingsService.cs
+Kavita	copied-directory	0	found	Kavita.Models/DTOs/ReadingLists/CBL_v2 :: Kavita.Models/DTOs/ReadingLists/CBL_v2/CblFinalizeRequestDto.cs, Kavita.Models/DTOs/ReadingLists/CBL_v2/CblImportDecisions.cs, Kavita.Models/DTOs/ReadingLists/CBL_v2/CblMatchTier.cs, Kavita.Models/DTOs/ReadingLists/CBL_v2/CblRepoBrowseResultDto.cs, Kavita.Models/DTOs/ReadingLists/CBL_v2/CblRepoItemDto.cs
+Kavita	copied-directory	1	found	Kavita.Models/DTOs/KavitaPlus/ExternalMetadata_v2 :: Kavita.Models/DTOs/KavitaPlus/ExternalMetadata_v2/ExternalMetadataIdsDto.cs, Kavita.Models/DTOs/KavitaPlus/ExternalMetadata_v2/MatchRequestV3Dto.cs, Kavita.Models/DTOs/KavitaPlus/ExternalMetadata_v2/MatchSeriesRequestDto.cs, Kavita.Models/DTOs/KavitaPlus/ExternalMetadata_v2/MetadataRequest.cs, Kavita.Models/DTOs/KavitaPlus/ExternalMetadata_v2/Se
+Kavita	copied-directory	2	found	Kavita.Models/Images_v2 :: Kavita.Models/Images_v2/BuildEpubOptions.cs, Kavita.Models/Images_v2/ColorScape.cs, Kavita.Models/Images_v2/CoverWrite.cs, Kavita.Models/Images_v2/ICropStep.cs, Kavita.Models/Images_v2/IImageStep.cs, Kavita.Models/Images_v2/IRandomAccessStep.cs, Kavita.Models/Images_v2/IResizeStep.cs, Kavita.Models/Images_v2/ISourceStep.cs, Kavita.Models/Images_v2/ImageBox.cs, Kavita.Mod
+Kavita	copied-directory	3	found	Kavita.Models/DTOs/KavitaPlus/Metadata_v2 :: Kavita.Models/DTOs/KavitaPlus/Metadata_v2/ALMediaTitle.cs, Kavita.Models/DTOs/KavitaPlus/Metadata_v2/ExternalChapterDto.cs, Kavita.Models/DTOs/KavitaPlus/Metadata_v2/ExternalEditionDto.cs, Kavita.Models/DTOs/KavitaPlus/Metadata_v2/ExternalSeriesDetailDto.cs, Kavita.Models/DTOs/KavitaPlus/Metadata_v2/LocalizedTitleDto.cs, Kavita.Models/DTOs/KavitaPlus/Me
+Kavita	copied-directory	4	found	Kavita.Models/Builders_v2 :: Kavita.Models/Builders_v2/AppUserBuilder.cs, Kavita.Models/Builders_v2/AppUserChapterRatingBuilder.cs, Kavita.Models/Builders_v2/AppUserCollectionBuilder.cs, Kavita.Models/Builders_v2/AppUserReadingProfileBuilder.cs, Kavita.Models/Builders_v2/DeviceBuilder.cs, Kavita.Models/Builders_v2/EntityBuilder.cs, Kavita.Models/Builders_v2/ExternalSeriesMetadataBuilder.cs, Kavita
+Kavita	copied-directory	5	found	Kavita.Models/DTOs/KavitaPlus/Metadata_v2 :: Kavita.Models/DTOs/KavitaPlus/Metadata_v2/ALMediaTitle.cs, Kavita.Models/DTOs/KavitaPlus/Metadata_v2/ExternalChapterDto.cs, Kavita.Models/DTOs/KavitaPlus/Metadata_v2/ExternalEditionDto.cs, Kavita.Models/DTOs/KavitaPlus/Metadata_v2/ExternalSeriesDetailDto.cs, Kavita.Models/DTOs/KavitaPlus/Metadata_v2/LocalizedTitleDto.cs, Kavita.Models/DTOs/KavitaPlus/Me
+Kavita	harmless	0	same	

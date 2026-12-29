@@ -1,0 +1,203 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "src/documents/ and src/paperless/",
+  "says": "use each other: 30 links from src/documents/ to src/paperless/, at least 16 back",
+  "exhibits": [
+   {
+    "line": 40,
+    "path": "src/paperless/parsers/mail.py",
+    "text": "uses `ParseError`, `make_thumbnail_from_pdf` of src/documents/parsers.py, as do 3 other files of src/paperless/"
+   },
+   {
+    "line": 45,
+    "path": "src/paperless/celery.py",
+    "text": "uses `defer_file_moves`, `file_moves` of src/documents/file_moves.py, as does 1 other file of src/paperless/"
+   },
+   {
+    "line": 19,
+    "path": "src/paperless/adapter.py",
+    "text": "uses `Document` of src/documents/models.py, as does 1 other file of src/paperless/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "src/documents/ and src/paperless_ai/",
+  "says": "use each other: 14 links from src/paperless_ai/ to src/documents/, at least 10 back",
+  "exhibits": [
+   {
+    "line": 1640,
+    "path": "src/documents/views.py",
+    "text": "uses `ai_classifier`, `get_ai_document_classification`, `get_llm_output_language` of src/paperless_ai/ai_classifier.py, as does 1 other file of src/documents/"
+   },
+   {
+    "line": 85,
+    "path": "src/documents/tasks.py",
+    "text": "uses `LLMTimeoutError` of src/paperless_ai/exceptions.py, as does 1 other file of src/documents/"
+   },
+   {
+    "line": 5,
+    "path": "src/documents/management/commands/document_llmindex.py",
+    "text": "uses `llm_index_compact`, `llm_index_migrate` of src/paperless_ai/indexing.py, as does 1 other file of src/documents/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "src-ui/src/app/services/",
+  "says": "is used by src-ui/src/app/components/ (104 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "src-ui/src/app/services/hot-key.service.ts",
+    "text": "uses `HotkeyDialogComponent` of src-ui/src/app/components/common/hotkey-dialog/hotkey-dialog.component.ts"
+   },
+   {
+    "line": 6,
+    "path": "src-ui/src/app/services/open-documents.service.ts",
+    "text": "uses `ConfirmDialogComponent` of src-ui/src/app/components/common/confirm-dialog/confirm-dialog.component.ts"
+   }
+  ],
+  "action": "Hand these to src-ui/src/app/services/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "src-ui/src/app/components/common/input/",
+  "says": "is used by src-ui/src/app/components/common/edit-dialog/ (46 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 32,
+    "path": "src-ui/src/app/components/common/input/tags/tags.component.ts",
+    "text": "uses `EditDialogMode` of src-ui/src/app/components/common/edit-dialog/edit-dialog.component.ts"
+   }
+  ],
+  "action": "Move src-ui/src/app/components/common/edit-dialog/edit-dialog.component.ts out of src-ui/src/app/components/common/edit-dialog/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "src-ui/src/app/data/",
+  "says": "is used by src-ui/src/app/components/ (77 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "src-ui/src/app/data/ui-settings.ts",
+    "text": "uses `PdfEditorEditMode` of src-ui/src/app/components/common/pdf-editor/pdf-editor-edit-mode.ts"
+   },
+   {
+    "line": 2,
+    "path": "src-ui/src/app/data/ui-settings.ts",
+    "text": "uses `PdfZoomScale` of src-ui/src/app/components/common/pdf-viewer/pdf-viewer.types.ts"
+   }
+  ],
+  "action": "Move src-ui/src/app/components/common/pdf-editor/pdf-editor-edit-mode.ts, src-ui/src/app/components/common/pdf-viewer/pdf-viewer.types.ts out of src-ui/src/app/components/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "src/paperless/",
+  "says": "is used by src/paperless_ai/ (9 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 501,
+    "path": "src/paperless/views.py",
+    "text": "uses `llm_index_exists` of src/paperless_ai/indexing.py"
+   }
+  ],
+  "action": "Hand these to src/paperless/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 6,
+  "kind": "grab-bag",
+  "subject": "src/documents/signals/handlers.py",
+  "says": "1309 lines, used by at least 5 files: 31 functions and classes in 20 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 153,
+    "path": "src/documents/signals/handlers.py",
+    "text": "document: `set_document_type`, `cleanup_document_deletion`, `send_websocket_document_updated`, `add_or_update_document_in_llm_index` and 1 more"
+   },
+   {
+    "line": 974,
+    "path": "src/documents/signals/handlers.py",
+    "text": "task: `before_task_publish_handler`, `task_prerun_handler`, `task_postrun_handler`, `task_failure_handler` and 1 more"
+   },
+   {
+    "line": 545,
+    "path": "src/documents/signals/handlers.py",
+    "text": "llm: `update_llm_suggestions_cache`, `add_or_update_document_in_llm_index`, `delete_document_from_llm_index`"
+   },
+   {
+    "line": 609,
+    "path": "src/documents/signals/handlers.py",
+    "text": "workflow: `run_workflows_added`, `run_workflows_updated`, `run_workflows`"
+   },
+   {
+    "line": 1255,
+    "path": "src/documents/signals/handlers.py",
+    "text": "connection: `close_connection_pool_on_worker_init`, `close_connection_pool_on_worker_shutdown`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 7,
+  "kind": "grab-bag",
+  "subject": "src/documents/tasks.py",
+  "says": "1075 lines, used by at least 14 files: 21 functions and classes in 16 groups that do not use each other",
+  "exhibits": [
+   {
+    "line": 107,
+    "path": "src/documents/tasks.py",
+    "text": "document: `index_document`, `remove_document_from_index`, `bulk_update_documents`, `update_document_content_maybe_archive_file` and 4 more"
+   },
+   {
+    "line": 954,
+    "path": "src/documents/tasks.py",
+    "text": "bundle: `build_share_link_bundle`, `cleanup_expired_share_link_bundles`"
+   },
+   {
+    "line": 190,
+    "path": "src/documents/tasks.py",
+    "text": "file: `consume_file`, `update_document_content_maybe_archive_file`"
+   },
+   {
+    "line": 954,
+    "path": "src/documents/tasks.py",
+    "text": "link: `build_share_link_bundle`, `cleanup_expired_share_link_bundles`"
+   },
+   {
+    "line": 940,
+    "path": "src/documents/tasks.py",
+    "text": "llm: `update_document_in_llm_index`, `remove_document_from_llm_index`"
+   }
+  ],
+  "action": "Split it by what its parts are about; the lines above are a start."
+ },
+ {
+  "id": 8,
+  "kind": "leak",
+  "subject": "src-ui/src/app/components/common/edit-dialog/workflow-edit-dialog/workflow-edit-dialog.component.ts",
+  "says": "deals with storage itself; names that say so were found in 1 of the 10 other business files in src-ui/src/app/components/common/edit-dialog/",
+  "exhibits": [
+   {
+    "line": 90,
+    "path": "src-ui/src/app/components/common/edit-dialog/workflow-edit-dialog/workflow-edit-dialog.component.ts",
+    "text": "business: `SCHEDULE_DATE_FIELD_OPTIONS`, `Consumption`, `Assignment`, `MoveToTrash`, `Tags` and 61 more"
+   },
+   {
+    "line": 204,
+    "path": "src-ui/src/app/components/common/edit-dialog/workflow-edit-dialog/workflow-edit-dialog.component.ts",
+    "text": "storage: `StoragePathAny`, `StoragePathIs`, `StoragePathNot`, `filter_has_any_storage_paths`, `filter_has_not_storage_paths` and 8 more"
+   }
+  ],
+  "action": "Move what deals with storage out of src-ui/src/app/components/common/edit-dialog/workflow-edit-dialog/, and hand this file the result."
+ }
+]

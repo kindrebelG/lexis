@@ -1,0 +1,102 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "wagtail/admin/templatetags/wagtailadmin_tags.py is 1430 lines mixing breadcrumbs, URLs, avatars, dialogs, sidebar config and more."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "wagtail/coreutils.py:53-625 mixes model strings, slugs, language lookup, dummy requests, batching and JS regexes."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "Model methods delegating to action classes (wagtail/models/pages.py:43-49) is the intended public-API facade."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "Core blocks import admin telepath, static files and widgets (wagtail/blocks/field_block.py:17-18,211) while admin uses blocks."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "wagtail/admin takes only the admin-preference model and a gravatar helper (admin/mail.py:18, wagtailadmin_tags.py:61) from the admin's own user app."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "wagtail/blocks/field_block.py:793 deliberately uses the API rich-text representation helper to define the block's API output."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "wagtail/api/v3/signal_handlers.py:26 is a lazy, app-installed-guarded optional integration with frontend_cache."
+ },
+ {
+  "id": 7,
+  "label": "false",
+  "note": "admin/views/generic/chooser.py:22 and pages/listing.py:17 import `from wagtail import hooks` (wagtail/hooks.py), not anything of wagtail/admin/urls."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "wagtail/admin/api/v3/api.py:4,19 just reuses the public API's exception handlers."
+ },
+ {
+  "id": 9,
+  "label": "false",
+  "note": "No sibling directory imports versioned_static from the templatetags (they use wagtail.admin.staticfiles, e.g. admin/ui/sidebar.py:8); only ui, forms and views import avatar_url/user_display_name."
+ },
+ {
+  "id": 10,
+  "label": "true-useful",
+  "note": "documents and images carry parallel copies of bulk actions and views (e.g. images/views/bulk_actions/delete.py:8 vs documents/views/bulk_actions/delete.py:8)."
+ },
+ {
+  "id": 11,
+  "label": "true-useful",
+  "note": "The documents, images and users DeleteBulkAction classes repeat one confirm-and-delete concept, the first two nearly line for line."
+ },
+ {
+  "id": 12,
+  "label": "true-useful",
+  "note": "snippets/action_menu.py:91 re-implements admin/action_menu.py:100 workflow submit logic with diverging checks."
+ },
+ {
+  "id": 13,
+  "label": "true-idle",
+  "note": "admin/forms/pages.py:273 is the single-page move form and views/pages/bulk_actions/move.py:13 the bulk one, small and intentionally different."
+ },
+ {
+  "id": 14,
+  "label": "true-useful",
+  "note": "images/api/v3/fields.py:7 copies to_representation from images/api/fields.py while already importing its dict types."
+ },
+ {
+  "id": 15,
+  "label": "true-useful",
+  "note": "documents/views/documents.py:32 and images/views/images.py:217 are identical BulkActionsColumn classes, and admin/ui/tables/pages.py:91 nearly so."
+ },
+ {
+  "id": 16,
+  "label": "true-idle",
+  "note": "admin/action_menu.py:190 and snippets/action_menu.py:193 are a few lines differing only in page versus instance, by the parallel menu design."
+ },
+ {
+  "id": 17,
+  "label": "false",
+  "note": "There is only one declaration (contrib/redirects/views.py:74), which subclasses generic.IndexView, so nothing is written twice."
+ },
+ {
+  "id": 18,
+  "label": "false",
+  "note": "Both sets are revision-comparison classes about the same thing, and BlockComparison is used inside wagtail/admin/compare.py itself, not only by images."
+ },
+ {
+  "id": 19,
+  "label": "false",
+  "note": "HookResponseMixin, JsonPostResponseMixin and LocaleMixin are also used by admin/views/generic/models.py, not only by views/pages."
+ }
+]

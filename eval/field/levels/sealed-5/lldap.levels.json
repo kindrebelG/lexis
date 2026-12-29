@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 0,
+  "mixes": false,
+  "why": "HTTP request tracing and log setup (line 15)."
+ },
+ {
+  "id": 1,
+  "level": 3,
+  "mixes": true,
+  "why": "User attribute editability and change detection (line 230) sit with HTML rendering and the GraphQL update in one component."
+ },
+ {
+  "id": 2,
+  "level": 3,
+  "mixes": false,
+  "why": "Database entity for the group attribute schema and its conversion to the domain schema (line 44)."
+ },
+ {
+  "id": 3,
+  "level": 2,
+  "mixes": true,
+  "why": "main enforces the password rule and runs the OPAQUE exchange over HTTP calls (line 111)."
+ },
+ {
+  "id": 4,
+  "level": 2,
+  "mixes": true,
+  "why": "Admin and group bootstrapping and private-key change rules (line 165) are mixed with database pool and server startup."
+ },
+ {
+  "id": 5,
+  "level": 3,
+  "mixes": true,
+  "why": "User creation rules run in the same handler as the OPAQUE registration cryptography and backend calls (line 174)."
+ },
+ {
+  "id": 6,
+  "level": 4,
+  "mixes": false,
+  "why": "LDAP deletion of users and groups with LDAP result codes (line 39)."
+ },
+ {
+  "id": 7,
+  "level": 3,
+  "mixes": false,
+  "why": "Attribute consolidation and write-permission rules (line 156) in GraphQL mutation helpers."
+ },
+ {
+  "id": 8,
+  "level": 1,
+  "mixes": false,
+  "why": "HTTP server, static asset serving and routing, with domain error mapping (line 56)."
+ },
+ {
+  "id": 9,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic async loading state and GraphQL hook (line 29)."
+ },
+ {
+  "id": 10,
+  "level": 1,
+  "mixes": false,
+  "why": "Header markup with links to users, groups and schemas, plus a dark mode toggle (line 27)."
+ },
+ {
+  "id": 11,
+  "level": 2,
+  "mixes": false,
+  "why": "App shell routing with login, admin and password-reset redirect rules (line 156)."
+ },
+ {
+  "id": 12,
+  "level": 2,
+  "mixes": false,
+  "why": "Database entity linking a group to its attribute values (line 8)."
+ },
+ {
+  "id": 13,
+  "level": 3,
+  "mixes": false,
+  "why": "Parses attribute values by directory attribute type and list-ness (line 25)."
+ },
+ {
+  "id": 14,
+  "level": 2,
+  "mixes": false,
+  "why": "Group list table fetched by GraphQL and rendered as HTML (line 115)."
+ },
+ {
+  "id": 15,
+  "level": 2,
+  "mixes": false,
+  "why": "Database entity and links for user-group membership (line 10)."
+ },
+ {
+  "id": 16,
+  "level": 2,
+  "mixes": false,
+  "why": "Delete-group button with confirmation modal and GraphQL mutation (line 51)."
+ },
+ {
+  "id": 17,
+  "level": 2,
+  "mixes": false,
+  "why": "Password-reset request form and its user-facing message (line 107)."
+ },
+ {
+  "id": 18,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic UTC date-time input (line 15)."
+ },
+ {
+  "id": 19,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic form select component (line 19)."
+ }
+]

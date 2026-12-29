@@ -1,0 +1,24 @@
+Catalog & merchandising: Products, variants, options, categories, collections, media, publications and product search (incl. Meilisearch).
+Pricing & B2B catalogs: Prices, price lists and rules, pricing providers, and buyer catalogs with their terms and quantity rules.
+Promotions: Promotions, coupon codes, discounts and the calculators/adjusters they drive.
+Gift cards & store credit: Gift cards and store credit as stored value.
+Cart & checkout: Cart mutation, checkout requirements and completion into orders.
+Orders: Placed and draft orders, line items, fees, order changes and timeline.
+Payments & refunds: Payment methods, sessions, captures, refunds and gateway providers (Stripe, PayPal, Adyen).
+Tax: Tax categories, rates, lines, identifiers, exemptions and tax providers (Avalara).
+Fulfillment & delivery: Delivery methods, zones, profiles, rates, routing, fulfillments, labels and carriers (EasyPost).
+Inventory & procurement: Stock levels, locations, movements, reservations, transfers, purchase orders and suppliers.
+Returns, exchanges & claims: Post-sale requests: returns, exchanges, claims and the receiving of goods back.
+Invoicing & order documents: Invoices, invoice requests and order documents.
+Marketplace sellers: Marketplace sellers, onboarding, commissions, transfers, payouts and order splitting.
+Customers & companies: Customers, groups, B2B companies, addresses, wishlists, newsletter and privacy requests.
+Identity & access: Admin, seller and customer authentication, roles, permissions, invitations, API keys and OAuth.
+Store, markets & channels: Store settings, markets, channels, storefront gating, policies, geography and setup.
+Reporting & dashboard analytics: Reporting query engine, saved reports and dashboard metrics.
+Data import, export & feeds: CSV imports and exports and product data feeds.
+Email & notifications: Transactional emails, editable templates and mailers.
+Events, webhooks & integrations: Domain events, outgoing webhooks, third-party integrations and external references.
+Agent commerce & AI tools: MCP servers, back-office agent tools and agent payments for shopping agents.
+Platform operations: Diagnostics, maintenance and upgrade tasks, update checks, seeds and sample data.
+Digital delivery: Digital assets and the delivery of download links.
+Custom fields & translations: Custom field definitions and values, and content translations.

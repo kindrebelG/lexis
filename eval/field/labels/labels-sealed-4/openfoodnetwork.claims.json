@@ -1,0 +1,270 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "app/ and lib/",
+  "says": "use each other: 139 links from lib/ to app/, at least 98 back",
+  "exhibits": [
+   {
+    "line": 48,
+    "path": "app/components/shop_variant_list_component.rb",
+    "text": "uses `Money` of lib/spree/money.rb, as do 24 other files of app/"
+   },
+   {
+    "line": 6,
+    "path": "app/controllers/admin/ajax_search_controller.rb",
+    "text": "uses `Permissions` of lib/open_food_network/permissions.rb, as do 10 other files of app/"
+   },
+   {
+    "line": 57,
+    "path": "app/controllers/admin/subscription_line_items_controller.rb",
+    "text": "uses `ScopeVariantToHub` of lib/open_food_network/scope_variant_to_hub.rb, as do 7 other files of app/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "app/ and engines/",
+  "says": "use each other: 38 links from engines/ to app/, at least 29 back",
+  "exhibits": [
+   {
+    "line": 25,
+    "path": "app/jobs/complete_backorder_job.rb",
+    "text": "uses `DfcBuilder` of engines/dfc_provider/app/services/dfc_builder.rb, as do 3 other files of app/"
+   },
+   {
+    "line": 122,
+    "path": "app/jobs/backorder_job.rb",
+    "text": "uses `DfcCatalog` of engines/dfc_provider/app/services/dfc_catalog.rb, as do 2 other files of app/"
+   },
+   {
+    "line": 77,
+    "path": "app/controllers/voucher_adjustments_controller.rb",
+    "text": "uses `Updater` of engines/order_management/app/services/order_management/order/updater.rb, as do 2 other files of app/"
+   }
+  ],
+  "action": "No small change settles this. Treat them as one module, or give what both need a place of its own."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "app/controllers/admin/ and app/controllers/spree/",
+  "says": "use each other: 13 links from app/controllers/spree/ to app/controllers/admin/, at least 12 back",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "app/controllers/admin/ajax_search_controller.rb",
+    "text": "uses `BaseController` of app/controllers/spree/admin/base_controller.rb, as do 11 other files of app/controllers/admin/"
+   }
+  ],
+  "action": "Consider app/controllers/admin/resource_controller.rb for app/controllers/spree/: nothing in app/controllers/spree/ would use app/controllers/admin/ any more. Tried on the links only."
+ },
+ {
+  "id": 3,
+  "kind": "entangled",
+  "subject": "app/jobs/ and app/services/",
+  "says": "use each other: 16 links from app/jobs/ to app/services/, at least 6 back",
+  "exhibits": [
+   {
+    "line": 22,
+    "path": "app/services/order_cycles/webhook_service.rb",
+    "text": "uses `WebhookDeliveryJob` of app/jobs/webhook_delivery_job.rb, as do 2 other files of app/services/"
+   },
+   {
+    "line": 18,
+    "path": "app/services/orders/bulk_cancel_service.rb",
+    "text": "uses `AmendBackorderJob` of app/jobs/amend_backorder_job.rb, as does 1 other file of app/services/"
+   },
+   {
+    "line": 39,
+    "path": "app/services/cached_external_page.rb",
+    "text": "uses `ExternalPageJob` of app/jobs/external_page_job.rb"
+   }
+  ],
+  "action": "app/services/ takes only `AmendBackorderJob`, `ExternalPageJob`, `WebhookDeliveryJob` from app/jobs/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "app/models/spree/",
+  "says": "is used by app/models/product_import/ (7 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 296,
+    "path": "app/models/spree/ability.rb",
+    "text": "uses `ProductImporter` of app/models/product_import/product_importer.rb"
+   }
+  ],
+  "action": "Hand these to app/models/spree/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 5,
+  "kind": "hub",
+  "subject": "app/models/",
+  "says": "goes both ways with 6 directories beside it: 203 links in, 29 out",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "app/models/spree/order.rb",
+    "text": "`Order` is taken by 4 of them"
+   },
+   {
+    "line": 4,
+    "path": "app/models/spree/user.rb",
+    "text": "`User` is taken by 4 of them"
+   },
+   {
+    "line": 7,
+    "path": "app/models/spree/variant.rb",
+    "text": "`Variant` is taken by 4 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/mailers/ reaches at least `billing_address`, `by_state`, `customer`, `distributor`, `email` and 3 more through `order`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/jobs/ reaches at least `StripeScaPaymentAuthorize`, `complete`, `distributor`, `errors`, `exchange` and 8 more through `order`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/services/ reaches at least `StripeScaPaymentAuthorize`, `additional_tax_total`, `adjustments`, `all_adjustments`, `arel_table` and 36 more through `order`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "app/controllers/ reaches at least `StripeScaPaymentAuthorize`, `Updater`, `after_delivery_state`, `associate_user`, `awaiting_return` and 43 more through `order`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `Order`, and have app/models/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 6,
+  "kind": "leak",
+  "subject": "db/migrate/20230504001141_public_images.rb",
+  "says": "deals with the cloud itself; names that say so were found in none of the 274 other business files in db/migrate/",
+  "exhibits": [
+   {
+    "line": 13,
+    "path": "db/migrate/20230504001141_public_images.rb",
+    "text": "business: `update_all`"
+   },
+   {
+    "line": 5,
+    "path": "db/migrate/20230504001141_public_images.rb",
+    "text": "the cloud: `s3_bucket`, `Blob`, `bucket`"
+   }
+  ],
+  "action": "Move what deals with the cloud out of db/migrate/, and hand this file the result."
+ },
+ {
+  "id": 7,
+  "kind": "written-twice",
+  "subject": "HtmlSanitizer",
+  "says": "is written down in 3 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 8,
+    "path": "app/services/html_sanitizer.rb",
+    "text": "`ALLOWED_ATTRIBUTES`, `ALLOWED_TAGS`, `ALLOWED_TRIX_DATA_ATTRIBUTES`, `DocumentFragment`, `HTML`, `HTML5` and 46 more"
+   },
+   {
+    "line": 12,
+    "path": "db/migrate/20240510033206_sanitize_enterprise_long_description.rb",
+    "text": "lacks `DocumentFragment`, `HTML`, `Nokogiri`, `css` and 8 more"
+   },
+   {
+    "line": 18,
+    "path": "db/migrate/20241023054951_sanitize_html_attributes.rb",
+    "text": "the same names"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 8,
+  "kind": "written-twice",
+  "subject": "WebhookService",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/services/payments/webhook_service.rb",
+    "text": "`WebhookDeliveryJob`, `WebhookPayload`, `WebhookUrlsService`, `at`, `coordinator`, `create_webhook_job` and 15 more"
+   },
+   {
+    "line": 9,
+    "path": "app/services/orders/webhook_service.rb",
+    "text": "has also `FindPaymentService`, `create_balance_due_job`, `last_pending_payment_excluding_credit`, `payment_method`, lacks `at`, `create_webhook_job`, `event`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 9,
+  "kind": "written-twice",
+  "subject": "ReportRenderingOptions",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "app/models/report_rendering_options.rb",
+    "text": "`ApplicationRecord`, `Hash`, `YAML`, `belongs_to`, `belongs_to_required_by_default`, `class_name` and 5 more"
+   },
+   {
+    "line": 2,
+    "path": "db/migrate/20241011071014_update_item_name_to_product_in_od_report.rb",
+    "text": "has also `ActiveRecord`, `Base`, lacks `ApplicationRecord`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 10,
+  "kind": "written-twice",
+  "subject": "ApplicationController",
+  "says": "is written down in 3 places, with the same names inside",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "engines/order_management/app/controllers/order_management/application_controller.rb",
+    "text": "`ActionController`, `Base`, `exception`, `protect_from_forgery`, `with`"
+   },
+   {
+    "line": 4,
+    "path": "engines/catalog/app/controllers/catalog/application_controller.rb",
+    "text": "the same names"
+   },
+   {
+    "line": 4,
+    "path": "engines/web/app/controllers/web/application_controller.rb",
+    "text": "the same names"
+   }
+  ],
+  "action": "Only names were compared: look whether their types agree too. Then keep one, or, if they are released apart, check that they stay the same."
+ },
+ {
+  "id": 11,
+  "kind": "same-name-only",
+  "subject": "Calculator",
+  "says": "means something else in each of 2 places",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "app/models/spree/calculator.rb",
+    "text": "has `ApplicationRecord`, `LineItem`, `NotImplementedError`, `Rails`, `Spree`, `_object` and 28 more"
+   },
+   {
+    "line": 4,
+    "path": "app/services/permitted_attributes/calculator.rb",
+    "text": "has `attributes`, `id`, `preferred_additional_item`, `preferred_amount`, `preferred_discount_amount`, `preferred_first_item` and 6 more"
+   }
+  ],
+  "action": "Fine while they stay apart. Where they meet, say which one is meant."
+ }
+]

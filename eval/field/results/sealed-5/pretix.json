@@ -1,0 +1,3400 @@
+{
+  "claims": [
+    {
+      "action": "Split it by what its parts are about; the lines above are a start.",
+      "exhibits": [
+        {
+          "line": 118,
+          "path": "src/pretix/control/forms/__init__.py",
+          "text": "file: `ClearableBasenameFileInput`, `FakeFile`, `CachedFileInput`, `FakeFile` and 3 more"
+        },
+        {
+          "line": 434,
+          "path": "src/pretix/control/forms/__init__.py",
+          "text": "select: `FontSelect`, `ButtonGroupRadioSelect`, `SalesChannelCheckboxSelectMultiple`"
+        },
+        {
+          "line": 315,
+          "path": "src/pretix/control/forms/__init__.py",
+          "text": "widget: `SlugWidget`, `MultipleLanguagesWidget`, `SingleLanguageWidget`"
+        },
+        {
+          "line": 149,
+          "path": "src/pretix/control/forms/__init__.py",
+          "text": "cached: `CachedFileInput`, `CachedFileField`"
+        },
+        {
+          "line": 121,
+          "path": "src/pretix/control/forms/__init__.py",
+          "text": "fake: `FakeFile`, `FakeFile`"
+        }
+      ],
+      "hunch": false,
+      "kind": "grab-bag",
+      "says": "504 lines, used by at least 18 files: 22 functions and classes in 15 groups that do not use each other",
+      "subject": "src/pretix/control/forms/__init__.py",
+      "weight": 15.0
+    },
+    {
+      "action": "src/pretix/multidomain/ takes only `RedirectToOrganizerIndex`, `_event_view`, `event_patterns`, `locale_patterns`, `organizer_patterns` from src/pretix/presale/. Hand those in from outside, or give them a place below both.",
+      "exhibits": [
+        {
+          "line": 28,
+          "path": "src/pretix/multidomain/event_domain_urlconf.py",
+          "text": "uses `event_patterns`, `locale_patterns` of src/pretix/presale/urls.py, as do 3 other files of src/pretix/multidomain/"
+        },
+        {
+          "line": 22,
+          "path": "src/pretix/multidomain/plugin_handler.py",
+          "text": "uses `_event_view` of src/pretix/presale/utils.py"
+        },
+        {
+          "line": 34,
+          "path": "src/pretix/multidomain/organizer_alternative_domain_urlconf.py",
+          "text": "uses `RedirectToOrganizerIndex` of src/pretix/presale/views/organizer.py"
+        }
+      ],
+      "hunch": false,
+      "kind": "entangled",
+      "says": "use each other: 15 links from src/pretix/presale/ to src/pretix/multidomain/, at least 6 back",
+      "subject": "src/pretix/multidomain/ and src/pretix/presale/",
+      "weight": 6.0
+    },
+    {
+      "action": "Hand these to src/pretix/helpers/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 38,
+          "path": "src/pretix/helpers/reportlab.py",
+          "text": "uses `get_fonts` of src/pretix/presale/style.py"
+        }
+      ],
+      "hunch": false,
+      "kind": "against-the-grain",
+      "says": "is used by src/pretix/presale/ (24 links), but reaches back into it in at least 1 place",
+      "subject": "src/pretix/helpers/",
+      "weight": 24.0
+    },
+    {
+      "action": "Move only `SplitDateTimeField` below both: the rest of src/pretix/control/forms/__init__.py is used where it is.",
+      "exhibits": [
+        {
+          "line": 30,
+          "path": "src/pretix/api/serializers/forms.py",
+          "text": "uses `SplitDateTimeField` of src/pretix/control/forms/__init__.py"
+        }
+      ],
+      "hunch": false,
+      "kind": "against-the-grain",
+      "says": "is used by src/pretix/control/ (8 links), but reaches back into it in at least 1 place",
+      "subject": "src/pretix/api/",
+      "weight": 8.0
+    },
+    {
+      "action": "Hand these to src/pretix/control/ from outside, or move what it takes below both.",
+      "exhibits": [
+        {
+          "line": 86,
+          "path": "src/pretix/control/forms/event.py",
+          "text": "uses `BankTransfer` of src/pretix/plugins/banktransfer/payment.py"
+        },
+        {
+          "line": 1792,
+          "path": "src/pretix/control/views/event.py",
+          "text": "uses `StripeSettingsHolder` of src/pretix/plugins/stripe/payment.py"
+        }
+      ],
+      "hunch": false,
+      "kind": "against-the-grain",
+      "says": "is used by src/pretix/plugins/ (15 links), but reaches back into it in at least 2 places",
+      "subject": "src/pretix/control/",
+      "weight": 7.5
+    },
+    {
+      "action": "Let each of them name the few things it needs of `Event`, and have src/pretix/base/ hand them in. Start with the one that needs least.",
+      "exhibits": [
+        {
+          "line": 578,
+          "path": "src/pretix/base/models/event.py",
+          "text": "`Event` is taken by 4 of them"
+        },
+        {
+          "line": 69,
+          "path": "src/pretix/base/models/organizer.py",
+          "text": "`Organizer` is taken by 4 of them"
+        },
+        {
+          "line": 3751,
+          "path": "src/pretix/base/settings.py",
+          "text": "`PERSON_NAME_SCHEMES` is taken by 4 of them"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "src/pretix/helpers/ reaches at least `timezone` through `event`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "src/pretix/multidomain/ reaches at least `alternative_domain_assignment`, `cache`, `get_cache`, `log_action`, `pk` through `event`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "src/pretix/presale/ reaches at least `all_sales_channels`, `annotated`, `cache`, `cached_default_tax_rule`, `currency` and 28 more through `event`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "src/pretix/api/ reaches at least `DoesNotExist`, `annotated`, `categories`, `checkin_lists`, `clean_dates` and 29 more through `event`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "src/pretix/control/ reaches at least `_cached_item_meta_properties`, `allow_delete`, `cache`, `cartposition_set`, `categories` and 54 more through `event`"
+        }
+      ],
+      "hunch": false,
+      "kind": "hub",
+      "says": "goes both ways with 5 directories beside it: 559 links in, 123 out",
+      "subject": "src/pretix/base/",
+      "weight": 5.0
+    },
+    {
+      "action": "Let each of them name the few things it needs of `Event`, and have src/pretix/base/models/ hand them in. Start with the one that needs least.",
+      "exhibits": [
+        {
+          "line": 578,
+          "path": "src/pretix/base/models/event.py",
+          "text": "`Event` is taken by 3 of them"
+        },
+        {
+          "line": 3628,
+          "path": "src/pretix/base/models/orders.py",
+          "text": "`InvoiceAddress` is taken by 3 of them"
+        },
+        {
+          "line": 329,
+          "path": "src/pretix/base/models/checkin.py",
+          "text": "`Checkin` is taken by 2 of them"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "src/pretix/base/datasync/ reaches at least `checkin_lists`, `orderdatafields`, `positiondatafields`, `slug` through `event`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "src/pretix/base/invoicing/ reaches at least `currency`, `date_from`, `date_to`, `get_date_range_display`, `has_subevents` and 2 more through `event`"
+        },
+        {
+          "line": null,
+          "path": null,
+          "text": "src/pretix/base/services/ reaches at least `cached_default_tax_rule`, `cartposition_set`, `categories`, `currency`, `date_from` and 26 more through `event`"
+        }
+      ],
+      "hunch": false,
+      "kind": "hub",
+      "says": "goes both ways with 4 directories beside it: 98 links in, 10 out",
+      "subject": "src/pretix/base/models/",
+      "weight": 4.0
+    },
+    {
+      "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home.",
+      "exhibits": [
+        {
+          "line": 186,
+          "path": "src/pretix/plugins/ticketoutputpdf/views.py",
+          "text": "`LayoutDelete`: has also `TicketLayout`, `ticket_layouts`, lacks `BadgeLayout`, `badge_layouts`"
+        },
+        {
+          "line": 237,
+          "path": "src/pretix/plugins/ticketoutputpdf/views.py",
+          "text": "`LayoutEditorView`: has also `TicketLayout`, `apply_async`, `checkin_qr_warning`, `invalidate_cache` and 2 more, lacks `BadgeLayout`, `badge_layouts`"
+        },
+        {
+          "line": 158,
+          "path": "src/pretix/plugins/ticketoutputpdf/views.py",
+          "text": "`LayoutSetDefault`: has also `TicketLayout`, `ticket_layouts`, lacks `BadgeLayout`, `badge_layouts`, `http_method_not_allowed`"
+        },
+        {
+          "line": 306,
+          "path": "src/pretix/plugins/ticketoutputpdf/views.py",
+          "text": "`OrderPrintDo`: has also `position`, `tickets_create_pdf`, lacks `all`, `badges_create_pdf`, `filter`, `p` and 1 more"
+        },
+        {
+          "line": 34,
+          "path": "src/pretix/plugins/banktransfer/apps.py",
+          "text": "`PretixPluginMeta`: has also `PLUGIN_LEVEL_EVENT_ORGANIZER_HYBRID`, `level`, `navigation_links`"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "declare 5 of the same concepts, each for itself; 5 have begun to differ",
+      "subject": "src/pretix/plugins/badges/, src/pretix/plugins/ticketoutputpdf/",
+      "weight": 251.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 32,
+          "path": "src/pretix/plugins/badges/apps.py",
+          "text": "`_`, `author`, `category`, `description`, `featured`, `name` and 2 more"
+        },
+        {
+          "line": 34,
+          "path": "src/pretix/plugins/banktransfer/apps.py",
+          "text": "has also `PLUGIN_LEVEL_EVENT_ORGANIZER_HYBRID`, `level`, `navigation_links`"
+        },
+        {
+          "line": 32,
+          "path": "src/pretix/plugins/manualpayment/apps.py",
+          "text": "lacks `featured`"
+        },
+        {
+          "line": 33,
+          "path": "src/pretix/plugins/paypal2/apps.py",
+          "text": "has also `picture`"
+        },
+        {
+          "line": 46,
+          "path": "src/pretix/plugins/reports/apps.py",
+          "text": "lacks `featured`, `settings_links`"
+        },
+        {
+          "line": 32,
+          "path": "src/pretix/plugins/returnurl/apps.py",
+          "text": "lacks `featured`"
+        },
+        {
+          "line": 32,
+          "path": "src/pretix/plugins/sendmail/apps.py",
+          "text": "lacks `settings_links`"
+        },
+        {
+          "line": 33,
+          "path": "src/pretix/plugins/stripe/apps.py",
+          "text": "has also `picture`"
+        },
+        {
+          "line": 46,
+          "path": "src/pretix/plugins/ticketoutputpdf/apps.py",
+          "text": "the same names"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 9 places, and they have begun to differ",
+      "subject": "PretixPluginMeta",
+      "weight": 64.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 1162,
+          "path": "src/pretix/presale/views/order.py",
+          "text": "`EventViewMixin`, `FileResponse`, `GET`, `Http404`, `Q`, `QuestionAnswer` and 32 more"
+        },
+        {
+          "line": 2605,
+          "path": "src/pretix/control/views/orders.py",
+          "text": "has also `EventPermissionRequiredMixin`, `ListView`, `OrderViewMixin`, `order` and 2 more, lacks `EventViewMixin`, `View`, `associated_order`, `order__event` and 1 more"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "AnswerDownload",
+      "weight": 38.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 1821,
+          "path": "src/pretix/control/views/orders.py",
+          "text": "`DoesNotExist`, `EventPermissionRequiredMixin`, `FileNotFoundError`, `FileResponse`, `Http404`, `Invoice` and 31 more"
+        },
+        {
+          "line": 1377,
+          "path": "src/pretix/presale/views/order.py",
+          "text": "has also `EventViewMixin`, `OrderDetailMixin`, lacks `EventPermissionRequiredMixin`, `code`, `organizer`, `permission` and 2 more"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "InvoiceDownload",
+      "weight": 37.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 259,
+          "path": "src/pretix/control/views/organizer.py",
+          "text": "`File`, `FormView`, `Organizer`, `OrganizerDetailViewMixin`, `OrganizerPermissionRequiredMixin`, `_` and 26 more"
+        },
+        {
+          "line": 493,
+          "path": "src/pretix/plugins/stripe/views.py",
+          "text": "has also `AdministratorPermissionRequiredMixin`, `DecoupleMixin`, `OrganizerStripeSettingsForm`, `form_class` and 4 more, lacks `File`, `OrganizerPermissionRequiredMixin`, `name`, `redirect`"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "OrganizerSettingsFormView",
+      "weight": 32.0
+    },
+    {
+      "action": "Decide which is right. Keep one, or rename what is meant to be different.",
+      "exhibits": [
+        {
+          "line": 106,
+          "path": "src/pretix/plugins/autocheckin/api.py",
+          "text": "`AutoCheckinRule`, `AutoCheckinRuleSerializer`, `DjangoFilterBackend`, `ModelViewSet`, `Rule`, `TotalOrderingFilter` and 23 more"
+        },
+        {
+          "line": 114,
+          "path": "src/pretix/plugins/sendmail/api.py",
+          "text": "has also `RuleFilter`, `RuleSerializer`, `atomic`, `filterset_class` and 1 more, lacks `AutoCheckinRule`, `AutoCheckinRuleSerializer`"
+        }
+      ],
+      "hunch": false,
+      "kind": "written-twice",
+      "says": "is written down in 2 places, and they have begun to differ",
+      "subject": "RuleViewSet",
+      "weight": 29.0
+    },
+    {
+      "action": "Move each matter behind a function or type named for what the business needs from it, starting with the shortest.",
+      "exhibits": [
+        {
+          "line": 78,
+          "path": "src/pretix/static/pdfjs/pdf.js",
+          "text": "business: `LINE_DESCENT_FACTOR`, `AnnotationEditorPrefix`, `AnnotationEditorType`, `INK`, `AnnotationEditorParamsType` and 309 more"
+        },
+        {
+          "line": 85,
+          "path": "src/pretix/static/pdfjs/pdf.js",
+          "text": "storage: `ANNOTATIONS_STORAGE`, `ENABLE_STORAGE`, `_annotation_storage`, `contentDispositionFilename`, `annotationStorage` and 49 more"
+        },
+        {
+          "line": 115,
+          "path": "src/pretix/static/pdfjs/pdf.js",
+          "text": "security: `PermissionFlag`, `PASSWORD`, `PasswordResponses`, `NEED_PASSWORD`, `INCORRECT_PASSWORD` and 9 more"
+        },
+        {
+          "line": 259,
+          "path": "src/pretix/static/pdfjs/pdf.js",
+          "text": "the network: `WS`, `decodeURIComponent`, `encodeURIComponent`, `createPDFNetworkStream`, `pdfNetworkStreamFactory` and 67 more"
+        }
+      ],
+      "hunch": true,
+      "kind": "many-concerns",
+      "says": "15616 lines, used by at least 0 files: speaks of the business and of storage, security, the network",
+      "subject": "src/pretix/static/pdfjs/pdf.js",
+      "weight": 140.0
+    }
+  ],
+  "contexts": [
+    {
+      "about": [
+        "tran",
+        "endblock",
+        "form",
+        "button",
+        "csrf"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/control/__init__.py",
+        "src/pretix/control/apps.py",
+        "src/pretix/control/context.py",
+        "src/pretix/control/forms/__init__.py",
+        "src/pretix/control/forms/checkin.py",
+        "src/pretix/control/forms/discounts.py",
+        "src/pretix/control/forms/event.py",
+        "src/pretix/control/forms/exports.py",
+        "src/pretix/control/forms/filter.py",
+        "src/pretix/control/forms/global_settings.py",
+        "src/pretix/control/forms/item.py",
+        "src/pretix/control/forms/mailsetup.py",
+        "src/pretix/control/forms/mapping.py",
+        "src/pretix/control/forms/modelimport.py",
+        "src/pretix/control/forms/orders.py",
+        "src/pretix/control/forms/organizer.py",
+        "src/pretix/control/forms/renderers.py",
+        "src/pretix/control/forms/rrule.py",
+        "src/pretix/control/forms/subevents.py",
+        "src/pretix/control/forms/users.py",
+        "src/pretix/control/forms/vouchers.py",
+        "src/pretix/control/forms/waitinglist.py",
+        "src/pretix/control/forms/widgets.py",
+        "src/pretix/control/logdisplay.py",
+        "src/pretix/control/middleware.py",
+        "src/pretix/control/navigation.py",
+        "src/pretix/control/permissions.py",
+        "src/pretix/control/signals.py",
+        "src/pretix/control/sysreport.py",
+        "src/pretix/control/templates/pretixcontrol/auth/base.html",
+        "src/pretix/control/templates/pretixcontrol/auth/forgot.html",
+        "src/pretix/control/templates/pretixcontrol/auth/invite.html",
+        "src/pretix/control/templates/pretixcontrol/auth/login.html",
+        "src/pretix/control/templates/pretixcontrol/auth/login_2fa.html",
+        "src/pretix/control/templates/pretixcontrol/auth/oauth_authorization.html",
+        "src/pretix/control/templates/pretixcontrol/auth/recover.html",
+        "src/pretix/control/templates/pretixcontrol/auth/register.html",
+        "src/pretix/control/templates/pretixcontrol/base.html",
+        "src/pretix/control/templates/pretixcontrol/boxoffice/payment.html",
+        "src/pretix/control/templates/pretixcontrol/button_group_radio.html",
+        "src/pretix/control/templates/pretixcontrol/button_group_radio_option.html",
+        "src/pretix/control/templates/pretixcontrol/checkin/bulk_revert_confirm.html",
+        "src/pretix/control/templates/pretixcontrol/checkin/checkins.html",
+        "src/pretix/control/templates/pretixcontrol/checkin/fragment_checkin_source_type.html",
+        "src/pretix/control/templates/pretixcontrol/checkin/index.html",
+        "src/pretix/control/templates/pretixcontrol/checkin/list_delete.html",
+        "src/pretix/control/templates/pretixcontrol/checkin/list_edit.html",
+        "src/pretix/control/templates/pretixcontrol/checkin/lists.html",
+        "src/pretix/control/templates/pretixcontrol/checkin/reset.html",
+        "src/pretix/control/templates/pretixcontrol/checkin/simulator.html",
+        "src/pretix/control/templates/pretixcontrol/dashboard.html",
+        "src/pretix/control/templates/pretixcontrol/datasync/control_order_info.html",
+        "src/pretix/control/templates/pretixcontrol/datasync/failed_jobs.html",
+        "src/pretix/control/templates/pretixcontrol/datasync/property_mappings_formset.html",
+        "src/pretix/control/templates/pretixcontrol/email_setup.html",
+        "src/pretix/control/templates/pretixcontrol/email_setup_simple.html",
+        "src/pretix/control/templates/pretixcontrol/email_setup_smtp.html",
+        "src/pretix/control/templates/pretixcontrol/event/base.html",
+        "src/pretix/control/templates/pretixcontrol/event/cancel.html",
+        "src/pretix/control/templates/pretixcontrol/event/dangerzone.html",
+        "src/pretix/control/templates/pretixcontrol/event/dashboard_partial_logs.html",
+        "src/pretix/control/templates/pretixcontrol/event/dashboard_partial_warnings.html",
+        "src/pretix/control/templates/pretixcontrol/event/dashboard_widget_welcome.html",
+        "src/pretix/control/templates/pretixcontrol/event/delete.html",
+        "src/pretix/control/templates/pretixcontrol/event/dialog_settings_invoiceaddress.html",
+        "src/pretix/control/templates/pretixcontrol/event/dialog_settings_namescheme.html",
+        "src/pretix/control/templates/pretixcontrol/event/dialog_settings_ordercontact.html",
+        "src/pretix/control/templates/pretixcontrol/event/fragment_geodata.html",
+        "src/pretix/control/templates/pretixcontrol/event/fragment_geodata_autoupdate.html",
+        "src/pretix/control/templates/pretixcontrol/event/fragment_plugin_description.html",
+        "src/pretix/control/templates/pretixcontrol/event/fragment_qr_dropdown.html",
+        "src/pretix/control/templates/pretixcontrol/event/fragment_subevent_choice_simple.html",
+        "src/pretix/control/templates/pretixcontrol/event/fragment_timeline.html",
+        "src/pretix/control/templates/pretixcontrol/event/index.html",
+        "src/pretix/control/templates/pretixcontrol/event/invoicing.html",
+        "src/pretix/control/templates/pretixcontrol/event/live.html",
+        "src/pretix/control/templates/pretixcontrol/event/logs.html",
+        "src/pretix/control/templates/pretixcontrol/event/mail.html",
+        "src/pretix/control/templates/pretixcontrol/event/mail_settings_fragment.html",
+        "src/pretix/control/templates/pretixcontrol/event/payment.html",
+        "src/pretix/control/templates/pretixcontrol/event/payment_provider.html",
+        "src/pretix/control/templates/pretixcontrol/event/plugins.html",
+        "src/pretix/control/templates/pretixcontrol/event/quick_setup.html",
+        "src/pretix/control/templates/pretixcontrol/event/settings.html",
+        "src/pretix/control/templates/pretixcontrol/event/settings_base.html",
+        "src/pretix/control/templates/pretixcontrol/event/tax.html",
+        "src/pretix/control/templates/pretixcontrol/event/tax_delete.html",
+        "src/pretix/control/templates/pretixcontrol/event/tax_edit.html",
+        "src/pretix/control/templates/pretixcontrol/event/tickets.html",
+        "src/pretix/control/templates/pretixcontrol/event/transfer_session.html",
+        "src/pretix/control/templates/pretixcontrol/event/widget.html",
+        "src/pretix/control/templates/pretixcontrol/events/create_base.html",
+        "src/pretix/control/templates/pretixcontrol/events/create_basics.html",
+        "src/pretix/control/templates/pretixcontrol/events/create_copy.html",
+        "src/pretix/control/templates/pretixcontrol/events/create_foundation.html",
+        "src/pretix/control/templates/pretixcontrol/events/index.html",
+        "src/pretix/control/templates/pretixcontrol/font_option.html",
+        "src/pretix/control/templates/pretixcontrol/fragment_log_filter_form.html",
+        "src/pretix/control/templates/pretixcontrol/fragment_quota_box.html",
+        "src/pretix/control/templates/pretixcontrol/fragment_quota_box_paid.html",
+        "src/pretix/control/templates/pretixcontrol/giftcards/payment.html",
+        "src/pretix/control/templates/pretixcontrol/global_license.html",
+        "src/pretix/control/templates/pretixcontrol/global_message.html",
+        "src/pretix/control/templates/pretixcontrol/global_settings.html",
+        "src/pretix/control/templates/pretixcontrol/global_settings_base.html",
+        "src/pretix/control/templates/pretixcontrol/global_sysreport.html",
+        "src/pretix/control/templates/pretixcontrol/global_update.html",
+        "src/pretix/control/templates/pretixcontrol/includes/logs.html",
+        "src/pretix/control/templates/pretixcontrol/item/base.html",
+        "src/pretix/control/templates/pretixcontrol/item/create.html",
+        "src/pretix/control/templates/pretixcontrol/item/delete.html",
+        "src/pretix/control/templates/pretixcontrol/item/include_addons.html",
+        "src/pretix/control/templates/pretixcontrol/item/include_bundles.html",
+        "src/pretix/control/templates/pretixcontrol/item/include_program_times.html",
+        "src/pretix/control/templates/pretixcontrol/item/include_variations.html",
+        "src/pretix/control/templates/pretixcontrol/item/index.html",
+        "src/pretix/control/templates/pretixcontrol/items/base.html",
+        "src/pretix/control/templates/pretixcontrol/items/categories.html",
+        "src/pretix/control/templates/pretixcontrol/items/category.html",
+        "src/pretix/control/templates/pretixcontrol/items/category_delete.html",
+        "src/pretix/control/templates/pretixcontrol/items/discount.html",
+        "src/pretix/control/templates/pretixcontrol/items/discount_delete.html",
+        "src/pretix/control/templates/pretixcontrol/items/discounts.html",
+        "src/pretix/control/templates/pretixcontrol/items/fragment_quota_availability.html",
+        "src/pretix/control/templates/pretixcontrol/items/index.html",
+        "src/pretix/control/templates/pretixcontrol/items/question.html",
+        "src/pretix/control/templates/pretixcontrol/items/question_delete.html",
+        "src/pretix/control/templates/pretixcontrol/items/question_edit.html",
+        "src/pretix/control/templates/pretixcontrol/items/questionnaires.html",
+        "src/pretix/control/templates/pretixcontrol/items/questions.html",
+        "src/pretix/control/templates/pretixcontrol/items/quota.html",
+        "src/pretix/control/templates/pretixcontrol/items/quota_bulk_edit.html",
+        "src/pretix/control/templates/pretixcontrol/items/quota_delete.html",
+        "src/pretix/control/templates/pretixcontrol/items/quota_delete_bulk.html",
+        "src/pretix/control/templates/pretixcontrol/items/quota_edit.html",
+        "src/pretix/control/templates/pretixcontrol/items/quotas.html",
+        "src/pretix/control/templates/pretixcontrol/multi_languages_select.html",
+        "src/pretix/control/templates/pretixcontrol/multi_languages_widget.html",
+        "src/pretix/control/templates/pretixcontrol/notify_parent.html",
+        "src/pretix/control/templates/pretixcontrol/oauth/app_delete.html",
+        "src/pretix/control/templates/pretixcontrol/oauth/app_list.html",
+        "src/pretix/control/templates/pretixcontrol/oauth/app_register.html",
+        "src/pretix/control/templates/pretixcontrol/oauth/app_rollkeys.html",
+        "src/pretix/control/templates/pretixcontrol/oauth/app_update.html",
+        "src/pretix/control/templates/pretixcontrol/oauth/auth_revoke.html",
+        "src/pretix/control/templates/pretixcontrol/oauth/authorized.html",
+        "src/pretix/control/templates/pretixcontrol/order/approve.html",
+        "src/pretix/control/templates/pretixcontrol/order/cancel.html",
+        "src/pretix/control/templates/pretixcontrol/order/cancellation_request_delete.html",
+        "src/pretix/control/templates/pretixcontrol/order/change.html",
+        "src/pretix/control/templates/pretixcontrol/order/change_contact.html",
+        "src/pretix/control/templates/pretixcontrol/order/change_locale.html",
+        "src/pretix/control/templates/pretixcontrol/order/change_questions.html",
+        "src/pretix/control/templates/pretixcontrol/order/delete.html",
+        "src/pretix/control/templates/pretixcontrol/order/deny.html",
+        "src/pretix/control/templates/pretixcontrol/order/extend.html",
+        "src/pretix/control/templates/pretixcontrol/order/fragment_question_answer.html",
+        "src/pretix/control/templates/pretixcontrol/order/index.html",
+        "src/pretix/control/templates/pretixcontrol/order/mail_history.html",
+        "src/pretix/control/templates/pretixcontrol/order/pay.html",
+        "src/pretix/control/templates/pretixcontrol/order/pay_cancel.html",
+        "src/pretix/control/templates/pretixcontrol/order/pay_complete.html",
+        "src/pretix/control/templates/pretixcontrol/order/reactivate.html",
+        "src/pretix/control/templates/pretixcontrol/order/refund_cancel.html",
+        "src/pretix/control/templates/pretixcontrol/order/refund_choose.html",
+        "src/pretix/control/templates/pretixcontrol/order/refund_done.html",
+        "src/pretix/control/templates/pretixcontrol/order/refund_process.html",
+        "src/pretix/control/templates/pretixcontrol/order/refund_start.html",
+        "src/pretix/control/templates/pretixcontrol/order/sendmail.html",
+        "src/pretix/control/templates/pretixcontrol/order/transactions.html",
+        "src/pretix/control/templates/pretixcontrol/orders/bulk_action.html",
+        "src/pretix/control/templates/pretixcontrol/orders/cancel.html",
+        "src/pretix/control/templates/pretixcontrol/orders/cancel_confirm.html",
+        "src/pretix/control/templates/pretixcontrol/orders/export.html",
+        "src/pretix/control/templates/pretixcontrol/orders/export_delete.html",
+        "src/pretix/control/templates/pretixcontrol/orders/export_form.html",
+        "src/pretix/control/templates/pretixcontrol/orders/fragment_export_schedule_form.html",
+        "src/pretix/control/templates/pretixcontrol/orders/fragment_order_status.html",
+        "src/pretix/control/templates/pretixcontrol/orders/import_process.html",
+        "src/pretix/control/templates/pretixcontrol/orders/import_start.html",
+        "src/pretix/control/templates/pretixcontrol/orders/index.html",
+        "src/pretix/control/templates/pretixcontrol/orders/overview.html",
+        "src/pretix/control/templates/pretixcontrol/orders/refunds.html",
+        "src/pretix/control/templates/pretixcontrol/orders/search.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/base.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/channel_add.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/channel_add_choice.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/channel_delete.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/channel_edit.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/channels.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/create.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/customer.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/customer_anonymize.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/customer_edit.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/customer_membership.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/customer_membership_delete.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/customers.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/delete.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/detail.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/device_bulk_edit.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/device_connect.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/device_edit.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/device_logs.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/device_revoke.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/devices.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/edit.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/export.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/export_delete.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/export_form.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/gate_delete.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/gate_edit.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/gates.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/giftcard.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/giftcard_acceptance_invite.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/giftcard_acceptance_list.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/giftcard_create.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/giftcard_edit.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/giftcards.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/index.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/logs.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/mail.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/membershiptype_delete.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/membershiptype_edit.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/membershiptypes.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/outgoing_mail.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/outgoing_mails.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/plugin_events.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/plugins.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/properties.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/property_delete.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/property_edit.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/reusable_media.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/reusable_medium.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/reusable_medium_edit.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/ssoclient_delete.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/ssoclient_edit.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/ssoclients.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/ssoprovider_delete.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/ssoprovider_edit.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/ssoproviders.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/team_delete.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/team_edit.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/team_members.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/teams.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/webhook_edit.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/webhook_logs.html",
+        "src/pretix/control/templates/pretixcontrol/organizers/webhooks.html",
+        "src/pretix/control/templates/pretixcontrol/pagination.html",
+        "src/pretix/control/templates/pretixcontrol/pagination_huge.html",
+        "src/pretix/control/templates/pretixcontrol/pdf/index.html",
+        "src/pretix/control/templates/pretixcontrol/pdf/placeholders.html",
+        "src/pretix/control/templates/pretixcontrol/search/orders.html",
+        "src/pretix/control/templates/pretixcontrol/search/payments.html",
+        "src/pretix/control/templates/pretixcontrol/select2_widget.html",
+        "src/pretix/control/templates/pretixcontrol/shredder/download.html",
+        "src/pretix/control/templates/pretixcontrol/shredder/index.html",
+        "src/pretix/control/templates/pretixcontrol/slug_widget.html",
+        "src/pretix/control/templates/pretixcontrol/subevents/bulk.html",
+        "src/pretix/control/templates/pretixcontrol/subevents/bulk_edit.html",
+        "src/pretix/control/templates/pretixcontrol/subevents/delete.html",
+        "src/pretix/control/templates/pretixcontrol/subevents/delete_bulk.html",
+        "src/pretix/control/templates/pretixcontrol/subevents/detail.html",
+        "src/pretix/control/templates/pretixcontrol/subevents/edit.html",
+        "src/pretix/control/templates/pretixcontrol/subevents/fragment_unavail_mode_indicator.html",
+        "src/pretix/control/templates/pretixcontrol/subevents/index.html",
+        "src/pretix/control/templates/pretixcontrol/user/2fa_add.html",
+        "src/pretix/control/templates/pretixcontrol/user/2fa_confirm_totp.html",
+        "src/pretix/control/templates/pretixcontrol/user/2fa_confirm_webauthn.html",
+        "src/pretix/control/templates/pretixcontrol/user/2fa_delete.html",
+        "src/pretix/control/templates/pretixcontrol/user/2fa_disable.html",
+        "src/pretix/control/templates/pretixcontrol/user/2fa_enable.html",
+        "src/pretix/control/templates/pretixcontrol/user/2fa_leaveteams.html",
+        "src/pretix/control/templates/pretixcontrol/user/2fa_main.html",
+        "src/pretix/control/templates/pretixcontrol/user/2fa_regenemergency.html",
+        "src/pretix/control/templates/pretixcontrol/user/change_email.html",
+        "src/pretix/control/templates/pretixcontrol/user/change_password.html",
+        "src/pretix/control/templates/pretixcontrol/user/confirmation_code_dialog.html",
+        "src/pretix/control/templates/pretixcontrol/user/history.html",
+        "src/pretix/control/templates/pretixcontrol/user/notifications.html",
+        "src/pretix/control/templates/pretixcontrol/user/notifications_disable.html",
+        "src/pretix/control/templates/pretixcontrol/user/reauth.html",
+        "src/pretix/control/templates/pretixcontrol/user/settings.html",
+        "src/pretix/control/templates/pretixcontrol/user/staff_session_edit.html",
+        "src/pretix/control/templates/pretixcontrol/user/staff_session_list.html",
+        "src/pretix/control/templates/pretixcontrol/user/staff_session_start.html",
+        "src/pretix/control/templates/pretixcontrol/users/anonymize.html",
+        "src/pretix/control/templates/pretixcontrol/users/create.html",
+        "src/pretix/control/templates/pretixcontrol/users/form.html",
+        "src/pretix/control/templates/pretixcontrol/users/index.html",
+        "src/pretix/control/templates/pretixcontrol/vouchers/bulk.html",
+        "src/pretix/control/templates/pretixcontrol/vouchers/bulk_edit.html",
+        "src/pretix/control/templates/pretixcontrol/vouchers/delete.html",
+        "src/pretix/control/templates/pretixcontrol/vouchers/delete_bulk.html",
+        "src/pretix/control/templates/pretixcontrol/vouchers/delete_carts.html",
+        "src/pretix/control/templates/pretixcontrol/vouchers/detail.html",
+        "src/pretix/control/templates/pretixcontrol/vouchers/import_process.html",
+        "src/pretix/control/templates/pretixcontrol/vouchers/import_start.html",
+        "src/pretix/control/templates/pretixcontrol/vouchers/index.html",
+        "src/pretix/control/templates/pretixcontrol/vouchers/tags.html",
+        "src/pretix/control/templates/pretixcontrol/waitinglist/delete.html",
+        "src/pretix/control/templates/pretixcontrol/waitinglist/delete_bulk.html",
+        "src/pretix/control/templates/pretixcontrol/waitinglist/edit.html",
+        "src/pretix/control/templates/pretixcontrol/waitinglist/index.html",
+        "src/pretix/control/templatetags/__init__.py",
+        "src/pretix/control/templatetags/getitem.py",
+        "src/pretix/control/templatetags/hierarkey_form.py",
+        "src/pretix/control/templatetags/mail_settings_preview.py",
+        "src/pretix/control/templatetags/order_overview.py",
+        "src/pretix/control/urls.py",
+        "src/pretix/control/views/__init__.py",
+        "src/pretix/control/views/auth.py",
+        "src/pretix/control/views/checkin.py",
+        "src/pretix/control/views/dashboards.py",
+        "src/pretix/control/views/datasync.py",
+        "src/pretix/control/views/discounts.py",
+        "src/pretix/control/views/event.py",
+        "src/pretix/control/views/geo.py",
+        "src/pretix/control/views/global_settings.py",
+        "src/pretix/control/views/item.py",
+        "src/pretix/control/views/mail.py",
+        "src/pretix/control/views/mailsetup.py",
+        "src/pretix/control/views/main.py",
+        "src/pretix/control/views/modelimport.py",
+        "src/pretix/control/views/oauth.py",
+        "src/pretix/control/views/orders.py",
+        "src/pretix/control/views/organizer.py",
+        "src/pretix/control/views/pdf.py",
+        "src/pretix/control/views/search.py",
+        "src/pretix/control/views/shredder.py",
+        "src/pretix/control/views/subevents.py",
+        "src/pretix/control/views/typeahead.py",
+        "src/pretix/control/views/user.py",
+        "src/pretix/control/views/users.py",
+        "src/pretix/control/views/vouchers.py",
+        "src/pretix/control/views/waitinglist.py"
+      ],
+      "flat": false,
+      "inside": 0.28999999165534973,
+      "path": "src/pretix/control",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 275
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/helpers"
+          },
+          "links": 58
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/api"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/multidomain"
+          },
+          "links": 8
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/presale"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/plugins/banktransfer"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/plugins/stripe"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/plugins/reports"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "order",
+        "base",
+        "sender",
+        "organizer",
+        "event"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/base/__init__.py",
+        "src/pretix/base/addressvalidation.py",
+        "src/pretix/base/apps.py",
+        "src/pretix/base/auth.py",
+        "src/pretix/base/banlist.py",
+        "src/pretix/base/cache.py",
+        "src/pretix/base/channels.py",
+        "src/pretix/base/context.py",
+        "src/pretix/base/customersso/__init__.py",
+        "src/pretix/base/customersso/oidc.py",
+        "src/pretix/base/datasync/__init__.py",
+        "src/pretix/base/datasync/datasync.py",
+        "src/pretix/base/datasync/sourcefields.py",
+        "src/pretix/base/datasync/utils.py",
+        "src/pretix/base/decimal.py",
+        "src/pretix/base/email.py",
+        "src/pretix/base/exporter.py",
+        "src/pretix/base/exporters/__init__.py",
+        "src/pretix/base/exporters/answers.py",
+        "src/pretix/base/exporters/customers.py",
+        "src/pretix/base/exporters/dekodi.py",
+        "src/pretix/base/exporters/events.py",
+        "src/pretix/base/exporters/invoices.py",
+        "src/pretix/base/exporters/items.py",
+        "src/pretix/base/exporters/json.py",
+        "src/pretix/base/exporters/mail.py",
+        "src/pretix/base/exporters/orderlist.py",
+        "src/pretix/base/exporters/reusablemedia.py",
+        "src/pretix/base/exporters/waitinglist.py",
+        "src/pretix/base/forms/__init__.py",
+        "src/pretix/base/forms/auth.py",
+        "src/pretix/base/forms/questions.py",
+        "src/pretix/base/forms/user.py",
+        "src/pretix/base/forms/validators.py",
+        "src/pretix/base/forms/widgets.py",
+        "src/pretix/base/i18n.py",
+        "src/pretix/base/invoice.py",
+        "src/pretix/base/invoicing/__init__.py",
+        "src/pretix/base/invoicing/email.py",
+        "src/pretix/base/invoicing/national.py",
+        "src/pretix/base/invoicing/pdf.py",
+        "src/pretix/base/invoicing/peppol.py",
+        "src/pretix/base/invoicing/transmission.py",
+        "src/pretix/base/logentrytype_registry.py",
+        "src/pretix/base/logentrytypes.py",
+        "src/pretix/base/management/__init__.py",
+        "src/pretix/base/management/commands/__init__.py",
+        "src/pretix/base/management/commands/_migrations.py",
+        "src/pretix/base/management/commands/check_order_transactions.py",
+        "src/pretix/base/management/commands/check_translations_loadable.py",
+        "src/pretix/base/management/commands/create_order_transactions.py",
+        "src/pretix/base/management/commands/export.py",
+        "src/pretix/base/management/commands/makemessages.py",
+        "src/pretix/base/management/commands/makemigrations.py",
+        "src/pretix/base/management/commands/migrate.py",
+        "src/pretix/base/management/commands/noop.py",
+        "src/pretix/base/management/commands/rebuild.py",
+        "src/pretix/base/management/commands/runperiodic.py",
+        "src/pretix/base/management/commands/runserver.py",
+        "src/pretix/base/management/commands/shell_scoped.py",
+        "src/pretix/base/media.py",
+        "src/pretix/base/metrics.py",
+        "src/pretix/base/middleware.py",
+        "src/pretix/base/migrations/0001_initial.py",
+        "src/pretix/base/migrations/0161_order_changes_retain_old_default.py",
+        "src/pretix/base/migrations/0282_taxrule_default.py",
+        "src/pretix/base/migrations/0298_pluggable_permissions.py",
+        "src/pretix/base/modelimport.py",
+        "src/pretix/base/modelimport_orders.py",
+        "src/pretix/base/modelimport_vouchers.py",
+        "src/pretix/base/models/__init__.py",
+        "src/pretix/base/models/_transactions.py",
+        "src/pretix/base/models/auth.py",
+        "src/pretix/base/models/base.py",
+        "src/pretix/base/models/checkin.py",
+        "src/pretix/base/models/currencies.py",
+        "src/pretix/base/models/customers.py",
+        "src/pretix/base/models/datasync.py",
+        "src/pretix/base/models/devices.py",
+        "src/pretix/base/models/discount.py",
+        "src/pretix/base/models/event.py",
+        "src/pretix/base/models/exports.py",
+        "src/pretix/base/models/fields.py",
+        "src/pretix/base/models/giftcards.py",
+        "src/pretix/base/models/invoices.py",
+        "src/pretix/base/models/items.py",
+        "src/pretix/base/models/log.py",
+        "src/pretix/base/models/mail.py",
+        "src/pretix/base/models/media.py",
+        "src/pretix/base/models/memberships.py",
+        "src/pretix/base/models/notifications.py",
+        "src/pretix/base/models/orders.py",
+        "src/pretix/base/models/organizer.py",
+        "src/pretix/base/models/seating.py",
+        "src/pretix/base/models/tax.py",
+        "src/pretix/base/models/vouchers.py",
+        "src/pretix/base/models/waitinglist.py",
+        "src/pretix/base/notifications.py",
+        "src/pretix/base/payment.py",
+        "src/pretix/base/pdf.py",
+        "src/pretix/base/permissions.py",
+        "src/pretix/base/plugins.py",
+        "src/pretix/base/reldate.py",
+        "src/pretix/base/secretgenerators/__init__.py",
+        "src/pretix/base/secretgenerators/pretix_sig1_pb2.py",
+        "src/pretix/base/secrets.py",
+        "src/pretix/base/services/__init__.py",
+        "src/pretix/base/services/auth.py",
+        "src/pretix/base/services/cancelevent.py",
+        "src/pretix/base/services/cart.py",
+        "src/pretix/base/services/checkin.py",
+        "src/pretix/base/services/cleanup.py",
+        "src/pretix/base/services/cross_selling.py",
+        "src/pretix/base/services/currencies.py",
+        "src/pretix/base/services/datasync.py",
+        "src/pretix/base/services/export.py",
+        "src/pretix/base/services/invoices.py",
+        "src/pretix/base/services/locking.py",
+        "src/pretix/base/services/mail.py",
+        "src/pretix/base/services/media.py",
+        "src/pretix/base/services/memberships.py",
+        "src/pretix/base/services/modelimport.py",
+        "src/pretix/base/services/notifications.py",
+        "src/pretix/base/services/orders.py",
+        "src/pretix/base/services/payment.py",
+        "src/pretix/base/services/placeholders.py",
+        "src/pretix/base/services/pricing.py",
+        "src/pretix/base/services/quotas.py",
+        "src/pretix/base/services/seating.py",
+        "src/pretix/base/services/shredder.py",
+        "src/pretix/base/services/stats.py",
+        "src/pretix/base/services/tasks.py",
+        "src/pretix/base/services/tax.py",
+        "src/pretix/base/services/tickets.py",
+        "src/pretix/base/services/update_check.py",
+        "src/pretix/base/services/vouchers.py",
+        "src/pretix/base/services/waitinglist.py",
+        "src/pretix/base/settings.py",
+        "src/pretix/base/shredder.py",
+        "src/pretix/base/signals.py",
+        "src/pretix/base/templates/400.html",
+        "src/pretix/base/templates/400_hostname.html",
+        "src/pretix/base/templates/403.html",
+        "src/pretix/base/templates/404.html",
+        "src/pretix/base/templates/500.html",
+        "src/pretix/base/templates/bootstrap3/form_errors.html",
+        "src/pretix/base/templates/csrffail.html",
+        "src/pretix/base/templates/error.html",
+        "src/pretix/base/templates/pretixbase/cachedfiles/pending.html",
+        "src/pretix/base/templates/pretixbase/email/base.html",
+        "src/pretix/base/templates/pretixbase/email/email_footer.html",
+        "src/pretix/base/templates/pretixbase/email/notification.html",
+        "src/pretix/base/templates/pretixbase/email/order_details.html",
+        "src/pretix/base/templates/pretixbase/email/plainwrapper.html",
+        "src/pretix/base/templates/pretixbase/email/separator.html",
+        "src/pretix/base/templates/pretixbase/email/simple_logo.html",
+        "src/pretix/base/templates/pretixbase/forms/widgets/checkbox_option_with_links.html",
+        "src/pretix/base/templates/pretixbase/forms/widgets/checkbox_sales_channel_option.html",
+        "src/pretix/base/templates/pretixbase/forms/widgets/dateframe.html",
+        "src/pretix/base/templates/pretixbase/forms/widgets/portrait_image.html",
+        "src/pretix/base/templates/pretixbase/forms/widgets/reldate.html",
+        "src/pretix/base/templates/pretixbase/forms/widgets/reldatetime.html",
+        "src/pretix/base/templates/pretixbase/forms/widgets/splitdatetime.html",
+        "src/pretix/base/templates/pretixbase/forms/widgets/thumbnailed_file_input.html",
+        "src/pretix/base/templates/pretixbase/framebreak.html",
+        "src/pretix/base/templates/pretixbase/redirect.html",
+        "src/pretix/base/templates/source.html",
+        "src/pretix/base/templatetags/__init__.py",
+        "src/pretix/base/templatetags/anonymize_email.py",
+        "src/pretix/base/templatetags/cache_large.py",
+        "src/pretix/base/templatetags/calendarhead.py",
+        "src/pretix/base/templatetags/classname.py",
+        "src/pretix/base/templatetags/daterange.py",
+        "src/pretix/base/templatetags/dialog.py",
+        "src/pretix/base/templatetags/escapejson.py",
+        "src/pretix/base/templatetags/eventsignal.py",
+        "src/pretix/base/templatetags/html_time.py",
+        "src/pretix/base/templatetags/icon.py",
+        "src/pretix/base/templatetags/lists.py",
+        "src/pretix/base/templatetags/locale.py",
+        "src/pretix/base/templatetags/money.py",
+        "src/pretix/base/templatetags/oneline.py",
+        "src/pretix/base/templatetags/phone_format.py",
+        "src/pretix/base/templatetags/rich_text.py",
+        "src/pretix/base/templatetags/safelink.py",
+        "src/pretix/base/templatetags/textbubble.py",
+        "src/pretix/base/templatetags/unidecode.py",
+        "src/pretix/base/templatetags/urlreplace.py",
+        "src/pretix/base/templatetags/vite.py",
+        "src/pretix/base/ticketoutput.py",
+        "src/pretix/base/timeframes.py",
+        "src/pretix/base/timeline.py",
+        "src/pretix/base/timemachine.py",
+        "src/pretix/base/validators.py",
+        "src/pretix/base/views/__init__.py",
+        "src/pretix/base/views/applepay.py",
+        "src/pretix/base/views/cachedfiles.py",
+        "src/pretix/base/views/csp.py",
+        "src/pretix/base/views/errors.py",
+        "src/pretix/base/views/health.py",
+        "src/pretix/base/views/js_catalog.py",
+        "src/pretix/base/views/js_helpers.py",
+        "src/pretix/base/views/metrics.py",
+        "src/pretix/base/views/mixins.py",
+        "src/pretix/base/views/redirect.py",
+        "src/pretix/base/views/source.py",
+        "src/pretix/base/views/tasks.py",
+        "src/pretix/base/views/webmanifest.py"
+      ],
+      "flat": false,
+      "inside": 0.3700000047683716,
+      "path": "src/pretix/base",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/helpers"
+          },
+          "links": 85
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 19
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/presale"
+          },
+          "links": 15
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/multidomain"
+          },
+          "links": 10
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/api"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/control"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/testutils"
+          },
+          "links": 4
+        }
+      ]
+    },
+    {
+      "about": [
+        "tran",
+        "presale",
+        "eventurl",
+        "endif",
+        "request"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/presale/__init__.py",
+        "src/pretix/presale/apps.py",
+        "src/pretix/presale/checkoutflow.py",
+        "src/pretix/presale/context.py",
+        "src/pretix/presale/cookies.py",
+        "src/pretix/presale/forms/__init__.py",
+        "src/pretix/presale/forms/checkout.py",
+        "src/pretix/presale/forms/customer.py",
+        "src/pretix/presale/forms/order.py",
+        "src/pretix/presale/forms/organizer.py",
+        "src/pretix/presale/forms/renderers.py",
+        "src/pretix/presale/forms/user.py",
+        "src/pretix/presale/forms/waitinglist.py",
+        "src/pretix/presale/ical.py",
+        "src/pretix/presale/management/__init__.py",
+        "src/pretix/presale/management/commands/__init__.py",
+        "src/pretix/presale/management/commands/updateassets.py",
+        "src/pretix/presale/management/commands/updatestyles.py",
+        "src/pretix/presale/middleware.py",
+        "src/pretix/presale/productlist.py",
+        "src/pretix/presale/signals.py",
+        "src/pretix/presale/style.py",
+        "src/pretix/presale/templates/pretixpresale/base.html",
+        "src/pretix/presale/templates/pretixpresale/base_footer.html",
+        "src/pretix/presale/templates/pretixpresale/event/base.html",
+        "src/pretix/presale/templates/pretixpresale/event/checkout_addons.html",
+        "src/pretix/presale/templates/pretixpresale/event/checkout_base.html",
+        "src/pretix/presale/templates/pretixpresale/event/checkout_confirm.html",
+        "src/pretix/presale/templates/pretixpresale/event/checkout_customer.html",
+        "src/pretix/presale/templates/pretixpresale/event/checkout_membership.html",
+        "src/pretix/presale/templates/pretixpresale/event/checkout_payment.html",
+        "src/pretix/presale/templates/pretixpresale/event/checkout_payment_form_default.html",
+        "src/pretix/presale/templates/pretixpresale/event/checkout_questions.html",
+        "src/pretix/presale/templates/pretixpresale/event/cookies.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_addon_choice.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_availability.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_cart.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_cart_box.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_change_confirm.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_change_form.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_checkoutflow.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_downloads.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_event_info.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_giftcard_history.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_order_status.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_product_list.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_question_answer.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_quota_left.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_subevent_calendar.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_subevent_calendar_week.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_subevent_list.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_voucher_form.html",
+        "src/pretix/presale/templates/pretixpresale/event/fragment_walletdetection_head.html",
+        "src/pretix/presale/templates/pretixpresale/event/index.html",
+        "src/pretix/presale/templates/pretixpresale/event/offline.html",
+        "src/pretix/presale/templates/pretixpresale/event/order.html",
+        "src/pretix/presale/templates/pretixpresale/event/order_cancel.html",
+        "src/pretix/presale/templates/pretixpresale/event/order_change.html",
+        "src/pretix/presale/templates/pretixpresale/event/order_change_confirm.html",
+        "src/pretix/presale/templates/pretixpresale/event/order_giftcard.html",
+        "src/pretix/presale/templates/pretixpresale/event/order_modify.html",
+        "src/pretix/presale/templates/pretixpresale/event/order_pay.html",
+        "src/pretix/presale/templates/pretixpresale/event/order_pay_change.html",
+        "src/pretix/presale/templates/pretixpresale/event/order_pay_confirm.html",
+        "src/pretix/presale/templates/pretixpresale/event/payment_qr_codes.html",
+        "src/pretix/presale/templates/pretixpresale/event/position.html",
+        "src/pretix/presale/templates/pretixpresale/event/position_change.html",
+        "src/pretix/presale/templates/pretixpresale/event/position_change_confirm.html",
+        "src/pretix/presale/templates/pretixpresale/event/position_giftcard.html",
+        "src/pretix/presale/templates/pretixpresale/event/position_modify.html",
+        "src/pretix/presale/templates/pretixpresale/event/resend_link.html",
+        "src/pretix/presale/templates/pretixpresale/event/seatingplan.html",
+        "src/pretix/presale/templates/pretixpresale/event/timemachine.html",
+        "src/pretix/presale/templates/pretixpresale/event/voucher.html",
+        "src/pretix/presale/templates/pretixpresale/event/voucher_form.html",
+        "src/pretix/presale/templates/pretixpresale/event/waitinglist.html",
+        "src/pretix/presale/templates/pretixpresale/event/waitinglist_remove.html",
+        "src/pretix/presale/templates/pretixpresale/fragment_calendar.html",
+        "src/pretix/presale/templates/pretixpresale/fragment_calendar_nav.html",
+        "src/pretix/presale/templates/pretixpresale/fragment_day_calendar.html",
+        "src/pretix/presale/templates/pretixpresale/fragment_event_list_filter.html",
+        "src/pretix/presale/templates/pretixpresale/fragment_event_list_status.html",
+        "src/pretix/presale/templates/pretixpresale/fragment_js.html",
+        "src/pretix/presale/templates/pretixpresale/fragment_login_status.html",
+        "src/pretix/presale/templates/pretixpresale/fragment_modals.html",
+        "src/pretix/presale/templates/pretixpresale/fragment_week_calendar.html",
+        "src/pretix/presale/templates/pretixpresale/giftcard/checkout.html",
+        "src/pretix/presale/templates/pretixpresale/giftcard/checkout_confirm.html",
+        "src/pretix/presale/templates/pretixpresale/index.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/accessibility.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/base.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/calendar.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/calendar_day.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/calendar_week.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/customer_address_delete.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/customer_addresses.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/customer_base.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/customer_giftcards.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/customer_info.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/customer_login.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/customer_login_interrupted_message.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/customer_membership.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/customer_memberships.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/customer_orders.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/customer_password.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/customer_profile_delete.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/customer_profiles.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/customer_registration.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/customer_resetpw.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/customer_setpassword.html",
+        "src/pretix/presale/templates/pretixpresale/organizers/index.html",
+        "src/pretix/presale/templates/pretixpresale/pagination.html",
+        "src/pretix/presale/templates/pretixpresale/postmessage.html",
+        "src/pretix/presale/templates/pretixpresale/waiting.html",
+        "src/pretix/presale/templates/pretixpresale/widget_dummy.html",
+        "src/pretix/presale/urls.py",
+        "src/pretix/presale/utils.py",
+        "src/pretix/presale/views/__init__.py",
+        "src/pretix/presale/views/cart.py",
+        "src/pretix/presale/views/checkout.py",
+        "src/pretix/presale/views/customer.py",
+        "src/pretix/presale/views/event.py",
+        "src/pretix/presale/views/locale.py",
+        "src/pretix/presale/views/oidc_op.py",
+        "src/pretix/presale/views/order.py",
+        "src/pretix/presale/views/organizer.py",
+        "src/pretix/presale/views/questions.py",
+        "src/pretix/presale/views/robots.py",
+        "src/pretix/presale/views/theme.py",
+        "src/pretix/presale/views/user.py",
+        "src/pretix/presale/views/waiting.py",
+        "src/pretix/presale/views/widget.py"
+      ],
+      "flat": false,
+      "inside": 0.25999999046325684,
+      "path": "src/pretix/presale",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 112
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/helpers"
+          },
+          "links": 32
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/multidomain"
+          },
+          "links": 19
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/control"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/static/pretixpresale"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "logger",
+        "compile",
+        "image",
+        "database",
+        "compiler"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/helpers/__init__.py",
+        "src/pretix/helpers/apps.py",
+        "src/pretix/helpers/cache.py",
+        "src/pretix/helpers/celery.py",
+        "src/pretix/helpers/compat.py",
+        "src/pretix/helpers/config.py",
+        "src/pretix/helpers/cookies.py",
+        "src/pretix/helpers/countries.py",
+        "src/pretix/helpers/database.py",
+        "src/pretix/helpers/daterange.py",
+        "src/pretix/helpers/dicts.py",
+        "src/pretix/helpers/escapejson.py",
+        "src/pretix/helpers/filenames.py",
+        "src/pretix/helpers/format.py",
+        "src/pretix/helpers/formats/__init__.py",
+        "src/pretix/helpers/formats/ar/__init__.py",
+        "src/pretix/helpers/formats/ar/formats.py",
+        "src/pretix/helpers/formats/de/__init__.py",
+        "src/pretix/helpers/formats/de/formats.py",
+        "src/pretix/helpers/formats/el/__init__.py",
+        "src/pretix/helpers/formats/el/formats.py",
+        "src/pretix/helpers/formats/en/__init__.py",
+        "src/pretix/helpers/formats/en/formats.py",
+        "src/pretix/helpers/formats/en_CA/__init__.py",
+        "src/pretix/helpers/formats/en_CA/formats.py",
+        "src/pretix/helpers/formats/en_NZ/__init__.py",
+        "src/pretix/helpers/formats/en_NZ/formats.py",
+        "src/pretix/helpers/formats/en_US/__init__.py",
+        "src/pretix/helpers/formats/en_US/formats.py",
+        "src/pretix/helpers/formats/fr/__init__.py",
+        "src/pretix/helpers/formats/fr/formats.py",
+        "src/pretix/helpers/hierarkey.py",
+        "src/pretix/helpers/http.py",
+        "src/pretix/helpers/i18n.py",
+        "src/pretix/helpers/images.py",
+        "src/pretix/helpers/iter.py",
+        "src/pretix/helpers/json.py",
+        "src/pretix/helpers/jsonlogic.py",
+        "src/pretix/helpers/jsonlogic_boolalg.py",
+        "src/pretix/helpers/jsonlogic_query.py",
+        "src/pretix/helpers/logs.py",
+        "src/pretix/helpers/metrics/__init__.py",
+        "src/pretix/helpers/metrics/middleware.py",
+        "src/pretix/helpers/models.py",
+        "src/pretix/helpers/money.py",
+        "src/pretix/helpers/monkeypatching.py",
+        "src/pretix/helpers/names.py",
+        "src/pretix/helpers/payment.py",
+        "src/pretix/helpers/periodic.py",
+        "src/pretix/helpers/permission_migration.py",
+        "src/pretix/helpers/profile/__init__.py",
+        "src/pretix/helpers/profile/middleware.py",
+        "src/pretix/helpers/ratelimit.py",
+        "src/pretix/helpers/reportlab.py",
+        "src/pretix/helpers/safe_openpyxl.py",
+        "src/pretix/helpers/safedownload.py",
+        "src/pretix/helpers/security.py",
+        "src/pretix/helpers/ssrf.py",
+        "src/pretix/helpers/template_loaders.py",
+        "src/pretix/helpers/templatetags/__init__.py",
+        "src/pretix/helpers/templatetags/captureas.py",
+        "src/pretix/helpers/templatetags/date_fast.py",
+        "src/pretix/helpers/templatetags/expiresformat.py",
+        "src/pretix/helpers/templatetags/jsonfield.py",
+        "src/pretix/helpers/templatetags/thumb.py",
+        "src/pretix/helpers/templatetags/wrap_in.py",
+        "src/pretix/helpers/thumb.py",
+        "src/pretix/helpers/u2f.py",
+        "src/pretix/helpers/urls.py"
+      ],
+      "flat": false,
+      "inside": 0.07999999821186066,
+      "path": "src/pretix/helpers",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 9
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/presale"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/multidomain"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/testutils"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "selected",
+        "item"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/static/select2/i18n/af.js",
+        "src/pretix/static/select2/i18n/ar.js",
+        "src/pretix/static/select2/i18n/az.js",
+        "src/pretix/static/select2/i18n/bg.js",
+        "src/pretix/static/select2/i18n/bn.js",
+        "src/pretix/static/select2/i18n/bs.js",
+        "src/pretix/static/select2/i18n/ca.js",
+        "src/pretix/static/select2/i18n/cs.js",
+        "src/pretix/static/select2/i18n/da.js",
+        "src/pretix/static/select2/i18n/de.js",
+        "src/pretix/static/select2/i18n/dsb.js",
+        "src/pretix/static/select2/i18n/el.js",
+        "src/pretix/static/select2/i18n/en.js",
+        "src/pretix/static/select2/i18n/eo.js",
+        "src/pretix/static/select2/i18n/es.js",
+        "src/pretix/static/select2/i18n/et.js",
+        "src/pretix/static/select2/i18n/eu.js",
+        "src/pretix/static/select2/i18n/fa.js",
+        "src/pretix/static/select2/i18n/fi.js",
+        "src/pretix/static/select2/i18n/fr.js",
+        "src/pretix/static/select2/i18n/gl.js",
+        "src/pretix/static/select2/i18n/he.js",
+        "src/pretix/static/select2/i18n/hi.js",
+        "src/pretix/static/select2/i18n/hr.js",
+        "src/pretix/static/select2/i18n/hsb.js",
+        "src/pretix/static/select2/i18n/hu.js",
+        "src/pretix/static/select2/i18n/hy.js",
+        "src/pretix/static/select2/i18n/id.js",
+        "src/pretix/static/select2/i18n/is.js",
+        "src/pretix/static/select2/i18n/it.js",
+        "src/pretix/static/select2/i18n/ja.js",
+        "src/pretix/static/select2/i18n/ka.js",
+        "src/pretix/static/select2/i18n/km.js",
+        "src/pretix/static/select2/i18n/ko.js",
+        "src/pretix/static/select2/i18n/lt.js",
+        "src/pretix/static/select2/i18n/lv.js",
+        "src/pretix/static/select2/i18n/mk.js",
+        "src/pretix/static/select2/i18n/ms.js",
+        "src/pretix/static/select2/i18n/nb.js",
+        "src/pretix/static/select2/i18n/ne.js",
+        "src/pretix/static/select2/i18n/nl.js",
+        "src/pretix/static/select2/i18n/pa.js",
+        "src/pretix/static/select2/i18n/pl.js",
+        "src/pretix/static/select2/i18n/ps.js",
+        "src/pretix/static/select2/i18n/pt-BR.js",
+        "src/pretix/static/select2/i18n/pt.js",
+        "src/pretix/static/select2/i18n/ro.js",
+        "src/pretix/static/select2/i18n/ru.js",
+        "src/pretix/static/select2/i18n/sk.js",
+        "src/pretix/static/select2/i18n/sl.js",
+        "src/pretix/static/select2/i18n/sq.js",
+        "src/pretix/static/select2/i18n/sr-Cyrl.js",
+        "src/pretix/static/select2/i18n/sr.js",
+        "src/pretix/static/select2/i18n/sv.js",
+        "src/pretix/static/select2/i18n/th.js",
+        "src/pretix/static/select2/i18n/tk.js",
+        "src/pretix/static/select2/i18n/tr.js",
+        "src/pretix/static/select2/i18n/uk.js",
+        "src/pretix/static/select2/i18n/vi.js",
+        "src/pretix/static/select2/i18n/zh-CN.js",
+        "src/pretix/static/select2/i18n/zh-TW.js"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "src/pretix/static/select2/i18n",
+      "uses": []
+    },
+    {
+      "about": [
+        "request",
+        "queryset",
+        "permission",
+        "organizer",
+        "user"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/api/__init__.py",
+        "src/pretix/api/apps.py",
+        "src/pretix/api/auth/__init__.py",
+        "src/pretix/api/auth/device.py",
+        "src/pretix/api/auth/devicesecurity.py",
+        "src/pretix/api/auth/permission.py",
+        "src/pretix/api/auth/session.py",
+        "src/pretix/api/auth/token.py",
+        "src/pretix/api/auth/utils.py",
+        "src/pretix/api/compat.py",
+        "src/pretix/api/exception.py",
+        "src/pretix/api/exceptions.py",
+        "src/pretix/api/filters.py",
+        "src/pretix/api/middleware.py",
+        "src/pretix/api/models.py",
+        "src/pretix/api/monkeypatches.py",
+        "src/pretix/api/oauth.py",
+        "src/pretix/api/pagination.py",
+        "src/pretix/api/serializers/__init__.py",
+        "src/pretix/api/serializers/cart.py",
+        "src/pretix/api/serializers/checkin.py",
+        "src/pretix/api/serializers/discount.py",
+        "src/pretix/api/serializers/event.py",
+        "src/pretix/api/serializers/exporters.py",
+        "src/pretix/api/serializers/fields.py",
+        "src/pretix/api/serializers/forms.py",
+        "src/pretix/api/serializers/i18n.py",
+        "src/pretix/api/serializers/item.py",
+        "src/pretix/api/serializers/media.py",
+        "src/pretix/api/serializers/order.py",
+        "src/pretix/api/serializers/orderchange.py",
+        "src/pretix/api/serializers/organizer.py",
+        "src/pretix/api/serializers/settings.py",
+        "src/pretix/api/serializers/shredders.py",
+        "src/pretix/api/serializers/voucher.py",
+        "src/pretix/api/serializers/waitinglist.py",
+        "src/pretix/api/serializers/webhooks.py",
+        "src/pretix/api/signals.py",
+        "src/pretix/api/urls.py",
+        "src/pretix/api/views/__init__.py",
+        "src/pretix/api/views/cart.py",
+        "src/pretix/api/views/checkin.py",
+        "src/pretix/api/views/device.py",
+        "src/pretix/api/views/discount.py",
+        "src/pretix/api/views/event.py",
+        "src/pretix/api/views/exporters.py",
+        "src/pretix/api/views/idempotency.py",
+        "src/pretix/api/views/item.py",
+        "src/pretix/api/views/media.py",
+        "src/pretix/api/views/oauth.py",
+        "src/pretix/api/views/order.py",
+        "src/pretix/api/views/organizer.py",
+        "src/pretix/api/views/shredders.py",
+        "src/pretix/api/views/upload.py",
+        "src/pretix/api/views/user.py",
+        "src/pretix/api/views/version.py",
+        "src/pretix/api/views/voucher.py",
+        "src/pretix/api/views/waitinglist.py",
+        "src/pretix/api/views/webhooks.py",
+        "src/pretix/api/webhooks.py"
+      ],
+      "flat": false,
+      "inside": 0.3700000047683716,
+      "path": "src/pretix/api",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 156
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/helpers"
+          },
+          "links": 27
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/multidomain"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/control"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/presale"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/testutils"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "widget",
+        "event",
+        "click",
+        "url",
+        "window"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/static/pretixpresale/js/floatformat.js",
+        "src/pretix/static/pretixpresale/js/postmessage.js",
+        "src/pretix/static/pretixpresale/js/ui/cart.js",
+        "src/pretix/static/pretixpresale/js/ui/cookieconsent.js",
+        "src/pretix/static/pretixpresale/js/ui/iframe.js",
+        "src/pretix/static/pretixpresale/js/ui/main.js",
+        "src/pretix/static/pretixpresale/js/ui/questions.js",
+        "src/pretix/static/pretixpresale/js/ui/sso.js",
+        "src/pretix/static/pretixpresale/js/walletdetection.js",
+        "src/pretix/static/pretixpresale/widget/index.html",
+        "src/pretix/static/pretixpresale/widget/src/api.ts",
+        "src/pretix/static/pretixpresale/widget/src/button.ts",
+        "src/pretix/static/pretixpresale/widget/src/components/AvailBox.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/Button.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/Category.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/EventCalendar.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/EventCalendarCell.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/EventCalendarEvent.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/EventCalendarRow.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/EventForm.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/EventList.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/EventListEntry.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/EventListFilterField.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/EventListFilterForm.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/EventWeekCalendar.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/EventWeekCell.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/Item.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/Overlay.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/PriceBox.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/Variation.vue",
+        "src/pretix/static/pretixpresale/widget/src/components/Widget.vue",
+        "src/pretix/static/pretixpresale/widget/src/globals.d.ts",
+        "src/pretix/static/pretixpresale/widget/src/i18n.ts",
+        "src/pretix/static/pretixpresale/widget/src/lib/store.ts",
+        "src/pretix/static/pretixpresale/widget/src/main.ts",
+        "src/pretix/static/pretixpresale/widget/src/sharedStore.ts",
+        "src/pretix/static/pretixpresale/widget/src/types.ts",
+        "src/pretix/static/pretixpresale/widget/src/utils.ts",
+        "src/pretix/static/pretixpresale/widget/src/vite-env.d.ts",
+        "src/pretix/static/pretixpresale/widget/src/widget.ts",
+        "src/pretix/static/pretixpresale/widget/vite.config.ts"
+      ],
+      "flat": false,
+      "inside": 0.9599999785423279,
+      "path": "src/pretix/static/pretixpresale",
+      "uses": []
+    },
+    {
+      "about": [
+        "bank",
+        "bic",
+        "iban",
+        "tran",
+        "banktransfer"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/plugins/banktransfer/__init__.py",
+        "src/pretix/plugins/banktransfer/api.py",
+        "src/pretix/plugins/banktransfer/apps.py",
+        "src/pretix/plugins/banktransfer/camtimport.py",
+        "src/pretix/plugins/banktransfer/csvimport.py",
+        "src/pretix/plugins/banktransfer/models.py",
+        "src/pretix/plugins/banktransfer/mt940import.py",
+        "src/pretix/plugins/banktransfer/payment.py",
+        "src/pretix/plugins/banktransfer/refund_export.py",
+        "src/pretix/plugins/banktransfer/signals.py",
+        "src/pretix/plugins/banktransfer/static/pretixplugins/banktransfer/ui.js",
+        "src/pretix/plugins/banktransfer/tasks.py",
+        "src/pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/checkout_payment_form.html",
+        "src/pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/control.html",
+        "src/pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/control_head.html",
+        "src/pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_assign.html",
+        "src/pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_base.html",
+        "src/pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_base_organizer.html",
+        "src/pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/import_form.html",
+        "src/pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/job_detail.html",
+        "src/pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/new_refund_control_form.html",
+        "src/pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/pending.html",
+        "src/pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/refund_export.html",
+        "src/pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/sepa_export.html",
+        "src/pretix/plugins/banktransfer/templates/pretixplugins/banktransfer/transaction_list.html",
+        "src/pretix/plugins/banktransfer/templatetags/__init__.py",
+        "src/pretix/plugins/banktransfer/templatetags/commadecimal.py",
+        "src/pretix/plugins/banktransfer/templatetags/dotdecimal.py",
+        "src/pretix/plugins/banktransfer/templatetags/ibanformat.py",
+        "src/pretix/plugins/banktransfer/urls.py",
+        "src/pretix/plugins/banktransfer/views.py"
+      ],
+      "flat": false,
+      "inside": 0.3100000023841858,
+      "path": "src/pretix/plugins/banktransfer",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 26
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/control"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/helpers"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/presale"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/api"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "stripe",
+        "payment",
+        "account",
+        "redirect",
+        "amount"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/plugins/stripe/__init__.py",
+        "src/pretix/plugins/stripe/apps.py",
+        "src/pretix/plugins/stripe/forms.py",
+        "src/pretix/plugins/stripe/management/__init__.py",
+        "src/pretix/plugins/stripe/management/commands/__init__.py",
+        "src/pretix/plugins/stripe/management/commands/stripe_connect_fill_countries.py",
+        "src/pretix/plugins/stripe/models.py",
+        "src/pretix/plugins/stripe/payment.py",
+        "src/pretix/plugins/stripe/signals.py",
+        "src/pretix/plugins/stripe/static/pretixplugins/stripe/pretix-stripe.js",
+        "src/pretix/plugins/stripe/tasks.py",
+        "src/pretix/plugins/stripe/templates/pretixplugins/stripe/checkout_payment_confirm.html",
+        "src/pretix/plugins/stripe/templates/pretixplugins/stripe/checkout_payment_form_card.html",
+        "src/pretix/plugins/stripe/templates/pretixplugins/stripe/checkout_payment_form_sepadirectdebit.html",
+        "src/pretix/plugins/stripe/templates/pretixplugins/stripe/checkout_payment_form_simple.html",
+        "src/pretix/plugins/stripe/templates/pretixplugins/stripe/checkout_payment_form_simple_messaging_noform.html",
+        "src/pretix/plugins/stripe/templates/pretixplugins/stripe/checkout_payment_form_simple_noform.html",
+        "src/pretix/plugins/stripe/templates/pretixplugins/stripe/control.html",
+        "src/pretix/plugins/stripe/templates/pretixplugins/stripe/oauth_disconnect.html",
+        "src/pretix/plugins/stripe/templates/pretixplugins/stripe/organizer_stripe.html",
+        "src/pretix/plugins/stripe/templates/pretixplugins/stripe/pending.html",
+        "src/pretix/plugins/stripe/templates/pretixplugins/stripe/presale_head.html",
+        "src/pretix/plugins/stripe/templates/pretixplugins/stripe/sca.html",
+        "src/pretix/plugins/stripe/templates/pretixplugins/stripe/sca_return.html",
+        "src/pretix/plugins/stripe/urls.py",
+        "src/pretix/plugins/stripe/views.py"
+      ],
+      "flat": false,
+      "inside": 0.25,
+      "path": "src/pretix/plugins/stripe",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 23
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/helpers"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/control"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/multidomain"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/presale"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "subevent",
+        "mail",
+        "subject",
+        "email",
+        "endif"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/plugins/sendmail/__init__.py",
+        "src/pretix/plugins/sendmail/api.py",
+        "src/pretix/plugins/sendmail/apps.py",
+        "src/pretix/plugins/sendmail/forms.py",
+        "src/pretix/plugins/sendmail/migrations/0004_rule_restrict_to_status.py",
+        "src/pretix/plugins/sendmail/migrations/0011_remove_cross_event_scheduled_mails.py",
+        "src/pretix/plugins/sendmail/migrations/0012_remove_cross_event_scheduled_mails.py",
+        "src/pretix/plugins/sendmail/migrations/0013_activate_plugin_for_events_with_scheduled_mails.py",
+        "src/pretix/plugins/sendmail/models.py",
+        "src/pretix/plugins/sendmail/signals.py",
+        "src/pretix/plugins/sendmail/tasks.py",
+        "src/pretix/plugins/sendmail/templates/pretixplugins/sendmail/history.html",
+        "src/pretix/plugins/sendmail/templates/pretixplugins/sendmail/history_fragment_orders.html",
+        "src/pretix/plugins/sendmail/templates/pretixplugins/sendmail/history_fragment_waitinglist.html",
+        "src/pretix/plugins/sendmail/templates/pretixplugins/sendmail/index.html",
+        "src/pretix/plugins/sendmail/templates/pretixplugins/sendmail/rule_create.html",
+        "src/pretix/plugins/sendmail/templates/pretixplugins/sendmail/rule_delete.html",
+        "src/pretix/plugins/sendmail/templates/pretixplugins/sendmail/rule_inspect.html",
+        "src/pretix/plugins/sendmail/templates/pretixplugins/sendmail/rule_list.html",
+        "src/pretix/plugins/sendmail/templates/pretixplugins/sendmail/rule_update.html",
+        "src/pretix/plugins/sendmail/templates/pretixplugins/sendmail/send_form.html",
+        "src/pretix/plugins/sendmail/templates/pretixplugins/sendmail/send_form_fragment_orders.html",
+        "src/pretix/plugins/sendmail/templates/pretixplugins/sendmail/send_form_fragment_waitinglist.html",
+        "src/pretix/plugins/sendmail/urls.py",
+        "src/pretix/plugins/sendmail/views.py"
+      ],
+      "flat": false,
+      "inside": 0.20000000298023224,
+      "path": "src/pretix/plugins/sendmail",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 29
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/control"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/api"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/helpers"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "merchant",
+        "payment",
+        "pal",
+        "client",
+        "partner"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/plugins/paypal2/__init__.py",
+        "src/pretix/plugins/paypal2/apps.py",
+        "src/pretix/plugins/paypal2/client/__init__.py",
+        "src/pretix/plugins/paypal2/client/core/__init__.py",
+        "src/pretix/plugins/paypal2/client/core/environment.py",
+        "src/pretix/plugins/paypal2/client/core/paypal_http_client.py",
+        "src/pretix/plugins/paypal2/client/customer/__init__.py",
+        "src/pretix/plugins/paypal2/client/customer/partner_referral_create_request.py",
+        "src/pretix/plugins/paypal2/client/customer/partners_merchantintegrations_get_request.py",
+        "src/pretix/plugins/paypal2/models.py",
+        "src/pretix/plugins/paypal2/payment.py",
+        "src/pretix/plugins/paypal2/signals.py",
+        "src/pretix/plugins/paypal2/static/pretixplugins/paypal2/pretix-paypal.js",
+        "src/pretix/plugins/paypal2/templates/pretixplugins/paypal2/checkout_payment_confirm.html",
+        "src/pretix/plugins/paypal2/templates/pretixplugins/paypal2/checkout_payment_form.html",
+        "src/pretix/plugins/paypal2/templates/pretixplugins/paypal2/control.html",
+        "src/pretix/plugins/paypal2/templates/pretixplugins/paypal2/control_legacy.html",
+        "src/pretix/plugins/paypal2/templates/pretixplugins/paypal2/pay.html",
+        "src/pretix/plugins/paypal2/templates/pretixplugins/paypal2/pending.html",
+        "src/pretix/plugins/paypal2/templates/pretixplugins/paypal2/presale_head.html",
+        "src/pretix/plugins/paypal2/urls.py",
+        "src/pretix/plugins/paypal2/views.py"
+      ],
+      "flat": false,
+      "inside": 0.27000001072883606,
+      "path": "src/pretix/plugins/paypal2",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 19
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/helpers"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/presale"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/multidomain"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/control"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "click",
+        "location",
+        "document",
+        "url",
+        "log"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/static/pretixcontrol/js/ui/dashboard.js",
+        "src/pretix/static/pretixcontrol/js/ui/devices.js",
+        "src/pretix/static/pretixcontrol/js/ui/dragndroplist.js",
+        "src/pretix/static/pretixcontrol/js/ui/editor.js",
+        "src/pretix/static/pretixcontrol/js/ui/focus.js",
+        "src/pretix/static/pretixcontrol/js/ui/geo.js",
+        "src/pretix/static/pretixcontrol/js/ui/hidequota.js",
+        "src/pretix/static/pretixcontrol/js/ui/mail.js",
+        "src/pretix/static/pretixcontrol/js/ui/main.js",
+        "src/pretix/static/pretixcontrol/js/ui/orderchange.js",
+        "src/pretix/static/pretixcontrol/js/ui/outgoingmail.js",
+        "src/pretix/static/pretixcontrol/js/ui/plugins.js",
+        "src/pretix/static/pretixcontrol/js/ui/question.js",
+        "src/pretix/static/pretixcontrol/js/ui/quicksetup.js",
+        "src/pretix/static/pretixcontrol/js/ui/quota.js",
+        "src/pretix/static/pretixcontrol/js/ui/rrule.js",
+        "src/pretix/static/pretixcontrol/js/ui/subevent.js",
+        "src/pretix/static/pretixcontrol/js/ui/tabs.js",
+        "src/pretix/static/pretixcontrol/js/ui/typeahead.js",
+        "src/pretix/static/pretixcontrol/js/ui/variations.js",
+        "src/pretix/static/pretixcontrol/js/ui/webauthn.js"
+      ],
+      "flat": true,
+      "inside": 0.6700000166893005,
+      "path": "src/pretix/static/pretixcontrol/js/ui",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/static/pretixpresale"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "questionnaire",
+        "api",
+        "dlg",
+        "datafield",
+        "channel"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/App.vue",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/DjangoDialog.vue",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/Editor.vue",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/EmailAndPhoneNumberPreview.vue",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/ErrorMessageElement.vue",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/InvoiceAddressPreview.vue",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/NamePartsFormField.vue",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/NativeDialog.vue",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/PhoneNumberFormField.vue",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/ProgressBar.ts",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireEditForm.vue",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireElement.vue",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/QuestionnaireRowElement.vue",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/SalesChannelIcon.vue",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/Toaster.vue",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/actions.ts",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/api.ts",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/helper.ts",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/index.ts",
+        "src/pretix/static/pretixcontrol/js/ui/questionnaires/model.ts"
+      ],
+      "flat": false,
+      "inside": 0.8500000238418579,
+      "path": "src/pretix/static/pretixcontrol/js/ui/questionnaires",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/static/pretixbase"
+          },
+          "links": 9
+        }
+      ]
+    },
+    {
+      "about": [
+        "badge",
+        "form",
+        "event",
+        "csrf",
+        "background"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/plugins/badges/__init__.py",
+        "src/pretix/plugins/badges/api.py",
+        "src/pretix/plugins/badges/apps.py",
+        "src/pretix/plugins/badges/exporters.py",
+        "src/pretix/plugins/badges/forms.py",
+        "src/pretix/plugins/badges/models.py",
+        "src/pretix/plugins/badges/signals.py",
+        "src/pretix/plugins/badges/tasks.py",
+        "src/pretix/plugins/badges/templates.py",
+        "src/pretix/plugins/badges/templates/pretixplugins/badges/control_order_info.html",
+        "src/pretix/plugins/badges/templates/pretixplugins/badges/control_order_position_buttons.html",
+        "src/pretix/plugins/badges/templates/pretixplugins/badges/delete.html",
+        "src/pretix/plugins/badges/templates/pretixplugins/badges/edit.html",
+        "src/pretix/plugins/badges/templates/pretixplugins/badges/index.html",
+        "src/pretix/plugins/badges/urls.py",
+        "src/pretix/plugins/badges/views.py"
+      ],
+      "flat": false,
+      "inside": 0.30000001192092896,
+      "path": "src/pretix/plugins/badges",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 21
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/control"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/helpers"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/api"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 2
+        }
+      ]
+    },
+    {
+      "about": [
+        "document",
+        "href",
+        "window",
+        "location",
+        "history"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/static/pretixbase/components/i18n-input.vue",
+        "src/pretix/static/pretixbase/js/addressform.js",
+        "src/pretix/static/pretixbase/js/ajaxpending.js",
+        "src/pretix/static/pretixbase/js/asynctask.js",
+        "src/pretix/static/pretixbase/js/csrfcookieretry.js",
+        "src/pretix/static/pretixbase/js/deanonymize_email.js",
+        "src/pretix/static/pretixbase/js/details.js",
+        "src/pretix/static/pretixbase/js/errors.js",
+        "src/pretix/static/pretixbase/js/framebreak.js",
+        "src/pretix/static/pretixbase/js/gettextstub.js",
+        "src/pretix/static/pretixbase/js/i18n.ts",
+        "src/pretix/static/pretixbase/js/reldate.js",
+        "src/pretix/static/pretixbase/js/reloadpending.js",
+        "src/pretix/static/pretixbase/js/rich_text.ts"
+      ],
+      "flat": false,
+      "inside": 0.12999999523162842,
+      "path": "src/pretix/static/pretixbase",
+      "uses": []
+    },
+    {
+      "about": [
+        "urlmod",
+        "presale",
+        "urlpattern",
+        "plugin",
+        "url"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/multidomain/__init__.py",
+        "src/pretix/multidomain/apps.py",
+        "src/pretix/multidomain/event_domain_urlconf.py",
+        "src/pretix/multidomain/maindomain_urlconf.py",
+        "src/pretix/multidomain/middlewares.py",
+        "src/pretix/multidomain/models.py",
+        "src/pretix/multidomain/organizer_alternative_domain_urlconf.py",
+        "src/pretix/multidomain/organizer_domain_urlconf.py",
+        "src/pretix/multidomain/plugin_handler.py",
+        "src/pretix/multidomain/templatetags/__init__.py",
+        "src/pretix/multidomain/templatetags/eventurl.py",
+        "src/pretix/multidomain/urlreverse.py",
+        "src/pretix/multidomain/utils.py"
+      ],
+      "flat": false,
+      "inside": 0.20999999344348907,
+      "path": "src/pretix/multidomain",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/presale"
+          },
+          "links": 6
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/helpers"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "theme",
+        "sphinx",
+        "endif",
+        "role",
+        "endblock"
+      ],
+      "across": [],
+      "files": [
+        "doc/_templates/index.html",
+        "doc/_themes/pretix_theme/__init__.py",
+        "doc/_themes/pretix_theme/breadcrumbs.html",
+        "doc/_themes/pretix_theme/footer.html",
+        "doc/_themes/pretix_theme/layout.html",
+        "doc/_themes/pretix_theme/layout_old.html",
+        "doc/_themes/pretix_theme/search.html",
+        "doc/_themes/pretix_theme/searchbox.html",
+        "doc/_themes/pretix_theme/static/js/theme.js",
+        "doc/_themes/pretix_theme/versions.html",
+        "doc/checkin_filter.py",
+        "doc/conf.py"
+      ],
+      "flat": false,
+      "inside": 0.25,
+      "path": "doc",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "channel",
+        "sale",
+        "payment",
+        "product",
+        "checkin"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/plugins/autocheckin/__init__.py",
+        "src/pretix/plugins/autocheckin/api.py",
+        "src/pretix/plugins/autocheckin/apps.py",
+        "src/pretix/plugins/autocheckin/forms.py",
+        "src/pretix/plugins/autocheckin/models.py",
+        "src/pretix/plugins/autocheckin/signals.py",
+        "src/pretix/plugins/autocheckin/templates/pretixplugins/autocheckin/add.html",
+        "src/pretix/plugins/autocheckin/templates/pretixplugins/autocheckin/delete.html",
+        "src/pretix/plugins/autocheckin/templates/pretixplugins/autocheckin/edit.html",
+        "src/pretix/plugins/autocheckin/templates/pretixplugins/autocheckin/index.html",
+        "src/pretix/plugins/autocheckin/urls.py",
+        "src/pretix/plugins/autocheckin/views.py"
+      ],
+      "flat": false,
+      "inside": 0.2800000011920929,
+      "path": "src/pretix/plugins/autocheckin",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 11
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/control"
+          },
+          "links": 5
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/api"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/helpers"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/plugins/sendmail"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "stringify",
+        "product",
+        "select",
+        "width",
+        "json"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/static/pretixcontrol/js/ui/checkinrules/App.vue",
+        "src/pretix/static/pretixcontrol/js/ui/checkinrules/checkin-rule.vue",
+        "src/pretix/static/pretixcontrol/js/ui/checkinrules/checkin-rules-editor.vue",
+        "src/pretix/static/pretixcontrol/js/ui/checkinrules/checkin-rules-visualization.vue",
+        "src/pretix/static/pretixcontrol/js/ui/checkinrules/constants.ts",
+        "src/pretix/static/pretixcontrol/js/ui/checkinrules/datetimefield.vue",
+        "src/pretix/static/pretixcontrol/js/ui/checkinrules/django-interop.ts",
+        "src/pretix/static/pretixcontrol/js/ui/checkinrules/index.ts",
+        "src/pretix/static/pretixcontrol/js/ui/checkinrules/jsonlogic-boolalg.js",
+        "src/pretix/static/pretixcontrol/js/ui/checkinrules/lookup-select2.vue",
+        "src/pretix/static/pretixcontrol/js/ui/checkinrules/timefield.vue",
+        "src/pretix/static/pretixcontrol/js/ui/checkinrules/viz-node.vue"
+      ],
+      "flat": false,
+      "inside": 0.949999988079071,
+      "path": "src/pretix/static/pretixcontrol/js/ui/checkinrules",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/static/pretixpresale"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "ticket",
+        "pdf",
+        "channel",
+        "background",
+        "event"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/plugins/ticketoutputpdf/__init__.py",
+        "src/pretix/plugins/ticketoutputpdf/api.py",
+        "src/pretix/plugins/ticketoutputpdf/apps.py",
+        "src/pretix/plugins/ticketoutputpdf/exporters.py",
+        "src/pretix/plugins/ticketoutputpdf/forms.py",
+        "src/pretix/plugins/ticketoutputpdf/models.py",
+        "src/pretix/plugins/ticketoutputpdf/signals.py",
+        "src/pretix/plugins/ticketoutputpdf/tasks.py",
+        "src/pretix/plugins/ticketoutputpdf/ticketoutput.py",
+        "src/pretix/plugins/ticketoutputpdf/urls.py",
+        "src/pretix/plugins/ticketoutputpdf/views.py"
+      ],
+      "flat": true,
+      "inside": 0.2800000011920929,
+      "path": "src/pretix/plugins/ticketoutputpdf",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 26
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/control"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/helpers"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/api"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/presale"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "base",
+        "path",
+        "sentry",
+        "favicon",
+        "attachment"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/__init__.py",
+        "src/pretix/__main__.py",
+        "src/pretix/_base_settings.py",
+        "src/pretix/_build.py",
+        "src/pretix/_build_settings.py",
+        "src/pretix/celery_app.py",
+        "src/pretix/sentry.py",
+        "src/pretix/settings.py",
+        "src/pretix/urls.py",
+        "src/pretix/wsgi.py"
+      ],
+      "flat": true,
+      "inside": 0.05000000074505806,
+      "path": "src/pretix",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/helpers"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "icon",
+        "subevent",
+        "click",
+        "selected",
+        "checkin"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/plugins/webcheckin/static/pretixplugins/webcheckin/api.ts",
+        "src/pretix/plugins/webcheckin/static/pretixplugins/webcheckin/components/app.vue",
+        "src/pretix/plugins/webcheckin/static/pretixplugins/webcheckin/components/checkinlist-item.vue",
+        "src/pretix/plugins/webcheckin/static/pretixplugins/webcheckin/components/checkinlist-select.vue",
+        "src/pretix/plugins/webcheckin/static/pretixplugins/webcheckin/components/datefield.vue",
+        "src/pretix/plugins/webcheckin/static/pretixplugins/webcheckin/components/datetimefield.vue",
+        "src/pretix/plugins/webcheckin/static/pretixplugins/webcheckin/components/searchresult-item.vue",
+        "src/pretix/plugins/webcheckin/static/pretixplugins/webcheckin/components/timefield.vue",
+        "src/pretix/plugins/webcheckin/static/pretixplugins/webcheckin/i18n.ts",
+        "src/pretix/plugins/webcheckin/static/pretixplugins/webcheckin/main.ts"
+      ],
+      "flat": false,
+      "inside": 0.8299999833106995,
+      "path": "src/pretix/plugins/webcheckin/static",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/static/pretixbase"
+          },
+          "links": 4
+        }
+      ]
+    },
+    {
+      "about": [
+        "smtp",
+        "database",
+        "redis",
+        "media",
+        "connection"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/testutils/__init__.py",
+        "src/pretix/testutils/api.py",
+        "src/pretix/testutils/db.py",
+        "src/pretix/testutils/mail.py",
+        "src/pretix/testutils/middleware.py",
+        "src/pretix/testutils/mock.py",
+        "src/pretix/testutils/queries.py",
+        "src/pretix/testutils/scope.py",
+        "src/pretix/testutils/sessions.py",
+        "src/pretix/testutils/settings.py"
+      ],
+      "flat": false,
+      "inside": 0.14000000059604645,
+      "path": "src/pretix/testutils",
+      "uses": []
+    },
+    {
+      "about": [
+        "svg",
+        "style",
+        "touch",
+        "rgb",
+        "select"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/static/d3/d3-color.v2.js",
+        "src/pretix/static/d3/d3-dispatch.v2.js",
+        "src/pretix/static/d3/d3-drag.v2.js",
+        "src/pretix/static/d3/d3-ease.v2.js",
+        "src/pretix/static/d3/d3-interpolate.v2.js",
+        "src/pretix/static/d3/d3-selection.v2.js",
+        "src/pretix/static/d3/d3-timer.v2.js",
+        "src/pretix/static/d3/d3-transition.v2.js",
+        "src/pretix/static/d3/d3-zoom.v2.js"
+      ],
+      "flat": false,
+      "inside": 1.0,
+      "path": "src/pretix/static/d3",
+      "uses": []
+    },
+    {
+      "about": [
+        "seat",
+        "request",
+        "paid",
+        "price",
+        "cache"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/plugins/statistics/__init__.py",
+        "src/pretix/plugins/statistics/apps.py",
+        "src/pretix/plugins/statistics/signals.py",
+        "src/pretix/plugins/statistics/static/pretixplugins/statistics/statistics.js",
+        "src/pretix/plugins/statistics/templates/pretixplugins/statistics/index.html",
+        "src/pretix/plugins/statistics/urls.py",
+        "src/pretix/plugins/statistics/views.py"
+      ],
+      "flat": false,
+      "inside": 0.2199999988079071,
+      "path": "src/pretix/plugins/statistics",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/control"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 3
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "window",
+        "document",
+        "location",
+        "message",
+        "base64"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/static/pretixcontrol/js/auth.js",
+        "src/pretix/static/pretixcontrol/js/base64js.js",
+        "src/pretix/static/pretixcontrol/js/clipboard.js",
+        "src/pretix/static/pretixcontrol/js/menu.js",
+        "src/pretix/static/pretixcontrol/js/notify_parent.js",
+        "src/pretix/static/pretixcontrol/js/sb-admin-2.js",
+        "src/pretix/static/pretixcontrol/js/send_form.js"
+      ],
+      "flat": true,
+      "inside": null,
+      "path": "src/pretix/static/pretixcontrol/js",
+      "uses": []
+    },
+    {
+      "about": [
+        "returnurl",
+        "url",
+        "permission",
+        "slug",
+        "organizer"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/plugins/returnurl/__init__.py",
+        "src/pretix/plugins/returnurl/apps.py",
+        "src/pretix/plugins/returnurl/signals.py",
+        "src/pretix/plugins/returnurl/templates/returnurl/settings.html",
+        "src/pretix/plugins/returnurl/urls.py",
+        "src/pretix/plugins/returnurl/views.py"
+      ],
+      "flat": false,
+      "inside": 0.2199999988079071,
+      "path": "src/pretix/plugins/returnurl",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/control"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/presale"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/helpers"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "tax",
+        "pdf",
+        "category",
+        "order",
+        "tstyle"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/plugins/reports/__init__.py",
+        "src/pretix/plugins/reports/accountingreport.py",
+        "src/pretix/plugins/reports/apps.py",
+        "src/pretix/plugins/reports/exporters.py",
+        "src/pretix/plugins/reports/signals.py"
+      ],
+      "flat": false,
+      "inside": 0.05000000074505806,
+      "path": "src/pretix/plugins/reports",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 12
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/control"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/helpers"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/presale"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "tran",
+        "ticketoutputpdf",
+        "csrf",
+        "blocktran",
+        "endblocktran"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/plugins/ticketoutputpdf/templates/pretixplugins/ticketoutputpdf/control_order_position_buttons.html",
+        "src/pretix/plugins/ticketoutputpdf/templates/pretixplugins/ticketoutputpdf/delete.html",
+        "src/pretix/plugins/ticketoutputpdf/templates/pretixplugins/ticketoutputpdf/edit.html",
+        "src/pretix/plugins/ticketoutputpdf/templates/pretixplugins/ticketoutputpdf/form.html",
+        "src/pretix/plugins/ticketoutputpdf/templates/pretixplugins/ticketoutputpdf/index.html"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "src/pretix/plugins/ticketoutputpdf/templates",
+      "uses": []
+    },
+    {
+      "about": [
+        "permission",
+        "navbar",
+        "urlpattern",
+        "author",
+        "link"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/plugins/webcheckin/__init__.py",
+        "src/pretix/plugins/webcheckin/apps.py",
+        "src/pretix/plugins/webcheckin/signals.py",
+        "src/pretix/plugins/webcheckin/urls.py",
+        "src/pretix/plugins/webcheckin/views.py"
+      ],
+      "flat": true,
+      "inside": 0.17000000178813934,
+      "path": "src/pretix/plugins/webcheckin",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/control"
+          },
+          "links": 2
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/helpers"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "path",
+        "file",
+        "url",
+        "changelog",
+        "classifier"
+      ],
+      "across": [],
+      "files": [
+        "eslint.config.mjs",
+        "pyproject.toml",
+        "setup.py",
+        "vite.config.ts"
+      ],
+      "flat": true,
+      "inside": 0.0,
+      "path": "",
+      "uses": [
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "csv",
+        "checkin",
+        "pdf",
+        "log",
+        "cqsin"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/plugins/checkinlists/__init__.py",
+        "src/pretix/plugins/checkinlists/apps.py",
+        "src/pretix/plugins/checkinlists/exporters.py",
+        "src/pretix/plugins/checkinlists/signals.py"
+      ],
+      "flat": false,
+      "inside": 0.0,
+      "path": "src/pretix/plugins/checkinlists",
+      "uses": [
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/base"
+          },
+          "links": 7
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/helpers"
+          },
+          "links": 4
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/control"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": true,
+            "path": "src/pretix"
+          },
+          "links": 1
+        },
+        {
+          "context": {
+            "flat": false,
+            "path": "src/pretix/plugins/reports"
+          },
+          "links": 1
+        }
+      ]
+    },
+    {
+      "about": [
+        "window",
+        "document",
+        "shift",
+        "charset",
+        "ajax"
+      ],
+      "across": [],
+      "files": [
+        "src/pretix/static/fileupload/jquery.fileupload.js",
+        "src/pretix/static/fileupload/jquery.iframe-transport.js",
+        "src/pretix/static/fileupload/jquery.ui.widget.js"
+      ],
+      "flat": false,
+      "inside": null,
+      "path": "src/pretix/static/fileupload",
+      "uses": []
+    }
+  ],
+  "files": 1257,
+  "layers": [
+    {
+      "apart": [],
+      "path": "src/pretix",
+      "rows": [
+        [
+          {
+            "about": [
+              "payment",
+              "stripe",
+              "badge"
+            ],
+            "altitude": 28,
+            "files": 193,
+            "inside": 0.2800000011920929,
+            "path": "src/pretix/plugins"
+          }
+        ],
+        [
+          {
+            "about": [
+              "form",
+              "bootstrap",
+              "tran"
+            ],
+            "altitude": 27,
+            "files": 335,
+            "inside": 0.28999999165534973,
+            "path": "src/pretix/control"
+          }
+        ],
+        [
+          {
+            "about": [
+              "authentication",
+              "queryset",
+              "api"
+            ],
+            "altitude": 27,
+            "files": 60,
+            "inside": 0.3700000047683716,
+            "path": "src/pretix/api"
+          }
+        ],
+        [
+          {
+            "about": [
+              "request",
+              "customer",
+              "presale"
+            ],
+            "altitude": 31,
+            "files": 132,
+            "inside": 0.25999999046325684,
+            "path": "src/pretix/presale"
+          }
+        ],
+        [
+          {
+            "about": [
+              "invoice",
+              "base",
+              "order"
+            ],
+            "altitude": 31,
+            "files": 208,
+            "inside": 0.3700000047683716,
+            "path": "src/pretix/base"
+          },
+          {
+            "about": [
+              "width",
+              "height",
+              "editor"
+            ],
+            "altitude": 18,
+            "files": 207,
+            "inside": 0.9599999785423279,
+            "path": "src/pretix/static"
+          }
+        ],
+        [
+          {
+            "about": [
+              "image",
+              "ip",
+              "monkeypatch"
+            ],
+            "altitude": 17,
+            "files": 69,
+            "inside": 0.07999999821186066,
+            "path": "src/pretix/helpers"
+          },
+          {
+            "about": [
+              "event",
+              "cookie",
+              "csrf"
+            ],
+            "altitude": 20,
+            "files": 13,
+            "inside": 0.20999999344348907,
+            "path": "src/pretix/multidomain"
+          }
+        ],
+        [
+          {
+            "about": [
+              "testutil",
+              "database",
+              "email"
+            ],
+            "altitude": 12,
+            "files": 10,
+            "inside": 0.14000000059604645,
+            "path": "src/pretix/testutils"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src/pretix/base/customersso",
+        "src/pretix/base/migrations",
+        "src/pretix/base/secretgenerators",
+        "src/pretix/base/templates"
+      ],
+      "path": "src/pretix/base",
+      "rows": [
+        [
+          {
+            "about": [
+              "order",
+              "question",
+              "link"
+            ],
+            "altitude": 25,
+            "files": 4,
+            "inside": 0.10999999940395355,
+            "path": "src/pretix/base/datasync"
+          },
+          {
+            "about": [
+              "exporter",
+              "payment",
+              "qs"
+            ],
+            "altitude": 37,
+            "files": 12,
+            "inside": 0.07000000029802322,
+            "path": "src/pretix/base/exporters"
+          },
+          {
+            "about": [
+              "base",
+              "sys",
+              "transaction"
+            ],
+            "altitude": 20,
+            "files": 15,
+            "inside": 0.0,
+            "path": "src/pretix/base/management"
+          },
+          {
+            "about": [
+              "request",
+              "response",
+              "http"
+            ],
+            "altitude": 23,
+            "files": 14,
+            "inside": 0.0,
+            "path": "src/pretix/base/views"
+          }
+        ],
+        [
+          {
+            "about": [
+              "event",
+              "fee",
+              "price"
+            ],
+            "altitude": 38,
+            "files": 31,
+            "inside": 0.12999999523162842,
+            "path": "src/pretix/base/services"
+          }
+        ],
+        [
+          {
+            "about": [
+              "widget",
+              "datafield",
+              "password"
+            ],
+            "altitude": 23,
+            "files": 6,
+            "inside": 0.029999999329447746,
+            "path": "src/pretix/base/forms"
+          }
+        ],
+        [
+          {
+            "about": [
+              "invoice",
+              "font",
+              "canvas"
+            ],
+            "altitude": 30,
+            "files": 6,
+            "inside": 0.12999999523162842,
+            "path": "src/pretix/base/invoicing"
+          }
+        ],
+        [
+          {
+            "about": [
+              "permission",
+              "organizer",
+              "cascade"
+            ],
+            "altitude": 33,
+            "files": 27,
+            "inside": 0.07999999821186066,
+            "path": "src/pretix/base/models"
+          },
+          {
+            "about": [
+              "templatetag",
+              "manifest",
+              "url"
+            ],
+            "altitude": 16,
+            "files": 22,
+            "inside": 0.019999999552965164,
+            "path": "src/pretix/base/templatetags"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src/pretix/static/bootstrap",
+        "src/pretix/static/d3",
+        "src/pretix/static/fileupload",
+        "src/pretix/static/iframeresizer",
+        "src/pretix/static/select2"
+      ],
+      "path": "src/pretix/static",
+      "rows": [
+        [
+          {
+            "about": [
+              "editor",
+              "questionnaire",
+              "height"
+            ],
+            "altitude": 19,
+            "files": 60,
+            "inside": 0.8600000143051147,
+            "path": "src/pretix/static/pretixcontrol"
+          }
+        ],
+        [
+          {
+            "about": [
+              "xhr",
+              "pretixbase",
+              "check"
+            ],
+            "altitude": 20,
+            "files": 14,
+            "inside": 0.12999999523162842,
+            "path": "src/pretix/static/pretixbase"
+          },
+          {
+            "about": [
+              "widget",
+              "event",
+              "cart"
+            ],
+            "altitude": 26,
+            "files": 41,
+            "inside": 0.9599999785423279,
+            "path": "src/pretix/static/pretixpresale"
+          },
+          {
+            "about": [
+              "byweekday",
+              "ttr",
+              "dtstart"
+            ],
+            "altitude": 20,
+            "files": 1,
+            "inside": 0.0,
+            "path": "src/pretix/static/rrule"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [],
+      "path": "src/pretix/api",
+      "rows": [
+        [
+          {
+            "about": [
+              "queryset",
+              "qs",
+              "log"
+            ],
+            "altitude": 27,
+            "files": 20,
+            "inside": 0.10000000149011612,
+            "path": "src/pretix/api/views"
+          }
+        ],
+        [
+          {
+            "about": [
+              "item",
+              "answer",
+              "seat"
+            ],
+            "altitude": 29,
+            "files": 19,
+            "inside": 0.28999999165534973,
+            "path": "src/pretix/api/serializers"
+          }
+        ],
+        [
+          {
+            "about": [
+              "profile",
+              "permission",
+              "authentication"
+            ],
+            "altitude": 31,
+            "files": 7,
+            "inside": 0.03999999910593033,
+            "path": "src/pretix/api/auth"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src/pretix/plugins/badges",
+        "src/pretix/plugins/banktransfer",
+        "src/pretix/plugins/manualpayment",
+        "src/pretix/plugins/paypal2",
+        "src/pretix/plugins/pretixdroid",
+        "src/pretix/plugins/returnurl",
+        "src/pretix/plugins/statistics",
+        "src/pretix/plugins/stripe",
+        "src/pretix/plugins/ticketoutputpdf",
+        "src/pretix/plugins/webcheckin"
+      ],
+      "path": "src/pretix/plugins",
+      "rows": [
+        [
+          {
+            "about": [
+              "autocheckin",
+              "channel",
+              "sale"
+            ],
+            "altitude": 27,
+            "files": 12,
+            "inside": 0.2800000011920929,
+            "path": "src/pretix/plugins/autocheckin"
+          },
+          {
+            "about": [
+              "ci",
+              "header",
+              "question"
+            ],
+            "altitude": 27,
+            "files": 4,
+            "inside": 0.0,
+            "path": "src/pretix/plugins/checkinlists"
+          }
+        ],
+        [
+          {
+            "about": [
+              "tstyle",
+              "tax",
+              "document"
+            ],
+            "altitude": 29,
+            "files": 5,
+            "inside": 0.05000000074505806,
+            "path": "src/pretix/plugins/reports"
+          },
+          {
+            "about": [
+              "sendmail",
+              "mail",
+              "log"
+            ],
+            "altitude": 24,
+            "files": 25,
+            "inside": 0.20000000298023224,
+            "path": "src/pretix/plugins/sendmail"
+          }
+        ]
+      ]
+    },
+    {
+      "apart": [
+        "src/pretix/presale/templates"
+      ],
+      "path": "src/pretix/presale",
+      "rows": [
+        [
+          {
+            "about": [
+              "presale",
+              "base",
+              "updateasset"
+            ],
+            "altitude": 15,
+            "files": 4,
+            "inside": 0.0,
+            "path": "src/pretix/presale/management"
+          }
+        ],
+        [
+          {
+            "about": [
+              "request",
+              "order",
+              "url"
+            ],
+            "altitude": 33,
+            "files": 15,
+            "inside": 0.10000000149011612,
+            "path": "src/pretix/presale/views"
+          }
+        ],
+        [
+          {
+            "about": [
+              "form",
+              "password",
+              "email"
+            ],
+            "altitude": 26,
+            "files": 8,
+            "inside": 0.0,
+            "path": "src/pretix/presale/forms"
+          }
+        ]
+      ]
+    }
+  ],
+  "links": 2412,
+  "name": "pretix",
+  "schema": "lexis.audit/1"
+}

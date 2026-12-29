@@ -1,0 +1,118 @@
+[
+ {
+  "id": 0,
+  "kind": "against-the-grain",
+  "subject": "src/components/",
+  "says": "is used by src/app/ (774 links), but reaches back into it in at least 13 places",
+  "exhibits": [
+   {
+    "line": 2,
+    "path": "src/components/hooks/context/useBoard.ts",
+    "text": "uses `BoardContext`, `BoardContextValue` of src/app/(main)/boards/BoardProvider.tsx"
+   },
+   {
+    "line": 2,
+    "path": "src/components/hooks/context/useLink.ts",
+    "text": "uses `LinkContext` of src/app/(main)/links/LinkProvider.tsx"
+   },
+   {
+    "line": 2,
+    "path": "src/components/hooks/context/usePixel.ts",
+    "text": "uses `PixelContext` of src/app/(main)/pixels/PixelProvider.tsx"
+   },
+   {
+    "line": 2,
+    "path": "src/components/hooks/context/useShare.ts",
+    "text": "uses `ShareContext` of src/app/share/ShareProvider.tsx"
+   },
+   {
+    "line": 2,
+    "path": "src/components/hooks/context/useTeam.ts",
+    "text": "uses `TeamContext` of src/app/(main)/teams/TeamProvider.tsx"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "8 more"
+   }
+  ],
+  "action": "Hand these to src/components/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 1,
+  "kind": "against-the-grain",
+  "subject": "src/lib/",
+  "says": "is used by src/queries/ (364 links), but reaches back into it in at least 14 places",
+  "exhibits": [
+   {
+    "line": 26,
+    "path": "src/lib/auth.ts",
+    "text": "uses `getApiKeyByHash`, `updateApiKeyLastUsed` of src/queries/prisma/apiKey.ts"
+   },
+   {
+    "line": 27,
+    "path": "src/lib/auth.ts",
+    "text": "uses `getShare` of src/queries/prisma/share.ts"
+   },
+   {
+    "line": 28,
+    "path": "src/lib/auth.ts",
+    "text": "uses `getUser` of src/queries/prisma/user.ts"
+   },
+   {
+    "line": 2,
+    "path": "src/lib/entity.ts",
+    "text": "uses `getBoard` of src/queries/prisma/board.ts"
+   },
+   {
+    "line": 2,
+    "path": "src/lib/entity.ts",
+    "text": "uses `getLink` of src/queries/prisma/link.ts"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "9 more"
+   }
+  ],
+  "action": "Move src/queries/prisma/apiKey.ts, src/queries/prisma/board.ts, src/queries/prisma/link.ts and 9 more out of src/queries/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "src/lib/",
+  "says": "is used by src/permissions/ (33 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "src/lib/errors/access.ts",
+    "text": "uses `canViewAuthenticatedWebsite` of src/permissions/share.ts"
+   },
+   {
+    "line": 5,
+    "path": "src/lib/errors/access.ts",
+    "text": "uses `canUpdateWebsite` of src/permissions/website.ts"
+   }
+  ],
+  "action": "Hand these to src/lib/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 3,
+  "kind": "copied-directory",
+  "subject": "src/app/api/websites/[websiteId]/event-data-pivot, src/app/api/websites/[websiteId]/session-data",
+  "says": "2 directories hold nearly the same files: `array-series/route.ts`, `numeric-series/route.ts`, `property-series/route.ts`",
+  "exhibits": [
+   {
+    "line": 1,
+    "path": "src/app/api/websites/[websiteId]/event-data-pivot/array-series/route.ts",
+    "text": "src/app/api/websites/[websiteId]/event-data-pivot/ has 3 of them"
+   },
+   {
+    "line": 1,
+    "path": "src/app/api/websites/[websiteId]/session-data/array-series/route.ts",
+    "text": "src/app/api/websites/[websiteId]/session-data/ has 3 of them"
+   }
+  ],
+  "action": "If they are kept as snapshots, leave them out with an `.ignore` file: every number here counts them too. If all are in use, make them one."
+ }
+]

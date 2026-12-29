@@ -1,0 +1,32 @@
+repo	kind	seed	result	where
+maybe	reversed	0	found	app/models | app/models/invite_code.rb :: app/models/invite_code.rb
+maybe	reversed	1	found	app/models | app/models/invite_code.rb :: app/models/invite_code.rb
+maybe	reversed	2	found	app/models | app/models/family_merchant.rb :: app/models/family_merchant.rb
+maybe	reversed	3	missed	app | app/models/transaction_import.rb :: app/models/transaction_import.rb
+maybe	reversed	4	missed	app | app/models/other_asset.rb :: app/models/other_asset.rb
+maybe	reversed	5	missed	app | app/models/other_asset.rb :: app/models/other_asset.rb
+maybe	tangle	0	found	db | app :: app/models/credit_card.rb, app/models/family_merchant.rb, app/models/other_asset.rb, app/models/other_liability.rb, app/models/provider_merchant.rb
+maybe	tangle	1	found	db | app :: app/models/credit_card.rb, app/models/family_merchant.rb, app/models/other_asset.rb, app/models/other_liability.rb, app/models/provider_merchant.rb
+maybe	tangle	2	found	db | app :: app/models/credit_card.rb, app/models/family_merchant.rb, app/models/other_asset.rb, app/models/other_liability.rb, app/models/provider_merchant.rb
+maybe	tangle	3	found	db | app :: app/models/credit_card.rb, app/models/family_merchant.rb, app/models/other_asset.rb, app/models/other_liability.rb, app/models/provider_merchant.rb
+maybe	tangle	4	found	db | app :: app/models/credit_card.rb, app/models/family_merchant.rb, app/models/other_asset.rb, app/models/other_liability.rb, app/models/provider_merchant.rb
+maybe	tangle	5	found	db | app :: app/models/credit_card.rb, app/models/family_merchant.rb, app/models/other_asset.rb, app/models/other_liability.rb, app/models/provider_merchant.rb
+maybe	leak	0	missed	app/models/holding/portfolio_cache.rb :: app/models/holding/portfolio_cache.rb
+maybe	leak	1	missed	app/controllers/import/mappings_controller.rb :: app/controllers/import/mappings_controller.rb
+maybe	leak	2	found	app/models/plaid_item/accounts_snapshot.rb :: app/models/plaid_item/accounts_snapshot.rb
+maybe	leak	3	found	app/models/assistant/function.rb :: app/models/assistant/function.rb
+maybe	leak	4	found	app/components/DS/tabs.rb :: app/components/DS/tabs.rb
+maybe	leak	5	missed	app/controllers/settings/api_keys_controller.rb :: app/controllers/settings/api_keys_controller.rb
+maybe	copied-type	0	no-site	
+maybe	copied-type	1	no-site	
+maybe	copied-type	2	no-site	
+maybe	copied-type	3	no-site	
+maybe	copied-type	4	no-site	
+maybe	copied-type	5	no-site	
+maybe	copied-directory	0	found	app/models/balance_v2 :: app/models/balance_v2/base_calculator.rb, app/models/balance_v2/chart_series_builder.rb, app/models/balance_v2/forward_calculator.rb, app/models/balance_v2/materializer.rb, app/models/balance_v2/reverse_calculator.rb, app/models/balance_v2/sync_cache.rb
+maybe	copied-directory	1	found	app/controllers/api/v1_v2 :: app/controllers/api/v1_v2/accounts_controller.rb, app/controllers/api/v1_v2/auth_controller.rb, app/controllers/api/v1_v2/base_controller.rb, app/controllers/api/v1_v2/chats_controller.rb, app/controllers/api/v1_v2/messages_controller.rb, app/controllers/api/v1_v2/test_controller.rb, app/controllers/api/v1_v2/transactions_controller.rb, app/controllers/api/v1_v2/usage_
+maybe	copied-directory	2	found	app/models/account_v2 :: app/models/account_v2/activity_feed_data.rb, app/models/account_v2/anchorable.rb, app/models/account_v2/chartable.rb, app/models/account_v2/current_balance_manager.rb, app/models/account_v2/linkable.rb, app/models/account_v2/market_data_importer.rb, app/models/account_v2/opening_balance_manager.rb, app/models/account_v2/reconcileable.rb, app/models/account_v2/reconciliatio
+maybe	copied-directory	3	found	app/models/provider_v2 :: app/models/provider_v2/exchange_rate_concept.rb, app/models/provider_v2/github.rb, app/models/provider_v2/llm_concept.rb, app/models/provider_v2/openai.rb, app/models/provider_v2/plaid.rb, app/models/provider_v2/plaid_sandbox.rb, app/models/provider_v2/registry.rb, app/models/provider_v2/security_concept.rb, app/models/provider_v2/stripe.rb, app/models/provider_v2/synth.r
+maybe	copied-directory	4	found	app/models/import_v2 :: app/models/import_v2/account_mapping.rb, app/models/import_v2/account_type_mapping.rb, app/models/import_v2/category_mapping.rb, app/models/import_v2/mapping.rb, app/models/import_v2/row.rb, app/models/import_v2/tag_mapping.rb
+maybe	copied-directory	5	found	app/models/balance_v2 :: app/models/balance_v2/base_calculator.rb, app/models/balance_v2/chart_series_builder.rb, app/models/balance_v2/forward_calculator.rb, app/models/balance_v2/materializer.rb, app/models/balance_v2/reverse_calculator.rb, app/models/balance_v2/sync_cache.rb
+maybe	harmless	0	same	

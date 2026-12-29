@@ -1,0 +1,72 @@
+{
+  "accept": [
+    "baggage",
+    "luggage",
+    "airline",
+    "airport"
+  ],
+  "boundaries": "cannot-tell",
+  "case": "homonym-twins-s-0",
+  "contexts": [
+    {
+      "does": "carries bags and finds lost ones",
+      "name": "baggage",
+      "words": [
+        "baggage",
+        "suitcase",
+        "carousel",
+        "allowance",
+        "tag",
+        "loss",
+        "stroller",
+        "overweight",
+        "trolley",
+        "claim",
+        "tag",
+        "load",
+        "trace",
+        "return",
+        "weigh"
+      ]
+    },
+    {
+      "does": "trains crew and reports incidents",
+      "name": "safety",
+      "words": [
+        "baggage",
+        "suitcase",
+        "carousel",
+        "allowance",
+        "tag",
+        "loss",
+        "stroller",
+        "overweight",
+        "trolley",
+        "claim",
+        "tag",
+        "load",
+        "trace",
+        "return",
+        "weigh"
+      ]
+    }
+  ],
+  "packet": "P4",
+  "purpose": "Part of a system: carries bags and finds lost ones.",
+  "units": {
+    "U001": 1,
+    "U002": 0,
+    "U003": 0,
+    "U004": 1,
+    "U005": 1,
+    "U006": 0,
+    "U007": 0,
+    "U008": 1,
+    "U009": 0,
+    "U010": 1,
+    "U011": 1,
+    "U012": 0,
+    "U013": 0,
+    "U014": 0
+  }
+}

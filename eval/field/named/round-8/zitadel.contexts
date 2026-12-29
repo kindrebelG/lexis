@@ -1,0 +1,19 @@
+Instances, domains, features & limits: Virtual-instance tenancy, instance and trusted domains, feature flags, limits, quotas and system API.
+Organizations: Organizations with their domains and metadata.
+Users: Human and machine users, profile, contact data, metadata, schemas and personal access tokens.
+Credentials & MFA: Passwords, TOTP/OTP, passkeys, U2F and recovery codes.
+Login & sessions: Login UI, session API, auth requests and authentication checks.
+OAuth 2.0 & OpenID Connect provider: OIDC/OAuth endpoints, device flow, tokens, OIDC sessions and settings.
+SAML provider: SAML identity provider endpoints, requests and sessions.
+Projects & applications: Projects, roles, project grants and applications with their keys and secrets.
+Authorizations, administrators & permissions: User grants, administrator memberships, role permissions and permission checks.
+Identity providers & federation: External identity providers, intents and user links.
+Policies & settings: Instance and organization policies: login, password, lockout, privacy, domain, security.
+Branding, texts & localization: Label policy, custom and hosted-login texts, assets and translations.
+Notifications: SMTP/SMS providers, message templates and notification delivery.
+Actions & executions: Actions v1 flows and v2 targets and executions.
+Groups: User groups and their members.
+SCIM provisioning: SCIM 2.0 user provisioning.
+Signing keys & certificates: Web keys, key pairs and certificates.
+Audit history & event administration: Event browsing, change history, activity, failed events and views administration.
+Usage analytics & service ping: Service ping and usage analytics.

@@ -1,0 +1,82 @@
+[
+ {
+  "id": 0,
+  "path": "crates/apub/apub/src/collections/community_moderators.rs"
+ },
+ {
+  "id": 1,
+  "path": "crates/apub/objects/src/objects/person.rs"
+ },
+ {
+  "id": 2,
+  "path": "crates/apub/objects/src/protocol/page.rs"
+ },
+ {
+  "id": 3,
+  "path": "crates/diesel_utils/src/sensitive.rs"
+ },
+ {
+  "id": 4,
+  "path": "crates/utils/src/settings/mod.rs"
+ },
+ {
+  "id": 5,
+  "path": "crates/api/api_crud/src/multi_community/update.rs"
+ },
+ {
+  "id": 6,
+  "path": "crates/api/api/src/local_user/change_email.rs"
+ },
+ {
+  "id": 7,
+  "path": "crates/db_views/notification_sql/src/lib.rs"
+ },
+ {
+  "id": 8,
+  "path": "crates/db_views/custom_emoji/src/impls.rs"
+ },
+ {
+  "id": 9,
+  "path": "crates/db_views/person/src/api.rs"
+ },
+ {
+  "id": 10,
+  "path": "crates/apub/objects/src/utils/markdown_links.rs"
+ },
+ {
+  "id": 11,
+  "path": "crates/apub/objects/src/objects/instance.rs"
+ },
+ {
+  "id": 12,
+  "path": "crates/api/api/src/post/feature.rs"
+ },
+ {
+  "id": 13,
+  "path": "crates/diesel_utils/src/traits.rs"
+ },
+ {
+  "id": 14,
+  "path": "crates/db_schema_file/src/joins.rs"
+ },
+ {
+  "id": 15,
+  "path": "crates/db_schema/src/impls/local_user_invite.rs"
+ },
+ {
+  "id": 16,
+  "path": "crates/routes/src/feeds/negotiate_content.rs"
+ },
+ {
+  "id": 17,
+  "path": "crates/db_schema/src/traits.rs"
+ },
+ {
+  "id": 18,
+  "path": "crates/db_schema/src/impls/images.rs"
+ },
+ {
+  "id": 19,
+  "path": "crates/db_schema/src/impls/local_site_rate_limit.rs"
+ }
+]

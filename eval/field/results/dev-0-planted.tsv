@@ -1,0 +1,311 @@
+repo	kind	seed	result	where
+actual	reversed	0	found	packages/loot-core/src/server/db | packages/loot-core/src/server/db/index.ts :: packages/loot-core/src/server/db/index.ts
+actual	reversed	1	found	packages/desktop-client/src/components/common | packages/desktop-client/src/components/common/Modal.tsx :: packages/desktop-client/src/components/common/Modal.tsx
+actual	reversed	2	missed	packages/crdt | packages/crdt/src/proto/sync_pb.ts :: packages/crdt/src/proto/sync_pb.ts
+actual	reversed	3	found	packages/desktop-client/src/redux | packages/desktop-client/src/redux/index.ts :: packages/desktop-client/src/redux/index.ts
+actual	reversed	4	missed	packages/api | packages/api/methods.ts :: packages/api/methods.ts
+actual	reversed	5	found	packages/desktop-client/src/components/spreadsheet | packages/desktop-client/src/components/spreadsheet/CellValue.tsx :: packages/desktop-client/src/components/spreadsheet/CellValue.tsx
+actual	tangle	0	found	packages/desktop-client/src/components/budget | packages/desktop-client/src/components/forms :: packages/desktop-client/src/components/forms/LabeledCheckbox.tsx, packages/desktop-client/src/components/forms/index.tsx
+actual	tangle	1	found	packages/desktop-client/src/hooks | packages/desktop-client/src/prefs :: packages/desktop-client/src/prefs/prefsSlice.ts
+actual	tangle	2	found	packages/desktop-client/src/components | packages/desktop-client/src/budget :: packages/desktop-client/src/budget/mutations.ts, packages/desktop-client/src/budget/queries.ts
+actual	tangle	3	found	packages/desktop-client/src/components | packages/desktop-client/src/budget :: packages/desktop-client/src/budget/mutations.ts, packages/desktop-client/src/budget/queries.ts
+actual	tangle	4	found	packages/desktop-client/src/hooks | packages/desktop-client/src/redux :: packages/desktop-client/src/redux/index.ts, packages/desktop-client/src/redux/store.ts
+actual	tangle	5	found	packages/desktop-client/src/hooks | packages/desktop-client/src/redux :: packages/desktop-client/src/redux/index.ts, packages/desktop-client/src/redux/store.ts
+actual	leak	0	missed	packages/desktop-client/src/components/modals/ImportTransactionsModal/InOutOption.tsx :: packages/desktop-client/src/components/modals/ImportTransactionsModal/InOutOption.tsx
+actual	leak	1	missed	packages/desktop-client/src/components/manager/WelcomeScreen.tsx :: packages/desktop-client/src/components/manager/WelcomeScreen.tsx
+actual	leak	2	missed	packages/desktop-client/src/components/budget/envelope/budgetsummary/ToBudget.tsx :: packages/desktop-client/src/components/budget/envelope/budgetsummary/ToBudget.tsx
+actual	leak	3	missed	packages/desktop-client/src/components/tags/TagsList.tsx :: packages/desktop-client/src/components/tags/TagsList.tsx
+actual	leak	4	missed	packages/desktop-client/src/components/modals/ImportTransactionsModal/DateFormatSelect.tsx :: packages/desktop-client/src/components/modals/ImportTransactionsModal/DateFormatSelect.tsx
+actual	leak	5	missed	packages/desktop-client/src/components/budget/tracking/budgetsummary/ExpenseTotal.tsx :: packages/desktop-client/src/components/budget/tracking/budgetsummary/ExpenseTotal.tsx
+actual	copied-type	0	found	LegendEntity :: packages/cli/reports.ts
+actual	copied-type	1	missed	NotificationWithId :: packages/loot-core/src/server/budgetfiles/notificationsSlice.ts
+actual	copied-type	2	missed	RemoveItem :: packages/loot-core/src/platform/client/browser-preload/index-types.ts
+actual	copied-type	3	found	FanChartDataPoint :: packages/desktop-client/src/undo/MonteCarloGraphTooltip.tsx
+actual	copied-type	4	found	TokenValue :: packages/loot-core/src/server/accounts/title/types.ts
+actual	copied-type	5	found	SetRuleActionEntity :: packages/sync-server/src/app-gocardless/banks/rule.ts
+actual	copied-directory	0	found	packages/component-library/src/date-range-picker_v2 :: packages/component-library/src/date-range-picker_v2/DayRangeCalendar.tsx, packages/component-library/src/date-range-picker_v2/GranularityToggle.tsx, packages/component-library/src/date-range-picker_v2/GridButton.tsx, packages/component-library/src/date-range-picker_v2/MonthGrid.tsx, packages/component-library/src/date-range-picker_v2/NavRow.ts
+actual	copied-directory	1	found	packages/desktop-client/src/news_v2 :: packages/desktop-client/src/news_v2/admonitions.ts, packages/desktop-client/src/news_v2/changelog.ts, packages/desktop-client/src/news_v2/fetchNewsFeed.ts, packages/desktop-client/src/news_v2/fixtures.ts, packages/desktop-client/src/news_v2/queries.ts, packages/desktop-client/src/news_v2/types.ts, packages/desktop-client/src/news_v2/utils.ts
+actual	copied-directory	2	found	packages/loot-core/src/shared_v2 :: packages/loot-core/src/shared_v2/arithmetic.ts, packages/loot-core/src/shared_v2/async.ts, packages/loot-core/src/shared_v2/constants.ts, packages/loot-core/src/shared_v2/currencies.ts, packages/loot-core/src/shared_v2/dashboard.ts, packages/loot-core/src/shared_v2/environment.browser.ts, packages/loot-core/src/shared_v2/environment.ts, packages/loot-core/src/sh
+actual	copied-directory	3	found	packages/desktop-client/src/payees_v2 :: packages/desktop-client/src/payees_v2/index.ts, packages/desktop-client/src/payees_v2/location-adapters.ts, packages/desktop-client/src/payees_v2/location-platform.mobile.ts, packages/desktop-client/src/payees_v2/location-platform.ts, packages/desktop-client/src/payees_v2/location-service.ts, packages/desktop-client/src/payees_v2/location.ts, packages/deskt
+actual	copied-directory	4	found	packages/component-library/src/themes/source_v2 :: packages/component-library/src/themes/source_v2/color.ts, packages/component-library/src/themes/source_v2/colors.ts, packages/component-library/src/themes/source_v2/contrastPairs.ts, packages/component-library/src/themes/source_v2/derive.ts, packages/component-library/src/themes/source_v2/generate.ts, packages/component-library/src/themes/source_v
+actual	copied-directory	5	found	packages/sync-server/src/app-gocardless_v2 :: packages/sync-server/src/app-gocardless_v2/app-gocardless.ts, packages/sync-server/src/app-gocardless_v2/bank-factory.ts, packages/sync-server/src/app-gocardless_v2/errors.ts, packages/sync-server/src/app-gocardless_v2/gocardless-node.types.ts, packages/sync-server/src/app-gocardless_v2/gocardless.types.ts, packages/sync-server/src/app-gocardless_v2/ut
+actual	harmless	0	CHANGED	many-concerns packages/desktop-client/src/budgetfiles/budgetfilesSlice.ts
+ddd-forum	reversed	0	found	src/modules/forum/domain | src/modules/forum/domain/postVote.ts :: src/modules/forum/domain/postVote.ts
+ddd-forum	reversed	1	found	src/modules/users | src/modules/users/infra/http/models/decodedRequest.ts :: src/modules/users/infra/http/models/decodedRequest.ts
+ddd-forum	reversed	2	found	src/modules/forum/domain | src/modules/forum/domain/commentVote.ts :: src/modules/forum/domain/commentVote.ts
+ddd-forum	reversed	3	found	src/modules/forum/domain | src/modules/forum/domain/postVote.ts :: src/modules/forum/domain/postVote.ts
+ddd-forum	reversed	4	found	src/modules/forum/domain | src/modules/forum/domain/commentText.ts :: src/modules/forum/domain/commentText.ts
+ddd-forum	reversed	5	found	src/modules/users | src/modules/users/infra/http/models/decodedRequest.ts :: src/modules/users/infra/http/models/decodedRequest.ts
+ddd-forum	tangle	0	found	src/modules/forum/useCases | src/modules/forum/mappers :: src/modules/forum/mappers/commentDetailsMap.ts, src/modules/forum/mappers/memberDetailsMap.ts, src/modules/forum/mappers/postDetailsMap.ts
+ddd-forum	tangle	1	found	src/modules/users/useCases | src/modules/users/infra :: src/modules/users/infra/http/models/decodedRequest.ts
+ddd-forum	tangle	2	found	src/modules/users/useCases | src/modules/users/repos :: src/modules/users/repos/userRepo.ts
+ddd-forum	tangle	3	found	src/modules/forum/mappers | src/modules/forum/domain :: src/modules/forum/domain/commentDetails.ts, src/modules/forum/domain/commentId.ts, src/modules/forum/domain/commentText.ts, src/modules/forum/domain/commentVote.ts, src/modules/forum/domain/commentVotes.ts, src/modules/forum/domain/memberDetails.ts
+ddd-forum	tangle	4	found	src/modules/users/useCases | src/modules/users/infra :: src/modules/users/infra/http/models/decodedRequest.ts
+ddd-forum	tangle	5	found	src/modules/forum/useCases | src/modules/forum/repos :: src/modules/forum/repos/commentRepo.ts, src/modules/forum/repos/commentVotesRepo.ts, src/modules/forum/repos/memberRepo.ts, src/modules/forum/repos/postRepo.ts, src/modules/forum/repos/postVotesRepo.ts
+ddd-forum	leak	0	missed	src/modules/forum/useCases/post/getRecentPosts/GetRecentPostsResponseDTO.ts :: src/modules/forum/useCases/post/getRecentPosts/GetRecentPostsResponseDTO.ts
+ddd-forum	leak	1	missed	src/modules/forum/useCases/comments/getCommentByCommentId/GetCommentByCommentIdController.ts :: src/modules/forum/useCases/comments/getCommentByCommentId/GetCommentByCommentIdController.ts
+ddd-forum	leak	2	missed	src/modules/forum/useCases/post/downvotePost/DownvotePostController.ts :: src/modules/forum/useCases/post/downvotePost/DownvotePostController.ts
+ddd-forum	leak	3	missed	src/modules/forum/useCases/comments/getCommentByCommentId/GetCommentByCommentId.ts :: src/modules/forum/useCases/comments/getCommentByCommentId/GetCommentByCommentId.ts
+ddd-forum	leak	4	missed	src/modules/users/domain/userPassword.ts :: src/modules/users/domain/userPassword.ts
+ddd-forum	leak	5	missed	src/modules/forum/useCases/post/getPopularPosts/GetPopularPostsRequestDTO.ts :: src/modules/forum/useCases/post/getPopularPosts/GetPopularPostsRequestDTO.ts
+ddd-forum	copied-type	0	found	GetPostBySlug :: public/app/src/modules/forum/services/GetPostBySlug.ts
+ddd-forum	copied-type	1	found	PostText :: src/shared/domain/postText.ts
+ddd-forum	copied-type	2	missed	QueryTimeRange :: public/app/src/shared/components/text-input/DateUtil.tsx
+ddd-forum	copied-type	3	missed	CommentId :: public/app/src/modules/forum/components/posts/filters/commentId.ts
+ddd-forum	copied-type	4	missed	RefreshAccessToken :: public/app/src/config/RefreshAccessToken.ts
+ddd-forum	copied-type	5	found	UsersService :: public/app/src/modules/users/components/onboarding/onboardTemplate/components/userService.ts
+ddd-forum	copied-directory	0	found	src/modules/forum/repos_v2 :: src/modules/forum/repos_v2/commentRepo.ts, src/modules/forum/repos_v2/commentVotesRepo.ts, src/modules/forum/repos_v2/index.ts, src/modules/forum/repos_v2/memberRepo.ts, src/modules/forum/repos_v2/postRepo.ts, src/modules/forum/repos_v2/postVotesRepo.ts
+ddd-forum	copied-directory	1	found	src/modules/forum/repos_v2 :: src/modules/forum/repos_v2/commentRepo.ts, src/modules/forum/repos_v2/commentVotesRepo.ts, src/modules/forum/repos_v2/index.ts, src/modules/forum/repos_v2/memberRepo.ts, src/modules/forum/repos_v2/postRepo.ts, src/modules/forum/repos_v2/postVotesRepo.ts
+ddd-forum	copied-directory	2	found	src/modules/forum/domain_v2 :: src/modules/forum/domain_v2/comment.ts, src/modules/forum/domain_v2/commentDetails.ts, src/modules/forum/domain_v2/commentId.ts, src/modules/forum/domain_v2/commentText.ts, src/modules/forum/domain_v2/commentVote.ts, src/modules/forum/domain_v2/commentVotes.ts, src/modules/forum/domain_v2/comments.ts, src/modules/forum/domain_v2/member.ts, src/modules/forum/domain_v2
+ddd-forum	copied-directory	3	found	src/modules/users/domain_v2 :: src/modules/users/domain_v2/emailVerificationToken.ts, src/modules/users/domain_v2/jwt.ts, src/modules/users/domain_v2/user.ts, src/modules/users/domain_v2/userEmail.ts, src/modules/users/domain_v2/userId.ts, src/modules/users/domain_v2/userName.ts, src/modules/users/domain_v2/userPassword.ts
+ddd-forum	copied-directory	4	found	src/modules/users/domain_v2 :: src/modules/users/domain_v2/emailVerificationToken.ts, src/modules/users/domain_v2/jwt.ts, src/modules/users/domain_v2/user.ts, src/modules/users/domain_v2/userEmail.ts, src/modules/users/domain_v2/userId.ts, src/modules/users/domain_v2/userName.ts, src/modules/users/domain_v2/userPassword.ts
+ddd-forum	copied-directory	5	found	src/modules/users/domain_v2 :: src/modules/users/domain_v2/emailVerificationToken.ts, src/modules/users/domain_v2/jwt.ts, src/modules/users/domain_v2/user.ts, src/modules/users/domain_v2/userEmail.ts, src/modules/users/domain_v2/userId.ts, src/modules/users/domain_v2/userName.ts, src/modules/users/domain_v2/userPassword.ts
+ddd-forum	harmless	0	same	
+django-oscar	reversed	0	no-site	
+django-oscar	reversed	1	found	src/oscar/models | src/oscar/models/fields/__init__.py :: src/oscar/models/fields/__init__.py
+django-oscar	reversed	2	found	src/oscar/models | src/oscar/models/fields/__init__.py :: src/oscar/models/fields/__init__.py
+django-oscar	reversed	3	found	src/oscar/models | src/oscar/models/fields/__init__.py :: src/oscar/models/fields/__init__.py
+django-oscar	reversed	4	no-site	
+django-oscar	reversed	5	found	src/oscar/models | src/oscar/models/fields/__init__.py :: src/oscar/models/fields/__init__.py
+django-oscar	tangle	0	no-site	
+django-oscar	tangle	1	no-site	
+django-oscar	tangle	2	no-site	
+django-oscar	tangle	3	no-site	
+django-oscar	tangle	4	no-site	
+django-oscar	tangle	5	no-site	
+django-oscar	leak	0	missed	src/oscar/apps/shipping/admin.py :: src/oscar/apps/shipping/admin.py
+django-oscar	leak	1	missed	src/oscar/apps/checkout/mixins.py :: src/oscar/apps/checkout/mixins.py
+django-oscar	leak	2	missed	src/oscar/apps/voucher/admin.py :: src/oscar/apps/voucher/admin.py
+django-oscar	leak	3	missed	src/oscar/apps/checkout/__init__.py :: src/oscar/apps/checkout/__init__.py
+django-oscar	leak	4	missed	src/oscar/apps/dashboard/communications/apps.py :: src/oscar/apps/dashboard/communications/apps.py
+django-oscar	leak	5	missed	src/oscar/apps/dashboard/reports/models.py :: src/oscar/apps/dashboard/reports/models.py
+django-oscar	copied-type	0	missed	PasswordResetView :: src/oscar/apps/order/views.py
+django-oscar	copied-type	1	found	OfferReportHTMLFormatter :: src/oscar/apps/customer/reports.py
+django-oscar	copied-type	2	found	ProductRecommendationInline :: src/oscar/management/admin.py
+django-oscar	copied-type	3	found	AbstractVote :: src/oscar/apps/dashboard/partners/abstract_models.py
+django-oscar	copied-type	4	found	CategoryTable :: src/oscar/apps/communication/tables.py
+django-oscar	copied-type	5	found	RangeProductForm :: src/oscar/core/logging/forms.py
+django-oscar	copied-directory	0	found	src/oscar/apps/analytics_v2 :: src/oscar/apps/analytics_v2/__init__.py, src/oscar/apps/analytics_v2/abstract_models.py, src/oscar/apps/analytics_v2/admin.py, src/oscar/apps/analytics_v2/apps.py, src/oscar/apps/analytics_v2/models.py, src/oscar/apps/analytics_v2/receivers.py, src/oscar/apps/analytics_v2/reports.py, src/oscar/apps/analytics_v2/scores.py
+django-oscar	copied-directory	1	found	src/oscar/core_v2 :: src/oscar/core_v2/__init__.py, src/oscar/core_v2/ajax.py, src/oscar/core_v2/application.py, src/oscar/core_v2/compat.py, src/oscar/core_v2/context_processors.py, src/oscar/core_v2/customisation.py, src/oscar/core_v2/decorators.py, src/oscar/core_v2/exceptions.py, src/oscar/core_v2/loading.py, src/oscar/core_v2/prices.py, src/oscar/core_v2/thumbnails.py, src/oscar/core_v2/utils
+django-oscar	copied-directory	2	found	src/oscar/apps/checkout_v2 :: src/oscar/apps/checkout_v2/__init__.py, src/oscar/apps/checkout_v2/applicator.py, src/oscar/apps/checkout_v2/apps.py, src/oscar/apps/checkout_v2/calculators.py, src/oscar/apps/checkout_v2/context_processors.py, src/oscar/apps/checkout_v2/exceptions.py, src/oscar/apps/checkout_v2/forms.py, src/oscar/apps/checkout_v2/mixins.py, src/oscar/apps/checkout_v2/models.py, src/
+django-oscar	copied-directory	3	found	src/oscar/apps/dashboard/offers_v2 :: src/oscar/apps/dashboard/offers_v2/__init__.py, src/oscar/apps/dashboard/offers_v2/apps.py, src/oscar/apps/dashboard/offers_v2/forms.py, src/oscar/apps/dashboard/offers_v2/models.py, src/oscar/apps/dashboard/offers_v2/reports.py, src/oscar/apps/dashboard/offers_v2/views.py, src/oscar/apps/dashboard/offers_v2/wizard_views.py
+django-oscar	copied-directory	4	found	src/oscar/apps/dashboard/offers_v2 :: src/oscar/apps/dashboard/offers_v2/__init__.py, src/oscar/apps/dashboard/offers_v2/apps.py, src/oscar/apps/dashboard/offers_v2/forms.py, src/oscar/apps/dashboard/offers_v2/models.py, src/oscar/apps/dashboard/offers_v2/reports.py, src/oscar/apps/dashboard/offers_v2/views.py, src/oscar/apps/dashboard/offers_v2/wizard_views.py
+django-oscar	copied-directory	5	found	src/oscar/apps/catalogue/reviews_v2 :: src/oscar/apps/catalogue/reviews_v2/__init__.py, src/oscar/apps/catalogue/reviews_v2/abstract_models.py, src/oscar/apps/catalogue/reviews_v2/admin.py, src/oscar/apps/catalogue/reviews_v2/apps.py, src/oscar/apps/catalogue/reviews_v2/forms.py, src/oscar/apps/catalogue/reviews_v2/managers.py, src/oscar/apps/catalogue/reviews_v2/models.py, src/oscar/apps/catalogu
+django-oscar	harmless	0	same	
+lemmy	reversed	0	found	crates/db_schema | crates/db_schema/src/source/local_user.rs :: crates/db_schema/src/source/local_user.rs
+lemmy	reversed	1	found	crates/db_schema_file | crates/db_schema_file/src/joins.rs :: crates/db_schema_file/src/joins.rs
+lemmy	reversed	2	found	crates/db_schema/src/source | crates/db_schema/src/source/person.rs :: crates/db_schema/src/source/person.rs
+lemmy	reversed	3	found	crates/utils | crates/utils/src/utils/slurs.rs :: crates/utils/src/utils/slurs.rs
+lemmy	reversed	4	found	crates/apub/activities/src/protocol | crates/apub/activities/src/protocol/community/announce.rs :: crates/apub/activities/src/protocol/community/announce.rs
+lemmy	reversed	5	found	crates/apub/objects | crates/apub/objects/src/utils/protocol.rs :: crates/apub/objects/src/utils/protocol.rs
+lemmy	tangle	0	no-site	
+lemmy	tangle	1	no-site	
+lemmy	tangle	2	no-site	
+lemmy	tangle	3	no-site	
+lemmy	tangle	4	no-site	
+lemmy	tangle	5	no-site	
+lemmy	leak	0	missed	crates/apub/activities/src/following/mod.rs :: crates/apub/activities/src/following/mod.rs
+lemmy	leak	1	missed	crates/apub/activities/src/protocol/community/collection_remove.rs :: crates/apub/activities/src/protocol/community/collection_remove.rs
+lemmy	leak	2	missed	crates/utils/src/main.rs :: crates/utils/src/main.rs
+lemmy	leak	3	missed	crates/apub/activities/src/community/report.rs :: crates/apub/activities/src/community/report.rs
+lemmy	leak	4	missed	crates/api/api_common/src/private_message.rs :: crates/api/api_common/src/private_message.rs
+lemmy	leak	5	missed	crates/email/src/notifications.rs :: crates/email/src/notifications.rs
+lemmy	copied-type	0	missed	PurgePerson :: crates/api/api/src/local_user/api.rs
+lemmy	copied-type	1	missed	PublicOAuthProvider :: crates/db_schema/src/utils/oauth_provider.rs
+lemmy	copied-type	2	found	CreateOrUpdateNote :: crates/db_schema/src/source/note.rs
+lemmy	copied-type	3	missed	MentionData :: crates/apub/objects/src/protocol/mention.rs
+lemmy	copied-type	4	found	CommunityLanguage :: crates/db_views/person_liked_combined/src/actor_language.rs
+lemmy	copied-type	5	found	CommentUpdateForm :: crates/api/routes_v3/src/comment.rs
+lemmy	copied-directory	0	found	crates/diesel_utils/src_v2 :: crates/diesel_utils/src_v2/connection.rs, crates/diesel_utils/src_v2/dburl.rs, crates/diesel_utils/src_v2/lib.rs, crates/diesel_utils/src_v2/main.rs, crates/diesel_utils/src_v2/pagination.rs, crates/diesel_utils/src_v2/sensitive.rs, crates/diesel_utils/src_v2/traits.rs, crates/diesel_utils/src_v2/utils.rs
+lemmy	copied-directory	1	found	crates/api/api/src/federation_v2 :: crates/api/api/src/federation_v2/fetcher.rs, crates/api/api/src/federation_v2/list_comments.rs, crates/api/api/src/federation_v2/list_person_content.rs, crates/api/api/src/federation_v2/list_persons.rs, crates/api/api/src/federation_v2/list_posts.rs, crates/api/api/src/federation_v2/mod.rs, crates/api/api/src/federation_v2/read_community.rs, crates/api/api/src/f
+lemmy	copied-directory	2	found	crates/api/api/src/community_v2 :: crates/api/api/src/community_v2/add_mod.rs, crates/api/api/src/community_v2/ban.rs, crates/api/api/src/community_v2/block.rs, crates/api/api/src/community_v2/follow.rs, crates/api/api/src/community_v2/mod.rs, crates/api/api/src/community_v2/multi_community_follow.rs, crates/api/api/src/community_v2/random.rs, crates/api/api/src/community_v2/tag.rs, crates/api/api
+lemmy	copied-directory	3	found	crates/api/api/src/site/purge_v2 :: crates/api/api/src/site/purge_v2/comment.rs, crates/api/api/src/site/purge_v2/community.rs, crates/api/api/src/site/purge_v2/mod.rs, crates/api/api/src/site/purge_v2/person.rs, crates/api/api/src/site/purge_v2/post.rs, crates/api/api/src/site/purge_v2/tag.rs
+lemmy	copied-directory	4	found	crates/api/api_crud/src/multi_community_v2 :: crates/api/api_crud/src/multi_community_v2/create.rs, crates/api/api_crud/src/multi_community_v2/create_entry.rs, crates/api/api_crud/src/multi_community_v2/delete_entry.rs, crates/api/api_crud/src/multi_community_v2/list.rs, crates/api/api_crud/src/multi_community_v2/mod.rs, crates/api/api_crud/src/multi_community_v2/update.rs
+lemmy	copied-directory	5	found	crates/utils/src/utils/markdown_v2 :: crates/utils/src/utils/markdown_v2/code_links.rs, crates/utils/src/utils/markdown_v2/identifier_rule.rs, crates/utils/src/utils/markdown_v2/image_links.rs, crates/utils/src/utils/markdown_v2/link_rule.rs, crates/utils/src/utils/markdown_v2/mod.rs
+lemmy	harmless	0	same	
+library	reversed	0	found	src/main/java/io/pillopl/library/lending/patron/application | src/main/java/io/pillopl/library/lending/patron/application/hold/FindBookOnHold.java :: src/main/java/io/pillopl/library/lending/patron/application/hold/FindBookOnHold.java
+library	reversed	1	found	src/main/java/io/pillopl/library/lending/patron/application | src/main/java/io/pillopl/library/lending/patron/application/hold/FindAvailableBook.java :: src/main/java/io/pillopl/library/lending/patron/application/hold/FindAvailableBook.java
+library	reversed	2	found	src/main/java/io/pillopl/library/catalogue | src/main/java/io/pillopl/library/catalogue/BookType.java :: src/main/java/io/pillopl/library/catalogue/BookType.java
+library	reversed	3	found	src/main/java/io/pillopl/library/catalogue | src/main/java/io/pillopl/library/catalogue/BookType.java :: src/main/java/io/pillopl/library/catalogue/BookType.java
+library	reversed	4	found	src/main/java/io/pillopl/library/lending/librarybranch | src/main/java/io/pillopl/library/lending/librarybranch/model/LibraryBranchId.java :: src/main/java/io/pillopl/library/lending/librarybranch/model/LibraryBranchId.java
+library	reversed	5	found	src/main/java/io/pillopl/library/commons | src/main/java/io/pillopl/library/commons/commands/BatchResult.java :: src/main/java/io/pillopl/library/commons/commands/BatchResult.java
+library	tangle	0	found	src/main/java/io/pillopl/library/lending | src/main/java/io/pillopl/library/commons :: src/main/java/io/pillopl/library/commons/aggregates/AggregateRootIsStale.java, src/main/java/io/pillopl/library/commons/commands/BatchResult.java, src/main/java/io/pillopl/library/commons/events/DomainEvent.java, src/main/java/io/pillopl/library/commons/events/EitherResult.java, src/main/java/io/pillopl/library/
+library	tangle	1	found	src/main/java/io/pillopl/library/lending/patron/application | src/main/java/io/pillopl/library/lending/patron/model :: src/main/java/io/pillopl/library/lending/patron/model/HoldDuration.java, src/main/java/io/pillopl/library/lending/patron/model/NumberOfDays.java, src/main/java/io/pillopl/library/lending/patron/model/PatronEvent.java, src/main/java/io/pillopl/library/lending/patron/model/PatronId.
+library	tangle	2	found	src/main/java/io/pillopl/library/lending | src/main/java/io/pillopl/library/commons :: src/main/java/io/pillopl/library/commons/aggregates/AggregateRootIsStale.java, src/main/java/io/pillopl/library/commons/commands/BatchResult.java, src/main/java/io/pillopl/library/commons/events/DomainEvent.java, src/main/java/io/pillopl/library/commons/events/EitherResult.java, src/main/java/io/pillopl/library/
+library	tangle	3	found	src/main/java/io/pillopl/library/lending | src/main/java/io/pillopl/library/commons :: src/main/java/io/pillopl/library/commons/aggregates/AggregateRootIsStale.java, src/main/java/io/pillopl/library/commons/commands/BatchResult.java, src/main/java/io/pillopl/library/commons/events/DomainEvent.java, src/main/java/io/pillopl/library/commons/events/EitherResult.java, src/main/java/io/pillopl/library/
+library	tangle	4	found	src/main/java/io/pillopl/library/lending | src/main/java/io/pillopl/library/commons :: src/main/java/io/pillopl/library/commons/aggregates/AggregateRootIsStale.java, src/main/java/io/pillopl/library/commons/commands/BatchResult.java, src/main/java/io/pillopl/library/commons/events/DomainEvent.java, src/main/java/io/pillopl/library/commons/events/EitherResult.java, src/main/java/io/pillopl/library/
+library	tangle	5	found	src/main/java/io/pillopl/library/lending/patron/application | src/main/java/io/pillopl/library/lending/patron/model :: src/main/java/io/pillopl/library/lending/patron/model/HoldDuration.java, src/main/java/io/pillopl/library/lending/patron/model/NumberOfDays.java, src/main/java/io/pillopl/library/lending/patron/model/PatronEvent.java, src/main/java/io/pillopl/library/lending/patron/model/PatronId.
+library	leak	0	missed	src/main/java/io/pillopl/library/lending/book/model/CheckedOutBook.java :: src/main/java/io/pillopl/library/lending/book/model/CheckedOutBook.java
+library	leak	1	missed	src/main/java/io/pillopl/library/lending/patronprofile/model/CheckoutsView.java :: src/main/java/io/pillopl/library/lending/patronprofile/model/CheckoutsView.java
+library	leak	2	missed	src/main/java/io/pillopl/library/lending/dailysheet/model/DailySheet.java :: src/main/java/io/pillopl/library/lending/dailysheet/model/DailySheet.java
+library	leak	3	missed	src/main/java/io/pillopl/library/lending/patronprofile/model/HoldsView.java :: src/main/java/io/pillopl/library/lending/patronprofile/model/HoldsView.java
+library	leak	4	missed	src/main/java/io/pillopl/library/lending/patron/model/PlacingOnHoldPolicy.java :: src/main/java/io/pillopl/library/lending/patron/model/PlacingOnHoldPolicy.java
+library	leak	5	missed	src/main/java/io/pillopl/library/commons/events/publisher/EventsStorage.java :: src/main/java/io/pillopl/library/commons/events/publisher/EventsStorage.java
+library	copied-type	0	found	StoreAndForwardDomainEventPublisher :: src/main/java/io/pillopl/library/lending/StoreAndForwardDomainEventPublisher.java
+library	copied-type	1	found	CheckOutBookCommand :: src/main/java/io/pillopl/library/lending/patronprofile/web/CheckOutBookCommand.java
+library	copied-type	2	found	StoreAndForwardDomainEventPublisher :: src/main/java/io/pillopl/library/lending/patron/application/checkout/StoreAndForwardDomainEventPublisher.java
+library	copied-type	3	missed	CancelingHold :: src/integration-test/groovy/io/pillopl/library/lending/CancelingHold.java
+library	copied-type	4	found	PatronProfileControllerIT :: src/main/java/io/pillopl/library/lending/patron/application/checkout/PatronProfileControllerIT.java
+library	copied-type	5	found	MeteredDomainEventPublisher :: src/main/java/io/pillopl/library/lending/book/application/MeteredDomainEventPublisher.java
+library	copied-directory	0	found	src/main/java/io/pillopl/library/lending/patron/model_v2 :: src/main/java/io/pillopl/library/lending/patron/model_v2/CheckoutDuration.java, src/main/java/io/pillopl/library/lending/patron/model_v2/Hold.java, src/main/java/io/pillopl/library/lending/patron/model_v2/HoldDuration.java, src/main/java/io/pillopl/library/lending/patron/model_v2/NumberOfDays.java, src/main/java/io/pillopl/library/lending
+library	copied-directory	1	found	src/main/java/io/pillopl/library/lending/patron/application/hold_v2 :: src/main/java/io/pillopl/library/lending/patron/application/hold_v2/CancelHoldCommand.java, src/main/java/io/pillopl/library/lending/patron/application/hold_v2/CancelingHold.java, src/main/java/io/pillopl/library/lending/patron/application/hold_v2/ExpiringHolds.java, src/main/java/io/pillopl/library/lending/patron/application/h
+library	copied-directory	2	found	src/main/java/io/pillopl/library/lending/book/model_v2 :: src/main/java/io/pillopl/library/lending/book/model_v2/AvailableBook.java, src/main/java/io/pillopl/library/lending/book/model_v2/Book.java, src/main/java/io/pillopl/library/lending/book/model_v2/BookDuplicateHoldFound.java, src/main/java/io/pillopl/library/lending/book/model_v2/BookInformation.java, src/main/java/io/pillopl/library/lending
+library	copied-directory	3	found	src/main/java/io/pillopl/library/lending/patron/model_v2 :: src/main/java/io/pillopl/library/lending/patron/model_v2/CheckoutDuration.java, src/main/java/io/pillopl/library/lending/patron/model_v2/Hold.java, src/main/java/io/pillopl/library/lending/patron/model_v2/HoldDuration.java, src/main/java/io/pillopl/library/lending/patron/model_v2/NumberOfDays.java, src/main/java/io/pillopl/library/lending
+library	copied-directory	4	found	src/main/java/io/pillopl/library/lending/patron/model_v2 :: src/main/java/io/pillopl/library/lending/patron/model_v2/CheckoutDuration.java, src/main/java/io/pillopl/library/lending/patron/model_v2/Hold.java, src/main/java/io/pillopl/library/lending/patron/model_v2/HoldDuration.java, src/main/java/io/pillopl/library/lending/patron/model_v2/NumberOfDays.java, src/main/java/io/pillopl/library/lending
+library	copied-directory	5	found	src/main/java/io/pillopl/library/lending/patron/model_v2 :: src/main/java/io/pillopl/library/lending/patron/model_v2/CheckoutDuration.java, src/main/java/io/pillopl/library/lending/patron/model_v2/Hold.java, src/main/java/io/pillopl/library/lending/patron/model_v2/HoldDuration.java, src/main/java/io/pillopl/library/lending/patron/model_v2/NumberOfDays.java, src/main/java/io/pillopl/library/lending
+library	harmless	0	same	
+modular-monolith-with-ddd	reversed	0	found	src/Modules/Meetings/Application | src/Modules/Meetings/Application/Meetings/SendMeetingAttendeeAddedEmail/MeetingAttendeeAddedNotification.cs :: src/Modules/Meetings/Application/Meetings/SendMeetingAttendeeAddedEmail/MeetingAttendeeAddedNotification.cs
+modular-monolith-with-ddd	reversed	1	found	src/Modules/Payments/Domain | src/Modules/Payments/Domain/PriceListItems/Events/PriceListItemDeactivatedDomainEvent.cs :: src/Modules/Payments/Domain/PriceListItems/Events/PriceListItemDeactivatedDomainEvent.cs
+modular-monolith-with-ddd	reversed	2	found	src/Modules/Registrations/Domain | src/Modules/Registrations/Domain/UserRegistrations/UserRegistrationId.cs :: src/Modules/Registrations/Domain/UserRegistrations/UserRegistrationId.cs
+modular-monolith-with-ddd	reversed	3	found	src/Modules/Registrations/Domain | src/Modules/Registrations/Domain/UserRegistrations/IUsersCounter.cs :: src/Modules/Registrations/Domain/UserRegistrations/IUsersCounter.cs
+modular-monolith-with-ddd	reversed	4	found	src/Modules/Payments/Application | src/Modules/Payments/Application/MeetingFees/MarkMeetingFeeAsPaid/MeetingFeePaidNotification.cs :: src/Modules/Payments/Application/MeetingFees/MarkMeetingFeeAsPaid/MeetingFeePaidNotification.cs
+modular-monolith-with-ddd	reversed	5	found	src/Modules/Meetings/Domain | src/Modules/Meetings/Domain/Meetings/IMeetingRepository.cs :: src/Modules/Meetings/Domain/Meetings/IMeetingRepository.cs
+modular-monolith-with-ddd	tangle	0	found	src/Modules/Registrations/Application | src/Modules/Registrations/Domain :: src/Modules/Registrations/Domain/UserRegistrations/Events/NewUserRegisteredDomainEvent.cs, src/Modules/Registrations/Domain/UserRegistrations/Events/UserRegistrationConfirmedDomainEvent.cs, src/Modules/Registrations/Domain/UserRegistrations/IUserRegistrationRepository.cs, src/Modules/Registrations/Domain/UserRegistrations/
+modular-monolith-with-ddd	tangle	1	found	src/API | src/BuildingBlocks :: src/BuildingBlocks/Application/IExecutionContextAccessor.cs, src/BuildingBlocks/Application/InvalidCommandException.cs, src/BuildingBlocks/Domain/BusinessRuleValidationException.cs, src/BuildingBlocks/Infrastructure/Emails/EmailsConfiguration.cs
+modular-monolith-with-ddd	tangle	2	found	src/API | src/BuildingBlocks :: src/BuildingBlocks/Application/IExecutionContextAccessor.cs, src/BuildingBlocks/Application/InvalidCommandException.cs, src/BuildingBlocks/Domain/BusinessRuleValidationException.cs, src/BuildingBlocks/Infrastructure/Emails/EmailsConfiguration.cs
+modular-monolith-with-ddd	tangle	3	found	src/Modules/Meetings/Infrastructure | src/Modules/Meetings/Domain :: src/Modules/Meetings/Domain/MeetingCommentingConfigurations/MeetingCommentingConfiguration.cs, src/Modules/Meetings/Domain/MeetingComments/IMeetingCommentRepository.cs, src/Modules/Meetings/Domain/MeetingComments/MeetingComment.cs, src/Modules/Meetings/Domain/MeetingComments/MeetingCommentId.cs, src/Modules/Meetings/Domain/Meetin
+modular-monolith-with-ddd	tangle	4	found	src/Modules/Payments/Domain/PriceListItems | src/Modules/Payments/Domain/Subscriptions :: src/Modules/Payments/Domain/Subscriptions/SubscriptionPeriod.cs
+modular-monolith-with-ddd	tangle	5	found	src/API | src/BuildingBlocks :: src/BuildingBlocks/Application/IExecutionContextAccessor.cs, src/BuildingBlocks/Application/InvalidCommandException.cs, src/BuildingBlocks/Domain/BusinessRuleValidationException.cs, src/BuildingBlocks/Infrastructure/Emails/EmailsConfiguration.cs
+modular-monolith-with-ddd	leak	0	missed	src/Modules/Meetings/Application/Members/CreateMember/CreateMemberCommand.cs :: src/Modules/Meetings/Application/Members/CreateMember/CreateMemberCommand.cs
+modular-monolith-with-ddd	leak	1	missed	src/Modules/Meetings/Domain/Meetings/Events/MeetingCreatedDomainEvent.cs :: src/Modules/Meetings/Domain/Meetings/Events/MeetingCreatedDomainEvent.cs
+modular-monolith-with-ddd	leak	2	missed	src/API/CompanyName.MyMeetings.API/Configuration/Authorization/NoPermissionRequiredAttribute.cs :: src/API/CompanyName.MyMeetings.API/Configuration/Authorization/NoPermissionRequiredAttribute.cs
+modular-monolith-with-ddd	leak	3	missed	src/Modules/Meetings/Domain/MeetingGroups/MeetingGroup.cs :: src/Modules/Meetings/Domain/MeetingGroups/MeetingGroup.cs
+modular-monolith-with-ddd	leak	4	missed	src/Modules/Registrations/Domain/UserRegistrations/Rules/UserLoginMustBeUniqueRule.cs :: src/Modules/Registrations/Domain/UserRegistrations/Rules/UserLoginMustBeUniqueRule.cs
+modular-monolith-with-ddd	leak	5	missed	src/Modules/Meetings/Application/Contracts/IRecurringCommand.cs :: src/Modules/Meetings/Application/Contracts/IRecurringCommand.cs
+modular-monolith-with-ddd	copied-type	0	found	MeetingGroupProposedDomainEvent :: src/Modules/Meetings/Application/MeetingGroupProposals/GetMeetingGroupProposal/MeetingGroupProposedDomainEvent.cs
+modular-monolith-with-ddd	copied-type	1	found	MeetingCreatedEventHandler :: src/Modules/Registrations/Application/UserRegistrations/SendUserRegistrationConfirmationEmail/MeetingCreatedEventHandler.cs
+modular-monolith-with-ddd	copied-type	2	missed	DomainEventsDispatcher :: src/Modules/Payments/Application/Subscriptions/RenewSubscription/DomainEventsDispatcher.cs
+modular-monolith-with-ddd	copied-type	3	found	PriceListItem :: src/Modules/Meetings/Infrastructure/Configuration/Authentication/PriceListItem.cs
+modular-monolith-with-ddd	copied-type	4	found	SqlOutboxAccessor :: src/Modules/Meetings/Domain/MeetingGroupProposals/Events/SqlOutboxAccessor.cs
+modular-monolith-with-ddd	copied-type	5	found	PriceListItemsController :: src/Modules/Meetings/Domain/MeetingCommentingConfigurations/PriceListItemsController.cs
+modular-monolith-with-ddd	copied-directory	0	missed	src/Modules/Registrations/Infrastructure/Configuration/Processing_v2 :: src/Modules/Registrations/Infrastructure/Configuration/Processing_v2/CommandsExecutor.cs, src/Modules/Registrations/Infrastructure/Configuration/Processing_v2/IRecurringCommand.cs, src/Modules/Registrations/Infrastructure/Configuration/Processing_v2/LoggingCommandHandlerDecorator.cs, src/Modules/Registrations/Infrastructure/Co
+modular-monolith-with-ddd	copied-directory	1	found	src/Modules/Registrations/Application/UserRegistrations/RegisterNewUser_v2 :: src/Modules/Registrations/Application/UserRegistrations/RegisterNewUser_v2/NewUserRegisteredEnqueueEmailConfirmationHandler.cs, src/Modules/Registrations/Application/UserRegistrations/RegisterNewUser_v2/NewUserRegisteredNotification.cs, src/Modules/Registrations/Application/UserRegistrations/RegisterNewUser_v2/NewUserReg
+modular-monolith-with-ddd	copied-directory	2	found	src/Modules/Meetings/Domain/Meetings/Rules_v2 :: src/Modules/Meetings/Domain/Meetings/Rules_v2/AttendeeCanBeAddedOnlyInRsvpTermRule.cs, src/Modules/Meetings/Domain/Meetings/Rules_v2/AttendeesLimitCannotBeChangedToSmallerThanActiveAttendeesRule.cs, src/Modules/Meetings/Domain/Meetings/Rules_v2/MeetingAttendeeMustBeAMemberOfGroupRule.cs, src/Modules/Meetings/Domain/Meetings/Rules_v2/MeetingAttendees
+modular-monolith-with-ddd	copied-directory	3	found	src/Modules/Meetings/Domain/Meetings/Rules_v2 :: src/Modules/Meetings/Domain/Meetings/Rules_v2/AttendeeCanBeAddedOnlyInRsvpTermRule.cs, src/Modules/Meetings/Domain/Meetings/Rules_v2/AttendeesLimitCannotBeChangedToSmallerThanActiveAttendeesRule.cs, src/Modules/Meetings/Domain/Meetings/Rules_v2/MeetingAttendeeMustBeAMemberOfGroupRule.cs, src/Modules/Meetings/Domain/Meetings/Rules_v2/MeetingAttendees
+modular-monolith-with-ddd	copied-directory	4	found	src/Modules/Registrations/Application/UserRegistrations/RegisterNewUser_v2 :: src/Modules/Registrations/Application/UserRegistrations/RegisterNewUser_v2/NewUserRegisteredEnqueueEmailConfirmationHandler.cs, src/Modules/Registrations/Application/UserRegistrations/RegisterNewUser_v2/NewUserRegisteredNotification.cs, src/Modules/Registrations/Application/UserRegistrations/RegisterNewUser_v2/NewUserReg
+modular-monolith-with-ddd	copied-directory	5	missed	src/Modules/Registrations/Infrastructure/Configuration/Processing_v2 :: src/Modules/Registrations/Infrastructure/Configuration/Processing_v2/CommandsExecutor.cs, src/Modules/Registrations/Infrastructure/Configuration/Processing_v2/IRecurringCommand.cs, src/Modules/Registrations/Infrastructure/Configuration/Processing_v2/LoggingCommandHandlerDecorator.cs, src/Modules/Registrations/Infrastructure/Co
+modular-monolith-with-ddd	harmless	0	same	
+php-ddd-example	reversed	0	found	src/Mooc/CoursesCounter/Domain | src/Mooc/CoursesCounter/Domain/CoursesCounter.php :: src/Mooc/CoursesCounter/Domain/CoursesCounter.php
+php-ddd-example	reversed	1	found	src/Mooc/CoursesCounter/Domain | src/Mooc/CoursesCounter/Domain/CoursesCounter.php :: src/Mooc/CoursesCounter/Domain/CoursesCounter.php
+php-ddd-example	reversed	2	found	src/Shared/Domain | src/Shared/Domain/Bus/Event/DomainEvent.php :: src/Shared/Domain/Bus/Event/DomainEvent.php
+php-ddd-example	reversed	3	found	src/Mooc/Shared | src/Mooc/Shared/Domain/Courses/CourseId.php :: src/Mooc/Shared/Domain/Courses/CourseId.php
+php-ddd-example	reversed	4	found	src/Mooc/CoursesCounter/Domain | src/Mooc/CoursesCounter/Domain/CoursesCounter.php :: src/Mooc/CoursesCounter/Domain/CoursesCounter.php
+php-ddd-example	reversed	5	found	src/Shared/Domain | src/Shared/Domain/Bus/Event/DomainEventSubscriber.php :: src/Shared/Domain/Bus/Event/DomainEventSubscriber.php
+php-ddd-example	tangle	0	no-site	
+php-ddd-example	tangle	1	no-site	
+php-ddd-example	tangle	2	no-site	
+php-ddd-example	tangle	3	no-site	
+php-ddd-example	tangle	4	no-site	
+php-ddd-example	tangle	5	no-site	
+php-ddd-example	leak	0	missed	src/Analytics/DomainEvents/Domain/DomainEventsRepository.php :: src/Analytics/DomainEvents/Domain/DomainEventsRepository.php
+php-ddd-example	leak	1	missed	src/Shared/Domain/Assert.php :: src/Shared/Domain/Assert.php
+php-ddd-example	leak	2	missed	src/Shared/Domain/Criteria/FilterField.php :: src/Shared/Domain/Criteria/FilterField.php
+php-ddd-example	leak	3	missed	src/Mooc/CoursesCounter/Domain/CoursesCounterTotal.php :: src/Mooc/CoursesCounter/Domain/CoursesCounterTotal.php
+php-ddd-example	leak	4	missed	src/Mooc/Steps/Domain/Step.php :: src/Mooc/Steps/Domain/Step.php
+php-ddd-example	leak	5	missed	src/Backoffice/Auth/Domain/AuthPassword.php :: src/Backoffice/Auth/Domain/AuthPassword.php
+php-ddd-example	copied-type	0	missed	InMemorySymfonyCommandBus :: apps/mooc/backend/src/Command/DomainEvents/MySql/InMemorySymfonyCommandBus.php
+php-ddd-example	copied-type	1	missed	InMemorySymfonyEventBus :: src/Mooc/Shared/Infrastructure/Doctrine/InMemorySymfonyEventBus.php
+php-ddd-example	copied-type	2	missed	InMemorySymfonyCommandBus :: src/Mooc/CoursesCounter/Infrastructure/Persistence/Doctrine/InMemorySymfonyCommandBus.php
+php-ddd-example	copied-type	3	missed	CourseCreatedDomainEvent :: src/Shared/Infrastructure/CourseCreatedDomainEvent.php
+php-ddd-example	copied-type	4	missed	ElasticsearchCriteriaConverter :: src/Mooc/Videos/Application/Trim/ElasticsearchCriteriaConverter.php
+php-ddd-example	copied-type	5	missed	CoursesCounter :: src/Shared/Domain/Bus/Query/CoursesCounter.php
+php-ddd-example	copied-directory	0	found	src/Shared/Infrastructure/Symfony_v2 :: src/Shared/Infrastructure/Symfony_v2/AddJsonBodyToRequestListener.php, src/Shared/Infrastructure/Symfony_v2/ApiController.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionListener.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionsHttpStatusCodeMapping.php, src/Shared/Infrastructure/Symfony_v2/BasicHttpAuthMiddleware.php, src/Shared/Infrastructure/S
+php-ddd-example	copied-directory	1	found	src/Shared/Infrastructure/Symfony_v2 :: src/Shared/Infrastructure/Symfony_v2/AddJsonBodyToRequestListener.php, src/Shared/Infrastructure/Symfony_v2/ApiController.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionListener.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionsHttpStatusCodeMapping.php, src/Shared/Infrastructure/Symfony_v2/BasicHttpAuthMiddleware.php, src/Shared/Infrastructure/S
+php-ddd-example	copied-directory	2	found	src/Shared/Infrastructure/Symfony_v2 :: src/Shared/Infrastructure/Symfony_v2/AddJsonBodyToRequestListener.php, src/Shared/Infrastructure/Symfony_v2/ApiController.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionListener.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionsHttpStatusCodeMapping.php, src/Shared/Infrastructure/Symfony_v2/BasicHttpAuthMiddleware.php, src/Shared/Infrastructure/S
+php-ddd-example	copied-directory	3	found	src/Shared/Infrastructure/Symfony_v2 :: src/Shared/Infrastructure/Symfony_v2/AddJsonBodyToRequestListener.php, src/Shared/Infrastructure/Symfony_v2/ApiController.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionListener.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionsHttpStatusCodeMapping.php, src/Shared/Infrastructure/Symfony_v2/BasicHttpAuthMiddleware.php, src/Shared/Infrastructure/S
+php-ddd-example	copied-directory	4	found	src/Shared/Infrastructure/Symfony_v2 :: src/Shared/Infrastructure/Symfony_v2/AddJsonBodyToRequestListener.php, src/Shared/Infrastructure/Symfony_v2/ApiController.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionListener.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionsHttpStatusCodeMapping.php, src/Shared/Infrastructure/Symfony_v2/BasicHttpAuthMiddleware.php, src/Shared/Infrastructure/S
+php-ddd-example	copied-directory	5	found	src/Shared/Infrastructure/Symfony_v2 :: src/Shared/Infrastructure/Symfony_v2/AddJsonBodyToRequestListener.php, src/Shared/Infrastructure/Symfony_v2/ApiController.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionListener.php, src/Shared/Infrastructure/Symfony_v2/ApiExceptionsHttpStatusCodeMapping.php, src/Shared/Infrastructure/Symfony_v2/BasicHttpAuthMiddleware.php, src/Shared/Infrastructure/S
+php-ddd-example	harmless	0	same	
+solidus	reversed	0	missed	core | core/app/mailers/spree/base_mailer.rb :: core/app/mailers/spree/base_mailer.rb
+solidus	reversed	1	missed	core | core/app/models/spree/line_item.rb :: core/app/models/spree/line_item.rb
+solidus	reversed	2	missed	core | core/app/mailers/spree/base_mailer.rb :: core/app/mailers/spree/base_mailer.rb
+solidus	reversed	3	missed	core | core/app/models/spree/order.rb :: core/app/models/spree/order.rb
+solidus	reversed	4	missed	core | core/app/models/spree/refund_reason.rb :: core/app/models/spree/refund_reason.rb
+solidus	reversed	5	missed	core | core/app/models/spree/customer_return.rb :: core/app/models/spree/customer_return.rb
+solidus	tangle	0	no-site	
+solidus	tangle	1	no-site	
+solidus	tangle	2	no-site	
+solidus	tangle	3	no-site	
+solidus	tangle	4	no-site	
+solidus	tangle	5	no-site	
+solidus	leak	0	missed	core/app/models/spree/return_item/eligibility_validator/inventory_shipped.rb :: core/app/models/spree/return_item/eligibility_validator/inventory_shipped.rb
+solidus	leak	1	missed	storefront/templates/app/helpers/layout_helper.rb :: storefront/templates/app/helpers/layout_helper.rb
+solidus	leak	2	missed	core/app/models/spree/reimbursement_type/store_credit.rb :: core/app/models/spree/reimbursement_type/store_credit.rb
+solidus	leak	3	missed	admin/app/controllers/solidus_admin/controller_helpers/pagination.rb :: admin/app/controllers/solidus_admin/controller_helpers/pagination.rb
+solidus	leak	4	missed	legacy_promotions/app/models/spree/calculator/flat_percent_item_total.rb :: legacy_promotions/app/models/spree/calculator/flat_percent_item_total.rb
+solidus	leak	5	missed	promotions/app/models/solidus_promotions/promotion.rb :: promotions/app/models/solidus_promotions/promotion.rb
+solidus	copied-type	0	no-site	
+solidus	copied-type	1	no-site	
+solidus	copied-type	2	no-site	
+solidus	copied-type	3	no-site	
+solidus	copied-type	4	no-site	
+solidus	copied-type	5	no-site	
+solidus	copied-directory	0	found	promotions/app/models/solidus_promotions_v2 :: promotions/app/models/solidus_promotions_v2/benefit.rb, promotions/app/models/solidus_promotions_v2/condition.rb, promotions/app/models/solidus_promotions_v2/condition_product.rb, promotions/app/models/solidus_promotions_v2/condition_store.rb, promotions/app/models/solidus_promotions_v2/condition_taxon.rb, promotions/app/models/solidus_promotions_v2/c
+solidus	copied-directory	1	found	promotions/app/models/solidus_promotions/benefits_v2 :: promotions/app/models/solidus_promotions/benefits_v2/adjust_line_item.rb, promotions/app/models/solidus_promotions/benefits_v2/adjust_line_item_quantity_groups.rb, promotions/app/models/solidus_promotions/benefits_v2/adjust_shipment.rb, promotions/app/models/solidus_promotions/benefits_v2/advertise_price.rb, promotions/app/models/solidus_prom
+solidus	copied-directory	2	found	legacy_promotions/app/models/spree/promotion/rules_v2 :: legacy_promotions/app/models/spree/promotion/rules_v2/first_order.rb, legacy_promotions/app/models/spree/promotion/rules_v2/first_repeat_purchase_since.rb, legacy_promotions/app/models/spree/promotion/rules_v2/item_total.rb, legacy_promotions/app/models/spree/promotion/rules_v2/minimum_quantity.rb, legacy_promotions/app/models/spree/promotio
+solidus	copied-directory	3	found	core/lib/spree/core_v2 :: core/lib/spree/core_v2/active_merchant_dependencies.rb, core/lib/spree/core_v2/class_constantizer.rb, core/lib/spree/core_v2/engine.rb, core/lib/spree/core_v2/environment.rb, core/lib/spree/core_v2/environment_extension.rb, core/lib/spree/core_v2/importer.rb, core/lib/spree/core_v2/nested_class_set.rb, core/lib/spree/core_v2/null_promotion_configuration.rb, core/lib/spree
+solidus	copied-directory	4	found	admin/app/controllers/solidus_admin_v2 :: admin/app/controllers/solidus_admin_v2/accounts_controller.rb, admin/app/controllers/solidus_admin_v2/addresses_controller.rb, admin/app/controllers/solidus_admin_v2/adjustment_reasons_controller.rb, admin/app/controllers/solidus_admin_v2/adjustments_controller.rb, admin/app/controllers/solidus_admin_v2/base_controller.rb, admin/app/controllers/solidus_adm
+solidus	copied-directory	5	found	core/lib/spree/core_v2 :: core/lib/spree/core_v2/active_merchant_dependencies.rb, core/lib/spree/core_v2/class_constantizer.rb, core/lib/spree/core_v2/engine.rb, core/lib/spree/core_v2/environment.rb, core/lib/spree/core_v2/environment_extension.rb, core/lib/spree/core_v2/importer.rb, core/lib/spree/core_v2/nested_class_set.rb, core/lib/spree/core_v2/null_promotion_configuration.rb, core/lib/spree
+solidus	harmless	0	same	
+v2	reversed	0	missed	internal/http | internal/http/response/json.go :: internal/http/response/json.go
+v2	reversed	1	missed	internal/validator | internal/validator/validator.go :: internal/validator/validator.go
+v2	reversed	2	missed	internal/validator | internal/validator/filter.go :: internal/validator/filter.go
+v2	reversed	3	missed	internal/validator | internal/validator/scraper.go :: internal/validator/scraper.go
+v2	reversed	4	missed	internal/urllib | internal/urllib/url.go :: internal/urllib/url.go
+v2	reversed	5	missed	internal/model | internal/model/webauthn.go :: internal/model/webauthn.go
+v2	tangle	0	no-site	
+v2	tangle	1	no-site	
+v2	tangle	2	no-site	
+v2	tangle	3	no-site	
+v2	tangle	4	no-site	
+v2	tangle	5	no-site	
+v2	leak	0	missed	internal/oauth2/manager.go :: internal/oauth2/manager.go
+v2	leak	1	missed	client/doc.go :: client/doc.go
+v2	leak	2	missed	client/request.go :: client/request.go
+v2	leak	3	missed	internal/reader/rewrite/content_rewrite_functions.go :: internal/reader/rewrite/content_rewrite_functions.go
+v2	leak	4	missed	client/model.go :: client/model.go
+v2	leak	5	missed	internal/reader/opml/opml.go :: internal/reader/opml/opml.go
+v2	copied-type	0	found	UserForm :: internal/config/user.go
+v2	copied-type	1	missed	UserResponse :: internal/ui/form/client.go
+v2	copied-type	2	missed	UserIdentifier :: internal/ui/client.go
+v2	copied-type	3	missed	EnclosureList :: internal/reader/dublincore/enclosure.go
+v2	copied-type	4	missed	GooglePlayChannelElement :: internal/reader/date/googleplay.go
+v2	copied-type	5	missed	EntriesStatusUpdateRequest :: internal/integration/pinboard/entry.go
+v2	copied-directory	0	found	internal/http/response_v2 :: internal/http/response_v2/builder.go, internal/http/response_v2/encoding.go, internal/http/response_v2/html.go, internal/http/response_v2/json.go, internal/http/response_v2/response.go, internal/http/response_v2/text.go, internal/http/response_v2/xml.go
+v2	copied-directory	1	found	internal/ui/form_v2 :: internal/ui/form_v2/api_key.go, internal/ui/form_v2/auth.go, internal/ui/form_v2/auth_settings.go, internal/ui/form_v2/category.go, internal/ui/form_v2/feed.go, internal/ui/form_v2/integration.go, internal/ui/form_v2/settings.go, internal/ui/form_v2/subscription.go, internal/ui/form_v2/user.go, internal/ui/form_v2/webauthn.go
+v2	copied-directory	2	found	internal/reader/sanitizer_v2 :: internal/reader/sanitizer_v2/sanitizer.go, internal/reader/sanitizer_v2/srcset.go, internal/reader/sanitizer_v2/strip_tags.go, internal/reader/sanitizer_v2/truncate.go, internal/reader/sanitizer_v2/url.go
+v2	copied-directory	3	found	internal/http/response_v2 :: internal/http/response_v2/builder.go, internal/http/response_v2/encoding.go, internal/http/response_v2/html.go, internal/http/response_v2/json.go, internal/http/response_v2/response.go, internal/http/response_v2/text.go, internal/http/response_v2/xml.go
+v2	copied-directory	4	found	internal/ui/form_v2 :: internal/ui/form_v2/api_key.go, internal/ui/form_v2/auth.go, internal/ui/form_v2/auth_settings.go, internal/ui/form_v2/category.go, internal/ui/form_v2/feed.go, internal/ui/form_v2/integration.go, internal/ui/form_v2/settings.go, internal/ui/form_v2/subscription.go, internal/ui/form_v2/user.go, internal/ui/form_v2/webauthn.go
+v2	copied-directory	5	found	internal/ui/form_v2 :: internal/ui/form_v2/api_key.go, internal/ui/form_v2/auth.go, internal/ui/form_v2/auth_settings.go, internal/ui/form_v2/category.go, internal/ui/form_v2/feed.go, internal/ui/form_v2/integration.go, internal/ui/form_v2/settings.go, internal/ui/form_v2/subscription.go, internal/ui/form_v2/user.go, internal/ui/form_v2/webauthn.go
+v2	harmless	0	same	
+wild-workouts-go-ddd-example	reversed	0	missed	internal/common | internal/common/decorator/metrics.go :: internal/common/decorator/metrics.go
+wild-workouts-go-ddd-example	reversed	1	missed	internal/common | internal/common/decorator/metrics.go :: internal/common/decorator/metrics.go
+wild-workouts-go-ddd-example	reversed	2	missed	internal/common | internal/common/logs/cqrs.go :: internal/common/logs/cqrs.go
+wild-workouts-go-ddd-example	reversed	3	missed	internal/common | internal/common/decorator/command.go :: internal/common/decorator/command.go
+wild-workouts-go-ddd-example	reversed	4	missed	internal/common | internal/common/decorator/command.go :: internal/common/decorator/command.go
+wild-workouts-go-ddd-example	reversed	5	missed	internal/common | internal/common/decorator/metrics.go :: internal/common/decorator/metrics.go
+wild-workouts-go-ddd-example	tangle	0	no-site	
+wild-workouts-go-ddd-example	tangle	1	no-site	
+wild-workouts-go-ddd-example	tangle	2	no-site	
+wild-workouts-go-ddd-example	tangle	3	no-site	
+wild-workouts-go-ddd-example	tangle	4	no-site	
+wild-workouts-go-ddd-example	tangle	5	no-site	
+wild-workouts-go-ddd-example	leak	0	missed	internal/trainings/app/command/cancel_training.go :: internal/trainings/app/command/cancel_training.go
+wild-workouts-go-ddd-example	leak	1	missed	internal/users/firestore.go :: internal/users/firestore.go
+wild-workouts-go-ddd-example	leak	2	missed	internal/users/openapi_types.gen.go :: internal/users/openapi_types.gen.go
+wild-workouts-go-ddd-example	leak	3	missed	internal/trainings/app/command/request_training_reschedule.go :: internal/trainings/app/command/request_training_reschedule.go
+wild-workouts-go-ddd-example	leak	4	missed	internal/trainings/app/command/request_training_reschedule.go :: internal/trainings/app/command/request_training_reschedule.go
+wild-workouts-go-ddd-example	leak	5	missed	internal/users/http.go :: internal/users/http.go
+wild-workouts-go-ddd-example	copied-type	0	missed	MySQLHourRepository :: internal/trainings/app/command/hour_mysql_repository.go
+wild-workouts-go-ddd-example	copied-type	1	missed	TrainerGrpc :: internal/trainer/app/trainer_grpc.go
+wild-workouts-go-ddd-example	copied-type	2	missed	AvailableHours :: internal/trainer/domain/hour/available_hours.go
+wild-workouts-go-ddd-example	copied-type	3	found	TrainingsForUserHandler :: internal/users/trainings_for_user.go
+wild-workouts-go-ddd-example	copied-type	4	found	TrainingsForUserHandler :: internal/common/metrics/trainings_for_user.go
+wild-workouts-go-ddd-example	copied-type	5	found	TooDistantDateError :: internal/common/server/hour.go
+wild-workouts-go-ddd-example	copied-directory	0	found	internal/trainings/app/command_v2 :: internal/trainings/app/command_v2/approve_training_reschedule.go, internal/trainings/app/command_v2/cancel_training.go, internal/trainings/app/command_v2/reject_training_reschedule.go, internal/trainings/app/command_v2/request_training_reschedule.go, internal/trainings/app/command_v2/reschedule_training.go, internal/trainings/app/command_v2/schedule_training.go
+wild-workouts-go-ddd-example	copied-directory	1	found	internal/trainings/app/command_v2 :: internal/trainings/app/command_v2/approve_training_reschedule.go, internal/trainings/app/command_v2/cancel_training.go, internal/trainings/app/command_v2/reject_training_reschedule.go, internal/trainings/app/command_v2/request_training_reschedule.go, internal/trainings/app/command_v2/reschedule_training.go, internal/trainings/app/command_v2/schedule_training.go
+wild-workouts-go-ddd-example	copied-directory	2	found	internal/users_v2 :: internal/users_v2/firestore.go, internal/users_v2/fixtures.go, internal/users_v2/grpc.go, internal/users_v2/http.go, internal/users_v2/main.go, internal/users_v2/openapi_api.gen.go, internal/users_v2/openapi_types.gen.go
+wild-workouts-go-ddd-example	copied-directory	3	found	internal/users_v2 :: internal/users_v2/firestore.go, internal/users_v2/fixtures.go, internal/users_v2/grpc.go, internal/users_v2/http.go, internal/users_v2/main.go, internal/users_v2/openapi_api.gen.go, internal/users_v2/openapi_types.gen.go
+wild-workouts-go-ddd-example	copied-directory	4	found	internal/trainings/app/command_v2 :: internal/trainings/app/command_v2/approve_training_reschedule.go, internal/trainings/app/command_v2/cancel_training.go, internal/trainings/app/command_v2/reject_training_reschedule.go, internal/trainings/app/command_v2/request_training_reschedule.go, internal/trainings/app/command_v2/reschedule_training.go, internal/trainings/app/command_v2/schedule_training.go
+wild-workouts-go-ddd-example	copied-directory	5	found	internal/users_v2 :: internal/users_v2/firestore.go, internal/users_v2/fixtures.go, internal/users_v2/grpc.go, internal/users_v2/http.go, internal/users_v2/main.go, internal/users_v2/openapi_api.gen.go, internal/users_v2/openapi_types.gen.go
+wild-workouts-go-ddd-example	harmless	0	same	

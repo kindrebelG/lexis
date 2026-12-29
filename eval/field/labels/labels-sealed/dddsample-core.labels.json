@@ -1,0 +1,7 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "A real aggregate-package cycle: cargo/Delivery.java:6-7 and Cargo.java:4 import handling, while handling/HandlingEvent.java:6 imports cargo."
+ }
+]

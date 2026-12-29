@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 2,
+  "mixes": true,
+  "why": "Line 360 reconciles group page permissions with ORM deletes and bulk creates inside Django form classes."
+ },
+ {
+  "id": 1,
+  "level": 3,
+  "mixes": true,
+  "why": "Line 114 applies page copy rules while manipulating tree paths and revision records directly."
+ },
+ {
+  "id": 2,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 160 is mostly IntersectionObserver and scroll handling for an editor side menu."
+ },
+ {
+  "id": 3,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 72 builds URL patterns for registered API endpoints."
+ },
+ {
+  "id": 4,
+  "level": 3,
+  "mixes": true,
+  "why": "Line 136 expresses page permission inheritance and ownership rules as ORM queries."
+ },
+ {
+  "id": 5,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 9 is a per-class method cache and line 62 a header decorator."
+ },
+ {
+  "id": 6,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 16 registers snippet models with their API schemas, half snippet rules and half registry plumbing."
+ },
+ {
+  "id": 7,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 53 deletes pages with descendant counts and confirmation rules inside an admin view."
+ },
+ {
+  "id": 8,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 28 sends an HTTP PURGE request to a cache server."
+ },
+ {
+  "id": 9,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 52 is a generic combobox with only block-insertion labels and previews."
+ },
+ {
+  "id": 10,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 14 defines the optionless block and line 44 its JavaScript adapter."
+ },
+ {
+  "id": 11,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 31 resolves a page content type to list its pages, half page concepts and half view routing."
+ },
+ {
+  "id": 12,
+  "level": 1,
+  "mixes": true,
+  "why": "Line 25 skips Django's fragment cache for page previews and line 57 adds the site to the cache key."
+ },
+ {
+  "id": 13,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 16 tests creating and rendering a home page in the page tree."
+ },
+ {
+  "id": 14,
+  "level": 1,
+  "mixes": false,
+  "why": "Line 23 is a generic view mixin that enforces a permission policy."
+ },
+ {
+  "id": 15,
+  "level": 3,
+  "mixes": true,
+  "why": "Line 38 enforces password, login and group view restrictions by reading and writing the request session."
+ },
+ {
+  "id": 16,
+  "level": 0,
+  "mixes": false,
+  "why": "Line 32 copies a value to the clipboard."
+ },
+ {
+  "id": 17,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 63 builds test comments and replies for Storybook, half comment concepts and half React store harness."
+ },
+ {
+  "id": 18,
+  "level": 2,
+  "mixes": false,
+  "why": "Line 9 groups editor panels, merging form options and checking panel permission (line 141)."
+ },
+ {
+  "id": 19,
+  "level": 3,
+  "mixes": false,
+  "why": "Line 147 applies draft, revision, lock and publish rules with light form and transaction handling."
+ }
+]

@@ -1,0 +1,103 @@
+1	reversed	app/bundles/CoreBundle/Console/Output/ConsoleDatetimeOutput.php
+2	reversed	app/bundles/CoreBundle/Twig/Extension/EnumExtension.php
+3	reversed	app/bundles/CoreBundle/Command/EntityExportCommand.php
+4	reversed	app/bundles/CoreBundle/Form/Type/DynamicContentFilterEntryType.php
+5	reversed	app/bundles/UserBundle/Twig/Extension/AvatarExtension.php
+6	reversed	app/bundles/CoreBundle/EventListener/DashboardSubscriber.php
+7	reversed	app/bundles/CoreBundle/Menu/MenuHelper.php
+8	reversed	app/bundles/LeadBundle/Entity/LeadField.php
+9	reversed	app/bundles/LeadBundle/EventListener/PointSubscriber.php
+10	reversed	app/bundles/CoreBundle/Helper/ComposerHelper.php
+11	reversed	app/bundles/LeadBundle/EventListener/DynamicContentSubscriber.php
+12	reversed	app/bundles/CoreBundle/EventListener/ReportSubscriber.php
+13	reversed	app/bundles/CoreBundle/Entity/VariantEntityTrait.php
+14	reversed	app/bundles/LeadBundle/EventListener/TypeOperatorSubscriber.php
+15	reversed	app/bundles/CampaignBundle/Helper/EventEntityReferences.php
+16	reversed	app/bundles/CoreBundle/Helper/ThemeHelper.php
+17	reversed	app/bundles/ChannelBundle/Controller/AjaxController.php
+18	reversed	app/bundles/CampaignBundle/EventCollector/EventCollector.php
+19	tangle	app/	plugins/	app/bundles/CampaignBundle/Helper/EventEntityReferences.php	app/bundles/FormBundle/Controller/FormController.php	app/bundles/FormBundle/Model/FormModel.php
+20	tangle	app/bundles/CoreBundle/	app/bundles/EmailBundle/	app/bundles/CoreBundle/Controller/VariantAjaxControllerTrait.php	app/bundles/CoreBundle/Event/AbstractTokenReplacementEvent.php	app/bundles/CoreBundle/Event/DetermineWinnerEvent.php
+21	tangle	app/bundles/CoreBundle/	app/bundles/LeadBundle/	app/bundles/CoreBundle/Command/RemoveAnonymousContactsCommand.php	app/bundles/CoreBundle/Command/UnusedIpDeleteCommand.php	app/bundles/CoreBundle/Doctrine/Helper/ColumnSchemaHelper.php
+22	tangle	app/bundles/CoreBundle/	app/bundles/PageBundle/	app/bundles/CoreBundle/Controller/CommonController.php	app/bundles/CoreBundle/Controller/DefaultController.php	app/bundles/CoreBundle/Controller/VariantAjaxControllerTrait.php
+23	tangle	app/bundles/CoreBundle/	app/bundles/WebhookBundle/	app/bundles/CoreBundle/Config/services.php	app/bundles/CoreBundle/Factory/TransifexFactory.php	app/bundles/CoreBundle/IpLookup/AbstractLocalDataLookup.php
+24	tangle	app/bundles/CoreBundle/	app/bundles/InstallBundle/	app/bundles/CoreBundle/Helper/Update/PreUpdateChecks/CheckDatabaseDriverAndVersion.php	app/bundles/CoreBundle/Twig/Helper/AssetsHelper.php
+25	tangle	app/bundles/CoreBundle/	app/bundles/ApiBundle/	app/bundles/CoreBundle/Controller/Api/FileApiController.php	app/bundles/CoreBundle/Controller/Api/StatsApiController.php	app/bundles/CoreBundle/Controller/Api/ThemeApiController.php
+26	tangle	app/bundles/LeadBundle/	app/bundles/PageBundle/	app/bundles/LeadBundle/Config/services.php	app/bundles/LeadBundle/EventListener/OwnerSubscriber.php	app/bundles/LeadBundle/EventListener/PageSubscriber.php
+27	tangle	app/bundles/CoreBundle/	app/bundles/CategoryBundle/	app/bundles/CoreBundle/Controller/CategoryListFiltersTrait.php	app/bundles/CoreBundle/Doctrine/Mapping/ClassMetadataBuilder.php	app/bundles/CoreBundle/Entity/CommonEntity.php
+28	tangle	app/bundles/CategoryBundle/	app/bundles/LeadBundle/	app/bundles/CategoryBundle/Controller/BatchContactController.php	app/bundles/CategoryBundle/Model/ContactActionModel.php
+29	tangle	app/bundles/LeadBundle/Entity/	app/bundles/LeadBundle/Event/	app/bundles/LeadBundle/Entity/CompanyRepository.php	app/bundles/LeadBundle/Entity/LeadRepository.php
+30	tangle	app/bundles/CoreBundle/	app/bundles/ConfigBundle/	app/bundles/CoreBundle/EventListener/ConfigPrivacySubscriber.php	app/bundles/CoreBundle/EventListener/ConfigSubscriber.php	app/bundles/CoreBundle/EventListener/ConfigThemeSubscriber.php
+31	tangle	app/bundles/LeadBundle/Entity/	app/bundles/LeadBundle/Form/	app/bundles/LeadBundle/Entity/Company.php	app/bundles/LeadBundle/Entity/Lead.php	app/bundles/LeadBundle/Entity/LeadField.php
+32	tangle	app/bundles/CampaignBundle/Executioner/	app/bundles/CampaignBundle/EventListener/	app/bundles/CampaignBundle/Executioner/EventExecutioner.php	app/bundles/CampaignBundle/Executioner/ScheduledExecutioner.php
+33	tangle	app/bundles/PageBundle/	app/bundles/FormBundle/	app/bundles/PageBundle/Controller/PageController.php	app/bundles/PageBundle/Entity/PageRepository.php
+34	tangle	app/bundles/CampaignBundle/Event/	app/bundles/CampaignBundle/Executioner/	app/bundles/CampaignBundle/Event/AbstractLogCollectionEvent.php	app/bundles/CampaignBundle/Event/DecisionResultsEvent.php
+35	tangle	app/bundles/LeadBundle/	app/bundles/ChannelBundle/	app/bundles/LeadBundle/EventListener/ReportDNCSubscriber.php	app/bundles/LeadBundle/EventListener/SearchSubscriber.php	app/bundles/LeadBundle/Helper/DncFormatterHelper.php
+36	tangle	app/bundles/PageBundle/	app/bundles/NotificationBundle/	app/bundles/PageBundle/Controller/PublicController.php	app/bundles/PageBundle/EventListener/BuildJsSubscriber.php
+37	tangle	app/bundles/CoreBundle/	app/bundles/UserBundle/	app/bundles/CoreBundle/Controller/CommonController.php
+38	tangle	app/bundles/CoreBundle/Helper/	app/bundles/CoreBundle/Model/	app/bundles/CoreBundle/Helper/DataExporterHelper.php
+39	tangle	app/bundles/LeadBundle/Segment/	app/bundles/LeadBundle/Services/	app/bundles/LeadBundle/Segment/Decorator/CustomMappedDecorator.php
+40	tangle	app/bundles/CampaignBundle/	app/bundles/EmailBundle/	app/bundles/CampaignBundle/Controller/CampaignController.php
+41	tangle	app/bundles/CoreBundle/Helper/	app/bundles/CoreBundle/Factory/	app/bundles/CoreBundle/Helper/BuilderTokenHelper.php
+42	tangle	app/bundles/EmailBundle/MonitoredEmail/	app/bundles/EmailBundle/Mailer/	app/bundles/EmailBundle/MonitoredEmail/Processor/Bounce.php
+43	tangle	app/bundles/LeadBundle/Entity/	app/bundles/LeadBundle/Helper/	app/bundles/LeadBundle/Entity/CustomFieldEntityTrait.php
+44	tangle	app/bundles/LeadBundle/Entity/	app/bundles/LeadBundle/Segment/	app/bundles/LeadBundle/Entity/LeadRepository.php
+45	tangle	app/bundles/UserBundle/	app/bundles/EmailBundle/	app/bundles/UserBundle/Controller/UserController.php
+46	tangle	app/bundles/PluginBundle/	app/bundles/IntegrationsBundle/	app/bundles/PluginBundle/Bundle/PluginDatabase.php
+47	tangle	app/bundles/PageBundle/	app/bundles/EmailBundle/	app/bundles/PageBundle/Entity/Hit.php
+48	tangle	app/bundles/FormBundle/	app/bundles/EmailBundle/	app/bundles/FormBundle/EventListener/DetermineWinnerSubscriber.php
+49	tangle	app/bundles/ReportBundle/Event/	app/bundles/ReportBundle/Model/	app/bundles/ReportBundle/Event/ReportBuilderEvent.php
+50	tangle	app/bundles/LeadBundle/Model/	app/bundles/LeadBundle/Form/	app/bundles/LeadBundle/Model/CompanyModel.php
+51	tangle	app/bundles/LeadBundle/	app/bundles/EmailBundle/	app/bundles/LeadBundle/Controller/AjaxController.php
+52	leak	app/AppKernel.php
+53	leak	app/bundles/LeadBundle/Config/config.php
+54	leak	app/bundles/CampaignBundle/Service/PublishStateService.php
+55	leak	app/bundles/FormBundle/Command/DeleteOrphanFormResultsTableCommand.php
+56	leak	app/bundles/UserBundle/Config/services.php
+57	leak	app/bundles/LeadBundle/Form/DataTransformer/TagEntityModelTransformer.php
+58	leak	plugins/GrapesJsBuilderBundle/Entity/GrapesJsBuilder.php
+59	leak	utils/phpstan/src/ServiceTypeDetector.php
+60	leak	app/bundles/CoreBundle/Form/ChoiceLoader/EntityLookupChoiceLoader.php
+61	leak	app/bundles/PageBundle/Controller/Api/PageApiController.php
+62	leak	app/bundles/PageBundle/Controller/PublicController.php
+63	leak	plugins/MauticCrmBundle/EventListener/PluginSubscriber.php
+64	leak	app/bundles/CoreBundle/Event/SearchQueryEvent.php
+65	leak	app/bundles/CoreBundle/Form/Type/EntityLookupType.php
+66	leak	app/bundles/CoreBundle/Helper/BuilderTokenHelper.php
+67	leak	app/bundles/CoreBundle/Helper/BuilderTokenHelperFactory.php
+68	leak	app/bundles/CoreBundle/Helper/QueryBuilderManipulatorTrait.php
+69	leak	app/bundles/PluginBundle/Controller/PluginController.php
+70	leak	app/bundles/PluginBundle/Model/PluginModel.php
+71	leak	.github/scripts/dump-identifiers.php
+72	leak	app/bundles/LeadBundle/Event/LeadListFilteringEvent.php
+73	leak	app/bundles/LeadBundle/Event/SegmentOperatorQueryBuilderEvent.php
+74	leak	app/bundles/CoreBundle/IpLookup/IP2LocationBinLookup.php
+75	many-concerns	app/bundles/PluginBundle/Integration/AbstractIntegration.php
+76	many-concerns	plugins/MauticCrmBundle/Integration/SalesforceIntegration.php
+77	many-concerns	plugins/MauticCrmBundle/Integration/SugarcrmIntegration.php
+78	copied-directory	app/bundles/CoreBundle/Helper/ListParser	app/bundles/FormBundle/Helper/OptionParser
+79	copied-directory	app/bundles/IntegrationsBundle/Sync/ConflictResolution/Strategy	app/bundles/IntegrationsBundle/Sync/SyncJudge/Modes
+80	copied-type	app/bundles/FormBundle/EventListener/ConfigSubscriber.php	app/bundles/FormBundle/EventListener/EmailSubscriber.php	app/bundles/ApiBundle/EventListener/SearchSubscriber.php
+81	copied-type	app/bundles/FormBundle/EventListener/SearchSubscriber.php	app/bundles/ApiBundle/EventListener/SearchSubscriber.php	app/bundles/AssetBundle/EventListener/SearchSubscriber.php	app/bundles/CampaignBundle/EventListener/SearchSubscriber.php	app/bundles/EmailBundle/EventListener/SearchSubscriber.php	app/bundles/PageBundle/EventListener/SearchSubscriber.php	app/bundles/ReportBundle/EventListener/SearchSubscriber.php	app/bundles/StageBundle/EventListener/SearchSubscriber.php
+82	copied-type	app/bundles/PageBundle/EventListener/MaintenanceSubscriber.php	app/bundles/CoreBundle/EventListener/MaintenanceSubscriber.php	app/bundles/LeadBundle/EventListener/MaintenanceSubscriber.php
+83	copied-type	app/bundles/NotificationBundle/EventListener/StatsSubscriber.php	app/bundles/AssetBundle/EventListener/StatsSubscriber.php	app/bundles/CampaignBundle/EventListener/StatsSubscriber.php	app/bundles/DynamicContentBundle/EventListener/StatsSubscriber.php	app/bundles/FormBundle/EventListener/StatsSubscriber.php	app/bundles/PointBundle/EventListener/StatsSubscriber.php	app/bundles/SmsBundle/EventListener/StatsSubscriber.php	app/bundles/StageBundle/EventListener/StatsSubscriber.php	plugins/MauticFocusBundle/EventListener/StatsSubscriber.php
+84	copied-type	app/bundles/IntegrationsBundle/Auth/Provider/Oauth2TwoLegged/HttpFactory.php	app/bundles/IntegrationsBundle/Auth/Provider/Oauth2ThreeLegged/HttpFactory.php
+85	copied-type	app/bundles/SmsBundle/Entity/StatRepository.php	app/bundles/DynamicContentBundle/Entity/StatRepository.php
+86	copied-type	app/bundles/AssetBundle/EventListener/ConfigSubscriber.php	app/bundles/FormBundle/EventListener/ConfigSubscriber.php	app/bundles/MessengerBundle/EventListener/ConfigSubscriber.php	app/bundles/NotificationBundle/EventListener/ConfigSubscriber.php	app/bundles/ReportBundle/EventListener/ConfigSubscriber.php	app/bundles/SmsBundle/EventListener/ConfigSubscriber.php	app/bundles/WebhookBundle/EventListener/ConfigSubscriber.php
+87	copied-type	app/bundles/PointBundle/EventListener/DashboardSubscriber.php	app/bundles/StageBundle/EventListener/DashboardSubscriber.php
+88	copied-type	app/bundles/CategoryBundle/EventListener/ButtonSubscriber.php	app/bundles/ChannelBundle/EventListener/ButtonSubscriber.php
+89	copied-type	app/bundles/EmailBundle/EventListener/TrackingSubscriber.php	app/bundles/SmsBundle/EventListener/TrackingSubscriber.php
+90	copied-type	app/bundles/ApiBundle/Form/Type/ConfigType.php	app/bundles/ReportBundle/Form/Type/ConfigType.php
+91	copied-type	app/bundles/EmailBundle/MonitoredEmail/Processor/Bounce/Definition/Category.php	app/bundles/EmailBundle/MonitoredEmail/Processor/Bounce/Mapper/CategoryMapper.php
+92	copied-type	app/bundles/DynamicContentBundle/EventListener/DynamicContentExportListEventSubscriber.php	app/bundles/PageBundle/EventListener/PageExportListEventSubscriber.php
+93	copied-type	app/bundles/IntegrationsBundle/Sync/DAO/Value/NormalizedValueDAO.php	app/bundles/IntegrationsBundle/Sync/ValueNormalizer/ValueNormalizer.php
+94	copied-type	app/bundles/InstallBundle/InstallFixtures/ORM/RoleData.php	app/bundles/UserBundle/DataFixtures/ORM/LoadRoleData.php
+95	copied-type	app/bundles/AssetBundle/EventListener/EmailSubscriber.php	app/bundles/FormBundle/EventListener/EmailSubscriber.php
+96	copied-type	app/bundles/CoreBundle/Twig/Extension/MenuExtension.php	app/bundles/CoreBundle/Twig/Helper/MenuHelper.php
+97	copied-type	app/bundles/IntegrationsBundle/Sync/SyncProcess/Direction/Integration/ObjectChangeGenerator.php	app/bundles/IntegrationsBundle/Sync/SyncProcess/Direction/Internal/ObjectChangeGenerator.php
+98	copied-type	app/bundles/EmailBundle/EventListener/MessageQueueSubscriber.php	app/bundles/SmsBundle/EventListener/MessageQueueSubscriber.php
+99	copied-type	app/bundles/AssetBundle/EventListener/DetermineWinnerSubscriber.php	app/bundles/FormBundle/EventListener/DetermineWinnerSubscriber.php
+100	copied-type	app/bundles/CoreBundle/Form/Type/YesNoButtonGroupType.php	app/bundles/LeadBundle/Form/Type/NullableYesNoButtonGroupType.php
+101	copied-type	app/bundles/IntegrationsBundle/Auth/Provider/Oauth2ThreeLegged/Credentials/CredentialsInterface.php	app/bundles/IntegrationsBundle/Auth/Provider/Oauth2TwoLegged/Credentials/ClientCredentialsGrantInterface.php
+102	copied-type	plugins/MauticGmailBundle/Integration/Support/ConfigSupport.php	plugins/MauticOutlookBundle/Integration/Support/ConfigSupport.php
+103	copied-type	app/bundles/EmailBundle/Validator/DsnValidator.php	app/bundles/MessengerBundle/Validator/DsnValidator.php

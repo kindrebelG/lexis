@@ -1,0 +1,122 @@
+[
+ {
+  "id": 0,
+  "level": 0,
+  "mixes": false,
+  "why": "Runs tasks in isolated dependency scopes (line 45)."
+ },
+ {
+  "id": 1,
+  "level": 1,
+  "mixes": false,
+  "why": "Admin news feed widget that is mostly HTTP fetch and caching, with item display counts (line 115)."
+ },
+ {
+  "id": 2,
+  "level": 3,
+  "mixes": true,
+  "why": "Dashboard order statistics by period are computed alongside direct database queries (line 32)."
+ },
+ {
+  "id": 3,
+  "level": 1,
+  "mixes": false,
+  "why": "Declares Web API permission names and the administrator default (line 33)."
+ },
+ {
+  "id": 4,
+  "level": 2,
+  "mixes": false,
+  "why": "Metadata describing checkout steps in terms of controller routing (line 53)."
+ },
+ {
+  "id": 5,
+  "level": 3,
+  "mixes": false,
+  "why": "PayPal provider activation, cookie consent and mapping of payment errors to checkout steps (line 74)."
+ },
+ {
+  "id": 6,
+  "level": 0,
+  "mixes": false,
+  "why": "JavaScript minification bundle processor (line 13)."
+ },
+ {
+  "id": 7,
+  "level": 0,
+  "mixes": false,
+  "why": "Token-bucket limiter for outgoing queued mail (line 40)."
+ },
+ {
+  "id": 8,
+  "level": 1,
+  "mixes": false,
+  "why": "API data object describing a media folder node (line 6)."
+ },
+ {
+  "id": 9,
+  "level": 0,
+  "mixes": false,
+  "why": "MVC filter that moves notifications into view data or response headers (line 25)."
+ },
+ {
+  "id": 10,
+  "level": 2,
+  "mixes": false,
+  "why": "Customer sign-in rules (deleted, inactive, unregistered, line 58) layered on the framework sign-in manager."
+ },
+ {
+  "id": 11,
+  "level": 0,
+  "mixes": false,
+  "why": "Maps scheduled-task run times to display strings (line 28)."
+ },
+ {
+  "id": 12,
+  "level": 1,
+  "mixes": false,
+  "why": "Builds cached favicon URLs in several sizes for the current store (line 27)."
+ },
+ {
+  "id": 13,
+  "level": 3,
+  "mixes": false,
+  "why": "Interface for formatting product and gift card attribute selections, with HTML options (line 20)."
+ },
+ {
+  "id": 14,
+  "level": 1,
+  "mixes": false,
+  "why": "Language redirect and selector settings (line 52)."
+ },
+ {
+  "id": 15,
+  "level": 0,
+  "mixes": false,
+  "why": "Generic editor tag helper delegating to HTML editor templates (line 54)."
+ },
+ {
+  "id": 16,
+  "level": 4,
+  "mixes": false,
+  "why": "Reward points programme settings (line 46)."
+ },
+ {
+  "id": 17,
+  "level": 0,
+  "mixes": false,
+  "why": "Wraps content in a collapsible HTML container, gated by a catalog setting (line 33)."
+ },
+ {
+  "id": 18,
+  "level": 1,
+  "mixes": false,
+  "why": "Tree lookups for media folders and albums (line 22)."
+ },
+ {
+  "id": 19,
+  "level": 0,
+  "mixes": false,
+  "why": "Indented JSON serialisation extensions (line 19)."
+ }
+]

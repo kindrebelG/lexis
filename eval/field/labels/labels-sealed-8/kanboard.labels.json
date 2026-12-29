@@ -1,0 +1,42 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "app/Model/NotificationModel.php:88-92 builds event builders that in turn depend on models (CommentEventBuilder.php:38,61), a real cycle located in one model."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "app/Core/Controller/Runner.php:51-60 is the dispatcher deliberately wiring the middleware chain."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "app/Core/Controller/Runner.php:34-38 only uses AppController to render the 404 and 403 pages."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "app/Core/Event/EventManager.php:47-57 hard-codes domain model event constants inside Core."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "app/Model/ProjectPermissionModel.php:61-75 composes query filters, ordinary query-building."
+ },
+ {
+  "id": 5,
+  "label": "true-idle",
+  "note": "The console commands call two static migration functions (app/Console/DatabaseMigrationCommand.php:21), trivial wiring."
+ },
+ {
+  "id": 6,
+  "label": "true-useful",
+  "note": "app/Core/Ldap/User.php:159 has the Core LDAP client construct the application's LdapUserProvider."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "app/Core/Ldap/Group.php:78 has the Core LDAP client construct the application's LdapGroupProvider."
+ }
+]

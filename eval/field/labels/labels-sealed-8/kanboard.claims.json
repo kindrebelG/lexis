@@ -1,0 +1,164 @@
+[
+ {
+  "id": 0,
+  "kind": "entangled",
+  "subject": "app/EventBuilder/ and app/Model/",
+  "says": "use each other: 6 links from app/Model/ to app/EventBuilder/, at least 5 back",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "app/EventBuilder/CommentEventBuilder.php",
+    "text": "uses `CommentModel` of app/Model/CommentModel.php"
+   },
+   {
+    "line": 7,
+    "path": "app/EventBuilder/SubtaskEventBuilder.php",
+    "text": "uses `SubtaskModel` of app/Model/SubtaskModel.php"
+   },
+   {
+    "line": 7,
+    "path": "app/EventBuilder/TaskFileEventBuilder.php",
+    "text": "uses `TaskFileModel` of app/Model/TaskFileModel.php"
+   }
+  ],
+  "action": "Consider app/Model/NotificationModel.php for app/EventBuilder/: nothing in app/Model/ would use app/EventBuilder/ any more. Tried on the links only."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "app/Core/ and app/Middleware/",
+  "says": "use each other: 9 links from app/Middleware/ to app/Core/, at least 4 back",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Core/Controller/Runner.php",
+    "text": "uses `ApplicationAuthorizationMiddleware` of app/Middleware/ApplicationAuthorizationMiddleware.php"
+   },
+   {
+    "line": 9,
+    "path": "app/Core/Controller/Runner.php",
+    "text": "uses `BootstrapMiddleware` of app/Middleware/BootstrapMiddleware.php"
+   },
+   {
+    "line": 10,
+    "path": "app/Core/Controller/Runner.php",
+    "text": "uses `PostAuthenticationMiddleware` of app/Middleware/PostAuthenticationMiddleware.php"
+   }
+  ],
+  "action": "Consider app/Core/Controller/Runner.php for app/Middleware/: nothing in app/Core/ would use app/Middleware/ any more. Tried on the links only."
+ },
+ {
+  "id": 2,
+  "kind": "against-the-grain",
+  "subject": "app/Core/",
+  "says": "is used by app/Controller/ (72 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "app/Core/Controller/Runner.php",
+    "text": "uses `AppController` of app/Controller/AppController.php"
+   }
+  ],
+  "action": "Move app/Controller/AppController.php out of app/Controller/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 3,
+  "kind": "against-the-grain",
+  "subject": "app/Core/",
+  "says": "is used by app/Model/ (88 links), but reaches back into it in at least 3 places",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "app/Core/Event/EventManager.php",
+    "text": "uses `SubtaskModel` of app/Model/SubtaskModel.php"
+   },
+   {
+    "line": 7,
+    "path": "app/Core/Event/EventManager.php",
+    "text": "uses `TaskLinkModel` of app/Model/TaskLinkModel.php"
+   },
+   {
+    "line": 5,
+    "path": "app/Core/Event/EventManager.php",
+    "text": "uses `TaskModel` of app/Model/TaskModel.php"
+   }
+  ],
+  "action": "Hand these to app/Core/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 4,
+  "kind": "against-the-grain",
+  "subject": "app/Model/",
+  "says": "is used by app/Filter/ (65 links), but reaches back into it in at least 4 places",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Model/ProjectPermissionModel.php",
+    "text": "uses `ProjectGroupRoleProjectFilter` of app/Filter/ProjectGroupRoleProjectFilter.php"
+   },
+   {
+    "line": 8,
+    "path": "app/Model/ProjectPermissionModel.php",
+    "text": "uses `ProjectGroupRoleUsernameFilter` of app/Filter/ProjectGroupRoleUsernameFilter.php"
+   },
+   {
+    "line": 9,
+    "path": "app/Model/ProjectPermissionModel.php",
+    "text": "uses `ProjectUserRoleProjectFilter` of app/Filter/ProjectUserRoleProjectFilter.php"
+   },
+   {
+    "line": 10,
+    "path": "app/Model/ProjectPermissionModel.php",
+    "text": "uses `ProjectUserRoleUsernameFilter` of app/Filter/ProjectUserRoleUsernameFilter.php"
+   }
+  ],
+  "action": "Hand these to app/Model/ from outside, or move what it takes below both."
+ },
+ {
+  "id": 5,
+  "kind": "against-the-grain",
+  "subject": "app/Console/",
+  "says": "is used by app/ServiceProvider/ (24 links), but reaches back into it in at least 2 places",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "app/Console/DatabaseMigrationCommand.php",
+    "text": "uses `DatabaseProvider` of app/ServiceProvider/DatabaseProvider.php"
+   },
+   {
+    "line": 5,
+    "path": "app/Console/DatabaseVersionCommand.php",
+    "text": "uses `DatabaseProvider` of app/ServiceProvider/DatabaseProvider.php"
+   }
+  ],
+  "action": "Move app/ServiceProvider/DatabaseProvider.php out of app/ServiceProvider/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 6,
+  "kind": "against-the-grain",
+  "subject": "app/Core/",
+  "says": "is used by app/User/ (9 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "app/Core/Ldap/User.php",
+    "text": "uses `LdapUserProvider` of app/User/LdapUserProvider.php"
+   }
+  ],
+  "action": "Move app/User/LdapUserProvider.php out of app/User/: what is taken needs nothing else in there."
+ },
+ {
+  "id": 7,
+  "kind": "against-the-grain",
+  "subject": "app/Core/",
+  "says": "is used by app/Group/ (7 links), but reaches back into it in at least 1 place",
+  "exhibits": [
+   {
+    "line": 6,
+    "path": "app/Core/Ldap/Group.php",
+    "text": "uses `LdapGroupProvider` of app/Group/LdapGroupProvider.php"
+   }
+  ],
+  "action": "Move app/Group/LdapGroupProvider.php out of app/Group/: what is taken needs nothing else in there."
+ }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "id": 0,
+  "label": "true-useful",
+  "note": "control/forms/__init__.py:118-494 mixes file inputs, language widgets, date-time and choice fields in a package __init__ that base also imports."
+ },
+ {
+  "id": 1,
+  "label": "true-idle",
+  "note": "multidomain/event_domain_urlconf.py:28 and siblings are URLconfs composing presale routes, which is their job."
+ },
+ {
+  "id": 2,
+  "label": "true-useful",
+  "note": "helpers/reportlab.py:38 makes a low-level helper depend on presale/style.get_fonts."
+ },
+ {
+  "id": 3,
+  "label": "false",
+  "note": "api/serializers/forms.py:30 is django.forms.SplitDateTimeField (import at line 22), not pretix.control's."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "control/forms/event.py:86 and control/views/event.py:1792 make core control depend on the banktransfer and stripe plugins."
+ },
+ {
+  "id": 5,
+  "label": "true-useful",
+  "note": "base goes both ways: base/settings.py:77, base/payment.py:75 and base/pdf.py:90 import control and presale, though the advice to inject Event is poor."
+ },
+ {
+  "id": 6,
+  "label": "true-idle",
+  "note": "base/models/event.py:578 Event and the other exhibits are core domain models meant to be used directly by sibling packages."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "ticketoutputpdf/views.py:158-306 repeats badges/views.py:141-296 layout views almost line for line (the PretixPluginMeta exhibit is incidental)."
+ },
+ {
+  "id": 8,
+  "label": "true-idle",
+  "note": "plugins/banktransfer/apps.py:34 PretixPluginMeta is per-plugin metadata that base/plugins.py:128 expects to vary."
+ },
+ {
+  "id": 9,
+  "label": "true-useful",
+  "note": "presale/views/order.py:1162 and control/views/orders.py:2605 duplicate the answer file download with differing access checks."
+ },
+ {
+  "id": 10,
+  "label": "true-useful",
+  "note": "control/views/orders.py:1821 and presale/views/order.py:1377 duplicate the invoice download and regeneration logic."
+ },
+ {
+  "id": 11,
+  "label": "true-useful",
+  "note": "plugins/stripe/views.py:493 copies the post/log logic of control/views/organizer.py:259, without its File handling."
+ },
+ {
+  "id": 12,
+  "label": "false",
+  "note": "autocheckin/api.py:106 and sendmail/api.py:114 are viewsets for two different Rule models, not one concept."
+ },
+ {
+  "id": 13,
+  "label": "true-idle",
+  "note": "static/pdfjs/pdf.js is vendored Mozilla PDF.js (license header at top), not project code."
+ }
+]

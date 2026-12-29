@@ -1,0 +1,67 @@
+missed payload 07f5c068a packages/richtext-slate ~ packages/richtext-lexical | 3 pairs
+      0.53	7	0	packages/plugin-cloud-storage	1366	packages/payload-cloud	951	HandleDelete HandleUpload StaticHandler TypeWithPrefix PluginOptions GenerateURL File
+      0.48	2	0	packages/richtext-lexical/src/features/converters/lexicalToHtml	1616	packages/richtext-lexical/src/features/converters/lexicalToHtml_deprecated	521 NAMED	ConvertLexicalToHTMLArgs HTMLConverter
+      0.37	7	79	packages/payload/src/collections	9714	packages/payload/src/globals/config	677	AfterChangeHook AfterReadHook BeforeChangeHook BeforeOperationHook BeforeReadHook BeforeValidateHook HookOperationType
+missed ruff c1fed55d5 crates/ruff_python_resolver ~ crates/ty_python_semantic/src/module_resolver | 3 pairs
+      0.71	63	0	crates/ruff_server	8790	crates/ty_server	5620	AllOptions BackgroundDocumentNotificationHandler BackgroundDocumentRequestHandler BackgroundFn BackgroundFnBuilder BackgroundSchedule BackgroundTaskBuilder Builder
+      0.62	4	0	crates/ruff_python_parser/resources/inline/err	866	crates/ruff_python_parser/resources/inline/ok	445	Array C F Foo
+      0.40	5	0	crates/ruff_python_parser/resources	4198	crates/ty_python_semantic/resources	1392	X C F Foo Test
+FOUND at 1 trigger.dev 5ba8557a5 apps/webapp/app/v3/marqs ~ internal-packages/run-engine/src/run-queue | 2 pairs
+    * 0.14	8	11	internal-packages	72044	apps/webapp/app/v3/marqs	6854	EnvQueues FairQueueConcurrency FairQueueSnapshot NoopFairDequeuingStrategy WeightedEnv WeightedQueue FairQueue QueueDescriptor
+      0.12	4	8	internal-packages/run-engine	21863	apps/webapp/app/v3/runOpsMigration	1678	ControlPlaneResolver CrossSeamGuardDecision ResolvedAuthenticatedEnv ResolvedWorkerVersion
+FOUND at 1 trigger.dev f9ec66c56 packages/cli ~ packages/cli-v3 | 1 pairs
+    * 0.12	7	0	packages/cli-v3	12449	packages/cli	5437 NAMED	ApiKeyType DevCommandOptions InitCommandOptions PackageManager UpdateCommandOptions WhoamiCommandOptions Logger
+missed trigger.dev 6cf86d591 apps/webapp/app/services/runs ~ apps/webapp/app/v3/services | 1 pairs
+      0.40	9	0	apps	149066	internal-packages/run-engine/src/run-queue	2374	EnvQueues FairQueue FairQueueConcurrency FairQueueSnapshot NoopFairDequeuingStrategy QueueDescriptor WeightedEnv WeightedQueue
+missed turborepo 951a1c889 cli/internal ~ crates/turborepo-lib | 1 pairs
+      0.14	7	4	crates/turbopack-ecmascript	24003	crates/turbopack-css	3380	CodeGenerateable CodeGeneration InlineSourcesContentConfig ReferencedAsset UrlAssetReference ModuleReferencesVisitor ModuleChunkItem
+FOUND at 25 zed b2efec9824 crates/gpui ~ crates/gpui2 | 42 pairs
+      0.93	164	0	crates/editor2	33840	crates/editor	33832 NAMED	ActiveDiagnosticGroup AddSelectionsState AutocloseRegion Autoscroll AutoscrollStrategy BackgroundHighlight BlinkManager BlockBufferRows
+      0.96	103	0	crates/project	17284	crates/project2	17280 NAMED	BackgroundScanner BackgroundScannerPhase BackgroundScannerState BufferOrderedMessage ChildEntriesIter DefaultPrettier DelayedDebounced DescendentEntriesIter
+      0.96	102	0	crates/language2	8837	crates/language	8742 NAMED	AllLanguageSettings AllLanguageSettingsContent AutoindentMode AutoindentRequest AutoindentRequestEntry AvailableLanguage AvailableLanguageId BracketConfig
+      0.95	83	0	crates/collab	12969	crates/collab2	12957 NAMED	AccessTokenJson AuthenticatedUserParams ChannelMember ChannelRole ChannelsForUser ChannelVisibility ConnectedUser ConnectionPool
+      0.88	95	22	crates/workspace	14157	crates/workspace2	13807 NAMED	ActivateItem ActivatePane ActivatePaneInDirection ActiveModal AutosaveSetting BreadcrumbText CloseActiveItem CloseAllItems
+      0.99	37	0	crates/zed2	8772	crates/zed	8757 NAMED	CLspAdapter CssLspAdapter ElixirLspAdapter ElixirLspSetting ElixirSettings ElixirSettingsContent EsLintLspAdapter GoLspAdapter
+      0.92	40	0	crates/text	4814	crates/text2	4811 NAMED	EditOperation Fragment FragmentSummary FragmentTextSummary FromAnchor FullOffset HistoryEntry InsertionFragment
+      0.97	35	0	crates/copilot	1817	crates/copilot2	1689 NAMED	CheckStatus CheckStatusParams CopilotCodeVerification CopilotServer EditorInfo EditorPluginInfo GetCompletionsCycling GetCompletionsDocument
+      0.98	34	0	crates/vim	9886	crates/vim2	9849 NAMED	Decrement Down EndOfLine FindCommand FirstNonWhitespace Increment ModeIndicator Motion
+      0.95	28	0	crates/assistant	5430	crates/assistant2	5120 NAMED	AssistantDockPosition AssistantPanel AssistantSettings AssistantSettingsContent BlockMeasurements Codegen CodegenKind ConversationEditor
+      1.00	21	0	crates/live_kit_client2	1791	crates/live_kit_client	1738 NAMED	LocalAudioTrack LocalTrackPublication LocalVideoTrack MacOSDisplay RemoteAudioTrack RemoteAudioTrackUpdate RemoteTrackPublication RemoteVideoTrackUpdate
+      0.91	25	0	crates/client	3159	crates/client2	3098 NAMED	AssistantKind ClickhouseEvent ClickhouseEventRequestBody ClickhouseEventWrapper ClientState Collaborator ContactEventKind ContactRequestStatus
+      0.87	27	0	crates/collab_ui	9220	crates/collab_ui2	6687 NAMED	ChannelBufferCollaborationHub ChannelEditingState ChannelModalDelegate ChannelMoveClipboard ChannelView ChatPanelSettings CollaborationPanelSettings CollabTitlebarItem
+      0.94	23	0	crates/multi_buffer2	5528	crates/multi_buffer	5524 NAMED	BufferEdit Excerpt ExcerptBoundary ExcerptBytes ExcerptChunks ExcerptId ExcerptIdMapping ExcerptRange
+      0.90	23	0	crates/terminal	2607	crates/terminal2	2551 NAMED	ActivateScript AlternateScroll HoveredWord IndexedCell InternalEvent MaybeNavigationTarget MouseFormat SelectionPhase
+      0.96	20	0	crates/settings2	1639	crates/settings	1614 NAMED	ActionWithData AnySettingValue DeserializedSetting JournalSettingsJson KeymapAction KeymapBlock KeymapFile LanguageSettingEntry
+      0.96	20	0	crates/semantic_index2	2494	crates/semantic_index	2485 NAMED	ChangedPathInfo CodeContextMatch CodeContextRetriever EmbeddingQueue FileFragmentToEmbed FileRecord FileToEmbed JobHandle
+      0.86	97	0	crates/theme	2373	crates/theme_importer/src/zed1	1805	AssistantStyle AutocompleteStyle AvatarStyle BlankPaneStyle BufferGitDiffColors ChannelName ChannelSelect CheckboxStyle
+      0.93	16	0	crates/channel2	2131	crates/channel	2129 NAMED	ChannelBuffer ChannelBufferEvent ChannelChatEvent ChannelEvent ChannelId ChannelIndex ChannelMembership ChannelMessage
+      1.00	13	0	crates/search	5133	crates/search2	5058 NAMED	ActiveSearches ActiveSettings BufferSearchBar Deploy InputPanel ProjectSearch ProjectSearchBar ProjectSearchSettings
+      0.97	12	0	crates/language_tools	1715	crates/language_tools2	1443 NAMED	LanguageServerRpcState LogMenuItem LogStore LspLogToolbarItemView LspLogView MessageKind SyntaxTreeToolbarItemView SyntaxTreeView
+      0.96	12	0	crates/call2	2226	crates/call	2224 NAMED	ActiveCall CallSettings CallSettingsContent IncomingCall LiveKitRoom LocalParticipant LocalTrack OneAtATime
+      0.92	13	0	crates/rpc	2068	crates/rpc2	2065 NAMED	AnyTypedEnvelope ConnectionId EntityMessage EnvelopedMessage MessagePriority MessageStream Peer PrivateKey
+      0.99	38	0	crates/ai	1811	crates/ai2	1804	ChatChoiceDelta CompletionProvider CompletionRequest CredentialProvider Embedding EmbeddingProvider EngineerPreamble FakeCompletionProvider
+    * 0.29	107	0	crates/gpui	31099	crates/gpui2	29316 NAMED	AbsoluteLength AnchorCorner AnyElement AnyFuture AnyLocalFuture AnyModel AnyView AnyWindowHandle
+      0.93	10	0	crates/project_panel	3788	crates/project_panel2	3615 NAMED	ClipboardEntry EditState EntryDetails FileAssociations ProjectPanelDockPosition ProjectPanelSettings ProjectPanelSettingsContent SerializedProjectPanel
+      0.96	9	0	crates/fuzzy2	981	crates/fuzzy	956 NAMED	CharBag MatchCandidate PathMatch PathMatchCandidate StringMatch StringMatchCandidate PathMatchCandidateSet Candidates
+      0.90	10	0	crates/lsp	1203	crates/lsp2	1197 NAMED	AnyNotification AnyResponse FakeLanguageServer IoHandler IoKind LanguageServer LanguageServerBinary LanguageServerId
+      0.85	10	0	crates/terminal_view2	2696	crates/terminal_view	2623 NAMED	DisplayCursor LayoutCell LayoutRect ScrollTerminal SendKeystroke SendText SerializedTerminalPanel TerminalElement
+      0.95	8	0	crates/diagnostics	2023	crates/diagnostics2	1892 NAMED	DiagnosticGroupState DiagnosticIndicator Jump PathState ProjectDiagnosticsEditor ProjectDiagnosticsSettings ProjectDiagnosticsSettingsContent ToolbarControls
+      0.85	10	0	crates/rope	1791	crates/rope2	1791 NAMED	Bytes ChunkSummary OffsetUtf16 PointUtf16 Rope RopeFingerprint TextDimension Unclipped
+      0.94	8	0	crates/prettier2	1110	crates/prettier	1079 NAMED	ClearCache FormatOptions FormatParams FormatResult Prettier RealPrettier TestPrettier Format
+      0.88	7	0	crates/notifications2	466	crates/notifications	459 NAMED	AddNotificationsOptions NotificationEntry NotificationEvent NotificationId NotificationStore NotificationSummary UnreadCount
+      0.94	6	0	crates/auto_update	490	crates/auto_update2	461 NAMED	AutoUpdater AutoUpdateSetting AutoUpdateStatus JsonRelease UpdateRequestBody UpdateNotification
+      0.94	5	0	crates/command_palette2	510	crates/command_palette	471 NAMED	CommandInterceptResult CommandPaletteDelegate CommandPaletteInterceptor HitCounts CommandPalette
+      0.93	5	0	crates/file_finder	2304	crates/file_finder2	1956 NAMED	FileFinder FileFinderDelegate FileSearchQuery FoundPath Matches
+      0.99	17	0	crates/fs	1702	crates/fs2	1693	Branch CopyOptions CreateOptions FakeFs FakeFsEntry FakeFsState FakeGitRepository FakeGitRepositoryState
+      0.87	4	0	crates/git	423	crates/git3	423 NAMED	BufferDiff DiffHunk DiffHunkStatus DiffHunkSummary
+      0.79	4	0	crates/welcome2	556	crates/welcome	504 NAMED	BaseKeymap BaseKeymapSelector BaseKeymapSelectorDelegate WelcomePage
+      1.00	2	0	crates/project_symbols2	415	crates/project_symbols	405 NAMED	ProjectSymbols ProjectSymbolsDelegate
+      0.47	3	0	crates/feedback	874	crates/feedback2	735 NAMED	DeployFeedbackButton FeedbackRequestBody SystemSpecs
+      0.19	7	2	crates/theme2	4657	crates/theme	2373 NAMED	AdjustedBufferFontSize BufferLineHeight ThemeRegistry ThemeSettings ThemeSettingsContent SyntaxTheme ThemeMeta
+missed zed fa40433125 styles ~ crates/theme | 0 pairs
+FOUND at 1 zed b466a8b828 crates/assistant2 ~ crates/assistant | 1 pairs
+    * 0.13	7	0	crates/assistant	9908	crates/assistant2	3500 NAMED	AssistantPanel AssistantSettings AssistantSettingsContent MessageId SavedConversation SavedConversationMetadata CompletionProvider
+missed zed 76c6004b27 crates/assistant_text_thread ~ crates/agent | 2 pairs
+      0.73	6	0	crates/agent/src/edit_agent	4107	crates/agent/src/tools/evals	1569	AssertionFn DiffJudgeTemplate EvalAssertion EvalAssertionOutcome EvalInput EvalSample
+      0.16	4	1	crates/open_ai	1526	crates/open_router	746	ChoiceDelta ResponseMessageDelta ResponseStreamEvent MessagePart
+held found 4 other pairs 52

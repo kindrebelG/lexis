@@ -1,0 +1,97 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "Mutual use is real (widget/model/FieldInfo.java:30, HtmlWidget.java:46-48) but is mostly the model/string-renderer visitor design."
+ },
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "Real cycle: security/CsrfUtil.java:40-44 imports webapp control classes and webapp imports security."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "Real (model/ModelViewEntity.java:39-45; condition/EntityCondition.java:31 imports ModelEntity) but view models and SQL conditions are inherently intertwined in the entity engine."
+ },
+ {
+  "id": 3,
+  "label": "true-useful",
+  "note": "Real cycle (service/ServiceDispatcher.java:46-48; security/cert/CertificateServices.java:32), though service also takes SecuredUpload (engine/EntityAutoEngine.java:42), which the action omits."
+ },
+ {
+  "id": 4,
+  "label": "true-useful",
+  "note": "Bootstrap and base import each other (start/Start.java:30; base/config/DefaultConfiguration.java:33)."
+ },
+ {
+  "id": 5,
+  "label": "true-useful",
+  "note": "Base utility depends on service layer (base/util/UtilMisc.java:50; collections/ResourceBundleMapWrapper.java:32)."
+ },
+ {
+  "id": 6,
+  "label": "true-useful",
+  "note": "Base depends on widget (base/util/UtilHttp.java:74; string/UelFunctions.java:60; template/FreeMarkerWorker.java:49)."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "Base depends on webapp (base/util/UtilHttp.java:71-73)."
+ },
+ {
+  "id": 8,
+  "label": "true-useful",
+  "note": "Base imports common's ScriptHelperImpl and instantiates it (base/util/ScriptUtil.java:50,203)."
+ },
+ {
+  "id": 9,
+  "label": "true-useful",
+  "note": "Core entity delegator depends on the entityext extension (entity/GenericDelegator.java:87,1221)."
+ },
+ {
+  "id": 10,
+  "label": "true-idle",
+  "note": "Only EntityUtil.getFilterByDateExpr inside the same engine (entity/model/ModelViewEntity.java:47,1524)."
+ },
+ {
+  "id": 11,
+  "label": "true-useful",
+  "note": "Base depends widely on entity (base/util/UtilValidate.java:33-37; UtilProperties.java:51-52)."
+ },
+ {
+  "id": 12,
+  "label": "true-useful",
+  "note": "Webapp resolves themes through widget's ThemeFactory (webapp/control/LoginWorker.java:1492; RequestHandler.java:1210)."
+ },
+ {
+  "id": 13,
+  "label": "true-idle",
+  "note": "Only the small EntityUtil.makeFields helper (entity/condition/EntityCondition.java:173-192)."
+ },
+ {
+  "id": 14,
+  "label": "true-idle",
+  "note": "Ordinary logging and validation utilities (base/util/Debug.java:37); handing them in would improve nothing."
+ },
+ {
+  "id": 15,
+  "label": "true-idle",
+  "note": "Two-way use is real (entity/model/ModelViewEntity uses SqlJdbcUtil; jdbc imports model) but is the engine's normal SQL generation."
+ },
+ {
+  "id": 16,
+  "label": "true-useful",
+  "note": "Near-identical classes have drifted: service/config/model/ResourceLoader.java reads prefix via resourceLoaderElement.getAttribute(xPath...) where the entity one uses config.getValue."
+ },
+ {
+  "id": 17,
+  "label": "true-useful",
+  "note": "Same prefix-cache skeleton is duplicated and differs (entity/cache/AbstractCache.java:29; widget/cache/AbstractCache.java:23)."
+ },
+ {
+  "id": 18,
+  "label": "true-useful",
+  "note": "ServiceDispatcher mixes dispatch with transactions, auth and semaphore locking (ServiceDispatcher.java:292-293,323-336,384-395)."
+ }
+]

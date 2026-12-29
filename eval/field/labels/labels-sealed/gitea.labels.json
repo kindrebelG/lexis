@@ -1,0 +1,62 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "routers/web/web.go:268 is the top-level route and middleware wiring, where storage, auth and HTTP names are expected."
+ },
+ {
+  "id": 2,
+  "label": "true-idle",
+  "note": "services/migrations/gitea_uploader.go:360 saves downloaded assets as part of being the migration Uploader (the 'security' names are mostly git SHAs, e.g. :313)."
+ },
+ {
+  "id": 3,
+  "label": "false",
+  "note": "routers/web/repo/compare.go:94 the 'storage' is CSV diff parsing, 'processes' is repo forks and 'network' is a .diff/.patch URL suffix (:211), so the named concerns are misread."
+ },
+ {
+  "id": 4,
+  "label": "true-idle",
+  "note": "services/actions/artifacts.go:21-69 is wholly the helper for serving artifacts from storage, so handing it the storage result would leave nothing."
+ },
+ {
+  "id": 6,
+  "label": "false",
+  "note": "modules/actions/log.go:174 is storage.Actions.Delete; the other exhibits are setting.Packages, pprof profile.Profile and an interface method, none from routers/."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "web_src/js/modules/fetch-action.ts:5 really imports confirmModal from features/comp/ConfirmModal.ts, which needs nothing from features/."
+ },
+ {
+  "id": 9,
+  "label": "false",
+  "note": "models/actions/run.go:329 workflowFile is a parameter, ScopeSystem is declared in models/audit/scopes.go:11 and models/user/user.go:273 uses auth.OAuth2 from models/auth."
+ },
+ {
+  "id": 10,
+  "label": "false",
+  "note": "services/context/org.go:148 is setting.Packages and the other shown exhibits are form struct fields or watch.IsWatching, not routers/ symbols (the real services->routers import, services/repository/files/file.go:19, is not among those shown)."
+ },
+ {
+  "id": 11,
+  "label": "true-useful",
+  "note": "modules/actions/commit_status_info.go:50 calls db.GetEngine and modules/actions/log.go:44 calls dbfs.OpenFile, so the low-level modules/ layer depends on models/."
+ },
+ {
+  "id": 14,
+  "label": "true-idle",
+  "note": "models/perm/access/repo_permission.go:466 is the access subpackage using organization, which only uses the leaf perm package, so there is no package cycle and the layering is intended."
+ },
+ {
+  "id": 15,
+  "label": "true-useful",
+  "note": "services/convert/convert.go:38 and :425 hold user-API-only and repo-API-only converters in one catch-all file, confirmed by callers."
+ },
+ {
+  "id": 17,
+  "label": "true-idle",
+  "note": "modules/structs/user_app.go:57 is the API DTO of the xorm model at models/auth/oauth2.go:39, a deliberate split."
+ }
+]

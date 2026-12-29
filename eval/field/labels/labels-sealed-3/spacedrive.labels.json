@@ -1,0 +1,62 @@
+[
+ {
+  "id": 1,
+  "label": "true-useful",
+  "note": "Many components import from routes/explorer (e.g. FileInspector.tsx:32-48, generic formatBytes included), so the two directories are really entangled."
+ },
+ {
+  "id": 3,
+  "label": "false",
+  "note": "`Type` is specta::Type (core/src/infra/action/preflight.rs:29) and `get_sidebar` is core's own submodule (core/src/ops/layouts/mod.rs:12), neither is from apps/."
+ },
+ {
+  "id": 6,
+  "label": "true-useful",
+  "note": "packages/interface/src/hooks/useExtensionKinds.ts:4 imports the pure indexing function indexExtensionKinds from a components/QuickPreview module (renderers.ts:95)."
+ },
+ {
+  "id": 7,
+  "label": "true-useful",
+  "note": "The volume backends import EntryKind from the indexing operation (core/src/volume/backend/mod.rs:13), a low layer depending on ops."
+ },
+ {
+  "id": 12,
+  "label": "true-idle",
+  "note": "Domain traits and types such as EventEmitter (core/src/domain/resource.rs:166) are meant to be shared, and handing them in would improve nothing."
+ },
+ {
+  "id": 13,
+  "label": "true-idle",
+  "note": "Event and EventBus (core/src/infra/event/mod.rs:87,650) are the shared event infrastructure that other layers are meant to use."
+ },
+ {
+  "id": 16,
+  "label": "false",
+  "note": "The 'storage' here is a query of device disk capacity (core/src/volume/platform/ios.rs:38), which is this volume detector's job and which sibling platform files also do (linux.rs:345), not persistence."
+ },
+ {
+  "id": 17,
+  "label": "true-useful",
+  "note": "Besides generated types and native wire mirrors, apps/mobile hand-copies client code such as SubscriptionManager (apps/mobile/src/client/subscriptionManager.ts:33 vs packages/ts-client/src/subscriptionManager.ts:35)."
+ },
+ {
+  "id": 20,
+  "label": "true-useful",
+  "note": "core/src/cqrs.rs:29 is a stale LibraryQuery with a different signature from core/src/infra/query/mod.rs:70, and cqrs is not declared as a module."
+ },
+ {
+  "id": 22,
+  "label": "true-idle",
+  "note": "The core AdapterInfo is a deliberate API projection mapped field by field from the crate type, omitting trust_tier (core/src/ops/adapters/list/query.rs:69)."
+ },
+ {
+  "id": 26,
+  "label": "true-idle",
+  "note": "A sidebar Layout (core/src/domain/layout.rs:16) and a git directory Layout (core/src/ops/worktree_snapshot/repo.rs:22) are unrelated and never confused."
+ },
+ {
+  "id": 27,
+  "label": "true-idle",
+  "note": "Both are private local structs named Run (apps/native/preview/src/main.rs:111, core/src/ops/worktree_snapshot/capture.rs:231)."
+ }
+]

@@ -1,0 +1,40 @@
+[
+ {
+  "id": 0,
+  "kind": "written-twice",
+  "subject": "UserInfo",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "src/BlazorShared/Authorization/UserInfo.cs",
+    "text": "`Anonymous`, `ClaimValue`, `Claims`, `IEnumerable`, `IsAuthenticated`, `NameClaimType` and 3 more"
+   },
+   {
+    "line": 5,
+    "path": "src/PublicApi/AuthEndpoints/AuthenticateEndpoint.UserInfo.cs",
+    "text": "has also `Empty`, lacks `Token`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ },
+ {
+  "id": 1,
+  "kind": "written-twice",
+  "subject": "ClaimValue",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 3,
+    "path": "src/BlazorShared/Authorization/ClaimValue.cs",
+    "text": "`ClaimValue`, `Type`, `Value`, `type`, `value`"
+   },
+   {
+    "line": 3,
+    "path": "src/PublicApi/AuthEndpoints/AuthenticateEndpoint.ClaimValue.cs",
+    "text": "has also `Empty`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ }
+]

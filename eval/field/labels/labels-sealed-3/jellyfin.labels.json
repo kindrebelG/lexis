@@ -1,0 +1,62 @@
+[
+ {
+  "id": 0,
+  "label": "true-idle",
+  "note": "The enum uses are real (MediaBrowser.Controller/Entities/BaseItem.cs:891), but src/ is a folder of separate projects, so the directory-level cycle is ordinary shared database enums."
+ },
+ {
+  "id": 3,
+  "label": "true-idle",
+  "note": "NamingOptions holds the video rule objects as configuration (Emby.Naming/Common/NamingOptions.cs:142,531) within one small assembly, by design."
+ },
+ {
+  "id": 5,
+  "label": "false",
+  "note": "ChannelInfo at MediaBrowser.Model/Querying/ItemFields.cs:26 is an enum member, not the Controller class."
+ },
+ {
+  "id": 6,
+  "label": "false",
+  "note": "ImageSaver at MediaBrowser.Model/Configuration/MetadataPluginType.cs:12 is an enum member, not the Providers class."
+ },
+ {
+  "id": 7,
+  "label": "false",
+  "note": "ProviderManager is a static property of the Controller interface IProviderManager (MediaBrowser.Controller/Entities/BaseItem.cs:520), not the Providers class."
+ },
+ {
+  "id": 8,
+  "label": "false",
+  "note": "ItemCountService is a static property of type IItemCountService (MediaBrowser.Controller/Entities/BaseItem.cs:526), not the Server.Implementations class."
+ },
+ {
+  "id": 11,
+  "label": "false",
+  "note": "LocalImageProvider at MediaBrowser.Model/Configuration/MetadataPluginType.cs:10 is an enum member, not the LocalMetadata class."
+ },
+ {
+  "id": 12,
+  "label": "true-idle",
+  "note": "A DTO property of type LibraryOptions (MediaBrowser.Model/Entities/VirtualFolderInfo.cs:40) inside one assembly is ordinary."
+ },
+ {
+  "id": 13,
+  "label": "true-idle",
+  "note": "ITranscodeManager takes StreamState as a parameter (MediaBrowser.Controller/MediaEncoding/ITranscodeManager.cs:57), closely related code in one assembly."
+ },
+ {
+  "id": 15,
+  "label": "true-idle",
+  "note": "Entities build a small query DTO to fetch their streams (MediaBrowser.Controller/Entities/BaseItem.cs:1201), ordinary wiring."
+ },
+ {
+  "id": 16,
+  "label": "true-idle",
+  "note": "Library/ is the expected folder of library interfaces and event types (e.g. MediaBrowser.Controller/Library/IUserDataManager.cs:15), so a hub is by design."
+ },
+ {
+  "id": 17,
+  "label": "true-idle",
+  "note": "Each is the boilerplate plugin class the framework requires, differing only in metadata (MediaBrowser.Providers/Plugins/StudioImages/Plugin.cs:17)."
+ }
+]

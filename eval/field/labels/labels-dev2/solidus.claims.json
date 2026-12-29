@@ -1,0 +1,197 @@
+[
+ {
+  "id": 0,
+  "kind": "hub",
+  "subject": "core/",
+  "says": "goes both ways with 4 directories beside it: 243 links in, 81 out",
+  "exhibits": [
+   {
+    "line": 21,
+    "path": "core/app/models/spree/order.rb",
+    "text": "`Order` is taken by 4 of them"
+   },
+   {
+    "line": 17,
+    "path": "core/app/models/spree/payment_method.rb",
+    "text": "`PaymentMethod` is taken by 4 of them"
+   },
+   {
+    "line": 8,
+    "path": "core/app/models/spree/product.rb",
+    "text": "`Product` is taken by 4 of them"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "api/ reaches at least `InsufficientStock`, `associate_user`, `bill_address_id`, `completed`, `contents` and 11 more through `order`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "sample/ reaches at least `adjustment_total`, `all`, `bill_address`, `can_complete`, `complete` and 12 more through `order`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "backend/ reaches at least `InsufficientStock`, `accessible_by`, `all_adjustments`, `associate_user`, `bill_address` and 21 more through `order`"
+   },
+   {
+    "line": null,
+    "path": null,
+    "text": "storefront/ reaches at least `InsufficientStock`, `assign_default_user_addresses`, `bill_address`, `can_complete`, `can_go_to_state` and 22 more through `order`"
+   }
+  ],
+  "action": "Let each of them name the few things it needs of `Order`, and have core/ hand them in. Start with the one that needs least."
+ },
+ {
+  "id": 1,
+  "kind": "entangled",
+  "subject": "core/app/ and core/lib/",
+  "says": "use each other: 77 links from core/lib/ to core/app/, 16 back",
+  "exhibits": [
+   {
+    "line": 7,
+    "path": "core/app/models/spree/credit_card.rb",
+    "text": "uses `UserClassHandle` of core/lib/spree/user_class_handle.rb, as do 6 other files of core/app/"
+   },
+   {
+    "line": 46,
+    "path": "core/app/models/spree/price.rb",
+    "text": "uses `LocalizedNumber` of core/lib/spree/localized_number.rb, as do 3 other files of core/app/"
+   },
+   {
+    "line": 49,
+    "path": "core/app/models/spree/order/payments.rb",
+    "text": "uses `GatewayError` of core/lib/spree/core.rb, as do 2 other files of core/app/"
+   }
+  ],
+  "action": "core/app/ takes only `GatewayError`, `LocalizedNumber`, `ManipulativeQueryMonitor`, `ProductDuplicator`, `UserClassHandle` from core/lib/. Hand those in from outside, or give them a place below both."
+ },
+ {
+  "id": 2,
+  "kind": "entangled",
+  "subject": "admin/app/ and admin/lib/",
+  "says": "use each other: 6 links from admin/lib/ to admin/app/, 5 back",
+  "exhibits": [
+   {
+    "line": 24,
+    "path": "admin/app/components/solidus_admin/calculators/form/component.rb",
+    "text": "uses `ComponentRegistry` of admin/lib/solidus_admin/component_registry.rb, as does 1 other file of admin/app/"
+   },
+   {
+    "line": 36,
+    "path": "admin/app/components/solidus_admin/taxonomies/show/taxon/component.rb",
+    "text": "uses `Engine` of admin/lib/solidus_admin/engine.rb, as does 1 other file of admin/app/"
+   },
+   {
+    "line": 11,
+    "path": "admin/app/components/solidus_admin/layout/navigation/component.rb",
+    "text": "uses `MenuItem` of admin/lib/solidus_admin/menu_item.rb"
+   }
+  ],
+  "action": "Give admin/app/controllers/solidus_admin/base_controller.rb a place below both: it uses nothing of either, and without it 1 link would go against the other direction."
+ },
+ {
+  "id": 3,
+  "kind": "written-twice",
+  "subject": "legacy_promotions/, promotions/",
+  "says": "declare 15 of the same concepts, each for itself; 14 have begun to differ",
+  "exhibits": [
+   {
+    "line": 5,
+    "path": "promotions/app/models/solidus_promotions/conditions/first_order.rb",
+    "text": "`FirstOrder`: has also `Condition`, `OrderLevelCondition`, `include`, `order_eligible`, lacks `PromotionRule`, `applicable`, `eligible`, `is_a` and 1 more"
+   },
+   {
+    "line": 5,
+    "path": "promotions/app/models/solidus_promotions/conditions/first_repeat_purchase_since.rb",
+    "text": "`FirstRepeatPurchaseSince`: has also `Condition`, `OrderLevelCondition`, `include`, `order_eligible`, lacks `Order`, `PromotionRule`, `Spree`, `applicable` and 3 more"
+   },
+   {
+    "line": 11,
+    "path": "legacy_promotions/app/models/spree/promotion/rules/item_total.rb",
+    "text": "`ItemTotal`: has also `Order`, `PromotionRule`, `applicable`, `eligible` and 3 more, lacks `Condition`, `OrderLevelCondition`, `include`, `order_eligible`"
+   },
+   {
+    "line": 5,
+    "path": "promotions/app/models/solidus_promotions/conditions/nth_order.rb",
+    "text": "`NthOrder`: has also `Condition`, `OrderLevelCondition`, `include`, `order_eligible`, lacks `PromotionRule`, `applicable`, `eligible`, `is_a` and 1 more"
+   },
+   {
+    "line": 8,
+    "path": "promotions/app/models/solidus_promotions/order_promotion.rb",
+    "text": "`OrderPromotion`: has also `inverse_of`, `order_id`, `order_promotions`, `promotion_id` and 3 more, lacks `table_name`"
+   },
+   {
+    "line": 5,
+    "path": "promotions/app/subscribers/solidus_promotions/order_promotion_subscriber.rb",
+    "text": "`OrderPromotionSubscriber`: has also `solidus_order_promotions`, `solidus_promotions_order_promotion_clear_order_promotions`, lacks `order_promotions`, `spree_order_promotion_clear_order_promotions`"
+   },
+   {
+    "line": 4,
+    "path": "promotions/app/models/solidus_promotions/promotion_code.rb",
+    "text": "`PromotionCode`: has also `OrderPromotion`, `SolidusPromotions`, `UsageClaims`, `call` and 7 more, lacks `PromotionUsageClaims`, `adjustments`, `downcase`, `restrict_with_error` and 2 more"
+   },
+   {
+    "line": 4,
+    "path": "promotions/app/jobs/solidus_promotions/promotion_code_batch_job.rb",
+    "text": "`PromotionCodeBatchJob`: has also `SolidusPromotions`, `config`, `e`, lacks `Config`, `Spree`, `error`, `promotions`"
+   },
+   {
+    "line": 5,
+    "path": "promotions/lib/controllers/backend/solidus_promotions/admin/promotion_code_batches_controller.rb",
+    "text": "`PromotionCodeBatchesController`: has also `BaseController`, `SolidusPromotions`, `build`, `build_resource` and 4 more, lacks `ResourceController`, `Spree`"
+   },
+   {
+    "line": 7,
+    "path": "promotions/lib/controllers/backend/solidus_promotions/admin/promotion_codes_controller.rb",
+    "text": "`PromotionCodesController`: has also `BaseController`, `PromotionCode`, `SolidusPromotions`, `before_action` and 6 more, lacks `Admin`, `ResourceController`, `Spree`"
+   },
+   {
+    "line": 4,
+    "path": "promotions/lib/controllers/admin/solidus_promotions/promotions_controller.rb",
+    "text": "`PromotionsController`: has also `SolidusPromotions`, `authorization_subject`, `has_benefits`, lacks `Spree`, `has_actions`"
+   },
+   {
+    "line": 36,
+    "path": "promotions/app/models/solidus_promotions/calculators/tiered_flat_rate.rb",
+    "text": "`TieredFlatRate`: has also `PromotionCalculator`, `ZERO`, `alias_method`, `compute_item` and 7 more, lacks `Hash`, `cast_to_d`, `compute`, `map` and 2 more"
+   },
+   {
+    "line": 41,
+    "path": "promotions/app/models/solidus_promotions/calculators/tiered_percent.rb",
+    "text": "`TieredPercent`: has also `PromotionCalculator`, `ZERO`, `alias_method`, `compute_item` and 7 more, lacks `Currency`, `Hash`, `Money`, `Order` and 9 more"
+   },
+   {
+    "line": 5,
+    "path": "promotions/app/models/solidus_promotions/conditions/user_role.rb",
+    "text": "`UserRole`: has also `Condition`, `freeze`, `order_eligible`, lacks `Order`, `PromotionRule`, `Spree`, `applicable` and 3 more"
+   },
+   {
+    "line": 4,
+    "path": "promotions/app/mailers/solidus_promotions/promotion_code_batch_mailer.rb",
+    "text": "`PromotionCodeBatchMailer`: the same names"
+   }
+  ],
+  "action": "If one replaces the other, finish that. If they are released apart, have something check the differences above. Else give these concepts one home."
+ },
+ {
+  "id": 4,
+  "kind": "written-twice",
+  "subject": "DistributedAmountsHandler",
+  "says": "is written down in 2 places, and they have begun to differ",
+  "exhibits": [
+   {
+    "line": 4,
+    "path": "core/app/models/spree/distributed_amounts_handler.rb",
+    "text": "`allocate`, `allocated_amounts`, `amount`, `distributed_amounts`, `elligible_amounts`, `id` and 12 more"
+   },
+   {
+    "line": 4,
+    "path": "promotions/app/models/solidus_promotions/distributed_amounts_handler.rb",
+    "text": "has also `discountable_amount`, lacks `id`, `line_item_ids`, `subtotal`, `sum`"
+   }
+  ],
+  "action": "Decide which is right. Keep one, or rename what is meant to be different."
+ }
+]
