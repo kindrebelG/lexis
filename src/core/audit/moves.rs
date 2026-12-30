@@ -1,8 +1,10 @@
 //! Files a change moved or renamed: one is gone, and another holds nearly the
-//! same. The lines that bring names in are left out, since a move changes them.
+//! same. The lines that bring names in are left out, since a move changes them,
+//! and comments, which many files share.
 
 use crate::core::reading::imports::Imports;
 use crate::core::reading::language::Lang;
+use crate::core::reading::scanner;
 use rayon::prelude::*;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -17,18 +19,20 @@ pub struct Document<'a> {
     pub lang: &'a Lang,
 }
 
-/// What a file says of its own, sorted: the lines that hold a word and bring
-/// no name in.
+/// What a file says of its own, sorted: what holds a word, is no comment and
+/// brings no name in.
 fn own_lines<'a>(d: &Document<'a>) -> Vec<&'a str> {
-    let imports = Imports::find(d.text, d.lang);
+    let bare = scanner::bare(d.text, d.lang);
+    let code = bare.without_comments.clone();
+    let imports = Imports::among(bare);
     let mut at = 0;
     let mut out = vec![];
-    for line in d.text.split_inclusive('\n') {
+    for line in code.split_inclusive('\n') {
         let begins = at + line.len() - line.trim_start().len();
         at += line.len();
         let line = line.trim();
         if line.contains(char::is_alphanumeric) && !imports.contains(begins) {
-            out.push(line);
+            out.push(&d.text[begins..begins + line.len()]);
         }
     }
     out.sort_unstable();

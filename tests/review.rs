@@ -194,3 +194,20 @@ fn a_file_rewritten_under_another_name_brings_nothing_in_that_the_old_one_did_no
     let r = between(&[("src/orders/till.ts", TILL)], &[("src/counter/drawer.ts", &rewritten)]);
     assert!(r.moved.is_empty() && r.findings.is_empty(), "{}", text(&r));
 }
+
+#[test]
+fn a_comment_beside_the_way_to_the_new_place_holds_nothing() {
+    let way = "// Moved to the counter; kept for those who still ask here.\nexport * from '../counter/till'\n";
+    let r = between(&[("src/orders/till.ts", TILL)], &[("src/orders/till.ts", way), ("src/counter/till.ts", TILL)]);
+    assert_eq!(moves(&r), [("src/orders/till.ts", "src/counter/till.ts")], "{}", text(&r));
+    assert!(r.findings.is_empty(), "{}", text(&r));
+}
+
+#[test]
+fn a_header_that_many_files_open_with_does_not_make_two_of_them_one() {
+    let header: String = (1..12).map(|n| format!("// Clause {n} of the licence.\n")).collect();
+    let one = format!("{header}export const till = 1\n");
+    let other = format!("{header}export const drawer = 2\n");
+    let r = between(&[("src/orders/till.ts", &one)], &[("src/orders/drawer.ts", &other)]);
+    assert!(r.moved.is_empty(), "{}", text(&r));
+}
