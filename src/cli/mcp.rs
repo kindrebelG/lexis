@@ -54,7 +54,7 @@ const DESIGN_TOOLS: &[Tool] = &[
     ("about", "Everything on one subject or name: what is named after it, who uses that, on which lines.", &["path", "subject", "limit"]),
     ("parts", "How far each directory can be worked on alone. With `part`: what others rely on in that directory, and what it relies on.", &["path", "part", "limit"]),
     ("review", "What a change broke and what it does to the boundaries: imports that no longer lead anywhere, dependencies the wrong way, database or service code in a new place, types and files that exist already. Default: uncommitted work against the last commit.", &["path", "from", "to"]),
-    ("fitness", "Whether a change made the architecture worse, at every depth of directories: a new loop, first contact with files, networks or databases, or a declared core that is no longer free of them. Default: uncommitted work against the last commit.", &["path", "from", "to"]),
+    ("fitness", "Whether a change made the architecture worse, at every depth of directories: a new loop, a relative import that now leads nowhere, first contact with files, networks or databases, or a declared core that is no longer free of them. Default: uncommitted work against the last commit.", &["path", "from", "to"]),
     ("conflicts", "Where two changes made at the same time break each other although git merges them. Default: this checkout, committed or not, against every other worktree.", &["path", "ours", "theirs", "against", "limit"]),
 ];
 

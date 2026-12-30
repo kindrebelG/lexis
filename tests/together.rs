@@ -92,6 +92,135 @@ fn fitness_stops_a_new_loop_and_a_core_that_reaches_outside() {
     assert!(run(&["main", "--allow"]).status.success());
 }
 
+/// `bill` uses `price`, committed.
+fn billed(name: &str) -> PathBuf {
+    let root = scratch(name);
+    git(&root, &["init", "-q", "-b", "main"]);
+    write(&root, "src/order/price.ts", "export function price() { return 1 }\n");
+    write(&root, "src/bill/bill.ts", "import { price } from '../order/price';\nexport function bill() { return price() }\n");
+    git(&root, &["add", "-A"]);
+    git(&root, &["commit", "-qm", "start"]);
+    root
+}
+
+fn fit(root: &Path, args: &[&str]) -> (bool, String) {
+    let out = Command::new(env!("CARGO_BIN_EXE_lexis")).arg("fitness").args(args).arg("--repo").arg(root).output().unwrap();
+    (out.status.success(), format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr)))
+}
+
+#[test]
+fn fitness_stops_a_file_moved_without_its_importers() {
+    let root = billed("moved");
+    std::fs::create_dir_all(root.join("src/money")).unwrap();
+    git(&root, &["mv", "src/order/price.ts", "src/money/price.ts"]);
+    let (ok, text) = fit(&root, &[]);
+    assert!(!ok && text.starts_with("1 thing got worse."), "{text}");
+    assert!(text.contains("1 relative import now leads nowhere"), "{text}");
+    assert!(text.contains("src/bill/bill.ts:1 `../order/price`"), "{text}");
+    // The same from what git holds.
+    git(&root, &["commit", "-qam", "moved"]);
+    let (ok, text) = fit(&root, &["HEAD~1", "HEAD"]);
+    assert!(!ok && text.contains("src/bill/bill.ts:1 `../order/price`"), "{text}");
+    // What led nowhere already is not news, though its file has moved since.
+    std::fs::create_dir_all(root.join("src/cart")).unwrap();
+    git(&root, &["mv", "src/bill/bill.ts", "src/cart/bill.ts"]);
+    let (ok, text) = fit(&root, &[]);
+    assert!(ok && text.starts_with("Nothing got worse."), "{text}");
+}
+
+#[test]
+fn fitness_stops_a_python_file_moved_without_its_importers() {
+    let root = scratch("moved-python");
+    let before = scratch("moved-python-before");
+    let user = "from .price import price\n\ndef bill():\n    return price()\n";
+    write(&before, "shop/bill.py", user);
+    write(&before, "shop/price.py", "def price():\n    return 1\n");
+    write(&root, "shop/bill.py", user);
+    write(&root, "shop/money/price.py", "def price():\n    return 1\n");
+    let (ok, text) = fit(&root, &[before.to_str().unwrap(), root.to_str().unwrap()]);
+    assert!(!ok && text.contains("shop/bill.py:1 `.price`"), "{text}");
+}
+
+#[test]
+fn fitness_stops_a_move_out_of_a_module_that_stays() {
+    let user = "from . import price\n\ndef bill():\n    return price.price()\n";
+    let price = "def price():\n    return 1\n";
+    let (before, after) = (scratch("moved-member-before"), scratch("moved-member-after"));
+    for (at, to) in [(&before, "shop/price.py"), (&after, "shop/money/price.py")] {
+        write(at, "shop/__init__.py", "");
+        write(at, "shop/bill.py", user);
+        write(at, to, price);
+    }
+    let (ok, text) = fit(&after, &[before.to_str().unwrap(), after.to_str().unwrap()]);
+    assert!(!ok && text.contains("shop/bill.py:1 `price` from `.`"), "{text}");
+    // The file stays and what was in it has gone elsewhere.
+    let root = billed("moved-name");
+    write(&root, "src/order/price.ts", "export const rate = 1\n");
+    write(&root, "src/money/price.ts", "export function price() { return 1 }\n");
+    let (ok, text) = fit(&root, &[]);
+    assert!(!ok && text.contains("1 relative import now leads nowhere") && text.contains("src/bill/bill.ts:1 `price` from `../order/price`"), "{text}");
+}
+
+#[test]
+fn model_says_in_one_line_that_imports_lead_nowhere() {
+    let root = billed("model-nowhere");
+    let at = root.to_str().unwrap();
+    assert!(!ok(&["model", at]).contains("nowhere"));
+    std::fs::remove_file(root.join("src/order/price.ts")).unwrap();
+    let out = ok(&["model", at]);
+    assert!(out.contains("\n1 relative import leads nowhere: `../order/price` at src/bill/bill.ts:1\n"), "{out}");
+    write(&root, "src/bill/list.ts", "import './gone';\n");
+    let out = ok(&["model", at]);
+    assert!(out.contains("\n2 relative imports lead nowhere, the first `../order/price` at src/bill/bill.ts:1\n"), "{out}");
+}
+
+#[test]
+fn fitness_says_nothing_of_packages_assets_and_what_tools_make() {
+    let root = billed("made");
+    write(&root, ".gitignore", "src/bill/settings.ts\nshop/_version.py\n");
+    for (path, text) in [("src/bill/fixtures/sample.ts", "export const sample = 1\n"), ("src/bill/list/index.ts", "export const list = 1\n"), ("src/bill/rates.json", "{}")] {
+        write(&root, path, text);
+    }
+    let asked = [
+        "react", "@shop/money", "~/money", "./logo.svg", "./gone.css", "./table.module.scss?inline", "./rates.json", "./settings", "./$types", "./+types/bill",
+        "../generated/client", "./dist/index.js", "./fixtures/sample", "./list", "../order/price.js", ".",
+    ];
+    write(&root, "src/bill/index.ts", "export const index = 1\n");
+    write(&root, "src/bill/more.ts", &asked.iter().enumerate().map(|(i, m)| format!("import a{i} from '{m}';\n")).collect::<String>());
+    write(&root, "shop/about.py", "from . import nothing\nfrom ._version import version\n");
+    // A bundle as a build left it: what it asks for is inside it.
+    write(&root, "public/import.e3a73ef4.js", "const trees = require('./trees');\n");
+    let (ok, text) = fit(&root, &[]);
+    assert!(ok && text.starts_with("Nothing got worse."), "{text}");
+    git(&root, &["add", "-A"]);
+    git(&root, &["commit", "-qm", "more"]);
+    let (ok, text) = fit(&root, &["HEAD~1", "HEAD"]);
+    assert!(ok && text.starts_with("Nothing got worse."), "{text}");
+}
+
+#[test]
+fn model_names_the_files_of_the_largest_circles() {
+    let root = scratch("model-circles");
+    let one = |at: &str, used: &[&str]| {
+        let name = |p: &str| p.rsplit('/').next().unwrap().to_string();
+        let imports: String = used.iter().map(|u| format!("import {{ {0} }} from './{0}';\n", u)).collect();
+        let calls: String = used.iter().map(|u| format!("{u}(); ")).collect();
+        write(&root, &format!("{at}.ts"), &format!("{imports}export function {}() {{ {calls}}}\n", name(at)));
+    };
+    // Each of eight uses the next, and all of them `hub`, which leads back.
+    let ring = ["a", "b", "c", "d", "e", "f", "g"];
+    for (i, f) in ring.iter().enumerate() {
+        one(&format!("src/big/{f}"), &[ring[(i + 1) % ring.len()], "hub"]);
+    }
+    one("src/big/hub", &["a"]);
+    one("src/post/letter", &["mail"]);
+    one("src/post/mail", &["letter"]);
+    one("src/post/alone", &[]);
+    let out = ok(&["model", root.to_str().unwrap()]);
+    // The most tied first.
+    assert!(out.contains("The largest holds 8\n      8 files in src/big: hub.ts, a.ts, b.ts, c.ts, d.ts, e.ts and 2 more\n      2 files in src/post: letter.ts, mail.ts\n"), "{out}");
+}
+
 #[test]
 fn an_agent_gets_the_same_text() {
     let (shop, beside) = shop("mcp-together");

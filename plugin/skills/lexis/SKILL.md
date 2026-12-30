@@ -11,7 +11,7 @@ lexis reads TypeScript, JavaScript, Rust, Python and Go, takes about a second, a
 | What is wrong with its design, with the lines | `lexis audit . --brief`, then `--page 2` |
 | Everything about one name | `lexis about . NAME` |
 | Did I break an import, or bend a boundary (run it after every move or rename) | `lexis review`, or `lexis review main..HEAD` |
-| Did the architecture get worse: new loops, a core that touches files or a database | `lexis fitness main` |
+| Did the architecture get worse: new loops, relative imports that now lead nowhere, a core that touches files or a database | `lexis fitness main` |
 | Does what others changed break what I wrote, though git merges it | `lexis conflicts --branches` before merging; without arguments, against all worktrees |
 | What much of the code leads to and no test runs | the end of `lexis model .`, once tests have written `lcov.info` or `coverage/lcov.info` (else `--runs FILE`) |
 | A page for a person | `lexis model . --html FILE --open` |

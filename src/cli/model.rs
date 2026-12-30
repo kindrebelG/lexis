@@ -1,6 +1,7 @@
 //! `lexis model`: the repository as one model, and what it says.
 
 use super::history;
+use super::versions::Version;
 use super::output::say;
 use super::wiring::dictionary;
 use anyhow::{Context, Result};
@@ -12,15 +13,16 @@ use lexis::adapters::runs::{self, Runs};
 use lexis::core::vocabulary::dictionary::{Dict, Layer};
 use lexis::core::vocabulary::words::parts;
 use lexis_insight::copies::copies;
+use lexis_insight::loose::Lost;
 use lexis_insight::rings::Rings;
 use lexis_insight::traffic::Traffic;
 use lexis_insight::twins::{twins, Twins};
 use lexis_insight::{insight, Insight, Vocabulary};
-use lexis_model::Model;
+use lexis_model::{Model, Place};
 use lexis_tree::{Files, Language};
 use lexis::ports::Past;
 use serde_json::{json, Value};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 pub(super) const LANGUAGES: &[&dyn Language] = &[&lexis_lang_typescript::TypeScript, &lexis_lang_rust::Rust, &lexis_lang_python::Python, &lexis_lang_go::Go,
@@ -30,6 +32,12 @@ pub(super) const LANGUAGES: &[&dyn Language] = &[&lexis_lang_typescript::TypeScr
 
 /// Of parts that seem to do the same job, how many are shown.
 const TWINS: usize = 3;
+/// Of the circles of files, how many have their files named, and how many of
+/// each are.
+const CIRCLES: usize = 3;
+const NAMED: usize = 6;
+/// Of the ways round between parts, how many are shown.
+const CUTS: usize = 5;
 /// And of functions no test runs.
 const UNTESTED: usize = 8;
 const LATELY: i64 = 90 * 24 * 3600;
@@ -124,7 +132,7 @@ pub fn model(path: &Path, tests: bool, most: usize, html: Option<&Path>, open: b
             super::output::browse(file.as_os_str());
         }
     }
-    print!("{}", told(path, &words, &files, &model, &found, &rings, most));
+    print!("{}", told(path, &words, &files, &model, &lost(path, &model)?, &found, &rings, most));
     print!("{}", untested(&model, ran(path, report, &model)?.as_ref()));
     Ok(())
 }
@@ -135,12 +143,21 @@ pub fn report(path: &Path, tests: bool, most: usize) -> Result<String> {
     let words = Words(dictionary(&[])?);
     let found = insight(&model, &words);
     let rings = Rings::of(&model, &words);
-    Ok(told(path, &words, &files, &model, &found, &rings, most) + &untested(&model, ran(path, None, &model)?.as_ref()))
+    Ok(told(path, &words, &files, &model, &lost(path, &model)?, &found, &rings, most) + &untested(&model, ran(path, None, &model)?.as_ref()))
 }
 
-fn told(path: &Path, words: &Words, files: &Checkout, model: &Model, found: &Insight, rings: &Rings, most: usize) -> String {
+fn lost(path: &Path, model: &Model) -> Result<Vec<Lost>> {
+    Version::Directory(path.into()).lost(model)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn told(path: &Path, words: &Words, files: &Checkout, model: &Model, lost: &[Lost], found: &Insight, rings: &Rings, most: usize) -> String {
     let mut out = String::new();
     say!(out, "{} files, {} uses resolved", model.paths.len(), model.links.len());
+    if let Some(first) = lost.first() {
+        let (leads, which) = match lost.len() { 1 => ("import leads nowhere", ":"), _ => ("imports lead nowhere", ", the first") };
+        say!(out, "{} relative {leads}{which} `{}` at {}:{}", lost.len(), first.module, first.path, first.line);
+    }
     shape(&mut out, model, rings);
     if !found.concepts.is_empty() {
         say!(out, "\nBuilt around");
@@ -222,16 +239,14 @@ fn shape(out: &mut String, model: &Model, r: &Rings) {
         None => say!(out, "  no circular links: no file uses one that, directly or through others, uses it"),
         Some(c) => say!(out, "  {circled} of {} files are in a circle: each uses the others, directly or through others. The largest holds {}", model.paths.len(), c.len()),
     }
+    for c in r.circles.iter().take(CIRCLES) {
+        say!(out, "      {}", circle(model, c));
+    }
     let (with, against) = r.ways();
     if against > 0 {
         say!(out, "  between parts, {against} of {} uses close a circle:", with + against);
     }
-    let mut back: Vec<_> = r.uses.iter().filter(|u| u.against && r.circular(u)).collect();
-    back.sort_by_key(|u| std::cmp::Reverse(u.count));
-    for u in back.iter().take(5) {
-        let what = if u.of.node == 0 { &model.paths[u.of.file as usize] } else { model.name(u.of) };
-        say!(out, "      {} -> {}, {} times, as `{what}` at {}:{}", r.parts[u.from].name, r.parts[u.to].name, u.count, model.paths[u.at.file as usize], model.line(u.at));
-    }
+    back_and_forth(out, model, r);
     say!(out, "  {}% of the code reaches no files, network, database or other program, directly or through what it uses", (100.0 * r.free as f64 / r.lines.max(1) as f64).round());
     let mut deep: Vec<_> = r.parts.iter().filter(|p| !p.outside.is_empty() && p.step > 0).collect();
     deep.sort_by_key(|p| std::cmp::Reverse((p.step, p.lines)));
@@ -241,6 +256,44 @@ fn shape(out: &mut String, model: &Model, r: &Rings) {
     for p in deep.iter().take(4) {
         say!(out, "      {} ({} steps in): {}", p.name, p.step, p.outside.iter().take(4).cloned().collect::<Vec<_>>().join(", "));
     }
+}
+
+/// What to cut where parts use each other, and what else closes a circle.
+fn back_and_forth(out: &mut String, model: &Model, r: &Rings) {
+    let what = |of: Place| if of.node == 0 { model.paths[of.file as usize].clone() } else { model.name(of).to_string() };
+    let name = |part: usize| &r.parts[part].name;
+    let cuts = r.cuts(model);
+    for c in cuts.iter().take(CUTS) {
+        let imports = match c.imports { 1 => "1 import".into(), n => format!("{n} imports") };
+        let only = if c.types { ", only types" } else { "" };
+        say!(out, "      {} -> {} rests on {imports}{only}, as `{}` at {}:{}; the way back on {}", name(c.from), name(c.to), what(c.of), model.paths[c.at.file as usize], c.line, c.back);
+    }
+    // Longer ways round, where no two use each other.
+    let paired = |a: usize, b: usize| r.uses.iter().any(|u| u.from == b && u.to == a && !u.within);
+    let mut long: Vec<_> = r.uses.iter().filter(|u| u.against && r.circular(u) && !paired(u.from, u.to)).collect();
+    long.sort_by_key(|u| std::cmp::Reverse(u.count));
+    for u in long.iter().take(CUTS.saturating_sub(cuts.len())) {
+        say!(out, "      {} -> {}, {} times, as `{}` at {}:{}", name(u.from), name(u.to), u.count, what(u.of), model.paths[u.at.file as usize], model.line(u.at));
+    }
+}
+
+/// The files of a circle in a line, those tied to most of the others first.
+fn circle(model: &Model, files: &[u32]) -> String {
+    let inside: BTreeSet<u32> = files.iter().copied().collect();
+    let pairs: BTreeSet<(u32, u32)> = model.links.iter().map(|l| (l.from.file, l.to.file)).filter(|(a, b)| a != b && inside.contains(a) && inside.contains(b)).collect();
+    let mut ties: BTreeMap<u32, usize> = BTreeMap::new();
+    pairs.iter().for_each(|(a, b)| [a, b].into_iter().for_each(|f| *ties.entry(*f).or_default() += 1));
+    let mut most: Vec<u32> = files.to_vec();
+    most.sort_by_key(|f| (std::cmp::Reverse(ties.get(f).copied().unwrap_or(0)), *f));
+    // The directory they all lie in is said once.
+    let paths: Vec<&str> = files.iter().map(|f| model.paths[*f as usize].as_str()).collect();
+    let shared = std::iter::successors(paths[0].rsplit_once('/').map(|p| p.0), |d| d.rsplit_once('/').map(|p| p.0))
+        .find(|d| paths.iter().all(|p| p.strip_prefix(d).is_some_and(|rest| rest.starts_with('/'))));
+    let cut = shared.map_or(0, |d| d.len() + 1);
+    let names: Vec<&str> = most.iter().take(NAMED).map(|f| &model.paths[*f as usize][cut..]).collect();
+    let within = shared.map_or(String::new(), |d| format!(" in {d}"));
+    let more = if files.len() > names.len() { format!(" and {} more", files.len() - names.len()) } else { String::new() };
+    format!("{} files{within}: {}{more}", files.len(), names.join(", "))
 }
 
 /// A line of a file, as far as it helps to recognise it.

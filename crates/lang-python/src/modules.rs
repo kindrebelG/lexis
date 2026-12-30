@@ -1,7 +1,7 @@
 //! Which file a Python module is.
 
-use lexis_sitter::{join, parent};
-use lexis_tree::{Files, Resolver};
+use lexis_sitter::{join, parent, reach};
+use lexis_tree::{Files, Resolver, Wanted};
 
 pub struct Modules<'a> {
     pub files: &'a dyn Files,
@@ -42,6 +42,19 @@ impl Resolver for Modules<'_> {
             found.retain(|p| p.ends_with(&format!("/{path}/__init__.py")));
         }
         if found.len() == 1 { found } else { vec![] }
+    }
+
+    fn wanted(&self, module: &str, from: &str) -> Option<Wanted> {
+        let dots = module.len() - module.trim_start_matches('.').len();
+        // `from . import x` names the directory the file is in, which is there.
+        if dots == 0 || dots == module.len() {
+            return None;
+        }
+        let stem = reach(parent(from), &format!("{}{}", "../".repeat(dots - 1), module[dots..].replace('.', "/")));
+        let with = |endings: &[&str]| endings.iter().map(|e| format!("{stem}{e}")).collect();
+        // A directory is a package though it has no `__init__.py`, and part of
+        // one may be written in C.
+        Some(Wanted { source: with(&[".py", "/__init__.py"]), other: with(&[".pyi", ".pyx", ".pxd", ".pyd", ".so", ".c", "/"]) })
     }
 
     fn inner(&self, module: &str, name: &str, from: &str) -> Vec<String> {

@@ -4,9 +4,9 @@
 
 mod link;
 
-use lexis_tree::{Files, Kind, Language, Unit};
+use lexis_tree::{Files, Kind, Language, Unit, Wanted};
 use rayon::prelude::*;
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeSet, HashMap, HashSet};
 
 /// A node of a file.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -51,6 +51,17 @@ pub struct Asked {
     pub leads: bool,
 }
 
+/// A relative import that names no file of the code.
+#[derive(Clone, Debug)]
+pub struct Nowhere {
+    pub file: u32,
+    pub line: u32,
+    /// The module as it is written there.
+    pub module: String,
+    /// What would have to be there, for whoever can tell whether it is.
+    pub wanted: Wanted,
+}
+
 pub struct Model {
     /// Sorted.
     pub paths: Vec<String>,
@@ -58,6 +69,8 @@ pub struct Model {
     /// In order of `from`.
     pub links: Vec<Link>,
     pub asked: Vec<Asked>,
+    /// In order of file and import.
+    pub nowhere: Vec<Nowhere>,
     /// For each file, what of its language's ways to the outside it uses.
     pub outside: Vec<BTreeSet<String>>,
 }
@@ -83,9 +96,10 @@ impl Model {
             units.push(unit);
         }
         let outside = units.par_iter().zip(&spoken).map(|(u, l)| languages[*l].outside().used_by(u)).collect();
-        let mut model = Model { paths, units, links: vec![], asked: vec![], outside };
+        let mut model = Model { paths, units, links: vec![], asked: vec![], nowhere: vec![], outside };
         let resolvers: Vec<_> = languages.iter().map(|l| l.resolver(files)).collect();
         (model.links, model.asked) = link::links(&model, &|file| &*resolvers[spoken[file as usize]]);
+        model.nowhere = nowhere(&model, &|file| &*resolvers[spoken[file as usize]]);
         model
     }
 
@@ -117,6 +131,18 @@ impl Model {
     pub fn owner(&self, p: Place) -> Place {
         self.around(p).find(|at| self.kind(*at).is_definition() && !self.name(*at).is_empty()).unwrap_or(p.beside(0))
     }
+}
+
+/// The imports of which nothing leads to a file of the code.
+fn nowhere<'r>(model: &Model, resolver: &dyn Fn(u32) -> &'r dyn lexis_tree::Resolver) -> Vec<Nowhere> {
+    let found: HashSet<(u32, u32)> = model.asked.iter().filter(|a| a.at.is_some() || a.leads).map(|a| (a.file, a.import)).collect();
+    let mut seen = HashSet::new();
+    model.asked.iter().filter(|a| !found.contains(&(a.file, a.import)) && seen.insert((a.file, a.import))).filter_map(|a| {
+        let unit = &model.units[a.file as usize];
+        let module = unit.word(unit.imports[a.import as usize].module);
+        let wanted = resolver(a.file).wanted(module, &model.paths[a.file as usize])?;
+        Some(Nowhere { file: a.file, line: a.line, module: module.into(), wanted })
+    }).collect()
 }
 
 /// Whether the first lines say that nobody should edit the rest.

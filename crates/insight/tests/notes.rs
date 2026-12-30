@@ -539,3 +539,27 @@ fn a_name_an_import_at_run_time_no_longer_finds_is_a_loose_end() {
         assert_eq!(found, [("src/cart.ts".into(), "./price".into(), vec!["price".into()], vec![])], "{}", user.1);
     }
 }
+
+#[test]
+fn the_cheaper_cut_of_a_circle_is_the_way_that_rests_on_fewer_imports() {
+    let mut files: Vec<(String, String)> = vec![];
+    // Three files of the shop each take a function of `money`.
+    for name in ["cart", "list", "till"] {
+        files.push((format!("src/shop/{name}.ts"), format!("import {{ round }} from '../money/round';\nexport interface {0} {{ sum: number }}\nexport function {name}() {{ return round(1) }}\n", name.to_uppercase())));
+    }
+    files.push(("src/money/round.ts".into(), "export function round(n: number) { return n }\n".into()));
+    // One file of `money` names a type of the shop, over and over.
+    files.push(("src/money/show.ts".into(), "\nimport { CART } from '../shop/cart';\nexport function a(c: CART, d: CART) { return c.sum }\nexport function b(c: CART, d: CART) { return c.sum }\n".into()));
+    // Enough others that no folder has to be opened.
+    for i in 0..8 {
+        files.push((format!("src/other{i}/x.ts"), "export const x = 1\n".repeat(20)));
+    }
+    let files: Vec<(&str, &str)> = files.iter().map(|(p, t)| (p.as_str(), t.as_str())).collect();
+    let m = model(&files);
+    let r = lexis_insight::rings::Rings::of(&m, &Shop);
+    let cuts = r.cuts(&m);
+    let [cut] = &cuts[..] else { panic!("one pair uses each other, not {}", cuts.len()) };
+    let name = |p: usize| r.parts[p].name.as_str();
+    assert_eq!((name(cut.from), name(cut.to), cut.imports, cut.types, cut.back), ("src/money", "src/shop", 1, true, 3));
+    assert_eq!((m.paths[cut.at.file as usize].as_str(), cut.line), ("src/money/show.ts", 2));
+}

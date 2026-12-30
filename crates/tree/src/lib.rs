@@ -231,6 +231,17 @@ pub trait Files: Sync {
     }
 }
 
+/// What would have to be there for a relative import to lead somewhere, as
+/// paths from the root. One that is outside the root starts with `..`, and one
+/// that is a directory ends in `/`.
+#[derive(Clone, Debug, Default)]
+pub struct Wanted {
+    /// Where its source would be written by hand.
+    pub source: Vec<String>,
+    /// What would do as well.
+    pub other: Vec<String>,
+}
+
 /// Turns module names into the files behind them. Made once per repository, so
 /// that configuration is read once.
 pub trait Resolver: Sync + Send {
@@ -251,6 +262,12 @@ pub trait Resolver: Sync + Send {
     /// Whether `from` may use even what `of` only brought in for itself.
     fn sees(&self, _from: &str, _of: &str) -> bool {
         false
+    }
+
+    /// What a relative module names. `None` when it is not relative, or does
+    /// not name code: an asset, or what a tool makes up as it builds.
+    fn wanted(&self, _module: &str, _from: &str) -> Option<Wanted> {
+        None
     }
 
     /// Files whose names can be used without importing them.

@@ -7,7 +7,11 @@ use super::wiring::dictionary;
 use anyhow::Result;
 use lexis::adapters::git;
 use lexis_insight::fitness::{breaks, Break, Fitness};
+use lexis_insight::loose::{left, since, Lost};
 use std::path::{Path, PathBuf};
+
+/// Of the imports that now lead nowhere, how many are named.
+const LOST: usize = 10;
 
 /// Declares the core: a line `core DIRECTORY` for each.
 const RULES: &str = ".lexis.fitness";
@@ -41,12 +45,22 @@ pub fn fitness(a: FitnessArgs) -> Result<()> {
 pub fn report(repo: &Path, before: Option<&str>, after: Option<&str>) -> Result<(String, bool)> {
     let (old, new) = Version::pair(repo, before, after)?;
     let words = Words(dictionary(&[])?);
-    let of = |v: &Version| -> Result<Fitness> { Ok(Fitness::of(&v.model(false)?, &words)) };
+    let of = |v: &Version| -> Result<_> {
+        let model = v.model(false)?;
+        Ok((Fitness::of(&model, &words), v.lost(&model)?, model))
+    };
     let (was, is) = rayon::join(|| of(&old), || of(&new));
-    let (was, is) = (was?, is?);
+    let ((was, lost_then, then), (is, lost_now, now)) = (was?, is?);
     let core = core(repo, &new);
     let found = breaks(&was, &is, &core);
-    Ok((told(&was, &is, &core, &found), !found.is_empty()))
+    let mut lost = since(&then, &lost_then, &now, &lost_now);
+    // What a moved file leaves in a package or a barrel that stays.
+    let members = left(&then, &now, &|p| new.has(p));
+    let nowhere = [lost_then.len(), lost_now.len() + members.len()];
+    lost.extend(members);
+    lost.sort_by(|a, b| (&a.path, a.line).cmp(&(&b.path, b.line)));
+    let text = told(&was, &is, &core, &found, &lost, nowhere);
+    Ok((text, !found.is_empty() || !lost.is_empty()))
 }
 
 /// One of them in a line.
@@ -90,12 +104,25 @@ pub fn json(found: &[Break]) -> serde_json::Value {
     }).collect()
 }
 
-fn told(was: &Fitness, is: &Fitness, core: &[String], found: &[Break]) -> String {
+fn told(was: &Fitness, is: &Fitness, core: &[String], found: &[Break], lost: &[Lost], nowhere: [usize; 2]) -> String {
     let mut out = String::new();
-    match found.len() {
+    match found.len() + usize::from(!lost.is_empty()) {
         0 => say!(out, "Nothing got worse."),
         1 => say!(out, "1 thing got worse."),
         n => say!(out, "{n} things got worse."),
+    }
+    // First: without their links the numbers look better than they are.
+    if !lost.is_empty() {
+        let (imports, lead, they) = match lost.len() { 1 => ("import", "leads", "it"), _ => ("imports", "lead", "they") };
+        say!(out, "\n  {} relative {imports} now {lead} nowhere. What {they} linked is missing from the numbers below.", lost.len());
+        for l in lost.iter().take(LOST) {
+            let names: String = l.names.iter().map(|n| format!("`{n}` ")).collect();
+            let from = if names.is_empty() { "" } else { "from " };
+            say!(out, "    {}:{} {names}{from}`{}`", l.path, l.line, l.module);
+        }
+        if lost.len() > LOST {
+            say!(out, "    and {} more", lost.len() - LOST);
+        }
     }
     found.iter().for_each(|b| {
         say!(out);
@@ -107,6 +134,7 @@ fn told(was: &Fitness, is: &Fitness, core: &[String], found: &[Break]) -> String
     row("pairs of directories in a loop", was.loops().len(), is.loops().len());
     row("directories free of the outside", clean(was), clean(is));
     row("of directories", was.directories.len(), is.directories.len());
+    row("relative imports leading nowhere", nowhere[0], nowhere[1]);
     if core.is_empty() {
         say!(out, "\n  No core is declared. A line `core src/domain` in {RULES} keeps that directory free of files,\n  networks, databases and other programs, through what it calls as well.");
     }

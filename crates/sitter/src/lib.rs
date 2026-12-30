@@ -124,6 +124,19 @@ pub fn join(dir: &str, path: &str) -> String {
     parts.join("/")
 }
 
+/// As `join`, but what leads out of the root keeps saying so.
+pub fn reach(dir: &str, path: &str) -> String {
+    let mut parts: Vec<&str> = dir.split('/').filter(|p| !p.is_empty()).collect();
+    for p in path.split('/') {
+        match p {
+            "" | "." => {}
+            ".." if parts.last().is_some_and(|l| *l != "..") => { parts.pop(); }
+            p => parts.push(p),
+        }
+    }
+    parts.join("/")
+}
+
 pub fn lines(node: Node) -> (u32, u32) {
     (node.start_position().row as u32 + 1, node.end_position().row as u32 + 1)
 }

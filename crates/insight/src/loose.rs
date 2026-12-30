@@ -1,5 +1,6 @@
 //! Loose ends: imports that led somewhere before a change and lead nowhere
 //! after it. Whoever moved, renamed or took away what they name forgot them.
+//! And relative imports that lead nowhere at all, with those that are new.
 
 use lexis_model::Model;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -14,6 +15,34 @@ pub struct Loose {
     pub names: Vec<String>,
     /// Where these are declared now, if that is clear.
     pub now: Vec<String>,
+}
+
+/// A relative import that leads nowhere.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Lost {
+    pub path: String,
+    pub line: u32,
+    /// The module as it is written there.
+    pub module: String,
+    /// What is no longer in it; empty when the module itself is not there.
+    pub names: Vec<String>,
+}
+
+/// Those of `is` that did not lead nowhere before. A file that has moved takes
+/// what already did with it.
+pub fn since(old: &Model, was: &[Lost], new: &Model, is: &[Lost]) -> Vec<Lost> {
+    let (before, after): (BTreeSet<&str>, BTreeSet<&str>) = (old.paths.iter().map(String::as_str).collect(), new.paths.iter().map(String::as_str).collect());
+    let known = |l: &Lost| was.iter().filter(|w| w.module == l.module).any(|w| {
+        w.path == l.path || !before.contains(l.path.as_str()) && !after.contains(w.path.as_str()) && called(&w.path) == called(&l.path)
+    });
+    is.iter().filter(|l| !known(l)).cloned().collect()
+}
+
+/// Relative imports of a module that is still there, for names that no longer
+/// are: they led somewhere before the change.
+pub fn left(old: &Model, new: &Model, is_left: &dyn Fn(&str) -> bool) -> Vec<Lost> {
+    let found = loose(old, new, is_left).into_iter().filter(|l| l.module.starts_with('.') && !l.names.is_empty());
+    found.map(|l| Lost { path: l.path, line: l.line, module: l.module, names: l.names }).collect()
 }
 
 type Asked<'a> = (&'a str, &'a str, &'a str);
