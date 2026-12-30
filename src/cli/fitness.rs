@@ -7,7 +7,7 @@ use super::wiring::dictionary;
 use anyhow::Result;
 use lexis::adapters::git;
 use lexis_insight::fitness::{breaks, Break, Fitness};
-use lexis_insight::loose::{since, Lost};
+use lexis_insight::loose::{left, since, Lost};
 use std::path::{Path, PathBuf};
 
 /// Of the imports that now lead nowhere, how many are named.
@@ -53,8 +53,13 @@ pub fn report(repo: &Path, before: Option<&str>, after: Option<&str>) -> Result<
     let ((was, lost_then, then), (is, lost_now, now)) = (was?, is?);
     let core = core(repo, &new);
     let found = breaks(&was, &is, &core);
-    let lost = since(&then, &lost_then, &now, &lost_now);
-    let text = told(&was, &is, &core, &found, &lost, [lost_then.len(), lost_now.len()]);
+    let mut lost = since(&then, &lost_then, &now, &lost_now);
+    // What a moved file leaves in a package or a barrel that stays.
+    let members = left(&then, &now, &|p| new.has(p));
+    let nowhere = [lost_then.len(), lost_now.len() + members.len()];
+    lost.extend(members);
+    lost.sort_by(|a, b| (&a.path, a.line).cmp(&(&b.path, b.line)));
+    let text = told(&was, &is, &core, &found, &lost, nowhere);
     Ok((text, !found.is_empty() || !lost.is_empty()))
 }
 
@@ -110,7 +115,11 @@ fn told(was: &Fitness, is: &Fitness, core: &[String], found: &[Break], lost: &[L
     if !lost.is_empty() {
         let (imports, lead, they) = match lost.len() { 1 => ("import", "leads", "it"), _ => ("imports", "lead", "they") };
         say!(out, "\n  {} relative {imports} now {lead} nowhere. What {they} linked is missing from the numbers below.", lost.len());
-        lost.iter().take(LOST).for_each(|l| say!(out, "    {}:{} `{}`", l.path, l.line, l.module));
+        for l in lost.iter().take(LOST) {
+            let names: String = l.names.iter().map(|n| format!("`{n}` ")).collect();
+            let from = if names.is_empty() { "" } else { "from " };
+            say!(out, "    {}:{} {names}{from}`{}`", l.path, l.line, l.module);
+        }
         if lost.len() > LOST {
             say!(out, "    and {} more", lost.len() - LOST);
         }

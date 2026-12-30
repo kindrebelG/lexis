@@ -24,6 +24,8 @@ pub struct Lost {
     pub line: u32,
     /// The module as it is written there.
     pub module: String,
+    /// What is no longer in it; empty when the module itself is not there.
+    pub names: Vec<String>,
 }
 
 /// Those of `is` that did not lead nowhere before. A file that has moved takes
@@ -34,6 +36,13 @@ pub fn since(old: &Model, was: &[Lost], new: &Model, is: &[Lost]) -> Vec<Lost> {
         w.path == l.path || !before.contains(l.path.as_str()) && !after.contains(w.path.as_str()) && called(&w.path) == called(&l.path)
     });
     is.iter().filter(|l| !known(l)).cloned().collect()
+}
+
+/// Relative imports of a module that is still there, for names that no longer
+/// are: they led somewhere before the change.
+pub fn left(old: &Model, new: &Model, is_left: &dyn Fn(&str) -> bool) -> Vec<Lost> {
+    let found = loose(old, new, is_left).into_iter().filter(|l| l.module.starts_with('.') && !l.names.is_empty());
+    found.map(|l| Lost { path: l.path, line: l.line, module: l.module, names: l.names }).collect()
 }
 
 type Asked<'a> = (&'a str, &'a str, &'a str);

@@ -142,6 +142,26 @@ fn fitness_stops_a_python_file_moved_without_its_importers() {
 }
 
 #[test]
+fn fitness_stops_a_move_out_of_a_module_that_stays() {
+    let user = "from . import price\n\ndef bill():\n    return price.price()\n";
+    let price = "def price():\n    return 1\n";
+    let (before, after) = (scratch("moved-member-before"), scratch("moved-member-after"));
+    for (at, to) in [(&before, "shop/price.py"), (&after, "shop/money/price.py")] {
+        write(at, "shop/__init__.py", "");
+        write(at, "shop/bill.py", user);
+        write(at, to, price);
+    }
+    let (ok, text) = fit(&after, &[before.to_str().unwrap(), after.to_str().unwrap()]);
+    assert!(!ok && text.contains("shop/bill.py:1 `price` from `.`"), "{text}");
+    // The file stays and what was in it has gone elsewhere.
+    let root = billed("moved-name");
+    write(&root, "src/order/price.ts", "export const rate = 1\n");
+    write(&root, "src/money/price.ts", "export function price() { return 1 }\n");
+    let (ok, text) = fit(&root, &[]);
+    assert!(!ok && text.contains("1 relative import now leads nowhere") && text.contains("src/bill/bill.ts:1 `price` from `../order/price`"), "{text}");
+}
+
+#[test]
 fn model_says_in_one_line_that_imports_lead_nowhere() {
     let root = billed("model-nowhere");
     let at = root.to_str().unwrap();

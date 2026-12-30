@@ -115,7 +115,7 @@ impl Version {
         let inside: Vec<String> = gone.iter().flat_map(|n| &n.wanted.source).filter(|p| !p.starts_with("../")).cloned().collect();
         let made = git::ignored(at, &inside);
         Ok(gone.into_iter().filter(|n| !n.wanted.source.iter().any(|p| made.contains(p)))
-            .map(|n| Lost { path: model.paths[n.file as usize].clone(), line: n.line, module: n.module.clone() }).collect())
+            .map(|n| Lost { path: model.paths[n.file as usize].clone(), line: n.line, module: n.module.clone(), names: vec![] }).collect())
     }
 
     pub fn model(&self, tests: bool) -> Result<Model> {
