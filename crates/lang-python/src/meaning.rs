@@ -33,6 +33,10 @@ impl Meaning for Script {
                 });
             }
             "function_definition" => {
+                // A module that answers for names it does not declare.
+                if w.part(n, "name") == "__getattr__" && !w.out.is_within(|k| matches!(k, Kind::Function | Kind::Type)) {
+                    w.out.mark_partial();
+                }
                 declare(Kind::Function, n, w, |w| {
                     promise(n, w);
                     if let Some(p) = n.child_by_field_name("parameters") {
@@ -55,7 +59,16 @@ impl Meaning for Script {
                 let (name, via) = n.child_by_field_name("left").map(|l| target(l, w)).unwrap_or_default();
                 w.add(Kind::Change, name, &via, n, |w| w.inside(n));
             }
-            "call" => call(n, w),
+            "call" => {
+                if w.part(n, "function") == "globals" {
+                    w.out.mark_partial();
+                }
+                call(n, w)
+            }
+            "subscript" if w.text(n) == "sys.modules[__name__]" => {
+                w.out.mark_partial();
+                w.inside(n);
+            }
             "attribute" => {
                 let (name, via) = target(n, w);
                 w.add(Kind::Access, name, &via, n, |w| w.inside_but(n, &["attribute"]));
@@ -174,6 +187,9 @@ fn types(n: Node, w: &mut Walk) {
 
 fn assign(n: Node, w: &mut Walk) {
     let Some(left) = n.child_by_field_name("left") else { return w.inside(n) };
+    if !w.out.is_within(|k| matches!(k, Kind::Function | Kind::Closure | Kind::Type)) {
+        unpacked(left, w);
+    }
     let (name, via) = target(left, w);
     let fill = |w: &mut Walk| {
         w.inside_but(n, &["left"]);
@@ -228,6 +244,26 @@ fn plain(n: Node, w: &Walk) -> Option<String> {
 }
 
 /// Whatever a module brings in, others can take from it.
+/// `a, b = …` gives a module both names.
+fn unpacked(n: Node, w: &mut Walk) {
+    if !matches!(n.kind(), "pattern_list" | "tuple_pattern" | "list_pattern") {
+        return;
+    }
+    let mut cursor = n.walk();
+    for c in n.named_children(&mut cursor) {
+        let c = if c.kind() == "list_splat_pattern" { c.named_child(0).unwrap_or(c) } else { c };
+        if c.kind() == "identifier" {
+            let name = w.text(c);
+            let id = w.add(Kind::Constant, name, "", c, |_| {});
+            if is_open(name) {
+                w.out.publish(id);
+            }
+        } else {
+            unpacked(c, w);
+        }
+    }
+}
+
 fn passes_on(w: &Walk) -> bool {
     !w.out.is_within(|k| matches!(k, Kind::Function | Kind::Type))
 }

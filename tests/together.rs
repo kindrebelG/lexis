@@ -161,6 +161,41 @@ fn fitness_stops_a_move_out_of_a_module_that_stays() {
     assert!(!ok && text.contains("1 relative import now leads nowhere") && text.contains("src/bill/bill.ts:1 `price` from `../order/price`"), "{text}");
 }
 
+/// A module that offers `price` in one way, then in others: nothing that asks
+/// for it is left without.
+fn still_offered(name: &str, user: (&str, &str), module: &str, was: &str, ways: &[&str]) {
+    for (i, way) in ways.iter().enumerate() {
+        let (before, after) = (scratch(&format!("{name}-before-{i}")), scratch(&format!("{name}-after-{i}")));
+        for (at, text) in [(&before, was), (&after, *way)] {
+            write(at, user.0, user.1);
+            write(at, module, text);
+        }
+        let (ok, text) = fit(&after, &[before.to_str().unwrap(), after.to_str().unwrap()]);
+        assert!(ok && text.starts_with("Nothing got worse."), "{way}\n{text}");
+    }
+}
+
+#[test]
+fn a_name_taken_out_by_a_pattern_is_still_offered() {
+    let user = ("src/bill.ts", "import { price } from './price';\nexport const bill = () => price();\n");
+    let ways = ["export const { price } = make();\n", "export const { cost: price, ...rest } = make();\n", "export const [tax, price] = make();\n", "export const { all: { price } } = make();\n"];
+    still_offered("pattern", user, "src/price.ts", "export function price() { return 1 }\n", &ways);
+}
+
+#[test]
+fn a_python_name_given_in_another_way_is_still_offered() {
+    let user = ("shop/bill.py", "from .price import price\n\ndef bill():\n    return price()\n");
+    let ways = [
+        "price, tax = make()\n",
+        "(price, *rest) = make()\n",
+        "import sys\nif sys.platform:\n    price = one\nelse:\n    price = two\n",
+        "try:\n    def price():\n        return 1\nexcept NameError:\n    pass\n",
+        "def __getattr__(name):\n    return load(name)\n",
+        "for name in NAMES:\n    globals()[name] = load(name)\n",
+    ];
+    still_offered("given", user, "shop/price.py", "def price():\n    return 1\n", &ways);
+}
+
 #[test]
 fn model_says_in_one_line_that_imports_lead_nowhere() {
     let root = billed("model-nowhere");

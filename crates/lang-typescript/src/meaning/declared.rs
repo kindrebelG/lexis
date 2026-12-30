@@ -280,9 +280,26 @@ impl<'s> Reader<'s> {
                     value(r);
                     match pattern {
                         BindingPattern::ObjectPattern(p) => r.parts(kind, p),
+                        // Outside a function, others may ask for these too.
+                        BindingPattern::ArrayPattern(p) if !local => r.items(kind, p),
                         other => r.defaults(other),
                     }
                 });
+            }
+        }
+    }
+
+    /// The names a list is taken apart into.
+    fn items<'a>(&mut self, kind: Kind, pattern: &ArrayPattern<'a>) {
+        let rest = pattern.rest.iter().map(|r| &r.argument);
+        for here in pattern.elements.iter().flatten().chain(rest) {
+            match here {
+                BindingPattern::BindingIdentifier(id) => {
+                    self.add(kind, self.text(id.span), "", id.span, |_| {});
+                }
+                BindingPattern::ObjectPattern(p) => self.parts(kind, p),
+                BindingPattern::ArrayPattern(p) => self.items(kind, p),
+                BindingPattern::AssignmentPattern(_) => self.defaults(here),
             }
         }
     }
@@ -312,6 +329,9 @@ impl<'s> Reader<'s> {
                     r.visit_expression(default);
                 }
             });
+        }
+        if let Some(BindingPattern::BindingIdentifier(id)) = pattern.rest.as_ref().map(|r| &r.argument) {
+            self.add(kind, self.text(id.span), "", id.span, |_| {});
         }
     }
 

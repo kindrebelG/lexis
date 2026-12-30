@@ -133,9 +133,12 @@ pub fn links<'r>(model: &Model, resolver: &(dyn (Fn(u32) -> &'r dyn Resolver) + 
 
 fn own(unit: &Unit) -> Names<'_> {
     fn collect<'a>(unit: &'a Unit, space: u32, out: &mut Names<'a>) {
+        // A name an import binds stands for what was imported.
+        let brought = |name: &str| unit.imports.iter().any(|i| i.names.iter().any(|b| unit.word(b.here) == name));
+        let pattern = unit.nodes[space as usize].kind == Kind::Constant;
         for c in unit.children(space) {
             let kind = unit.nodes[c as usize].kind;
-            if kind.is_declaration() && !unit.name(c).is_empty() {
+            if kind.is_declaration() && !unit.name(c).is_empty() && !(pattern && brought(unit.name(c))) {
                 // An overload comes before what it stands for: keep the last,
                 // but never lose a type to a value of the same name.
                 let first = out.get(unit.name(c)).copied();
@@ -143,13 +146,29 @@ fn own(unit: &Unit) -> Names<'_> {
                     out.insert(unit.name(c), c);
                 }
             }
-            if kind == Kind::Space {
+            // A pattern has no name; what it takes apart has.
+            if kind == Kind::Space || kind == Kind::Constant && unit.name(c).is_empty() {
                 collect(unit, c, out);
+            }
+            if matches!(kind, Kind::Branch | Kind::Guard | Kind::Loop) {
+                under(unit, c, out);
             }
             if kind == Kind::Choice && unit.bare_variants {
                 for v in unit.children(c).filter(|v| unit.nodes[*v as usize].kind == Kind::Variant) {
                     out.entry(unit.name(v)).or_insert(v);
                 }
+            }
+        }
+    }
+    /// What is defined under a condition is offered all the same, where
+    /// nothing else has the name.
+    fn under<'a>(unit: &'a Unit, at: u32, out: &mut Names<'a>) {
+        for c in unit.within(at) {
+            let node = &unit.nodes[c as usize];
+            let name = unit.name(c);
+            let brought = unit.imports.iter().any(|i| i.names.iter().any(|b| unit.word(b.here) == name));
+            if node.open && node.kind.is_definition() && !name.is_empty() && !out.contains_key(name) && !brought {
+                out.insert(name, c);
             }
         }
     }
