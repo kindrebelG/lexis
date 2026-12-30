@@ -118,6 +118,28 @@ pub fn ignored(at: &Path, paths: &[String]) -> HashSet<String> {
     out.split(|b| *b == 0).filter(|p| !p.is_empty()).map(|p| String::from_utf8_lossy(p).into_owned()).collect()
 }
 
+/// What git holds for this directory and need not have put there: what a sparse
+/// checkout leaves out, a directory ending in `/`, and apart from those the
+/// submodules, fetched or not. Without git there is neither.
+pub fn held_back(at: &Path) -> (HashSet<String>, Vec<String>) {
+    let (mut out, mut submodules) = (HashSet::new(), vec![]);
+    // A repository may name a program for git to ask about its files.
+    let listed = ask(at, &["-c", "core.fsmonitor=false", "ls-files", "-t", "-s", "-z"]).unwrap_or_default();
+    for entry in listed.split(|b| *b == 0) {
+        let Some((about, path)) = std::str::from_utf8(entry).ok().and_then(|e| e.split_once('\t')) else { continue };
+        let mut about = about.split(' ');
+        match (about.next(), about.next()) {
+            (_, Some("160000")) => submodules.push(path.to_string()),
+            (Some("S"), _) => {
+                out.extend(path.match_indices('/').map(|(end, _)| path[..=end].to_string()));
+                out.insert(path.to_string());
+            }
+            _ => {}
+        }
+    }
+    (out, submodules)
+}
+
 /// Every file and directory of a commit, a directory ending in `/`, and apart
 /// from them what stands for a directory elsewhere: links and submodules.
 pub fn tree(repo: &Path, commit: &str) -> Result<(HashSet<String>, Vec<String>)> {

@@ -199,6 +199,31 @@ fn fitness_says_nothing_of_packages_assets_and_what_tools_make() {
 }
 
 #[test]
+fn fitness_does_not_miss_what_git_holds_and_has_not_checked_out() {
+    let root = scratch("not-there");
+    let (lib, shop, clone) = (root.join("lib"), root.join("shop"), root.join("clone"));
+    write(&lib, "price.ts", "export function price() { return 1 }\n");
+    write(&shop, "src/bill/bill.ts", "import { price } from '../../ext/lib/price';\nimport { rate } from '../rate/rate';\nexport function bill() { return price() * rate() }\n");
+    write(&shop, "src/rate/rate.ts", "export function rate() { return 2 }\n");
+    for at in [&lib, &shop] {
+        git(at, &["init", "-q", "-b", "main"]);
+        git(at, &["add", "-A"]);
+        git(at, &["commit", "-qm", "start"]);
+    }
+    git(&shop, &["-c", "protocol.file.allow=always", "submodule", "add", "-q", lib.to_str().unwrap(), "ext/lib"]);
+    git(&shop, &["commit", "-qm", "lib"]);
+    // As a build machine has it: the submodule is not fetched, and then only
+    // part of the rest is checked out.
+    git(&root, &["clone", "-q", shop.to_str().unwrap(), clone.to_str().unwrap()]);
+    let (ok, text) = fit(&clone, &[]);
+    assert!(ok && text.starts_with("Nothing got worse."), "{text}");
+    git(&clone, &["sparse-checkout", "set", "--no-cone", "src/bill/*"]);
+    assert!(!clone.join("src/rate/rate.ts").exists());
+    let (_, text) = fit(&clone, &[]);
+    assert!(!text.contains("nowhere:") && !text.contains("now lead"), "{text}");
+}
+
+#[test]
 fn a_file_renamed_with_an_import_that_led_nowhere_is_no_news() {
     let root = billed("renamed-nowhere");
     write(&root, "src/bill/list.ts", "import { gone } from './gone';\nexport const list = () => gone();\n");

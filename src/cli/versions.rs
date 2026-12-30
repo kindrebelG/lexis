@@ -99,13 +99,16 @@ impl Version {
         if model.nowhere.is_empty() {
             return Ok(vec![]);
         }
+        let through = |links: &[String], p: &str| links.iter().any(|e| p.strip_prefix(e.as_str()).is_some_and(|r| r.starts_with('/')));
         let (there, at): (Box<dyn Fn(&str) -> bool + '_>, &Path) = match self {
-            Version::Directory(at) => (Box::new(move |p| if p.ends_with('/') { at.join(p).is_dir() } else { at.join(p).is_file() }), at),
+            Version::Directory(at) => {
+                let (held, submodules) = git::held_back(at);
+                (Box::new(move |p| (if p.ends_with('/') { at.join(p).is_dir() } else { at.join(p).is_file() }) || held.contains(p) || through(&submodules, p)), at)
+            }
             Version::Commit(repo, c) => {
                 let (all, elsewhere) = git::tree(repo, c)?;
-                let through = move |p: &str| elsewhere.iter().any(|e| p.strip_prefix(e.as_str()).is_some_and(|r| r.starts_with('/')));
                 // Of what lies outside the repository a commit says nothing.
-                (Box::new(move |p| p == ".." || p.starts_with("../") || all.contains(p) || through(p)), repo)
+                (Box::new(move |p| p == ".." || p.starts_with("../") || all.contains(p) || through(&elsewhere, p)), repo)
             }
         };
         // Where lexis does not read, no link was lost, and a bundle asks for
