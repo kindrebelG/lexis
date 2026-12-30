@@ -59,7 +59,8 @@ fn likeness(a: (&Document, &[&str]), b: (&Document, &[&str])) -> Option<f32> {
     }
     let (x, y) = (a.1, b.1);
     if x == y {
-        return (!x.is_empty()).then_some(1.0);
+        // One line, such as `'use client'`, is said by many.
+        return (x.len() > 1 || !x.is_empty() && name(a.0.path) == name(b.0.path)).then_some(1.0);
     }
     if x.len().min(y.len()) < FEW {
         return None;

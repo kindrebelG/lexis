@@ -175,3 +175,11 @@ fn a_file_that_never_held_anything_of_its_own_was_not_moved() {
     let r = between(&[("src/orders/index.ts", way)], &[("src/orders/index.ts", way), ("src/billing/index.ts", way)]);
     assert!(r.moved.is_empty(), "{}", text(&r));
 }
+
+#[test]
+fn one_line_that_many_files_say_does_not_make_two_of_them_one() {
+    let panel = "'use client'\nexport * from './panel_view'\n";
+    let menu = "'use client'\nexport * from './menu_view'\n";
+    let r = between(&[("src/orders/panel.ts", panel)], &[("src/billing/menu.ts", menu)]);
+    assert!(r.moved.is_empty(), "{}", text(&r));
+}
