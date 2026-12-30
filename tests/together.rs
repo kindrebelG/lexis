@@ -155,6 +155,8 @@ fn fitness_says_nothing_of_packages_assets_and_what_tools_make() {
     write(&root, "src/bill/index.ts", "export const index = 1\n");
     write(&root, "src/bill/more.ts", &asked.iter().enumerate().map(|(i, m)| format!("import a{i} from '{m}';\n")).collect::<String>());
     write(&root, "shop/about.py", "from . import nothing\nfrom ._version import version\n");
+    // A bundle as a build left it: what it asks for is inside it.
+    write(&root, "public/import.e3a73ef4.js", "const trees = require('./trees');\n");
     let (ok, text) = fit(&root, &[]);
     assert!(ok && text.starts_with("Nothing got worse."), "{text}");
     git(&root, &["add", "-A"]);

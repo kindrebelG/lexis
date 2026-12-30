@@ -108,9 +108,10 @@ impl Version {
                 (Box::new(move |p| p == ".." || p.starts_with("../") || all.contains(p) || through(p)), repo)
             }
         };
-        // Where lexis does not read, no link was lost.
-        let unread = |n: &&Nowhere| n.wanted.source.first().is_some_and(|p| p.split('/').rev().skip(1).any(|d| SKIP_DIRS.contains(&d)));
-        let gone: Vec<&Nowhere> = model.nowhere.iter().filter(|n| !unread(n) && !n.wanted.source.iter().chain(&n.wanted.other).any(|p| there(p))).collect();
+        // Where lexis does not read, no link was lost, and a bundle asks for
+        // what a build put inside it.
+        let unread = |n: &Nowhere| n.wanted.source.first().is_some_and(|p| p.split('/').rev().skip(1).any(|d| SKIP_DIRS.contains(&d)));
+        let gone: Vec<&Nowhere> = model.nowhere.iter().filter(|n| !is_bundle(&model.paths[n.file as usize]) && !unread(n) && !n.wanted.source.iter().chain(&n.wanted.other).any(|p| there(p))).collect();
         let inside: Vec<String> = gone.iter().flat_map(|n| &n.wanted.source).filter(|p| !p.starts_with("../")).cloned().collect();
         let made = git::ignored(at, &inside);
         Ok(gone.into_iter().filter(|n| !n.wanted.source.iter().any(|p| made.contains(p)))
@@ -144,6 +145,12 @@ impl Version {
             }
         })
     }
+}
+
+/// `import.e3a73ef4.js`: a build names what it writes by what is in it.
+fn is_bundle(path: &str) -> bool {
+    let name = path.rsplit('/').next().unwrap_or(path);
+    name.split('.').skip(1).any(|part| part.len() >= 8 && part.bytes().all(|b| b.is_ascii_hexdigit()) && part.bytes().any(|b| b.is_ascii_digit()))
 }
 
 /// Queries are read as code for their words; here they are not.
