@@ -183,3 +183,14 @@ fn one_line_that_many_files_say_does_not_make_two_of_them_one() {
     let r = between(&[("src/orders/panel.ts", panel)], &[("src/billing/menu.ts", menu)]);
     assert!(r.moved.is_empty(), "{}", text(&r));
 }
+
+#[test]
+fn a_file_rewritten_under_another_name_brings_nothing_in_that_the_old_one_did_not() {
+    // Too little of it is left, line for line, to call it moved.
+    let rewritten = TILL
+        .replace("return drawer.set('float', float)", "const opened = float\n  const done = drawer.set('float', opened)\n  return done")
+        .replace("return drawer.get('float') === counted", "const held = drawer.get('float')\n  const same = held === counted\n  return same")
+        .replace("return drawer.decrby('float', amount)", "const paid = amount\n  const left = drawer.decrby('float', paid)\n  return left");
+    let r = between(&[("src/orders/till.ts", TILL)], &[("src/counter/drawer.ts", &rewritten)]);
+    assert!(r.moved.is_empty() && r.findings.is_empty(), "{}", text(&r));
+}

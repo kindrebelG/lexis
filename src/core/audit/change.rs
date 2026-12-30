@@ -119,11 +119,12 @@ pub fn introduced(before: &Version, after: &Version, changed: &BTreeSet<String>,
     let since = Since::of(before, after, moved);
     let mut out = directions(before, after, &since, &files);
     let rarity = Rarity::among(&after.links.namings);
-    let copied = copies(after, &since, &files, &rarity);
+    let (copied, rewritten) = copies(before, after, &since, &files, &rarity);
     let told: BTreeSet<String> = copied.iter().map(|c| c.path.clone()).collect();
-    out.extend(types(before, after, &since, &files, &rarity).into_iter().filter(|t| !told.iter().any(|d| t.path.starts_with(d.as_str()))));
+    let new: Vec<usize> = files.iter().copied().filter(|f| !rewritten.contains(f)).collect();
+    out.extend(types(before, after, &since, &new, &rarity).into_iter().filter(|t| !told.iter().any(|d| t.path.starts_with(d.as_str()))));
     // What a copy deals with, its original did.
-    out.extend(machines(before, after, &since, &files, dict).into_iter().filter(|m| !told.iter().any(|d| m.path.starts_with(d.as_str()))));
+    out.extend(machines(before, after, &since, &new, dict).into_iter().filter(|m| !told.iter().any(|d| m.path.starts_with(d.as_str()))));
     out.extend(copied);
     out.sort_by(|a, b| a.matter.cmp(&b.matter).then(b.weight.total_cmp(&a.weight)).then_with(|| (&a.path, a.line).cmp(&(&b.path, b.line))));
     out
@@ -305,26 +306,35 @@ fn says_something(n: &Naming) -> bool {
     n.declared.iter().any(|d| d.kind != Kind::Value)
 }
 
-/// A file is a copy of one that is still there, where it is now.
-fn copies(after: &Version, since: &Since, files: &[usize], rarity: &Rarity) -> Vec<Finding> {
+/// A file is a copy of one that is still there, where it is now. One more like
+/// a file that is gone is that file written again: the second result, of which
+/// there is nothing to tell that was not there before.
+fn copies(before: &Version, after: &Version, since: &Since, files: &[usize], rarity: &Rarity) -> (Vec<Finding>, BTreeSet<usize>) {
     let names = |n: &Naming| -> BTreeSet<String> { n.names().map(String::from).collect() };
     let new: Vec<(usize, BTreeSet<String>)> = files.iter().filter(|&&f| since.was[f].is_none() && !is_past(after.path(f)) && says_something(&after.links.namings[f])).map(|&f| (f, names(&after.links.namings[f]))).filter(|x| x.1.len() >= ENOUGH).collect();
     if new.is_empty() {
-        return vec![];
+        return (vec![], BTreeSet::new());
     }
     let old: Vec<(usize, BTreeSet<String>)> = (0..after.corpus.files.len()).into_par_iter().filter(|&f| since.was[f].is_some()).map(|f| (f, names(&after.links.namings[f]))).filter(|x| x.1.len() >= ENOUGH).collect();
-    let pairs: Vec<(usize, usize, f32)> = new
+    let gone: Vec<(&Naming, BTreeSet<String>)> = (0..before.corpus.files.len()).filter(|&f| after.find(since.now(before.path(f))).is_none()).map(|f| (&before.links.namings[f], names(&before.links.namings[f]))).filter(|x| x.1.len() >= ENOUGH).collect();
+    let found: Vec<(Option<(usize, usize, f32)>, Option<usize>)> = new
         .par_iter()
-        .filter_map(|(f, own)| {
+        .map(|(f, own)| {
             let near = |n: usize| n * 2 >= own.len() && n <= own.len() * 2;
             let language = after.links.namings[*f].language;
-            let best = old.iter().filter(|(o, n)| near(n.len()) && after.links.namings[*o].language == language).map(|(o, n)| (*f, *o, rarity.alike(own, n))).max_by(|a, b| a.2.total_cmp(&b.2).then(b.1.cmp(&a.1)))?;
-            (best.2 >= COPIED).then_some(best)
+            let best = old.iter().filter(|(o, n)| near(n.len()) && after.links.namings[*o].language == language).map(|(o, n)| (*f, *o, rarity.alike(own, n))).max_by(|a, b| a.2.total_cmp(&b.2).then(b.1.cmp(&a.1))).filter(|best| best.2 >= COPIED);
+            let had = gone.iter().filter(|(g, n)| near(n.len()) && g.language == language).map(|(_, n)| rarity.alike(own, n)).fold(0.0, f32::max);
+            match best {
+                Some(copy) if copy.2 >= had => (Some(copy), None),
+                _ => (None, (had >= COPIED).then_some(*f)),
+            }
         })
         .collect();
+    let pairs: Vec<(usize, usize, f32)> = found.iter().filter_map(|f| f.0).collect();
+    let rewritten = found.iter().filter_map(|f| f.1).collect();
     let mut places: BTreeMap<(&str, &str), Vec<&(usize, usize, f32)>> = BTreeMap::new();
     pairs.iter().for_each(|p| places.entry((directory(after.path(p.0)), directory(after.path(p.1)))).or_default().push(p));
-    places
+    let findings = places
         .into_iter()
         .map(|((here, there), found)| {
             let like = found.iter().map(|p| p.2).sum::<f32>() / found.len() as f32;
@@ -335,5 +345,6 @@ fn copies(after: &Version, since: &Since, files: &[usize], rarity: &Rarity) -> V
             };
             Finding { matter: Matter::Copy, path: if found.len() == 1 { after.path(one.0).to_string() } else { shown(here) }, line: 1, says, weight: like * found.len() as f32 }
         })
-        .collect()
+        .collect();
+    (findings, rewritten)
 }
