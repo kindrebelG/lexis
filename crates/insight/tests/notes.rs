@@ -465,3 +465,70 @@ fn a_member_that_moved_to_a_base_class_is_not_gone() {
     let port = ("src/timed.ts", "export interface Timed { start: number }");
     assert_eq!(between(&[("src/clip.ts", was)], &[says, port], &theirs), [("start".to_string(), Change::Gone, 1)]);
 }
+
+/// What of `src/x.ts` the lines of another file are linked to.
+fn taken_from_x(user: &str) -> Vec<(u32, String)> {
+    let x = "export function name() { return 1 }\nexport default function start() { return 2 }\n";
+    let m = model(&[("src/use.ts", user), ("src/x.ts", x)]);
+    let mut found: Vec<(u32, String)> = m.links.iter().filter(|l| m.paths[l.to.file as usize] == "src/x.ts" && m.paths[l.from.file as usize] == "src/use.ts").map(|l| (m.line(l.from), m.name(l.to).to_string())).collect();
+    found.dedup();
+    found
+}
+
+fn at(lines: &[u32], name: &str) -> Vec<(u32, String)> {
+    lines.iter().map(|l| (*l, name.to_string())).collect()
+}
+
+#[test]
+fn a_name_taken_out_of_an_imported_module_leads_there() {
+    let then = "export function go() {\n  return import('./x').then(({ name }) =>\n    name())\n}";
+    assert_eq!(taken_from_x(then), at(&[2, 3], "name"));
+    let function = "export function go() {\n  return import('./x').then(function ({ name: other }) {\n    return other()\n  })\n}";
+    assert_eq!(taken_from_x(function), at(&[2, 3], "name"));
+    let awaited = "export async function go() {\n  const { name } = await import('./x')\n  return name()\n}";
+    assert_eq!(taken_from_x(awaited), at(&[2, 3], "name"));
+    let renamed = "export const go = async () => {\n  const { name: other, ...rest } = await import('./x')\n  return other()\n}";
+    assert_eq!(taken_from_x(renamed), at(&[2, 3], "name"));
+    let top = "const { name } = await import('./x')\nname()";
+    assert_eq!(taken_from_x(top), at(&[1, 2], "name"));
+    let main = "export async function go() {\n  const { default: begin } = await import('./x')\n  return begin()\n}";
+    assert_eq!(taken_from_x(main), at(&[2, 3], "start"));
+    let required = "export function go() {\n  const { name } = require('./x')\n  return name()\n}";
+    assert_eq!(taken_from_x(required), at(&[2, 3], "name"));
+}
+
+#[test]
+fn a_member_of_an_imported_module_leads_there() {
+    for go in [
+        "export async function go() {\n  const x = await import('./x')\n  return x.name()\n}",
+        "export function go() {\n  return import('./x').then((x) =>\n    x.name())\n}",
+        "const x = 0\nexport const go = () => import('./x').then(x =>\n  x.name())",
+        "export async function go() {\n\n  return (await import('./x')).name()\n}",
+        "export function go() {\n  const x = require('./x')\n  return x.name()\n}",
+        "const x = require('./x')\nexport const go = () =>\n  x.name()",
+    ] {
+        assert_eq!(taken_from_x(go), at(&[3], "name"), "{go}");
+    }
+}
+
+#[test]
+fn what_an_import_at_run_time_brings_stays_where_it_is_taken() {
+    let beside = "export function go() {\n  return import('./x').then(({ name }) => name())\n}\nexport function other() {\n  return name()\n}";
+    assert_eq!(taken_from_x(beside), at(&[2], "name"));
+    let run_only = "export async function go() {\n  await import('./x')\n  require('./x')\n  return name()\n}";
+    assert_eq!(taken_from_x(run_only), []);
+    let own = "function name() {}\nexport async function go() {\n  const { name } = await import('./x')\n  return name()\n}\nname()";
+    assert_eq!(taken_from_x(own), at(&[3, 4], "name"));
+}
+
+#[test]
+fn a_name_an_import_at_run_time_no_longer_finds_is_a_loose_end() {
+    for user in [
+        "export async function go() {\n  const { price, ...rest } = await import('./price')\n}",
+        "export const go = () => import('./price').then(({ price }) => price())",
+    ] {
+        let user = ("src/cart.ts", user);
+        let found = loose(&[("src/price.ts", PRICE), user], &[("src/price.ts", "export function tax() { return 2 }\n"), user], &[]);
+        assert_eq!(found, [("src/cart.ts".into(), "./price".into(), vec!["price".into()], vec![])], "{}", user.1);
+    }
+}

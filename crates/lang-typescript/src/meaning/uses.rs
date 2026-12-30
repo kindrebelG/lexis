@@ -7,17 +7,20 @@ impl<'s> Reader<'s> {
         if matches!(&it.callee, Expression::Identifier(id) if id.name == "require")
             && let Some(Argument::StringLiteral(module)) = it.arguments.first()
         {
-            let module = unquote(self.text(module.span));
             return self.bring_all(module, it.span);
         }
         let (name, via) = self.target(&it.callee);
         let callee = without_chain(&it.callee);
+        let handed = self.then(it);
         let id = self.add(Kind::Call, name, via, it.span, |r| {
             // What a method is called on may itself be a call.
             match object(callee) {
                 Some(object) => r.visit_expression(object),
                 None if name.is_empty() => r.visit_expression(&it.callee),
                 None => {}
+            }
+            if let Some(param) = handed {
+                r.handed = (param.span, r.module);
             }
             if let Some(arguments) = &it.type_arguments {
                 r.visit_ts_type_parameter_instantiation(arguments);

@@ -40,32 +40,75 @@ impl<'s> Reader<'s> {
         }
     }
 
-    /// `import("./x")` and `require("./x")` bring in all of a module, under the
-    /// names the declaration around them takes.
-    pub(super) fn bring_all(&mut self, module: &str, call: Span) {
-        let here = if self.bound.0 == call { self.bound.1 } else { "" };
-        let names: Vec<(&str, &str)> = match here.strip_prefix('{') {
-            Some(list) => list.trim_end_matches('}').split(',').filter_map(|one| {
-                let (name, here) = one.split_once(':').unwrap_or((one, one));
-                (!name.trim().is_empty()).then_some((name.trim(), here.trim()))
-            }).collect(),
-            None => vec![("*", here)],
-        };
+    /// `import("./x")` and `require("./x")` give a module as a value, and
+    /// bring in what is taken from it where they stand.
+    pub(super) fn bring_all(&mut self, module: &StringLiteral, call: Span) {
+        // As written it has quotes, so no name in the code is it.
+        let written = self.text(module.span);
+        let module = self.module(module);
+        let mut names = if self.bound.0 == call { std::mem::take(&mut self.bound.1) } else { vec![] };
+        if names.is_empty() {
+            names.push(("*", written));
+        }
+        // What a function takes out is its own, and no other place's.
+        if self.out.is_within(|k| matches!(k, Kind::Function | Kind::Closure)) {
+            names.iter_mut().for_each(|n| n.1 = if n.0 == "*" { written } else { "" });
+        }
         let line = self.line(call.start);
         self.out.import(module, &names, line, false);
+        self.module = self.out.next();
+        self.leaf(Kind::Name, module, MODULE, call);
+    }
+
+    /// The names a pattern takes out of a module: (name there, name here).
+    pub(super) fn taken<'a>(&self, pattern: &BindingPattern<'a>) -> Vec<(&'s str, &'s str)> {
+        let here = |p: &BindingPattern<'a>| match p {
+            BindingPattern::BindingIdentifier(id) => self.text(id.span),
+            _ => "",
+        };
+        match pattern {
+            BindingPattern::ObjectPattern(o) => o.properties.iter().filter(|p| !p.computed).map(|p| {
+                let value = match &p.value {
+                    BindingPattern::AssignmentPattern(a) => &a.left,
+                    other => other,
+                };
+                (self.key(&p.key, false), here(value))
+            }).collect(),
+            other => Some(here(other)).filter(|n| !n.is_empty()).map(|n| ("*", n)).into_iter().collect(),
+        }
+    }
+
+    /// `import("./x").then(({ name }) => …)`: what the function takes is the
+    /// module. Returns that parameter.
+    pub(super) fn then<'b, 'a>(&mut self, it: &'b CallExpression<'a>) -> Option<&'b FormalParameter<'a>> {
+        let Expression::StaticMemberExpression(callee) = &it.callee else { return None };
+        let Expression::ImportExpression(import) = callee.object.without_parentheses() else { return None };
+        if callee.property.name != "then" || !matches!(import.source, Expression::StringLiteral(_)) {
+            return None;
+        }
+        let param = match it.arguments.first()? {
+            Argument::ArrowFunctionExpression(f) => f.params.items.first(),
+            Argument::FunctionExpression(f) => f.params.items.first(),
+            _ => None,
+        }?;
+        if matches!(param.pattern, BindingPattern::ObjectPattern(_)) {
+            let names = self.taken(&param.pattern).into_iter().map(|n| (n.0, "")).collect();
+            self.bound = (import.span, names);
+        }
+        Some(param)
     }
 
     pub(super) fn dynamic_import<'a>(&mut self, it: &ImportExpression<'a>) {
         if let Expression::StringLiteral(module) = &it.source {
-            let module = self.module(module);
             return self.bring_all(module, it.span);
         }
         self.add(Kind::Call, "", "", it.span, |r| walk::walk_import_expression(r, it));
     }
 
+    /// `import("./x").T` may name anything of the module.
     pub(super) fn import_type<'a>(&mut self, it: &TSImportType<'a>) {
-        let module = self.module(&it.source);
-        self.bring_all(module, it.span);
+        let (module, line) = (self.module(&it.source), self.line(it.span.start));
+        self.out.import(module, &[("*", "")], line, false);
         if let Some(arguments) = &it.type_arguments {
             self.visit_ts_type_parameter_instantiation(arguments);
         }

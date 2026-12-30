@@ -211,7 +211,8 @@ impl<'s> Reader<'s> {
         self.generics(it.type_parameters.as_deref());
         self.promise(&it.params, it.return_type.as_deref());
         // `x => x` has a name where others have a list of parameters.
-        if self.text(it.params.span).starts_with('(') {
+        let takes_a_module = it.params.items.first().is_some_and(|p| p.span == self.handed.0);
+        if self.text(it.params.span).starts_with('(') || takes_a_module {
             self.parameters(&it.params);
         } else {
             it.params.items.iter().for_each(|p| self.visit_binding_pattern(&p.pattern));
@@ -262,7 +263,13 @@ impl<'s> Reader<'s> {
         let value = |r: &mut Self| {
             said(r);
             if let Some(init) = &it.init {
-                r.bound = (init.span(), name);
+                let waited = match init.without_parentheses() {
+                    Expression::AwaitExpression(e) => e.argument.without_parentheses(),
+                    other => other,
+                };
+                if matches!(waited, Expression::ImportExpression(_) | Expression::CallExpression(_)) {
+                    r.bound = (waited.span(), r.taken(&it.id));
+                }
                 r.visit_expression(init);
             }
         };
@@ -366,6 +373,9 @@ impl<'s> Reader<'s> {
                 other => r.defaults(other),
             }
         });
+        if self.handed.0 == it.span {
+            self.out.like(id, self.handed.1);
+        }
         // `constructor(private store: Store)` declares a field too.
         if it.accessibility.is_some() || it.readonly {
             self.out.publish(id);

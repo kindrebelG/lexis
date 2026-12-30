@@ -4,7 +4,7 @@
 //! down or can be seen from how the value was made.
 
 use crate::{Asked, Link, Model, Names, Place};
-use lexis_tree::{Import, Kind, Resolver, Unit, AROUND};
+use lexis_tree::{Import, Kind, Resolver, Unit, AROUND, MODULE};
 use rayon::prelude::*;
 use std::cell::Cell;
 use std::collections::{HashMap, HashSet};
@@ -279,10 +279,17 @@ impl<'a> Linker<'a> {
         let unit = self.files[p.file as usize].unit;
         let node = &unit.nodes[p.node as usize];
         let (name, via) = (unit.word(node.name), unit.word(node.via));
+        if via == MODULE {
+            let import = unit.imports.iter().position(|m| unit.word(m.module) == name)?;
+            return Some(Meant::Module(p.file, import));
+        }
         if via == AROUND {
             // The declaration that holds the part, then the one it is part of.
             let holder = unit.nodes[p.node as usize].parent;
             let whole = p.beside(unit.nodes[holder as usize].parent);
+            if let Some(module) = self.module(whole, far) {
+                return self.member(module, name, far);
+            }
             return self.member(Meant::One(self.type_of(whole, far.step()?)?), name, far);
         }
         if !via.is_empty() {
@@ -325,6 +332,9 @@ impl<'a> Linker<'a> {
             && object.lines.0 <= node.lines.0
             && self.is_reached(p)
         {
+            if let Some(module) = self.module(p.beside(first), far) {
+                return self.member(module, name, far);
+            }
             let from = self.value(p.beside(first), far.step()?)?;
             return self.member(Meant::One(from), name, far);
         }
@@ -351,7 +361,7 @@ impl<'a> Linker<'a> {
                 && let Some(places) = file.given.get(&at).and_then(|g| g.get(name))
                 && let Some(node) = latest(file.unit, places, p.node)
             {
-                return Some(Meant::One(p.beside(node)));
+                return Some(self.taken(p.beside(node), far));
             }
             if matches!(kind, Kind::Type | Kind::Contract | Kind::Choice) && matches!(name, "this" | "super") {
                 return Some(Meant::One(p.beside(at)));
@@ -361,6 +371,33 @@ impl<'a> Linker<'a> {
             }
         }
         self.in_file(p.file, name, far)
+    }
+
+    /// A name taken out of a module stands for what the module offers by it.
+    fn taken(&self, p: Place, far: Effort) -> Meant {
+        let unit = self.files[p.file as usize].unit;
+        let part = unit.children(p.node).find(|c| unit.word(unit.nodes[*c as usize].via) == AROUND);
+        let whole = p.beside(unit.nodes[p.node as usize].parent);
+        let offered = part.filter(|_| self.module(whole, far).is_some()).and_then(|c| self.mention(p.beside(c), far.step()?));
+        offered.unwrap_or(Meant::One(p))
+    }
+
+    /// The module a value is, when it is one: written there, waited for, or
+    /// handed to a parameter by what waited for it.
+    fn module(&self, p: Place, far: Effort) -> Option<Meant> {
+        let far = far.step()?;
+        let (file, kind) = self.at(p);
+        let node = &file.unit.nodes[p.node as usize];
+        match kind {
+            Kind::Name if file.unit.word(node.via) == MODULE => self.mention(p, far),
+            Kind::Wait => self.module(p.beside(file.unit.children(p.node).next()?), far),
+            Kind::Local | Kind::Constant | Kind::Param if node.like > 0 => self.module(p.beside(node.like), far),
+            Kind::Local | Kind::Constant => {
+                let value = |c: &u32| matches!(file.unit.nodes[*c as usize].kind, Kind::Wait | Kind::Name);
+                file.unit.children(p.node).filter(value).find_map(|c| self.module(p.beside(c), far))
+            }
+            _ => None,
+        }
     }
 
     /// What a name means in a file outside any function.
@@ -475,6 +512,9 @@ impl<'a> Linker<'a> {
                 self.inherited(place, name, far).or_else(|| extensions.into_iter().find_map(|e| self.inherited(*e, name, far)))
             }
             _ => {
+                if let Some(module) = self.module(place, far) {
+                    return self.member(module, name, far);
+                }
                 // A case that carries named fields.
                 let field = |c: &u32| file.unit.nodes[*c as usize].kind == Kind::Field && file.unit.name(*c) == name;
                 match file.unit.children(place.node).find(field).filter(|_| kind == Kind::Variant) {

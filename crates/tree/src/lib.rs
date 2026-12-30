@@ -88,6 +88,10 @@ impl Kind {
 /// `id` holds an access of `id` through the declaration around it.
 pub const AROUND: &str = "^";
 
+/// `via` of a name that is a module written where a value is expected, as in
+/// `await import("./x")`: it stands for all of the module.
+pub const MODULE: &str = "'";
+
 /// A piece of the unit's `text`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Word {

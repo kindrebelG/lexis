@@ -1,6 +1,6 @@
 //! What TypeScript syntax means: a walk over what oxc parsed, in reading order.
 
-use lexis_tree::{Builder, Kind, Unit, AROUND};
+use lexis_tree::{Builder, Kind, Unit, AROUND, MODULE};
 use oxc_allocator::Allocator;
 use oxc_ast::ast::*;
 use oxc_ast_visit::{walk, Visit};
@@ -74,15 +74,20 @@ struct Reader<'s> {
     /// Where each line starts.
     starts: Vec<u32>,
     depth: u32,
-    /// The value of the declaration being read, and the name it is given.
-    bound: (Span, &'s str),
+    /// A module about to be brought in, and the names taken from it: (name
+    /// there, name here).
+    bound: (Span, Vec<(&'s str, &'s str)>),
+    /// The node that stood for the last module written as a value.
+    module: u32,
+    /// The parameter a module is about to be handed to, and its node.
+    handed: (Span, u32),
 }
 
 impl<'s> Reader<'s> {
     fn new(source: &'s str) -> Self {
         let starts = std::iter::once(0).chain(source.match_indices('\n').map(|(at, _)| at as u32 + 1)).collect();
         let out = Builder::new(source.lines().count() as u32);
-        Reader { source, out, starts, depth: 0, bound: (Span::default(), "") }
+        Reader { source, out, starts, depth: 0, bound: (Span::default(), vec![]), module: 0, handed: (Span::default(), 0) }
     }
 
     fn text(&self, span: Span) -> &'s str {
