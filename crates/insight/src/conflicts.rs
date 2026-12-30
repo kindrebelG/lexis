@@ -224,7 +224,9 @@ fn changes(old: &Known, new: &Known) -> BTreeMap<Place, (Change, Option<Place>)>
             Some(is) => {
                 let (before, after) = (old.promise(*was), new.promise(is));
                 let (had, has) = (old.parts(*was), new.parts(is));
-                let grew: Vec<String> = has.difference(&had).map(|s| s.to_string()).collect();
+                // Who makes one of a class gives nothing that its base holds.
+                let gained = if kind == Kind::Type { new.own_parts(is) } else { has.clone() };
+                let grew: Vec<String> = gained.difference(&had).map(|s| s.to_string()).collect();
                 // `A & B` written for `{ a, b }` says the same in other words.
                 let same_parts = kind == Kind::Alias && !had.is_empty() && had.is_subset(&has);
                 if old.is_open(*was) && !new.is_open(is) {

@@ -441,6 +441,13 @@ fn what_an_extended_type_gains_the_type_gains() {
     let ours = [clip, ("src/timed.ts", "export interface Timed { start: number; rate: number }")];
     let theirs = [base[0], base[1], ("src/cut.ts", "import { Clip } from './clip';\nexport class Cut implements Clip { start = 0; end = 1 }")];
     assert_eq!(between(&base, &ours, &theirs), [("Clip".to_string(), Change::Grew(vec!["rate".into()]), 1)]);
+    // Whoever makes one of a class gives nothing that its base holds.
+    let class = ("src/clip.ts", "import { Timed } from './timed';\nexport class Clip extends Timed { end = 1 }");
+    let was = [class, ("src/timed.ts", "export class Timed { start = 0 }")];
+    let now = [class, ("src/timed.ts", "export class Timed { start = 0; rate = 1 }")];
+    let makes = [was[0], was[1], ("src/cut.ts", "import { Clip } from './clip';\nexport const cut = () => new Clip()")];
+    assert_eq!(between(&was, &now, &makes), []);
+
     // What only went up to the parent is no growth.
     let flat = [("src/clip.ts", "export interface Clip { start: number; end: number }")];
     let theirs = [flat[0], ("src/cut.ts", "import { Clip } from './clip';\nexport class Cut implements Clip { start = 0; end = 1 }")];
