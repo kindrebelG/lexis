@@ -17,6 +17,7 @@ pub mod layers;
 mod leak;
 pub mod links;
 pub mod modularity;
+pub mod moves;
 pub mod named;
 pub mod qualities;
 mod rarity;

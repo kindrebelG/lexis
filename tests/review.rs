@@ -23,8 +23,12 @@ fn review(change: &[(&str, &str)]) -> Review {
     let old = shop();
     let mut new: Vec<(String, String)> = old.iter().filter(|f| change.iter().all(|c| c.0 != f.0)).cloned().collect();
     new.extend(change.iter().map(|c| (c.0.to_string(), c.1.to_string())));
+    run_on(&old, &new)
+}
+
+fn run_on(old: &[(String, String)], new: &[(String, String)]) -> Review {
     let source = |files: &[(String, String)]| files.iter().fold(MemorySource::new("shop", SourcePolicy { include_tests: false }), |s, (p, t)| s.with(p, t));
-    run(&source(&old), &source(&new), &BuiltinLanguages, &|| Ok(builtin::dictionary()), Default::default()).expect("a review")
+    run(&source(old), &source(new), &BuiltinLanguages, &|| Ok(builtin::dictionary()), Default::default()).expect("a review")
 }
 
 #[test]
@@ -53,4 +57,114 @@ fn a_type_copied_under_another_name_is_told_with_its_original() {
     let r = review(&[("src/billing/postage.ts", "export interface ShippingDetails {\n  carrier: string\n  weightGrams: number\n  trackingCode: string\n  postage: number\n  signedFor: boolean\n}\n")]);
     assert_eq!(r.findings.iter().map(|f| f.matter).collect::<Vec<_>>(), [Matter::Type], "{}", text(&r));
     assert!(r.findings[0].says.contains("`ParcelLabel` at src/orders/parcel.ts:1"), "{}", r.findings[0].says);
+}
+
+const TILL: &str = "import Redis from 'ioredis'
+import { chargeInvoiceOne } from '../billing/charge_one'
+const drawer = new Redis()
+export function openTill(float: number) {
+  return drawer.set('float', float)
+}
+export function closeTill(counted: number) {
+  return drawer.get('float') === counted
+}
+export function payOut(amount: number) {
+  chargeInvoiceOne()
+  return drawer.decrby('float', amount)
+}
+";
+
+/// The shop with more files before, held against the shop with others after.
+fn between(before: &[(&str, &str)], after: &[(&str, &str)]) -> Review {
+    let with = |more: &[(&str, &str)]| {
+        let mut files: Vec<(String, String)> = shop().into_iter().filter(|f| more.iter().all(|m| m.0 != f.0)).collect();
+        files.extend(more.iter().filter(|m| !m.1.is_empty()).map(|m| (m.0.to_string(), m.1.to_string())));
+        files
+    };
+    run_on(&with(before), &with(after))
+}
+
+fn moves(r: &Review) -> Vec<(&str, &str)> {
+    r.moved.iter().map(|m| (m.0.as_str(), m.1.as_str())).collect()
+}
+
+/// A move is told once, as a move, and is nothing to look at.
+fn assert_only_moved(r: &Review, expected: &[(&str, &str)]) {
+    let said = text(r);
+    assert_eq!(moves(r), expected, "{said}");
+    assert!(r.findings.is_empty(), "{said}");
+    assert_eq!(said.to_lowercase().matches("moved").count(), 1, "{said}");
+    assert!(!said.contains("same as") && !said.contains("new file"), "{said}");
+}
+
+#[test]
+fn a_moved_file_is_no_new_file() {
+    let r = between(&[("src/orders/till.ts", TILL)], &[("src/counter/till.ts", TILL)]);
+    assert_only_moved(&r, &[("src/orders/till.ts", "src/counter/till.ts")]);
+}
+
+#[test]
+fn a_move_that_changed_the_import_lines_is_still_a_move() {
+    let deeper = TILL.replace("'../billing/", "'../../billing/");
+    // Two lines only, one of them the import that had to change.
+    let place = "import { chargeInvoiceOne } from '../../billing/charge_one'\nexport function placeOrderOne() { return chargeInvoiceOne() }\n";
+    let r = between(&[("src/orders/till.ts", TILL)], &[("src/orders/till.ts", ""), ("src/orders/front/till.ts", &deeper), ("src/orders/place_one.ts", ""), ("src/orders/front/place_one.ts", place)]);
+    assert_only_moved(&r, &[("src/orders/place_one.ts", "src/orders/front/place_one.ts"), ("src/orders/till.ts", "src/orders/front/till.ts")]);
+}
+
+#[test]
+fn a_renamed_file_with_a_line_of_its_own_changed_is_a_move() {
+    let edited = TILL.replace("return drawer.decrby('float', amount)", "return drawer.decrby('cash', amount)");
+    let r = between(&[("src/orders/till.ts", TILL)], &[("src/orders/drawer.ts", &edited)]);
+    assert_only_moved(&r, &[("src/orders/till.ts", "src/orders/drawer.ts")]);
+}
+
+#[test]
+fn a_file_that_left_only_a_way_to_its_new_place_was_moved() {
+    let r = between(&[("src/orders/till.ts", TILL)], &[("src/orders/till.ts", "export * from '../counter/till'\n"), ("src/counter/till.ts", TILL)]);
+    assert_eq!(moves(&r), [("src/orders/till.ts", "src/counter/till.ts")], "{}", text(&r));
+    assert!(r.findings.is_empty(), "{}", text(&r));
+}
+
+#[test]
+fn a_file_that_is_still_there_was_copied() {
+    let r = between(&[("src/orders/till.ts", TILL)], &[("src/orders/till.ts", TILL), ("src/counter/till.ts", TILL)]);
+    assert!(r.moved.is_empty(), "{}", text(&r));
+    assert_eq!(r.findings.iter().map(|f| f.matter).collect::<Vec<_>>(), [Matter::Copy], "{}", text(&r));
+    assert!(r.findings[0].says.contains("same as src/orders/till.ts"), "{}", r.findings[0].says);
+}
+
+#[test]
+fn a_copy_of_a_moved_file_is_held_against_where_it_is_now() {
+    let r = between(&[("src/orders/till.ts", TILL)], &[("src/counter/till.ts", TILL), ("src/kiosk/till.ts", TILL)]);
+    assert_eq!(moves(&r), [("src/orders/till.ts", "src/counter/till.ts")], "{}", text(&r));
+    assert_eq!(r.findings.iter().map(|f| f.matter).collect::<Vec<_>>(), [Matter::Copy], "{}", text(&r));
+    let copy = &r.findings[0];
+    assert!(copy.path == "src/kiosk/till.ts" && copy.says.contains("same as src/counter/till.ts"), "{}", text(&r));
+}
+
+#[test]
+fn a_type_that_moved_to_another_file_is_no_new_type() {
+    let details = "export interface ShippingDetails {\n  carrier: string\n  weightGrams: number\n  trackingCode: string\n  postage: number\n  signedFor: boolean\n}\n";
+    let rest = "export function postageDue() { return 1 }\n";
+    let r = between(&[("src/billing/postage.ts", &format!("{details}{rest}"))], &[("src/billing/postage.ts", rest), ("src/billing/shipping.ts", details)]);
+    assert!(r.findings.is_empty(), "{}", text(&r));
+}
+
+#[test]
+fn what_a_moved_file_used_before_is_no_new_use() {
+    // Against the way already: what was there stays quiet, wherever it goes.
+    let refund = "import { placeOrderOne } from '../orders/place_one'\nexport function refundInvoice(invoice: number) {\n  return placeOrderOne() - invoice\n}\n";
+    let deeper = refund.replace("'../orders/", "'../../orders/");
+    let r = between(&[("src/billing/refund.ts", refund)], &[("src/billing/refunds/refund.ts", &deeper)]);
+    assert_only_moved(&r, &[("src/billing/refund.ts", "src/billing/refunds/refund.ts")]);
+}
+
+#[test]
+fn a_use_that_a_move_turned_against_the_way_is_told() {
+    let tax = "export function taxOf(sum: number) {\n  return sum / 5\n}\n";
+    let user = "import { taxOf } from '../billing/tax'\nexport const bill = () => taxOf(1)\n";
+    let after = user.replace("'../billing/tax'", "'../orders/tax'");
+    let r = between(&[("src/billing/tax.ts", tax), ("src/billing/bill.ts", user)], &[("src/billing/tax.ts", ""), ("src/orders/tax.ts", tax), ("src/billing/bill.ts", &after)]);
+    assert_eq!(r.findings.iter().map(|f| (f.matter, f.path.as_str())).collect::<Vec<_>>(), [(Matter::Direction, "src/billing/bill.ts")], "{}", text(&r));
 }
