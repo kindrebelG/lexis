@@ -234,6 +234,17 @@ fn a_file_renamed_with_an_import_that_led_nowhere_is_no_news() {
     assert!(ok && text.starts_with("Nothing got worse."), "{text}");
 }
 
+#[cfg(unix)]
+#[test]
+fn a_path_through_a_link_does_not_hide_what_git_leaves_out() {
+    let root = billed("linked");
+    write(&root, ".gitignore", "src/bill/settings.ts\n");
+    std::os::unix::fs::symlink("order", root.join("src/linked")).unwrap();
+    write(&root, "src/bill/more.ts", "import '../linked/gone';\nimport './settings';\n");
+    let (ok, text) = fit(&root, &[]);
+    assert!(!ok && text.contains("1 relative import now leads nowhere") && !text.contains("./settings"), "{text}");
+}
+
 #[test]
 fn model_names_the_files_of_the_largest_circles() {
     let root = scratch("model-circles");

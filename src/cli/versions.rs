@@ -115,7 +115,9 @@ impl Version {
         // what a build put inside it.
         let unread = |n: &Nowhere| n.wanted.source.first().is_some_and(|p| p.split('/').rev().skip(1).any(|d| SKIP_DIRS.contains(&d)));
         let gone: Vec<&Nowhere> = model.nowhere.iter().filter(|n| !is_bundle(&model.paths[n.file as usize]) && !unread(n) && !n.wanted.source.iter().chain(&n.wanted.other).any(|p| there(p))).collect();
-        let inside: Vec<String> = gone.iter().flat_map(|n| &n.wanted.source).filter(|p| !p.starts_with("../")).cloned().collect();
+        // git answers nothing at all once asked about what lies beyond a link.
+        let linked = |p: &str| Path::new(p).ancestors().skip(1).any(|d| at.join(d).is_symlink());
+        let inside: Vec<String> = gone.iter().flat_map(|n| &n.wanted.source).filter(|p| !p.starts_with("../") && !linked(p)).cloned().collect();
         let made = git::ignored(at, &inside);
         Ok(gone.into_iter().filter(|n| !n.wanted.source.iter().any(|p| made.contains(p)))
             .map(|n| Lost { path: model.paths[n.file as usize].clone(), line: n.line, module: n.module.clone(), names: vec![] }).collect())
