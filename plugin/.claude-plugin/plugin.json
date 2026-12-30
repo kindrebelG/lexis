@@ -1,7 +1,7 @@
 {
   "name": "lexis",
   "description": "Experimental static analysis and code visualization, to help people and agents grok the architecture of a project from a high level.",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "license": "MIT",
   "mcpServers": { "lexis": { "command": "lexis", "args": ["mcp", "--root", "."] } }
 }
