@@ -5,7 +5,7 @@ use super::*;
 impl<'s> Reader<'s> {
     /// Members of a type are open to others unless they say otherwise.
     pub(super) fn declare(&mut self, kind: Kind, name: &str, private: bool, span: Span, fill: impl FnOnce(&mut Self)) {
-        let member = matches!(self.out.current(), Kind::Type | Kind::Contract | Kind::Choice);
+        let member = matches!(self.out.current(), Kind::Type | Kind::Contract | Kind::Choice | Kind::Alias);
         let id = self.add(kind, name, "", span, fill);
         if member && !private && !name.starts_with('#') {
             self.out.publish(id);
@@ -83,6 +83,30 @@ impl<'s> Reader<'s> {
                 r.visit_ts_type_parameter_instantiation(arguments);
             }
         });
+    }
+
+    /// What another name stands for. A type made as `A & B` extends both.
+    pub(super) fn aliased<'a>(&mut self, of: &TSType<'a>) {
+        match of {
+            TSType::TSIntersectionType(all) => all.types.iter().for_each(|t| self.joined(t)),
+            TSType::TSParenthesizedType(p) => self.aliased(&p.type_annotation),
+            other => self.visit_ts_type(other),
+        }
+    }
+
+    /// One side of `A & B`.
+    fn joined<'a>(&mut self, of: &TSType<'a>) {
+        match of {
+            TSType::TSTypeReference(t) => {
+                // `Readonly<A>` has what `A` has.
+                let kept = matches!(&t.type_name, TSTypeName::IdentifierReference(id) if ["Readonly", "Required", "Partial"].contains(&id.name.as_str()));
+                match t.type_arguments.as_deref().filter(|_| kept).and_then(|a| a.params.first()) {
+                    Some(inner) => self.joined(inner),
+                    None => self.parent(&t.type_name, t.type_arguments.as_deref()),
+                }
+            }
+            other => self.aliased(other),
+        }
     }
 
     pub(super) fn interface<'a>(&mut self, it: &TSInterfaceDeclaration<'a>) {

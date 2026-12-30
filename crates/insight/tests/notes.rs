@@ -390,3 +390,78 @@ fn a_question_with_a_name_and_a_bare_constructor_are_no_steps() {
     assert_eq!(steps("  if (!order.source.isStub()) throw new Failure('a', 'b');"), 0);
     assert_eq!(steps("  order.total = round(order.tax);"), 1);
 }
+
+/// What is told when `Clip` is rewritten as `ours` and somebody newly reads
+/// `start` and `end` from one.
+fn clip_becomes(was: &str, ours: &[(&str, &str)]) -> Vec<(String, lexis_insight::conflicts::Change, usize)> {
+    let clip = ("src/clip.ts", was);
+    let base = [clip];
+    let theirs = [clip, ("src/cut.ts", "import { Clip } from './clip';\nexport function cut(clip: Clip) { return clip.end - clip.start }")];
+    between(&base, ours, &theirs)
+}
+
+#[test]
+fn a_member_that_moved_to_a_type_now_extended_is_not_gone() {
+    use lexis_insight::conflicts::Change;
+    let was = "export interface Clip { start: number; end: number }";
+    let timed = ("src/timed.ts", "export interface Timed { start: number }");
+    let extends = ("src/clip.ts", "import { Timed } from './timed';\nexport interface Clip extends Timed { end: number }");
+    assert_eq!(clip_becomes(was, &[extends, timed]), []);
+    // Through two of them, and written as a type.
+    let between_them = ("src/span.ts", "import type { Timed } from './timed';\nexport interface Span extends Timed {}");
+    let further = ("src/clip.ts", "import { Span } from './span';\nexport interface Clip extends Span { end: number }");
+    assert_eq!(clip_becomes(was, &[further, between_them, timed]), []);
+    for alias in ["export type Clip = Timed & { end: number };", "export type Clip = { end: number } & Readonly<Other> & Timed;"] {
+        let alias = format!("import type {{ Timed }} from './timed';\n{alias}");
+        assert_eq!(clip_becomes("export type Clip = { start: number; end: number };", &[("src/clip.ts", &alias), timed]), [], "{alias}");
+        assert_eq!(clip_becomes(was, &[("src/clip.ts", &alias), timed]), [], "{alias}");
+    }
+
+    // Fields of a type written out are as open as those of an interface.
+    let shape = ("src/timed.ts", "export type Timed = { start: number };");
+    assert_eq!(clip_becomes(was, &[extends, shape]), []);
+    // Named on their own, the two hold what the one did.
+    let ends = ("src/ends.ts", "export interface Ends { end: number }");
+    let both = ("src/clip.ts", "import type { Timed } from './timed';\nimport type { Ends } from './ends';\nexport type Clip = Timed & Ends;");
+    assert_eq!(clip_becomes("export type Clip = { start: number; end: number };", &[both, timed, ends]), []);
+
+    // What the other type has of another kind is told, and what it has not is gone.
+    let text = ("src/timed.ts", "export interface Timed { start: string }");
+    let found = clip_becomes(was, &[extends, text]);
+    assert!(matches!(&found[..], [(name, Change::Promise { before, after }, 1)] if name == "start" && before == "number" && after == "string"), "{found:?}");
+    let other = ("src/timed.ts", "export interface Timed { from: number }");
+    assert_eq!(clip_becomes(was, &[extends, other]), [("start".to_string(), Change::Gone, 1)]);
+}
+
+#[test]
+fn what_an_extended_type_gains_the_type_gains() {
+    use lexis_insight::conflicts::Change;
+    let clip = ("src/clip.ts", "import { Timed } from './timed';\nexport interface Clip extends Timed { end: number }");
+    let base = [clip, ("src/timed.ts", "export interface Timed { start: number }")];
+    let ours = [clip, ("src/timed.ts", "export interface Timed { start: number; rate: number }")];
+    let theirs = [base[0], base[1], ("src/cut.ts", "import { Clip } from './clip';\nexport class Cut implements Clip { start = 0; end = 1 }")];
+    assert_eq!(between(&base, &ours, &theirs), [("Clip".to_string(), Change::Grew(vec!["rate".into()]), 1)]);
+    // What only went up to the parent is no growth.
+    let flat = [("src/clip.ts", "export interface Clip { start: number; end: number }")];
+    let theirs = [flat[0], ("src/cut.ts", "import { Clip } from './clip';\nexport class Cut implements Clip { start = 0; end = 1 }")];
+    assert_eq!(between(&flat, &[clip, base[1]], &theirs), []);
+}
+
+#[test]
+fn a_member_that_moved_to_a_base_class_is_not_gone() {
+    use lexis_insight::conflicts::Change;
+    let was = "export class Clip { start = 0; end = 1; length() { return 1 } }";
+    let cut = ("src/cut.ts", "import { Clip } from './clip';\nexport function cut(clip: Clip) { return clip.start + clip.length() }");
+    let clip = ("src/clip.ts", "import { Timed } from './timed';\nexport class Clip extends Timed { end = 1 }");
+    let theirs = [("src/clip.ts", was), cut];
+    let timed = ("src/timed.ts", "export class Timed { start = 0; length() { return 1 } }");
+    assert_eq!(between(&[("src/clip.ts", was)], &[clip, timed], &theirs), []);
+    let constructed = ("src/timed.ts", "export class Timed { constructor(public start = 0) {} length() { return 1 } }");
+    assert_eq!(between(&[("src/clip.ts", was)], &[clip, constructed], &theirs), []);
+    let hidden = ("src/timed.ts", "export class Timed { private start = 0; length() { return 1 } }");
+    assert_eq!(between(&[("src/clip.ts", was)], &[clip, hidden], &theirs), [("start".to_string(), Change::Closed, 1)]);
+    // What a class only says it fulfils gives it nothing.
+    let says = ("src/clip.ts", "import { Timed } from './timed';\nexport class Clip implements Timed { end = 1; length() { return 1 } }");
+    let port = ("src/timed.ts", "export interface Timed { start: number }");
+    assert_eq!(between(&[("src/clip.ts", was)], &[says, port], &theirs), [("start".to_string(), Change::Gone, 1)]);
+}

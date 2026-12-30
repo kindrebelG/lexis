@@ -108,8 +108,49 @@ impl<'a> Known<'a> {
         self.model.units[p.file as usize].nodes[p.node as usize].open
     }
 
+    /// The types this one extends, or is made of. What a class only says it
+    /// fulfils gives it nothing.
+    fn extended(&self, p: Place) -> impl Iterator<Item = Place> + '_ {
+        let unit = &self.model.units[p.file as usize];
+        unit.children(p.node)
+            .filter(|c| unit.nodes[*c as usize].kind == Kind::Parent)
+            .filter_map(move |c| self.model.meaning(p.beside(c)))
+            .filter(move |of| self.model.kind(p) != Kind::Type || self.model.kind(*of) != Kind::Contract)
+    }
+
+    /// This type and all it extends, the nearest first.
+    fn lineage(&self, of: Place) -> Vec<Place> {
+        let mut out = vec![of];
+        let mut next = 0;
+        while let Some(&at) = out.get(next) {
+            next += 1;
+            for parent in self.extended(at) {
+                if !out.contains(&parent) {
+                    out.push(parent);
+                }
+            }
+        }
+        out
+    }
+
+    /// The member a type has by this name, its own or one it got.
+    fn member(&self, of: Place, name: &str) -> Option<Place> {
+        self.lineage(of).into_iter().find_map(|t| {
+            let unit = &self.model.units[t.file as usize];
+            let is_it = |c: &u32| unit.name(*c) == name;
+            let own = unit.children(t.node).find(|c| is_it(c) && unit.nodes[*c as usize].kind.is_declaration());
+            // `constructor(public start: number)` declares one too.
+            let made = || unit.within(t.node).find(|c| is_it(c) && unit.nodes[*c as usize].kind == Kind::Param && unit.nodes[*c as usize].open);
+            own.or_else(made).map(|c| t.beside(c))
+        })
+    }
+
     /// The names inside a type that everybody dealing with it must know.
     fn parts(&self, p: Place) -> BTreeSet<&'a str> {
+        self.lineage(p).into_iter().flat_map(|t| self.own_parts(t)).collect()
+    }
+
+    fn own_parts(&self, p: Place) -> BTreeSet<&'a str> {
         let unit = &self.model.units[p.file as usize];
         let wanted: fn(Kind) -> bool = match self.model.kind(p) {
             Kind::Type => |k| k == Kind::Field,
@@ -165,7 +206,9 @@ fn changes(old: &Known, new: &Known) -> BTreeMap<Place, (Change, Option<Place>)>
     let mut out = BTreeMap::new();
     for (key, was) in &old.at {
         let kind = old.model.kind(*was);
-        let change = match new.at.get(key) {
+        // Where it is now, or what its type has in its place from another.
+        let found = new.at.get(key).copied().or_else(|| handed_down(old, new, *was));
+        let change = match found {
             None => {
                 let same = added.get(&(kind, old.body(*was))).map_or(&[][..], |v| v);
                 let name = old.model.name(*was);
@@ -179,16 +222,18 @@ fn changes(old: &Known, new: &Known) -> BTreeMap<Place, (Change, Option<Place>)>
                 }
             }
             Some(is) => {
-                let (before, after) = (old.promise(*was), new.promise(*is));
-                let (had, has) = (old.parts(*was), new.parts(*is));
+                let (before, after) = (old.promise(*was), new.promise(is));
+                let (had, has) = (old.parts(*was), new.parts(is));
                 let grew: Vec<String> = has.difference(&had).map(|s| s.to_string()).collect();
-                if old.is_open(*was) && !new.is_open(*is) {
+                // `A & B` written for `{ a, b }` says the same in other words.
+                let same_parts = kind == Kind::Alias && !had.is_empty() && had.is_subset(&has);
+                if old.is_open(*was) && !new.is_open(is) {
                     Change::Closed
-                } else if !still_holds(&before, &after) {
+                } else if !same_parts && !still_holds(&before, &after) {
                     Change::Promise { before: written(kind, &before), after: written(kind, &after) }
                 } else if !grew.is_empty() {
                     Change::Grew(grew)
-                } else if kind == Kind::Function && old.body(*was) != new.body(*is) {
+                } else if kind == Kind::Function && old.body(*was) != new.body(is) {
                     Change::Inside
                 } else {
                     continue;
@@ -197,11 +242,22 @@ fn changes(old: &Known, new: &Known) -> BTreeMap<Place, (Change, Option<Place>)>
         };
         let is = match change {
             Change::Now(p) => Some(p),
-            _ => new.at.get(key).copied(),
+            _ => found,
         };
         out.insert(*was, (change, is));
     }
     out
+}
+
+/// A member its type no longer declares and has all the same, from a type it
+/// extends.
+fn handed_down(old: &Known, new: &Known, was: Place) -> Option<Place> {
+    let owner = old.model.owner(was);
+    let parent = old.model.units[was.file as usize].nodes[was.node as usize].parent;
+    if owner.node != parent || !matches!(old.model.kind(owner), Kind::Type | Kind::Contract | Kind::Alias) {
+        return None;
+    }
+    new.member(*new.at.get(old.keys.get(&owner)?)?, old.model.name(was))
 }
 
 /// Whether a use has to do with parts that were added.

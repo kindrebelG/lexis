@@ -240,7 +240,7 @@ impl<'a> Visit<'a> for Reader<'_> {
                 r.out.promise(&[], written);
             }
             r.bounds(it.type_parameters.as_deref());
-            r.visit_ts_type(&it.type_annotation);
+            r.aliased(&it.type_annotation);
         });
     }
 

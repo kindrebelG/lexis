@@ -464,6 +464,9 @@ impl<'a> Linker<'a> {
                     return more;
                 }
                 if kind == Kind::Alias {
+                    if let Some(found) = self.inherited(place, name, far) {
+                        return Some(found);
+                    }
                     return unit.children(place.node).filter(|c| unit.nodes[*c as usize].kind == Kind::TypeUse).find_map(|c| {
                         self.member(self.mention(place.beside(c), far)?, name, far)
                     });
