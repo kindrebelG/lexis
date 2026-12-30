@@ -28,12 +28,13 @@ pub struct Lost {
     pub names: Vec<String>,
 }
 
-/// Those of `is` that did not lead nowhere before. A file that has moved takes
-/// what already did with it.
+/// Those of `is` that did not lead nowhere before. A file that has moved, or
+/// was renamed where it lies, takes what already did with it.
 pub fn since(old: &Model, was: &[Lost], new: &Model, is: &[Lost]) -> Vec<Lost> {
     let (before, after): (BTreeSet<&str>, BTreeSet<&str>) = (old.paths.iter().map(String::as_str).collect(), new.paths.iter().map(String::as_str).collect());
     let known = |l: &Lost| was.iter().filter(|w| w.module == l.module).any(|w| {
-        w.path == l.path || !before.contains(l.path.as_str()) && !after.contains(w.path.as_str()) && called(&w.path) == called(&l.path)
+        let moved = || !before.contains(l.path.as_str()) && !after.contains(w.path.as_str());
+        w.path == l.path || moved() && (called(&w.path) == called(&l.path) || directory(&w.path) == directory(&l.path))
     });
     is.iter().filter(|l| !known(l)).cloned().collect()
 }
@@ -78,6 +79,10 @@ pub fn loose(old: &Model, new: &Model, is_left: &dyn Fn(&str) -> bool) -> Vec<Lo
 
 fn asked(m: &Model) -> impl Iterator<Item = (&str, &str, &lexis_model::Asked)> {
     m.asked.iter().map(|a| (m.paths[a.file as usize].as_str(), m.units[a.file as usize].word(m.units[a.file as usize].imports[a.import as usize].module), a))
+}
+
+fn directory(path: &str) -> &str {
+    path.rsplit_once('/').map_or("", |p| p.0)
 }
 
 fn called(path: &str) -> &str {

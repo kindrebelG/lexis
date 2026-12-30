@@ -199,6 +199,17 @@ fn fitness_says_nothing_of_packages_assets_and_what_tools_make() {
 }
 
 #[test]
+fn a_file_renamed_with_an_import_that_led_nowhere_is_no_news() {
+    let root = billed("renamed-nowhere");
+    write(&root, "src/bill/list.ts", "import { gone } from './gone';\nexport const list = () => gone();\n");
+    git(&root, &["add", "-A"]);
+    git(&root, &["commit", "-qm", "list"]);
+    git(&root, &["mv", "src/bill/list.ts", "src/bill/index.ts"]);
+    let (ok, text) = fit(&root, &[]);
+    assert!(ok && text.starts_with("Nothing got worse."), "{text}");
+}
+
+#[test]
 fn model_names_the_files_of_the_largest_circles() {
     let root = scratch("model-circles");
     let one = |at: &str, used: &[&str]| {
