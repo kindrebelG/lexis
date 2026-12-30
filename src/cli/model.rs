@@ -18,7 +18,7 @@ use lexis_insight::rings::Rings;
 use lexis_insight::traffic::Traffic;
 use lexis_insight::twins::{twins, Twins};
 use lexis_insight::{insight, Insight, Vocabulary};
-use lexis_model::Model;
+use lexis_model::{Model, Place};
 use lexis_tree::{Files, Language};
 use lexis::ports::Past;
 use serde_json::{json, Value};
@@ -36,6 +36,8 @@ const TWINS: usize = 3;
 /// each are.
 const CIRCLES: usize = 3;
 const NAMED: usize = 6;
+/// Of the ways round between parts, how many are shown.
+const CUTS: usize = 5;
 /// And of functions no test runs.
 const UNTESTED: usize = 8;
 const LATELY: i64 = 90 * 24 * 3600;
@@ -244,12 +246,7 @@ fn shape(out: &mut String, model: &Model, r: &Rings) {
     if against > 0 {
         say!(out, "  between parts, {against} of {} uses close a circle:", with + against);
     }
-    let mut back: Vec<_> = r.uses.iter().filter(|u| u.against && r.circular(u)).collect();
-    back.sort_by_key(|u| std::cmp::Reverse(u.count));
-    for u in back.iter().take(5) {
-        let what = if u.of.node == 0 { &model.paths[u.of.file as usize] } else { model.name(u.of) };
-        say!(out, "      {} -> {}, {} times, as `{what}` at {}:{}", r.parts[u.from].name, r.parts[u.to].name, u.count, model.paths[u.at.file as usize], model.line(u.at));
-    }
+    back_and_forth(out, model, r);
     say!(out, "  {}% of the code reaches no files, network, database or other program, directly or through what it uses", (100.0 * r.free as f64 / r.lines.max(1) as f64).round());
     let mut deep: Vec<_> = r.parts.iter().filter(|p| !p.outside.is_empty() && p.step > 0).collect();
     deep.sort_by_key(|p| std::cmp::Reverse((p.step, p.lines)));
@@ -258,6 +255,25 @@ fn shape(out: &mut String, model: &Model, r: &Rings) {
     }
     for p in deep.iter().take(4) {
         say!(out, "      {} ({} steps in): {}", p.name, p.step, p.outside.iter().take(4).cloned().collect::<Vec<_>>().join(", "));
+    }
+}
+
+/// What to cut where parts use each other, and what else closes a circle.
+fn back_and_forth(out: &mut String, model: &Model, r: &Rings) {
+    let what = |of: Place| if of.node == 0 { model.paths[of.file as usize].clone() } else { model.name(of).to_string() };
+    let name = |part: usize| &r.parts[part].name;
+    let cuts = r.cuts(model);
+    for c in cuts.iter().take(CUTS) {
+        let imports = match c.imports { 1 => "1 import".into(), n => format!("{n} imports") };
+        let only = if c.types { ", only types" } else { "" };
+        say!(out, "      {} -> {} rests on {imports}{only}, as `{}` at {}:{}; the way back on {}", name(c.from), name(c.to), what(c.of), model.paths[c.at.file as usize], c.line, c.back);
+    }
+    // Longer ways round, where no two use each other.
+    let paired = |a: usize, b: usize| r.uses.iter().any(|u| u.from == b && u.to == a && !u.within);
+    let mut long: Vec<_> = r.uses.iter().filter(|u| u.against && r.circular(u) && !paired(u.from, u.to)).collect();
+    long.sort_by_key(|u| std::cmp::Reverse(u.count));
+    for u in long.iter().take(CUTS.saturating_sub(cuts.len())) {
+        say!(out, "      {} -> {}, {} times, as `{}` at {}:{}", name(u.from), name(u.to), u.count, what(u.of), model.paths[u.at.file as usize], model.line(u.at));
     }
 }
 

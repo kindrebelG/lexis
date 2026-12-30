@@ -43,6 +43,41 @@ pub struct Use {
     pub of: Place,
 }
 
+/// Of two parts that use each other, the way that is cheaper to cut: the one
+/// that rests on fewer imports, and then on fewer files.
+pub struct Cut {
+    pub from: usize,
+    pub to: usize,
+    pub imports: usize,
+    /// Of the other way.
+    pub back: usize,
+    /// Nothing but types is taken this way.
+    pub types: bool,
+    /// The first mention, what it means, and the line that brings that in.
+    pub at: Place,
+    pub of: Place,
+    pub line: u32,
+}
+
+/// What one part takes from another rests on.
+#[derive(Default)]
+struct Rests {
+    /// (file, import), and the pairs of files these account for.
+    imports: BTreeSet<(u32, usize)>,
+    covered: BTreeSet<(u32, u32)>,
+    /// Pairs of files with a mention no import brings in.
+    bare: BTreeSet<(u32, u32)>,
+    files: BTreeSet<u32>,
+    values: bool,
+    first: Option<(Place, Place, u32)>,
+}
+
+impl Rests {
+    fn count(&self) -> usize {
+        self.imports.len() + self.bare.difference(&self.covered).count()
+    }
+}
+
 pub struct Rings {
     pub parts: Vec<Part>,
     /// What each file deals with itself of the outside.
@@ -113,12 +148,72 @@ impl Rings {
         !u.within && self.parts[u.from].circle.is_some() && self.parts[u.from].circle == self.parts[u.to].circle
     }
 
+    /// For every two parts in a circle that use each other, the cheaper cut;
+    /// those with the most uses between them first.
+    pub fn cuts(&self, model: &Model) -> Vec<Cut> {
+        let mut of = vec![0; model.units.len()];
+        self.parts.iter().enumerate().for_each(|(at, p)| p.files.iter().for_each(|f| of[*f as usize] = at));
+        let sides: BTreeMap<(usize, usize), u32> = self.uses.iter().filter(|u| !u.within).map(|u| ((u.from, u.to), u.count)).collect();
+        let mut pairs: Vec<(u32, usize, usize)> = self.uses.iter().filter(|u| u.against && self.circular(u))
+            .filter_map(|u| Some((u.count + sides.get(&(u.to, u.from))?, u.from, u.to))).collect();
+        pairs.sort_by_key(|p| (std::cmp::Reverse(p.0), p.1, p.2));
+        let mut rests: BTreeMap<(usize, usize), Rests> = pairs.iter().flat_map(|(_, a, b)| [(*a, *b), (*b, *a)]).map(|side| (side, Rests::default())).collect();
+        for l in &model.links {
+            let Some(r) = rests.get_mut(&(of[l.from.file as usize], of[l.to.file as usize])) else { continue };
+            let files = (l.from.file, l.to.file);
+            let line = match brought(model, l.from) {
+                Some((import, line)) => {
+                    r.imports.insert((l.from.file, import));
+                    r.covered.insert(files);
+                    line
+                }
+                None => {
+                    r.bare.insert(files);
+                    model.line(l.from)
+                }
+            };
+            r.files.insert(l.from.file);
+            r.values |= !names_a_type(model, l.from, l.to);
+            r.first.get_or_insert((l.from, l.to, line));
+        }
+        pairs.into_iter().filter_map(|(_, a, b)| {
+            let cost = |from, to| rests.get(&(from, to)).map(|r| (r.count(), r.files.len(), sides[&(from, to)]));
+            // The way against the rest, unless the other costs less.
+            let (from, to) = if cost(b, a) < cost(a, b) { (b, a) } else { (a, b) };
+            let r = &rests[&(from, to)];
+            let (at, of, line) = r.first?;
+            Some(Cut { from, to, imports: r.count(), back: rests[&(to, from)].count(), types: !r.values, at, of, line })
+        }).collect()
+    }
+
     /// Uses between parts that are in no circle or go its main way, and those
     /// that close one.
     pub fn ways(&self) -> (u32, u32) {
         let closes = |u: &&Use| u.against && self.circular(u);
         let sum = |closing: bool| self.uses.iter().filter(|u| closes(u) == closing).map(|u| u.count).sum();
         (sum(false), sum(true))
+    }
+}
+
+/// The import that brings in what a mention starts with, and its line.
+fn brought(model: &Model, at: Place) -> Option<(usize, u32)> {
+    let unit = &model.units[at.file as usize];
+    let node = &unit.nodes[at.node as usize];
+    let head = if node.via.is_none() { unit.word(node.name) } else { unit.word(node.via) };
+    // `a.b.c` may be reached through what was imported as `a.b`.
+    let starts = |here: &str| !here.is_empty() && head.strip_prefix(here).is_some_and(|rest| rest.is_empty() || rest.starts_with('.'));
+    let has = |i: &lexis_tree::Import| !i.module.is_none() && i.names.iter().any(|n| starts(unit.word(n.here)));
+    unit.imports.iter().enumerate().find(|(_, i)| has(i)).map(|(at, i)| (at, i.line))
+}
+
+/// Is only a type taken: one that is named, or a member of one that is read?
+fn names_a_type(model: &Model, from: Place, to: Place) -> bool {
+    let shape = |p: Place| matches!(model.kind(p), Kind::Contract | Kind::Alias | Kind::Type | Kind::Choice);
+    let declared = model.around(to).skip(1).take_while(|a| a.node != 0).any(|a| matches!(model.kind(a), Kind::Contract | Kind::Alias));
+    match model.kind(from) {
+        Kind::TypeUse => shape(to) || declared,
+        Kind::Parent => model.kind(to) == Kind::Contract,
+        _ => model.kind(to) == Kind::Field || declared,
     }
 }
 
