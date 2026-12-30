@@ -168,3 +168,10 @@ fn a_use_that_a_move_turned_against_the_way_is_told() {
     let r = between(&[("src/billing/tax.ts", tax), ("src/billing/bill.ts", user)], &[("src/billing/tax.ts", ""), ("src/orders/tax.ts", tax), ("src/billing/bill.ts", &after)]);
     assert_eq!(r.findings.iter().map(|f| (f.matter, f.path.as_str())).collect::<Vec<_>>(), [(Matter::Direction, "src/billing/bill.ts")], "{}", text(&r));
 }
+
+#[test]
+fn a_file_that_never_held_anything_of_its_own_was_not_moved() {
+    let way = "export * from './parcel'\n";
+    let r = between(&[("src/orders/index.ts", way)], &[("src/orders/index.ts", way), ("src/billing/index.ts", way)]);
+    assert!(r.moved.is_empty(), "{}", text(&r));
+}

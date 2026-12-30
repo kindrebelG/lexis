@@ -32,7 +32,9 @@ fn moved(before: &dyn SourceRepository, after: &dyn SourceRepository, languages:
     if new.is_empty() {
         return BTreeMap::new();
     }
-    let gone = texts(before, was, &|p| after.read(p).is_none_or(|now| languages.language_of(p).is_some_and(|lang| moves::holds_nothing(&Document { path: p, text: &now, lang }))));
+    let holds_nothing = |p: &str, text: &str| languages.language_of(p).is_some_and(|lang| moves::holds_nothing(&Document { path: p, text, lang }));
+    // Gone, or emptied of what it held.
+    let gone = texts(before, was, &|p| after.read(p).is_none_or(|now| holds_nothing(p, &now) && before.read(p).is_some_and(|then| !holds_nothing(p, &then))));
     moves::moved(&documents(&gone, languages), &documents(&new, languages))
 }
 
