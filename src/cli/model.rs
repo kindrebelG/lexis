@@ -22,7 +22,7 @@ use lexis_model::Model;
 use lexis_tree::{Files, Language};
 use lexis::ports::Past;
 use serde_json::{json, Value};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 pub(super) const LANGUAGES: &[&dyn Language] = &[&lexis_lang_typescript::TypeScript, &lexis_lang_rust::Rust, &lexis_lang_python::Python, &lexis_lang_go::Go,
@@ -32,6 +32,10 @@ pub(super) const LANGUAGES: &[&dyn Language] = &[&lexis_lang_typescript::TypeScr
 
 /// Of parts that seem to do the same job, how many are shown.
 const TWINS: usize = 3;
+/// Of the circles of files, how many have their files named, and how many of
+/// each are.
+const CIRCLES: usize = 3;
+const NAMED: usize = 6;
 /// And of functions no test runs.
 const UNTESTED: usize = 8;
 const LATELY: i64 = 90 * 24 * 3600;
@@ -233,6 +237,9 @@ fn shape(out: &mut String, model: &Model, r: &Rings) {
         None => say!(out, "  no circular links: no file uses one that, directly or through others, uses it"),
         Some(c) => say!(out, "  {circled} of {} files are in a circle: each uses the others, directly or through others. The largest holds {}", model.paths.len(), c.len()),
     }
+    for c in r.circles.iter().take(CIRCLES) {
+        say!(out, "      {}", circle(model, c));
+    }
     let (with, against) = r.ways();
     if against > 0 {
         say!(out, "  between parts, {against} of {} uses close a circle:", with + against);
@@ -252,6 +259,25 @@ fn shape(out: &mut String, model: &Model, r: &Rings) {
     for p in deep.iter().take(4) {
         say!(out, "      {} ({} steps in): {}", p.name, p.step, p.outside.iter().take(4).cloned().collect::<Vec<_>>().join(", "));
     }
+}
+
+/// The files of a circle in a line, those tied to most of the others first.
+fn circle(model: &Model, files: &[u32]) -> String {
+    let inside: BTreeSet<u32> = files.iter().copied().collect();
+    let pairs: BTreeSet<(u32, u32)> = model.links.iter().map(|l| (l.from.file, l.to.file)).filter(|(a, b)| a != b && inside.contains(a) && inside.contains(b)).collect();
+    let mut ties: BTreeMap<u32, usize> = BTreeMap::new();
+    pairs.iter().for_each(|(a, b)| [a, b].into_iter().for_each(|f| *ties.entry(*f).or_default() += 1));
+    let mut most: Vec<u32> = files.to_vec();
+    most.sort_by_key(|f| (std::cmp::Reverse(ties.get(f).copied().unwrap_or(0)), *f));
+    // The directory they all lie in is said once.
+    let paths: Vec<&str> = files.iter().map(|f| model.paths[*f as usize].as_str()).collect();
+    let shared = std::iter::successors(paths[0].rsplit_once('/').map(|p| p.0), |d| d.rsplit_once('/').map(|p| p.0))
+        .find(|d| paths.iter().all(|p| p.strip_prefix(d).is_some_and(|rest| rest.starts_with('/'))));
+    let cut = shared.map_or(0, |d| d.len() + 1);
+    let names: Vec<&str> = most.iter().take(NAMED).map(|f| &model.paths[*f as usize][cut..]).collect();
+    let within = shared.map_or(String::new(), |d| format!(" in {d}"));
+    let more = if files.len() > names.len() { format!(" and {} more", files.len() - names.len()) } else { String::new() };
+    format!("{} files{within}: {}{more}", files.len(), names.join(", "))
 }
 
 /// A line of a file, as far as it helps to recognise it.

@@ -199,6 +199,29 @@ fn fitness_says_nothing_of_packages_assets_and_what_tools_make() {
 }
 
 #[test]
+fn model_names_the_files_of_the_largest_circles() {
+    let root = scratch("model-circles");
+    let one = |at: &str, used: &[&str]| {
+        let name = |p: &str| p.rsplit('/').next().unwrap().to_string();
+        let imports: String = used.iter().map(|u| format!("import {{ {0} }} from './{0}';\n", u)).collect();
+        let calls: String = used.iter().map(|u| format!("{u}(); ")).collect();
+        write(&root, &format!("{at}.ts"), &format!("{imports}export function {}() {{ {calls}}}\n", name(at)));
+    };
+    // Each of eight uses the next, and all of them `hub`, which leads back.
+    let ring = ["a", "b", "c", "d", "e", "f", "g"];
+    for (i, f) in ring.iter().enumerate() {
+        one(&format!("src/big/{f}"), &[ring[(i + 1) % ring.len()], "hub"]);
+    }
+    one("src/big/hub", &["a"]);
+    one("src/post/letter", &["mail"]);
+    one("src/post/mail", &["letter"]);
+    one("src/post/alone", &[]);
+    let out = ok(&["model", root.to_str().unwrap()]);
+    // The most tied first.
+    assert!(out.contains("The largest holds 8\n      8 files in src/big: hub.ts, a.ts, b.ts, c.ts, d.ts, e.ts and 2 more\n      2 files in src/post: letter.ts, mail.ts\n"), "{out}");
+}
+
+#[test]
 fn an_agent_gets_the_same_text() {
     let (shop, beside) = shop("mcp-together");
     let ask = |root: &Path, tool: &'static str, arguments: serde_json::Value| {
