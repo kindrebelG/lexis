@@ -168,13 +168,15 @@ Name a branch to check only that one, or use `--branches` for every local branch
 `lexis fitness` has no score to chase. Nothing we measured can say that one codebase is better designed than another, so it compares your code with its own past, and fails when
 
 - a new circular link shows up between folders,
+- a relative import names no file that is there and did before, as when a file is moved and its importers are not (TypeScript,
+  JavaScript and Python; its links would be gone from the numbers, which would look better for it),
 - a folder that did no I/O starts doing some,
 - something you declared as core does I/O, itself or through what it calls. You declare it with a line like `core src/domain` in `.lexis.fitness`.
 
 In CI:
 
 ```sh
-lexis fitness origin/main              # fails on any of those three
+lexis fitness origin/main              # fails on any of those four
 lexis parts . --against .lexis.parts   # fails when a folder uses one it didn't before
 lexis review origin/main --fail        # stricter: fails on anything worth a look
 ```

@@ -6,9 +6,11 @@ use super::wiring::confined;
 use anyhow::Result;
 use lexis::adapters::checkout::{is_rest, Checkout};
 use lexis::adapters::git::{self, Snapshot};
+use lexis::adapters::sources::admission::SKIP_DIRS;
 use lexis::core::leftovers::Text;
 use lexis::ports::SourceRepository;
-use lexis_model::Model;
+use lexis_insight::loose::Lost;
+use lexis_model::{Model, Nowhere};
 use lexis_tree::Files;
 use rayon::prelude::*;
 use std::path::{Path, PathBuf};
@@ -89,6 +91,30 @@ impl Version {
             // Of a commit everything is read.
             Version::Commit(..) => false,
         }
+    }
+
+    /// The relative imports of a model of this version that lead nowhere: what
+    /// they name is not there, read or not, and is not made by a tool.
+    pub fn lost(&self, model: &Model) -> Result<Vec<Lost>> {
+        if model.nowhere.is_empty() {
+            return Ok(vec![]);
+        }
+        let (there, at): (Box<dyn Fn(&str) -> bool + '_>, &Path) = match self {
+            Version::Directory(at) => (Box::new(move |p| if p.ends_with('/') { at.join(p).is_dir() } else { at.join(p).is_file() }), at),
+            Version::Commit(repo, c) => {
+                let (all, elsewhere) = git::tree(repo, c)?;
+                let through = move |p: &str| elsewhere.iter().any(|e| p.strip_prefix(e.as_str()).is_some_and(|r| r.starts_with('/')));
+                // Of what lies outside the repository a commit says nothing.
+                (Box::new(move |p| p == ".." || p.starts_with("../") || all.contains(p) || through(p)), repo)
+            }
+        };
+        // Where lexis does not read, no link was lost.
+        let unread = |n: &&Nowhere| n.wanted.source.first().is_some_and(|p| p.split('/').rev().skip(1).any(|d| SKIP_DIRS.contains(&d)));
+        let gone: Vec<&Nowhere> = model.nowhere.iter().filter(|n| !unread(n) && !n.wanted.source.iter().chain(&n.wanted.other).any(|p| there(p))).collect();
+        let inside: Vec<String> = gone.iter().flat_map(|n| &n.wanted.source).filter(|p| !p.starts_with("../")).cloned().collect();
+        let made = git::ignored(at, &inside);
+        Ok(gone.into_iter().filter(|n| !n.wanted.source.iter().any(|p| made.contains(p)))
+            .map(|n| Lost { path: model.paths[n.file as usize].clone(), line: n.line, module: n.module.clone() }).collect())
     }
 
     pub fn model(&self, tests: bool) -> Result<Model> {

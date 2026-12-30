@@ -6,7 +6,7 @@ use super::sources::admission::SourcePolicy;
 use crate::ports::{Past, SourceRepository};
 use anyhow::{bail, Context, Result};
 use lexis_tree::Files;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 use std::io::{BufRead, BufReader, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -95,6 +95,46 @@ pub fn pasts(directory: &Path, most: usize) -> Result<BTreeMap<String, Past>> {
 /// Whether old versions of files would have to be fetched one by one.
 pub fn is_partial(repo: &Path) -> bool {
     line(repo, &["config", "--get-regexp", r"^remote\..*\.(promisor|partialclonefilter)$"]).is_ok_and(|l| !l.is_empty())
+}
+
+/// Which of these paths, seen from `at`, git is told to leave out. Without git
+/// none is.
+pub fn ignored(at: &Path, paths: &[String]) -> HashSet<String> {
+    if paths.is_empty() {
+        return HashSet::new();
+    }
+    let listed = || -> Result<Vec<u8>> {
+        let mut child = git(at).args(["check-ignore", "-z", "--stdin"]).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn()?;
+        let mut to = child.stdin.take().context("git takes no input")?;
+        let asked: String = paths.iter().map(|p| format!("{p}\0")).collect();
+        // Written from the side: git may answer before it has heard all.
+        let writer = std::thread::spawn(move || to.write_all(asked.as_bytes()));
+        let out = child.wait_with_output()?;
+        let _ = writer.join();
+        Ok(out.stdout)
+    };
+    let out = listed().unwrap_or_default();
+    out.split(|b| *b == 0).filter(|p| !p.is_empty()).map(|p| String::from_utf8_lossy(p).into_owned()).collect()
+}
+
+/// Every file and directory of a commit, a directory ending in `/`, and apart
+/// from them what stands for a directory elsewhere: links and submodules.
+pub fn tree(repo: &Path, commit: &str) -> Result<(HashSet<String>, Vec<String>)> {
+    let listed = ask(repo, &["ls-tree", "-r", "-t", "-z", "--full-tree", commit])?;
+    let (mut all, mut elsewhere) = (HashSet::new(), vec![]);
+    for entry in listed.split(|b| *b == 0) {
+        let Some((about, path)) = std::str::from_utf8(entry).ok().and_then(|e| e.split_once('\t')) else { continue };
+        let mut about = about.split(' ');
+        match (about.next(), about.next()) {
+            (_, Some("tree")) => all.insert(format!("{path}/")),
+            (Some("120000"), _) | (_, Some("commit")) => {
+                elsewhere.push(path.to_string());
+                all.insert(path.to_string())
+            }
+            _ => all.insert(path.to_string()),
+        };
+    }
+    Ok((all, elsewhere))
 }
 
 /// Local branches with something in them that `commit` does not have.

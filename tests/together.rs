@@ -92,6 +92,77 @@ fn fitness_stops_a_new_loop_and_a_core_that_reaches_outside() {
     assert!(run(&["main", "--allow"]).status.success());
 }
 
+/// `bill` uses `price`, committed.
+fn billed(name: &str) -> PathBuf {
+    let root = scratch(name);
+    git(&root, &["init", "-q", "-b", "main"]);
+    write(&root, "src/order/price.ts", "export function price() { return 1 }\n");
+    write(&root, "src/bill/bill.ts", "import { price } from '../order/price';\nexport function bill() { return price() }\n");
+    git(&root, &["add", "-A"]);
+    git(&root, &["commit", "-qm", "start"]);
+    root
+}
+
+fn fit(root: &Path, args: &[&str]) -> (bool, String) {
+    let out = Command::new(env!("CARGO_BIN_EXE_lexis")).arg("fitness").args(args).arg("--repo").arg(root).output().unwrap();
+    (out.status.success(), format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr)))
+}
+
+#[test]
+fn fitness_stops_a_file_moved_without_its_importers() {
+    let root = billed("moved");
+    std::fs::create_dir_all(root.join("src/money")).unwrap();
+    git(&root, &["mv", "src/order/price.ts", "src/money/price.ts"]);
+    let (ok, text) = fit(&root, &[]);
+    assert!(!ok && text.starts_with("1 thing got worse."), "{text}");
+    assert!(text.contains("1 relative import now leads nowhere"), "{text}");
+    assert!(text.contains("src/bill/bill.ts:1 `../order/price`"), "{text}");
+    // The same from what git holds.
+    git(&root, &["commit", "-qam", "moved"]);
+    let (ok, text) = fit(&root, &["HEAD~1", "HEAD"]);
+    assert!(!ok && text.contains("src/bill/bill.ts:1 `../order/price`"), "{text}");
+    // What led nowhere already is not news, though its file has moved since.
+    std::fs::create_dir_all(root.join("src/cart")).unwrap();
+    git(&root, &["mv", "src/bill/bill.ts", "src/cart/bill.ts"]);
+    let (ok, text) = fit(&root, &[]);
+    assert!(ok && text.starts_with("Nothing got worse."), "{text}");
+}
+
+#[test]
+fn fitness_stops_a_python_file_moved_without_its_importers() {
+    let root = scratch("moved-python");
+    let before = scratch("moved-python-before");
+    let user = "from .price import price\n\ndef bill():\n    return price()\n";
+    write(&before, "shop/bill.py", user);
+    write(&before, "shop/price.py", "def price():\n    return 1\n");
+    write(&root, "shop/bill.py", user);
+    write(&root, "shop/money/price.py", "def price():\n    return 1\n");
+    let (ok, text) = fit(&root, &[before.to_str().unwrap(), root.to_str().unwrap()]);
+    assert!(!ok && text.contains("shop/bill.py:1 `.price`"), "{text}");
+}
+
+#[test]
+fn fitness_says_nothing_of_packages_assets_and_what_tools_make() {
+    let root = billed("made");
+    write(&root, ".gitignore", "src/bill/settings.ts\nshop/_version.py\n");
+    for (path, text) in [("src/bill/fixtures/sample.ts", "export const sample = 1\n"), ("src/bill/list/index.ts", "export const list = 1\n"), ("src/bill/rates.json", "{}")] {
+        write(&root, path, text);
+    }
+    let asked = [
+        "react", "@shop/money", "~/money", "./logo.svg", "./gone.css", "./table.module.scss?inline", "./rates.json", "./settings", "./$types", "./+types/bill",
+        "../generated/client", "./dist/index.js", "./fixtures/sample", "./list", "../order/price.js", ".",
+    ];
+    write(&root, "src/bill/index.ts", "export const index = 1\n");
+    write(&root, "src/bill/more.ts", &asked.iter().enumerate().map(|(i, m)| format!("import a{i} from '{m}';\n")).collect::<String>());
+    write(&root, "shop/about.py", "from . import nothing\nfrom ._version import version\n");
+    let (ok, text) = fit(&root, &[]);
+    assert!(ok && text.starts_with("Nothing got worse."), "{text}");
+    git(&root, &["add", "-A"]);
+    git(&root, &["commit", "-qm", "more"]);
+    let (ok, text) = fit(&root, &["HEAD~1", "HEAD"]);
+    assert!(ok && text.starts_with("Nothing got worse."), "{text}");
+}
+
 #[test]
 fn an_agent_gets_the_same_text() {
     let (shop, beside) = shop("mcp-together");

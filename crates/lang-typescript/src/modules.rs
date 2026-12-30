@@ -1,12 +1,25 @@
 //! Which file a module name stands for: relative paths, `paths` in tsconfig,
 //! and packages that live in the same repository.
 
-use lexis_sitter::{join, parent};
-use lexis_tree::{Files, Resolver};
+use lexis_sitter::{join, parent, reach};
+use lexis_tree::{Files, Resolver, Wanted};
 use serde_json::Value;
 use std::collections::HashMap;
 
 const ENDINGS: &[&str] = &["", ".ts", ".tsx", ".d.ts", ".js", ".jsx", ".mts", ".cts", ".mjs", ".cjs", "/index.ts", "/index.tsx", "/index.js", "/index.jsx", "/index.d.ts"];
+
+/// What an import may name that is no code.
+const ASSETS: &[&str] = &[
+    "avif", "bmp", "conf", "css", "csv", "frag", "gif", "glsl", "gql", "graphql", "htm", "html", "ico", "ini", "jpeg", "jpg", "json", "jsonc",
+    "less", "md", "mdx", "mp3", "mp4", "ogg", "otf", "pdf", "png", "proto", "ps1", "sass", "scss", "sh", "snap", "sql", "styl", "sss", "svg",
+    "toml", "ttf", "txt", "vert", "wasm", "wav", "webm", "webp", "wgsl", "woff", "woff2", "xml", "yaml", "yml",
+];
+
+/// Names that stand for what a build makes up: the types of a route.
+const MADE: &[&str] = &["$types", "+types"];
+
+/// The endings a module is written with, or left without.
+const CODE: &[&str] = &[".ts", ".tsx", ".js", ".jsx", ".mts", ".cts", ".mjs", ".cjs"];
 
 pub struct Modules<'a> {
     files: &'a dyn Files,
@@ -126,6 +139,24 @@ impl<'a> Modules<'a> {
 }
 
 impl Resolver for Modules<'_> {
+    fn wanted(&self, module: &str, from: &str) -> Option<Wanted> {
+        // `./icon.svg?raw` asks for the file in a certain way.
+        let module = module.split(['?', '#']).next().unwrap_or(module);
+        let relative = matches!(module, "." | "..") || module.starts_with("./") || module.starts_with("../");
+        let ending = module.rsplit('/').next().and_then(|last| last.rsplit_once('.')).map(|(_, e)| e.to_ascii_lowercase());
+        if !relative || ending.is_some_and(|e| ASSETS.contains(&e.as_str())) || module.split('/').any(|s| MADE.contains(&s)) {
+            return None;
+        }
+        let written = reach(parent(from), module);
+        let stem = CODE.iter().find_map(|e| written.strip_suffix(e)).unwrap_or(&written);
+        let index = |e: &str| if stem.is_empty() { e.trim_start_matches('/').to_string() } else { format!("{stem}{e}") };
+        let source: Vec<String> = [".ts", ".tsx", "/index.ts"].iter().map(|e| index(e)).collect();
+        let mut other: Vec<String> = ENDINGS.iter().skip(1).map(|e| index(e)).collect();
+        other.extend([".json", ".node", ".vue", ".svelte", ".astro", "/index.vue", "/index.svelte", "/index.json", "/package.json"].iter().map(|e| index(e)));
+        other.push(written.clone());
+        Some(Wanted { source, other })
+    }
+
     fn files(&self, module: &str, from: &str) -> Vec<String> {
         if module.starts_with('.') {
             return self.file(&join(parent(from), module)).into_iter().collect();
