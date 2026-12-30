@@ -142,6 +142,19 @@ fn fitness_stops_a_python_file_moved_without_its_importers() {
 }
 
 #[test]
+fn model_says_in_one_line_that_imports_lead_nowhere() {
+    let root = billed("model-nowhere");
+    let at = root.to_str().unwrap();
+    assert!(!ok(&["model", at]).contains("nowhere"));
+    std::fs::remove_file(root.join("src/order/price.ts")).unwrap();
+    let out = ok(&["model", at]);
+    assert!(out.contains("\n1 relative import leads nowhere: `../order/price` at src/bill/bill.ts:1\n"), "{out}");
+    write(&root, "src/bill/list.ts", "import './gone';\n");
+    let out = ok(&["model", at]);
+    assert!(out.contains("\n2 relative imports lead nowhere, the first `../order/price` at src/bill/bill.ts:1\n"), "{out}");
+}
+
+#[test]
 fn fitness_says_nothing_of_packages_assets_and_what_tools_make() {
     let root = billed("made");
     write(&root, ".gitignore", "src/bill/settings.ts\nshop/_version.py\n");

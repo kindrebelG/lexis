@@ -1,6 +1,7 @@
 //! `lexis model`: the repository as one model, and what it says.
 
 use super::history;
+use super::versions::Version;
 use super::output::say;
 use super::wiring::dictionary;
 use anyhow::{Context, Result};
@@ -12,6 +13,7 @@ use lexis::adapters::runs::{self, Runs};
 use lexis::core::vocabulary::dictionary::{Dict, Layer};
 use lexis::core::vocabulary::words::parts;
 use lexis_insight::copies::copies;
+use lexis_insight::loose::Lost;
 use lexis_insight::rings::Rings;
 use lexis_insight::traffic::Traffic;
 use lexis_insight::twins::{twins, Twins};
@@ -124,7 +126,7 @@ pub fn model(path: &Path, tests: bool, most: usize, html: Option<&Path>, open: b
             super::output::browse(file.as_os_str());
         }
     }
-    print!("{}", told(path, &words, &files, &model, &found, &rings, most));
+    print!("{}", told(path, &words, &files, &model, &lost(path, &model)?, &found, &rings, most));
     print!("{}", untested(&model, ran(path, report, &model)?.as_ref()));
     Ok(())
 }
@@ -135,12 +137,21 @@ pub fn report(path: &Path, tests: bool, most: usize) -> Result<String> {
     let words = Words(dictionary(&[])?);
     let found = insight(&model, &words);
     let rings = Rings::of(&model, &words);
-    Ok(told(path, &words, &files, &model, &found, &rings, most) + &untested(&model, ran(path, None, &model)?.as_ref()))
+    Ok(told(path, &words, &files, &model, &lost(path, &model)?, &found, &rings, most) + &untested(&model, ran(path, None, &model)?.as_ref()))
 }
 
-fn told(path: &Path, words: &Words, files: &Checkout, model: &Model, found: &Insight, rings: &Rings, most: usize) -> String {
+fn lost(path: &Path, model: &Model) -> Result<Vec<Lost>> {
+    Version::Directory(path.into()).lost(model)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn told(path: &Path, words: &Words, files: &Checkout, model: &Model, lost: &[Lost], found: &Insight, rings: &Rings, most: usize) -> String {
     let mut out = String::new();
     say!(out, "{} files, {} uses resolved", model.paths.len(), model.links.len());
+    if let Some(first) = lost.first() {
+        let (leads, which) = match lost.len() { 1 => ("import leads nowhere", ":"), _ => ("imports lead nowhere", ", the first") };
+        say!(out, "{} relative {leads}{which} `{}` at {}:{}", lost.len(), first.module, first.path, first.line);
+    }
     shape(&mut out, model, rings);
     if !found.concepts.is_empty() {
         say!(out, "\nBuilt around");
