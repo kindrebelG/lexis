@@ -122,3 +122,17 @@ fn aliases_are_found_wherever_a_package_keeps_them() {
     // Built by `web`, though it lies beside it.
     assert_eq!(r.files("@/icons", "channels/a.ts"), ["web/src/icons.ts"]);
 }
+
+#[test]
+fn what_is_handed_on_is_dealt_with_too() {
+    let outside = |source: &str| TypeScript.outside().used_by(&TypeScript.read("a.ts", source).unwrap()).into_iter().collect::<Vec<_>>();
+    assert_eq!(outside("export function open(factory: IDBFactory = indexedDB) { return factory.open('x'); }"), ["indexedDB"]);
+    assert_eq!(outside("export const send = async (get = fetch) => (await get('/x')).json();"), ["fetch"]);
+    assert_eq!(outside("export const client = make({ fetch });"), ["fetch"]);
+    // Its own, a member, a type and a key are not.
+    assert!(outside("export const make = (fetch: () => void) => ({ run: fetch });").is_empty());
+    assert!(outside("import { fetch } from './mine';\nexport const client = make(fetch);").is_empty());
+    assert!(outside("export const a = (x: Api) => x.fetch;").is_empty());
+    assert!(outside("export type Get = typeof fetch;").is_empty());
+    assert!(outside("export const a = { fetch: 1, 'indexedDB': 2 };").is_empty());
+}

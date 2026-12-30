@@ -290,6 +290,10 @@ impl Outside {
     pub fn used_by(&self, unit: &Unit) -> std::collections::BTreeSet<String> {
         let dotted = |text: &str| text.trim_start_matches("node:").replace("::", ".").replace('/', ".");
         let known = |path: &str| self.modules.iter().find(|m| path.strip_prefix(**m).is_some_and(|rest| rest.is_empty() || rest.starts_with('.'))).map(|m| m.to_string());
+        // A name the file gives something of its own is not the language's.
+        let own = |name: &str| {
+            unit.nodes.iter().any(|n| n.kind.is_declaration() && unit.word(n.name) == name) || unit.imports.iter().any(|i| i.names.iter().any(|n| unit.word(n.here) == name))
+        };
         let mut found = std::collections::BTreeSet::new();
         for i in &unit.imports {
             let module = dotted(unit.word(i.module));
@@ -303,6 +307,9 @@ impl Outside {
                 found.extend(known(&via).or_else(|| known(&format!("{via}.{name}"))));
                 found.extend(self.names.iter().find(|x| **x == via).map(|x| x.to_string()));
             } else if matches!(n.kind, Kind::Call | Kind::Make) && via.is_empty() && !n.reached && self.names.contains(&name) {
+                found.insert(name.to_string());
+            } else if n.kind == Kind::Name && via.is_empty() && !n.reached && self.names.contains(&name) && !own(name) {
+                // Handed on, to be used through another name.
                 found.insert(name.to_string());
             }
         }

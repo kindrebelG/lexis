@@ -180,7 +180,7 @@ impl<'s> Reader<'s> {
     pub(super) fn type_query<'a>(&mut self, it: &TSTypeQuery<'a>) {
         match &it.expr_name {
             TSTypeQueryExprName::TSImportType(t) => self.import_type(t),
-            TSTypeQueryExprName::IdentifierReference(id) => self.visit_identifier_reference(id),
+            TSTypeQueryExprName::IdentifierReference(id) => self.leaf(Kind::TypeUse, &id.name, "", id.span),
             TSTypeQueryExprName::QualifiedName(q) => self.value_path(q),
             TSTypeQueryExprName::ThisExpression(_) => {}
         }
