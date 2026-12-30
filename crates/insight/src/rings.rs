@@ -49,7 +49,9 @@ pub struct Cut {
     pub from: usize,
     pub to: usize,
     pub imports: usize,
-    /// Of the other way.
+    /// Pairs of files where no import brings in what is used.
+    pub bare: usize,
+    /// Both of these, of the other way.
     pub back: usize,
     /// Nothing but types is taken this way.
     pub types: bool,
@@ -69,12 +71,18 @@ struct Rests {
     bare: BTreeSet<(u32, u32)>,
     files: BTreeSet<u32>,
     values: bool,
+    /// A mention to show, and the line: that of its import if there is one.
     first: Option<(Place, Place, u32)>,
+    shown: bool,
 }
 
 impl Rests {
+    fn bare(&self) -> usize {
+        self.bare.difference(&self.covered).count()
+    }
+
     fn count(&self) -> usize {
-        self.imports.len() + self.bare.difference(&self.covered).count()
+        self.imports.len() + self.bare()
     }
 }
 
@@ -161,7 +169,8 @@ impl Rings {
         for l in &model.links {
             let Some(r) = rests.get_mut(&(of[l.from.file as usize], of[l.to.file as usize])) else { continue };
             let files = (l.from.file, l.to.file);
-            let line = match brought(model, l.from) {
+            let import = brought(model, l.from);
+            let line = match import {
                 Some((import, line)) => {
                     r.imports.insert((l.from.file, import));
                     r.covered.insert(files);
@@ -174,7 +183,9 @@ impl Rings {
             };
             r.files.insert(l.from.file);
             r.values |= !names_a_type(model, l.from, l.to);
-            r.first.get_or_insert((l.from, l.to, line));
+            if r.first.is_none() || import.is_some() && !r.shown {
+                (r.first, r.shown) = (Some((l.from, l.to, line)), import.is_some());
+            }
         }
         pairs.into_iter().filter_map(|(_, a, b)| {
             let cost = |from, to| rests.get(&(from, to)).map(|r| (r.count(), r.files.len(), sides[&(from, to)]));
@@ -182,7 +193,7 @@ impl Rings {
             let (from, to) = if cost(b, a) < cost(a, b) { (b, a) } else { (a, b) };
             let r = &rests[&(from, to)];
             let (at, of, line) = r.first?;
-            Some(Cut { from, to, imports: r.count(), back: rests[&(to, from)].count(), types: !r.values, at, of, line })
+            Some(Cut { from, to, imports: r.imports.len(), bare: r.bare(), back: rests[&(to, from)].count(), types: !r.values, at, of, line })
         }).collect()
     }
 

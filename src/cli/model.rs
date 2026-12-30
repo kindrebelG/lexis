@@ -264,7 +264,12 @@ fn back_and_forth(out: &mut String, model: &Model, r: &Rings) {
     let name = |part: usize| &r.parts[part].name;
     let cuts = r.cuts(model);
     for c in cuts.iter().take(CUTS) {
-        let imports = match c.imports { 1 => "1 import".into(), n => format!("{n} imports") };
+        let many = |n: usize, one: &str| if n == 1 { format!("1 {one}") } else { format!("{n} {one}s") };
+        let imports = match (c.imports, c.bare) {
+            (n, 0) => many(n, "import"),
+            (0, n) => format!("{} with no import", many(n, "use")),
+            (n, m) => format!("{} and {} with none", many(n, "import"), many(m, "use")),
+        };
         let only = if c.types { ", only types" } else { "" };
         say!(out, "      {} -> {} rests on {imports}{only}, as `{}` at {}:{}; the way back on {}", name(c.from), name(c.to), what(c.of), model.paths[c.at.file as usize], c.line, c.back);
     }

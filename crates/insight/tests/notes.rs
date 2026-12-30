@@ -563,3 +563,24 @@ fn the_cheaper_cut_of_a_circle_is_the_way_that_rests_on_fewer_imports() {
     assert_eq!((name(cut.from), name(cut.to), cut.imports, cut.types, cut.back), ("src/money", "src/shop", 1, true, 3));
     assert_eq!((m.paths[cut.at.file as usize].as_str(), cut.line), ("src/money/show.ts", 2));
 }
+
+#[test]
+fn a_cut_that_no_import_brings_in_is_not_counted_as_an_import() {
+    let mut files: Vec<(String, String)> = vec![];
+    for name in ["cart", "list", "till"] {
+        files.push((format!("src/shop/{name}.ts"), format!("import {{ round }} from '../money/round';\nexport interface {0} {{ sum: number }}\nexport function {name}() {{ return round(1) }}\n", name.to_uppercase())));
+    }
+    files.push(("src/money/round.ts".into(), "export function round(n: number) { return n }\n".into()));
+    files.push(("src/money/hold.ts".into(), "\nimport { CART } from '../shop/cart';\nexport interface Holder { cart: CART }\n".into()));
+    // Reads a member of the shop's type, which it never imports.
+    files.push(("src/money/aaa.ts".into(), "import { Holder } from './hold';\nexport function a(h: Holder) { return h.cart.sum }\n".into()));
+    for i in 0..8 {
+        files.push((format!("src/other{i}/x.ts"), "export const x = 1\n".repeat(20)));
+    }
+    let files: Vec<(&str, &str)> = files.iter().map(|(p, t)| (p.as_str(), t.as_str())).collect();
+    let m = model(&files);
+    let r = lexis_insight::rings::Rings::of(&m, &Shop);
+    let cuts = r.cuts(&m);
+    let [cut] = &cuts[..] else { panic!("one pair uses each other, not {}", cuts.len()) };
+    assert_eq!((cut.imports, cut.bare, m.paths[cut.at.file as usize].as_str(), cut.line, cut.back), (1, 1, "src/money/hold.ts", 2, 3));
+}
