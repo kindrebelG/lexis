@@ -104,7 +104,8 @@ pub fn ignored(at: &Path, paths: &[String]) -> HashSet<String> {
         return HashSet::new();
     }
     let listed = || -> Result<Vec<u8>> {
-        let mut child = git(at).args(["check-ignore", "-z", "--stdin"]).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn()?;
+        // A repository may name a program for git to ask about its files.
+        let mut child = git(at).args(["-c", "core.fsmonitor=false", "check-ignore", "-z", "--stdin"]).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn()?;
         let mut to = child.stdin.take().context("git takes no input")?;
         let asked: String = paths.iter().map(|p| format!("{p}\0")).collect();
         // Written from the side: git may answer before it has heard all.
