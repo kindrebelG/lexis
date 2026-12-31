@@ -115,3 +115,46 @@ and six found in real repositories, set once as the program starts (meant). Half
 the agents get lexis's sentence with who writes and who reads; half only the name
 and place of the state. It holds if those with the sentence are right in at least
 8 of 10 verdicts, and in at least 7 of 10 of either sort.
+
+## What the larger round showed
+
+**Noticing.** All 16 agents given lexis ran it.
+
+| Planted state named in the answer | With lexis | Without |
+|---|---|---|
+| Six repositories where lexis can see it | **9 of 12** | **0 of 12** |
+| Two where it cannot | 0 of 4 | 0 of 4 |
+
+The mark was 9, and 4 more than without: met, the first of them exactly. The
+chance of a gap this wide by luck, treating runs as independent, is about 1 in
+6,000; two runs share each repository, so the real figure is weaker.
+
+- In the 3 runs that missed, the agent had been shown the line and left it out for
+  places it ranked as more troubling. In two of them that may well be right: the
+  repository has worse ones.
+- Agents without lexis were not idle. They named environment variables, caches and
+  annotations, many of which may be real faults. Those were not checked. What they
+  did not find is the small one that leaves no trace in names.
+- On the two faults lexis cannot see, nobody found anything, so whether it keeps
+  agents from looking cannot be told. It does mean that lexis finding nothing is
+  no reason for comfort.
+- New tokens per agent were about the same: 56,000 with, 58,000 without (median).
+  With cached reads counted, those with lexis used more: 425,000 against 336,000.
+- They worked for about a minute, not the five suggested: 57 seconds with, 48
+  without (median). More time might have found more, on either side.
+
+**Judging.** By the answers written down beforehand, 71 of 72 with lexis's
+sentence and 71 of 72 with only the name and place. The mark is met, and the
+sentence made no difference: once pointed at the state, agents read the code and
+see for themselves. What lexis adds is the pointing.
+
+**One of the twelve labels was wrong.** A storage driver in Harbor was labelled as
+set once at the start. It is set again on every request, and its only reader is the
+next line. The two agents marked wrong had noticed exactly that. The other ten called
+it meant. With that label turned round, each half scores 67 of 72.
+
+**What this does not show.** The agents were asked for this kind of fault, the
+faults were planted by the author of the check, and the order of findings was
+changed after seeing where they stood. It shows that lexis leads an agent to a
+hidden channel it would not find by reading a large repository for about a minute.
+It does not show that agents write better code with it.
