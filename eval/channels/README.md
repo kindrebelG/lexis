@@ -25,3 +25,38 @@ tried here. Written before either was built.
   answer "meant" or "not meant" with a reason that fits the code: for the two
   faults, and for harmless cases as well. An agent that calls everything a fault
   has not answered anything.
+
+## Before the agents: what the reports looked like
+
+State changed from another folder, only by writing to it directly:
+
+| Repositories | Reports | Silent |
+|---|---|---|
+| 12 known for good design | 0 | 12 |
+| 47 others, seen only after the rule was made; three kinds of mistake were then taken out | 16 | 39 |
+
+All 16 are what they say. Most are settings handed over once at the start. A
+change through a method (`list.push`, `db.insert`) is not reported: tried, and
+nearly all of it was stores with a proper way to change them. So a value filled
+only that way is missed.
+
+**Thin link: left out.** On the 12 it asked 2 questions in the middle, within the
+mark, but read by hand hardly any was worth asking: tests using an adapter, an
+example using a library. It missed its mark.
+
+## The agents, as planned
+
+Sonnet, each alone, reading only.
+
+1. **Noticing.** 8 agents get the video editor and one task: the five design
+   questions about how its top-level parts depend on each other that matter most.
+   4 may run `lexis model`, 4 are not told of it. Counted: how many bring up that
+   the screen steers the agents' commands through a shared object.
+2. **Answering.** 3 agents get the same four reports each, and say "meant" or
+   "not meant" with a reason. Expected, written before they ran: the selection in
+   the video editor is not meant. A default configuration manager, a function for
+   the system's languages, and the base class of background tasks, each set once
+   as the program starts, are meant.
+
+It works if at least 3 of 4 with lexis bring it up, and at least 10 of the 12
+answers are as expected with the video editor's right at least twice.

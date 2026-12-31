@@ -16,6 +16,7 @@ pub mod loose;
 pub mod parts;
 pub mod rings;
 mod settled;
+pub mod shared;
 mod steps;
 mod twice;
 pub mod traffic;
@@ -105,6 +106,7 @@ pub fn insight(model: &Model, vocabulary: &dyn Vocabulary) -> Insight {
     notes.extend(alike::notes(model));
     notes.extend(groups::notes(model));
     notes.extend(twice::notes(model, &modules));
+    notes.extend(shared::notes(model, &modules));
     notes.extend(steps::notes(model, &modules));
     // What is mostly about code beside the program comes after the program's own.
     let beside = |n: &Note| 2 * n.at.iter().filter(|p| is_beside(&model.paths[p.file as usize])).count() > n.at.len();

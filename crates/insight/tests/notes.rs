@@ -584,3 +584,25 @@ fn a_cut_that_no_import_brings_in_is_not_counted_as_an_import() {
     let [cut] = &cuts[..] else { panic!("one pair uses each other, not {}", cuts.len()) };
     assert_eq!((cut.imports, cut.bare, m.paths[cut.at.file as usize].as_str(), cut.line, cut.back), (1, 1, "src/money/hold.ts", 2, 3));
 }
+
+#[test]
+fn state_changed_from_elsewhere_is_asked_about() {
+    let view = ("agents/view.ts", "export const view = { active: '' };".to_string());
+    let write = ("app/app.ts", "import { view } from '../agents/view';\nexport function show(id: string) { view.active = id }".to_string());
+    let read_it = ("agents/run.ts", "import { view } from './view';\nexport const run = () => view.active;".to_string());
+    let (_, found) = read(&[view.clone(), write.clone(), read_it.clone()]);
+    assert_eq!(kinds(&found), ["state changed from elsewhere"]);
+    assert_eq!(found.notes[0].says, "`app` changes `view`, which is kept in `agents` and read in `agents`");
+
+    let quiet = |files: &[(&str, String)]| assert!(kinds(&read(files).1).is_empty(), "{:?}", kinds(&read(files).1));
+    // Its owner changes it, and nobody else.
+    quiet(&[view.clone(), read_it.clone(), ("agents/set.ts", write.1.replace("../agents/view", "./view"))]);
+    // Only read elsewhere.
+    quiet(&[view.clone(), read_it.clone(), ("app/app.ts", "import { view } from '../agents/view';\nexport const shown = () => view.active;".into())]);
+    // A test sets it up.
+    quiet(&[view.clone(), read_it.clone(), ("testutils/set.ts", write.1.clone())]);
+    // What a function gives back is not the function's own.
+    let store = "export const useView = () => make();".to_string();
+    quiet(&[("agents/view.ts", store), ("app/app.ts", "import { useView } from '../agents/view';\nexport function show(id: string) { useView().active = id }".into()),
+        ("agents/run.ts", "import { useView } from './view';\nexport const run = () => useView().active;".into())]);
+}

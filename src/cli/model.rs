@@ -180,7 +180,7 @@ fn told(path: &Path, words: &Words, files: &Checkout, model: &Model, lost: &[Los
             say!(out, "       {path}:{} {}", model.line(*p), code(files, path, model.line(*p)));
         }
     }
-    say!(out, "\nThese are repeated or scattered rules, read from the code itself, strongest first by how many places they touch.");
+    say!(out, "\nThese are read from the code itself, strongest first by how many places they touch. Whether one is meant so, it cannot tell.");
     say!(out, "What costs most to change may be none of them: a module that does too much, a missing boundary, a concept with");
     say!(out, "no name. Weigh them against what you see for yourself; take the one that matters most, not the easiest.");
     out
