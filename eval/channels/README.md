@@ -60,3 +60,23 @@ Sonnet, each alone, reading only.
 
 It works if at least 3 of 4 with lexis bring it up, and at least 10 of the 12
 answers are as expected with the video editor's right at least twice.
+
+## What the agents did
+
+**Noticing: 4 of 4 with lexis, 3 of 4 without.** The mark was 3 of 4 with it, so
+it passes. But most agents found the shared object unaided, and four runs a side
+cannot show a difference this small. This does not show that lexis helps an agent
+notice. The repository is small enough to read much of in five minutes; a large
+one was not tried.
+
+**Answering: 12 of 12 as expected**, the video editor's right 3 times of 3, and
+no harmless case called a fault. Limits: the cases were picked by the author from
+clear ones, only one of the four was a fault, and there was no group answering
+without the report.
+
+Asked openly instead of case by case, 5 of the 7 that raised the shared object
+opened by saying it was deliberate, because a comment in the code says so, and
+then described why it would mislead. "Meant" and "a good idea" are separate
+questions, and the wording of the note asks only the first.
+
+After the selection was moved into what the editor offers, the report was gone.
