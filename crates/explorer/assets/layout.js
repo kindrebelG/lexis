@@ -88,7 +88,7 @@ function wind(order, width, height) {
 // `shape` is the width / height of the view. Boxes lean towards it, so going in
 // fills the screen.
 function layout(width, height) {
-  if (state.as === 'honeycomb') return layoutComb();
+  if (isComb(state.as)) return layoutComb();
   const shape = Math.max(.6, Math.min(1.7, width / height));
   const w = new Float64Array(N), h = new Float64Array(N);
   w[0] = width; h[0] = height;
@@ -105,7 +105,7 @@ function layout(width, height) {
 // Screen boxes for every node, given the box of the repository.
 const X = new Float64Array(N), Y = new Float64Array(N), W = new Float64Array(N), H = new Float64Array(N);
 function project(root) {
-  if (state.as === 'honeycomb') return projectComb(root);
+  if (isComb(state.as)) return projectComb(root);
   X[0] = root.x; Y[0] = root.y; W[0] = root.w; H[0] = root.h;
   for (let i = 1; i < N; i++) { const p = parent[i]; place(i, X[p], Y[p], W[p], H[p]); }
 }
@@ -123,7 +123,7 @@ function place(i, x, y, w, h) {
 
 // The box the repository must have for node i to fill `view`: `project` undone.
 function frame(i, view) {
-  if (state.as === 'honeycomb') return frameComb(i, view);
+  if (isComb(state.as)) return frameComb(i, view);
   let { x, y, w, h } = view;
   for (; i > 0; i = parent[i]) {
     const gx = Math.min(GAP, w * .125), gy = Math.min(GAP, h * .125);

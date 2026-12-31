@@ -98,6 +98,7 @@ Then ask it something like "use lexis to tell me what this project is built on".
 Four main views, and they all go down to single functions:
 
 - **Honeycomb** and **Boxes** put what the rest is built on in the middle, and what little or nothing uses at the edge. If the thing in the middle turns out to be `utils`, you probably knew.
+- **Fractal honeycomb** (experimental) gives every part a comb of its own, with its I/O on its rim, around what the rest is built on. It suits projects where each feature keeps its own adapters. lexis puts the orange on the rim, so look at how much there is, not at where it is.
 - **Dependencies** hangs everything on whatever uses it most.
 - **History** shows how it grew.
 

@@ -80,7 +80,7 @@ const middle = i => (inCells(i) && comb.heart[i]
 
 function cull(i) { return X[i] < view.w && Y[i] < view.h && X[i] + W[i] > 0 && Y[i] + H[i] > 0; }
 
-const roomy = i => (state.as === 'honeycomb' ? roomyComb(i) : Math.min(W[i], H[i] * 1.4) >= 118);
+const roomy = i => (isComb(state.as) ? roomyComb(i) : Math.min(W[i], H[i] * 1.4) >= 118);
 
 // Decides what is shown, and which block stands for each hidden node.
 function decide() {
@@ -240,7 +240,7 @@ function drawBlocks() {
     const x = X[i], y = Y[i], w = W[i], h = H[i];
     const leaf = !kids[i].length;
     box(x, y, w, h, 5);
-    ctx.fillStyle = leaf ? (SHAPES.has(nodes[i].kind) ? color.shape : state.as === 'honeycomb' ? color.d2 : color.leaf) : opened[i] ? depthFill(i) : color.d2;
+    ctx.fillStyle = leaf ? (SHAPES.has(nodes[i].kind) ? color.shape : isComb(state.as) ? color.d2 : color.leaf) : opened[i] ? depthFill(i) : color.d2;
     ctx.fill();
     // Files and what is in them; folders only while they are closed.
     const wash = nodes[i].kind === 'module' && opened[i] ? null : tint(i);
@@ -250,7 +250,7 @@ function drawBlocks() {
       ctx.fill();
       ctx.globalAlpha = 1;
     }
-    if ((!leaf || state.as === 'honeycomb') && w > 4 && h > 4) { ctx.strokeStyle = color.line2; ctx.stroke(); }
+    if ((!leaf || isComb(state.as)) && w > 4 && h > 4) { ctx.strokeStyle = color.line2; ctx.stroke(); }
     // A closed block hints at what it holds.
     if (!leaf && !opened[i] && w > 34 && h > 34) {
       ctx.fillStyle = color.leaf;
@@ -263,7 +263,7 @@ function drawBlocks() {
 
 // Places are painted where they really are, however small, so scatter shows.
 // In the honeycomb a file's cells stand for what it holds until it is opened.
-const hidden = i => state.as === 'honeycomb' && (inCells(i) || !shown[i]);
+const hidden = i => isComb(state.as) && (inCells(i) || !shown[i]);
 
 function drawMarks() {
   if (state.concept >= 0) {
@@ -380,7 +380,7 @@ function draw() {
   project(camera);
   const key = decide();
   ctx.clearRect(0, 0, view.w, view.h);
-  const cells = state.as === 'honeycomb';
+  const cells = isComb(state.as);
   if (cells) drawComb();
   drawBlocks();
   drawMarks();
@@ -401,7 +401,7 @@ function draw() {
 
 // The deepest shown block under a point.
 function hit(px, py) {
-  if (state.as === 'honeycomb') return hitComb(px, py);
+  if (isComb(state.as)) return hitComb(px, py);
   let found = 0;
   for (let i = 1; i < N; i++) {
     if (shown[i] && px >= X[i] && py >= Y[i] && px <= X[i] + W[i] && py <= Y[i] + H[i] && within(i, found)) found = i;
@@ -411,7 +411,7 @@ function hit(px, py) {
 
 // The deepest module or file that fills most of the view, after free zooming.
 function under() {
-  if (state.as === 'honeycomb') return underComb();
+  if (isComb(state.as)) return underComb();
   let at = 0;
   for (;;) {
     const next = kids[at].find(c => kids[c].length &&

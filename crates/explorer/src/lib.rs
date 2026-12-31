@@ -7,6 +7,7 @@ const SCRIPTS: &[&str] = &[
     include_str!("../assets/model.js"),
     include_str!("../assets/layout.js"),
     include_str!("../assets/comb.js"),
+    include_str!("../assets/fractal.js"),
     include_str!("../assets/lens.js"),
     include_str!("../assets/map.js"),
     include_str!("../assets/text.js"),

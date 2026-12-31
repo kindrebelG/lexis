@@ -1,6 +1,7 @@
 // The views to choose from, and those that draw the project as a whole.
 const MAPS = [
   { id: 'honeycomb', name: 'Honeycomb', mark: 'M30 3l8 5v9l-8 5-8-5V8zM20 21l8 5v9l-8 5-8-5v-9zM40 21l8 5v9l-8 5-8-5v-9zM12 4l7 4v8l-7 4-7-4V8zM48 4l7 4v8l-7 4-7-4V8z' },
+  { id: 'fractal', name: 'Fractal honeycomb', fresh: true, mark: 'M30 15l6 3.500v7l-6 3.500-6-3.500v-7zM30 1l4 2.300v5l-4 2.300-4-2.300v-5zM30 33l4 2.300v5l-4 2.300-4-2.300v-5zM14 8l4 2.300v5l-4 2.300-4-2.300v-5zM46 8l4 2.300v5l-4 2.300-4-2.300v-5zM14 26l4 2.300v5l-4 2.300-4-2.300v-5zM46 26l4 2.300v5l-4 2.300-4-2.300v-5z' },
   { id: 'boxes', name: 'Boxes', mark: 'M2 2h30v28H2zM36 2h22v12H36zM36 18h22v12H36zM2 34h18v8H2zM24 34h34v8H24z' },
   { id: 'tree', name: 'Dependencies', mark: 'M4 22C18 22 14 8 28 8M4 22C18 22 14 36 28 36M28 8C42 8 40 4 54 4M28 8C42 8 40 15 54 15M28 36C42 36 40 29 54 29M28 36C42 36 40 40 54 40' },
   { id: 'time', name: 'History', mark: 'M2 40C20 38 30 34 58 30V42H2zM2 30C20 27 34 16 58 14V27C34 30 20 35 2 37z' },
@@ -9,7 +10,7 @@ const sketch = sketchOf(data);
 const wholeView = as => drawings.find(d => d.id === as);
 // With no links between parts there is nothing for them to show.
 const drawable = sketch.links.length > 0;
-const viewThere = as => (wholeView(as) ? drawable : MAPS.some(m => m.id === as) && (as !== 'time' || past.length > 1));
+const viewThere = as => (wholeView(as) ? drawable : MAPS.some(m => m.id === as) && (as !== 'time' || past.length > 1) && (as !== 'fractal' || lean.parts.length > 1));
 const firstView = 'honeycomb';
 const isDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
 // The place on the maps that a part stands for; loose files of the top have none.
@@ -76,8 +77,9 @@ function renderViews() {
     return box;
   };
   const whole = drawable ? drawings.map(d => button(d.id, d.name, d.says, el('div', { class: 'small', 'data-small': d.id }))) : [];
-  const maps = MAPS.filter(m => viewThere(m.id)).map(m => button(m.id, m.name, VIEW_SAYS[m.id], glyph(m)));
-  $('#as').replaceChildren(...maps.flat(), ...(whole.length ? [el('h2', null, 'Experimental')] : []), ...whole.flat());
+  const maps = fresh => MAPS.filter(m => !m.fresh === !fresh && viewThere(m.id)).map(m => button(m.id, m.name, VIEW_SAYS[m.id], glyph(m)));
+  const trying = [...maps(true), ...whole];
+  $('#as').replaceChildren(...maps(false).flat(), ...(trying.length ? [el('h2', null, 'Experimental')] : []), ...trying.flat());
   drawSmall();
 }
 // One at a time and after the page is up, so that nobody waits for them.

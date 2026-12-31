@@ -15,13 +15,18 @@ const cellQ = k => Math.floor(k / SPAN) - OFF, cellR = k => k % SPAN - OFF;
 const cellX = k => 2 * HALF * (cellQ(k) + cellR(k) / 2), cellY = k => 1.5 * cellR(k);
 const around = k => SIDES.map(([q, r]) => cellAt(cellQ(k) + q, cellR(k) + r));
 
+// The two ways to lay cells out, each made when first looked at.
+const COMBS = { honeycomb: growComb, fractal: growFractal }, combs = {};
+const isComb = as => !!COMBS[as];
 let comb = null;
+// About how many lines one cell stands for.
+const linesPerCell = plots => Math.max(15, plots.reduce((s, i) => s + size[i], 0) / Math.min(3500, Math.max(500, plots.length * 3)));
 
 function growComb() {
   const owner = new Map(), cells = nodes.map(() => []), rim = nodes.map(() => new Set());
   const sx = new Float64Array(N), sy = new Float64Array(N);
   const plots = nodes.map((_, i) => i).filter(isPlot);
-  const each = Math.max(15, plots.reduce((s, i) => s + size[i], 0) / Math.min(3500, Math.max(500, plots.length * 3)));
+  const each = linesPerCell(plots);
 
   const near = new Map(plots.map(i => [i, []])), tied = new Uint8Array(N);
   for (const [a, b, n] of links) {
@@ -80,6 +85,13 @@ function growComb() {
     const inner = inwards[i].filter(c => tied[c]).reverse();
     inner.concat(kids[i].filter(c => !tied[c]).sort((a, b) => size[b] - size[a] || a - b)).forEach(grow);
   })(0);
+  return finishComb(owner, each);
+}
+
+// What the drawing needs to know of cells once each has its owner.
+function finishComb(owner, each) {
+  const cells = nodes.map(() => []), sx = new Float64Array(N), sy = new Float64Array(N);
+  for (const [k, plot] of owner) for (let i = plot; i >= 0; i = parent[i]) { cells[i].push(k); sx[i] += cellX(k); sy[i] += cellY(k); }
 
   // Bounds of every patch, its middlemost cell, and in every file the widest
   // row of cells: the room its definitions get.
@@ -146,10 +158,10 @@ function growComb() {
 }
 
 // True while the honeycomb is what is drawn and `i` is laid out in cells.
-const inCells = i => state.as === 'honeycomb' && (isFolder(i) || isPlot(i));
+const inCells = i => isComb(state.as) && (isFolder(i) || isPlot(i));
 
 function layoutComb() {
-  comb ??= growComb();
+  comb = combs[state.as] ??= COMBS[state.as]();
   const w = new Float64Array(N), h = new Float64Array(N);
   for (let i = 0; i < N; i++) {
     if (isFolder(i) || !kids[i].length) continue;
@@ -306,13 +318,17 @@ const most = () => {
 // another is left out.
 function nameComb() {
   const taken = [], order = [];
-  for (let i = 1; i < N; i++) if (inCells(i) && comb.cells[i].length && cull(i)) order.push(i);
+  // A folder whose code lies in several combs has no one place for its name.
+  const spread = i => state.as === 'fractal' && isFolder(i) && partOf[i] < 0;
+  for (let i = 1; i < N; i++) if (inCells(i) && comb.cells[i].length && cull(i) && !spread(i)) order.push(i);
   order.sort((a, b) => isFolder(b) - isFolder(a) || comb.cells[b].length - comb.cells[a].length);
   ctx.textBaseline = 'middle';
   ctx.lineJoin = 'round';
   for (const i of order) {
     const file = isPlot(i), wide = 1.9 * Math.sqrt(comb.cells[i].length) * comb.z;
-    if (wide < 26) continue;
+    // Every comb has a name, however small it is.
+    const whole = state.as === 'fractal' && lean.parts[partOf[i]]?.at === i;
+    if (wide < 26 && !whole) continue;
     const high = file ? 11 : Math.max(11, Math.min(19, wide / 9));
     ctx.font = `${file ? 400 : 600} ${Math.round(high)}px ${file ? font.mono : font.sans}`;
     const count = state.concept >= 0 && marks[i] && !opened[i] ? ' ' + marks[i] : '';
@@ -320,7 +336,7 @@ function nameComb() {
     if (file && opened[i]) {
       const [rx, ry, rw] = roomOf(i);
       text = trim(text, rw - 12); x = rx + 6 + measure(text) / 2; y = ry + HEAD / 2 + 1;
-    } else if (measure(text) > wide * (file ? .95 : 1.35)) continue;
+    } else if (measure(text) > wide * (file ? .95 : 1.35) && !whole) continue;
     const w = measure(text) / 2 + 3, h = high * .7;
     if (!text || taken.some(t => x - w < t[2] && x + w > t[0] && y - h < t[3] && y + h > t[1])) continue;
     taken.push([x - w, y - h, x + w, y + h]);

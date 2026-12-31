@@ -53,7 +53,7 @@ function renderConcepts() {
 // What every mark on the map means, for the way it is drawn now: only what is
 // there, each with its sentence.
 function renderLegend() {
-  const cells = state.as === 'honeycomb', twin = state.lens === 'copies', lens = LENSES[state.lens];
+  const cells = isComb(state.as), twin = state.lens === 'copies', lens = LENSES[state.lens];
   const some = nodes.some((_, i) => isWhole(i) && tint(i));
   const paint = {
     outside: [['touch', 'Orange: I/O', 'Uses files, network, databases, programs or the browser itself.', 'Often easier to test when kept in outer code.']],
@@ -109,7 +109,7 @@ function renderLegend() {
       return el('li', null, t);
     }));
 }
-const VIEW_SAYS = { boxes: 'Folders and files, sized by lines.', honeycomb: 'The same map, drawn as cells.', tree: 'Which items use which, left to right.', time: 'How folders and circles changed.' };
+const VIEW_SAYS = { boxes: 'Folders and files, sized by lines.', honeycomb: 'The same map, drawn as cells.', fractal: 'Every part is its own comb, with its I/O on its rim.', tree: 'Which items use which, left to right.', time: 'How folders and circles changed.' };
 
 // What each list is, in a sentence, and what a click adds.
 const LISTS = {
