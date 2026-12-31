@@ -241,7 +241,8 @@ function renderCrumbs() {
   nav.scrollLeft = nav.scrollWidth;
 }
 
-const day = at => { const d = new Date(at); return isNaN(d) ? String(at) : d.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
+// The day it was where the commit was made, whatever the reader's time zone.
+const day = at => { const d = new Date(/^\d{4}-\d\d-\d\dT/.test(at) ? at.slice(0, 10) : at); return isNaN(d) ? String(at) : d.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
 
 // The names the analysis gives its numbers, and what a reader calls them.
 const METRICS = {

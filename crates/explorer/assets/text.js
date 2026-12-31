@@ -135,7 +135,7 @@ function circles(go) {
   ], 'figure') : null;
   if (!roundParts.length) return [files];
   const rest = back.slice(5);
-  return [files, term('rounds', el('span', {}, el('b', {}, roundParts.length), ` of ${lean.parts.length} parts in ${new Set(roundParts.map(p => p.circle)).size === 1 ? 'one circle' : 'circles'}`),
+  return [...(files ? [files] : []), term('rounds', el('span', {}, el('b', {}, roundParts.length), ` of ${lean.parts.length} parts in ${new Set(roundParts.map(p => p.circle)).size === 1 ? 'one circle' : 'circles'}`),
     'These parts use each other, directly or through others.', [
       el('p', {}, 'A part is a folder or a large file. Parts can form a circle even where no files do.'),
       ...back.slice(0, 5).map(u => circlePair(u, go)),
