@@ -22,6 +22,7 @@ mod twice;
 pub mod traffic;
 pub mod twins;
 
+use std::collections::BTreeMap;
 use lexis_model::{Model, Place};
 pub use modules::Modules;
 
@@ -95,7 +96,7 @@ pub struct Page {
 pub struct Insight {
     pub modules: Modules,
     pub concepts: Vec<concepts::Concept>,
-    /// Strongest first.
+    /// The strongest of each kind, then the second of each.
     pub notes: Vec<Note>,
 }
 
@@ -113,6 +114,16 @@ pub fn insight(model: &Model, vocabulary: &dyn Vocabulary) -> Insight {
     // Steps are the least sure of all.
     let is_step = |n: &Note| n.kind == steps::KIND;
     notes.sort_by(|a, b| beside(a).cmp(&beside(b)).then(is_step(a).cmp(&is_step(b))).then(b.weight.total_cmp(&a.weight)).then_with(|| a.says.cmp(&b.says)));
+    // One common kind would fill the list: the strongest of each comes first, then the second of each.
+    let mut seen: BTreeMap<(&str, bool), usize> = BTreeMap::new();
+    let turns: Vec<usize> = notes.iter().map(|n| {
+        let turn = seen.entry((n.kind, beside(n))).or_default();
+        *turn += 1;
+        *turn
+    }).collect();
+    let mut turned: Vec<(usize, Note)> = turns.into_iter().zip(std::mem::take(&mut notes)).collect();
+    turned.sort_by_key(|(turn, n)| (beside(n), is_step(n), *turn));
+    notes.extend(turned.into_iter().map(|(_, n)| n));
     Insight { modules, concepts, notes }
 }
 

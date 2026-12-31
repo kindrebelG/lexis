@@ -606,3 +606,21 @@ fn state_changed_from_elsewhere_is_asked_about() {
     quiet(&[("agents/view.ts", store), ("app/app.ts", "import { useView } from '../agents/view';\nexport function show(id: string) { useView().active = id }".into()),
         ("agents/run.ts", "import { useView } from './view';\nexport const run = () => useView().active;".into())]);
 }
+
+#[test]
+fn a_common_kind_does_not_crowd_out_a_rare_one() {
+    let fields = |n: usize| (0..14).map(|f| format!("part{n}x{f}: string;")).collect::<String>();
+    let mut files: Vec<(String, String)> = vec![];
+    for n in 0..5 {
+        files.push((format!("one{n}/a.ts"), format!("export interface Thing{n} {{ {} }}", fields(n))));
+        files.push((format!("two{n}/b.ts"), format!("export interface Thing{n} {{ {} }}", fields(n))));
+    }
+    files.push(("agents/view.ts".into(), "export const view = { active: '' };".into()));
+    files.push(("app/app.ts".into(), "import { view } from '../agents/view';\nexport function show(id: string) { view.active = id }".into()));
+    files.push(("agents/run.ts".into(), "import { view } from './view';\nexport const run = () => view.active;".into()));
+    let files: Vec<(&str, String)> = files.iter().map(|(p, t)| (p.as_str(), t.clone())).collect();
+    let (_, found) = read(&files);
+    let kinds = kinds(&found);
+    assert!(kinds.len() >= 6, "{kinds:?}");
+    assert!(kinds[..2].contains(&"state changed from elsewhere"), "{kinds:?}");
+}

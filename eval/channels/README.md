@@ -80,3 +80,38 @@ then described why it would mislead. "Meant" and "a good idea" are separate
 questions, and the wording of the note asks only the first.
 
 After the selection was moved into what the editor offers, the report was gone.
+
+# Again, larger
+
+The first round was too small and too easy to show a difference. Written before
+any agent of this round ran.
+
+**Planted.** Eight open-source repositories of 1,300 to 7,300 source files, on
+which lexis reported no such state. In each, one argument was turned into shared
+state that the caller sets just before the call. Behaviour stays the same. Tests
+that call it were adjusted and the git history left out. Six are written to directly,
+which lexis can see. Two are changed through a method (`Map.set`, `atomic.Store`),
+which it cannot.
+
+**Changed first.** Looking at the output before the agents, four of the six stood
+below the twenty findings shown, because one common kind filled the list. Findings
+now take turns by kind. That was done knowing these plants, so where they stand
+in the list is not evidence of anything.
+
+**Noticing: 32 Sonnet agents**, two with and two without lexis on each repository,
+otherwise with the same words. Asked for up to five places where one part of the
+code steers another in a way that imports and signatures do not show. This asks
+for the kind of fault planted, so it says nothing about noticing unasked. Found
+means an answer names the planted state, checked by script.
+
+- It helps if, of the 12 runs on each side with a fault lexis can see, at least 9
+  with lexis find it and at least 4 more than without.
+- On the two it cannot see, 4 runs a side: does having lexis keep an agent from
+  looking further? It does harm if it finds 2 or more fewer.
+- Tokens and time are reported either way.
+
+**Judging: 12 Sonnet agents**, twelve cases each: the six planted ones (not meant)
+and six found in real repositories, set once as the program starts (meant). Half
+the agents get lexis's sentence with who writes and who reads; half only the name
+and place of the state. It holds if those with the sentence are right in at least
+8 of 10 verdicts, and in at least 7 of 10 of either sort.
