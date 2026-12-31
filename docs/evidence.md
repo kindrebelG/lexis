@@ -68,7 +68,8 @@ A coin gets 50%, and the well-known project had
 
 That was counted on 29 December 2026 at commit `d126e16`, from the data in the page that `lexis model DIR --html FILE` writes, with a tie
 as half a win. The version just before it grouped files and counted circles differently, and its first number was 67.1%. That's a lot of
-movement for code that didn't change.
+movement for code that didn't change. Since then lexis also counts the browser's page, canvas, sound and video as I/O, so the last
+number belongs to the older rule and hasn't been counted again.
 
 We also drew the same kind of data in four other ways and showed unlabelled pairs to AI judges. Three drawings did no better than chance.
 The fourth was right 14 times in 20, which is close to what luck gives you in four tries ([elegance](../eval/elegance/README.md)).

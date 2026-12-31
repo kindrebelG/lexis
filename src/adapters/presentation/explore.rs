@@ -109,6 +109,7 @@ fn lean(r: &Rings, model: &Model, tree: &Tree) -> Value {
         json!([u.from, u.to, u.count, u.against, at, what, u.within, r.circular(u)])
     });
     json!({ "parts": parts.collect::<Vec<_>>(), "uses": uses.collect::<Vec<_>>(), "lines": r.lines, "free": r.free,
+        "inner": r.inner.iter().map(|i| json!([i.within, i.folders])).collect::<Vec<_>>(),
         "circles": r.circles.iter().map(|c| c.iter().map(|f| tree.of[&Place { file: *f, node: 0 }]).collect::<Vec<_>>()).collect::<Vec<_>>() })
 }
 

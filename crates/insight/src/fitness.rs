@@ -64,8 +64,10 @@ impl Fitness {
             for (at, _) in path.match_indices('/') {
                 let d = f.directories.entry(path[..at].to_string()).or_default();
                 d.0 += 1;
-                if !outside[file].is_empty() {
-                    d.1.insert(path.clone(), outside[file].clone());
+                // Screens come to draw on their page all the time; that is no news.
+                let met: BTreeSet<String> = outside[file].iter().filter(|o| !o.starts_with(lexis_tree::HOST)).cloned().collect();
+                if !met.is_empty() {
+                    d.1.insert(path.clone(), met);
                 }
             }
         }

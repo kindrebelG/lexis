@@ -30,6 +30,7 @@ impl Language for Rust {
         Outside {
             modules: &["std.fs", "std.net", "std.process", "std.env", "std.io.stdin", "std.io.stdout", "tokio.fs", "tokio.net", "tokio.process", "async_std.fs", "async_std.net"],
             names: &[],
+            host: &[],
         }
     }
 }

@@ -28,6 +28,12 @@ pub struct Part {
     pub outside: BTreeSet<String>,
 }
 
+pub struct Inner {
+    /// The folder they lie in, and their names.
+    pub within: String,
+    pub folders: Vec<String>,
+}
+
 pub struct Use {
     pub from: usize,
     pub to: usize,
@@ -96,6 +102,9 @@ pub struct Rings {
     /// The circles of files, each with its files, the largest first. This does
     /// not depend on how files are taken together into parts.
     pub circles: Vec<Vec<u32>>,
+    /// Circles of folders that lie side by side in what is shown as one part,
+    /// where no count between parts can see them.
+    pub inner: Vec<Inner>,
     /// Lines in files that neither deal with the outside nor use one that does.
     pub free: u32,
 }
@@ -143,6 +152,7 @@ impl Rings {
         steps(&mut parts, &uses);
         let tied = tied(model, &outside);
         Rings {
+            inner: parts.iter().filter(|p| !p.loose).flat_map(|p| inner(model, p)).collect(),
             circles,
             lines: lines.iter().sum(),
             free: (0..model.units.len()).filter(|f| !tied[*f]).map(|f| lines[f]).sum(),
@@ -204,6 +214,27 @@ impl Rings {
         let sum = |closing: bool| self.uses.iter().filter(|u| closes(u) == closing).map(|u| u.count).sum();
         (sum(false), sum(true))
     }
+}
+
+/// The folders side by side anywhere below a part that use each other.
+fn inner(model: &Model, part: &Part) -> Vec<Inner> {
+    let held: BTreeSet<u32> = part.files.iter().copied().collect();
+    let mut between: BTreeMap<&str, BTreeSet<(&str, &str)>> = BTreeMap::new();
+    for l in model.links.iter().filter(|l| held.contains(&l.from.file) && held.contains(&l.to.file)) {
+        let (a, b) = (model.paths[l.from.file as usize].as_str(), model.paths[l.to.file as usize].as_str());
+        // Where the two paths part, both must still go through a folder.
+        let shared = a.bytes().zip(b.bytes()).take_while(|(x, y)| x == y).count();
+        let at = a[..a.floor_char_boundary(shared)].rfind('/').map_or(0, |i| i + 1);
+        if let (Some((x, _)), Some((y, _))) = (a[at..].split_once('/'), b[at..].split_once('/')) {
+            between.entry(a[..at].trim_end_matches('/')).or_default().insert((x, y));
+        }
+    }
+    between.into_iter().flat_map(|(within, pairs)| {
+        let names: Vec<&str> = pairs.iter().flat_map(|(x, y)| [*x, *y]).collect::<BTreeSet<_>>().into_iter().collect();
+        let place = |name: &str| names.binary_search(&name).unwrap_or_default();
+        let pairs: Vec<(usize, usize)> = pairs.iter().map(|(x, y)| (place(x), place(y))).collect();
+        rounds(names.len(), &pairs).into_iter().map(|c| Inner { within: within.into(), folders: c.iter().map(|f| names[*f as usize].into()).collect() }).collect::<Vec<_>>()
+    }).collect()
 }
 
 /// The import that brings in what a mention starts with, and its line.

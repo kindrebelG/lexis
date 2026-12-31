@@ -56,7 +56,7 @@ const LISTS: WordLists = WordLists {
 const CLIENTS: &[&str] = &[
     "aiohttp", "axios", "electron", "got", "httpx", "hyper", "ky", "octokit", "openai", "anthropic", "paramiko", "playwright", "puppeteer",
     "reqwest", "requests", "stripe", "superagent", "supabase", "tungstenite", "undici", "ureq", "ws", "firebase", "prisma", "drizzle", "libsql",
-    "tauri", "walkdir", "ignore", "notify", "git2", "nix", "libc", "winapi", "windows", "wgpu", "cpal", "smithy", "tonic", "nats", "minio",
+    "tauri", "walkdir", "ignore", "notify", "git2", "nix", "libc", "winapi", "windows", "wgpu", "cpal", "smithy", "tonic", "nats", "minio", "ffmpeg", "mediabunny", "mp4box",
 ];
 
 /// The client or driver an import brings in, by its name.

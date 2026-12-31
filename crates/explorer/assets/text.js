@@ -126,6 +126,14 @@ function circlePair(u, go) {
   return box;
 }
 
+// Folders that use each other inside what is drawn as one part.
+function innerCircles() {
+  const inner = lean.inner || [];
+  return inner.length ? [term('inner', el('span', {}, el('b', {}, inner.length), ` ${inner.length === 1 ? 'circle' : 'circles'} inside parts`), 'Folders side by side that use each other, drawn here as one part.', [
+    el('ul', {}, ...inner.slice(0, 6).map(([within, folders]) => el('li', {}, `${within}: ${folders.join(', ')}`))),
+    inner.length > 6 ? el('p', {}, `And ${inner.length - 6} more.`) : null,
+  ], 'figure')] : [];
+}
 function circles(go) {
   const none = !inCircles && !roundParts.length;
   if (none) return [term('circles', 'No circles', 'No file uses one that leads back to it.', [], 'figure')];

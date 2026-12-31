@@ -92,7 +92,7 @@ const doubles = copies.flatMap(c => c.at.flatMap((a, k) => c.at.slice(k + 1).fil
 
 const isWhole = i => nodes[i].kind === 'module' || nodes[i].kind === 'file';
 const LENSES = {
-  outside: { name: 'I/O', says: 'Code that uses files, network, databases, programs.', tint: i => (isWhole(i) && outside[i] ? ['outside', .12 + .4 * outside[i]] : null) },
+  outside: { name: 'I/O', says: 'Code that uses files, network, databases, programs or the browser itself.', tint: i => (isWhole(i) && outside[i] ? ['outside', .12 + .4 * outside[i]] : null) },
   changes: { name: 'Edits', says: 'How often each file was edited.', there: edits.some(Boolean), tint: i => (isWhole(i) && editsOf[i] ? ['changes', .04 + .8 * editsOf[i] ** 2] : null) },
   heat: { name: 'Callers', says: 'How many functions call it, directly or indirectly.', there: led.some(Boolean), tint: i => {
     const at = isWhole(i) ? heatOf[i] : functionRank[i];

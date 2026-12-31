@@ -357,7 +357,7 @@ impl<'s> Reader<'s> {
                 self.computed(&p.key, p.computed);
                 self.defaults(&p.value);
             }),
-            BindingPattern::BindingIdentifier(_) => {}
+            BindingPattern::BindingIdentifier(id) => self.out.takes(self.text(id.span)),
         }
     }
 

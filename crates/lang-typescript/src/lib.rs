@@ -28,6 +28,10 @@ impl Language for TypeScript {
         Outside {
             modules: &["fs", "fs-extra", "child_process", "net", "http", "https", "http2", "dgram", "dns", "tls", "readline", "sqlite", "bun.sqlite", "bun:sqlite"],
             names: &["fetch", "localStorage", "sessionStorage", "indexedDB", "WebSocket", "XMLHttpRequest", "EventSource", "process.env", "Deno", "Bun"],
+            host: &[
+                "document", "window", "navigator", "requestAnimationFrame", "createImageBitmap", "OffscreenCanvas", "AudioContext", "OfflineAudioContext", "VideoEncoder",
+                "VideoDecoder", "AudioEncoder", "AudioDecoder", "MediaRecorder", "MediaSource", "Worker", "SharedWorker", "showOpenFilePicker", "showSaveFilePicker", "showDirectoryPicker",
+            ],
         }
     }
 }

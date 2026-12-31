@@ -247,7 +247,16 @@ fn shape(out: &mut String, model: &Model, r: &Rings) {
         say!(out, "  between parts, {against} of {} uses close a circle:", with + against);
     }
     back_and_forth(out, model, r);
-    say!(out, "  {}% of the code reaches no files, network, database or other program, directly or through what it uses", (100.0 * r.free as f64 / r.lines.max(1) as f64).round());
+    if !r.inner.is_empty() {
+        say!(out, "  inside parts, folders side by side that use each other, directly or through others:");
+    }
+    for i in r.inner.iter().take(NAMED) {
+        say!(out, "      in {}: {}", i.within, i.folders.join(", "));
+    }
+    if r.inner.len() > NAMED {
+        say!(out, "      and {} more", r.inner.len() - NAMED);
+    }
+    say!(out, "  {}% of the code reaches no files, network, database, browser or other program, directly or through what it uses", (100.0 * r.free as f64 / r.lines.max(1) as f64).round());
     let mut deep: Vec<_> = r.parts.iter().filter(|p| !p.outside.is_empty() && p.step > 0).collect();
     deep.sort_by_key(|p| std::cmp::Reverse((p.step, p.lines)));
     if !deep.is_empty() {

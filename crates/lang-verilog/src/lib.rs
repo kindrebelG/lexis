@@ -45,6 +45,7 @@ impl Language for Verilog {
     /// The pins of a chip are not seen: nothing in the language marks them.
     fn outside(&self) -> Outside {
         Outside {
+            host: &[],
             modules: &["DPI-C", "DPI"],
             names: meaning::FILE_TASKS,
         }

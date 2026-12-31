@@ -56,7 +56,7 @@ function renderLegend() {
   const cells = state.as === 'honeycomb', twin = state.lens === 'copies', lens = LENSES[state.lens];
   const some = nodes.some((_, i) => isWhole(i) && tint(i));
   const paint = {
-    outside: [['touch', 'Orange: I/O', 'Uses files, network, databases or other programs itself.', 'Often easier to test when kept in outer code.']],
+    outside: [['touch', 'Orange: I/O', 'Uses files, network, databases, programs or the browser itself.', 'Often easier to test when kept in outer code.']],
     changes: [['changes', 'Stronger: more edits', 'Compared with the other files here.', 'Plain means hardly ever. Commits over 100 files are left out.']],
     heat: [['heat', 'Stronger: more callers', 'It probably runs more often. An estimate.', 'Calls made by libraries or frameworks are not seen.']],
     runs: [['runs', 'Stronger: run more', 'Counted in the tests.', 'Plain: never ran, or not in the report.']],
@@ -169,6 +169,7 @@ function renderShape() {
       flyTo(state.focus);
       update(true);
     }),
+    ...innerCircles(),
     term('free', `${Math.round(100 * lean.free / (lean.lines || 1))}% reaches no I/O`, 'Lines in files with no I/O, direct or indirect.',
       [el('p', null, 'Found from library names. Unknown libraries are missed. Naming an interface does not count as using what implements it.')], 'figure'));
 }

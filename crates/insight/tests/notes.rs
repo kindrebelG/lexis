@@ -624,3 +624,19 @@ fn a_common_kind_does_not_crowd_out_a_rare_one() {
     assert!(kinds.len() >= 6, "{kinds:?}");
     assert!(kinds[..2].contains(&"state changed from elsewhere"), "{kinds:?}");
 }
+
+#[test]
+fn folders_that_use_each_other_inside_one_part_are_told() {
+    let mut files = vec![
+        ("src/domain/sound/a.ts".to_string(), "import { cut } from '../film/b';\nexport function mix() { return cut() }\nexport function hum() { return 1 }\n".to_string()),
+        ("src/domain/film/b.ts".into(), "import { hum } from '../sound/a';\nexport function cut() { return hum() }\n".into()),
+        ("src/domain/text/c.ts".into(), "import { cut } from '../film/b';\nexport function word() { return cut() }\n".into()),
+    ];
+    for i in 0..9 {
+        files.push((format!("src/other{i}/x.ts"), "export const x = 1\n".repeat(20)));
+    }
+    let files: Vec<(&str, &str)> = files.iter().map(|(p, t)| (p.as_str(), t.as_str())).collect();
+    let r = rings(&files);
+    assert!(r.parts.iter().all(|p| p.circle.is_none()));
+    assert_eq!(r.inner.iter().map(|i| (i.within.as_str(), i.folders.join(" "))).collect::<Vec<_>>(), [("src/domain", "film sound".to_string())]);
+}

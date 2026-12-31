@@ -9,7 +9,7 @@ It's also an experiment. Commands and output may still change, and its findings 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/honeycomb-dark.png"><img src="docs/images/honeycomb-light.png" alt="lexis drawn as a honeycomb: each patch is a folder, with the code the rest is built on in the middle"></picture>
 
-This is lexis, drawn by itself. Every patch is a folder, and a longer file gets more cells. The middle is what the rest is built on. Orange code does I/O: files, the network, a database, another program. `core` doesn't have a speck of orange, which is how it gets to be called core. `eval` is mostly orange because it's a pile of scripts that read and write files.
+This is lexis, drawn by itself. Every patch is a folder, and a longer file gets more cells. The middle is what the rest is built on. Orange code does I/O: files, the network, a database, another program, or the browser itself (its page, canvas, sound, video). `core` doesn't have a speck of orange, which is how it gets to be called core. `eval` is mostly orange because it's a pile of scripts that read and write files.
 
 The honeycomb is built on the ideas of ports and adapters, also known as hexagonal architecture, and yes, that's why hexagons. In that style the core knows nothing about files, networks or databases, and adapters at the edge do the talking. So if a project follows it, you'd see a plain middle with the orange around the rim. If there's orange in the middle, something in your core is talking to the outside world.
 
@@ -170,7 +170,7 @@ Name a branch to check only that one, or use `--branches` for every local branch
 - a new circular link shows up between folders,
 - a relative import now leads nowhere, to no file or for a name no longer in it, as when a file is moved and its importers are
   not (TypeScript, JavaScript and Python; without this the numbers would look better for the links that are gone),
-- a folder that did no I/O starts doing some,
+- a folder that did no I/O starts doing some (using the browser's page doesn't count here),
 - something you declared as core does I/O, itself or through what it calls. You declare it with a line like `core src/domain` in `.lexis.fitness`.
 
 In CI:

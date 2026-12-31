@@ -52,6 +52,12 @@ impl Builder {
         self.unit.promises.push(promise);
     }
 
+    /// A name for a part of a value, which is no declaration worth a node.
+    pub fn takes(&mut self, name: &str) {
+        let name = self.word(name);
+        self.unit.taken.push(name);
+    }
+
     /// Others may use this node.
     pub fn publish(&mut self, id: u32) {
         self.unit.nodes[id as usize].open = true;

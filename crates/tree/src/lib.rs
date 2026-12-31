@@ -181,6 +181,8 @@ pub struct Unit {
     /// The variants of a choice are known by their bare names wherever the
     /// choice is, as C's enums are.
     pub bare_variants: bool,
+    /// Names given to parts of a value that have no node of their own.
+    pub(crate) taken: Vec<Word>,
 }
 
 impl Unit {
@@ -283,7 +285,13 @@ pub struct Outside {
     pub modules: &'static [&'static str],
     /// Names that are there without an import.
     pub names: &'static [&'static str],
+    /// The same, for what a program runs in: its page, screen, sound and video.
+    pub host: &'static [&'static str],
 }
+
+/// What a file uses of the program around it is told apart by this beginning:
+/// a screen that draws on its page is not a screen that opens a database.
+pub const HOST: &str = "browser ";
 
 impl Outside {
     /// Those a file uses.
@@ -292,7 +300,7 @@ impl Outside {
         let known = |path: &str| self.modules.iter().find(|m| path.strip_prefix(**m).is_some_and(|rest| rest.is_empty() || rest.starts_with('.'))).map(|m| m.to_string());
         // A name the file gives something of its own is not the language's.
         let own = |name: &str| {
-            unit.nodes.iter().any(|n| n.kind.is_declaration() && unit.word(n.name) == name) || unit.imports.iter().any(|i| i.names.iter().any(|n| unit.word(n.here) == name))
+            unit.nodes.iter().any(|n| n.kind.is_declaration() && unit.word(n.name) == name) || unit.imports.iter().any(|i| i.names.iter().any(|n| unit.word(n.here) == name)) || unit.taken.iter().any(|w| unit.word(*w) == name)
         };
         let mut found = std::collections::BTreeSet::new();
         for i in &unit.imports {
@@ -306,6 +314,9 @@ impl Outside {
                 let via = dotted(via);
                 found.extend(known(&via).or_else(|| known(&format!("{via}.{name}"))));
                 found.extend(self.names.iter().find(|x| **x == via).map(|x| x.to_string()));
+                found.extend(self.host.iter().find(|x| **x == via && !own(x)).map(|x| format!("{HOST}{x}")));
+            } else if matches!(n.kind, Kind::Call | Kind::Make) && via.is_empty() && !n.reached && self.host.contains(&name) && !own(name) {
+                found.insert(format!("{HOST}{name}"));
             } else if matches!(n.kind, Kind::Call | Kind::Make) && via.is_empty() && !n.reached && self.names.contains(&name) {
                 found.insert(name.to_string());
             } else if n.kind == Kind::Name && via.is_empty() && !n.reached && self.names.contains(&name) && !own(name) {

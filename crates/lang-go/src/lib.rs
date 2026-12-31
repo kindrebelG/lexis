@@ -28,6 +28,7 @@ impl Language for Go {
         Outside {
             modules: &["os", "net", "net.http", "database.sql", "io.ioutil"],
             names: &[],
+            host: &[],
         }
     }
 }

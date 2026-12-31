@@ -28,6 +28,7 @@ impl Language for Python {
         Outside {
             modules: &["subprocess", "socket", "sqlite3", "urllib.request", "http.client", "http.server", "shutil", "smtplib", "ftplib", "tempfile", "os.environ", "os.system"],
             names: &["open"],
+            host: &[],
         }
     }
 }

@@ -136,3 +136,17 @@ fn what_is_handed_on_is_dealt_with_too() {
     assert!(outside("export type Get = typeof fetch;").is_empty());
     assert!(outside("export const a = { fetch: 1, 'indexedDB': 2 };").is_empty());
 }
+
+#[test]
+fn the_page_around_a_program_is_told_apart() {
+    let outside = |source: &str| TypeScript.outside().used_by(&TypeScript.read("a.ts", source).unwrap()).into_iter().collect::<Vec<_>>();
+    assert_eq!(outside("export const mark = () => document.createElement('i');"), ["browser document"]);
+    assert_eq!(outside("export const mix = () => new OfflineAudioContext(2, 48000, 48000);"), ["browser OfflineAudioContext"]);
+    assert_eq!(outside("export const later = (f: () => void) => requestAnimationFrame(f);"), ["browser requestAnimationFrame"]);
+    assert_eq!(outside("export const save = () => localStorage.setItem('a', '1');"), ["localStorage"]);
+    // To ask whether there is a page is not to use it, and a project may have documents of its own.
+    assert!(outside("export const served = typeof window === 'undefined';").is_empty());
+    assert!(outside("export const title = (document: { title: string }) => document.title;").is_empty());
+    assert!(outside("export function make() { const [document, setDocument] = signal(); return () => document()?.title ?? document.title; }").is_empty());
+    assert!(outside("import { document } from './mine';\nexport const title = () => document.title;").is_empty());
+}
